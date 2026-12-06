@@ -397,25 +397,31 @@ def shipped_rows(store: Store, groups: set[str], skipped: Counter | None = None,
         grp = r["grp"] or group_of(r["asset"])
         if grp not in groups:
             continue
-        text, reason = choose(store, r["id"])
+        text, reason = shipped_text(store, r)
         if text is None:
             skipped[reason] += 1
             continue
-        text = normalise(text, r["key"])
-        if r["asset"] == "Strings/credits":
-            why = credits_skip(r["en"], text)
-            if why:
-                skipped[why] += 1
-                continue
-            text = fix_credits(r["en"], text)
-        if "<x id=" in text:
-            skipped["leftover placeholder"] += 1
-            continue
-        if text == r["en"]:
-            skipped["identical to English"] += 1
-            continue
         sources[reason] += 1
         yield r, text
+
+
+def shipped_text(store: Store, r) -> tuple[str | None, str]:
+    """The text the pack ships for one row (a mapping with id, asset, key, en) and where it came from: (text,
+    'reviewed'/'candidate'), or (None, why the row is skipped). Shared by ``shipped_rows`` and the review tool."""
+    text, reason = choose(store, r["id"])
+    if text is None:
+        return None, reason
+    text = normalise(text, r["key"])
+    if r["asset"] == "Strings/credits":
+        why = credits_skip(r["en"], text)
+        if why:
+            return None, why
+        text = fix_credits(r["en"], text)
+    if "<x id=" in text:
+        return None, "leftover placeholder"
+    if text == r["en"]:
+        return None, "identical to English"
+    return text, reason
 
 
 def collect(store: Store, content: Path, groups: set[str]):

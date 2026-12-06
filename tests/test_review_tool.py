@@ -1,0 +1,358 @@
+"""The proofreading tool (sdvet.review): API over a small invented database, checked saves, shipped text."""
+
+import importlib.util
+import json
+import threading
+import urllib.error
+import urllib.request
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from sdvet.build import shipped_rows, shipped_text
+from sdvet.db import Store
+from sdvet.review.api import FALLBACK_FORBIDDEN, REVIEWER, Review, chips, label
+from sdvet.review.server import make_server
+
+ENGINE = "claude-opus-5-5"
+ROOT = Path(__file__).resolve().parents[1]
+GROUPS = {"ui", "items", "dialogue", "events", "mail", "maps", "other"}
+
+# Invented lines only (never game text).
+ROWS = [
+    # asset, key, en, sources, speaker, grp, max_len, Estonian candidate, candidate problems
+    ("Strings/UI", "Btn_Go", "Go on", {"de": "Weiter"}, None, "ui", 6, "Edasi", []),
+    ("Strings/UI", "Coins", "{0} coins", {}, None, "ui", None, "{0} münti", []),
+    ("Strings/UI", "Broken", "Broken thing", {}, None, "ui", None, "Katkine asi", ["missing:1"]),
+    ("Strings/Objects", "Pebble_Name", "Pebble", {"de": "Kiesel", "ru": "Галька"}, None, "items", None, "Kivike", []),
+    ("Characters/Dialogue/Zed", "Mon", "Hello, @. Nice day.$h", {"de": "Hallo, @.$h"}, "Zed", "dialogue", None,
+     "Tere, @. Ilus päev.$h", []),
+    ("Characters/Dialogue/Zed", "Tue", "See you, @.", {}, "Zed", "dialogue", None, "Näeme, @.", []),
+    ("Characters/Dialogue/Yara", "Mon", "Morning!", {}, "Yara", "dialogue", None, "Tere hommikust!", []),
+    ("Data/Events/Glade", "77/f Zed 100#q0", "Look at the pond.", {}, "Zed", "events", None, "Vaata tiiki.", []),
+    ("Data/Events/Glade", "77/f Zed 100#q1", "It is blue, @.", {}, "Yara", "events", None, "See on sinine, @.", []),
+    ("Data/Events/Glade", "77/f Zed 100#q2", "Let us go.", {}, "Zed", "events", None, "Lähme.", []),
+    ("Data/mail", "note1", "Dear @,^come to %farm soon.[#]A note", {}, None, "mail", None,
+     "Kallis @,^tule varsti %farm.[#]Kiri", []),
+]
+
+
+@pytest.fixture
+def db(tmp_path):
+    store = Store(tmp_path / "strings.db")
+    store.bulk_upsert([dict(asset=a, key=k, en=en, sources=src, speaker=sp, grp=g, max_len=ml)
+                       for a, k, en, src, sp, g, ml, *_ in ROWS])
+    ids = {}
+    for a, k, en, *_, et, probs in ROWS:
+        ids[(a, k)] = sid = store.row_id(a, k)
+        cid = store.add_candidate(sid, ENGINE, "eng", et, probs)
+        if k == "Mon" and a.endswith("Zed"):
+            store.set_score(sid, "cometkiwi", 0.41, cid)
+            store.set_score(sid, "judge", 2.0)
+    tue = ids[("Characters/Dialogue/Zed", "Tue")]
+    store.add_candidate(tue, "grok-review", "multi", "Kohtumiseni, @.", ["grok-flag:minor"])
+    store.set_score(tue, "slor", 0.2)
+    store.add_review(ids[("Characters/Dialogue/Yara", "Mon")], "edit", "Hommikust!", reviewer="owner-feedback")
+    store.db.close()
+    return tmp_path / "strings.db", ids
+
+
+@pytest.fixture
+def srv(db):
+    path, ids = db
+    box, ready = {}, threading.Event()
+
+    def run():  # the SQLite connection belongs to the thread that serves
+        box["server"] = make_server(path, port=0, content=None)
+        ready.set()
+        box["server"].serve_forever()
+
+    threading.Thread(target=run, daemon=True).start()
+    assert ready.wait(10)
+    server = box["server"]
+    base = f"http://127.0.0.1:{server.server_address[1]}"
+
+    def get(p):
+        try:
+            with urllib.request.urlopen(base + p) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    def post(body):
+        req = urllib.request.Request(base + "/api/review", json.dumps(body).encode(),
+                                     {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                return r.status, json.loads(r.read())
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    yield get, post, ids, path
+    server.shutdown()
+    server.server_close()
+
+
+# --- shipped text ----------------------------------------------------------------------------------------------
+
+
+def test_shipped_text_is_what_the_build_ships(db):
+    path, _ = db
+    store = Store(path)
+    shipped = {r["id"]: text for r, text in shipped_rows(store, GROUPS)}
+    for r in store.db.execute("SELECT id, asset, key, en FROM strings"):
+        text, reason = shipped_text(store, r)
+        assert shipped.get(r["id"]) == text
+        assert (text is None) == (reason not in ("reviewed", "candidate"))
+    broken = store.row_id("Strings/UI", "Broken")
+    assert shipped_text(store, store.row(broken)) == (None, "candidate has problems")
+
+
+def test_owner_corrections_win_over_machine_text(db):
+    path, ids = db
+    store = Store(path)
+    tue, go = ids[("Characters/Dialogue/Zed", "Tue")], ids[("Strings/UI", "Btn_Go")]
+    # a machine-applied Grok fix, then the owner's correction: the owner's text ships
+    store.add_review(tue, "edit", "Kohtumiseni, @.", reviewer="grok-review-auto")
+    store.add_review(tue, "edit", "Head aega, @.", reviewer=REVIEWER)
+    store.add_review(go, "edit", "Mine", reviewer="owner-feedback")
+    store.add_candidate(go, ENGINE, "eng", "Edasi!", [])  # a newer clean machine candidate does not replace it
+    shipped = {r["id"]: text for r, text in shipped_rows(store, GROUPS)}
+    assert shipped[tue] == "Head aega, @."
+    assert shipped[go] == "Mine"
+    assert shipped_text(store, store.row(tue)) == ("Head aega, @.", "reviewed")
+
+
+# --- API -------------------------------------------------------------------------------------------------------
+
+
+def test_meta_and_tree(srv):
+    get, *_ = srv
+    s, meta = get("/api/meta")
+    assert s == 200 and meta["speakers"] == ["Yara", "Zed"] and "cometkiwi" in meta["signals"]
+    assert meta["fonts"] is None and "šž" in meta["fonts_note"]
+    s, tree = get("/api/tree")
+    assert tree["total"] == len(ROWS) and tree["done"] == 1  # Yara's owner-feedback edit
+    assert [g["group"] for g in tree["groups"]] == ["ui", "items", "dialogue", "events", "mail"]
+    dlg = next(g for g in tree["groups"] if g["group"] == "dialogue")
+    assert {a["asset"]: (a["done"], a["total"]) for a in dlg["assets"]} == {
+        "Characters/Dialogue/Yara": (1, 1), "Characters/Dialogue/Zed": (0, 2)}
+    assert {s["speaker"]: (s["done"], s["total"]) for s in tree["speakers"]} == {"Yara": (1, 2), "Zed": (0, 4)}
+
+
+def test_browse_in_game_order_with_paging(srv):
+    get, *_ = srv
+    s, page = get("/api/list?limit=4")
+    assert s == 200 and page["total"] == len(ROWS)
+    assert [r["key"] for r in page["rows"]] == ["Btn_Go", "Coins", "Broken", "Pebble_Name"]
+    _, page2 = get("/api/list?limit=4&offset=4")
+    assert [r["asset"] for r in page2["rows"]] == ["Characters/Dialogue/Yara"] + ["Characters/Dialogue/Zed"] * 2 + \
+        ["Data/Events/Glade"]
+    _, ev = get("/api/list?asset=Data/Events/Glade")
+    assert [r["key"][-2:] for r in ev["rows"]] == ["q0", "q1", "q2"]
+    first = page["rows"][0]
+    assert first["et"] == "Edasi" and first["ship"] == "candidate" and not first["done"]
+    assert page["rows"][2]["et"] is None and page["rows"][2]["ship"] == "candidate has problems"
+
+
+def test_filters(srv):
+    get, _, ids, _ = srv
+
+    def keys(q):
+        return [(r["asset"], r["key"]) for r in get("/api/list?" + q)[1]["rows"]]
+
+    assert len(keys("group=ui")) == 3
+    assert {a for a, _ in keys("speaker=Zed")} == {"Characters/Dialogue/Zed", "Data/Events/Glade"}
+    assert ("Characters/Dialogue/Yara", "Mon") not in keys("unreviewed=1")
+    assert len(keys("unreviewed=1")) == len(ROWS) - 1
+    assert keys("grok=1") == [("Characters/Dialogue/Zed", "Tue")]
+    assert keys("low=cometkiwi:0.5") == [("Characters/Dialogue/Zed", "Mon")]
+    assert keys("low=cometkiwi:0.3") == []
+    assert keys("group=dialogue&speaker=Zed&grok=1") == [("Characters/Dialogue/Zed", "Tue")]
+
+
+def test_search(srv):
+    get, _, ids, _ = srv
+
+    def keys(q):
+        return [r["key"] for r in get("/api/list?q=" + urllib.request.quote(q))[1]["rows"]]
+
+    assert keys("pond") == ["77/f Zed 100#q0"]               # English
+    assert keys("tiiki") == ["77/f Zed 100#q0"]              # Estonian candidate
+    assert keys("Hommikust!") == ["Mon"]                     # Estonian review text
+    assert keys("Pebble_") == ["Pebble_Name"]                # key
+    assert keys(f"#{ids[('Strings/UI', 'Coins')]}") == ["Coins"]  # row id
+    assert keys("Strings/UI:Broken") == ["Broken"]           # asset:key
+
+
+def test_queue_mode(srv):
+    get, *_ = srv
+    _, q = get("/api/list?mode=queue")
+    assert q["total"] == len(ROWS) - 1  # the reviewed row is not queued
+    assert q["rows"][0]["key"] == "Broken" and q["rows"][0]["priority"] >= 10
+    _, qd = get("/api/list?mode=queue&group=dialogue")
+    assert {r["key"] for r in qd["rows"]} == {"Mon", "Tue"}
+
+
+def test_row_detail(srv):
+    get, _, ids, _ = srv
+    s, d = get(f"/api/row/{ids[('Characters/Dialogue/Zed', 'Tue')]}")
+    assert s == 200
+    assert d["et"] == "Näeme, @." and d["ship"] == "candidate" and d["speaker"] == "Zed"
+    assert d["grok"] == [{"text": "Kohtumiseni, @.", "chips": ["Kohtumiseni, ", {"code": "@", "label": "player name",
+                                                                                  "kind": "insert"}, "."],
+                          "severity": "minor", "problems": []}]
+    assert d["scores"] == {"slor": 0.2}
+    assert [c["key"] for c in d["context"]] == ["Mon", "Tue"]
+    _, mon = get(f"/api/row/{ids[('Characters/Dialogue/Zed', 'Mon')]}")
+    assert mon["scores"] == {"cometkiwi": 0.41, "judge": 2.0} and mon["sources"]["de"] == "Hallo, @.$h"
+    _, ev = get(f"/api/row/{ids[('Data/Events/Glade', '77/f Zed 100#q1')]}")
+    assert [c["en"] for c in ev["context"]] == ["Look at the pond.", "It is blue, @.", "Let us go."]
+    assert ev["speaker"] == "Yara"
+    _, go = get(f"/api/row/{ids[('Strings/UI', 'Btn_Go')]}")
+    assert go["max_len"] == 6 and go["errors"] == [] and go["warnings"] == []
+    assert get("/api/row/99999")[0] == 404
+    assert get("/api/nope")[0] == 404
+
+
+def test_save_actions_store_owner_reviews(srv):
+    get, post, ids, path = srv
+    go, coins, tue = ids[("Strings/UI", "Btn_Go")], ids[("Strings/UI", "Coins")], ids[("Characters/Dialogue/Zed", "Tue")]
+    pebble = ids[("Strings/Objects", "Pebble_Name")]
+    assert post({"id": go, "action": "approve"}) == (200, {"ok": True, "warnings": []})
+    assert post({"id": coins, "action": "edit", "text": "{0} kuldmünti"})[0] == 200
+    assert post({"id": tue, "action": "grok"})[0] == 200
+    assert post({"id": pebble, "action": "flag", "note": "too cute?"}) == (200, {"ok": True})
+    store = Store(path)
+    rev = {r["string_id"]: (r["action"], r["text"], r["reviewer"]) for r in store.db.execute(
+        "SELECT string_id, action, text, reviewer FROM reviews")}
+    assert rev[go] == ("accept", "Edasi", REVIEWER)
+    assert rev[coins] == ("edit", "{0} kuldmünti", REVIEWER)
+    assert rev[tue] == ("pick", "Kohtumiseni, @.", REVIEWER)
+    assert rev[pebble] == ("flag", "too cute?", REVIEWER)
+    shipped = {r["id"]: text for r, text in shipped_rows(store, GROUPS)}
+    assert shipped[coins] == "{0} kuldmünti" and shipped[tue] == "Kohtumiseni, @."
+    assert shipped[pebble] == "Kivike"  # a flag does not change the text
+    _, tree = get("/api/tree")
+    assert tree["done"] == 4  # Yara + three saves; the flag is not proofreading
+    _, row = get(f"/api/row/{pebble}")
+    assert row["reviews"][-1]["action"] == "flag"
+
+
+def test_flags_and_machine_edits_follow_the_person_rule(srv):
+    """#19: a person's newest review decides proofread/flagged; machine reviews don't count, flags don't block."""
+    get, post, ids, path = srv
+    go, pebble = ids[("Strings/UI", "Btn_Go")], ids[("Strings/Objects", "Pebble_Name")]
+    yara = ids[("Characters/Dialogue/Yara", "Mon")]
+    store = Store(path)
+    store.add_review(yara, "edit", "Tere!", reviewer="import-todo")  # a later machine edit: still proofread
+    store.add_review(go, "edit", "Mine", reviewer="grok-review-auto")  # a machine edit alone: not proofread
+    store.add_review(go, "flag", "kahtlane", reviewer="grok-review-auto")  # a machine flag: not flagged
+    store.db.close()
+    assert post({"id": pebble, "action": "edit", "text": "Kivi"})[0] == 200
+    assert post({"id": pebble, "action": "flag", "note": "really?"})[0] == 200
+
+    def rows(q):
+        return {r["id"]: r for r in get("/api/list?" + q)[1]["rows"]}
+
+    flagged = rows("flagged=1")
+    assert list(flagged) == [pebble] and flagged[pebble]["flagged"] and not flagged[pebble]["done"]
+    assert flagged[pebble]["et"] == "Kivi" and flagged[pebble]["ship"] == "reviewed"  # the flag doesn't block it
+    assert pebble in rows("unreviewed=1") and go in rows("unreviewed=1") and yara not in rows("unreviewed=1")
+    everything = rows("limit=50")
+    assert everything[yara]["done"] and everything[yara]["et"] == "Hommikust!"
+    assert not everything[go]["flagged"] and everything[go]["et"] == "Mine"
+    assert get("/api/tree")[1]["done"] == 1  # only Yara
+    assert post({"id": pebble, "action": "approve"})[0] == 200  # a person's newer approval clears the flag
+    assert rows("flagged=1") == {} and rows("limit=50")[pebble]["done"]
+
+
+@pytest.mark.parametrize("text,error", [
+    ("Tere, @. Ilus.", "portrait"),            # $h dropped
+    ("Tere, @. @. Ilus päev.$h", "more often than in English"),
+    ("Tere, @ile. Ilus päev.$h", "case ending glued to player name ('@')"),  # "@ile" is not the code any more
+    ("Tere. Ilus päev.$h", "player name ('@') is missing"),
+    ("Tere, @. Ilus šokolaad.$h", "font cannot draw"),
+    ("Tere, @. Ilus päev…$h", "font cannot draw"),
+    ("Tere, @. Ilus päev.$h", "font cannot draw"),
+])
+def test_save_rejects_failed_checks(srv, text, error):
+    _, post, ids, path = srv
+    mon = ids[("Characters/Dialogue/Zed", "Mon")]
+    s, body = post({"id": mon, "action": "edit", "text": text})
+    assert s == 422 and any(error in e for e in body["errors"]), body
+    assert Store(path).db.execute("SELECT COUNT(*) FROM reviews WHERE string_id=?", (mon,)).fetchone()[0] == 0
+
+
+def test_save_rejects_a_glued_case_ending(srv):
+    _, post, ids, _ = srv
+    s, body = post({"id": ids[("Strings/UI", "Coins")], "action": "edit", "text": "{0}st münti"})
+    assert s == 422 and body["errors"] == ["case ending glued to value 1 ('{0}')"]
+    s, body = post({"id": ids[("Strings/UI", "Coins")], "action": "edit", "text": "{0} münti %farm"})
+    assert body["errors"] == ["farm name ('%farm') is not in the English line"]
+
+
+def test_save_dry_check_and_bad_requests(srv):
+    _, post, ids, path = srv
+    go = ids[("Strings/UI", "Btn_Go")]
+    s, body = post({"id": go, "action": "edit", "text": "Liiga pikk silt", "dry": True})
+    assert s == 200 and body["ok"] and body["warnings"] == ["15 characters, limit 6"]
+    s, body = post({"id": go, "action": "edit", "text": "Edasi {0}", "dry": True})
+    assert not body["ok"] and body["errors"]
+    assert post({"id": ids[("Strings/UI", "Broken")], "action": "approve"})[0] == 422  # nothing shipped to approve
+    assert post({"id": go, "action": "grok"})[0] == 422
+    assert post({"id": go, "action": "edit", "text": "  "})[0] == 422
+    assert post({"id": go, "action": "delete"})[0] == 400
+    assert post({"action": "approve"})[0] == 400
+    assert post({"id": 99999, "action": "approve"})[0] == 404
+    assert Store(path).db.execute("SELECT COUNT(*) FROM reviews WHERE reviewer=?", (REVIEWER,)).fetchone()[0] == 0
+
+
+# --- helpers ---------------------------------------------------------------------------------------------------
+
+
+def test_chips_and_labels():
+    assert chips("Dear @,^see %farm.") == ["Dear ", {"code": "@", "label": "player name", "kind": "insert"}, ",",
+                                           {"code": "^", "label": "split", "kind": "structural"}, "see ",
+                                           {"code": "%farm", "label": "farm name", "kind": "insert"}, "."]
+    assert label("{0}") == "value 1" and label("[ItemName (O)1]") == "item" and label("#$b#") == "new box"
+    assert label("$h") == "portrait" and label("{Crop:Text}") == "crop"
+    # every code kind in the real lines gets a readable label, never the raw code
+    assert {c: label(c) for c in ("#", "$c .5", "$d bus", "$p 12", "$q -1 null", "$query X any", "$r -1 0 yes",
+                                  "%noun", "%adj", "%noturn", "%fork", "%revealtaste:Zed:12", "%secretsanta",
+                                  "{FishType:Text}", "[textcolor black]", "[letterbg Some\\Path 0]")} == {
+        "#": "segment break", "$c .5": "random chance", "$d bus": "if world state", "$p 12": "if earlier answer",
+        "$q -1 null": "question", "$query X any": "question", "$r -1 0 yes": "answer", "%noun": "random noun",
+        "%adj": "random adjective", "%noturn": "doesn't turn", "%fork": "branch point",
+        "%revealtaste:Zed:12": "reveals gift taste", "%secretsanta": "secret friend", "{FishType:Text}": "fish type",
+        "[textcolor black]": "text colour", "[letterbg Some\\Path 0]": "letter background"}
+    assert chips(None) == []
+
+
+def test_real_fonts_used_when_available(tmp_path, db):
+    path, _ = db
+    fonts = tmp_path / "content" / "Fonts"
+    fonts.mkdir(parents=True)
+    chars = [chr(c) for c in range(32, 127)] + list("õäöüÕÄÖÜš…")
+    for f in ("SpriteFont1", "SmallFont", "tinyFont"):
+        (fonts / f"{f}.json").write_text(json.dumps({"Characters": chars}), encoding="utf-8")
+    review = Review(Store(path), tmp_path / "content")
+    assert review.meta()["fonts_note"] is None
+    assert review.bad_chars("Hi", "šokolaad…") == []      # these fonts have them
+    assert review.bad_chars("Hi", "žanr") == ["ž"]
+    fallback = Review(Store(path), tmp_path / "nowhere")
+    assert fallback.bad_chars("Hi", "žanr…") == ["ž", "…"] and "…" in FALLBACK_FORBIDDEN
+
+
+def test_owner_review_counts_as_proofread(db):
+    path, ids = db
+    spec = importlib.util.spec_from_file_location("progress", ROOT / "tools" / "progress.py")
+    progress = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(progress)
+    assert REVIEWER in progress.PEOPLE
+    store = Store(path)
+    store.add_review(ids[("Strings/UI", "Btn_Go")], "accept", "Edasi", reviewer=REVIEWER)
+    store.db.close()
+    assert progress.text_counts(path, path.parent / "batches")["proofread"] == 2
+    assert Counter(progress.person_decisions(Store(path).db).values())[("accept", REVIEWER)] == 1

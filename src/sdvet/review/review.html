@@ -3,123 +3,356 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>sdvet review</title>
+<title>Eesti keel: proofreading</title>
 <style>
   :root { --bg:#faf9f6; --panel:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#2f6f4e;
-          --warn:#b45309; --bad:#b42318; --ph-bg:#e8f0ec; --sel:#eef5f1; }
+          --warn:#b45309; --bad:#b42318; --ph:#e8f0ec; --ph-s:#eeeae0; --sel:#eef5f1; --bar:#d9e8df; }
   @media (prefers-color-scheme: dark) { :root { --bg:#161614; --panel:#1f1f1c; --ink:#ecebe6; --muted:#9c9a92;
-          --line:#34332f; --accent:#6fbf94; --warn:#f0a35c; --bad:#f2836f; --ph-bg:#24352c; --sel:#22302a; } }
-  * { box-sizing: border-box; }
-  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink);
-         display:grid; grid-template-columns: 300px 1fr; height:100vh; }
-  #queue { border-right:1px solid var(--line); overflow:auto; background:var(--panel); }
-  #queue h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:12px 14px 6px; }
-  .q { padding:8px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
-  .q.active { background:var(--sel); }
-  .q .k { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .q .en { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .pill { font-size:11px; padding:1px 6px; border-radius:9px; border:1px solid var(--line); margin-left:4px; }
-  .pill.bad { color:var(--bad); border-color:var(--bad); }
-  main { overflow:auto; padding:20px 28px 60px; max-width:980px; }
-  .meta { color:var(--muted); font-size:13px; margin-bottom:12px; }
-  .src { display:grid; grid-template-columns:36px 1fr; gap:4px 10px; margin-bottom:18px; }
-  .src b { color:var(--muted); font-size:12px; padding-top:2px; }
-  .ph { background:var(--ph-bg); border-radius:4px; padding:0 3px; font-family:ui-monospace, monospace; font-size:13px; }
-  .cand { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; background:var(--panel); cursor:pointer; }
-  .cand.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
-  .cand .h { font-size:12px; color:var(--muted); margin-bottom:4px; }
-  .cand .prob { color:var(--bad); font-size:12px; }
-  textarea { width:100%; min-height:70px; font:inherit; padding:8px; border:1px solid var(--line); border-radius:8px;
-             background:var(--panel); color:var(--ink); }
-  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0; }
-  button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--panel);
+          --line:#34332f; --accent:#6fbf94; --warn:#f0a35c; --bad:#f2836f; --ph:#24352c; --ph-s:#2d2b25;
+          --sel:#22302a; --bar:#2c4337; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); height:100vh;
+         display:grid; grid-template-columns:270px minmax(320px, 1fr) minmax(420px, 1.25fr); }
+  aside, #list, main { overflow:auto; min-height:0; }
+  aside { border-right:1px solid var(--line); background:var(--panel); padding:10px 12px; }
+  #list { border-right:1px solid var(--line); }
+  main { padding:16px 24px 60px; }
+  h1 { font-size:15px; margin:0 0 4px; }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; }
+  .note { font-size:12px; color:var(--warn); border:1px solid var(--warn); border-radius:6px; padding:6px 8px; margin:8px 0; }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  input[type=search], input[type=text], input[type=number], select, textarea { font:inherit; color:var(--ink);
+         background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+  input[type=search] { width:100%; }
+  select { max-width:100%; }
+  label.f { display:flex; gap:6px; align-items:center; margin:4px 0; font-size:13px; }
+  .tabs { display:flex; gap:4px; margin:8px 0; }
+  button { font:inherit; padding:4px 10px; border-radius:6px; border:1px solid var(--line); background:var(--panel);
            color:var(--ink); cursor:pointer; }
-  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
-  button.on { outline:2px solid var(--accent); }
-  kbd { font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
-  .help { color:var(--muted); font-size:12px; margin-top:24px; }
+  button:disabled { opacity:.45; cursor:default; }
+  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  .prog { position:relative; height:4px; background:var(--line); border-radius:2px; margin-top:2px; }
+  .prog i { position:absolute; inset:0 auto 0 0; background:var(--accent); border-radius:2px; }
+  .tree details { margin:2px 0; }
+  .tree summary { cursor:pointer; font-weight:600; font-size:13px; }
+  .t { padding:2px 4px 2px 12px; cursor:pointer; border-radius:4px; font-size:12.5px; }
+  .t:hover, .t.on { background:var(--sel); }
+  .t .n { float:right; color:var(--muted); font-variant-numeric:tabular-nums; }
+  #listhead { position:sticky; top:0; background:var(--bg); padding:8px 12px; border-bottom:1px solid var(--line);
+              font-size:12px; color:var(--muted); z-index:1; }
+  .r { padding:6px 12px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .r.on { background:var(--sel); box-shadow:inset 3px 0 var(--accent); }
+  .r .k { font-size:11.5px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .r .en { color:var(--muted); }
+  .r .et.none { color:var(--bad); font-style:italic; }
+  .dot { display:inline-block; width:8px; height:8px; border-radius:50%; background:var(--line); margin-right:4px; }
+  .dot.done { background:var(--accent); }
+  .dot.flag { background:var(--warn); }
+  .pill { font-size:10.5px; padding:0 6px; border-radius:9px; border:1px solid var(--line); margin-left:4px; }
+  .pill.bad { color:var(--bad); border-color:var(--bad); }
+  .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .pill.ok { color:var(--accent); border-color:var(--accent); }
+  #more { padding:14px; text-align:center; color:var(--muted); }
+  .meta { color:var(--muted); font-size:12.5px; margin-bottom:10px; word-break:break-all; }
+  .src { display:grid; grid-template-columns:30px 1fr; gap:6px 10px; margin-bottom:12px; }
+  .src b { color:var(--muted); font-size:11px; padding-top:3px; }
+  .src .et { font-size:17px; }
+  .ph { background:var(--ph); border-radius:4px; padding:0 4px; font-size:12px; white-space:nowrap; }
+  .ph.s { background:var(--ph-s); color:var(--muted); }
+  .box { border:1px solid var(--line); border-radius:8px; padding:8px 12px; margin:10px 0; background:var(--panel); }
+  .box h3 { margin:0 0 4px; font-size:12px; color:var(--muted); font-weight:600; }
+  .errs { color:var(--bad); margin:4px 0; padding-left:18px; }
+  .warns { color:var(--warn); margin:4px 0; padding-left:18px; }
+  .scores span { margin-right:14px; font-variant-numeric:tabular-nums; }
+  .acts { display:flex; gap:8px; flex-wrap:wrap; margin:12px 0; }
+  textarea { width:100%; min-height:80px; }
+  kbd { font-size:10.5px; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
+  button.primary kbd { color:#fff; border-color:rgba(255,255,255,.6); }
+  .ctx .c { padding:3px 6px; border-radius:4px; cursor:pointer; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px; }
+  .ctx .c.on { background:var(--sel); }
+  .ctx .c .sp { color:var(--muted); font-size:11px; }
+  .hist { font-size:12px; color:var(--muted); }
+  #toast { position:fixed; bottom:14px; right:14px; background:var(--ink); color:var(--bg); padding:6px 12px;
+           border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #toast.show { opacity:.92; }
+  .help { color:var(--muted); font-size:12px; margin-top:16px; line-height:1.9; }
 </style>
 </head>
 <body>
-<nav id="queue"><h2>Worst first</h2><div id="qlist"></div></nav>
-<main id="detail"><p class="meta">Loading…</p></main>
+<aside>
+  <h1>Eesti keel: proofreading</h1>
+  <div id="overall" class="small muted"></div>
+  <div id="fontnote"></div>
+  <div class="tabs">
+    <button id="m-browse" class="on" onclick="setMode('browse')">Browse</button>
+    <button id="m-queue" onclick="setMode('queue')">Worst first</button>
+  </div>
+  <input id="q" type="search" placeholder="Search English, Estonian, id, key  (/)">
+  <h2>Filters</h2>
+  <label class="f">Group <select id="f-group"><option value="">all</option></select></label>
+  <label class="f">Character <select id="f-speaker"><option value="">all</option></select></label>
+  <label class="f"><input id="f-unreviewed" type="checkbox"> Not proofread yet</label>
+  <label class="f"><input id="f-flagged" type="checkbox"> Flagged by a person</label>
+  <label class="f"><input id="f-grok" type="checkbox"> Has a Grok suggestion</label>
+  <label class="f">Low <select id="f-signal"><option value="">score…</option></select>
+    &lt; <input id="f-thr" type="number" step="any" value="0.5" style="width:60px"></label>
+  <div id="assetf" class="small"></div>
+  <h2>Progress (proofread / total)</h2>
+  <div id="tree" class="tree"></div>
+  <div class="help">
+    <kbd>j</kbd>/<kbd>↓</kbd> next · <kbd>k</kbd>/<kbd>↑</kbd> previous<br>
+    <kbd>a</kbd> approve · <kbd>e</kbd> edit · <kbd>f</kbd> flag · <kbd>g</kbd> use Grok's<br>
+    <kbd>Ctrl</kbd>+<kbd>Enter</kbd> save · <kbd>Esc</kbd> cancel · <kbd>/</kbd> search
+  </div>
+</aside>
+<section id="list"><div id="listhead"></div><div id="rows"></div><div id="more"></div></section>
+<main id="detail"><p class="muted">Pick a line on the left.</p></main>
+<div id="toast"></div>
 <script>
-const $ = s => document.querySelector(s);
-const esc = s => (s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
-// Highlight Stardew codes so a reviewer sees what must survive.
-const codes = s => esc(s).replace(/(#\$[a-z]#|\[[A-Za-z][^\[\]]*\]|\{\d+\}|%[a-z][a-z0-9]*|@|\$(?:[a-z]|\d+)(?![A-Za-z0-9])|\^|#)/g,
-                                  '<span class="ph">$1</span>');
-let queue = [], cur = null, sel = 0, nat = null;
+"use strict";
+const S = { mode: "browse", asset: "", rows: [], total: 0, sel: -1, cur: null, editing: null, loading: false, gen: 0, meta: null };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const LANGS = {de: "DE", ru: "RU", fr: "FR"};
 
-async function loadQueue(keepId) {
-  queue = await (await fetch("/api/queue?limit=200")).json();
-  $("#qlist").innerHTML = queue.map((r, i) => `<div class="q" data-i="${i}">
-      <div class="k">${esc(r.asset)} · ${esc(r.key)}<span class="pill ${r.priority >= 10 ? "bad" : ""}">${
-        r.priority >= 10 ? "broken" : (r.confidence * 100).toFixed(0) + "%"}</span></div>
-      <div class="en">${esc(r.en)}</div></div>`).join("") || "<p class='meta' style='padding:14px'>Queue is empty.</p>";
-  document.querySelectorAll(".q").forEach(el => el.onclick = () => open(queue[+el.dataset.i].id));
-  if (queue.length) open(keepId && queue.find(r => r.id === keepId) ? keepId : queue[0].id);
-  else $("#detail").innerHTML = "<p class='meta'>Nothing left to review.</p>";
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify(body)} : {});
+  const data = await r.json().catch(() => ({error: "bad response"}));
+  return {status: r.status, data};
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 1800); }
+function showText(s) { return esc(s).replace(/\n/g, "↵<br>"); }
+function chipHtml(parts) {
+  return parts.map(p => typeof p === "string" ? showText(p)
+    : `<span class="ph ${p.kind === "insert" ? "" : "s"}" title="${esc(p.code)}">[${esc(p.label)}]</span>`).join("");
+}
+function prog(done, total) { return `<div class="prog"><i style="width:${total ? 100 * done / total : 0}%"></i></div>`; }
+
+function filters() {
+  const f = {mode: S.mode};
+  const q = $("q").value.trim(); if (q) f.q = q;
+  if ($("f-group").value) f.group = $("f-group").value;
+  if ($("f-speaker").value) f.speaker = $("f-speaker").value;
+  if (S.asset) f.asset = S.asset;
+  if ($("f-unreviewed").checked) f.unreviewed = 1;
+  if ($("f-flagged").checked) f.flagged = 1;
+  if ($("f-grok").checked) f.grok = 1;
+  if ($("f-signal").value) f.low = $("f-signal").value + ":" + ($("f-thr").value || "0.5");
+  return f;
 }
 
-async function open(id) {
-  cur = await (await fetch("/api/row/" + id)).json();
-  sel = 0; nat = null;
-  document.querySelectorAll(".q").forEach(el => el.classList.toggle("active", queue[+el.dataset.i].id === id));
-  render();
+async function init() {
+  S.meta = (await api("/api/meta")).data;
+  if (S.meta.fonts_note) $("fontnote").innerHTML = `<div class="note">${esc(S.meta.fonts_note)}</div>`;
+  $("f-group").innerHTML += S.meta.groups.map(g => `<option>${esc(g)}</option>`).join("");
+  $("f-speaker").innerHTML += S.meta.speakers.map(g => `<option>${esc(g)}</option>`).join("");
+  const sigs = [...new Set([...S.meta.shown_signals.filter(s => S.meta.signals.includes(s)), ...S.meta.signals])];
+  $("f-signal").innerHTML += sigs.map(g => `<option>${esc(g)}</option>`).join("");
+  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-signal", "f-thr"])
+    $(id).addEventListener("change", () => reload());
+  let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => reload(), 250); });
+  new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));
+  loadTree();
+  reload();
 }
 
-function render() {
-  const s = cur.sources || {};
-  const srcRows = [["EN", cur.en], ["DE", s.de], ["RU", s.ru], ["FR", s.fr]].filter(([, t]) => t)
-    .map(([l, t]) => `<b>${l}</b><div>${codes(t)}</div>`).join("");
-  const cands = cur.candidates.map((c, i) => `<div class="cand ${i === sel ? "sel" : ""}" data-i="${i}">
-      <div class="h"><kbd>${i + 1}</kbd> ${esc(c.engine)} · from ${esc(c.source)} ${
-        Object.entries(c.scores).map(([k, v]) => `· ${esc(k)} ${(+v).toFixed(2)}`).join(" ")}</div>
-      <div>${codes(c.text)}</div>
-      ${c.problems.length ? `<div class="prob">${c.problems.map(esc).join(", ")}</div>` : ""}</div>`).join("");
-  $("#detail").innerHTML = `
-    <div class="meta">${esc(cur.asset)} · ${esc(cur.key)} · ${esc(cur.grp || "")}${cur.speaker ? " · " + esc(cur.speaker) : ""}${
-      cur.max_len ? " · max " + cur.max_len + " chars" : ""}</div>
-    <div class="src">${srcRows}</div>
-    ${cands || "<p class='meta'>No candidates yet.</p>"}
-    <textarea id="edit">${esc(cur.candidates[sel]?.text || "")}</textarea>
-    <div class="row">Sounds natural:
-      ${[1,2,3,4,5].map(n => `<button class="nat ${nat === n ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}
+async function loadTree() {
+  const t = (await api("/api/tree")).data;
+  $("overall").textContent = `${t.done} of ${t.total} lines proofread`;
+  $("tree").innerHTML = t.groups.map(g => `<details${g.assets.some(a => a.asset === S.asset) ? " open" : ""}>
+      <summary>${esc(g.group)} <span class="muted small">${g.done}/${g.total}</span>${prog(g.done, g.total)}</summary>
+      ${g.assets.map(a => `<div class="t${a.asset === S.asset ? " on" : ""}" data-asset="${esc(a.asset)}">
+        ${esc(a.asset.replace(/^(Characters\/Dialogue|Data\/Events|Data\/Festivals|Strings)\//, ""))}
+        <span class="n">${a.done}/${a.total}</span>${prog(a.done, a.total)}</div>`).join("")}
+    </details>`).join("") +
+    `<details><summary>characters</summary>${t.speakers.map(s => `<div class="t" data-speaker="${esc(s.speaker)}">
+      ${esc(s.speaker)}<span class="n">${s.done}/${s.total}</span>${prog(s.done, s.total)}</div>`).join("")}</details>`;
+  for (const el of $("tree").querySelectorAll(".t")) el.onclick = () => {
+    if (el.dataset.asset !== undefined) { S.asset = S.asset === el.dataset.asset ? "" : el.dataset.asset; }
+    else { $("f-speaker").value = el.dataset.speaker; }
+    for (const o of $("tree").querySelectorAll(".t.on")) o.classList.remove("on");
+    if (S.asset && el.dataset.asset === S.asset) el.classList.add("on");
+    reload();
+  };
+}
+
+function setMode(m) {
+  S.mode = m; $("m-browse").classList.toggle("on", m === "browse"); $("m-queue").classList.toggle("on", m === "queue");
+  reload();
+}
+
+async function reload(keepId) {
+  S.gen++; S.rows = []; S.total = 0; S.sel = -1; S.loading = false;
+  $("rows").innerHTML = "";
+  $("assetf").innerHTML = S.asset ? `Asset: <b>${esc(S.asset)}</b> <button onclick="S.asset='';reload();loadTree()">×</button>` : "";
+  await loadMore();
+  const i = keepId ? S.rows.findIndex(r => r.id === keepId) : 0;
+  if (S.rows.length) select(Math.max(i, 0));
+  else $("detail").innerHTML = `<p class="muted">No lines match.</p>`;
+}
+
+async function loadMore() {
+  if (S.loading || (S.rows.length && S.rows.length >= S.total)) return;
+  S.loading = true; const gen = S.gen;
+  $("more").textContent = "Loading…";
+  const params = new URLSearchParams({...filters(), offset: S.rows.length, limit: 60});
+  const {data} = await api("/api/list?" + params);
+  if (gen !== S.gen) return;
+  S.loading = false;
+  if (data.error) { $("more").textContent = data.error; return; }
+  S.total = data.total;
+  const start = S.rows.length;
+  S.rows.push(...data.rows);
+  $("rows").insertAdjacentHTML("beforeend", data.rows.map((r, j) => rowHtml(r, start + j)).join(""));
+  for (const el of $("rows").querySelectorAll(".r:not([data-b])")) { el.dataset.b = 1; el.onclick = () => select(+el.dataset.i); }
+  $("listhead").textContent = `${S.total} lines · ${S.mode === "queue" ? "worst first" : "game order"}`;
+  $("more").textContent = S.rows.length >= S.total ? (S.total ? "End of list" : "") : "Scroll for more";
+}
+
+function rowHtml(r, i) {
+  const st = r.flagged ? "flag" : r.done ? "done" : "";
+  return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
+    <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
+      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}</div>
+    <div class="en">${esc(r.en)}</div>
+    <div class="et${r.et == null ? " none" : ""}">${r.et == null ? esc("not shipped: " + r.ship) : esc(r.et)}</div></div>`;
+}
+
+async function select(i) {
+  if (i < 0 || i >= S.rows.length) return;
+  const old = $("r" + S.sel); if (old) old.classList.remove("on");
+  S.sel = i; S.editing = null;
+  const el = $("r" + i); el.classList.add("on"); el.scrollIntoView({block: "nearest"});
+  if (i >= S.rows.length - 5) loadMore();
+  const id = S.rows[i].id;
+  const {data} = await api("/api/row/" + id);
+  if (S.rows[S.sel]?.id !== id) return;
+  S.cur = data; renderDetail();
+}
+
+function renderDetail(check) {
+  const d = S.cur; if (!d) return;
+  const srcs = Object.entries(d.sources || {}).filter(([k]) => LANGS[k]);
+  const scores = Object.entries(d.scores || {});
+  const hist = d.reviews.slice(-4).reverse();
+  $("detail").innerHTML = `
+    <div class="meta">#${d.id} · ${esc(d.group)} · ${esc(d.asset)} · ${esc(d.key)}${d.speaker ? " · <b>" + esc(d.speaker) + "</b>" : ""}
+      ${d.max_len ? ` · limit ${d.max_len} chars` : ""}</div>
+    <div class="src">
+      <b>EN</b><div>${chipHtml(d.en_chips)}</div>
+      <b>ET</b><div class="et">${d.et == null ? `<span class="pill bad">not shipped: ${esc(d.ship)}</span>`
+        : chipHtml(d.et_chips) + ` <span class="pill ${d.ship === "reviewed" ? "ok" : ""}">${esc(d.ship)}</span>`}
+        ${d.et != null && d.max_len ? `<span class="pill ${d.et.length > d.max_len ? "bad" : ""}">${d.et.length}/${d.max_len}</span>` : ""}</div>
+      ${srcs.map(([k, v]) => `<b>${LANGS[k]}</b><div class="muted">${showText(v)}</div>`).join("")}
     </div>
-    <div class="row">
-      <button class="primary" id="save">Save <kbd>Ctrl+Enter</kbd></button>
-      <button id="flag">Flag for later <kbd>Ctrl+F</kbd></button>
+    ${d.errors.length || d.warnings.length ? `<div class="box"><h3>Check</h3>
+      ${d.errors.length ? `<ul class="errs">${d.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}
+      ${d.warnings.length ? `<ul class="warns">${d.warnings.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div>` : ""}
+    ${d.grok.map(g => `<div class="box"><h3>Grok suggestion${g.severity ? " · " + esc(g.severity) : ""}</h3>
+      <div>${chipHtml(g.chips)}</div>${g.problems.length ? `<div class="errs small">${esc(g.problems.join(", "))}</div>` : ""}</div>`).join("")}
+    ${scores.length ? `<div class="box scores"><h3>Scores</h3>${scores.map(([k, v]) => `<span>${esc(k)} <b>${(+v).toFixed(3)}</b></span>`).join("")}</div>` : ""}
+    <div class="acts">
+      <button class="primary" onclick="send('approve')" ${d.chosen == null ? "disabled" : ""}>Approve <kbd>a</kbd></button>
+      <button onclick="startEdit()">Edit <kbd>e</kbd></button>
+      <button onclick="startFlag()">Flag <kbd>f</kbd></button>
+      ${d.grok.length ? `<button onclick="send('grok')">Use Grok's suggestion <kbd>g</kbd></button>` : ""}
     </div>
-    <p class="help">Pick a candidate with <kbd>Alt+1</kbd>–<kbd>Alt+9</kbd> or a click, edit the text if needed, rate it, then save.
-      Highlighted codes must stay exactly as they are.</p>`;
-  document.querySelectorAll(".cand").forEach(el => el.onclick = () => pick(+el.dataset.i));
-  document.querySelectorAll(".nat").forEach(el => el.onclick = () => { nat = +el.dataset.n; render(); });
-  $("#save").onclick = save; $("#flag").onclick = () => submit("flag");
+    <div id="editor"></div>
+    ${hist.length ? `<div class="hist">${hist.map(r => `${esc(r.created)} · ${esc(r.action)} · ${esc(r.reviewer || "review tool")}${r.text ? ": " + esc(r.text) : ""}`).join("<br>")}</div>` : ""}
+    <h2>In context</h2>
+    <div class="ctx">${d.context.map(c => `<div class="c${c.id === d.id ? " on" : ""}" data-id="${c.id}">
+        <div>${c.speaker ? `<span class="sp">${esc(c.speaker)}</span> ` : ""}${esc(c.en)}</div>
+        <div>${c.et == null ? `<span class="muted">(${esc(c.ship)})</span>` : esc(c.et)}</div></div>`).join("")}</div>`;
+  for (const el of $("detail").querySelectorAll(".ctx .c")) el.onclick = () => openId(+el.dataset.id);
 }
 
-function pick(i) { if (i < cur.candidates.length) { sel = i; render(); } }
-
-function save() {
-  const text = $("#edit").value.trim(), orig = cur.candidates[sel]?.text || "";
-  const edited = text !== orig;
-  submit(edited ? "edit" : (sel === 0 ? "accept" : "pick"), text, edited);
+async function openId(id) {
+  const i = S.rows.findIndex(r => r.id === id);
+  if (i >= 0) return select(i);
+  const {data} = await api("/api/row/" + id);
+  if (data.id) { S.cur = data; renderDetail(); }
 }
 
-async function submit(action, text = null, edited = null) {
-  await fetch("/api/review", { method: "POST", headers: {"Content-Type": "application/json"},
-    body: JSON.stringify({ id: cur.id, action, text, needed_edit: edited, naturalness: nat }) });
-  const i = queue.findIndex(r => r.id === cur.id);
-  await loadQueue(queue[i + 1]?.id);
+function startEdit() {
+  const d = S.cur; S.editing = "edit";
+  $("editor").innerHTML = `<div class="box"><h3>Edit Estonian</h3>
+    <textarea id="ed">${esc(d.et ?? d.chosen ?? "")}</textarea>
+    <div id="edcheck" class="small"></div>
+    <div class="acts"><button class="primary" onclick="saveEdit()">Save <kbd>Ctrl+Enter</kbd></button>
+      <button onclick="cancel()">Cancel <kbd>Esc</kbd></button></div></div>`;
+  const ed = $("ed"); ed.focus(); ed.setSelectionRange(ed.value.length, ed.value.length);
+  let t; ed.addEventListener("input", () => { clearTimeout(t); t = setTimeout(liveCheck, 300); });
+  liveCheck();
+}
+async function liveCheck() {
+  const ed = $("ed"); if (!ed) return;
+  const {data} = await api("/api/review", {id: S.cur.id, action: "edit", text: ed.value, dry: true});
+  const max = S.cur.max_len ? ` · ${ed.value.length}/${S.cur.max_len}` : "";
+  $("edcheck").innerHTML = (data.errors?.length ? `<ul class="errs">${data.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`
+    : `<span class="pill ok">checks pass</span>`) +
+    (data.warnings?.length ? `<ul class="warns">${data.warnings.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : "") +
+    (data.error && !data.errors ? `<span class="errs">${esc(data.error)}</span>` : "") + `<span class="muted">${max}</span>`;
+}
+function startFlag() {
+  S.editing = "flag";
+  $("editor").innerHTML = `<div class="box"><h3>Flag with a note</h3>
+    <input id="note" type="text" style="width:100%" placeholder="What is wrong?">
+    <div class="acts"><button class="primary" onclick="send('flag')">Flag <kbd>Enter</kbd></button>
+      <button onclick="cancel()">Cancel <kbd>Esc</kbd></button></div></div>`;
+  $("note").focus();
+  $("note").addEventListener("keydown", e => { if (e.key === "Enter") { e.preventDefault(); send("flag"); } });
+}
+function cancel() { S.editing = null; $("editor").innerHTML = ""; }
+function saveEdit() { return send("edit", $("ed").value); }
+
+async function send(action, text) {
+  const d = S.cur; if (!d) return;
+  const body = {id: d.id, action};
+  if (action === "edit") body.text = text;
+  if (action === "flag") body.note = $("note")?.value || "";
+  const {status, data} = await api("/api/review", body);
+  if (status !== 200) {
+    if (action === "edit") return liveCheck();
+    $("editor").innerHTML = `<div class="box"><h3>Not saved</h3><ul class="errs">${
+      (data.errors || [data.error]).map(e => `<li>${esc(e)}</li>`).join("")}</ul>${
+      action === "approve" || action === "grok" ? "<div class='small muted'>Fix it with Edit (e).</div>" : ""}</div>`;
+    return;
+  }
+  toast({approve: "Approved", edit: "Saved", grok: "Grok's suggestion saved", flag: "Flagged"}[action] +
+        (data.warnings?.length ? " · " + data.warnings.join("; ") : ""));
+  S.editing = null;
+  const i = S.sel;
+  const fresh = (await api("/api/row/" + d.id)).data;
+  if (i >= 0 && S.rows[i]?.id === d.id) {
+    Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, done: action !== "flag", flagged: action === "flag"});
+    $("r" + i).outerHTML = rowHtml(S.rows[i], i);
+    $("r" + i).onclick = () => select(i); $("r" + i).dataset.b = 1;
+    loadTree();
+    if (i + 1 < S.rows.length || S.rows.length < S.total) { await loadMore(); return select(i + 1); }
+  }
+  S.cur = fresh; renderDetail();
 }
 
 document.addEventListener("keydown", e => {
-  if (!cur) return;
-  if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); save(); }
-  else if (e.ctrlKey && e.key.toLowerCase() === "f") { e.preventDefault(); submit("flag"); }
-  else if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); pick(+e.key - 1); }
+  const a = document.activeElement;
+  const typing = a && (/^(TEXTAREA|SELECT)$/.test(a.tagName) || (a.tagName === "INPUT" && !/^(checkbox|radio|button)$/.test(a.type)));
+  if (e.key === "Escape") { if (S.editing) { cancel(); } else { document.activeElement?.blur(); } return; }
+  if (e.ctrlKey && e.key === "Enter" && S.editing === "edit") { e.preventDefault(); saveEdit(); return; }
+  if (typing || e.ctrlKey || e.metaKey || e.altKey) return;
+  const k = e.key;
+  if (k === "j" || k === "ArrowDown") { e.preventDefault(); select(S.sel + 1); }
+  else if (k === "k" || k === "ArrowUp") { e.preventDefault(); select(S.sel - 1); }
+  else if (k === "a" && S.cur?.chosen != null) { e.preventDefault(); send("approve"); }
+  else if (k === "e" && S.cur) { e.preventDefault(); startEdit(); }
+  else if (k === "f" && S.cur) { e.preventDefault(); startFlag(); }
+  else if (k === "g" && S.cur?.grok.length) { e.preventDefault(); send("grok"); }
+  else if (k === "/") { e.preventDefault(); $("q").focus(); }
 });
-loadQueue();
+
+init();
 </script>
 </body>
 </html>
