@@ -5,7 +5,7 @@
 An Estonian (`et`) language pack for **Stardew Valley 1.6** on PC (Steam), built as a
 [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) content pack for
 [SMAPI](https://smapi.io/). Most of the text is machine-assisted translation that is being
-proofread in-game, worst lines first. Expect rough spots and please report them.
+proofread by a person, worst lines first. Expect rough spots and please report them.
 
 > Status: work in progress, not released yet. UI, items, quests, dialogue, cutscenes, mail and
 > signs are translated; some text drawn into images is still English (see [Caveats](#caveats)).
@@ -114,8 +114,6 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   headings, the day-1 tutorial hints that slide in from the left, the journal's "NEW!" label,
   season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
   and signs painted into map tiles (Pierre's "High quality seeds", the sewer plate, the "dog" fence).
-  The title-screen buttons, the language button, the intro road sign and the cutscene skip button
-  are already Estonian.
 - **Credits** (a list-type asset the build can't patch yet) and the **Desert Festival** event file.
 - **Names stay English by design**: characters (Linus, Pierre), places (Pelican Town, Calico Desert)
   and stores. Titles are translated: Wizard → **Võlur**, Dwarf → **Kääbus**. Festival names are

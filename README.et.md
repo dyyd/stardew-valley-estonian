@@ -4,8 +4,9 @@
 
 Eestikeelne tõlge mängule **Stardew Valley 1.6**, arvutis (Steam). Tõlge on
 [Content Patcheri](https://www.nexusmods.com/stardewvalley/mods/1915) sisupakk, mis töötab
-[SMAPI](https://smapi.io/) abil. Suurem osa tekstist on tõlgitud masina abiga ja seda loetakse
-mängus üle, kõige halvemad read kõigepealt. Konarlikke kohti tuleb ette, nii et palun anna neist teada.
+[SMAPI](https://smapi.io/) abil. Suurem osa tekstist on tõlgitud masina abiga ja see toimetatakse
+inimese poolt üle, kõige halvemad read kõigepealt. Konarlikke kohti tuleb ette, nii et palun anna
+neist teada.
 
 > Seis: pooleli, veel välja antud ei ole. Menüüd, esemed, ülesanded, dialoogid, vahestseenid, kirjad
 > ja sildid on tõlgitud. Osa piltidesse joonistatud tekstist on veel inglise keeles (vaata
@@ -39,14 +40,14 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
 - **SMAPI 4.x**: <https://smapi.io/>
 - **Content Patcher 2.9 või uuem**: <https://www.nexusmods.com/stardewvalley/mods/1915>
 
-Stardew pakub ainult oma 12 sisseehitatud keelt, nii et iga lisakeel vajab modide laadijat.
+Stardew toetab ainult 12 sisseehitatud keelt, seetõttu vajab iga lisakeel modide laadijat.
 Muutmata mängus eesti keeles mängida ei saa.
 
 ### Sammud
 
-1. Paigalda SMAPI selle paigaldusprogrammiga. Seejärel pane Steam mängu SMAPI kaudu käivitama:
+1. Paigalda SMAPI selle paigaldusprogrammiga. Seejärel pane Steam mäng SMAPI kaudu käima:
    Steami **Library** → paremklõps mängul **Stardew Valley** → **Properties** → **General** →
-   **Launch Options** ja kleebi sinna (muuda teed, kui sinu mängud on mujal):
+   **Launch Options** ja kleebi sinna (muuda asukohta, kui sinu mäng on mujal):
    ```
    "C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley\StardewModdingAPI.exe" %command%
    ```
@@ -62,7 +63,7 @@ Muutmata mängus eesti keeles mängida ei saa.
 
 Mäng jätab valitud keele meelde, nii et järgmistel kordadel käivitub see kohe eesti keeles.
 Käivitusvalikut (Launch Options) on siiski vaja: see paneb Steami mängu SMAPI kaudu käivitama. Ilma
-SMAPI-ta ei laadita ühtegi modi, siis kaob EESTI menüüst ja mäng läheb tagasi mõnele
+SMAPI-ta ei laeta ühtegi modi, siis kaob EESTI menüüst ja mäng läheb tagasi mõnele
 sisseehitatud keelele. (Võid ka `StardewModdingAPI.exe` otse käivitada. Käivitusvalik lihtsalt
 laseb edasi kasutada Steami Play-nuppu.)
 
@@ -80,8 +81,7 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
   nädalapäevade pealkirjad, esimese päeva õpetusvihjed, mis libisevad sisse vasakult, päeviku silt
   "NEW!", aastaaegade nimed ja mõned teised `LooseSprites/Cursors` pildi tükid, junimode pakkide
   märkmed, Joja ankeet ja kaardile maalitud sildid (Pierre'i "High quality seeds", kanalisatsiooni
-  luugi silt, aia "dog"-silt). Avaekraani nupud, keelenupp, sissejuhatuse teeviit ja vahestseeni
-  vahelejätmise nupp on juba eesti keeles.
+  luugi silt, aia "dog"-silt).
 - **Lõputiitrid** (nimekirja tüüpi fail, mida pakk veel muuta ei oska) ja kõrbefestivali
   (Desert Festival) sündmuste fail.
 - **Nimed jäävad meelega inglise keelde**: tegelased (Linus, Pierre), kohad (Pelican Town, Calico
