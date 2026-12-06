@@ -4,6 +4,7 @@ import importlib.util
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -65,3 +66,11 @@ def test_too_long_lines_are_skipped(tmp_path):
     store = make_store(tmp_path)
     values = slor.run(store, FakeLM(), quality.SignalFile(tmp_path / "s.jsonl"), prefix="P", max_tokens=5)
     assert list(values) == [store.row_id("Strings/UI", "B")]
+
+
+def test_progress_line_survives_a_clock_that_does_not_move(tmp_path, monkeypatch):
+    # Windows' coarse clock can measure 0 s for a fast run (issue #40); the rows/s must not divide by it.
+    monkeypatch.setattr(slor, "time", SimpleNamespace(time=lambda: 1000.0))
+    lines = []
+    slor.run(make_store(tmp_path), FakeLM(), quality.SignalFile(tmp_path / "s.jsonl"), prefix="P", log=lines.append)
+    assert any("2/2 (" in line and "rows/s" in line for line in lines)

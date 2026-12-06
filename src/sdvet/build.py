@@ -2,6 +2,9 @@
 
 Usage: python -m sdvet.build --groups ui,items --out DIR [--db STRINGS_DB] [--content CONTENT_DIR] [--assets DIR]
 
+CONTENT_DIR (unpacked game content) defaults to ``$SDVET_CONTENT`` or the first usual place that exists
+(``sdvet.paths``), so a machine with ``~/sdvet/content-unpacked`` needs no flag.
+
 Per row the shipped text is the reviewed ``final_text`` if any (a person's newest accept/pick/edit beats any machine
 review, and flags, a person's too, never stop a row from shipping; ``Store.decision``), else the ``claude-opus-5-5``
 candidate when it has no problems (or only ``untranslated``); otherwise the row is skipped and the game falls back to
@@ -53,6 +56,7 @@ import struct
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
+from sdvet import paths
 from sdvet.db import Store
 from sdvet.textmode import (FALLBACK, FALLBACK_FORBIDDEN, FULL, allowed_chars, fallback,  # noqa: F401 (re-exported)
                             normalise)
@@ -78,7 +82,6 @@ WHEN = {
     FALLBACK: {"Language": LANG, f"HasMod |contains={FONT_SMASHER}": False},
 }
 GLYPH_ACTIONS = {"Load", "EditData", "EditImage"}
-DEFAULT_IMAGES = Path("/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked")  # unpacked game content with PNGs
 
 _KEY_SUFFIX = re.compile(r"^(.*)#([fq])(\d+)$")
 _CREDITS_HEADER = re.compile(r"^\[\d+\]")
@@ -851,9 +854,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--groups", required=True, help="comma-separated groups, e.g. ui,items")
     ap.add_argument("--out", required=True, type=Path)
     ap.add_argument("--db", type=Path, default=Path("~/sdvet/work/strings.db").expanduser())
-    ap.add_argument("--content", type=Path, default=Path(__file__).resolve().parents[2] / "content")
-    ap.add_argument("--images", type=Path, default=DEFAULT_IMAGES,
-                    help="unpacked game content with PNGs, to check image sizes (skipped if missing)")
+    ap.add_argument("--content", type=Path,
+                    help=f"unpacked game content (default: ${paths.ENV} or the first of ~/sdvet/content-unpacked, ...)")
+    ap.add_argument("--images", type=Path,
+                    help="unpacked game content with PNGs, to check image sizes (default: --content; skipped if missing)")
     ap.add_argument("--assets", type=Path, default=PACK_ASSETS,
                     help="textures made by tools/make_textures.py (textures.json + PNGs)")
     ap.add_argument("--glyphs", type=Path, default=GLYPHS,
@@ -861,12 +865,17 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--require-glyphs", action="store_true",
                     help="fail instead of building a fallback-only pack when the glyph bundle is missing")
     a = ap.parse_args(argv)
+    a.content = paths.game_content(a.content)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
     store = Store(a.db)
     glyphs = glyph_bundle(a.glyphs, a.require_glyphs)
     edits, skipped, sources = collect(store, a.content, groups, full_mode=glyphs is not None)
     write_pack(a.out, edits, a.assets, glyphs)
-    images = a.images if a.images.is_dir() else None
+    if a.images:
+        images = a.images if a.images.expanduser().is_dir() else None
+    else:
+        a.images = a.content
+        images = a.content if paths.has_images(a.content) else None
     if images is None:
         print(f"note: {a.images} not found, image sizes not checked against vanilla")
     errors, counts = validate(a.out, a.content, images)

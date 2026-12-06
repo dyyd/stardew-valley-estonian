@@ -3,6 +3,7 @@
 import importlib.util
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 from sdvet import quality
 from sdvet.db import Store
@@ -84,3 +85,12 @@ def test_main_stores_the_signal(tmp_path, monkeypatch):
     bt.main(["--db", str(tmp_path / "s.db"), "--out", str(tmp_path / "bt.jsonl"), "--no-backup"])
     store = Store(tmp_path / "s.db")
     assert store.row(store.row_id("Strings/UI", "A"))["scores"]["backtrans_chrf"] == 1.0
+
+
+def test_progress_line_survives_a_clock_that_does_not_move(tmp_path, monkeypatch):
+    # Windows' coarse clock can measure 0 s for a fast run (issue #40); the rows/s must not divide by it.
+    monkeypatch.setattr(bt, "time", SimpleNamespace(time=lambda: 1000.0))
+    lines = []
+    bt.run(make_store(tmp_path), lambda texts: [BACK[t] for t in texts], quality.SignalFile(tmp_path / "bt.jsonl"),
+           log=lines.append)
+    assert any("2/2 (" in line and "rows/s" in line for line in lines)

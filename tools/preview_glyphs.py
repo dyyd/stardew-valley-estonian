@@ -21,6 +21,8 @@ from pathlib import Path
 
 from PIL import Image
 
+from sdvet import paths
+
 _spec = importlib.util.spec_from_file_location("make_glyphs", Path(__file__).with_name("make_glyphs.py"))
 mg = importlib.util.module_from_spec(_spec)
 sys.modules["make_glyphs"] = mg
@@ -191,7 +193,8 @@ def render(content: Path, bundle: Path, out: Path, zoom: int = 1, log=print) -> 
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--content", type=Path, default=mg.DEFAULT_CONTENT, help="unpacked game content (PNG + JSON)")
+    ap.add_argument("--content", type=Path,
+                    help=f"unpacked game content (PNG + JSON; default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--bundle", type=Path, default=mg.DEFAULT_OUT, help="glyph bundle from tools/make_glyphs.py")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="directory for the preview PNGs")
     ap.add_argument("--zoom", type=int, default=1, help="scale the finished images up by this factor")
@@ -199,7 +202,7 @@ def main(argv: list[str] | None = None) -> int:
     if not (args.bundle / "glyphs.json").is_file():
         print(f"no glyph bundle in {args.bundle}; run tools/make_glyphs.py first", file=sys.stderr)
         return 2
-    render(args.content, args.bundle, args.out, args.zoom)
+    render(paths.game_content(args.content), args.bundle, args.out, args.zoom)
     return 0
 
 

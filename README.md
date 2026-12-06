@@ -287,7 +287,7 @@ of the Winter Star is Talvetähe pidu, and the rest follow the same way.
 - Style: simple, child-friendly spoken Estonian; translate the meaning, not the words; informal
   *sina*; real š/ž spelling and Estonian punctuation (the build makes the sh/zh fallback, and UI
   labels must fit their boxes in that longer spelling). See `prompts/style-et.md`.
-- Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
+- Tests: `uv run pytest`. Building needs a local copy of the game's unpacked content.
 - [README.et.md](README.et.md) repeats the player-facing sections (intro, progress, installing,
   caveats, names, reporting problems, licence) in Estonian. Change both files together.
 
@@ -295,14 +295,29 @@ of the Winter Star is Talvetähe pidu, and the rest follow the same way.
 
 Run from the repo root; the database and batches live outside the repo (`~/sdvet/work`).
 
+**Where things live.** The master database is `~/sdvet/work/strings.db` on one always-on machine, which
+also runs the proofreading tool (below) and backs the database up every night with `~/sdvet/snapshot.sh`.
+GPU workers never write to the master: each takes a copy of a snapshot, runs its machine-translation or
+scoring passes into that copy, and sends the resulting worker DB back, where `tools/merge_worker_db.py`
+merges its drafts (run `snapshot.sh` first and try `--dry-run`).
+
+**Game content.** The unpacked game content (StardewXnbHack output, JSON + PNG) is found without flags.
+The build and every tool that reads game files (`sdvet.build`, `sdvet.release`, `sdvet.review.server`,
+`tools/make_textures.py`, `make_glyphs.py`, `font_audit.py`, `progress.py`, `image_inventory.py`,
+`image_review.py`, `preview_glyphs.py`) take, in order: `--content`, the `SDVET_CONTENT` environment
+variable, or the first of `~/sdvet/content-unpacked`, `/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked`,
+`F:\sdvet\content-unpacked` (Windows) and the repo's `content/` that exists (`src/sdvet/paths.py`). If
+none does, they stop with a message naming `SDVET_CONTENT`. Keep the content in `~/sdvet/content-unpacked`
+or set `SDVET_CONTENT` once in your shell profile.
+
 ```
 uv run pytest                                                    # tests (no game files needed)
-uv run python -m sdvet.extract content ~/sdvet/work/strings.db   # unpacked text -> database
-uv run python tools/make_textures.py --content <unpacked PNGs>   # images (generated, not committed)
-uv run python tools/make_glyphs.py ...                           # š ž „ “ ” … – glyphs (generated, not committed)
-uv run python tools/image_inventory.py --content <unpacked PNGs> # text areas in images: diff vs official variants -> ~/sdvet/work/images
+uv run python -m sdvet.extract ~/sdvet/content-unpacked ~/sdvet/work/strings.db  # unpacked text -> database
+uv run python tools/make_textures.py                            # images (generated, not committed)
+uv run python tools/make_glyphs.py                              # š ž „ “ ” … – glyphs (generated, not committed)
+uv run python tools/image_inventory.py                          # text areas in images: diff vs official variants -> ~/sdvet/work/images
 uv run python tools/image_sheet.py                               # owner's comparison sheet (needs transcriptions.json) -> ~/sdvet/work/export/images
-uv run python tools/image_review.py --content <unpacked PNGs>   # generated image text: en / et / in-sheet review -> ~/sdvet/work/export/images/phase-a.html
+uv run python tools/image_review.py                             # generated image text: en / et / in-sheet review -> ~/sdvet/work/export/images/phase-a.html
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
 uv run python -m sdvet.confusables fonts [--write] [--render DIR]  # look-alike letters per font -> data/confusable_pairs.json
@@ -310,7 +325,7 @@ uv run python -m sdvet.confusables check                         # shipped words
 uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table (both READMEs)
 uv run python tools/merge_worker_db.py --from WORKER.db.gz --into ~/sdvet/work/strings.db --engines tartunlp,translategemma [--dry-run]
                                                                  # take a GPU worker's drafts (snapshot.sh first)
-uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
+uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--host 0.0.0.0] [--port 8770]  # proofreading tool
 ```
 
 Quality signals (issue #3), one GPU job at a time; each scorer resumes from its results file in
@@ -332,8 +347,9 @@ they are JSON files in `~/sdvet/work/corrections/` (one per script, read via `--
 
 ### Proofreading outside the game
 
-`sdvet.review.server` serves a local page (http://127.0.0.1:8770, bound to 127.0.0.1 only; from WSL the
-Windows browser opens the same address) for reading and fixing the Estonian without playing to each line.
+`sdvet.review.server` serves a page for reading and fixing the Estonian without playing to each line. It
+runs next to the master database as a systemd user unit with `--host 0.0.0.0`, so any browser on the home
+network opens it on port 8770; without `--host` it binds to 127.0.0.1 only, for a private copy.
 It lists rows in game order (group → asset → entry; event lines in script order) or worst first, with
 search (English or Estonian text, row id, key) and filters (group, character, not proofread yet, flagged by
 a person, has a Grok suggestion, low score). Each line shows the English, the Estonian the pack ships (the build's own
@@ -342,7 +358,7 @@ length limit, check problems, the Grok suggestion and any quality scores, next t
 
 Keys: `j`/`k` next/previous, `a` approve, `e` edit, `f` flag with a note, `g` use Grok's suggestion,
 `Ctrl+Enter` save. Every save is checked first (each placeholder exactly once, no case ending glued to a
-runtime slot, only characters the game fonts have, read from `--content`; without it a known set of
+runtime slot, only characters the game fonts have, read from the game content (`--content` or as above); without it a known set of
 forbidden characters is used; š ž „ “ ” … – are accepted when the glyph bundle exists, and the length limit
 is counted on the sh/zh spelling). Saves are stored as reviewer `owner-review`: they count as proofread in
 `tools/progress.py`, win over machine text, and the next build ships them. A flag only marks a line for
@@ -353,7 +369,7 @@ shows what `python -m sdvet.consistency` reports (glossary terms, identical line
 
 ### Releasing
 
-Building the pack needs the unpacked game text, which never goes into the repo, so GitHub's runners
+Building the pack needs the unpacked game content, which never goes into the repo, so GitHub's runners
 can't build it. Releases are built locally and uploaded as GitHub Release assets:
 
 1. Commit and push, so the release tag points at the code that built it.

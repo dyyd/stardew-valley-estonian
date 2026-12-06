@@ -31,7 +31,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-DEFAULT_CONTENT = Path("~/sdvet/content-unpacked").expanduser()
+from sdvet import paths
+
 DEFAULT_OUT = Path("~/sdvet/work/images").expanduser()
 EXCLUDE = ("Fonts",)
 
@@ -209,7 +210,7 @@ def build_inventory(content: Path, out: Path, gap: int = 3, min_pixels: int = 4,
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--content", type=Path, default=DEFAULT_CONTENT)
+    ap.add_argument("--content", type=Path, help=f"unpacked game content (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--gap", type=int, default=3, help="max empty pixels between pixels of one region")
     ap.add_argument("--min-pixels", type=int, default=4, help="smaller clusters are noise")
@@ -217,7 +218,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--scale", type=int, default=4)
     ap.add_argument("--pad", type=int, default=2)
     a = ap.parse_args(argv)
-    data = build_inventory(a.content, a.out, a.gap, a.min_pixels, a.tolerance, a.scale, a.pad)
+    data = build_inventory(paths.game_content(a.content), a.out, a.gap, a.min_pixels, a.tolerance, a.scale, a.pad)
     print(f"{data['assets_with_variants']} assets with variants, {len(data['regions'])} regions, "
           f"{len(data['size_mismatches'])} size mismatches -> {a.out / 'inventory.json'}")
     for a_ in data["assets"]:

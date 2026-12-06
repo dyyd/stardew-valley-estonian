@@ -8,10 +8,13 @@ import pytest
 
 Image = pytest.importorskip("PIL.Image")
 
-from sdvet.build import DEFAULT_IMAGES, PACK_ASSETS  # noqa: E402
+from sdvet.build import PACK_ASSETS  # noqa: E402
+from sdvet.paths import find_content, has_images  # noqa: E402
+
+DEFAULT_IMAGES = find_content()  # unpacked game content with PNGs
 
 pytestmark = [
-    pytest.mark.skipif(not DEFAULT_IMAGES.is_dir(), reason="unpacked game content not available"),
+    pytest.mark.skipif(not has_images(DEFAULT_IMAGES), reason="unpacked game content not available"),
     pytest.mark.skipif(not (PACK_ASSETS / "textures.json").exists(), reason="run tools/make_textures.py first"),
 ]
 

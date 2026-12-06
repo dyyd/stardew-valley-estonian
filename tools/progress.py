@@ -20,7 +20,8 @@ import re
 import sqlite3
 from pathlib import Path
 
-from sdvet.build import DEFAULT_IMAGES, GLYPHS, GLYPHS_FILE, shipped_rows
+from sdvet import paths
+from sdvet.build import GLYPHS, GLYPHS_FILE, shipped_rows
 from sdvet.db import PERSON_SQL, PEOPLE, Store  # noqa: F401  (PEOPLE: the person reviewers, shared with the build)
 from sdvet.extract import group_of
 from sdvet.mask import check, mask
@@ -283,21 +284,24 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = 
     ])
 
 
-def load_fonts(content: Path) -> dict[str, set[str]]:
+def load_fonts(content: Path | None = None) -> dict[str, set[str]]:
+    content = paths.find_content(content)
+    if content is None:
+        raise SystemExit(f"{paths.not_found_message()} (needed for the font audit)")
     if not (content / "Fonts").is_dir():
         raise SystemExit(f"no unpacked game fonts in {content} (needed for the font audit); pass --content")
     # a character missing only from SpriteText is a warning, not a failure, so its candidate set barely matters
     return font_audit.load_fonts(content, font_audit.REPORT_CHARS)
 
 
-def counts(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES,
+def counts(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path | None = None,
            glyphs: Path = GLYPHS):
     """The ``(text, images, steps)`` counts that ``render`` takes."""
     return (text_counts(db, batches), image_counts(images),
             step_counts(db, load_fonts(content), glyphs_exist(glyphs)))
 
 
-def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES,
+def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path | None = None,
           glyphs: Path = GLYPHS, lang: str = "en") -> str:
     """The progress block for the README (also used for the release notes by ``sdvet.release``)."""
     return render(*counts(db, batches, images, content, glyphs), lang=lang)
@@ -315,14 +319,15 @@ def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", type=Path, required=True)
     ap.add_argument("--batches", type=Path, help="batch folders with Grok review files (default: <db folder>/batches)")
-    ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content with the fonts")
+    ap.add_argument("--content", type=Path,
+                    help=f"unpacked game content with the fonts (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--readme", type=Path, default=ROOT / READMES["en"])
     ap.add_argument("--readme-et", type=Path, help=f"Estonian README (default: {READMES['et']} next to --readme; "
                     "skipped if it doesn't exist)")
     ap.add_argument("--images", type=Path, default=IMAGES)
     ap.add_argument("--glyphs", type=Path, default=GLYPHS, help="glyph bundle (tools/make_glyphs.py)")
     a = ap.parse_args(argv)
-    data = counts(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser(),
+    data = counts(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content,
                   a.glyphs.expanduser())
     readme_et = a.readme_et or a.readme.with_name(READMES["et"])
     if not a.readme.exists():

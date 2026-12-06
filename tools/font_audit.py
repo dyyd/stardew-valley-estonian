@@ -2,7 +2,7 @@
 
 Usage (from the repo root):
     uv run python tools/font_audit.py [--db ~/sdvet/work/strings.db] [--groups ui,items]
-                                      [--content /mnt/c/Users/dyydt/Dev/sdvet/content-unpacked] [--glyphs]
+                                      [--content CONTENT_UNPACKED] [--glyphs]
                                       [--mode both|full|fallback]
 
 The pack sets ``UseLatinFont``, so the game draws Estonian with its vanilla Latin fonts:
@@ -29,7 +29,8 @@ import json
 import sys
 from pathlib import Path
 
-from sdvet.build import DEFAULT_IMAGES, shipped_rows
+from sdvet import paths
+from sdvet.build import shipped_rows
 from sdvet.db import Store
 from sdvet.textmode import FALLBACK, FULL, allowed_chars, fallback
 
@@ -140,7 +141,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="tools/font_audit.py")
     ap.add_argument("--db", type=Path, default=Path("~/sdvet/work/strings.db").expanduser())
     ap.add_argument("--groups", default="ui,items")
-    ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content (JSON + PNG)")
+    ap.add_argument("--content", type=Path, help=f"unpacked game content (JSON + PNG; default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--glyphs", action="store_true", help="print the glyph-support table")
     ap.add_argument("--mode", choices=("both", FULL, FALLBACK), default="both", help="text mode(s) to check")
     a = ap.parse_args(argv)
@@ -149,7 +150,7 @@ def main(argv: list[str] | None = None) -> int:
     shipped = list(shipped_rows(store, groups))
     modes = (FULL, FALLBACK) if a.mode == "both" else (a.mode,)
     candidates = {c for _, t in shipped for c in t + fallback(t)} | set(REPORT_CHARS)
-    fonts = load_fonts(a.content, candidates)
+    fonts = load_fonts(paths.game_content(a.content), candidates)
     if a.glyphs:
         print(glyph_table(fonts))
     failed = False

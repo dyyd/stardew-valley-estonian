@@ -105,3 +105,9 @@ def test_store_scores_writes_row_level_signal(tmp_path):
     rid = store.row_id("Strings/UI", "A")
     quality.store_scores(store, "slor", {rid: 1.25})
     assert store.row(rid)["scores"] == {"slor": 1.25}
+
+
+def test_rate_survives_zero_elapsed_time():
+    # issue #40: Windows' coarse clock can measure 0 s between two time.time() calls
+    assert quality.rate(10, 2.0) == 5.0
+    assert quality.rate(3, 0.0) > 0

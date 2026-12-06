@@ -2,7 +2,7 @@
 
 Usage (repo root):
 
-    uv run python -m sdvet.release build 0.1.0-alpha.1 [--db ~/sdvet/work/strings.db] [--content content]
+    uv run python -m sdvet.release build 0.1.0-alpha.1 [--db ~/sdvet/work/strings.db] [--content CONTENT_UNPACKED]
                                                        [--reuse PACK_DIR] [--dist dist] [--strict-consistency]
     uv run python -m sdvet.release validate dist/EestiKeel-0.1.0-alpha.1.zip [--version 0.1.0-alpha.1]
 
@@ -28,7 +28,7 @@ import shutil
 import zipfile
 from pathlib import Path, PurePosixPath
 
-from sdvet import build
+from sdvet import build, paths
 from sdvet.textmode import ESTONIAN_ONLY, FALLBACK, FULL
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -249,17 +249,19 @@ def validate_zip(data: bytes, version: str | None = None) -> list[str]:
 # --- build ---------------------------------------------------------------------------------------------------
 
 
-def fresh_pack(out: Path, db: Path, content: Path, groups=GROUPS, glyphs: Path = build.GLYPHS,
+def fresh_pack(out: Path, db: Path, content: Path | None, groups=GROUPS, glyphs: Path = build.GLYPHS,
                require_glyphs: bool = False) -> None:
     from sdvet.db import Store
 
+    if content is None:
+        raise ReleaseError(paths.not_found_message())
     if not content.is_dir():
         raise ReleaseError(f"{content}: unpacked game text not found (a release can only be built where it is)")
     store = Store(db)
     bundle = build.glyph_bundle(glyphs, require_glyphs)
     edits, skipped, _ = build.collect(store, content, set(groups), full_mode=bundle is not None)
     build.write_pack(out, edits, glyphs=bundle)
-    errors, counts = build.validate(out, content, build.DEFAULT_IMAGES if build.DEFAULT_IMAGES.is_dir() else None)
+    errors, counts = build.validate(out, content, content if paths.has_images(content) else None)
     if errors:
         raise ReleaseError("pack validation failed:\n  " + "\n  ".join(errors[:20]))
     print(f"built {sum(counts.values())} entries in {len(counts)} assets; skipped {dict(skipped)}")
@@ -289,11 +291,11 @@ def sha256(path: Path) -> str:
 def progress_table(db: Path, fonts: Path | None = None) -> str:
     """The README progress table from tools/progress.py, without the README markers and with repo links made
     absolute (the notes are shown on the Releases page). ``fonts``: unpacked game content with the game fonts
-    (default: tools/progress.py's)."""
+    (default: ``sdvet.paths.find_content``)."""
     spec = importlib.util.spec_from_file_location("progress", ROOT / "tools" / "progress.py")
     progress = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(progress)
-    block = progress.table(db, content=fonts or progress.DEFAULT_IMAGES)
+    block = progress.table(db, content=fonts)
     block = block.replace("](notes/", f"]({REPO_URL}/blob/main/notes/")
     return "\n".join(line for line in block.splitlines() if line not in (progress.START, progress.END))
 
@@ -367,7 +369,7 @@ def check_consistency(db: Path, strict: bool = False, groups=GROUPS) -> None:
     print(f"warning: {rep.summary()}")
 
 
-def make_release(version: str, db: Path, content: Path, dist: Path, reuse: Path | None = None,
+def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse: Path | None = None,
                  update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
                  require_glyphs: bool = False, strict_consistency: bool = False) -> dict[str, Path]:
     check_version(version)
@@ -406,7 +408,8 @@ def main(argv: list[str] | None = None) -> None:
     b = sub.add_parser("build", help="build, zip, validate, checksum and notes")
     b.add_argument("version")
     b.add_argument("--db", type=Path, default=Path("~/sdvet/work/strings.db"))
-    b.add_argument("--content", type=Path, default=ROOT / "content")
+    b.add_argument("--content", type=Path,
+                   help=f"unpacked game content (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     b.add_argument("--dist", type=Path, default=ROOT / "dist")
     b.add_argument("--reuse", type=Path, help="use this built pack (must be newer than the DB) instead of building")
     b.add_argument("--update-key", action="append", default=[], help="SMAPI update key, e.g. GitHub:owner/repo")
@@ -420,7 +423,7 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     try:
         if a.cmd == "build":
-            out = make_release(a.version, a.db.expanduser(), a.content.expanduser(), a.dist.expanduser(),
+            out = make_release(a.version, a.db.expanduser(), paths.find_content(a.content), a.dist.expanduser(),
                                a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs,
                                strict_consistency=a.strict_consistency)
             for kind, path in out.items():

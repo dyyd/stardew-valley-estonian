@@ -45,7 +45,7 @@ def run(store: Store, predict, out: quality.SignalFile, which: str = "shipped", 
         for (rid, _, _, et), s in zip(part, scores):
             out.add(rid, et, float(s))
         out.save()
-        log(f"  {i + len(part)}/{len(todo)} ({(i + len(part)) / (time.time() - t0):.1f} rows/s)")
+        log(f"  {i + len(part)}/{len(todo)} ({quality.rate(i + len(part), time.time() - t0):.1f} rows/s)")
     return {rid: out.value(rid, et) for rid, _, _, et in rows if out.value(rid, et) is not None}
 
 

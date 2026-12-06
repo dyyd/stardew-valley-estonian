@@ -3,7 +3,7 @@ all magnified with nearest-neighbour scaling, plus a rendered preview of every a
 choose.
 
 Usage (from the repo root):
-    uv run python tools/image_review.py --content ~/sdvet/content-unpacked [--out ~/sdvet/work/export/images]
+    uv run python tools/image_review.py [--content ~/sdvet/content-unpacked] [--out ~/sdvet/work/export/images]
                                         [--name phase-a] [--scale 4] [--before DIR]
 
 Writes ``<out>/<name>.html`` and its PNGs under ``<out>/<name>/`` (outside git: they show game art). ``--before``
@@ -23,6 +23,8 @@ import image_areas
 import image_text
 import make_textures
 from PIL import Image
+
+from sdvet import paths
 
 DEFAULT_OUT = Path("~/sdvet/work/export/images").expanduser()
 PAD = 3
@@ -203,13 +205,13 @@ def write_review(content: Path, out: Path, name: str = "phase-a", scale: int = 4
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--content", type=Path, required=True)
+    ap.add_argument("--content", type=Path, help=f"unpacked game content (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--name", default="phase-a")
     ap.add_argument("--scale", type=int, default=4)
     ap.add_argument("--before", type=Path, help="copy of an earlier <out>/<name>/ folder (its .html beside it)")
     a = ap.parse_args(argv)
-    stats = write_review(a.content.expanduser(), a.out, a.name, a.scale,
+    stats = write_review(paths.game_content(a.content), a.out, a.name, a.scale,
                          a.before.expanduser() if a.before else None)
     print(f"{len(stats['done'])} areas in the pack, {len(stats['owner'])} need an owner choice, "
           f"{len(stats['changed'])} changed since --before -> {a.out / (a.name + '.html')}")
