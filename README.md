@@ -1,9 +1,11 @@
 # Stardew Valley in Estonian (Eesti keel)
 
+**English** · [Eesti keeles](README.et.md)
+
 An Estonian (`et`) language pack for **Stardew Valley 1.6** on PC (Steam), built as a
 [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) content pack for
 [SMAPI](https://smapi.io/). Most of the text is machine-assisted translation that is being
-proofread in-game, worst lines first. Expect rough spots and please report them.
+proofread by a person, worst lines first. Expect rough spots and please report them.
 
 > Status: work in progress, not released yet. UI, items, quests, dialogue, cutscenes, mail and
 > signs are translated; some text drawn into images is still English (see [Caveats](#caveats)).
@@ -15,13 +17,13 @@ proofread in-game, worst lines first. Expect rough spots and please report them.
 |---|---|---|
 | 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
 | 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Second-opinion review: Grok 4.7 | `██░░░░░░░░` 18% | n/a |
-| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | Planned | n/a |
-| 5. Naturalness score: EstLLM-8B | Planned | n/a |
+| 3. Second-opinion review: Grok 4.7 | `███░░░░░░░` 33% | n/a |
+| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
+| 5. Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
 | 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
 | 7. Proofread by a person | `░░░░░░░░░░` 2% | `░░░░░░░░░░` 0% |
 
-<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; all 316 lines proofread so far come from the owner's in-game testing, ahead of those steps. Images are listed in [notes/images.json](notes/images.json).</sub>
+<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
 
 ## Installing
@@ -121,8 +123,6 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   headings, the day-1 tutorial hints that slide in from the left, the journal's "NEW!" label,
   season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
   and signs painted into map tiles (Pierre's "High quality seeds", the sewer plate, the "dog" fence).
-  The title-screen buttons, the language button, the intro road sign and the cutscene skip button
-  are already Estonian.
 - **Credits** (a list-type asset the build can't patch yet) and the **Desert Festival** event file.
 - **Names stay English by design**: characters (Linus, Pierre), places (Pelican Town, Calico Desert)
   and stores. Titles are translated: Wizard → **Võlur**, Dwarf → **Kääbus**. Festival names are
@@ -138,6 +138,9 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   - the **sh/zh** spelling: *Artishokk* (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
   - plain punctuation: `"`, `-` and `...` (shop hours read `12:00-24:00`).
 
+  For now the translated lines themselves still use the sh/zh spelling and plain punctuation, so both
+  modes look the same until they are rewritten in real spelling
+  ([#23](https://github.com/dyyd/stardew-valley-estonian/issues/23)).
   Some words were rephrased while the fonts had no š/ž, and stay that way for now: Hot Pepper →
   *Terav pipar*, chocolate → *kakao-*, shorts → *Lühkarid*, cutlass → *Piraadimõõk*, jungle →
   *Vihmamets*, "režiim" → *viis/kasutus*, Marnie's Ranch → *Marnie karjatalu*.
@@ -177,9 +180,11 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
    the full text (š ž „ “ ” … –) with the glyphs the pack adds for Font Smasher, the sh/zh fallback
    text with the vanilla fonts (`sdvet.textmode`).
 5. **Consistency**: one Estonian form per term (`glossary_decisions.json`), checked across all rows.
-6. **Review**: lines are queued worst-first (low agreement between engines, reviewer flags, high
-   visibility). The owner's in-game corrections are stored as reviewed text and are never
-   overwritten by later machine passes.
+6. **Review**: lines are queued worst-first: hard-check problems first, then by
+   `(1 − confidence) × visibility`, where the confidence combines the quality signals (CometKiwi,
+   back-translation chrF, SLOR, the EstLLM judge, engine agreement) as within-group percentiles, with the
+   naturalness signals down-weighted on lines under four words. The owner's corrections are stored as
+   reviewed text and are never overwritten by later machine passes; the scores only reorder the queue.
 7. **Build**: a Content Patcher pack is generated from the database: `Data/AdditionalLanguages`
    registers `et`, every patch uses `"When": {"Language": "et"}`, and a few images (language button,
    title buttons, intro sign) are generated from vanilla artwork. Plain strings and event scripts are
@@ -198,6 +203,8 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   *sina*; real š/ž spelling and Estonian punctuation (the build makes the sh/zh fallback, and UI
   labels must fit their boxes in that longer spelling). See `prompts/style-et.md`.
 - Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
+- [README.et.md](README.et.md) repeats the player-facing sections (intro, progress, installing,
+  caveats, reporting problems, licence) in Estonian. Change both files together.
 
 ### Usage
 
@@ -210,8 +217,19 @@ uv run python tools/make_textures.py --content <unpacked PNGs>   # images (gener
 uv run python tools/make_glyphs.py ...                           # š ž „ “ ” … – glyphs (generated, not committed)
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
-uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table
+uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table (both READMEs)
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
+```
+
+Quality signals (issue #3), one GPU job at a time; each scorer resumes from its results file in
+`~/sdvet/work/quality/` and only rescores lines whose text changed:
+
+```
+uv run python tools/quality_backtrans.py             # backtrans_chrf: TartuNLP et→en, chrF against the English
+python tools/quality_cometkiwi.py                    # cometkiwi (env with unbabel-comet; gated HF model, `hf auth login`)
+python tools/quality_slor.py                         # slor under EstLLM-8B base (env with llama-cpp-python, CUDA)
+uv run python tools/quality_judge.py                 # judge: EstLLM-8B-Instruct via llama-server (optional)
+uv run python tools/quality_queue.py                 # confidence for the review queue + report.md (outside the repo)
 ```
 
 Each script's docstring lists its options; `data/glossary_decisions.json` is a snapshot of the
@@ -274,8 +292,8 @@ can't build it. Releases are built locally and uploaded as GitHub Release assets
 | Main translation | **Claude Opus 5.5** (Anthropic) | Picked over Sonnet 5.5 in an 80-line pilot. Translates every line in context (all source languages, the drafts, glossary, speaker, neighbouring lines) and writes the text that ships |
 | Extra vote | [TranslateGemma 12B](https://huggingface.co/google/translategemma-12b-it) (Google), Q5_K_M via llama.cpp | One draft each from English, German and Russian, like TartuNLP on the UI and item names only so far; used to measure agreement and suggest item names, never shipped directly |
 | Second-opinion review | **Grok 4.7** (xAI) | Reads Claude's output against the sources and flags wrong meanings, wrong terms and odd phrasing; flags go into the review queue |
-| Meaning check (planned, step 4) | [CometKiwi](https://huggingface.co/Unbabel/wmt22-cometkiwi-da), TartuNLP `est→eng` back-translation | Planned signals for catching reversed or dropped meaning, to order the review queue before proofreading; not run yet |
-| Naturalness score (planned, step 5) | [Llama-3.1-EstLLM-8B](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125) (TartuNLP/TalTech) | Planned "does this sound Estonian" score for ordering the review queue; tested, but needs a better prompt before it runs |
+| Meaning check (step 4) | [CometKiwi](https://huggingface.co/Unbabel/wmt22-cometkiwi-da), TartuNLP `est→eng` back-translation | Two signals for wrong, reversed or dropped meaning, run over every shipped line; they only reorder the review queue |
+| Naturalness score (step 5) | [Llama-3.1-EstLLM-8B](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-0525) base (SLOR, Q8_0) and [Instruct](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125) (few-shot 1–5 judge, Q6_K), TartuNLP/TalTech | "Does this sound Estonian" scores for every shipped line, down-weighted on lines under four words; they only reorder the review queue. Not calibrated against human ratings yet |
 | Proofreading | The owner, a native speaker | In-game corrections; these override every machine output |
 
 The pipeline code, build scripts and image generation were written with Claude Code (Claude

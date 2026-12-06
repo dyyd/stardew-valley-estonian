@@ -200,6 +200,35 @@ def test_main_replaces_only_the_progress_block(work, tmp_path, capsys, monkeypat
     assert "| **Text** (11 lines) |" in text and "\nold\n" not in text
 
 
+def test_render_in_estonian_has_the_same_table_shape():
+    en, et = table(progress.render(*counts())), table(progress.render(*counts(), lang="et"))
+    assert et[0] == "| Samm | **Tekst** (15 800 rida) | **Pildid tekstiga** (15) |"
+    assert len(et) == len(en) and all(r.count("|") == 4 for r in et)
+    assert et[5].endswith("| Plaanis | – |") and et[3].endswith("95% | `██████████` 100% |")
+    block = progress.render(*counts(), lang="et")
+    assert "kõik 400 seni üle loetud rida pärinevad omaniku mängusisesest testimisest" in block
+    t, i, s = counts(owner_proofread=1234)
+    t["proofread"] = 1300
+    assert "1 300 seni üle loetud reast 1 234 pärinevad" in progress.render(t, i, s, lang="et")
+    assert "Plaanis" not in progress.render(*counts(meaning=1, naturalness=1), lang="et")
+
+
+def test_main_updates_the_estonian_readme_when_it_exists(work, tmp_path, monkeypatch):
+    monkeypatch.setattr(progress, "load_fonts", lambda content: fonts())
+    images = tmp_path / "images.json"
+    images.write_text(json.dumps({"images": [{"status": "done"}]}), encoding="utf-8")
+    readme, readme_et = tmp_path / "README.md", tmp_path / "README.et.md"
+    args = ["--db", str(work / "strings.db"), "--readme", str(readme), "--images", str(images)]
+    readme.write_text(f"{progress.START}\nold\n{progress.END}\n", encoding="utf-8")
+    progress.main(args)
+    assert not readme_et.exists()
+    readme_et.write_text(f"# et\n{progress.START}\nvana\n{progress.END}\nlõpp\n", encoding="utf-8")
+    progress.main(args)
+    text = readme_et.read_text(encoding="utf-8")
+    assert "| **Tekst** (11 rida) |" in text and "vana" not in text and text.endswith("lõpp\n")
+    assert "| **Text** (11 lines) |" in readme.read_text(encoding="utf-8")
+
+
 def test_release_notes_show_the_same_step_table(work, tmp_path):
     Image = pytest.importorskip("PIL.Image")
     from sdvet import release

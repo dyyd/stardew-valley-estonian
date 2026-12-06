@@ -161,7 +161,8 @@ def test_import_grok_review_auto_apply_skips_person_rows(store):
     igr = load("import_grok_review")
     a, c = rid(store, "A"), rid(store, "C")
     store.add_review(a, "edit", "Õunake", reviewer="owner-review")
-    recs = [{"id": i, "file": "ui/0001.review.json", "status": "stored", "check": []} for i in (a, c)]
+    recs = [{"id": i, "file": "ui/0001.review.json", "status": "stored", "check": [], "seen": choose(store, i)[0]}
+            for i in (a, c)]
     guard = corrections.PersonGuard(store)
     log = igr.auto_apply(store, recs, {a: [("Õunake", "Õun")], c: [("Ploom", "Ploomike")]}, protected=set(),
                          guard=guard)
