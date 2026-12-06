@@ -164,9 +164,14 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
    visibility). The owner's in-game corrections are stored as reviewed text and are never
    overwritten by later machine passes.
 7. **Build**: a Content Patcher pack is generated from the database: `Data/AdditionalLanguages`
-   registers `et`, every patch uses `"When": {"Language": "et"}`, records are rebuilt field by field
-   so non-text fields stay byte-identical, and a few images (language button, title buttons, intro
-   sign) are generated from vanilla artwork.
+   registers `et`, every patch uses `"When": {"Language": "et"}`, and a few images (language button,
+   title buttons, intro sign) are generated from vanilla artwork. Plain strings and event scripts are
+   replaced as whole entries (Content Patcher can't edit one quoted segment of a script). Records made
+   of separated fields (hats, quests, monsters, gift tastes, bundles, boots, the cooking channel, and
+   the `^`-separated achievements) are shipped as Content Patcher `Fields` edits that set only the
+   translated text fields. The pack doesn't ship vanilla numbers, item IDs or flags again, and other
+   mods' edits to those fields are kept. The validator checks that each `Fields` index exists and is
+   a text field.
 
 ### Ground rules
 

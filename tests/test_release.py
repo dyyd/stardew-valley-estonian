@@ -168,3 +168,12 @@ def test_release_from_a_reused_build_writes_zip_checksum_and_notes(tmp_path, mon
     with pytest.raises(release.ReleaseError, match="licence"):
         release.make_release("0.1.0", db, tmp_path / "content", tmp_path / "dist", reuse=pack,
                              licence=tmp_path / "missing.md")
+
+
+def test_leftover_placeholder_in_fields_edit(tmp_path):
+    pack = make_pack(tmp_path / "p")
+    (pack / "assets" / "data" / "Strings_UI.json").write_text(json.dumps({"Changes": [
+        {"Action": "EditData", "Target": "Strings/UI", "When": {"Language": "et"},
+         "Fields": {"Hat": {"1": 'Müts <x id="1"/>'}}}]}))
+    errors = release.validate_zip(zipped(pack, tmp_path))
+    assert errors == ["Strings/UI/Hat field 1: leftover placeholder"]
