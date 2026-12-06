@@ -1,9 +1,10 @@
-"""Consistency check over the shipped text (issue #31): glossary terms, identical lines, leftover English names.
+"""Consistency check over the shipped text (issue #31): glossary terms, identical lines, leftover English names,
+words that read as rude ones in the game fonts.
 
     uv run python -m sdvet.consistency [--db ~/sdvet/work/strings.db] [--groups ui,items,...]
                                        [--decisions data/glossary_decisions.json] [--out ~/sdvet/work] [--strict]
 
-Three checks, over the text the pack ships (``sdvet.build.shipped_rows``, every group by default):
+Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every group by default):
 
 1. **glossary**: for every entry of ``data/glossary_decisions.json``, a shipped row whose English contains the term
    (word boundary, case-insensitive, longest term first, optional plural -s/-es) must contain the decided Estonian
@@ -16,6 +17,10 @@ Three checks, over the text the pack ships (``sdvet.build.shipped_rows``, every 
 3. **english**: such a row lacks the decided Estonian and still has the English name (an entry whose ``et``
    differs from its ``en``; an Estonian case ending may follow), e.g. "Pelican Town" after it became Pelikanilinn.
    Only rows whose English has the term: an English name can be an Estonian word too (Loom, loomad).
+4. **confusable** (issue #45): a word that can be misread as one of ``data/confusable_words.txt`` because the font the
+   line is probably drawn in has look-alike letters (``sdvet.confusables``: "Koka" reads as "kaka" in SpriteText).
+   Nothing is changed automatically; the owner decides, and a word accepted in the list (``!kokk``) counts as
+   explained. Skipped when the word list or ``data/confusable_pairs.json`` is missing.
 
 A finding of an entry that has a ``residual`` note (a known, explained exception) is counted as explained and not
 as a problem. ``sdvet.build`` prints the summary as a warning, ``sdvet.release build --strict-consistency`` fails on
@@ -41,7 +46,7 @@ ROOT = Path(__file__).resolve().parents[2]
 DECISIONS = ROOT / "data" / "glossary_decisions.json"
 WORK = Path("~/sdvet/work").expanduser()
 ALL_GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
-KINDS = ("glossary", "rejected", "identical", "english")
+KINDS = ("glossary", "rejected", "identical", "english", "confusable")
 PH = re.compile(r'<x id="\d+"/>')
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 
@@ -201,6 +206,8 @@ def message(f: Finding) -> str:
         return f"{f.term!r} uses rejected {f.note!r}, decided {f.expected!r}"
     if f.kind == "english":
         return f"English {f.note!r} left in (decided {f.expected!r})"
+    if f.kind == "confusable":
+        return f"{f.term!r} can be misread as {f.expected!r} ({f.note})"
     return f"{len(f.ids)} copies of the same English line, Estonian differs: {f.expected}"
 
 
@@ -228,9 +235,10 @@ def _name_regex(names: list[str]) -> re.Pattern | None:
                       + r")(?:['’-]?[a-zäöüõšž]{1,3})?(?![^\W\d_])")
 
 
-def check(rows, decisions: list[dict]) -> Report:
-    """Run the three checks over ``(row, text)`` pairs (row: a mapping with id, asset, key, en; text: the shipped
-    Estonian), as ``sdvet.build.shipped_rows`` yields them."""
+def check(rows, decisions: list[dict], confusable=None) -> Report:
+    """Run the checks over ``(row, text)`` pairs (row: a mapping with id, asset, key, en; text: the shipped
+    Estonian), as ``sdvet.build.shipped_rows`` yields them. ``confusable``: a ``sdvet.confusables.Checker`` for the
+    look-alike check (skipped when None)."""
     rep = Report()
     for r, text in rows:
         rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text}
@@ -284,6 +292,19 @@ def check(rows, decisions: list[dict]) -> Report:
             d = dec.get(norm(en).lower())
             shown = " | ".join(f"{unmasked(v)!r} ×{n}" for v, n in variants.most_common())
             rep.findings.append(Finding("identical", en, shown, sorted(ids), "", d.get("residual") if d else None))
+
+    # 4. words that read as rude ones in the line's font
+    if confusable is not None:
+        hits: dict[tuple, list[int]] = defaultdict(list)
+        for i, r in rep.rows.items():
+            for h in confusable.line(i, r["asset"], r["key"], r["et"]):
+                m = h.misreading
+                swaps = ", ".join(f"{a}→{b}" for a, b in m.swaps)
+                hits[m.word, m.reads_as, f"{h.location}: {swaps} in {'/'.join(h.fonts)}"].append(i)
+        for (word, reads_as, note), ids in hits.items():
+            accepted = word.lower() in confusable.words.accepted
+            rep.findings.append(Finding("confusable", word, reads_as, sorted(ids), note,
+                                        "accepted in data/confusable_words.txt" if accepted else None))
     return rep
 
 
@@ -291,10 +312,16 @@ def unmasked(v: str) -> str:
     return PH.sub("·", v)
 
 
-def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None) -> Report:
+def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None, confusable=True) -> Report:
+    """``confusable``: True loads the look-alike check from ``data/`` (``sdvet.confusables.Checker.load``), False
+    skips it, or a ``Checker``."""
     from sdvet.build import shipped_rows  # build imports this module lazily too
+    from sdvet.confusables import Checker
 
-    return check(shipped_rows(store, set(groups)), load_decisions() if decisions is None else decisions)
+    if confusable is True:
+        confusable = Checker.load()
+    return check(shipped_rows(store, set(groups)), load_decisions() if decisions is None else decisions,
+                 confusable or None)
 
 
 def main(argv: list[str] | None = None) -> None:

@@ -1,0 +1,36 @@
+# Embarrassing, rude and toilet words that a shipped word must not be misreadable as (issue #45).
+# Checked by `python -m sdvet.confusables check` and the "confusable" kind of `python -m sdvet.consistency`.
+#
+# One or more words per line, lower case, base form first and then common inflected forms.
+# A shipped word that is itself on this list is not reported (it was written on purpose).
+# A word with a trailing hyphen (kaka-) also matches the start of a compound ("kakahunnik").
+# Words common in ordinary text (kust, kurat, ...) are left out on purpose: add them only if they cause trouble.
+
+# poop
+kaka- kakat kakas kakast kakaga kakad kakadest kakane kakased
+kakk kaki kakki kakid
+kakama kakan kakab kakas kakasin kakanud kakajunn
+junn junni junne junnid junnide
+pask pasa- paska pasas pasast pasaga pasale pasad pasane pasased
+sitt sita- sitta sitas sitast sitaga sitad sitane sitased sitapea situ situb situma sittuda sittus
+
+# pee
+piss pissi- pissil pissile pissis pissima pissib pissin pissis pissinud
+kusi kuse kusel kuses kusest kusega kusema kuseb kusen kusenud kusine
+
+# fart
+peer peeru peerud peeretama peeretab peeretas peeretus
+
+# bottom
+perse- persse perses persest persega perset persed pepu pepud pepusse
+
+# rude
+munn munni munne munnid
+tuss tussu tussi tussid
+türa türad türaga
+vitt vitu vittu
+lits litsi litsid
+nuss nussima nussib
+
+# Accepted shipped words: "!word" means the owner has seen how the word can be misread and keeps it.
+# Its findings are then counted as explained by the consistency check.

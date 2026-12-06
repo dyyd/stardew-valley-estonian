@@ -1724,5 +1724,21 @@
       "Lummus"
     ],
     "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
+  },
+  {
+    "en": "Chef's",
+    "et": "Köögimeistri",
+    "rejected": [
+      "Koka"
+    ],
+    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Kokk stays for a cook elsewhere (Chef: = Kokk:, Chef Hat = Kokamüts)."
+  },
+  {
+    "en": "Home Cook's",
+    "et": "Koduköögi",
+    "rejected": [
+      "Kodukoka"
+    ],
+    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Kokk stays for a cook elsewhere (Chef: = Kokk:, Chef Hat = Kokamüts)."
   }
 ]
