@@ -27,8 +27,8 @@ A listed row is skipped (and reported by reason, see ``SKIP_REASONS``) when:
 - ``changed``: the shipped text differs (beyond whitespace) from the text the reviewer saw: the row was edited after
   the review (many flags were fixed at import), so the suggestion may undo that edit;
 - ``checks``: the suggestion or the edited text fails a hard check: placeholders exactly once, no case ending glued to
-  a runtime insert, characters the fonts can draw, and the fallback spelling the pack ships (sh/zh for š/ž, plain
-  ASCII punctuation: no ``FALLBACK_FORBIDDEN`` character that the English line lacks);
+  a runtime insert, characters the fonts can draw, and no ``FALLBACK_FORBIDDEN`` character that the English line
+  lacks beyond the full-mode set (š ž Š Ž „ “ ” … –, issue #23: the build derives the sh/zh / ASCII fallback);
 - ``glossary``: the edit brings in a spelling a glossary decision rejected, or drops the approved term
   (``data/glossary_decisions.json``).
 
@@ -53,6 +53,7 @@ from sdvet.build import choose
 from sdvet.db import Store
 from sdvet.mask import mask, unmask
 from sdvet.review.api import FALLBACK_FORBIDDEN, Review
+from sdvet.textmode import allowed_chars
 
 ENGINE = "grok-review"
 REVIEWER = "grok-review-auto"
@@ -128,11 +129,13 @@ def changed_since_review(current: str, seen: str | None) -> bool:
 
 
 def hard_errors(checker: Review, en: str, text: str) -> list[str]:
-    """The review tool's blocking checks plus the fallback spelling the pack still ships (no š/ž, ASCII punctuation)."""
+    """The review tool's blocking checks plus no character outside what the pack ships: the full-mode characters
+    (š ž „ “ ” … –) are fine since issue #23, the build derives their fallback; others (em dash, ’, no-break space)
+    are not."""
     errors = list(checker.problems(en, text)[0])
-    bad = sorted({c for c in text if c in FALLBACK_FORBIDDEN and c not in en})
+    bad = sorted({c for c in text if c in FALLBACK_FORBIDDEN - allowed_chars(True) and c not in en})
     if bad:
-        errors.append("not in the fallback spelling: " + " ".join(repr(c) for c in bad))
+        errors.append("not in the shipped character set: " + " ".join(repr(c) for c in bad))
     return errors
 
 

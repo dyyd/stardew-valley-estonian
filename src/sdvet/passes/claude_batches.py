@@ -232,7 +232,7 @@ rows (and `prev`) show what the line belongs to (a menu, an item list, a dialogu
 | `drafts` | machine drafts (TartuNLP, TranslateGemma, from en/de/ru), placeholders aligned to `en`. They are rough hints, often wrong or stiff; fix, merge or ignore them |
 | `glossary` | game terms that occur in the line, with Estonian candidates (`et_final` = approved, use it as is). Pick one candidate and use it consistently |
 | `prev` | key of the preceding row of the same asset (`null` for the first) |
-| `speaker`, `max_len` | only when known; keep the text within `max_len` characters |
+| `speaker`, `max_len` | only when known; keep the text within `max_len` characters, counted on the sh/zh fallback spelling (see below) |
 
 ### Placeholders
 
@@ -257,6 +257,10 @@ rows (and `prev`) show what the line belongs to (a menu, an item list, a dialogu
 * `et`: the Estonian line with the `<x id="N"/>` placeholders, informal **sina** register (sa, sul, sind),
   never formal teie/te. Character, place and festival names stay English. Natural, short, spoken
   Estonian in the tone of the original, not word-for-word.
+* Real Estonian spelling and punctuation: š ž Š Ž are allowed and preferred (artišokk, šokolaad), never the
+  sh/zh workaround and never a rephrasing to avoid them; quotes „nii“, the dash – with spaces, the ellipsis … .
+  The pack builds a fallback for players without Font Smasher (š→sh, ž→zh, „“→", …→..., –→-), and `max_len`
+  is counted on that longer fallback spelling.
 * `note`: optional, one short sentence, only when you are unsure (ambiguous source, a pun, a term that
   needs a decision). Leave it out otherwise.
 * Output valid JSON only, no commentary. Write the file, then reply with one line: the file path and the row count.

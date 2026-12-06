@@ -311,7 +311,7 @@
       "Tähežetoon",
       "Tähemärk"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Tähemärk means a (text) character, so tähemünt; partitive after numerals 'tähemünti'."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Tähemärk means a (text) character, so tähemünt; partitive after numerals 'tähemünti'. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Tapper",
@@ -641,7 +641,7 @@
     "en": "Orange",
     "et": "Apelsin",
     "rejected": [],
-    "reason": "Fruit name row.",
+    "reason": "Fruit name row. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word.",
     "residual": "homonym: the colour orange is apelsinivärvi (oranž cannot be drawn: no ž in the fonts)"
   },
   {
@@ -758,7 +758,7 @@
       "Ime Coldstari rantšos",
       "Ime Coldstar Ranchis"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); ranch -> talu like the temporary 'Marnie talu' (owner may pick another word for ranch)."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); ranch -> talu like the temporary 'Marnie talu' (owner may pick another word for ranch). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "The Zuzu City Express",
@@ -812,7 +812,7 @@
       "Marnie rantšo",
       "Marnie talu"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #3): Marnie karjatalu. The game fonts cannot draw š/ž, so 'rantšo' is out; the temporary 'Marnie talu' (notes #2) is replaced. Map label, 'near Marnie's ranch' (karjatalu lähedal), quest Robin's Lost Axe (karjatalust lõuna pool). 'Coldstar Ranch' (film) stays 'Coldstari talu'; Rancher stays 'Karjakasvataja'."
+    "reason": "Owner rule 2026-12-06 (in-game notes #3): Marnie karjatalu. The game fonts cannot draw š/ž, so 'rantšo' is out; the temporary 'Marnie talu' (notes #2) is replaced. Map label, 'near Marnie's ranch' (karjatalu lähedal), quest Robin's Lost Axe (karjatalust lõuna pool). 'Coldstar Ranch' (film) stays 'Coldstari talu'; Rancher stays 'Karjakasvataja'. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Decor",
@@ -843,7 +843,7 @@
       "Šortsid",
       "Lühikesed püksid"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); follows Lucky Purple Shorts = Õnnetoovad lillad lühkarid.",
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); follows Lucky Purple Shorts = Õnnetoovad lillad lühkarid. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word.",
     "residual": "furniture 'Messy Shorts' = Räpased lühikesed püksid"
   },
   {
@@ -852,7 +852,7 @@
     "rejected": [
       "Džungel"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Jungle Torch/Decal/Tank/Hut -> Vihmametsa tõrvik/kleebis/akvaarium/onn."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Jungle Torch/Decal/Tank/Hut -> Vihmametsa tõrvik/kleebis/akvaarium/onn. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Chocolate Cake",
@@ -860,7 +860,7 @@
     "rejected": [
       "Šokolaadikook"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); chocolate -> kakao- everywhere (Kakaopopkorn, kakaoküpsis, kakaoglasuur)."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); chocolate -> kakao- everywhere (Kakaopopkorn, kakaoküpsis, kakaoglasuur). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Genie",
@@ -868,32 +868,32 @@
     "rejected": [
       "Džinn"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Genie Shoes/Pants -> Lambivaimukingad/-püksid."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Genie Shoes/Pants -> Lambivaimukingad/-püksid. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Artichoke",
-    "et": "Artishokk",
+    "et": "Artišokk",
     "rejected": [
-      "Artišokk"
+      "Artishokk"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); no Estonian substitute, uses the standard sh fallback. Owner to confirm."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2), real spelling since #23: Artišokk / Artišokiseemned / Artišokidipp. The sh spelling was the font workaround; the build still ships it to players without Font Smasher."
   },
   {
     "en": "Eggplant",
-    "et": "Baklazhaan",
+    "et": "Baklažaan",
     "rejected": [
-      "Baklažaan"
+      "Baklazhaan"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); no Estonian substitute, uses the standard zh fallback. Owner to confirm."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2), real spelling since #23: Baklažaan / Baklažaaniseemned / Baklažaan parmesaniga. The zh spelling was the font workaround; the build still ships it to players without Font Smasher."
   },
   {
     "en": "Anchovy",
-    "et": "Anshoovis",
+    "et": "Anšoovis",
     "rejected": [
       "Sardell",
-      "Anšoovis"
+      "Anshoovis"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #4): Anshoovis. Estonians read 'sardell' as 'sausage'; the real word is anšoovis, written with the 'sh' fallback because the game fonts cannot draw š (same as Artishokk / Baklazhaan). Inflection: anshoovis / anshoovise / anshoovist / anshoovised. Sardine stays 'Sardiin'."
+    "reason": "Owner rule 2026-12-06 (in-game notes #4), real spelling since #23: Anšoovis. Estonians read 'sardell' as 'sausage'. Inflection: anšoovis / anšoovise / anšoovist / anšoovised. Sardine stays 'Sardiin'. The sh spelling was the font workaround; the build still ships it to players without Font Smasher."
   },
   {
     "en": "Hot Pepper",
@@ -901,7 +901,7 @@
     "rejected": [
       "Tšillipipar"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Mountain Chili -> Terav mägihautis."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Mountain Chili -> Terav mägihautis. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Cutlass",
@@ -909,7 +909,7 @@
     "rejected": [
       "Abordaažimõõk"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Steel Falchion -> Teraskõvermõõk."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Steel Falchion -> Teraskõvermõõk. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Blue Jazz",
@@ -917,7 +917,7 @@
     "rejected": [
       "Sinine džäss"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); 'jazz' is a common Estonian spelling. Jazz Seeds -> Jazziseemned."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); 'jazz' is a common Estonian spelling. Jazz Seeds -> Jazziseemned. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Sashimi",
@@ -925,7 +925,7 @@
     "rejected": [
       "Sašimi"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); the original romanisation."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); the original romanisation. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Frost Jelly",
@@ -933,7 +933,7 @@
     "rejected": [
       "Härmaželee"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); jelly monsters are slimes (limukas)."
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); jelly monsters are slimes (limukas). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Egg Festival",
@@ -1158,7 +1158,7 @@
     "rejected": [
       "Varjušamaan"
     ],
-    "reason": "Monster name row; 'šamaan' needs š, which the fonts lack."
+    "reason": "Monster name row; 'šamaan' needs š, which the fonts lack. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
   },
   {
     "en": "Walleye",

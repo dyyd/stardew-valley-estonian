@@ -133,8 +133,8 @@ def test_glossary_decisions_are_not_undone(setup):
 
 @pytest.mark.parametrize("new, why", [
     ("Su müts näeb hea välja, @ile.", "glued"),
-    ("Su müts näeb šikk välja, @.", "fallback"),
-    ("Su müts näeb hea välja, @…", "fallback"),
+    ("Su müts näeb hea välja — @.", "charset"),
+    ("Su müts näeb hea välja, @’", "charset"),
     ("Su müts näeb hea välja, @ ja @.", "appears more"),
 ])
 def test_edits_that_fail_the_hard_checks_are_not_applied(setup, new, why):
@@ -145,16 +145,18 @@ def test_edits_that_fail_the_hard_checks_are_not_applied(setup, new, why):
     assert igr.auto_apply(store, recs, auto, protected=set(), skipped=skipped) == []
     assert [r for r, _ in skipped["checks"]] == [1]
     detail = skipped["checks"][0][1]
-    assert (why == "glued" and "glued" in detail) or (why == "fallback" and "fallback spelling" in detail) or \
+    assert (why == "glued" and "glued" in detail) or (why == "charset" and "character set" in detail) or \
         (why == "appears more" and "more" in detail)
 
 
-def test_hard_errors_allow_characters_the_english_line_has():
+def test_hard_errors_allow_characters_the_english_line_has_and_the_full_mode_set():
     class Checker:
         def problems(self, en, text):
             return [], []
-    assert igr.hard_errors(Checker(), "Wait… what?", "Oota… mis?") == []
-    assert igr.hard_errors(Checker(), "Wait... what?", "Oota… mis?")
+    assert igr.hard_errors(Checker(), "Wait — what?", "Oota — mis?") == []
+    assert igr.hard_errors(Checker(), "Wait - what?", "Oota — mis?")
+    # š ž „ “ … – ship in the full mode, the build makes the fallback (issue #23)
+    assert igr.hard_errors(Checker(), "Wait... a 'chic' hat?", "Oota… „šikk“ müts – žest?") == []
 
 
 def test_auto_data_may_not_list_protected_register_rows(tmp_path):
