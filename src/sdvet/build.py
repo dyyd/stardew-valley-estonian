@@ -6,8 +6,11 @@ Per row the shipped text is the reviewed ``final_text`` if any (a person's newes
 review, and flags, a person's too, never stop a row from shipping; ``Store.decision``), else the ``claude-opus-5-5``
 candidate when it has no problems (or only ``untranslated``); otherwise the row is skipped and the game falls back to
 English.
-Typographic punctuation (dashes, curly quotes, ellipsis, no-break spaces) is replaced with ASCII (``normalise``)
-because the game fonts cannot draw all of it.
+Two text modes (``sdvet.textmode``, issue #1): the **full** text keeps š ž Š Ž „ “ ” … –, which only Font Smasher
+(``ichortower.FontSmasher``) plus the pack's glyph bundle can draw; the **fallback** text spells them sh/zh and plain
+ASCII for the vanilla fonts. Per asset the pack ships one common patch for the entries that read the same in both
+modes, and two conditional patches with only the differing entries (full: ``HasMod`` Font Smasher; fallback:
+``HasMod |contains=`` Font Smasher is false), for plain entries, ``Fields`` edits and event scripts alike.
 Rows are reassembled per asset key against the ORIGINAL English asset in CONTENT_DIR:
 
 - plain keys replace a string value (never an object/list value);
@@ -21,6 +24,14 @@ event scripts stay whole-entry ``Entries``: CP can't edit one quoted segment of 
 
 The pack registers the ``et`` custom language (Data/AdditionalLanguages) and edits the BASE assets with
 ``"When": {"Language": "et"}``; one included data file per asset under ``assets/data/``.
+
+Glyphs: ``pack_assets/glyphs/`` (``--glyphs``; made by ``tools/make_glyphs.py``, never committed) holds PNGs plus
+``glyphs.json``, a list of Content Patcher patches: a ``Load`` of each glyph texture as ``{{ModId}}/Glyphs/<name>``
+and ``EditData`` with ``TargetField: ["Glyphs"]`` on ``ichortower.FontSmasher/BoldFont|SpriteFont1|SmallFont|
+TinyFont`` (vanilla ``LooseSprites/font_bold`` is never replaced), with ``FromFile`` paths relative to the bundle. The build
+copies the referenced files to ``assets/glyphs/``, rewrites ``FromFile`` and gates every glyph patch on Language et
+plus ``HasMod`` Font Smasher. Without the bundle the build warns and ships the fallback text only (no ``HasMod``
+patches), unless ``--require-glyphs`` makes that an error.
 
 Textures: ``pack_assets/textures.json`` (written by ``tools/make_textures.py``) lists the static images that
 are copied to ``assets/``: the "EESTI" language-menu button (loaded as ``Mods/sdvet.EestiKeel/LanguageButton``,
@@ -36,9 +47,11 @@ import re
 import shutil
 import struct
 from collections import Counter, defaultdict
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 
 from sdvet.db import Store
+from sdvet.textmode import (FALLBACK, FALLBACK_FORBIDDEN, FULL, allowed_chars, fallback,  # noqa: F401 (re-exported)
+                            normalise)
 from sdvet.extract import RECORD_SEP, TEXT_COMMANDS, _new_stats, asset_rows, group_of, script_segments
 
 ENGINE = "claude-opus-5-5"
@@ -49,6 +62,18 @@ SMAPI_VERSION = "4.5.2"
 CP_FORMAT = "2.9.0"
 PACK_ASSETS = Path(__file__).parent / "pack_assets"
 BUTTON_ASSET = f"Mods/{UNIQUE_ID}/LanguageButton"
+GLYPHS = PACK_ASSETS / "glyphs"  # default glyph bundle (tools/make_glyphs.py)
+GLYPHS_FILE = "glyphs.json"
+GLYPH_DIR = "assets/glyphs"  # where the bundle lands in the pack
+FONT_SMASHER = "ichortower.FontSmasher"
+COMMON = "common"
+# The When of each kind of patch: common text, full-mode text and glyphs, fallback text.
+WHEN = {
+    COMMON: {"Language": LANG},
+    FULL: {"Language": LANG, "HasMod": FONT_SMASHER},
+    FALLBACK: {"Language": LANG, f"HasMod |contains={FONT_SMASHER}": False},
+}
+GLYPH_ACTIONS = {"Load", "EditData", "EditImage"}
 DEFAULT_IMAGES = Path("/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked")  # unpacked game content with PNGs
 
 _KEY_SUFFIX = re.compile(r"^(.*)#([fq])(\d+)$")
@@ -76,28 +101,6 @@ def choose(store: Store, string_id: int) -> tuple[str | None, str]:
     if set(c["problems"]) - OK_PROBLEMS:
         return None, "candidate has problems"
     return c["text"], "candidate"
-
-
-# Typographic punctuation the game fonts cannot draw (or draw only in some fonts): the SpriteFonts lack the en
-# dash and SpriteText lacks the curly double quotes and the ellipsis (see tools/font_audit.py). Applied to every
-# shipped text; the DB texts are fixed too (tools/apply_owner_notes_2.py), this is the safety net.
-NORMALISE = {
-    "–": "-", "—": "-", "‒": "-", "−": "-",  # en/em/figure dash, minus
-    "„": '"', "“": '"', "”": '"', "«": '"', "»": '"',  # „ “ ” « »
-    "’": "'", "‘": "'", "‚": "'",  # ’ ‘ ‚
-    "…": "...",
-    " ": " ", " ": " ", " ": " ", " ": " ",  # no-break / thin spaces
-}
-_NORMALISE_TABLE = str.maketrans(NORMALISE)
-
-
-def normalise(text: str, key: str = "") -> str:
-    """Replace typographic punctuation with plain ASCII. In an event-script segment (``#q`` key) a straight double
-    quote would end the quoted text, so curly and unescaped straight double quotes become single quotes there
-    (the English scripts quote with ' too; an escaped \\" is kept)."""
-    if _KEY_SUFFIX.match(key) and _KEY_SUFFIX.match(key).group(2) == "q":
-        text = re.sub(r'[„“”«»]|(?<!\\)"', "'", text)
-    return text.translate(_NORMALISE_TABLE)
 
 
 _NAME_DESC = re.compile(r"^([^_]*[a-z][^_]* [^_]*)_")  # "<Some> Farm_<description>"
@@ -292,24 +295,52 @@ def cp_field_sep(asset: str) -> str:
 
 
 def patch_edits(asset: str, original: dict, rows: list[tuple[str, str]], skipped: Counter) -> dict:
-    """The EditData edits for one asset: ``{"Entries": {key: value}, "Fields": {key: {"<index>": text}}}`` (empty
-    parts left out). Records become Fields edits of only the fields that differ from the English; plain strings and
-    event scripts are whole Entries. A record falls back to a whole entry when Fields can't express it exactly:
-    the extractor's separator differs from CP's for the asset, or another Fields key differs from it only by case
-    (CP groups Fields by entry key ignoring case)."""
-    whole = assemble(asset, original, rows, skipped)
-    records = {split_key(k)[0] for k, _ in rows if split_key(k)[1] == "f"} & set(whole)
+    """The EditData edits for one asset with one text per row: ``{"Entries": {key: value}, "Fields": {key:
+    {"<index>": text}}}`` (empty parts left out). See ``mode_edits``."""
+    return mode_edits(asset, original, [(k, t, t) for k, t in rows], skipped).get(COMMON, {})
+
+
+def mode_edits(asset: str, original: dict, rows: list[tuple[str, str, str]], skipped: Counter) -> dict:
+    """The EditData edits for one asset, rows being (db key, full text, fallback text): ``{"common": parts,
+    "full": parts, "fallback": parts}`` with parts as in ``patch_edits`` and empty ones left out.
+
+    An entry (or a record field) that reads the same in both modes goes to ``common``; one that differs goes to both
+    ``full`` and ``fallback``, so the two mode patches always hold the same keys and field indexes. A side that
+    doesn't change the English is filled in with the English, so a mode never silently lacks a key.
+
+    Records become Fields edits of only the fields that differ from the English; plain strings and event scripts are
+    whole Entries. A record falls back to a whole entry when Fields can't express it exactly: the extractor's
+    separator differs from CP's for the asset, or another Fields key differs from it only by case (CP groups Fields
+    by entry key ignoring case). The choice is made once for both modes."""
+    full = assemble(asset, original, [(k, f) for k, f, _ in rows], skipped)
+    fb = assemble(asset, original, [(k, b) for k, _, b in rows], Counter())  # same rows: skips counted once
+    keys = list(full) + [k for k in fb if k not in full]
+    full = {k: full.get(k, original[k]) for k in keys}
+    fb = {k: fb.get(k, original[k]) for k in keys}
+    records = {split_key(k)[0] for k, *_ in rows if split_key(k)[1] == "f"} & set(keys)
     sep = RECORD_SEP.get(asset, "/")
     if sep != cp_field_sep(asset):
         records = set()
     folded = Counter(k.lower() for k in records)
     records = {k for k in records if folded[k.lower()] == 1}
-    entries = {k: v for k, v in whole.items() if k not in records}
-    fields = {}
+    out = {m: {"Entries": {}, "Fields": {}} for m in (COMMON, FULL, FALLBACK)}
+    for k in keys:
+        if k in records:
+            continue
+        if full[k] == fb[k]:
+            out[COMMON]["Entries"][k] = full[k]
+        else:
+            out[FULL]["Entries"][k], out[FALLBACK]["Entries"][k] = full[k], fb[k]
     for k in sorted(records):
-        old, new = original[k].split(sep), whole[k].split(sep)
-        fields[k] = {str(i): n for i, (o, n) in enumerate(zip(old, new)) if o != n}
-    return {part: v for part, v in (("Entries", entries), ("Fields", fields)) if v}
+        for i, (o, a, b) in enumerate(zip(original[k].split(sep), full[k].split(sep), fb[k].split(sep))):
+            if a == b:
+                if a != o:
+                    out[COMMON]["Fields"].setdefault(k, {})[str(i)] = a
+            else:
+                out[FULL]["Fields"].setdefault(k, {})[str(i)] = a
+                out[FALLBACK]["Fields"].setdefault(k, {})[str(i)] = b
+    out = {m: {part: v for part, v in parts.items() if v} for m, parts in out.items()}
+    return {m: parts for m, parts in out.items() if parts}
 
 
 # --- pack ------------------------------------------------------------------------
@@ -325,6 +356,8 @@ def manifest() -> dict:
         "MinimumApiVersion": SMAPI_VERSION,
         "UpdateKeys": [],
         "ContentPackFor": {"UniqueID": "Pathoschild.ContentPatcher"},
+        # optional: SMAPI loads it first when installed; without it the pack ships the fallback spelling
+        "Dependencies": [{"UniqueID": FONT_SMASHER, "IsRequired": False}],
     }
 
 
@@ -334,6 +367,48 @@ def load_textures(assets: Path = PACK_ASSETS) -> list[dict]:
     if not path.exists():
         raise BuildError(f"{path} missing: run tools/make_textures.py")
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def load_glyphs(bundle: Path) -> list[dict] | None:
+    """The patches of a glyph bundle (``<bundle>/glyphs.json``, see the module docstring), or None when there is no
+    bundle. Every ``FromFile`` must be a safe relative path to a file in the bundle."""
+    path = bundle / GLYPHS_FILE
+    if not path.exists():
+        return None
+    try:
+        patches = json.loads(path.read_text(encoding="utf-8"))
+    except ValueError as e:
+        raise BuildError(f"{path}: invalid JSON ({e})") from None
+    if not isinstance(patches, list) or not all(isinstance(p, dict) for p in patches):
+        raise BuildError(f"{path}: expected a list of Content Patcher patches")
+    for p in patches:
+        if p.get("Action") not in GLYPH_ACTIONS:
+            raise BuildError(f"{path}: glyph patch action {p.get('Action')!r} not one of {sorted(GLYPH_ACTIONS)}")
+        ref = p.get("FromFile")
+        if ref is None:
+            continue
+        rel = PurePosixPath(ref) if isinstance(ref, str) else None
+        if rel is None or rel.is_absolute() or ".." in rel.parts or "\\" in ref or not rel.parts:
+            raise BuildError(f"{path}: unsafe FromFile {ref!r}")
+        if not (bundle / rel).is_file():
+            raise BuildError(f"{path}: FromFile {ref} not in the bundle")
+    return patches
+
+
+def glyph_changes(patches: list[dict]) -> list[dict]:
+    """The bundle's patches as shipped: FromFile under ``assets/glyphs/``, gated on Language et + Font Smasher
+    (added to any condition the bundle sets itself, which must not set those two)."""
+    out = []
+    for p in patches:
+        p = dict(p)
+        if "FromFile" in p:
+            p["FromFile"] = f"{GLYPH_DIR}/{p['FromFile']}"
+        when = p.get("When") or {}
+        if not isinstance(when, dict) or set(when) & set(WHEN[FULL]):
+            raise BuildError(f"glyph patch {p.get('Target')}: its When must not set {sorted(WHEN[FULL])}")
+        p["When"] = {**when, **WHEN[FULL]}
+        out.append(p)
+    return out
 
 
 def language_entry() -> dict:
@@ -389,11 +464,12 @@ def asset_file(asset: str) -> str:
 
 
 def shipped_rows(store: Store, groups: set[str], skipped: Counter | None = None, sources: Counter | None = None):
-    """Yield (row, text) for every row of `groups` that the pack ships, with the text exactly as shipped
-    (normalised punctuation, credits fix). Skipped rows are counted in `skipped` by reason."""
+    """Yield (row, text) for every row of `groups` that the pack ships, with the full-mode text exactly as shipped
+    (``normalise``, credits fix); ``fallback(text)`` is its fallback text. Skipped rows are counted in `skipped` by
+    reason."""
     skipped = Counter() if skipped is None else skipped
     sources = Counter() if sources is None else sources
-    for r in store.db.execute("SELECT id, asset, key, en, grp FROM strings ORDER BY asset, id"):
+    for r in store.db.execute("SELECT id, asset, key, en, grp, max_len FROM strings ORDER BY asset, id"):
         grp = r["grp"] or group_of(r["asset"])
         if grp not in groups:
             continue
@@ -406,8 +482,9 @@ def shipped_rows(store: Store, groups: set[str], skipped: Counter | None = None,
 
 
 def shipped_text(store: Store, r) -> tuple[str | None, str]:
-    """The text the pack ships for one row (a mapping with id, asset, key, en) and where it came from: (text,
-    'reviewed'/'candidate'), or (None, why the row is skipped). Shared by ``shipped_rows`` and the review tool."""
+    """The full-mode text the pack ships for one row (a mapping with id, asset, key, en) and where it came from:
+    (text, 'reviewed'/'candidate'), or (None, why the row is skipped). Shared by ``shipped_rows`` and the review
+    tool. The fallback text is ``fallback(text)``."""
     text, reason = choose(store, r["id"])
     if text is None:
         return None, reason
@@ -424,12 +501,14 @@ def shipped_text(store: Store, r) -> tuple[str | None, str]:
     return text, reason
 
 
-def collect(store: Store, content: Path, groups: set[str]):
-    """Return ({asset: patch_edits(...)}, skipped Counter, sources Counter)."""
+def collect(store: Store, content: Path, groups: set[str], full_mode: bool = True):
+    """Return ({asset: mode_edits(...)}, skipped Counter, sources Counter). Without ``full_mode`` (no glyph bundle)
+    every row ships its fallback text, so there is only a common patch per asset."""
     skipped, sources = Counter(), Counter()
-    per_asset: dict[str, list[tuple[str, str]]] = defaultdict(list)
+    per_asset: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
     for r, text in shipped_rows(store, groups, skipped, sources):
-        per_asset[r["asset"]].append((r["key"], text))
+        fb = fallback(text)
+        per_asset[r["asset"]].append((r["key"], text if full_mode else fb, fb))
     edits = {}
     for asset, rows in sorted(per_asset.items()):
         path = content / f"{asset}.json"
@@ -441,26 +520,52 @@ def collect(store: Store, content: Path, groups: set[str]):
             # e.g. Strings/credits is a JSON list; CP keys list entries differently, not handled yet
             skipped[f"{asset} is a list asset (not patched)"] += len(rows)
             continue
-        patch = patch_edits(asset, original, rows, skipped)
+        patch = mode_edits(asset, original, rows, skipped)
         if patch:
             edits[asset] = patch
     return edits, skipped, sources
 
 
-def write_pack(out: Path, edits: dict[str, dict], assets: Path = PACK_ASSETS) -> None:
-    """edits: {asset: {"Entries": ..., "Fields": ...}} as made by ``patch_edits``."""
+def over_limit(store: Store, groups: set[str]) -> list[str]:
+    """Shipped rows whose fallback text (the longer one) is longer than the row's max_len."""
+    return [f"{r['asset']}:{r['key']} ({len(fallback(text))}/{r['max_len']})" for r, text in shipped_rows(store, groups)
+            if r["max_len"] and len(fallback(text)) > r["max_len"]]
+
+
+def write_pack(out: Path, edits: dict[str, dict], assets: Path = PACK_ASSETS, glyphs: Path | None = None) -> None:
+    """edits: {asset: {"common"|"full"|"fallback": {"Entries": ..., "Fields": ...}}} as made by ``mode_edits``.
+    glyphs: the glyph bundle directory; required when any edit has a full-mode part."""
     textures = load_textures(assets)
+    patches = None
+    if glyphs is not None:
+        patches = load_glyphs(glyphs)
+        if patches is None:
+            raise BuildError(f"{glyphs / GLYPHS_FILE} missing: run tools/make_glyphs.py")
+    if patches is None and any(FULL in modes for modes in edits.values()):
+        raise BuildError("full-mode text needs the glyph bundle")
     if out.exists():
         shutil.rmtree(out)
     (out / "assets" / "data").mkdir(parents=True)
     for t in textures:
         shutil.copyfile(assets / t["file"], out / "assets" / t["file"])
     changes = language_changes() + texture_changes(textures)
-    for asset, parts in edits.items():
+    if patches is not None:
+        for ref in sorted({p["FromFile"] for p in patches if "FromFile" in p}):
+            dest = out / GLYPH_DIR / ref
+            dest.parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(glyphs / ref, dest)
+        changes += glyph_changes(patches)
+    for asset, modes in edits.items():
         rel = asset_file(asset)
-        patch = {"Action": "EditData", "Target": asset, "When": {"Language": LANG}}
-        patch.update({part: parts[part] for part in ("Entries", "Fields") if parts.get(part)})
-        _dump(out / rel, {"Changes": [patch]})
+        file_changes = []
+        for mode in (COMMON, FULL, FALLBACK):  # the mode patches only hold keys the common one lacks
+            parts = modes.get(mode)
+            if not parts:
+                continue
+            patch = {"Action": "EditData", "Target": asset, "When": dict(WHEN[mode])}
+            patch.update({part: parts[part] for part in ("Entries", "Fields") if parts.get(part)})
+            file_changes.append(patch)
+        _dump(out / rel, {"Changes": file_changes})
         changes.append({"Action": "Include", "FromFile": rel})
     _dump(out / "manifest.json", manifest())
     _dump(out / "content.json", {"Format": CP_FORMAT, "Changes": changes})
@@ -486,6 +591,8 @@ def validate_images(out: Path, changes: list[dict], images: Path | None) -> list
     errors = []
     loaded = {ch["Target"] for ch in changes if ch["Action"] == "Load"}
     for ch in changes:
+        if is_glyph_patch(ch):
+            continue  # validate_glyphs
         if ch["Action"] == "EditData" and ch["Target"] == "Data/AdditionalLanguages":
             for e in ch["Entries"].values():
                 if e.get("ButtonTexture") not in loaded:
@@ -519,6 +626,95 @@ def validate_images(out: Path, changes: list[dict], images: Path | None) -> list
                 errors.append(f"{ch['FromFile']}: {size} differs from ToArea {a}")
             if a["X"] < 0 or a["Y"] < 0 or a["X"] + a["Width"] > vsize[0] or a["Y"] + a["Height"] > vsize[1]:
                 errors.append(f"{ch['FromFile']}: ToArea {a} outside vanilla {target} {vsize}")
+    return errors
+
+
+def is_glyph_patch(ch: dict) -> bool:
+    """A content.json patch gated on Language et and Font Smasher (other conditions may be added)."""
+    when = ch.get("When")
+    return ch.get("Action") != "Include" and isinstance(when, dict) and all(
+        when.get(k) == v for k, v in WHEN[FULL].items())
+
+
+def validate_glyphs(out: Path, changes: list[dict]) -> list[str]:
+    """Every glyph patch (content.json patch gated on Font Smasher) is a known action whose FromFile exists in
+    ``assets/glyphs/`` and, for an image, is a PNG."""
+    errors = []
+    for ch in changes:
+        if not is_glyph_patch(ch):
+            continue
+        what = f"glyph patch {ch.get('Action')} {ch.get('Target')}"
+        if ch.get("Action") not in GLYPH_ACTIONS:
+            errors.append(f"{what}: action not one of {sorted(GLYPH_ACTIONS)}")
+        ref = ch.get("FromFile")
+        if ref is None:
+            continue
+        if not ref.startswith(GLYPH_DIR + "/"):
+            errors.append(f"{what}: FromFile {ref} outside {GLYPH_DIR}/")
+        path = out / ref
+        if not path.is_file():
+            errors.append(f"{what}: missing {ref}")
+        elif ref.lower().endswith(".png"):
+            try:
+                png_size(path)
+            except BuildError as e:
+                errors.append(f"{what}: {e}")
+    return errors
+
+
+def mode_of(patch: dict) -> str | None:
+    """COMMON / FULL / FALLBACK from a text patch's When, or None for any other condition."""
+    return next((m for m, w in WHEN.items() if patch.get("When") == w), None)
+
+
+def special_chars(text: str, en: str) -> list[str]:
+    """Characters of a fallback-mode text the vanilla fonts lack (``FALLBACK_FORBIDDEN``), unless the English
+    has them too (the untranslated parts of a record or event script)."""
+    return sorted({c for c in text if c in FALLBACK_FORBIDDEN and c not in en})
+
+
+def validate_modes(asset: str, original: dict, by_mode: dict[str, list[dict]]) -> list[str]:
+    """The text patches of one asset, grouped by mode, must give two complete and consistent texts: the full and
+    the fallback patch hold the same entries and fields, none of them also in the common patch, their texts agree
+    up to the fallback spelling, and no text that applies without Font Smasher (common, fallback) has a character
+    only the glyph bundle adds."""
+    errors = []
+
+    def items(mode):  # {(key, field index or None): value}
+        out = {}
+        for patch in by_mode.get(mode, ()):
+            for k, v in (patch.get("Entries") or {}).items():
+                out[(k, None)] = v
+            fields = patch.get("Fields") if isinstance(patch.get("Fields"), dict) else {}
+            for k, fs in fields.items():
+                for i, v in (fs.items() if isinstance(fs, dict) else ()):
+                    out[(k, i)] = v
+        return out
+
+    common, full, fb = items(COMMON), items(FULL), items(FALLBACK)
+    name = lambda k, i: f"{asset}/{k}" + ("" if i is None else f" field {i}")  # noqa: E731
+    for (k, i) in sorted(set(full) ^ set(fb), key=str):
+        missing = FALLBACK if (k, i) in full else FULL
+        errors.append(f"{name(k, i)}: no {missing} text")
+    for (k, i) in sorted((set(full) | set(fb)) & set(common), key=str):
+        errors.append(f"{name(k, i)}: in both the common and a mode patch")
+    entry_keys = {k for k, i in (*common, *full, *fb) if i is None}
+    field_keys = {k for k, i in (*common, *full, *fb) if i is not None}
+    for k in sorted(entry_keys & field_keys):
+        errors.append(f"{asset}/{k}: both an entry and a Fields edit")
+    sep = cp_field_sep(asset)
+    for (k, i), v in sorted(full.items(), key=lambda kv: str(kv[0])):
+        b = fb.get((k, i))
+        if isinstance(v, str) and isinstance(b, str) and fallback(v) != fallback(b):
+            errors.append(f"{name(k, i)}: full and fallback texts differ beyond the fallback spelling")
+    for label, texts in (("common", common), ("fallback", fb)):
+        for (k, i), v in sorted(texts.items(), key=lambda kv: str(kv[0])):
+            en = original.get(k) if isinstance(original.get(k), str) else ""
+            if i is not None and i.isdigit():
+                parts = en.split(sep)
+                en = parts[int(i)] if int(i) < len(parts) else ""
+            if isinstance(v, str) and (bad := special_chars(v, en)):
+                errors.append(f"{name(k, i)}: {label} text has {''.join(bad)!r} (needs Font Smasher)")
     return errors
 
 
@@ -583,20 +779,28 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
         return errors, counts
     main = json.loads((out / "content.json").read_text(encoding="utf-8"))
     errors += validate_images(out, main["Changes"], images)
+    errors += validate_glyphs(out, main["Changes"])
+    glyph_patches = [ch for ch in main["Changes"] if is_glyph_patch(ch)]
     for ch in main["Changes"]:
         if ch["Action"] != "Include":
             continue
+        by_mode: dict[str, list[dict]] = defaultdict(list)
         for patch in json.loads((out / ch["FromFile"]).read_text(encoding="utf-8"))["Changes"]:
             asset = patch["Target"]
-            if patch.get("When") != {"Language": LANG}:
-                errors.append(f"{asset}: patch not conditioned on Language {LANG}")
+            mode = mode_of(patch)
+            if mode is None:
+                errors.append(f"{asset}: patch not conditioned on Language {LANG} (and Font Smasher for a mode)")
+            else:
+                by_mode[mode].append(patch)
+            if mode == FULL and not glyph_patches:
+                errors.append(f"{asset}: full-mode text but the pack has no glyph patches")
             original = load_asset(content, asset)
+            counted = mode != FALLBACK  # the fallback patch mirrors the full one
             if "Fields" in patch:
                 errors += validate_fields(asset, original, patch["Fields"], text_fields(content, asset))
                 fields = patch["Fields"] if isinstance(patch["Fields"], dict) else {}
-                overlap = set(fields) & set(patch.get("Entries") or {})
-                errors += [f"{asset}/{k}: both an entry and a Fields edit" for k in sorted(overlap)]
-                counts[asset] = counts.get(asset, 0) + len(fields)
+                if counted:
+                    counts[asset] = counts.get(asset, 0) + len(fields)
             for k, v in (patch.get("Entries") or {}).items():
                 if k not in original:
                     errors.append(f"{asset}/{k}: key not in English asset")
@@ -607,8 +811,22 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
                 elif (asset.startswith(("Data/Events/", "Data/Festivals/")) and isinstance(original.get(k), str)
                       and isinstance(v, str) and script_shape(v) != script_shape(original[k])):
                     errors.append(f"{asset}/{k}: event script structure changed")
-            counts[asset] = counts.get(asset, 0) + len(patch.get("Entries") or {})
+            if counted:
+                counts[asset] = counts.get(asset, 0) + len(patch.get("Entries") or {})
+        if by_mode:
+            errors += validate_modes(asset, original, by_mode)
     return errors, counts
+
+
+def glyph_bundle(path: Path, required: bool = False) -> Path | None:
+    """``path`` when it holds a glyph bundle; else warn and return None (fallback-only pack), or fail if required."""
+    if (path / GLYPHS_FILE).exists():
+        return path
+    msg = f"no glyph bundle in {path} (run tools/make_glyphs.py)"
+    if required:
+        raise SystemExit(f"error: {msg}")
+    print(f"warning: {msg}: building a fallback-only pack (sh/zh spelling, no Font Smasher patches)")
+    return None
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -621,11 +839,16 @@ def main(argv: list[str] | None = None) -> None:
                     help="unpacked game content with PNGs, to check image sizes (skipped if missing)")
     ap.add_argument("--assets", type=Path, default=PACK_ASSETS,
                     help="textures made by tools/make_textures.py (textures.json + PNGs)")
+    ap.add_argument("--glyphs", type=Path, default=GLYPHS,
+                    help="glyph bundle made by tools/make_glyphs.py (glyphs.json + PNGs)")
+    ap.add_argument("--require-glyphs", action="store_true",
+                    help="fail instead of building a fallback-only pack when the glyph bundle is missing")
     a = ap.parse_args(argv)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
     store = Store(a.db)
-    edits, skipped, sources = collect(store, a.content, groups)
-    write_pack(a.out, edits, a.assets)
+    glyphs = glyph_bundle(a.glyphs, a.require_glyphs)
+    edits, skipped, sources = collect(store, a.content, groups, full_mode=glyphs is not None)
+    write_pack(a.out, edits, a.assets, glyphs)
     images = a.images if a.images.is_dir() else None
     if images is None:
         print(f"note: {a.images} not found, image sizes not checked against vanilla")
@@ -633,6 +856,9 @@ def main(argv: list[str] | None = None) -> None:
     kept = kept_english_names(store, groups)
     if kept:
         print(f"warning: {len(kept)} shipped 'Name_Description' rows keep the English name: {kept[:10]}")
+    long = over_limit(store, groups)
+    if long:
+        print(f"warning: {len(long)} shipped rows are over max_len in the fallback spelling: {long[:10]}")
     print(f"{'asset':<34}{'entries':>8}")
     for asset, n in counts.items():
         print(f"{asset:<34}{n:>8}")

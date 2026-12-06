@@ -39,6 +39,10 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
   mode laadida ei saa.
 - **SMAPI 4.x**: <https://smapi.io/>
 - **Content Patcher 2.9 või uuem**: <https://www.nexusmods.com/stardewvalley/mods/1915>
+- Soovitatav: **Font Smasher** (autor ichortower): <https://www.nexusmods.com/stardewvalley/mods/38900>
+  (lähtekood: <https://github.com/ichortower/FontSmasher>). Selle abil lisab pakk mängu fontidesse
+  tähed š ja ž ning eesti kirjavahemärgid („“ – …). Ilma selleta töötab pakk ikka, aga kirjutab
+  **sh/zh** ja kasutab lihtsaid märke `"`, `-` ja `...`.
 
 Stardew toetab ainult 12 sisseehitatud keelt, seetõttu vajab iga lisakeel modide laadijat.
 Muutmata mängus eesti keeles mängida ei saa.
@@ -52,13 +56,14 @@ Muutmata mängus eesti keeles mängida ei saa.
    "C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley\StardewModdingAPI.exe" %command%
    ```
    Linuxis ja macOS-is selgitab SMAPI paigaldusprogramm, mida teha.
-2. Paki **Content Patcher** lahti mängu kausta `Mods`.
+2. Paki **Content Patcher** lahti mängu kausta `Mods`, samuti **Font Smasher**, kui soovid
+   tähti š ja ž (soovitatav).
 3. Laadi selle repo [Releases-lehelt](https://github.com/dyyd/stardew-valley-estonian/releases)
    alla `EestiKeel-<versioon>.zip` (eelversioonid on nii märgitud) ja paki see lahti kausta `Mods`,
    nii et tekib kaust `Mods/[CP] Eesti keel/`, milles on `manifest.json`, `content.json` ja
    `LICENSE.md`. Zip-faili kõrval oleva `.sha256` failiga saab kontrollida, et allalaadimine õnnestus.
 4. Vajuta Steamis **Play**. Mängu kõrvale avaneb must SMAPI aken. Laaditud modide nimekirjas
-   peaksid olema `Eesti keel` ja `Content Patcher`.
+   peaksid olema `Eesti keel` ja `Content Patcher` (ning `Font Smasher`, kui see on paigaldatud).
 5. Ava avaekraanil keelemenüü (gloobusega nupp) ja vali **EESTI**.
 
 Mäng jätab valitud keele meelde, nii et järgmistel kordadel käivitub see kohe eesti keeles.
@@ -90,15 +95,22 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
 
 ### Meelega "vale" eesti keel
 
-- **Ei š-i ega ž-i.** Mängu fondid ei oska neid tähti joonistada (nende asemel on kastike), seega:
-  - sõnad, millele ei leidu eestikeelset asendust, kirjutatakse **sh** ja **zh** abil: *Artishokk*
-    (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
-  - teised sõnad on ümber sõnastatud: tšilli → *Terav pipar*, šokolaad → *kakao-*, šortsid →
-    *Lühkarid*, džungel → *Vihmamets*, režiim → *viis/kasutus*, Marnie rantšo → *Marnie karjatalu*;
-    inglise *cutlass* on *Piraadimõõk*.
-- **Ainult lihtsad kirjavahemärgid.** Fontides pole eesti „jutumärke“, mõttekriipsu ega
-  kolmikpunkti märki, seega kasutab pakk märke `"`, `-` ja `...` (poe lahtiolekuaeg on
-  `12:00-24:00`).
+- **š, ž ja eesti kirjavahemärgid vajavad Font Smasherit.** Mängu enda fondid ei oska joonistada
+  tähti š, ž, Š, Ž, eesti „jutumärke“, mõttekriipsu ega kolmikpunkti märki (nende asemel on
+  kastike). Kui [Font Smasher](https://www.nexusmods.com/stardewvalley/mods/38900) on paigaldatud,
+  lisab pakk need märgid fontidesse. Ilma selleta läheb pakk ise üle:
+  - **sh/zh** kirjapildile: *Artishokk* (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
+  - lihtsatele kirjavahemärkidele `"`, `-` ja `...` (poe lahtiolekuaeg on `12:00-24:00`).
+
+  Praegu on tõlgitud read ise veel sh/zh kirjapildis ja lihtsate märkidega, nii et mõlemad
+  variandid näevad välja ühesugused, kuni read on õigesse kirjapilti tagasi viidud
+  ([#23](https://github.com/dyyd/stardew-valley-estonian/issues/23)).
+  Mõned sõnad sõnastati ümber ajal, kui fontides š-i ja ž-i polnud, ja jäävad praegu nii:
+  tšilli → *Terav pipar*, šokolaad → *kakao-*, šortsid → *Lühkarid*, džungel → *Vihmamets*,
+  režiim → *viis/kasutus*, Marnie rantšo → *Marnie karjatalu*; inglise *cutlass* on *Piraadimõõk*.
+  Lisatud tähed on joonistatud mängu enda tähtede stiilis, nii et teiste fondimodidega (näiteks
+  Cobalt Sans) ei sobi need kokku, ja modid, mis muudavad paksu fondi värvi, jätavad need
+  tavaliseks pruuniks. Font Smasheri autori sõnul ei tööta see koos modiga Font Settings.
 - **Mängu lisatud nimesid ei saa käänata.** Mäng paneb lausetesse nimesid ja esemeid (sinu nimi,
   sinu talu, juhuslik ese) ning eesti keeles tuleks neile tavaliselt lisada käändelõpp. Need laused
   on ümber sõnastatud nii, et lisatud sõna jääb algvormi ("Mesi (X)", "sina ja X", "X talus"), mis
@@ -128,3 +140,6 @@ võid eesti või inglise keeles.
   [LICENSE-TRANSLATION.md](LICENSE-TRANSLATION.md) (inglise keeles). Luba saad küsida issue kaudu.
 - Stardew Valley ja selle sisu © ConcernedApe. Projekt ei sisalda mängu faile ega anna mingeid
   õigusi mängu sisule. See on mitteametlik fännitõlge.
+- [Font Smasher](https://github.com/ichortower/FontSmasher) (autor **ichortower**, MIT) joonistab
+  lisatähed. Tähtede š ž Š Ž „ “ ” … – pildid on tehtud Stardew Valley fontidest © ConcernedApe.
+  Need luuakse mängu failidest kohapeal ja neid repos ei hoita.

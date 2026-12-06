@@ -3,6 +3,7 @@
 Usage (from the repo root):
     uv run python tools/font_audit.py [--db ~/sdvet/work/strings.db] [--groups ui,items]
                                       [--content /mnt/c/Users/dyydt/Dev/sdvet/content-unpacked] [--glyphs]
+                                      [--mode both|full|fallback]
 
 The pack sets ``UseLatinFont``, so the game draws Estonian with its vanilla Latin fonts:
 
@@ -15,8 +16,10 @@ The pack sets ``UseLatinFont``, so the game draws Estonian with its vanilla Lati
   cell lies inside the texture and has visible pixels (or is the space).
 
 Any text may end up in any SpriteFont, so every shipped row is checked against all three (ERROR). SpriteText use is
-not known per row, so a character missing only there is a WARNING. Text is checked exactly as the build ships it
-(after ``sdvet.build.normalise``). Exit status 1 when there is an error outside ``PENDING``.
+not known per row, so a character missing only there is a WARNING. Text is checked exactly as the build ships it,
+in both text modes (``sdvet.textmode``): the fallback text against the vanilla fonts, the full text against the
+vanilla fonts plus the glyphs the bundle adds (``allowed_chars(True)``; Font Smasher draws them).
+Exit status 1 when there is an error outside ``PENDING``.
 """
 
 from __future__ import annotations
@@ -28,6 +31,7 @@ from pathlib import Path
 
 from sdvet.build import DEFAULT_IMAGES, shipped_rows
 from sdvet.db import Store
+from sdvet.textmode import FALLBACK, FULL, allowed_chars, fallback
 
 SPRITEFONTS = ("SpriteFont1", "SmallFont", "tinyFont")
 SPRITETEXT = ("font_bold", "font_colored")
@@ -113,6 +117,17 @@ def audit(rows, fonts: dict[str, set[str]]):
     return errors, warnings
 
 
+def with_glyphs(fonts: dict[str, set[str]], full_mode: bool) -> dict[str, set[str]]:
+    """The fonts' character sets as the game has them in a text mode: plus the glyph bundle's in the full mode."""
+    extra = allowed_chars(full_mode)
+    return {f: chars | extra for f, chars in fonts.items()}
+
+
+def mode_rows(shipped, mode: str) -> list[tuple[str, str, str, str]]:
+    """(asset, key, en, text) per (row, full text) from ``shipped_rows``, the text in ``mode``."""
+    return [(r["asset"], r["key"], r["en"], text if mode == FULL else fallback(text)) for r, text in shipped]
+
+
 def glyph_table(fonts: dict[str, set[str]], chars: str = REPORT_CHARS) -> str:
     head = "font".ljust(14) + " ".join(repr(c)[1:-1].ljust(6) for c in chars)
     lines = [head]
@@ -127,24 +142,30 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--groups", default="ui,items")
     ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content (JSON + PNG)")
     ap.add_argument("--glyphs", action="store_true", help="print the glyph-support table")
+    ap.add_argument("--mode", choices=("both", FULL, FALLBACK), default="both", help="text mode(s) to check")
     a = ap.parse_args(argv)
     store = Store(a.db)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
-    rows = [(r["asset"], r["key"], r["en"], text) for r, text in shipped_rows(store, groups)]
-    candidates = {c for *_, t in rows for c in t} | set(REPORT_CHARS)
+    shipped = list(shipped_rows(store, groups))
+    modes = (FULL, FALLBACK) if a.mode == "both" else (a.mode,)
+    candidates = {c for _, t in shipped for c in t + fallback(t)} | set(REPORT_CHARS)
     fonts = load_fonts(a.content, candidates)
     if a.glyphs:
         print(glyph_table(fonts))
-    errors, warnings = audit(rows, fonts)
-    real = [e for e in errors if (e[0], e[1]) not in PENDING]
-    print(f"{len(rows)} shipped rows checked: {len(errors)} not drawable in a SpriteFont"
-          f" ({len(errors) - len(real)} pending), {len(warnings)} not drawable in SpriteText only")
-    for label, items in (("ERROR", errors), ("WARN", warnings)):
-        for asset, key, text, bad in items:
-            tag = "PENDING" if (asset, key) in PENDING else label
-            fonts_s = "; ".join(f"{f}: {''.join(m)!r}" for f, m in bad.items())
-            print(f"  {tag} {asset}|{key}: {fonts_s}\n      {text[:160]!r}")
-    return 1 if real else 0
+    failed = False
+    for mode in modes:
+        rows = mode_rows(shipped, mode)
+        errors, warnings = audit(rows, with_glyphs(fonts, mode == FULL))
+        real = [e for e in errors if (e[0], e[1]) not in PENDING]
+        failed |= bool(real)
+        print(f"{mode} text, {len(rows)} shipped rows checked: {len(errors)} not drawable in a SpriteFont"
+              f" ({len(errors) - len(real)} pending), {len(warnings)} not drawable in SpriteText only")
+        for label, items in (("ERROR", errors), ("WARN", warnings)):
+            for asset, key, text, bad in items:
+                tag = "PENDING" if (asset, key) in PENDING else label
+                fonts_s = "; ".join(f"{f}: {''.join(m)!r}" for f, m in bad.items())
+                print(f"  {tag} {asset}|{key}: {fonts_s}\n      {text[:160]!r}")
+    return 1 if failed else 0
 
 
 if __name__ == "__main__":

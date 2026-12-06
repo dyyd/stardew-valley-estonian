@@ -166,9 +166,9 @@ def test_build_pack_picks_reviewed_then_clean_candidate(tmp_path, capsys):
         store.replace_candidate(rid("Strings/credits", k), "claude-opus-5-5", "eng", t, [])
     edits, skipped, sources = collect(store, content, {"ui", "items"})
     assert edits == {
-        "Data/Boots": {"Fields": {"504": {"1": "Õhuke.", "6": "Tossud"}}},
-        "Strings/UI": {"Entries": {"A": "Õunake", "B": "Banaan"}},
-        "Strings/credits": {"Entries": {"1": "[3]Kood:"}},
+        "Data/Boots": {"common": {"Fields": {"504": {"1": "Õhuke.", "6": "Tossud"}}}},
+        "Strings/UI": {"common": {"Entries": {"A": "Õunake", "B": "Banaan"}}},
+        "Strings/credits": {"common": {"Entries": {"1": "[3]Kood:"}}},
     }
     assert skipped == Counter({"candidate has problems": 1, "no candidate": 2, "credits sprite command": 1,
                                "credits name": 1})

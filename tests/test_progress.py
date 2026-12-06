@@ -128,11 +128,23 @@ def test_hard_checks_fail_on_placeholders_case_endings_and_fonts(work):
     db = work / "strings.db"
     add_shipped(db, "Strings/UI", "G", "Sent to {0}.", "Saadetud {0}le.")  # case ending glued to an insert
     add_shipped(db, "Strings/UI", "H", "{0} apples", "õunad")          # placeholder dropped
-    add_shipped(db, "Strings/UI", "I", "Ranch", "Rantšo")              # š missing from the fonts
+    add_shipped(db, "Strings/UI", "I", "Ranch", "Ranðo")               # ð missing from the fonts
     add_shipped(db, "Strings/UI", "J", "{0}g", "{0}g kulda")           # fine: a unit letter is not a case ending
-    s = progress.step_counts(db, fonts(missing="š"))
-    assert s["hard_checked"] == 9
-    assert progress.text_counts(db)["translated"] == 12
+    add_shipped(db, "Strings/UI", "K", "Shock", "Šokk – „jah“")        # fine: sh/ASCII in the fallback, glyphs in full
+    for full_mode in (False, True):
+        s = progress.step_counts(db, fonts(missing="ðšŠ–„“"), full_mode)
+        assert s["hard_checked"] == 10
+    assert progress.text_counts(db)["translated"] == 13
+
+
+def test_full_mode_text_is_checked_with_the_glyphs_added(work):
+    db = work / "strings.db"
+    add_shipped(db, "Strings/UI", "K", "Bang", "Šokk")
+    store = Store(db)
+    rows = [(r, t) for r, t in progress.shipped_rows(store, set(progress.GROUPS)) if r["key"] == "K"]
+    assert progress.hard_check_failures(rows, fonts(missing="š"), full_mode=True) == set()
+    assert progress.hard_check_failures(rows, fonts(missing="h"), full_mode=False) == {rows[0][0]["id"]}
+    assert not progress.glyphs_exist(work / "no-glyphs")
 
 
 def counts(**s):
