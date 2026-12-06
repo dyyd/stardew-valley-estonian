@@ -107,7 +107,9 @@ def choose(store: Store, string_id: int) -> tuple[str | None, str]:
     return c["text"], "candidate"
 
 
-_NAME_DESC = re.compile(r"^([^_]*[a-z][^_]* [^_]*)_")  # "<Some> Farm_<description>"
+# "<Some> Farm_<description>": two or more capitalised words, then "_". Lines that start with game code
+# (dialogue queries, question forks, mail commands) also have a "_" early on; the name must be plain words.
+_NAME_DESC = re.compile(r"^([A-Z][A-Za-z'-]*[a-z][A-Za-z'-]*(?: [A-Z][A-Za-z'-]*)+)_")
 
 
 def english_name_kept(en: str, text: str) -> bool:

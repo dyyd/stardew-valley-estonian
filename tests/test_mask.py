@@ -155,3 +155,16 @@ def test_gold_unit_letter_after_an_insert_is_not_an_inflection():
     assert check('Müü <x id="1"/>g.', tokens) == []
     assert check('Müü <x id="1"/>ga', tokens) == ["inflected:1"]
     assert check('Müü <x id="1"/>-g', tokens) == ["inflected:1"]
+
+
+def test_chat_format_labels_in_brackets_are_text():
+    # Strings/UI Chat_ErrorMessageFormat / Chat_PrivateMessageFormat: the chat box shows the bracketed label
+    # (the official de/ru/fr files translate it), so it is translated like any other word.
+    masked, tokens = mask("[Error] {0}")
+    assert masked == '[Error] <x id="1"/>'
+    assert [t.text for t in tokens] == ["{0}"]
+    masked, tokens = mask("{0} [Private]: {1}")
+    assert masked == '<x id="1"/> [Private]: <x id="2"/>'
+    # Game tokens and sprite commands in brackets stay tokens.
+    for code in ("[FarmerStat monstersKilled]", "[textcolor black]", "[image]", "[FarmName]"):
+        assert [t.text for t in mask(f"x {code} y")[1]] == [code]

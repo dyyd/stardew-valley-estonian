@@ -288,6 +288,19 @@ def test_english_name_kept_in_name_description_rows():
     assert not english_name_kept("Farm_Ranching", "Farm_Ranching")
 
 
+def test_english_name_kept_ignores_game_codes_before_an_underscore():
+    # Made-up lines shaped like dialogue queries, question forks and mail commands: the text before the
+    # first "_" is game code that stays as it is, not a name.
+    query = "$query PLAYER_NPC_RELATIONSHIP current any married#Made-up line.|Other line."
+    assert not english_name_kept(query, "$query PLAYER_NPC_RELATIONSHIP current any married#Rida.|Teine.")
+    fork = "$q -1 null#  #$r -1 10 event_test1#Made-up answer."
+    assert not english_name_kept(fork, "$q -1 null#  #$r -1 10 event_test1#Vastus.")
+    mail = "^^   -Someone%item craftingRecipe Quality_Bobber %%[#]Made-up title"
+    assert not english_name_kept(mail, "^^   -Someone%item craftingRecipe Quality_Bobber %%[#]Pealkiri")
+    hyphen = "Hill-top Test Farm_A made-up tooltip."
+    assert english_name_kept(hyphen, "Hill-top Test Farm_Väljamõeldud vihje.")
+
+
 # --- Content Patcher Fields edits for records ----------------------------------------------
 # Invented records, shaped like the game's (name/description text fields between numeric fields).
 

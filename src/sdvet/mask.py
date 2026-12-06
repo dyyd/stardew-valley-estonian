@@ -23,7 +23,9 @@ _PATTERNS: list[tuple[str, str]] = [
     ("structural", r"\$(?:query|action|q|r|p|d|c) [^#]*"),  # dialogue commands with arguments, up to '#'
     ("structural", r"\$\{|\}\$"),  # inline gender switch ${guy^lady}$: words inside get translated
     ("structural", r"\[#\]"),  # mail title separator
-    ("insert", r"\[[A-Za-z][^\[\]]*\]"),  # 1.6 tokens: [LocalizedText ...], [ItemName ...]
+    # 1.6 tokens: [LocalizedText ...], [ItemName ...]. The chat formats' [Error] and [Private] are visible labels
+    # (Strings/UI Chat_*MessageFormat; the official translations translate them), so they stay text.
+    ("insert", r"\[(?!(?:Error|Private)\])[A-Za-z][^\[\]]*\]"),
     ("insert", r"\[\d+(?: \d+)*\]"),  # item gift reference in dialogue: [253]
     ("insert", r"\{\d+\}"),  # string.Format slots
     ("insert", r"\{[A-Za-z][^{}]*\}"),  # special-order tokens: {Crop:Text} {Monster:LocalizedName} {Greeting}
