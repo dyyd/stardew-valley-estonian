@@ -145,6 +145,18 @@ def test_apply_owner_notes_5_import_todo_edits_skip_person_rows(store):
     assert guard.skipped == [(a, "Strings/UI|A", "review tool (NULL)", "edit")]
 
 
+def test_apply_owner_notes_7_stores_the_machine_text_as_the_owners(store):
+    notes = load("apply_owner_notes_7")
+    a = rid(store, "A")
+    store.add_review(a, "edit", "Õunake", reviewer="owner-feedback")
+    store.add_review(a, "edit", "Masina õun", reviewer="import-todo")
+    assert choose(store, a) == ("Õunake", "reviewed")
+    log = notes.apply(store, {("Strings/UI", "A"): "Masina õun"})
+    assert [(x[0], x[3], x[4], x[5]) for x in log] == [(a, "Õunake", "Masina õun", "owner-feedback")]
+    assert choose(store, a) == ("Masina õun", "reviewed") and store.decision(a)["reviewer"] == "owner-feedback"
+    assert notes.apply(store, {("Strings/UI", "A"): "Masina õun"}) == []  # re-runnable
+
+
 def test_import_grok_review_auto_apply_skips_person_rows(store):
     igr = load("import_grok_review")
     a, c = rid(store, "A"), rid(store, "C")
