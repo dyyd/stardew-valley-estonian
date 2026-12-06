@@ -18,15 +18,20 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
 ## Edenemine
 
 <!-- progress:start -->
-| Samm | **Tekst** (15 809 rida) | **Pildid tekstiga** (15) |
+| Kiht | **Tekst** (15 809 rida) | **Pildid tekstiga** (15) |
 |---|---|---|
-| 1. Masintõlke mustandid: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | – |
-| 2. Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Teine arvamus: Grok 4.7 | `██████████` 100% | – |
-| 4. Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en) | `██████████` 98% | – |
-| 5. Loomulikkuse hinne: EstLLM-8B | `██████████` 98% | – |
-| 6. Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed | `██████████` 98% | – |
-| 7. Inimene on üle lugenud | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+| **Tõlge** | | |
+| Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `███░░░░░░░` 27% |
+| Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | – |
+| **Automaatsed kontrollid** | | |
+| Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed | `██████████` 98% | – |
+| Teine arvamus: Grok 4.7 | `██████████` 100% | – |
+| Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en) | `██████████` 98% | – |
+| Loomulikkuse hinne: EstLLM-8B | `██████████` 98% | – |
+| **Inimesed** | | |
+| Inimene on üle lugenud | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+
+Iga rida loetakse eraldi: kihid on üksteisest sõltumatud ja tõlge tehakse mängu inglis-, saksa-, vene- ja prantsuskeelse teksti põhjal, masintõlke mustandid on vaid abiks.
 
 <sub>Uuendatud 2026-12-06 skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks (mängus või ülevaatustööriistas). Piltide nimekiri on failis [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->

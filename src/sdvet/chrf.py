@@ -38,16 +38,27 @@ def symmetric_chrf(a: str, b: str) -> float:
     return (chrf(a, b) + chrf(b, a)) / 2
 
 
-def pairwise_agreement(texts: dict) -> tuple[float | None, dict]:
+def pairwise_agreement(texts: dict, weights: dict | None = None) -> tuple[float | None, dict]:
     """texts: {candidate_id: text}. Returns (mean pairwise chrF, {candidate_id: mean chrF vs the others}).
-    Fewer than two drafts: (None, {})."""
+
+    ``weights`` ({candidate_id: weight}, default 1 each) discounts some drafts: a pair counts with the product of
+    its two weights in the row mean, and each other draft counts with its own weight in a candidate's mean.
+    Fewer than two drafts (or no pair with a positive weight): (None, {})."""
     if len(texts) < 2:
         return None, {}
     ids = list(texts)
+    w = {i: 1.0 if weights is None else float(weights.get(i, 1.0)) for i in ids}
     pair = {}
     for a, b in combinations(ids, 2):
         pair[a, b] = pair[b, a] = symmetric_chrf(texts[a], texts[b])
-    per = {i: sum(pair[i, j] for j in ids if j != i) / (len(ids) - 1) for i in ids}
-    n_pairs = len(ids) * (len(ids) - 1) / 2
-    row = sum(v for (a, b), v in pair.items() if ids.index(a) < ids.index(b)) / n_pairs
+    pairs = list(combinations(ids, 2))
+    den = sum(w[a] * w[b] for a, b in pairs)
+    if den <= 0:
+        return None, {}
+    row = sum(w[a] * w[b] * pair[a, b] for a, b in pairs) / den
+    per = {}
+    for i in ids:
+        others = sum(w[j] for j in ids if j != i)
+        if others > 0:
+            per[i] = sum(w[j] * pair[i, j] for j in ids if j != i) / others
     return row, per

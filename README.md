@@ -13,15 +13,20 @@ proofread by a person, worst lines first. Expect rough spots and please report t
 ## Progress
 
 <!-- progress:start -->
-| Step | **Text** (15 809 lines) | **Images with text** (15) |
+| Layer | **Text** (15 809 lines) | **Images with text** (15) |
 |---|---|---|
-| 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
-| 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Second-opinion review: Grok 4.7 | `██████████` 100% | n/a |
-| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
-| 5. Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
-| 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
-| 7. Proofread by a person | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+| **Translation** | | |
+| Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
+| Machine drafts (hints for the translator): TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
+| **Automatic checks** | | |
+| Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
+| Second-opinion review: Grok 4.7 | `██████████` 100% | n/a |
+| Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
+| Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
+| **People** | | |
+| Proofread by a person | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+
+Each row is counted on its own: the layers are independent, and the translation works from the game's English, German, Russian and French lines, with the machine drafts as optional hints.
 
 <sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
@@ -297,6 +302,8 @@ uv run python tools/make_glyphs.py ...                           # š ž „ “
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
 uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table (both READMEs)
+uv run python tools/merge_worker_db.py --from WORKER.db.gz --into ~/sdvet/work/strings.db --engines tartunlp,translategemma [--dry-run]
+                                                                 # take a GPU worker's drafts (snapshot.sh first)
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
 ```
 

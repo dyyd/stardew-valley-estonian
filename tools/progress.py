@@ -3,7 +3,8 @@
     uv run python tools/progress.py --db ~/sdvet/work/strings.db [--batches DIR] [--content DIR] [--readme README.md]
                                     [--readme-et README.et.md]
 
-One row per step of the pipeline (PLAN.md), with a Text and an Images column. Text numbers come from the string
+One row per layer of the work (translation, automatic checks, people; the rows are independent, see ``LAYERS``),
+with a Text and an Images column. Text numbers come from the string
 database, the Grok review files next to the batches (never committed; see text_counts and step_counts for the
 counting rules) and the game fonts in the unpacked game content (``--content``, for the font audit); image numbers
 come from notes/images.json. Only counts and percentages end up in the README.
@@ -179,45 +180,58 @@ def image_counts(path: Path) -> dict[str, int]:
     }
 
 
+# The table is a set of independent layers, grouped as translation, automatic checks and people: a row's count
+# never depends on another row (Claude translates from the source lines; the machine drafts are optional hints).
+LAYERS = (
+    ("translation", ("translated", "drafted")),
+    ("checks", ("hard_checked", "ai_checked", "meaning", "naturalness")),
+    ("people", ("proofread",)),
+)
 LABELS = {
     "en": {
-        "head": "| Step | **Text** ({total} lines) | **Images with text** ({images}) |",
-        "steps": (
-            "1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru)",
-            "2. Translated: Claude Opus 5.5 (ships in the pack)",
-            "3. Second-opinion review: Grok 4.7",
-            "4. Meaning check: CometKiwi + back-translation (TartuNLP et→en)",
-            "5. Naturalness score: EstLLM-8B",
-            "6. Hard checks: placeholders, glued case endings, font glyphs",
-            "7. Proofread by a person",
-        ),
+        "head": "| Layer | **Text** ({total} lines) | **Images with text** ({images}) |",
+        "groups": {"translation": "Translation", "checks": "Automatic checks", "people": "People"},
+        "rows": {
+            "translated": "Translated: Claude Opus 5.5 (ships in the pack)",
+            "drafted": "Machine drafts (hints for the translator): TartuNLP + TranslateGemma (en/de/ru)",
+            "hard_checked": "Hard checks: placeholders, glued case endings, font glyphs",
+            "ai_checked": "Second-opinion review: Grok 4.7",
+            "meaning": "Meaning check: CometKiwi + back-translation (TartuNLP et→en)",
+            "naturalness": "Naturalness score: EstLLM-8B",
+            "proofread": "Proofread by a person",
+        },
         "planned": "Planned",
         "na": "n/a",
+        "layers": ("Each row is counted on its own: the layers are independent, and the translation works from the "
+                   "game's English, German, Russian and French lines, with the machine drafts as optional hints."),
         "all": "all {proofread} lines proofread so far come",
         "some": "{owner} of the {proofread} lines proofread so far come",
-        "ahead": (" Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; "
-                  "{who} from the owner's in-game testing, ahead of those steps."),
+        "ahead": (" The meaning and naturalness checks were planned to run before proofreading, to put the weakest "
+                  "lines first; {who} from the owner's in-game testing, ahead of those checks."),
         "note": ("<sub>Updated {today} by `tools/progress.py`. A line counts as translated once the pack "
                  "ships Estonian for it; proofread means a person read and approved it (in-game or in the "
                  "review tool).{ahead} Images are listed in [notes/images.json](notes/images.json).</sub>"),
     },
     "et": {
-        "head": "| Samm | **Tekst** ({total} rida) | **Pildid tekstiga** ({images}) |",
-        "steps": (
-            "1. Masintõlke mustandid: TartuNLP + TranslateGemma (en/de/ru)",
-            "2. Tõlgitud: Claude Opus 5.5 (see tekst on pakis)",
-            "3. Teine arvamus: Grok 4.7",
-            "4. Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en)",
-            "5. Loomulikkuse hinne: EstLLM-8B",
-            "6. Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed",
-            "7. Inimene on üle lugenud",
-        ),
+        "head": "| Kiht | **Tekst** ({total} rida) | **Pildid tekstiga** ({images}) |",
+        "groups": {"translation": "Tõlge", "checks": "Automaatsed kontrollid", "people": "Inimesed"},
+        "rows": {
+            "translated": "Tõlgitud: Claude Opus 5.5 (see tekst on pakis)",
+            "drafted": "Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma (en/de/ru)",
+            "hard_checked": "Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed",
+            "ai_checked": "Teine arvamus: Grok 4.7",
+            "meaning": "Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en)",
+            "naturalness": "Loomulikkuse hinne: EstLLM-8B",
+            "proofread": "Inimene on üle lugenud",
+        },
         "planned": "Plaanis",
         "na": "–",
+        "layers": ("Iga rida loetakse eraldi: kihid on üksteisest sõltumatud ja tõlge tehakse mängu inglis-, saksa-, "
+                   "vene- ja prantsuskeelse teksti põhjal, masintõlke mustandid on vaid abiks."),
         "all": "kõik {proofread} seni üle loetud rida pärinevad",
         "some": "{proofread} seni üle loetud reast {owner} pärinevad",
-        "ahead": (" Sammud 4 ja 5 pidid toimuma enne ülelugemist, et nõrgemad read jõuaksid ette; "
-                  "{who} omaniku mängusisesest testimisest, mis toimus enne neid samme."),
+        "ahead": (" Tähenduse ja loomulikkuse kontroll pidid toimuma enne ülelugemist, et nõrgemad read jõuaksid "
+                  "ette; {who} omaniku mängusisesest testimisest, mis toimus enne neid kontrolle."),
         "note": ("<sub>Uuendatud {today} skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk "
                  "näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks "
                  "(mängus või ülevaatustööriistas).{ahead} Piltide nimekiri on failis "
@@ -240,16 +254,19 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = 
         return text(done) if done else L["planned"]
 
     na = L["na"]
-    cells = [
-        (text(s["drafted"]), na),
-        (text(t["translated"]), bar(i["translated"], i["total"])),
-        (text(t["ai_checked"]), na),
-        (planned(s["meaning"]), na),
-        (planned(s["naturalness"]), na),
-        (text(s["hard_checked"]), na),
-        (text(t["proofread"]), bar(i["proofread"], i["total"])),
-    ]
-    rows = [(step, a, b) for step, (a, b) in zip(L["steps"], cells)]
+    cells = {
+        "translated": (text(t["translated"]), bar(i["translated"], i["total"])),
+        "drafted": (text(s["drafted"]), na),
+        "hard_checked": (text(s["hard_checked"]), na),
+        "ai_checked": (text(t["ai_checked"]), na),
+        "meaning": (planned(s["meaning"]), na),
+        "naturalness": (planned(s["naturalness"]), na),
+        "proofread": (text(t["proofread"]), bar(i["proofread"], i["total"])),
+    }
+    rows = []
+    for group, keys in LAYERS:
+        rows.append(f"| **{L['groups'][group]}** | | |")
+        rows += [f"| {L['rows'][k]} | {cells[k][0]} | {cells[k][1]} |" for k in keys]
     counts = {"proofread": num(t["proofread"]), "owner": num(s["owner_proofread"])}
     who = (L["all"] if t["proofread"] == s["owner_proofread"] else L["some"]).format(**counts)
     ahead = "" if s["meaning"] and s["naturalness"] else L["ahead"].format(who=who)
@@ -257,7 +274,9 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = 
         START,
         L["head"].format(total=num(total), images=num(i["total"])),
         "|---|---|---|",
-        *(f"| {step} | {a} | {b} |" for step, a, b in rows),
+        *rows,
+        "",
+        L["layers"],
         "",
         L["note"].format(today=today, ahead=ahead),
         END,

@@ -104,7 +104,7 @@ def test_step_counts(work):
     store.add_candidate(2, "translategemma", "eng", "Banaan", [])
     store.add_candidate(4, "translategemma", "rus", "Tere, @.", [])
     store.add_candidate(5, "claude-sonnet-5-5", "multi", "Head aega.", [])  # not a machine draft engine
-    store.set_score(4, "agreement", 0.9)  # computed today, but not one of steps 4 and 5
+    store.set_score(4, "agreement", 0.9)  # computed today, but not a meaning or naturalness signal
     store.db.close()
     s = progress.step_counts(db, fonts())
     # drafted: 1, 2, 4; hard_checked: all 8 translated rows pass; owner_proofread: 1 and 11 end on an owner edit
@@ -158,29 +158,45 @@ def table(block):
     return [line for line in block.splitlines() if line.startswith("|")]
 
 
-def test_render_marks_steps_that_have_not_run_as_planned():
+def test_render_groups_independent_layers_and_marks_checks_that_have_not_run_as_planned():
     rows = table(progress.render(*counts()))
-    assert rows[0] == "| Step | **Text** (15 800 lines) | **Images with text** (15) |"
-    assert len(rows) == 9 and all(r.count("|") == 4 for r in rows)
-    assert rows[2].startswith("| 1. Machine drafts") and rows[2].endswith("46% | n/a |")
-    assert rows[3].startswith("| 2. Translated") and rows[3].endswith("95% | `██████████` 100% |")
-    assert rows[5] == "| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | Planned | n/a |"
-    assert rows[6] == "| 5. Naturalness score: EstLLM-8B | Planned | n/a |"
-    assert rows[7].startswith("| 6. Hard checks") and rows[7].endswith(" 95% | n/a |")
-    assert rows[8].startswith("| 7. Proofread by a person") and rows[8].endswith(" 13% |")
+    assert rows[0] == "| Layer | **Text** (15 800 lines) | **Images with text** (15) |"
+    assert len(rows) == 12 and all(r.count("|") == 4 for r in rows)
+    assert [r for r in rows if r.startswith("| **")] == [
+        "| **Translation** | | |", "| **Automatic checks** | | |", "| **People** | | |"]
+    assert not any(re.match(r"\| \d\.", r) for r in rows)  # no step numbers: the rows are not a sequence
+    assert rows[3].startswith("| Translated: Claude") and rows[3].endswith("95% | `██████████` 100% |")
+    assert rows[4].startswith("| Machine drafts (hints for the translator): TartuNLP + TranslateGemma")
+    assert rows[4].endswith("46% | n/a |")
+    assert rows[6].startswith("| Hard checks") and rows[6].endswith(" 95% | n/a |")
+    assert rows[7].startswith("| Second-opinion review: Grok 4.7")
+    assert rows[8] == "| Meaning check: CometKiwi + back-translation (TartuNLP et→en) | Planned | n/a |"
+    assert rows[9] == "| Naturalness score: EstLLM-8B | Planned | n/a |"
+    assert rows[11].startswith("| Proofread by a person") and rows[11].endswith(" 13% |")
 
 
-def test_render_shows_a_bar_once_a_planned_step_has_run():
+def test_render_explains_under_the_table_that_the_rows_are_independent():
+    en, et = progress.render(*counts()), progress.render(*counts(), lang="et")
+    assert "the layers are independent" in en and "machine drafts as optional hints" in en
+    assert "kihid on üksteisest sõltumatud" in et and "masintõlke mustandid on vaid abiks" in et
+    for block in (en, et):
+        lines = block.splitlines()
+        last_row = max(i for i, line in enumerate(lines) if line.startswith("|"))
+        assert lines[last_row + 1] == "" and lines[last_row + 2] == progress.LABELS[
+            "en" if block is en else "et"]["layers"]
+
+
+def test_render_shows_a_bar_once_a_planned_check_has_run():
     block = progress.render(*counts(meaning=7900, naturalness=158))
     rows = table(block)
-    assert rows[5].endswith("| `█████░░░░░` 50% | n/a |")
-    assert rows[6].endswith("| `░░░░░░░░░░` 1% | n/a |")
-    assert "Planned" not in block and "ahead of those steps" not in block
+    assert rows[8].endswith("| `█████░░░░░` 50% | n/a |")
+    assert rows[9].endswith("| `░░░░░░░░░░` 1% | n/a |")
+    assert "Planned" not in block and "ahead of those checks" not in block
 
 
 def test_render_note_takes_the_proofread_counts_from_the_data():
     block = progress.render(*counts())
-    assert "all 400 lines proofread so far come from the owner's in-game testing, ahead of those steps" in block
+    assert "all 400 lines proofread so far come from the owner's in-game testing, ahead of those checks" in block
     assert "[notes/images.json](notes/images.json)" in block and "ships Estonian" in block
     t, i, s = counts(owner_proofread=1234)
     t["proofread"] = 1300
@@ -202,9 +218,11 @@ def test_main_replaces_only_the_progress_block(work, tmp_path, capsys, monkeypat
 
 def test_render_in_estonian_has_the_same_table_shape():
     en, et = table(progress.render(*counts())), table(progress.render(*counts(), lang="et"))
-    assert et[0] == "| Samm | **Tekst** (15 800 rida) | **Pildid tekstiga** (15) |"
+    assert et[0] == "| Kiht | **Tekst** (15 800 rida) | **Pildid tekstiga** (15) |"
     assert len(et) == len(en) and all(r.count("|") == 4 for r in et)
-    assert et[5].endswith("| Plaanis | – |") and et[3].endswith("95% | `██████████` 100% |")
+    assert et[2] == "| **Tõlge** | | |" and et[10] == "| **Inimesed** | | |"
+    assert et[4].startswith("| Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma")
+    assert et[8].endswith("| Plaanis | – |") and et[3].endswith("95% | `██████████` 100% |")
     block = progress.render(*counts(), lang="et")
     assert "kõik 400 seni üle loetud rida pärinevad omaniku mängusisesest testimisest" in block
     t, i, s = counts(owner_proofread=1234)
@@ -242,8 +260,8 @@ def test_release_notes_show_the_same_step_table(work, tmp_path):
     for name in progress.font_audit.SPRITETEXT:
         Image.new("RGBA", (128, 640)).save(content / "LooseSprites" / f"{name}.png")
     table = release.progress_table(work / "strings.db", content)
-    assert table.splitlines()[0] == "| Step | **Text** (11 lines) | **Images with text** (15) |"
-    assert "| 5. Naturalness score: EstLLM-8B | Planned | n/a |" in table
+    assert table.splitlines()[0] == "| Layer | **Text** (11 lines) | **Images with text** (15) |"
+    assert "| Naturalness score: EstLLM-8B | Planned | n/a |" in table
     assert f"]({release.REPO_URL}/blob/main/notes/images.json)" in table and progress.START not in table
 
 
