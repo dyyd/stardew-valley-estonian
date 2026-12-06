@@ -1,6 +1,7 @@
-"""Write the progress table at the top of README.md.
+"""Write the progress table at the top of README.md and, in Estonian, README.et.md.
 
     uv run python tools/progress.py --db ~/sdvet/work/strings.db [--batches DIR] [--content DIR] [--readme README.md]
+                                    [--readme-et README.et.md]
 
 One row per step of the pipeline (PLAN.md), with a Text and an Images column. Text numbers come from the string
 database, the Grok review files next to the batches (never committed; see text_counts and step_counts for the
@@ -167,8 +168,57 @@ def image_counts(path: Path) -> dict[str, int]:
     }
 
 
-def render(t: dict[str, int], i: dict[str, int], s: dict[str, int]) -> str:
-    """``t`` from text_counts, ``i`` from image_counts, ``s`` from step_counts."""
+LABELS = {
+    "en": {
+        "head": "| Step | **Text** ({total} lines) | **Images with text** ({images}) |",
+        "steps": (
+            "1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru)",
+            "2. Translated: Claude Opus 5.5 (ships in the pack)",
+            "3. Second-opinion review: Grok 4.7",
+            "4. Meaning check: CometKiwi + back-translation (TartuNLP et→en)",
+            "5. Naturalness score: EstLLM-8B",
+            "6. Hard checks: placeholders, glued case endings, font glyphs",
+            "7. Proofread by a person",
+        ),
+        "planned": "Planned",
+        "na": "n/a",
+        "all": "all {proofread} lines proofread so far come",
+        "some": "{owner} of the {proofread} lines proofread so far come",
+        "ahead": (" Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; "
+                  "{who} from the owner's in-game testing, ahead of those steps."),
+        "note": ("<sub>Updated {today} by `tools/progress.py`. A line counts as translated once the pack "
+                 "ships Estonian for it; proofread means a person read and approved it (in-game or in the "
+                 "review tool).{ahead} Images are listed in [notes/images.json](notes/images.json).</sub>"),
+    },
+    "et": {
+        "head": "| Samm | **Tekst** ({total} rida) | **Pildid tekstiga** ({images}) |",
+        "steps": (
+            "1. Masintõlke mustandid: TartuNLP + TranslateGemma (en/de/ru)",
+            "2. Tõlgitud: Claude Opus 5.5 (see tekst on pakis)",
+            "3. Teine arvamus: Grok 4.7",
+            "4. Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en)",
+            "5. Loomulikkuse hinne: EstLLM-8B",
+            "6. Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed",
+            "7. Inimene on üle lugenud",
+        ),
+        "planned": "Plaanis",
+        "na": "–",
+        "all": "kõik {proofread} seni üle loetud rida pärinevad",
+        "some": "{proofread} seni üle loetud reast {owner} pärinevad",
+        "ahead": (" Sammud 4 ja 5 pidid toimuma enne ülelugemist, et nõrgemad read jõuaksid ette; "
+                  "{who} omaniku mängusisesest testimisest, mis toimus enne neid samme."),
+        "note": ("<sub>Uuendatud {today} skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk "
+                 "näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks "
+                 "(mängus või ülevaatustööriistas).{ahead} Piltide nimekiri on failis "
+                 "[notes/images.json](notes/images.json).</sub>"),
+    },
+}
+READMES = {"en": "README.md", "et": "README.et.md"}
+
+
+def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = "en") -> str:
+    """``t`` from text_counts, ``i`` from image_counts, ``s`` from step_counts; ``lang`` picks the ``LABELS``."""
+    L = LABELS[lang]
     today = dt.date.today().isoformat()
     total = t["total"]
 
@@ -176,35 +226,29 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int]) -> str:
         return bar(done, total)
 
     def planned(done: int) -> str:
-        return text(done) if done else "Planned"
+        return text(done) if done else L["planned"]
 
-    rows = [
-        ("1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru)", text(s["drafted"]), "n/a"),
-        ("2. Translated: Claude Opus 5.5 (ships in the pack)", text(t["translated"]),
-         bar(i["translated"], i["total"])),
-        ("3. Second-opinion review: Grok 4.7", text(t["ai_checked"]), "n/a"),
-        ("4. Meaning check: CometKiwi + back-translation (TartuNLP et→en)", planned(s["meaning"]), "n/a"),
-        ("5. Naturalness score: EstLLM-8B", planned(s["naturalness"]), "n/a"),
-        ("6. Hard checks: placeholders, glued case endings, font glyphs", text(s["hard_checked"]), "n/a"),
-        ("7. Proofread by a person", text(t["proofread"]), bar(i["proofread"], i["total"])),
+    na = L["na"]
+    cells = [
+        (text(s["drafted"]), na),
+        (text(t["translated"]), bar(i["translated"], i["total"])),
+        (text(t["ai_checked"]), na),
+        (planned(s["meaning"]), na),
+        (planned(s["naturalness"]), na),
+        (text(s["hard_checked"]), na),
+        (text(t["proofread"]), bar(i["proofread"], i["total"])),
     ]
-    if t["proofread"] == s["owner_proofread"]:
-        who = f"all {num(t['proofread'])} lines proofread so far come"
-    else:
-        who = f"{num(s['owner_proofread'])} of the {num(t['proofread'])} lines proofread so far come"
-    ahead = ""
-    if not (s["meaning"] and s["naturalness"]):
-        ahead = (" Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; "
-                 f"{who} from the owner's in-game testing, ahead of those steps.")
+    rows = [(step, a, b) for step, (a, b) in zip(L["steps"], cells)]
+    counts = {"proofread": num(t["proofread"]), "owner": num(s["owner_proofread"])}
+    who = (L["all"] if t["proofread"] == s["owner_proofread"] else L["some"]).format(**counts)
+    ahead = "" if s["meaning"] and s["naturalness"] else L["ahead"].format(who=who)
     return "\n".join([
         START,
-        f"| Step | **Text** ({num(total)} lines) | **Images with text** ({num(i['total'])}) |",
+        L["head"].format(total=num(total), images=num(i["total"])),
         "|---|---|---|",
         *(f"| {step} | {a} | {b} |" for step, a, b in rows),
         "",
-        f"<sub>Updated {today} by `tools/progress.py`. A line counts as translated once the pack "
-        "ships Estonian for it; proofread means a person read and approved it (in-game or in the "
-        f"review tool).{ahead} Images are listed in [notes/images.json](notes/images.json).</sub>",
+        L["note"].format(today=today, ahead=ahead),
         END,
     ])
 
@@ -216,9 +260,23 @@ def load_fonts(content: Path) -> dict[str, set[str]]:
     return font_audit.load_fonts(content, font_audit.REPORT_CHARS)
 
 
-def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES) -> str:
+def counts(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES):
+    """The ``(text, images, steps)`` counts that ``render`` takes."""
+    return text_counts(db, batches), image_counts(images), step_counts(db, load_fonts(content))
+
+
+def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES,
+          lang: str = "en") -> str:
     """The progress block for the README (also used for the release notes by ``sdvet.release``)."""
-    return render(text_counts(db, batches), image_counts(images), step_counts(db, load_fonts(content)))
+    return render(*counts(db, batches, images, content), lang=lang)
+
+
+def replace_block(path: Path, block: str) -> None:
+    text = path.read_text(encoding="utf-8")
+    new, n = re.subn(re.escape(START) + r".*?" + re.escape(END), lambda _: block, text, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"expected one progress block in {path}, found {n}")
+    path.write_text(new, encoding="utf-8")
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -226,16 +284,19 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--db", type=Path, required=True)
     ap.add_argument("--batches", type=Path, help="batch folders with Grok review files (default: <db folder>/batches)")
     ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content with the fonts")
-    ap.add_argument("--readme", type=Path, default=ROOT / "README.md")
+    ap.add_argument("--readme", type=Path, default=ROOT / READMES["en"])
+    ap.add_argument("--readme-et", type=Path, help=f"Estonian README (default: {READMES['et']} next to --readme; "
+                    "skipped if it doesn't exist)")
     ap.add_argument("--images", type=Path, default=IMAGES)
     a = ap.parse_args(argv)
-    block = table(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser())
-    readme = a.readme.read_text()
-    new, n = re.subn(re.escape(START) + r".*?" + re.escape(END), block, readme, flags=re.S)
-    if n != 1:
-        raise SystemExit(f"expected one progress block in {a.readme}, found {n}")
-    a.readme.write_text(new)
-    print(block)
+    data = counts(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser())
+    readme_et = a.readme_et or a.readme.with_name(READMES["et"])
+    if not a.readme.exists():
+        raise SystemExit(f"no README at {a.readme}")
+    replace_block(a.readme, render(*data))
+    if a.readme_et or readme_et.exists():
+        replace_block(readme_et, render(*data, lang="et"))
+    print(render(*data))
 
 
 if __name__ == "__main__":

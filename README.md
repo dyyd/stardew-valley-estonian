@@ -1,5 +1,7 @@
 # Stardew Valley in Estonian (Eesti keel)
 
+**English** · [Eesti keeles](README.et.md)
+
 An Estonian (`et`) language pack for **Stardew Valley 1.6** on PC (Steam), built as a
 [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) content pack for
 [SMAPI](https://smapi.io/). Most of the text is machine-assisted translation that is being
@@ -182,6 +184,8 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 - Style: simple, child-friendly spoken Estonian; translate the meaning, not the words; informal
   *sina*; no š/ž; UI labels must fit their boxes. See `prompts/style-et.md`.
 - Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
+- [README.et.md](README.et.md) repeats the player-facing sections (intro, progress, installing,
+  caveats, reporting problems, licence) in Estonian. Change both files together.
 
 ### Usage
 
@@ -192,7 +196,7 @@ uv run pytest                                                    # tests (no gam
 uv run python -m sdvet.extract content ~/sdvet/work/strings.db   # unpacked text -> database
 uv run python tools/make_textures.py --content <unpacked PNGs>   # images (generated, not committed)
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
-uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table
+uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table (both READMEs)
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
 ```
 
