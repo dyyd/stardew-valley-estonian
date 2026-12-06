@@ -3,7 +3,7 @@ import json
 import pytest
 
 from sdvet.db import Store
-from sdvet.extract import extract, group_of, main, script_segments
+from sdvet.extract import extract, group_of, is_embedded_script, main, script_segments
 
 
 def write(root, asset, data, **langs):
@@ -146,6 +146,51 @@ def test_festival_plain_fields_and_scripts(content, tmp_path):
     assert got[(a, "Bob")]["speaker"] == "Bob"
     assert got[(a, "Bob_spouse_y2")]["speaker"] == "Bob"
     assert got[(a, "set-up#q0")]["sources"] == {"de": "Willkommen."}
+
+
+# --- event scripts stored in string assets (#6) ---------------------------------------
+
+EMBEDDED = 'tune/-1000 -1000/farmer 5 7 2 Bob 4 4 0/skippable/speak Bob "Hi there, @."/pause 400/message "A sign."/end'
+EMBEDDED_DE = 'tune/-1000 -1000/farmer 5 7 2 Bob 4 4 0/skippable/speak Bob "Hallo, @."/pause 400/message "Ein Schild."/end'
+TAIL = 'pause 50/pause 1000/speak Bob "Thanks a lot."/end'
+
+
+@pytest.mark.parametrize("text,expected", [
+    (EMBEDDED, True), (TAIL, True),
+    ("Hello there/General Kenobi", False),           # ordinary text with a slash
+    ("tune/-1000 -1000/farmer 5 7 2/pause 10/end", False),  # a script without dialogue: nothing to split
+    ('You did it!"/pause 300/speak Bob "Wow.', False),  # a fragment that starts inside a quote stays one row
+])
+def test_is_embedded_script(text, expected):
+    assert is_embedded_script(text) is expected
+
+
+def test_embedded_scripts_in_string_assets_are_split_like_events(content, tmp_path):
+    write(content, "Strings/Locations", {"Isle_Event": EMBEDDED, "Tail": TAIL, "Sign": "Closed / Open"},
+          de_DE={"Isle_Event": EMBEDDED_DE, "Tail": TAIL.replace("Thanks a lot.", "Danke."), "Sign": "Zu / Offen"})
+    write(content, "Data/ExtraDialogue", {"Cave_event": EMBEDDED, "Hi": "Hello.", "Bye": "Bye now."})
+    got, stats = run(content, tmp_path)
+    assert set(got) == {("Strings/Locations", k) for k in ("Isle_Event#q0", "Isle_Event#q1", "Tail#q0", "Sign")} | {
+        ("Data/ExtraDialogue", k) for k in ("Cave_event#q0", "Cave_event#q1", "Hi", "Bye")}
+    q0 = got[("Strings/Locations", "Isle_Event#q0")]
+    assert (q0["en"], q0["speaker"], q0["grp"], q0["sources"]) == ("Hi there, @.", "Bob", "maps", {"de": "Hallo, @."})
+    assert got[("Strings/Locations", "Isle_Event#q1")]["speaker"] is None
+    assert got[("Strings/Locations", "Tail#q0")]["sources"] == {"de": "Danke."}
+    assert got[("Data/ExtraDialogue", "Cave_event#q0")]["grp"] == "dialogue"
+    assert stats["maps"]["rows"] == 4
+
+
+def test_reextract_keeps_old_whole_script_row_and_is_idempotent(content, tmp_path):
+    store = Store(tmp_path / "s.db")
+    store.upsert_string("Strings/Locations", "Isle_Event", EMBEDDED, {})  # as an older extractor stored it
+    old = dict(store.db.execute("SELECT * FROM strings").fetchone())
+    write(content, "Strings/Locations", {"Isle_Event": EMBEDDED})
+    extract(content, store)
+    first = rows(store)
+    extract(content, store)
+    assert rows(store) == first
+    assert set(first) == {("Strings/Locations", k) for k in ("Isle_Event", "Isle_Event#q0", "Isle_Event#q1")}
+    assert dict(store.db.execute("SELECT * FROM strings WHERE key='Isle_Event'").fetchone()) == old
 
 
 # --- / records ---------------------------------------------------------------
