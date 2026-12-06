@@ -38,7 +38,7 @@ def work(tmp_path):
         ("Characters/Dialogue/Abigail", "Tue", "Bye."),    # 5 shipped, flagged by Grok, auto-applied
         ("Data/mail", "m1", "Dear @."),          # 6 shipped, in an unreviewed batch
         ("Data/mail", "m2", "Hello."),           # 7 English changed after its reviewed batch
-        ("Strings/credits", "1", "[3]Code:"),    # 8 the build cannot patch the credits list
+        ("Strings/credits", "1", "[3]Code:"),    # 8 shipped: the credits list is patched too (#7)
         ("Strings/UI", "D", "OK"),               # 9 identical to English: not shipped
         ("Strings/UI", "E", "Date"),             # 10 review tool accept, then owner flag: shipped, not proofread
         ("Strings/UI", "F", "Fig"),              # 11 owner-feedback, then grok-review-auto: the owner's text wins
@@ -68,10 +68,10 @@ def work(tmp_path):
 
 def test_text_counts(work):
     t = progress.text_counts(work / "strings.db", work / "batches")
-    # translated: 1, 2, 4, 5, 6, 7, 10, 11 (10 is flagged by a person, but a flag does not stop shipping, #19).
+    # translated: 1, 2, 4, 5, 6, 7, 8, 10, 11 (10 is flagged by a person, but a flag does not stop shipping, #19).
     # ai_checked: 4 and 5 (reviewed batch, current English) + 1 and 11 (proofread); proofread: 1 and 11 (a later
     # machine edit does not cancel a person's decision, #19), not 10 (flagged by a person afterwards)
-    assert t == {"total": 11, "translated": 8, "ai_checked": 4, "proofread": 2}
+    assert t == {"total": 11, "translated": 9, "ai_checked": 4, "proofread": 2}
 
 
 def test_batches_default_to_the_db_folder(work):
@@ -107,8 +107,8 @@ def test_step_counts(work):
     store.set_score(4, "agreement", 0.9)  # computed today, but not a meaning or naturalness signal
     store.db.close()
     s = progress.step_counts(db, fonts())
-    # drafted: 1, 2, 4; hard_checked: all 8 translated rows pass; owner_proofread: 1 and 11 end on an owner edit
-    assert s == {"drafted": 3, "meaning": 0, "naturalness": 0, "hard_checked": 8, "owner_proofread": 2}
+    # drafted: 1, 2, 4; hard_checked: all 9 translated rows pass; owner_proofread: 1 and 11 end on an owner edit
+    assert s == {"drafted": 3, "meaning": 0, "naturalness": 0, "hard_checked": 9, "owner_proofread": 2}
 
 
 def test_step_counts_count_rows_with_a_planned_signal(work):
@@ -133,8 +133,8 @@ def test_hard_checks_fail_on_placeholders_case_endings_and_fonts(work):
     add_shipped(db, "Strings/UI", "K", "Shock", "Šokk – „jah“")        # fine: sh/ASCII in the fallback, glyphs in full
     for full_mode in (False, True):
         s = progress.step_counts(db, fonts(missing="ðšŠ–„“"), full_mode)
-        assert s["hard_checked"] == 10
-    assert progress.text_counts(db)["translated"] == 13
+        assert s["hard_checked"] == 11
+    assert progress.text_counts(db)["translated"] == 14
 
 
 def test_full_mode_text_is_checked_with_the_glyphs_added(work):

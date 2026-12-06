@@ -168,3 +168,10 @@ def test_chat_format_labels_in_brackets_are_text():
     # Game tokens and sprite commands in brackets stay tokens.
     for code in ("[FarmerStat monstersKilled]", "[textcolor black]", "[image]", "[FarmName]"):
         assert [t.text for t in mask(f"x {code} y")[1]] == [code]
+
+
+def test_credits_size_tag_is_structural_so_a_glued_heading_is_not_an_inflection():
+    masked, tokens = mask("[3]Gardening:")
+    assert [t.kind for t in tokens] == ["structural"]
+    assert check(masked.replace("Gardening", "Aiandus"), tokens) == []
+    assert [t.kind for t in mask("Here, take this. [253]")[1]] == ["insert"]  # a gift reference stays an insert

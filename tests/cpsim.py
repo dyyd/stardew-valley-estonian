@@ -46,3 +46,24 @@ def apply_patch(asset: str, data: dict, patch: dict) -> dict:
                 parts[n] = "" if v is None else v
         out[key] = sep.join(parts)
     return out
+
+
+def apply_list_patch(data: list, patch: dict) -> list:
+    """Return a copy of a list of strings with the patch's Entries applied the way CP's ListKeyValueEditor does: a
+    key "#N" (blank before the "#") is a position, any other key is the string itself and names the first equal
+    entry; a found entry is replaced in place (removed for null), an unknown key appends the value."""
+    out = list(data)
+    for k, v in (patch.get("Entries") or {}).items():
+        head, sep, tail = k.partition("#")
+        pos = int(tail) if sep and not head.strip() and tail.lstrip("-").isdigit() else None
+        idx = pos if pos is not None and 0 <= pos < len(out) else None
+        if pos is None:
+            idx = next((i for i, s in enumerate(out) if s == k), None)
+        if idx is None:
+            if v is not None:
+                out.append(v)
+        elif v is None:
+            del out[idx]
+        else:
+            out[idx] = v
+    return out
