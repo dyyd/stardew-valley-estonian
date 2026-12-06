@@ -127,7 +127,8 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 - **Text drawn into pictures**: the community board heading ("Help Wanted"), calendar weekday
   headings, the day-1 tutorial hints that slide in from the left, the journal's "NEW!" label,
   season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
-  and signs painted into map tiles (Pierre's "High quality seeds", the sewer plate, the "dog" fence).
+  Pierre's "High quality seeds" poster (a Billboard calendar picture), and signs painted into map tiles
+  (the sewer plate, the "dog" fence).
 - **Credits** (a list-type asset the build can't patch yet) and the **Desert Festival** event file.
 - **Personal names stay English**: characters (Linus, Pierre) and the brands Joja and Qi. They take
   ordinary Estonian endings (Pierre'i). Places, businesses, festivals and titles are translated
@@ -301,6 +302,7 @@ uv run python tools/make_textures.py --content <unpacked PNGs>   # images (gener
 uv run python tools/make_glyphs.py ...                           # š ž „ “ ” … – glyphs (generated, not committed)
 uv run python tools/image_inventory.py --content <unpacked PNGs> # text areas in images: diff vs official variants -> ~/sdvet/work/images
 uv run python tools/image_sheet.py                               # owner's comparison sheet (needs transcriptions.json) -> ~/sdvet/work/export/images
+uv run python tools/image_review.py --content <unpacked PNGs>   # generated image text: en / et / in-sheet review -> ~/sdvet/work/export/images/phase-a.html
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
 uv run python -m sdvet.confusables fonts [--write] [--render DIR]  # look-alike letters per font -> data/confusable_pairs.json

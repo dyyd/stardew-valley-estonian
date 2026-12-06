@@ -460,6 +460,8 @@ VARIANT_PATCHES = [
     ("IntroSign.png", "Minigames/Intro", "es-ES", (40, 170, 120, 225)),
     # event Skip button: "SKIP>" -> the wordless ">>>" button of de-DE
     ("CursorsSkip.png", "LooseSprites/Cursors", "de-DE", (190, 400, 240, 430)),
+    # letter "NEW" marker -> the wordless "!" of fr-FR (it-IT has the same)
+    ("CursorsMailNew.png", "LooseSprites/Cursors", "fr-FR", (139, 436, 163, 451)),
 ]
 
 
@@ -506,6 +508,29 @@ def main(argv: list[str] | None = None) -> None:
     write_all(a.content, a.out)
 
 
+def write_text_areas(content: Path, out: Path, areas: list | None = None) -> list[dict]:
+    """The small text areas of tools/image_areas.py (letters cut from the official variants, see
+    tools/image_text.py): one PNG per area, one EditImage entry per copy of it. Areas waiting for an owner choice
+    are not shipped."""
+    import image_areas
+    import image_text
+
+    cut = image_text.Cutter(image_text.Content(content))
+    entries = []
+    for area in image_areas.AREAS if areas is None else areas:
+        if area.owner:
+            print(f"skipped {area.id}: needs owner choice {list(area.owner)}")
+            continue
+        name = f"Text_{area.id}.png"
+        for i, (img, box) in enumerate(image_text.patches(cut, area)):
+            if i == 0:
+                img.save(out / name)
+                print(f"wrote {out / name} {img.size}")
+            entries.append({"file": name, "target": area.asset, "action": "EditImage",
+                            "area": [box[0], box[1], box[2] - box[0], box[3] - box[1]], "size": list(img.size)})
+    return entries
+
+
 def write_all(content: Path, out: Path) -> list[dict]:
     """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
     ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
@@ -525,6 +550,7 @@ def write_all(content: Path, out: Path) -> list[dict]:
     for name, asset, variant, window in VARIANT_PATCHES:
         img, area = variant_patch(content, asset, variant, window)
         save(img, name, asset, "EditImage", area)
+    entries += write_text_areas(content, out)
     (out / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
     return entries
 
