@@ -6,7 +6,8 @@
   dashes→-. Shipped when Font Smasher is not installed (or the build has no glyph bundle).
 
 Both modes turn no-break and thin spaces into plain spaces, and characters outside the full set that the fonts can't
-draw (« » ‘ ’ ‚ — ‒ −) get their fallback replacement in the full mode too. In an event-script segment (``#q`` key)
+draw (« » ‘ ’ ‚ ‒ −) get their fallback replacement in the full mode too; the em dash — becomes the en dash – in the
+full mode (Estonian uses – for dashes) and - in the fallback. In an event-script segment (``#q`` key)
 a straight double quote would end the quoted text, so curly and unescaped straight double quotes become ' in both
 modes (the English scripts quote with ' too; an escaped \\" is kept).
 
@@ -33,8 +34,9 @@ FALLBACK_MAP = {
     "–": "-", "—": "-", "‒": "-", "−": "-",  # en/em/figure dash, minus
     " ": " ", " ": " ", " ": " ", " ": " ",  # no-break / narrow no-break / thin / figure space
 }
-# The full mode keeps FULL_CHARS and replaces the rest like the fallback.
-FULL_MAP = {c: r for c, r in FALLBACK_MAP.items() if c not in FULL_CHARS}
+# The full mode keeps FULL_CHARS and replaces the rest like the fallback, except the em dash: Estonian writes
+# dashes as the en dash (owner decision, issue #1), so — becomes – rather than -.
+FULL_MAP = {c: r for c, r in FALLBACK_MAP.items() if c not in FULL_CHARS} | {"—": "–"}
 # Characters that must never reach the fallback text.
 FALLBACK_FORBIDDEN = frozenset(FALLBACK_MAP)
 # Estonian-only characters: never in the English text, so a validator without the English assets can still tell

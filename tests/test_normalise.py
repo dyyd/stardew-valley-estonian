@@ -24,7 +24,13 @@ def test_fallback_mode_spells_the_vanilla_way():
 def test_both_modes_replace_spaces_and_what_no_font_has():
     for mode in (FULL, FALLBACK):
         assert normalise("1 000 g x y", mode=mode) == "1 000 g x y"
-        assert normalise("«a» ’b — c", mode=mode) == '"a" \'b - c'
+        assert normalise("«a» ’b ‒ c", mode=mode) == '"a" \'b - c'
+
+
+def test_em_dash_is_the_en_dash_in_full_mode():
+    assert normalise("a — b—c", mode=FULL) == "a – b–c"
+    assert normalise("a — b—c", mode=FALLBACK) == "a - b-c"
+    assert fallback(normalise("a — b")) == normalise("a — b", mode=FALLBACK)
 
 
 def test_estonian_letters_and_plain_text_are_untouched():
@@ -70,5 +76,5 @@ def test_shipped_rows_ship_the_full_text(tmp_path):
     store.add_review(book, "edit", "Leidsid raamatu „{0}“… ", reviewer="owner-feedback")
     store.add_candidate(sign, "claude-opus-5-5", "multi", "Silt…", [])
     got = {r["key"]: text for r, text in shipped_rows(store, {"ui"})}
-    assert got == {"Hours": "Avatud 09:00-17:00", "Book": "Leidsid raamatu „{0}“… "}
+    assert got == {"Hours": "Avatud 09:00–17:00", "Book": "Leidsid raamatu „{0}“… "}
     assert fallback(got["Book"]) == 'Leidsid raamatu "{0}"... '
