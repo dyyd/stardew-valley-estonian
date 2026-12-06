@@ -1,0 +1,320 @@
+"""Consistency check over the shipped text (issue #31): glossary terms, identical lines, leftover English names.
+
+    uv run python -m sdvet.consistency [--db ~/sdvet/work/strings.db] [--groups ui,items,...]
+                                       [--decisions data/glossary_decisions.json] [--out ~/sdvet/work] [--strict]
+
+Three checks, over the text the pack ships (``sdvet.build.shipped_rows``, every group by default):
+
+1. **glossary**: for every entry of ``data/glossary_decisions.json``, a shipped row whose English contains the term
+   (word boundary, case-insensitive, longest term first, optional plural -s/-es) must contain the decided Estonian
+   (stem-aware: ``has_form``); **rejected**: such a row lacks it and has one of the entry's ``rejected`` forms
+   instead. A rejected form is only looked for in rows whose English has the term: the same Estonian word can be
+   right for another English word (päkapikk is rejected for Dwarf but is the word for Elf).
+2. **identical**: rows whose masked English is the same (``group_key``: placeholders numbered in order, runtime
+   inserts equal; a different portrait code or speaker does not split a group) but whose shipped Estonian differs,
+   compared with the codes aligned to the English placeholder ids.
+3. **english**: such a row lacks the decided Estonian and still has the English name (an entry whose ``et``
+   differs from its ``en``; an Estonian case ending may follow), e.g. "Pelican Town" after it became Pelikanilinn.
+   Only rows whose English has the term: an English name can be an Estonian word too (Loom, loomad).
+
+A finding of an entry that has a ``residual`` note (a known, explained exception) is counted as explained and not
+as a problem. ``sdvet.build`` prints the summary as a warning, ``sdvet.release build --strict-consistency`` fails on
+unexplained findings, and the review tool filters on them ("inconsistent"). The report quotes game text, so it is
+written outside the repo (``--out``, default ~/sdvet/work): ``consistency.tsv`` (one line per finding and row) and
+``consistency.txt`` (summary and findings grouped by term).
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import re
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+
+from sdvet.mask import mask
+from sdvet.passes.claude_batches import align
+
+ROOT = Path(__file__).resolve().parents[2]
+DECISIONS = ROOT / "data" / "glossary_decisions.json"
+WORK = Path("~/sdvet/work").expanduser()
+ALL_GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
+KINDS = ("glossary", "rejected", "identical", "english")
+PH = re.compile(r'<x id="\d+"/>')
+WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
+
+
+# --- stems (shared with tools/term_consistency.py) ----------------------------------------------------------
+
+
+def word_stems(w: str) -> set[str]:
+    """Stems that inflected forms of `w` start with: the first ~5 letters (shorter words lose their last
+    letter so 'laut' matches 'lauda'), plus the common Estonian stem alternations: -ne adjectives
+    (kuldne -> kuldse), -as nouns (kangas -> kanga), contracting -el/-er/-ur/-ar/-al (pähkel -> pähkli)."""
+    out = {w[:5] if len(w) > 5 else w[:max(3, len(w) - 1)]}
+    if len(w) >= 5 and w.endswith(("ne", "as")):
+        out.add(w[:-2][:5])
+    if len(w) >= 5 and w[-2:] in ("el", "er", "ur", "ar", "al"):
+        out.add((w[:-2] + w[-1])[:5])
+    return out
+
+
+def stems(et: str) -> list[set[str]]:
+    return [word_stems(w) for w in WORD.findall(PH.sub(" ", et).lower()) if len(w) > 2]
+
+
+@lru_cache(maxsize=4096)
+def _form_stems(form: str) -> tuple[tuple[str, ...], ...]:
+    return tuple(tuple(s) for s in stems(form))
+
+
+def has_form(et: str, form: str, word_start: bool = False) -> bool:
+    """True when every word of `form` (longer than two letters) occurs in `et` in some inflected form; with
+    ``word_start`` the stem must start a word (stricter: for rejected forms, where a false hit is a false alarm)."""
+    text = PH.sub(" ", et).lower()
+    st = _form_stems(form)
+    if not st:
+        return False
+    if word_start:
+        words = WORD.findall(text)
+        return all(any(w.startswith(s) for s in alts for w in words) for alts in st)
+    return all(any(s in text for s in alts) for alts in st)
+
+
+def norm(et: str) -> str:
+    return PH.sub("", et).strip().strip(".!").strip().strip("'\"„“”‘’").strip()
+
+
+# --- grouping identical lines ------------------------------------------------------------------------------
+
+
+def group_key(en: str) -> str:
+    """Rows with the same key are "the same line": the masked English (placeholders numbered in order) plus the
+    runtime inserts (``@``, ``{0}``, ``%farm``: a different insert changes the meaning). Structural codes may differ
+    (a portrait ``$h`` vs ``$s``); they are carried over by placeholder id (``transfer``)."""
+    masked, tokens = mask(en)
+    return masked + "\x00" + "\x00".join(t.text for t in tokens if t.kind == "insert")
+
+
+def transfer(text: str, from_en: str, to_en: str) -> str:
+    """`text` (Estonian for `from_en`) with its codes replaced by those of `to_en` at the same placeholder ids:
+    the Estonian of one copy of a line made fit for another copy (same ``group_key``)."""
+    if from_en == to_en:
+        return text
+    pool: dict[str, list[int]] = defaultdict(list)
+    for t in mask(from_en)[1]:
+        pool[t.text].append(t.id)
+    target = {t.id: t.text for t in mask(to_en)[1]}
+    masked, toks = mask(text)
+    out = {}
+    for t in toks:  # the n-th occurrence of a code takes the id of the n-th identical code of from_en
+        out[t.id] = target.get(pool[t.text].pop(0), t.text) if pool[t.text] else t.text
+    return PH.sub(lambda m: out[int(m.group(0)[7:-3])], masked)
+
+
+def aligned(text: str, en: str) -> str:
+    """The Estonian with its codes as the English line's placeholder ids, for comparing copies."""
+    return re.sub(r"\s+", " ", align(text, mask(en)[1])).strip()
+
+
+# --- the check ---------------------------------------------------------------------------------------------
+
+
+@dataclass
+class Finding:
+    kind: str  # one of KINDS
+    term: str  # the glossary term, or the (masked) English line for "identical"
+    expected: str  # the decided Estonian, or the variants for "identical"
+    ids: list[int]
+    note: str = ""  # what was found instead (a rejected form, the English name, ...)
+    residual: str | None = None  # the glossary entry's known-exception note: an explained finding
+
+    @property
+    def explained(self) -> bool:
+        return bool(self.residual)
+
+
+@dataclass
+class Report:
+    findings: list[Finding] = field(default_factory=list)
+    rows: dict[int, dict] = field(default_factory=dict)  # id -> {asset, key, en, et} of the rows checked
+    terms: int = 0
+
+    def counts(self, explained: bool = False) -> Counter:
+        return Counter(f.kind for f in self.findings if f.explained == explained)
+
+    def problems(self) -> list[Finding]:
+        return [f for f in self.findings if not f.explained]
+
+    def by_row(self) -> dict[int, list[str]]:
+        """Row id -> short messages of the unexplained findings it is in (for the review tool)."""
+        out: dict[int, list[str]] = defaultdict(list)
+        for f in self.problems():
+            for i in f.ids:
+                out[i].append(message(f))
+        return out
+
+    def summary(self) -> str:
+        c, x = self.counts(), self.counts(explained=True)
+        rows = len({i for f in self.problems() for i in f.ids})
+        return (f"consistency: {sum(c.values())} findings in {rows} rows ("
+                + ", ".join(f"{k} {c[k]}" for k in KINDS)
+                + f"); {sum(x.values())} explained by glossary residual notes; "
+                  f"{len(self.rows)} shipped rows, {self.terms} glossary terms")
+
+    def write(self, out: Path) -> tuple[Path, Path]:
+        out.mkdir(parents=True, exist_ok=True)
+        tsv, txt = out / "consistency.tsv", out / "consistency.txt"
+        one = lambda s: str(s).replace("\t", " ").replace("\n", "↵")  # noqa: E731
+        with open(tsv, "w", encoding="utf-8") as f:
+            f.write("kind\tterm\texpected\tnote\texplained\tid\tasset|key\ten\tet\n")
+            for x in self.findings:
+                for i in x.ids:
+                    r = self.rows[i]
+                    f.write("\t".join(one(v) for v in (x.kind, x.term, x.expected, x.note, "yes" if x.explained else "",
+                                                       i, f"{r['asset']}|{r['key']}", r["en"], r["et"])) + "\n")
+        with open(txt, "w", encoding="utf-8") as f:
+            f.write(self.summary() + "\n")
+            for kind in KINDS:
+                for x in self.findings:
+                    if x.kind != kind:
+                        continue
+                    f.write(f"\n[{kind}{', explained' if x.explained else ''}] {message(x)}"
+                            + (f" | residual: {x.residual}" if x.residual else "") + "\n")
+                    for i in x.ids:
+                        r = self.rows[i]
+                        f.write(f"  #{i} {r['asset']}:{r['key']}: {one(r['en'])} => {one(r['et'])}\n")
+        return tsv, txt
+
+
+def message(f: Finding) -> str:
+    if f.kind == "glossary":
+        return f"{f.term!r} should be {f.expected!r}" + (f" (has {f.note!r})" if f.note else "")
+    if f.kind == "rejected":
+        return f"{f.term!r} uses rejected {f.note!r}, decided {f.expected!r}"
+    if f.kind == "english":
+        return f"English {f.note!r} left in (decided {f.expected!r})"
+    return f"{len(f.ids)} copies of the same English line, Estonian differs: {f.expected}"
+
+
+def load_decisions(path: Path = DECISIONS) -> list[dict]:
+    return json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else []
+
+
+def _term_regex(terms: list[str]) -> re.Pattern | None:
+    if not terms:
+        return None
+    ordered = sorted(terms, key=lambda s: (-len(s), s))
+    # plural -s, and -es only after sibilants (so 'Cloth' is not 'clothes'); longest term first
+    # matched against lowercased text: much faster than re.I with this many alternatives
+    return re.compile(r"(?<![\w'’])(" + "|".join(re.escape(t.lower()) for t in ordered)
+                      + r")(?:(?<=[sxz])es|(?<=ch)es|(?<=sh)es|s)?(?![\w])")
+
+
+def _name_regex(names: list[str]) -> re.Pattern | None:
+    """English names as written (case-sensitive), longest first; an Estonian case ending of up to three letters
+    may follow ("Moon Huti", "Pelican Town'is"), a longer word does not ("Moonfall")."""
+    if not names:
+        return None
+    ordered = sorted(names, key=lambda s: (-len(s), s))
+    return re.compile(r"(?<![\w'’])(" + "|".join(re.escape(t) for t in ordered)
+                      + r")(?:['’-]?[a-zäöüõšž]{1,3})?(?![^\W\d_])")
+
+
+def check(rows, decisions: list[dict]) -> Report:
+    """Run the three checks over ``(row, text)`` pairs (row: a mapping with id, asset, key, en; text: the shipped
+    Estonian), as ``sdvet.build.shipped_rows`` yields them."""
+    rep = Report()
+    for r, text in rows:
+        rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text}
+    dec = {}
+    for d in decisions:
+        if d.get("en") and d.get("et"):
+            dec.setdefault(d["en"].lower(), d)
+    rep.terms = len(dec)
+
+    # 1./3. rows whose English has a term: the decided Estonian, else a rejected form, the English name left in, or
+    # neither (glossary)
+    rx = _term_regex([d["en"] for d in dec.values()])
+    occ: dict[str, list[int]] = defaultdict(list)
+    if rx:
+        for i, r in rep.rows.items():
+            for key in dict.fromkeys(m.group(1).lower() for m in rx.finditer(PH.sub(" ", r["en"]).lower())):
+                occ[key].append(i)
+    # decided names that keep a translated English word ("Stardrop Saloon" stays while Stardrop -> Tähepiisk) are
+    # blanked out before looking for a left-in English name
+    names = {k: _name_regex([d["en"]]) for k, d in dec.items() if d["et"].lower() != d["en"].lower()}
+    names = {k: n for k, n in names.items() if not n.search(dec[k]["et"])}
+    kept = [d["et"] for d in dec.values() if any(n.search(d["et"]) for n in names.values())]
+    krx = re.compile("|".join(re.escape(k) for k in sorted(kept, key=len, reverse=True)), re.I) if kept else None
+    for key, ids in occ.items():
+        d = dec[key]
+        found: dict[tuple[str, str], list[int]] = defaultdict(list)
+        rejected = [f for f in d.get("rejected") or [] if f and f.lower() != d["et"].lower()]
+        for i in ids:
+            et = rep.rows[i]["et"]
+            if has_form(et, d["et"]):
+                continue  # a rejected form next to the decided one is not reported (often a different word)
+            if hit := next((f for f in rejected if has_form(et, f, True) and not has_form(d["et"], f)), None):
+                found["rejected", hit].append(i)
+            elif key in names and names[key].search(krx.sub(" ", et) if krx else et):
+                found["english", d["en"]].append(i)
+            else:
+                found["glossary", ""].append(i)
+        for (kind, note), xs in found.items():
+            rep.findings.append(Finding(kind, d["en"], d["et"], xs, note, d.get("residual")))
+
+    # 2. identical masked English, different shipped Estonian
+    groups: dict[str, list[int]] = defaultdict(list)
+    for i, r in rep.rows.items():
+        groups[group_key(r["en"])].append(i)
+    for ids in groups.values():
+        if len(ids) < 2:
+            continue
+        variants = Counter(aligned(rep.rows[i]["et"], rep.rows[i]["en"]) for i in ids)
+        if len(variants) > 1:
+            en = rep.rows[ids[0]]["en"]
+            d = dec.get(norm(en).lower())
+            shown = " | ".join(f"{unmasked(v)!r} ×{n}" for v, n in variants.most_common())
+            rep.findings.append(Finding("identical", en, shown, sorted(ids), "", d.get("residual") if d else None))
+    return rep
+
+
+def unmasked(v: str) -> str:
+    return PH.sub("·", v)
+
+
+def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None) -> Report:
+    from sdvet.build import shipped_rows  # build imports this module lazily too
+
+    return check(shipped_rows(store, set(groups)), load_decisions() if decisions is None else decisions)
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser(prog="python -m sdvet.consistency")
+    ap.add_argument("--db", type=Path, default=WORK / "strings.db")
+    ap.add_argument("--groups", default=",".join(ALL_GROUPS))
+    ap.add_argument("--decisions", type=Path, default=DECISIONS)
+    ap.add_argument("--out", type=Path, default=WORK, help="report directory (outside the repo: it quotes game text)")
+    ap.add_argument("--strict", action="store_true", help="exit 1 when there are unexplained findings")
+    a = ap.parse_args(argv)
+    from sdvet.db import Store
+
+    if not a.db.expanduser().exists():
+        raise SystemExit(f"{a.db} not found")
+    rep = check_store(Store(a.db.expanduser()), [g.strip() for g in a.groups.split(",") if g.strip()],
+                      load_decisions(a.decisions))
+    out = a.out.expanduser().resolve()
+    if out == ROOT or ROOT in out.parents:
+        raise SystemExit(f"{out} is inside the repo; the report quotes game text")
+    tsv, txt = rep.write(out)
+    print(rep.summary())
+    print(f"report: {txt}  {tsv}")
+    if a.strict and rep.problems():
+        raise SystemExit(1)
+
+
+if __name__ == "__main__":
+    main()

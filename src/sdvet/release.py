@@ -3,13 +3,15 @@
 Usage (repo root):
 
     uv run python -m sdvet.release build 0.1.0-alpha.1 [--db ~/sdvet/work/strings.db] [--content content]
-                                                       [--reuse PACK_DIR] [--dist dist]
+                                                       [--reuse PACK_DIR] [--dist dist] [--strict-consistency]
     uv run python -m sdvet.release validate dist/EestiKeel-0.1.0-alpha.1.zip [--version 0.1.0-alpha.1]
 
 ``build`` builds the pack fresh from the DB (needs the unpacked game text, so it only runs on a machine that has
 it), or with ``--reuse`` takes an existing build after checking it is newer than the DB. It then writes the
 release manifest, zips ``[CP] Eesti keel/`` as ``dist/EestiKeel-<version>.zip``, validates the zip, and writes
-``EestiKeel-<version>.sha256`` and ``release-notes-<version>.md`` next to it.
+``EestiKeel-<version>.sha256`` and ``release-notes-<version>.md`` next to it. The consistency check
+(``sdvet.consistency``) runs on the DB first: a warning, or with ``--strict-consistency`` an error that stops the
+release.
 
 ``validate`` needs no game files: it checks a zip as uploaded (also run by .github/workflows/release-check.yml).
 """
@@ -350,9 +352,24 @@ def release_notes(version: str, table: str, digest: str) -> str:
     return "\n".join(lines)
 
 
+def check_consistency(db: Path, strict: bool = False, groups=GROUPS) -> None:
+    """The consistency check (``sdvet.consistency``) over the shipped text: a warning, or a ReleaseError when
+    ``strict`` and it has unexplained findings."""
+    from sdvet import consistency
+    from sdvet.db import Store
+
+    rep = consistency.check_store(Store(db), groups)
+    if not rep.problems():
+        return
+    if strict:
+        raise ReleaseError(f"{rep.summary()}: fix them or drop --strict-consistency "
+                           "(report: uv run python -m sdvet.consistency)")
+    print(f"warning: {rep.summary()}")
+
+
 def make_release(version: str, db: Path, content: Path, dist: Path, reuse: Path | None = None,
                  update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
-                 require_glyphs: bool = False) -> dict[str, Path]:
+                 require_glyphs: bool = False, strict_consistency: bool = False) -> dict[str, Path]:
     check_version(version)
     manifest = release_manifest(version, update_keys)
     if not licence.is_file():
@@ -366,6 +383,7 @@ def make_release(version: str, db: Path, content: Path, dist: Path, reuse: Path 
         shutil.copytree(reuse, stage)
     else:
         fresh_pack(stage, db, content, require_glyphs=require_glyphs)
+    check_consistency(db, strict_consistency)
     (stage / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(licence, stage / LICENSE_FILE)
     z = dist / zip_name(version)
@@ -394,6 +412,8 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--update-key", action="append", default=[], help="SMAPI update key, e.g. GitHub:owner/repo")
     b.add_argument("--require-glyphs", action="store_true",
                    help="fail when the glyph bundle (tools/make_glyphs.py) is missing instead of shipping sh/zh only")
+    b.add_argument("--strict-consistency", action="store_true",
+                   help="fail when the consistency check (python -m sdvet.consistency) finds unexplained problems")
     v = sub.add_parser("validate", help="check a release zip (no game files needed)")
     v.add_argument("zip", type=Path)
     v.add_argument("--version")
@@ -401,7 +421,8 @@ def main(argv: list[str] | None = None) -> None:
     try:
         if a.cmd == "build":
             out = make_release(a.version, a.db.expanduser(), a.content.expanduser(), a.dist.expanduser(),
-                               a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs)
+                               a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs,
+                               strict_consistency=a.strict_consistency)
             for kind, path in out.items():
                 print(f"{kind:<7}{path}  ({path.stat().st_size:,} bytes)")
             print("sha256", out["sha256"].read_text(encoding="utf-8").split()[0])

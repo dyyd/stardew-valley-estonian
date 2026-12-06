@@ -177,3 +177,21 @@ def test_leftover_placeholder_in_fields_edit(tmp_path):
          "Fields": {"Hat": {"1": 'Müts <x id="1"/>'}}}]}))
     errors = release.validate_zip(zipped(pack, tmp_path))
     assert errors == ["Strings/UI/Hat field 1: leftover placeholder"]
+
+
+def test_consistency_check_warns_or_fails_with_strict(tmp_path, capsys, monkeypatch):
+    from sdvet import consistency
+    from sdvet.db import Store
+
+    store = Store(tmp_path / "c.db")  # invented: one line in two places, translated two ways
+    store.bulk_upsert([dict(asset="Strings/UI", key=k, en="Go home.", sources={}, grp="ui") for k in ("a", "b")])
+    for k, et in (("a", "Mine koju."), ("b", "Kõnni koju.")):
+        store.add_candidate(store.row_id("Strings/UI", k), "claude-opus-5-5", "eng", et, [])
+    store.db.close()
+    monkeypatch.setattr(consistency, "load_decisions", lambda path=None: [])
+    release.check_consistency(tmp_path / "c.db")
+    assert "warning: consistency: 1 findings in 2 rows" in capsys.readouterr().out
+    with pytest.raises(release.ReleaseError, match="identical 1"):
+        release.check_consistency(tmp_path / "c.db", strict=True)
+    assert build.consistency_warning(Store(tmp_path / "c.db"), {"ui"}).counts()["identical"] == 1
+    assert "warning: consistency" in capsys.readouterr().out

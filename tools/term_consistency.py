@@ -26,35 +26,9 @@ import sqlite3
 from collections import Counter, defaultdict
 from pathlib import Path
 
+from sdvet.consistency import PH, WORD, has_form, norm, stems, word_stems  # noqa: F401 (the shared stem logic)
+
 WORK = Path("~/sdvet/work").expanduser()
-PH = re.compile(r'<x id="\d+"/>')
-WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
-
-
-def word_stems(w: str) -> set[str]:
-    """Stems that inflected forms of `w` start with: the first ~5 letters (shorter words lose their last
-    letter so 'laut' matches 'lauda'), plus the common Estonian stem alternations: -ne adjectives
-    (kuldne -> kuldse), -as nouns (kangas -> kanga), contracting -el/-er/-ur/-ar/-al (pähkel -> pähkli)."""
-    out = {w[:5] if len(w) > 5 else w[:max(3, len(w) - 1)]}
-    if len(w) >= 5 and w.endswith(("ne", "as")):
-        out.add(w[:-2][:5])
-    if len(w) >= 5 and w[-2:] in ("el", "er", "ur", "ar", "al"):
-        out.add((w[:-2] + w[-1])[:5])
-    return out
-
-
-def stems(et: str) -> list[set[str]]:
-    return [word_stems(w) for w in WORD.findall(PH.sub(" ", et).lower()) if len(w) > 2]
-
-
-def has_form(et: str, form: str) -> bool:
-    text = PH.sub(" ", et).lower()
-    st = stems(form)
-    return bool(st) and all(any(s in text for s in alts) for alts in st)
-
-
-def norm(et: str) -> str:
-    return PH.sub("", et).strip().strip(".!").strip().strip("'\"„“”‘’").strip()
 
 
 def same_name(a: str, b: str) -> bool:

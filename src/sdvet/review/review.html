@@ -76,6 +76,12 @@
   #toast { position:fixed; bottom:14px; right:14px; background:var(--ink); color:var(--bg); padding:6px 12px;
            border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none; }
   #toast.show { opacity:.92; }
+  .copy { display:grid; grid-template-columns:20px 1fr; gap:2px 8px; padding:4px 0; border-top:1px solid var(--line); }
+  .copy:first-of-type { border-top:0; }
+  .copy .k { font-size:11.5px; color:var(--muted); cursor:pointer; }
+  .copy .k:hover { text-decoration:underline; }
+  .copy.on .k { color:var(--accent); font-weight:600; }
+  .copy .et.odd { color:var(--warn); }
   .help { color:var(--muted); font-size:12px; margin-top:16px; line-height:1.9; }
 </style>
 </head>
@@ -95,6 +101,8 @@
   <label class="f"><input id="f-unreviewed" type="checkbox"> Not proofread yet</label>
   <label class="f"><input id="f-flagged" type="checkbox"> Flagged by a person</label>
   <label class="f"><input id="f-grok" type="checkbox"> Has a Grok suggestion</label>
+  <label class="f"><input id="f-inconsistent" type="checkbox"> Inconsistent (glossary, identical lines)</label>
+  <label class="f"><input id="f-grouped" type="checkbox" checked> Group identical lines</label>
   <label class="f">Low <select id="f-signal"><option value="">score…</option></select>
     &lt; <input id="f-thr" type="number" step="any" value="0.5" style="width:60px"></label>
   <div id="assetf" class="small"></div>
@@ -140,6 +148,8 @@ function filters() {
   if ($("f-unreviewed").checked) f.unreviewed = 1;
   if ($("f-flagged").checked) f.flagged = 1;
   if ($("f-grok").checked) f.grok = 1;
+  if ($("f-inconsistent").checked) f.inconsistent = 1;
+  if ($("f-grouped").checked) f.grouped = 1;
   if ($("f-signal").value) f.low = $("f-signal").value + ":" + ($("f-thr").value || "0.5");
   return f;
 }
@@ -151,7 +161,7 @@ async function init() {
   $("f-speaker").innerHTML += S.meta.speakers.map(g => `<option>${esc(g)}</option>`).join("");
   const sigs = [...new Set([...S.meta.shown_signals.filter(s => S.meta.signals.includes(s)), ...S.meta.signals])];
   $("f-signal").innerHTML += sigs.map(g => `<option>${esc(g)}</option>`).join("");
-  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-signal", "f-thr"])
+  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-inconsistent", "f-grouped", "f-signal", "f-thr"])
     $(id).addEventListener("change", () => reload());
   let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => reload(), 250); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));
@@ -208,7 +218,7 @@ async function loadMore() {
   S.rows.push(...data.rows);
   $("rows").insertAdjacentHTML("beforeend", data.rows.map((r, j) => rowHtml(r, start + j)).join(""));
   for (const el of $("rows").querySelectorAll(".r:not([data-b])")) { el.dataset.b = 1; el.onclick = () => select(+el.dataset.i); }
-  $("listhead").textContent = `${S.total} lines · ${S.mode === "queue" ? "worst first" : "game order"}`;
+  $("listhead").textContent = `${S.total} ${$("f-grouped").checked ? "distinct lines" : "lines"} · ${S.mode === "queue" ? "worst first" : "game order"}`;
   $("more").textContent = S.rows.length >= S.total ? (S.total ? "End of list" : "") : "Scroll for more";
 }
 
@@ -216,6 +226,7 @@ function rowHtml(r, i) {
   const st = r.flagged ? "flag" : r.done ? "done" : "";
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
     <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
+      ${r.copies > 1 ? `<span class="pill" title="identical English in ${r.copies} rows">×${r.copies}</span>` : ""}${r.differ ? '<span class="pill bad" title="the copies ship different Estonian">differs</span>' : ""}
       ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}</div>
     <div class="en">${esc(r.en)}</div>
     <div class="et${r.et == null ? " none" : ""}">${r.et == null ? esc("not shipped: " + r.ship) : esc(r.et)}</div></div>`;
@@ -253,6 +264,8 @@ function renderDetail(check) {
       ${d.warnings.length ? `<ul class="warns">${d.warnings.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div>` : ""}
     ${d.grok.map(g => `<div class="box"><h3>Grok suggestion${g.severity ? " · " + esc(g.severity) : ""}</h3>
       <div>${chipHtml(g.chips)}</div>${g.problems.length ? `<div class="errs small">${esc(g.problems.join(", "))}</div>` : ""}</div>`).join("")}
+    ${d.consistency?.length ? `<div class="box"><h3>Consistency check</h3><ul class="warns">${d.consistency.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
+    ${d.copies.length ? copiesHtml(d) : ""}
     ${scores.length ? `<div class="box scores"><h3>Scores</h3>${scores.map(([k, v]) => `<span>${esc(k)} <b>${(+v).toFixed(3)}</b></span>`).join("")}</div>` : ""}
     <div class="acts">
       <button class="primary" onclick="send('approve')" ${d.chosen == null ? "disabled" : ""}>Approve <kbd>a</kbd></button>
@@ -266,7 +279,25 @@ function renderDetail(check) {
     <div class="ctx">${d.context.map(c => `<div class="c${c.id === d.id ? " on" : ""}" data-id="${c.id}">
         <div>${c.speaker ? `<span class="sp">${esc(c.speaker)}</span> ` : ""}${esc(c.en)}</div>
         <div>${c.et == null ? `<span class="muted">(${esc(c.ship)})</span>` : esc(c.et)}</div></div>`).join("")}</div>`;
-  for (const el of $("detail").querySelectorAll(".ctx .c")) el.onclick = () => openId(+el.dataset.id);
+  for (const el of $("detail").querySelectorAll(".ctx .c, .copy .k")) el.onclick = () => openId(+el.dataset.id);
+}
+
+// Identical lines (issue #30): every copy of the line, ticked = a save applies to it too (untick for a per-copy
+// override, or open a copy to review it alone). Copies whose Estonian differs from this row's are marked.
+function copiesHtml(d) {
+  const mine = d.copies.find(c => c.id === d.id)?.norm ?? null;
+  const same = c => c.norm === mine;
+  const differ = d.copies.some(c => !same(c));
+  return `<div class="box"><h3>${d.copies.length} copies of this line${differ ? ' <span class="pill bad">Estonian differs</span>' : ""}
+      · approve, edit, flag and Grok apply to the ticked ones</h3>
+    ${d.copies.map(c => `<div class="copy${c.id === d.id ? " on" : ""}">
+      <input type="checkbox" class="cp" value="${c.id}" ${c.id === d.id ? "checked disabled" : "checked"}>
+      <div><div class="k" data-id="${c.id}"><span class="dot ${c.flagged ? "flag" : c.done ? "done" : ""}"></span>#${c.id} · ${esc(c.asset)} · ${esc(c.key)}${c.speaker ? " · <b>" + esc(c.speaker) + "</b>" : ""}</div>
+        <div class="et${same(c) ? "" : " odd"}">${c.et == null ? `<span class="muted">(not shipped: ${esc(c.ship)})</span>` : esc(c.et)}</div></div></div>`).join("")}</div>`;
+}
+function copyIds() {
+  const boxes = [...$("detail").querySelectorAll("input.cp")];
+  return boxes.length ? boxes.filter(b => b.checked).map(b => +b.value) : null;
 }
 
 async function openId(id) {
@@ -289,7 +320,9 @@ function startEdit() {
 }
 async function liveCheck() {
   const ed = $("ed"); if (!ed) return;
-  const {data} = await api("/api/review", {id: S.cur.id, action: "edit", text: ed.value, dry: true});
+  const body = {id: S.cur.id, action: "edit", text: ed.value, dry: true};
+  const ids = copyIds(); if (ids && ids.length > 1) body.ids = ids;
+  const {data} = await api("/api/review", body);
   const max = S.cur.max_len ? ` · ${ed.value.length}/${S.cur.max_len}` : "";
   $("edcheck").innerHTML = (data.errors?.length ? `<ul class="errs">${data.errors.map(e => `<li>${esc(e)}</li>`).join("")}</ul>`
     : `<span class="pill ok">checks pass</span>`) +
@@ -313,6 +346,7 @@ async function send(action, text) {
   const body = {id: d.id, action};
   if (action === "edit") body.text = text;
   if (action === "flag") body.note = $("note")?.value || "";
+  const ids = copyIds(); if (ids && ids.length > 1) body.ids = ids;
   const {status, data} = await api("/api/review", body);
   if (status !== 200) {
     if (action === "edit") return liveCheck();
@@ -322,12 +356,14 @@ async function send(action, text) {
     return;
   }
   toast({approve: "Approved", edit: "Saved", grok: "Grok's suggestion saved", flag: "Flagged"}[action] +
+        (data.saved?.length > 1 ? ` (${data.saved.length} copies)` : "") +
         (data.warnings?.length ? " · " + data.warnings.join("; ") : ""));
   S.editing = null;
   const i = S.sel;
   const fresh = (await api("/api/row/" + d.id)).data;
   if (i >= 0 && S.rows[i]?.id === d.id) {
-    Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, done: action !== "flag", flagged: action === "flag"});
+    Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, done: action !== "flag", flagged: action === "flag",
+                              differ: new Set(fresh.copies.map(c => c.norm)).size > 1});
     $("r" + i).outerHTML = rowHtml(S.rows[i], i);
     $("r" + i).onclick = () => select(i); $("r" + i).dataset.b = 1;
     loadTree();

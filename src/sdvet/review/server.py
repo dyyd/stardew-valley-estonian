@@ -12,11 +12,20 @@ API (all JSON; the page in ``review.html`` is the only client):
 
 - ``GET /api/meta``: groups, characters, score signals, font-check source.
 - ``GET /api/tree``: reviewed/total per group, asset and character.
-- ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value``:
-  a page of rows (game order, or worst first for ``queue``).
-- ``GET /api/row/<id>``: one row in full: sources, shipped Estonian, checks, Grok suggestion, scores, context.
-- ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"flag", "text"?, "note"?}``: saved as reviewer
-  "owner-review" after the checks pass (422 with the problems otherwise).
+- ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value
+  &inconsistent=1&grouped=1``: a page of rows (game order, or worst first for ``queue``). ``inconsistent``: rows the
+  consistency check (``sdvet.consistency``) reports. ``grouped``: rows with the same masked English (identical
+  lines, issue #30) are listed once, with ``copies`` (how many) and ``differ`` (their shipped Estonian differs);
+  without it every row is listed, as before.
+- ``GET /api/row/<id>``: one row in full: sources, shipped Estonian, checks, Grok suggestion, scores, context,
+  ``copies`` (every copy of an identical line, else empty) and ``consistency`` (the row's consistency findings from
+  the last check run, or null before one).
+- ``GET /api/group/<id>``: every copy of the row's line (asset/key, speaker, shipped Estonian).
+- ``GET /api/consistency``: runs the consistency check (cached until the DB changes): summary and row count.
+- ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"flag", "text"?, "note"?, "dry"?, "ids"?,
+  "apply_to_group"?}``: saved as reviewer "owner-review" after the checks pass (422 with the problems otherwise).
+  ``ids`` (copies of the row's line) or ``apply_to_group: true`` (all copies) saves the same review on each copy as
+  its own review row, the text carried over by placeholder id and checked per copy (``copies`` in the answer).
 """
 
 from __future__ import annotations
@@ -32,7 +41,7 @@ from sdvet.build import DEFAULT_IMAGES, GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 
-FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low")
+FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent")
 
 
 def make_handler(review: Review):
@@ -66,7 +75,14 @@ def make_handler(review: Review):
                 elif path == "/api/list":
                     f = {k: qs[k] for k in FILTERS if qs.get(k) not in (None, "", "0")}
                     self._json(review.list(qs.get("mode", "browse"), int(qs.get("offset", 0)),
-                                           min(int(qs.get("limit", PAGE)), 500), **f))
+                                           min(int(qs.get("limit", PAGE)), 500),
+                                           grouped=qs.get("grouped") not in (None, "", "0"), **f))
+                elif path.startswith("/api/group/") and path[11:].isdigit():
+                    rows = review.group(int(path[11:]))
+                    self._json({"rows": rows} if rows else {"error": "not found"}, 200 if rows else 404)
+                elif path == "/api/consistency":
+                    summary, by_row = review.consistency()
+                    self._json({"summary": summary, "rows": len(by_row)})
                 elif path.startswith("/api/row/") and path[9:].isdigit():
                     row = review.row(int(path[9:]))
                     self._json(row if row else {"error": "not found"}, 200 if row else 404)

@@ -255,6 +255,9 @@ forbidden characters is used; š ž „ “ ” … – are accepted when the gl
 is counted on the sh/zh spelling). Saves are stored as reviewer `owner-review`: they count as proofread in
 `tools/progress.py`, win over machine text, and the next build ships them. A flag only marks a line for
 attention: the line keeps shipping its current Estonian and doesn't count as proofread until a person saves it again.
+Identical lines (same English, codes aligned) are listed once with "×N" and a mark when the copies' Estonian
+differs; a save applies to every ticked copy, each stored and checked as its own row. The "inconsistent" filter
+shows what `python -m sdvet.consistency` reports (glossary terms, identical lines, leftover English names).
 
 ### Releasing
 
