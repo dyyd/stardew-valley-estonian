@@ -7,7 +7,7 @@ Usage (repo root):  uv run python tools/apply_import_todo.py [--db ~/sdvet/work/
                                                              [--data ~/sdvet/work/corrections/apply_import_todo.json]
 
 Same approach as tools/apply_owner_notes_4.py: idempotent, every change is a reviewed ``final_text`` (reviewer
-"import-todo"), the DB is backed up first to ``strings.db.bak-<YYYYMMDD>-pre-import-todo`` (once per day). The row
+"import-todo", a machine pass: rows with a person's review are skipped and reported, issue #19), the DB is backed up first to ``strings.db.bak-<YYYYMMDD>-pre-import-todo`` (once per day). The row
 edits and glossary entries are in ``--data`` (``{"edits": [...], "glossary": [...]}``, kept outside the repo, see
 ``sdvet.corrections``). They cover:
 
@@ -46,14 +46,18 @@ def backup(path: Path) -> Path | None:
     return dest
 
 
-def apply(store: Store, edits: dict[tuple[str, str], corrections.Edit],
-          dry: bool = False) -> list[tuple[str, str, str, str]]:
-    """Returns the change log: (asset|key, en, old, new)."""
+def apply(store: Store, edits: dict[tuple[str, str], corrections.Edit], dry: bool = False,
+          guard: corrections.PersonGuard | None = None) -> list[tuple[str, str, str, str]]:
+    """Returns the change log: (asset|key, en, old, new). Rows with a person's review are skipped and recorded in
+    ``guard`` (``corrections.PersonGuard``, issue #19)."""
+    guard = corrections.PersonGuard(store) if guard is None else guard
     log = []
     for (asset, key), edit in edits.items():
         row = store.db.execute("SELECT id, en FROM strings WHERE asset=? AND key=?", (asset, key)).fetchone()
         if row is None:
             raise EditError(f"no row {asset}|{key}")
+        if guard.skip(row["id"], f"{asset}|{key}"):
+            continue
         current, _ = choose(store, row["id"])
         new = normalise(target_text(current or "", edit), key)
         if new == current:
@@ -98,10 +102,13 @@ def main(argv: list[str] | None = None) -> None:
     if not a.no_backup and not a.dry:
         b = backup(a.db)
         print(f"backup: {b}" if b else "backup: already exists for today")
-    log = apply(Store(a.db), corrections.key_edits(data["edits"]), dry=a.dry)
+    store = Store(a.db)
+    guard = corrections.PersonGuard(store)
+    log = apply(store, corrections.key_edits(data["edits"]), dry=a.dry, guard=guard)
     print(("would change" if a.dry else "changed"), len(log), "rows")
     for where, en, old, new in log:
         print(f"  {where}\n    EN : {en}\n    old: {old}\n    new: {new}")
+    guard.report()
     print("glossary updated:", update_glossary(a.glossary, data["glossary"], dry=a.dry) or "nothing")
 
 

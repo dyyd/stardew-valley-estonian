@@ -25,6 +25,38 @@ class DataError(ValueError):
     pass
 
 
+class PersonGuard:
+    """The shared check every machine tool runs before it stores a review (issue #19): a row with a person's review
+    (``sdvet.db.PEOPLE``, or a NULL reviewer) is skipped, never edited, and recorded so the tool can report it.
+
+        guard = PersonGuard(store)
+        for ...:
+            if guard.skip(row_id, "Strings/UI|Key"):
+                continue
+            store.add_review(row_id, "edit", new, reviewer="some-machine-pass")
+        guard.report()
+
+    The build ignores machine reviews on rows with a person's accept/pick/edit anyway (``Store.decision``); the guard
+    keeps them out of the DB and tells the owner which proposed edits were not applied. A row whose only person's
+    review is a flag is skipped too: a machine edit would ship there, and the flag asks for a person to decide."""
+
+    def __init__(self, store):
+        self.store = store
+        self.skipped: list[tuple[int, str, str, str]] = []  # (id, where, person reviewer, their action)
+
+    def skip(self, string_id: int, where: str = "") -> bool:
+        person = self.store.person_review(string_id)
+        if person is None:
+            return False
+        self.skipped.append((int(string_id), where, person["reviewer"] or "review tool (NULL)", person["action"]))
+        return True
+
+    def report(self, out=print) -> None:
+        out(f"skipped {len(self.skipped)} rows with a person's review (not edited):")
+        for sid, where, reviewer, action in self.skipped:
+            out(f"  {sid} {where} ({reviewer} {action})".rstrip())
+
+
 def default_path(tool: str) -> Path:
     return DEFAULT_DIR / f"{tool}.json"
 
