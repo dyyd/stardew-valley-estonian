@@ -160,9 +160,11 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 4. **Check**: every line must keep each placeholder exactly once, keep field separators, contain no
    case ending glued to a runtime slot, and use only characters the fonts can draw (`font_audit`).
 5. **Consistency**: one Estonian form per term (`glossary_decisions.json`), checked across all rows.
-6. **Review**: lines are queued worst-first (low agreement between engines, reviewer flags, high
-   visibility). The owner's in-game corrections are stored as reviewed text and are never
-   overwritten by later machine passes.
+6. **Review**: lines are queued worst-first: hard-check problems first, then by
+   `(1 − confidence) × visibility`, where the confidence combines the quality signals (CometKiwi,
+   back-translation chrF, SLOR, the EstLLM judge, engine agreement) as within-group percentiles, with the
+   naturalness signals down-weighted on lines under four words. The owner's corrections are stored as
+   reviewed text and are never overwritten by later machine passes; the scores only reorder the queue.
 7. **Build**: a Content Patcher pack is generated from the database: `Data/AdditionalLanguages`
    registers `et`, every patch uses `"When": {"Language": "et"}`, and a few images (language button,
    title buttons, intro sign) are generated from vanilla artwork. Plain strings and event scripts are
@@ -192,6 +194,17 @@ uv run python tools/make_textures.py --content <unpacked PNGs>   # images (gener
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
 uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
+```
+
+Quality signals (issue #3), one GPU job at a time; each scorer resumes from its results file in
+`~/sdvet/work/quality/` and only rescores lines whose text changed:
+
+```
+uv run python tools/quality_backtrans.py             # backtrans_chrf: TartuNLP et→en, chrF against the English
+python tools/quality_cometkiwi.py                    # cometkiwi (env with unbabel-comet; gated HF model, `hf auth login`)
+python tools/quality_slor.py                         # slor under EstLLM-8B base (env with llama-cpp-python, CUDA)
+uv run python tools/quality_judge.py                 # judge: EstLLM-8B-Instruct via llama-server (optional)
+uv run python tools/quality_queue.py                 # confidence for the review queue + report.md (outside the repo)
 ```
 
 Each script's docstring lists its options; `data/glossary_decisions.json` is a snapshot of the
@@ -249,8 +262,8 @@ can't build it. Releases are built locally and uploaded as GitHub Release assets
 | Main translation | **Claude Opus 5.5** (Anthropic) | Picked over Sonnet 5.5 in an 80-line pilot. Translates every line in context (all source languages, the drafts, glossary, speaker, neighbouring lines) and writes the text that ships |
 | Extra vote | [TranslateGemma 12B](https://huggingface.co/google/translategemma-12b-it) (Google), Q5_K_M via llama.cpp | One draft each from English, German and Russian, like TartuNLP on the UI and item names only so far; used to measure agreement and suggest item names, never shipped directly |
 | Second-opinion review | **Grok 4.7** (xAI) | Reads Claude's output against the sources and flags wrong meanings, wrong terms and odd phrasing; flags go into the review queue |
-| Meaning check (planned, step 4) | [CometKiwi](https://huggingface.co/Unbabel/wmt22-cometkiwi-da), TartuNLP `est→eng` back-translation | Planned signals for catching reversed or dropped meaning, to order the review queue before proofreading; not run yet |
-| Naturalness score (planned, step 5) | [Llama-3.1-EstLLM-8B](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125) (TartuNLP/TalTech) | Planned "does this sound Estonian" score for ordering the review queue; tested, but needs a better prompt before it runs |
+| Meaning check (step 4) | [CometKiwi](https://huggingface.co/Unbabel/wmt22-cometkiwi-da), TartuNLP `est→eng` back-translation | Two signals for wrong, reversed or dropped meaning, run over every shipped line; they only reorder the review queue |
+| Naturalness score (step 5) | [Llama-3.1-EstLLM-8B](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-0525) base (SLOR, Q8_0) and [Instruct](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125) (few-shot 1–5 judge, Q6_K), TartuNLP/TalTech | "Does this sound Estonian" scores for every shipped line, down-weighted on lines under four words; they only reorder the review queue. Not calibrated against human ratings yet |
 | Proofreading | The owner, a native speaker | In-game corrections; these override every machine output |
 
 The pipeline code, build scripts and image generation were written with Claude Code (Claude
