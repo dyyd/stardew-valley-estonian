@@ -22,7 +22,7 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
 |---|---|---|
 | 1. Masintõlke mustandid: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | – |
 | 2. Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Teine arvamus: Grok 4.7 | `██░░░░░░░░` 18% | – |
+| 3. Teine arvamus: Grok 4.7 | `███░░░░░░░` 33% | – |
 | 4. Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en) | `██████████` 98% | – |
 | 5. Loomulikkuse hinne: EstLLM-8B | `██████████` 98% | – |
 | 6. Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed | `██████████` 98% | – |
