@@ -33,6 +33,43 @@ def test_stems_match_inflected_forms():
     assert c.has_form("mul on lima", "Lima") and not c.has_form("mul on lima", "Lima puu")
     # word_start: the stem must start a word (rejected forms)
     assert c.has_form("kirjumunad", "muna") and not c.has_form("kirjumunad", "muna", word_start=True)
+    # pood drops d: poes/poest/poele share 'poe', not 'poo'
+    assert c.has_form("Pierre'i poodi", "Pierre'i pood")
+    assert c.has_form("Pierre'i poes", "Pierre'i pood")
+    assert c.has_form("Pierre'i poest", "Pierre'i pood")
+    assert c.has_form("Pierre'i poele", "Pierre'i pood")
+    assert not c.has_form("Pierre'i kuulutus", "Pierre'i pood")
+
+
+PIERRE = [
+    {"en": "Pierre's General Store", "et": "Pierre'i pood", "rejected": ["Pierre pood", "Pierre's General Store"]},
+    {"en": "Pierre's shop", "et": "Pierre'i pood", "rejected": ["Pierre pood"]},
+    {"en": "Pierre's store", "et": "Pierre'i pood", "rejected": ["Pierre pood"]},
+]
+
+
+def test_pierre_checks_the_shop_name_not_the_person():
+    rep = c.check(rows(
+        ("Pierre's waving.", "Pierre lehvitab."),  # 1 the person, not the shop
+        ("color of Pierre's hat", "Pierre kübar"),  # 2 the person
+        ("Read Pierre's Weekly Notice.", "Loe Pierre'i kuulutust."),  # 3 a title, not the shop
+        ("Visit Pierre's General Store.", "Astu sisse Pierre'i poodi."),  # 4 inflected, ok
+        ("sign by Pierre's shop", "silt Pierre'i poe juures"),  # 5 genitive, ok
+        ("Pierre's store is open.", "Pierre'i poes on lahti."),  # 6 inessive, ok
+        ("box from Pierre's shop", "kast Pierre'i poest"),  # 7 elative, ok
+        ("Go to Pierre's General Store.", "Mine poodi."),  # 8 shop name missing
+        ("Pierre's General Store", "Pierre's General Store"),  # 9 English name left in
+    ), PIERRE)
+    assert kinds(rep) == [
+        ("glossary", "Pierre's General Store", (8,)),
+        ("rejected", "Pierre's General Store", (9,)),
+    ]
+
+
+def test_real_glossary_pierre_is_the_shop_name():
+    ens = {d["en"] for d in c.load_decisions()}
+    assert "Pierre's" not in ens
+    assert {"Pierre's General Store", "Pierre's shop", "Pierre's store"} <= ens
 
 
 def test_glossary_rejected_and_ok_rows():
