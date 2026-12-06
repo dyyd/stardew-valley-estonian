@@ -18,6 +18,8 @@ from sdvet.db import PEOPLE, PERSON_SQL, Store
 from sdvet.extract import GROUPS, group_of
 from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
+from sdvet.textmode import FALLBACK_FORBIDDEN as _TEXTMODE_FORBIDDEN
+from sdvet.textmode import allowed_chars, fallback
 
 # Reviews saved by this tool: a person's reviews (sdvet.db.PEOPLE), so a later machine edit never replaces them.
 REVIEWER = "owner-review"
@@ -25,9 +27,11 @@ assert REVIEWER in PEOPLE
 # Score signals shown when present (PLAN.md, issue #3), besides the older "confidence".
 SIGNALS = ("cometkiwi", "backtrans_chrf", "slor", "judge", "agreement", "confidence")
 GROK = "grok-review"
-# Characters the game fonts are known to lack (font audit), used when the unpacked fonts are not available.
+# Characters the vanilla game fonts are known to lack (font audit), used when the unpacked fonts are not available;
+# the glyph bundle adds some of them back (textmode.allowed_chars).
 FALLBACK_SHOWN = "šžŠŽ–—„“”’…"
 FALLBACK_FORBIDDEN = set(FALLBACK_SHOWN) | {"\u00a0"}  # no-break space
+assert FALLBACK_FORBIDDEN <= _TEXTMODE_FORBIDDEN
 PAGE = 50
 ROOT = Path(__file__).resolve().parents[3]
 
@@ -129,7 +133,9 @@ def chips(text: str | None) -> list:
 
 
 class Review:
-    def __init__(self, store: Store, content: Path | None = None):
+    def __init__(self, store: Store, content: Path | None = None, full_mode: bool = False):
+        """full_mode: the glyph bundle exists, so the pack ships š ž „ “ ” … – with Font Smasher
+        (``sdvet.textmode``); the font check then accepts them."""
         self.store = store
         self.db = store.db
         self.db.create_function("sdvet_group", 1, group_of, deterministic=True)
@@ -137,12 +143,15 @@ class Review:
             self.db.execute("CREATE INDEX IF NOT EXISTS reviews_string ON reviews(string_id)")
             self.db.execute("CREATE INDEX IF NOT EXISTS candidates_string ON candidates(string_id)")
         self.fonts, self.font_source = load_font_chars(content)
+        self.full_mode = full_mode
+        self.allowed = allowed_chars(full_mode)
         self._queue_cache = None
 
     # --- checks ---------------------------------------------------------------------------------------------
     def problems(self, en: str, text: str, max_len: int | None = None) -> tuple[list[str], list[str]]:
         """(errors, warnings) for an Estonian line. Errors block a save: placeholders not kept exactly once or a
-        case ending glued to a runtime slot (``mask.check``), characters the fonts lack. Warnings: over the limit."""
+        case ending glued to a runtime slot (``mask.check``), characters the fonts lack. Warnings: over the limit,
+        counted on the fallback spelling (sh/zh, ...), the longer one."""
         tokens = mask(en)[1]
         errors = []
         problems = check(align(text, tokens), tokens)
@@ -167,15 +176,15 @@ class Review:
         if bad:
             errors.append("the game font cannot draw: " + " ".join(repr(c) for c in bad))
         warnings = []
-        if max_len and len(text) > max_len:
-            warnings.append(f"{len(text)} characters, limit {max_len}")
+        if max_len and len(fallback(text)) > max_len:
+            warnings.append(f"{len(fallback(text))} characters (sh/zh spelling), limit {max_len}")
         return errors, warnings
 
     def bad_chars(self, en: str, text: str) -> list[str]:
         if self.fonts is None:
-            return sorted({c for c in text if c in FALLBACK_FORBIDDEN and c not in en})
+            return sorted({c for c in text if c in FALLBACK_FORBIDDEN - self.allowed and c not in en})
         return sorted({c for chars in self.fonts.values() for c in text
-                       if c not in chars and c not in "\n\r" and c not in en})
+                       if c not in chars and c not in self.allowed and c not in "\n\r" and c not in en})
 
     # --- meta / progress ------------------------------------------------------------------------------------
     def meta(self) -> dict:
@@ -184,9 +193,11 @@ class Review:
         signals = [r[0] for r in self.db.execute("SELECT DISTINCT signal FROM scores ORDER BY signal")]
         return {"groups": GROUPS, "speakers": speakers, "signals": signals, "shown_signals": SIGNALS,
                 "fonts": self.font_source if self.fonts is not None else None,
+                "full_mode": self.full_mode,
                 "fonts_note": None if self.fonts is not None else
                 f"Font check uses the known forbidden set ({FALLBACK_SHOWN} and "
-                f"no-break space): {self.font_source}. Pass --content <unpacked dir> for the real fonts.",
+                f"no-break space{', minus the glyph bundle' if self.full_mode else ''}): {self.font_source}. "
+                "Pass --content <unpacked dir> for the real fonts.",
                 "reviewer": REVIEWER}
 
     def tree(self) -> dict:

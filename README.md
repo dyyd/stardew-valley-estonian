@@ -31,6 +31,10 @@ proofread in-game, worst lines first. Expect rough spots and please report them.
 - Stardew Valley **1.6.15** or later (PC/Steam). Android and consoles can't load mods like this.
 - **SMAPI 4.x**: <https://smapi.io/>
 - **Content Patcher 2.9 or later**: <https://www.nexusmods.com/stardewvalley/mods/1915>
+- Recommended: **Font Smasher** by ichortower: <https://www.nexusmods.com/stardewvalley/mods/38900>
+  (source: <https://github.com/ichortower/FontSmasher>). It lets the pack add š, ž and Estonian
+  punctuation („“ – …) to the game's fonts. Without it the pack still works and falls back to
+  **sh/zh** spelling and plain `"`, `-` and `...`.
 
 Stardew only offers its 12 built-in languages, so an extra language always needs a mod loader.
 There is no way to play in Estonian from a plain, unmodded game.
@@ -44,14 +48,15 @@ There is no way to play in Estonian from a plain, unmodded game.
    "C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley\StardewModdingAPI.exe" %command%
    ```
    On Linux/macOS the SMAPI installer explains the equivalent.
-2. Unzip **Content Patcher** into the game's `Mods` folder.
+2. Unzip **Content Patcher** into the game's `Mods` folder, and **Font Smasher** too if you want
+   š and ž (recommended).
 3. Download `EestiKeel-<version>.zip` from this repo's
    [Releases page](https://github.com/dyyd/stardew-valley-estonian/releases) (pre-releases are
    marked as such) and unzip it into `Mods`, so you have `Mods/[CP] Eesti keel/` containing
    `manifest.json`, `content.json` and `LICENSE.md`. The `.sha256` file next to the zip lets you
    check the download.
 4. Press **Play** in Steam. A black SMAPI console opens next to the game and should list
-   `Eesti keel` and `Content Patcher` among the loaded mods.
+   `Eesti keel` and `Content Patcher` (and `Font Smasher`, if installed) among the loaded mods.
 5. On the title screen, open the language menu (the globe button) and pick **EESTI**.
 
 The game remembers the language you picked, so later launches start in Estonian straight away.
@@ -78,6 +83,10 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 4. Check Content Patcher: a folder under `Mods/` whose `manifest.json` has
    `"UniqueID": "Pathoschild.ContentPatcher"` and `Version` ≥ 2.9.0. If missing, tell the user to
    download it (Nexus requires a login).
+   Optionally check Font Smasher the same way (`"UniqueID": "ichortower.FontSmasher"`). It is
+   recommended but not required: without it the pack spells š/ž as sh/zh. If it is missing, tell the
+   user it can be downloaded from <https://www.nexusmods.com/stardewvalley/mods/38900> (Nexus login)
+   or built from <https://github.com/ichortower/FontSmasher>, and unzip it into `Mods/` if they want it.
 5. Download the latest `EestiKeel-<version>.zip` from the
    [Releases page](https://github.com/dyyd/stardew-valley-estonian/releases), check it against the
    `.sha256` file next to it, and unzip it so its folder becomes `Mods/[CP] Eesti keel/`. If a folder with the same `UniqueID`
@@ -121,14 +130,20 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 
 ### Deliberately "incorrect" Estonian
 
-- **No š or ž.** The game's fonts can't draw them (they show as a box), so:
-  - words with no Estonian substitute use the **sh/zh** spelling: *Artishokk* (artišokk),
-    *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
-  - other words are rephrased: Hot Pepper → *Terav pipar*, chocolate → *kakao-*, shorts →
-    *Lühkarid*, cutlass → *Piraadimõõk*, jungle → *Vihmamets*, "režiim" → *viis/kasutus*,
-    Marnie's Ranch → *Marnie karjatalu*.
-- **Plain punctuation only.** The fonts lack Estonian „low-high“ quotes, the en dash and the ellipsis
-  character, so the pack uses `"`, `-` and `...` (shop hours read `12:00-24:00`).
+- **š, ž and Estonian punctuation need Font Smasher.** The game's own fonts can't draw š, ž, Š, Ž,
+  „low-high“ quotes, the en dash or the ellipsis character (they show as a box). With
+  [Font Smasher](https://www.nexusmods.com/stardewvalley/mods/38900) installed, the pack adds these
+  glyphs to the fonts and shows real spelling: *Artišokk*, *Baklažaan*, „jutumärgid“, `12:00–24:00`.
+  Without it, the pack switches automatically to:
+  - the **sh/zh** spelling: *Artishokk* (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
+  - plain punctuation: `"`, `-` and `...` (shop hours read `12:00-24:00`).
+
+  Some words were rephrased while the fonts had no š/ž, and stay that way for now: Hot Pepper →
+  *Terav pipar*, chocolate → *kakao-*, shorts → *Lühkarid*, cutlass → *Piraadimõõk*, jungle →
+  *Vihmamets*, "režiim" → *viis/kasutus*, Marnie's Ranch → *Marnie karjatalu*.
+  The added glyphs copy the vanilla letter style, so they look out of place next to font
+  replacements such as Cobalt Sans, and mods that recolour the bold font leave them vanilla brown.
+  Font Smasher's author expects it not to work with Font Settings.
 - **Runtime names can't be inflected.** The game pastes names and items into sentences (your name,
   your farm, a random item), and Estonian would normally add a case ending. Those sentences are
   rephrased so the pasted word stays in its base form ("Mesi (X)", "sina ja X", "X talus"), which
@@ -158,7 +173,9 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
    - **TranslateGemma 12B** (local, llama.cpp) as an extra vote,
    - **Grok 4.7** as an independent second-opinion reviewer.
 4. **Check**: every line must keep each placeholder exactly once, keep field separators, contain no
-   case ending glued to a runtime slot, and use only characters the fonts can draw (`font_audit`).
+   case ending glued to a runtime slot, and use only characters the fonts can draw (`font_audit`):
+   the full text (š ž „ “ ” … –) with the glyphs the pack adds for Font Smasher, the sh/zh fallback
+   text with the vanilla fonts (`sdvet.textmode`).
 5. **Consistency**: one Estonian form per term (`glossary_decisions.json`), checked across all rows.
 6. **Review**: lines are queued worst-first (low agreement between engines, reviewer flags, high
    visibility). The owner's in-game corrections are stored as reviewed text and are never
@@ -178,7 +195,8 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 - **Never commit game content**: no unpacked assets, no string database, no translation batches
   (they contain the English source). `.gitignore` enforces the usual paths; check before pushing.
 - Style: simple, child-friendly spoken Estonian; translate the meaning, not the words; informal
-  *sina*; no š/ž; UI labels must fit their boxes. See `prompts/style-et.md`.
+  *sina*; real š/ž spelling and Estonian punctuation (the build makes the sh/zh fallback, and UI
+  labels must fit their boxes in that longer spelling). See `prompts/style-et.md`.
 - Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
 
 ### Usage
@@ -189,7 +207,9 @@ Run from the repo root; the database and batches live outside the repo (`~/sdvet
 uv run pytest                                                    # tests (no game files needed)
 uv run python -m sdvet.extract content ~/sdvet/work/strings.db   # unpacked text -> database
 uv run python tools/make_textures.py --content <unpacked PNGs>   # images (generated, not committed)
+uv run python tools/make_glyphs.py ...                           # š ž „ “ ” … – glyphs (generated, not committed)
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
+                                                                 # [--glyphs DIR] [--require-glyphs]
 uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>]  # proofreading tool
 ```
@@ -213,7 +233,8 @@ length limit, check problems, the Grok suggestion and any quality scores, next t
 Keys: `j`/`k` next/previous, `a` approve, `e` edit, `f` flag with a note, `g` use Grok's suggestion,
 `Ctrl+Enter` save. Every save is checked first (each placeholder exactly once, no case ending glued to a
 runtime slot, only characters the game fonts have, read from `--content`; without it a known set of
-forbidden characters is used). Saves are stored as reviewer `owner-review`: they count as proofread in
+forbidden characters is used; š ž „ “ ” … – are accepted when the glyph bundle exists, and the length limit
+is counted on the sh/zh spelling). Saves are stored as reviewer `owner-review`: they count as proofread in
 `tools/progress.py`, win over machine text, and the next build ships them. A flag only marks a line for
 attention: the line keeps shipping its current Estonian and doesn't count as proofread until a person saves it again.
 
@@ -229,10 +250,14 @@ can't build it. Releases are built locally and uploaded as GitHub Release assets
    ```
    It builds the pack fresh from `~/sdvet/work/strings.db` (or `--reuse <pack dir>`, refused if
    that build is older than the DB), writes the release manifest (Name "Eesti keel", the version,
-   Content Patcher ≥ 2.9.0, `UpdateKeys` only if given with `--update-key`), adds
+   Content Patcher ≥ 2.9.0, Font Smasher as an optional dependency, `UpdateKeys` only if given with
+   `--update-key`), adds
    `LICENSE-TRANSLATION.md` as `LICENSE.md`, zips `[CP] Eesti keel/` and validates the zip. Output in
    `dist/` (gitignored): `EestiKeel-<version>.zip`, `EestiKeel-<version>.sha256` and
    `release-notes-<version>.md` (progress table, install link, requirements, licence, caveats).
+   The pack takes the glyph bundle from `src/sdvet/pack_assets/glyphs/` (`tools/make_glyphs.py`);
+   without it the build warns and ships only the sh/zh text. Pass `--require-glyphs` to make that an
+   error, which a release normally wants.
 3. Publish: `gh release create v<version> dist/EestiKeel-<version>.zip
    dist/EestiKeel-<version>.sha256 --notes-file dist/release-notes-<version>.md`, with
    `--prerelease` for versions like `0.1.0-alpha.1`.
@@ -293,3 +318,6 @@ if you have a suggestion. Screenshots help most, especially for untranslated tex
   [LICENSE-TRANSLATION.md](LICENSE-TRANSLATION.md); ask by opening an issue.
 - Stardew Valley and its content are © ConcernedApe. This project contains no game files, grants
   no rights to the game's content, and is an unofficial fan translation.
+- [Font Smasher](https://github.com/ichortower/FontSmasher) by **ichortower** (MIT) draws the extra
+  glyphs. The glyph sprites for š ž Š Ž „ “ ” … – are derived from Stardew Valley's fonts
+  © ConcernedApe; they are generated locally from the game files and never committed.

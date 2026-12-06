@@ -1,9 +1,12 @@
 """Proofreading tool: read and fix the Estonian text outside the game.
 
     uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--port 8770] [--content <unpacked dir>] [--host 127.0.0.1]
+                                         [--glyphs src/sdvet/pack_assets/glyphs]
 
 Then open http://127.0.0.1:8770 (from WSL, the Windows browser reaches it on the same address). ``--content`` is the
 unpacked game content with ``Fonts/``, for the font check; without it a known set of forbidden characters is used.
+When the glyph bundle (``--glyphs``, made by tools/make_glyphs.py) exists, the pack ships š ž „ “ ” … – for Font
+Smasher players, so the check accepts them (``sdvet.textmode.allowed_chars``).
 
 API (all JSON; the page in ``review.html`` is the only client):
 
@@ -25,7 +28,7 @@ from importlib import resources
 from pathlib import Path
 from urllib.parse import parse_qs, urlsplit
 
-from sdvet.build import DEFAULT_IMAGES
+from sdvet.build import DEFAULT_IMAGES, GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 
@@ -101,12 +104,15 @@ def main(argv=None):
     ap.add_argument("--host", default="127.0.0.1")
     ap.add_argument("--port", type=int, default=8770)
     ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content with Fonts/")
+    ap.add_argument("--glyphs", type=Path, default=GLYPHS, help="glyph bundle made by tools/make_glyphs.py")
     a = ap.parse_args(argv)
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
-    review = Review(Store(a.db.expanduser()), a.content.expanduser())
+    full_mode = (a.glyphs.expanduser() / GLYPHS_FILE).exists()
+    review = Review(Store(a.db.expanduser()), a.content.expanduser(), full_mode)
     server = HTTPServer((a.host, a.port), make_handler(review))
-    print("font check:", review.meta()["fonts"] or review.meta()["fonts_note"])
+    print("font check:", review.meta()["fonts"] or review.meta()["fonts_note"],
+          "(š ž „ “ ” … – allowed: glyph bundle found)" if full_mode else "(sh/zh only: no glyph bundle)")
     print(f"Review tool on http://{a.host}:{a.port}  (Ctrl+C to stop)")
     try:
         server.serve_forever()

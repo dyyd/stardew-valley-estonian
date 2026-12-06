@@ -60,7 +60,8 @@ def test_owner_notes_2_edits_come_from_the_data_file(tmp_path, capsys):
     args = ["--db", str(db), "--data", str(data), "--groups", "ui", "--no-backup"]
     n2.main(args)
     out = capsys.readouterr().out
-    assert "changed {'edit': 1, 'punct': 1}" in out and "Strings/UI|B: test" in out
+    # normalise keeps the full-mode … since issue #1 (the build makes the fallback), so B needs no punctuation fix
+    assert "changed {'edit': 1}" in out and "Strings/UI|B: test" in out
     store = Store(db)
     assert choose(store, store.row_id("Strings/UI", "A")) == ("Kakao", "reviewed")
     n2.main(args)

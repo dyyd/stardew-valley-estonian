@@ -27,6 +27,7 @@ import zipfile
 from pathlib import Path, PurePosixPath
 
 from sdvet import build
+from sdvet.textmode import ESTONIAN_ONLY, FALLBACK, FULL
 
 ROOT = Path(__file__).resolve().parents[2]
 FOLDER = "[CP] Eesti keel"
@@ -35,6 +36,7 @@ CP_ID = "Pathoschild.ContentPatcher"
 CP_MIN = "2.9.0"
 GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
 REPO_URL = "https://github.com/dyyd/stardew-valley-estonian"
+FONT_SMASHER_URL = "https://www.nexusmods.com/stardewvalley/mods/38900"
 ALLOWED_SUFFIXES = {".json", ".png"}
 LICENSE_SOURCE = ROOT / "LICENSE-TRANSLATION.md"
 LICENSE_FILE = "LICENSE.md"  # the translation licence, shipped next to manifest.json
@@ -107,6 +109,14 @@ def _manifest_errors(m: dict, version: str | None) -> list[str]:
     mv = cp.get("MinimumVersion")
     if not isinstance(mv, str) or not SEMVER.match(mv) or _version_tuple(mv) < _version_tuple(CP_MIN):
         errors.append(f"manifest ContentPackFor.MinimumVersion is {mv!r}, expected >= {CP_MIN}")
+    deps = m.get("Dependencies")
+    fs = [d for d in deps if isinstance(d, dict) and d.get("UniqueID") == build.FONT_SMASHER] \
+        if isinstance(deps, list) else []
+    if not fs:
+        errors.append(f"manifest Dependencies lack the optional {build.FONT_SMASHER} (it must load before the pack)")
+    elif any(d.get("IsRequired") is not False for d in fs):
+        errors.append(f"manifest dependency {build.FONT_SMASHER} must have IsRequired false (the pack has a "
+                      "fallback without it)")
     keys = m.get("UpdateKeys")
     if keys is not None and (not isinstance(keys, list) or not keys or not all(
             isinstance(k, str) and UPDATE_KEY.match(k) for k in keys)):
@@ -114,8 +124,11 @@ def _manifest_errors(m: dict, version: str | None) -> list[str]:
     return errors
 
 
-def _referenced(patches: list[dict], files: dict[str, bytes], errors: list[str], seen: set[str]) -> None:
-    """Collect FromFile references (following Include files) into ``seen``; check each patch."""
+def _referenced(patches: list[dict], files: dict[str, bytes], errors: list[str], seen: set[str],
+                found: list[tuple[dict, bool]] | None = None, included: bool = False) -> None:
+    """Collect FromFile references (following Include files) into ``seen`` and the non-Include patches into
+    ``found`` as (patch, from an Include file: a text patch); check each patch."""
+    found = [] if found is None else found
     for p in patches:
         action, target = p.get("Action"), p.get("Target")
         ref = p.get("FromFile")
@@ -123,7 +136,7 @@ def _referenced(patches: list[dict], files: dict[str, bytes], errors: list[str],
             if ref not in files:
                 errors.append(f"{action} {target or ''}: FromFile {ref} is not in the zip")
                 continue
-            if ref in seen:
+            if action == "Include" and ref in seen:
                 continue
             seen.add(ref)
             if action == "Include":
@@ -132,20 +145,50 @@ def _referenced(patches: list[dict], files: dict[str, bytes], errors: list[str],
                 except (ValueError, KeyError, TypeError) as e:
                     errors.append(f"{ref}: not a Content Patcher include ({e})")
                     continue
-                _referenced(inner, files, errors, seen)
+                _referenced(inner, files, errors, seen, found, True)
         if action == "Include":
             continue
+        found.append((p, included))
         always = target in ("Data/AdditionalLanguages", build.BUTTON_ASSET)
-        if not always and p.get("When") != {"Language": build.LANG}:
-            errors.append(f"{action} {target}: not conditioned on Language {build.LANG}")
+        glyph = not included and build.is_glyph_patch(p)
+        if not always and not glyph and build.mode_of(p) is None:
+            errors.append(f"{action} {target}: not conditioned on Language {build.LANG} "
+                          "(and Font Smasher for a mode)")
         if action == "EditData":
-            for k, v in (p.get("Entries") or {}).items():
+            for (k, i), v in _texts(p).items():
+                where = f"{target}/{k}" + ("" if i is None else f" field {i}")
                 if isinstance(v, str) and "<x id=" in v:
-                    errors.append(f"{target}/{k}: leftover placeholder")
-            for k, fs in (p.get("Fields") or {}).items():
-                for i, v in (fs.items() if isinstance(fs, dict) else ()):
-                    if isinstance(v, str) and "<x id=" in v:
-                        errors.append(f"{target}/{k} field {i}: leftover placeholder")
+                    errors.append(f"{where}: leftover placeholder")
+                if build.mode_of(p) != FULL and isinstance(v, str) and (bad := sorted(set(v) & ESTONIAN_ONLY)):
+                    errors.append(f"{where}: {''.join(bad)!r} in text shown without Font Smasher")
+
+
+def _texts(p: dict) -> dict:
+    """{(key, field index or None): value} of an EditData patch."""
+    out = {(k, None): v for k, v in (p.get("Entries") or {}).items()}
+    for k, fs in (p.get("Fields") or {}).items():
+        for i, v in (fs.items() if isinstance(fs, dict) else ()):
+            out[(k, i)] = v
+    return out
+
+
+def _mode_errors(found: list[tuple[dict, bool]], manifest: dict) -> list[str]:
+    """Full and fallback text patches (EditData in the Include files) of a target hold the same keys; full-mode
+    patches (text or glyphs) need the optional Font Smasher dependency."""
+    errors = []
+    keys: dict[str, dict[str, set]] = {}
+    for p, text in found:
+        mode = build.mode_of(p)
+        if text and p.get("Action") == "EditData" and mode in (FULL, FALLBACK):
+            keys.setdefault(p.get("Target"), {FULL: set(), FALLBACK: set()})[mode] |= set(_texts(p))
+    for target, by in sorted(keys.items(), key=lambda kv: str(kv[0])):
+        if by[FULL] != by[FALLBACK]:
+            diff = sorted(map(str, by[FULL] ^ by[FALLBACK]))
+            errors.append(f"{target}: full and fallback patches differ in {len(diff)} keys, e.g. {diff[:3]}")
+    if any(build.mode_of(p) == FULL for p, _ in found) and not any(
+            isinstance(d, dict) and d.get("UniqueID") == build.FONT_SMASHER for d in manifest.get("Dependencies") or []):
+        errors.append(f"Font Smasher patches but no {build.FONT_SMASHER} dependency in the manifest")
+    return errors
 
 
 def validate_zip(data: bytes, version: str | None = None) -> list[str]:
@@ -193,7 +236,9 @@ def validate_zip(data: bytes, version: str | None = None) -> list[str]:
     if not isinstance(fmt, str) or _version_tuple(fmt) < _version_tuple(CP_MIN):
         errors.append(f"content.json Format {fmt!r}, expected >= {CP_MIN}")
     seen: set[str] = set()
-    _referenced(content.get("Changes") or [], files, errors, seen)
+    found: list[dict] = []
+    _referenced(content.get("Changes") or [], files, errors, seen, found)
+    errors += _mode_errors(found, parsed["manifest.json"])
     for rel in sorted(set(files) - seen - {"manifest.json", "content.json", LICENSE_FILE}):
         errors.append(f"{rel}: not referenced by content.json")
     return errors
@@ -202,14 +247,16 @@ def validate_zip(data: bytes, version: str | None = None) -> list[str]:
 # --- build ---------------------------------------------------------------------------------------------------
 
 
-def fresh_pack(out: Path, db: Path, content: Path, groups=GROUPS) -> None:
+def fresh_pack(out: Path, db: Path, content: Path, groups=GROUPS, glyphs: Path = build.GLYPHS,
+               require_glyphs: bool = False) -> None:
     from sdvet.db import Store
 
     if not content.is_dir():
         raise ReleaseError(f"{content}: unpacked game text not found (a release can only be built where it is)")
     store = Store(db)
-    edits, skipped, _ = build.collect(store, content, set(groups))
-    build.write_pack(out, edits)
+    bundle = build.glyph_bundle(glyphs, require_glyphs)
+    edits, skipped, _ = build.collect(store, content, set(groups), full_mode=bundle is not None)
+    build.write_pack(out, edits, glyphs=bundle)
     errors, counts = build.validate(out, content, build.DEFAULT_IMAGES if build.DEFAULT_IMAGES.is_dir() else None)
     if errors:
         raise ReleaseError("pack validation failed:\n  " + "\n  ".join(errors[:20]))
@@ -254,7 +301,8 @@ CAVEATS = [
     "Some text drawn into images (community board, calendar, bundle notes, map signs) is still English.",
     "Credits and the Desert Festival event are not translated yet.",
     "Character, place and store names stay English by design.",
-    "The game fonts have no š/ž: such words are spelled with sh/zh or rephrased; punctuation is plain ASCII.",
+    "š, ž and Estonian quotes need Font Smasher (recommended); without it the pack spells them sh/zh and uses "
+    "plain ASCII punctuation.",
     "Names the game pastes into sentences cannot be inflected, so those sentences can read a little stiff.",
 ]
 
@@ -282,6 +330,8 @@ def release_notes(version: str, table: str, digest: str) -> str:
         "- Stardew Valley 1.6.15 or later (PC)",
         f"- [SMAPI](https://smapi.io/) {m['MinimumApiVersion']} or later",
         f"- [Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) {CP_MIN} or later",
+        f"- Recommended: [Font Smasher]({FONT_SMASHER_URL}), for š, ž and Estonian quotes (without it the pack "
+        "falls back to sh/zh)",
         "",
         "## Licence",
         "",
@@ -301,7 +351,8 @@ def release_notes(version: str, table: str, digest: str) -> str:
 
 
 def make_release(version: str, db: Path, content: Path, dist: Path, reuse: Path | None = None,
-                 update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE) -> dict[str, Path]:
+                 update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
+                 require_glyphs: bool = False) -> dict[str, Path]:
     check_version(version)
     manifest = release_manifest(version, update_keys)
     if not licence.is_file():
@@ -314,7 +365,7 @@ def make_release(version: str, db: Path, content: Path, dist: Path, reuse: Path 
         check_reusable(reuse, db)
         shutil.copytree(reuse, stage)
     else:
-        fresh_pack(stage, db, content)
+        fresh_pack(stage, db, content, require_glyphs=require_glyphs)
     (stage / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(licence, stage / LICENSE_FILE)
     z = dist / zip_name(version)
@@ -341,6 +392,8 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--dist", type=Path, default=ROOT / "dist")
     b.add_argument("--reuse", type=Path, help="use this built pack (must be newer than the DB) instead of building")
     b.add_argument("--update-key", action="append", default=[], help="SMAPI update key, e.g. GitHub:owner/repo")
+    b.add_argument("--require-glyphs", action="store_true",
+                   help="fail when the glyph bundle (tools/make_glyphs.py) is missing instead of shipping sh/zh only")
     v = sub.add_parser("validate", help="check a release zip (no game files needed)")
     v.add_argument("zip", type=Path)
     v.add_argument("--version")
@@ -348,7 +401,7 @@ def main(argv: list[str] | None = None) -> None:
     try:
         if a.cmd == "build":
             out = make_release(a.version, a.db.expanduser(), a.content.expanduser(), a.dist.expanduser(),
-                               a.reuse and a.reuse.expanduser(), a.update_key)
+                               a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs)
             for kind, path in out.items():
                 print(f"{kind:<7}{path}  ({path.stat().st_size:,} bytes)")
             print("sha256", out["sha256"].read_text(encoding="utf-8").split()[0])

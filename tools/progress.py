@@ -18,7 +18,7 @@ import re
 import sqlite3
 from pathlib import Path
 
-from sdvet.build import DEFAULT_IMAGES, shipped_rows
+from sdvet.build import DEFAULT_IMAGES, GLYPHS, GLYPHS_FILE, shipped_rows
 from sdvet.db import PERSON_SQL, PEOPLE, Store  # noqa: F401  (PEOPLE: the person reviewers, shared with the build)
 from sdvet.extract import group_of
 from sdvet.mask import check, mask
@@ -114,28 +114,39 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
             "proofread": len(proofread)}
 
 
-def hard_check_failures(rows, fonts: dict[str, set[str]]) -> set[int]:
+def hard_check_failures(rows, fonts: dict[str, set[str]], full_mode: bool = False) -> set[int]:
     """Ids of shipped rows (``(row, text)`` pairs from ``shipped_rows``) that fail a hard check: a placeholder
     missing, duplicated or added, a case ending glued to a runtime insert (``sdvet.mask.check`` on the text
-    re-masked onto the English placeholder ids), or a character a SpriteFont cannot draw (``tools/font_audit.py``)."""
+    re-masked onto the English placeholder ids), or a character a SpriteFont cannot draw (``tools/font_audit.py``):
+    the fallback text with the vanilla fonts, and with ``full_mode`` (the glyph bundle exists) also the full text
+    with the glyphs it adds."""
     bad = set()
     for r, text in rows:
         tokens = mask(r["en"])[1]
         if check(align(text, tokens), tokens):
             bad.add(r["id"])
     ids = {(r["asset"], r["key"]): r["id"] for r, _ in rows}
-    errors, _ = font_audit.audit([(r["asset"], r["key"], r["en"], text) for r, text in rows], fonts)
-    return bad | {ids[(asset, key)] for asset, key, *_ in errors}
+    for mode in (font_audit.FULL, font_audit.FALLBACK) if full_mode else (font_audit.FALLBACK,):
+        errors, _ = font_audit.audit(font_audit.mode_rows(rows, mode),
+                                     font_audit.with_glyphs(fonts, mode == font_audit.FULL))
+        bad |= {ids[(asset, key)] for asset, key, *_ in errors}
+    return bad
 
 
-def step_counts(db: Path, fonts: dict[str, set[str]]) -> dict[str, int]:
+def glyphs_exist(glyphs: Path = GLYPHS) -> bool:
+    """Whether the glyph bundle (tools/make_glyphs.py) is there, so the build ships the full mode."""
+    return (glyphs / GLYPHS_FILE).exists()
+
+
+def step_counts(db: Path, fonts: dict[str, set[str]], full_mode: bool = False) -> dict[str, int]:
     """Counts for the pipeline steps that text_counts does not cover, over the same rows.
 
     drafted:         rows with at least one machine draft (``DRAFT_ENGINES``).
     meaning,
     naturalness:     rows with a score for one of the step's ``SIGNALS``; 0 means the step has not run yet.
     hard_checked:    shipped rows (as in text_counts' translated) that pass every hard check
-                     (``hard_check_failures``; ``fonts`` as from ``font_audit.load_fonts``).
+                     (``hard_check_failures``; ``fonts`` as from ``font_audit.load_fonts``; ``full_mode``
+                     when the glyph bundle exists).
     owner_proofread: proofread rows (as in text_counts) whose decision came from the owner's in-game testing.
     """
     store = Store(db)
@@ -150,7 +161,7 @@ def step_counts(db: Path, fonts: dict[str, set[str]]) -> dict[str, int]:
         scored[step] = {sid for (sid,) in con.execute(
             f"SELECT DISTINCT string_id FROM scores WHERE signal IN ({marks})", signals)} & scope
     shipped = [(r, text) for r, text in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED]
-    passed = {r["id"] for r, _ in shipped} - hard_check_failures(shipped, fonts)
+    passed = {r["id"] for r, _ in shipped} - hard_check_failures(shipped, fonts, full_mode)
     owner = {sid for sid, (action, reviewer) in person_decisions(con).items()
              if action != "flag" and reviewer == OWNER} & scope
     store.db.close()
@@ -216,9 +227,11 @@ def load_fonts(content: Path) -> dict[str, set[str]]:
     return font_audit.load_fonts(content, font_audit.REPORT_CHARS)
 
 
-def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES) -> str:
+def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES,
+          glyphs: Path = GLYPHS) -> str:
     """The progress block for the README (also used for the release notes by ``sdvet.release``)."""
-    return render(text_counts(db, batches), image_counts(images), step_counts(db, load_fonts(content)))
+    return render(text_counts(db, batches), image_counts(images),
+                  step_counts(db, load_fonts(content), glyphs_exist(glyphs)))
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -228,8 +241,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content with the fonts")
     ap.add_argument("--readme", type=Path, default=ROOT / "README.md")
     ap.add_argument("--images", type=Path, default=IMAGES)
+    ap.add_argument("--glyphs", type=Path, default=GLYPHS, help="glyph bundle (tools/make_glyphs.py)")
     a = ap.parse_args(argv)
-    block = table(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser())
+    block = table(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser(),
+                  a.glyphs.expanduser())
     readme = a.readme.read_text()
     new, n = re.subn(re.escape(START) + r".*?" + re.escape(END), block, readme, flags=re.S)
     if n != 1:

@@ -297,7 +297,7 @@ def test_save_dry_check_and_bad_requests(srv):
     _, post, ids, path = srv
     go = ids[("Strings/UI", "Btn_Go")]
     s, body = post({"id": go, "action": "edit", "text": "Liiga pikk silt", "dry": True})
-    assert s == 200 and body["ok"] and body["warnings"] == ["15 characters, limit 6"]
+    assert s == 200 and body["ok"] and body["warnings"] == ["15 characters (sh/zh spelling), limit 6"]
     s, body = post({"id": go, "action": "edit", "text": "Edasi {0}", "dry": True})
     assert not body["ok"] and body["errors"]
     assert post({"id": ids[("Strings/UI", "Broken")], "action": "approve"})[0] == 422  # nothing shipped to approve
@@ -343,6 +343,21 @@ def test_real_fonts_used_when_available(tmp_path, db):
     assert review.bad_chars("Hi", "žanr") == ["ž"]
     fallback = Review(Store(path), tmp_path / "nowhere")
     assert fallback.bad_chars("Hi", "žanr…") == ["ž", "…"] and "…" in FALLBACK_FORBIDDEN
+
+
+def test_full_mode_accepts_the_glyph_bundle_characters(tmp_path, db):
+    path, _ = db
+    fonts = tmp_path / "content" / "Fonts"
+    fonts.mkdir(parents=True)
+    for f in ("SpriteFont1", "SmallFont", "tinyFont"):
+        (fonts / f"{f}.json").write_text(json.dumps({"Characters": [chr(c) for c in range(32, 127)]}), "utf-8")
+    full = Review(Store(path), tmp_path / "content", full_mode=True)
+    assert full.bad_chars("Hi", "Šokk – žanr „x“…") == [] and full.meta()["full_mode"] is True
+    assert full.bad_chars("Hi", "a—b ’c’") == ["—", "’"]  # not drawn by the glyph bundle either
+    assert Review(Store(path), tmp_path / "nowhere", full_mode=True).bad_chars("Hi", "žanr… a—b") == ["—"]
+    assert Review(Store(path), tmp_path / "content").bad_chars("Hi", "žanr") == ["ž"]
+    # length is counted on the fallback spelling: "Šokk" is 4 characters, "Shokk" 5
+    assert full.problems("Shock", "Šokk", 4)[1] == ["5 characters (sh/zh spelling), limit 4"]
 
 
 def test_owner_review_counts_as_proofread(db):

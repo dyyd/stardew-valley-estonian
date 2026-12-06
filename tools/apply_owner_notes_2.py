@@ -12,7 +12,8 @@ is stored as a reviewed ``final_text`` with reviewer "owner-feedback", so machin
    replacement whose ``old`` is gone and whose ``new`` is present counts as already applied. ``pending`` lists rows
    whose wording waits for an owner decision (``{"asset", "key", "why"}``).
 2. Punctuation: every shipped row of ``--groups`` whose text changes under ``sdvet.build.normalise`` (dashes,
-   curly quotes, ellipsis, no-break spaces) gets the normalised text as its final text.
+   curly quotes, ellipsis, no-break spaces) gets the normalised text as its final text. Since issue #1
+   ``normalise`` keeps the full-mode characters (š ž „ “ ” … –); the build derives the sh/zh fallback.
 
 Decisions behind the edits are recorded in ~/sdvet/work/glossary_decisions.json.
 """
