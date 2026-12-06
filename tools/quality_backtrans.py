@@ -89,7 +89,7 @@ def run(store: Store, translate, out: quality.SignalFile, which: str = "shipped"
             done += len(chunk)
             if n % 5 == 4 or n == len(chunks) - 1:
                 out.save()
-                log(f"  {done}/{len(todo)} ({done / (time.time() - t0):.1f} rows/s)")
+                log(f"  {done}/{len(todo)} ({quality.rate(done, time.time() - t0):.1f} rows/s)")
     return {rid: out.value(rid, et) for rid, _, _, et in rows if out.value(rid, et) is not None}
 
 

@@ -47,7 +47,8 @@ from pathlib import Path
 
 from PIL import Image
 
-DEFAULT_CONTENT = Path("/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked")
+from sdvet import paths
+
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "src" / "sdvet" / "pack_assets" / "glyphs"
 
 FS = "ichortower.FontSmasher"
@@ -605,11 +606,16 @@ def build(content: Path, out: Path, log=print) -> list[dict]:
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--content", type=Path, default=DEFAULT_CONTENT, help="unpacked game content (PNG + JSON)")
+    ap.add_argument("--content", type=Path,
+                    help=f"unpacked game content (PNG + JSON; default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT, help="bundle directory to write")
     args = ap.parse_args(argv)
+    args.content = paths.find_content(args.content)
+    if args.content is None:
+        print(paths.not_found_message(), file=sys.stderr)
+        return 2
     if not (args.content / "Fonts" / "SpriteFont1.json").is_file():
-        print(f"no unpacked fonts in {args.content}; pass --content", file=sys.stderr)
+        print(f"no unpacked fonts in {args.content}; pass --content or set {paths.ENV}", file=sys.stderr)
         return 2
     try:
         patches = build(args.content, args.out)

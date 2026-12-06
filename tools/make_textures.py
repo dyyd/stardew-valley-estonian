@@ -26,7 +26,8 @@ from pathlib import Path
 
 from PIL import Image, ImageChops
 
-DEFAULT_CONTENT = Path("/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked")
+from sdvet import paths
+
 DEFAULT_OUT = Path(__file__).resolve().parents[1] / "src" / "sdvet" / "pack_assets"
 
 TITLE_VARIANTS = ["", "de-DE", "fr-FR", "es-ES", "pt-BR", "it-IT", "hu-HU", "tr-TR", "ru-RU", "ja-JP", "ko-KR", "zh-CN"]
@@ -493,12 +494,13 @@ def dump(content: Path, lang: str, buttons: list[str]) -> None:
 
 def main(argv: list[str] | None = None) -> None:
     ap = argparse.ArgumentParser()
-    ap.add_argument("--content", type=Path, default=DEFAULT_CONTENT)
+    ap.add_argument("--content", type=Path, help=f"unpacked game content (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--dump", metavar="VARIANT", help="print the text pixels of a TitleButtons variant (en, de-DE, ...)")
     ap.add_argument("buttons", nargs="*", help="with --dump: buttons to print (0-3, back)")
     ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
     a = ap.parse_args(argv)
+    a.content = paths.game_content(a.content)
     if a.dump_lang:
         dump_lang(a.content, a.buttons or ["English", "Turkce"])
         return

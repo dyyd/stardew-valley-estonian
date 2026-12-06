@@ -80,7 +80,7 @@ def run(store: Store, lm, out: quality.SignalFile, which: str = "shipped", prefi
         out.add(rid, et, None, lm=sum(lps), tokens=len(lps), neutral=quality.neutralise(et))
         if i % 500 == 499 or i == len(todo) - 1:
             out.save()
-            log(f"  {i + 1}/{len(todo)} ({(i + 1) / (time.time() - t0):.1f} rows/s)")
+            log(f"  {i + 1}/{len(todo)} ({quality.rate(i + 1, time.time() - t0):.1f} rows/s)")
     values = {}
     for rid, _, _, et in rows:
         r = out.records.get(rid)

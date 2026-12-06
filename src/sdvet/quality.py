@@ -47,6 +47,12 @@ NATURALNESS = {"slor", "judge"}
 SHORT, SHORT_FACTOR = 4, 0.25
 
 
+def rate(done: int, elapsed: float) -> float:
+    """Rows per second for the progress lines. ``elapsed`` can be 0 on a coarse clock (Windows' ``time.time``
+    ticks every ~16 ms, so a fast run measures nothing; issue #40), so it is floored at a microsecond."""
+    return done / max(elapsed, 1e-6)
+
+
 def neutralise_masked(masked: str, tokens: list[Token]) -> str:
     """Replace the ``<x id="N"/>`` tags of ``masked`` (made from a text whose ``mask`` gave ``tokens``)."""
     by_id = {t.id: t for t in tokens}

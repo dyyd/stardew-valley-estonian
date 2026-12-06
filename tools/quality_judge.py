@@ -99,7 +99,7 @@ def run(store: Store, ask, out: quality.SignalFile, which: str = "shipped", work
             out.add(rid, et, score, top=best)
             if i % 500 == 499 or i == len(todo) - 1:
                 out.save()
-                log(f"  {i + 1}/{len(todo)} ({(i + 1) / (time.time() - t0):.1f} rows/s)")
+                log(f"  {i + 1}/{len(todo)} ({quality.rate(i + 1, time.time() - t0):.1f} rows/s)")
     return {rid: out.value(rid, et) for rid, _, _, et in rows if out.value(rid, et) is not None}
 
 

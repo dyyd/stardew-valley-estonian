@@ -29,7 +29,7 @@ The wiki blocked automated reading, so the exact field names above come from sea
 
 ## Source text inventory
 
-The game's text is in its `Content` folder, packed as XNB. Phase 0 (27 Nov) unpacked Stardew 1.6.15 on Prometheus with StardewXnbHack 1.1.2: **181 English text assets, 13,656 strings, 208,699 words, of which about 175,000 words are translatable prose** (the rest is event-script commands and fixed record fields). The game ships 11 other languages; German exists for every string except 5. Unpacked files are in `C:\Users\dyydt\Dev\sdvet\content-unpacked`, the EN/DE/RU/FR text copy in `C:\Users\dyydt\Dev\sdvet\content-text`.
+The game's text is in its `Content` folder, packed as XNB. Phase 0 (27 Nov) unpacked Stardew 1.6.15 on Prometheus with StardewXnbHack 1.1.2: **181 English text assets, 13,656 strings, 208,699 words, of which about 175,000 words are translatable prose** (the rest is event-script commands and fixed record fields). The game ships 11 other languages; German exists for every string except 5. Unpacked files are in `C:\Users\dyydt\Dev\sdvet\content-unpacked`, the EN/DE/RU/FR text copy in `C:\Users\dyydt\Dev\sdvet\content-text`. (Those were the Phase 0 locations; see "Where things run now" below.)
 
 | Group | Files | Strings | Translatable words |
 | --- | ---: | ---: | ---: |
@@ -156,6 +156,20 @@ A hard-check failure puts the row at the top no matter what else it scores. The 
 | Owner decisions #5 and bundle frame (6 Dec) | Tiger Slime = Tiigerlimukas (Tiigerlimuka muna, Tiigerlimukate salu); Yam = Jamss, declined like *kass* (Glasuuritud jamss, Jamsiseemned; no "bataat" left). 5 rows, `tools/apply_owner_notes_5.py`, reviewer `owner-feedback`. Bundle frame `JunimoNote_BundleName` "Pakk: {0}" → "{0} pakk": the remix names were already genitives ("Laste", "Aia"), so the 21 standard names that were nominatives became genitives too ("Kevadsaagi pakk", "Jõekalade pakk"), reviewer `import-todo`. Rebuilt and reinstalled; font audit clean. 199 tests |
 | Fonts with š/ž | **Done** ([#1](https://github.com/dyyd/stardew-valley-estonian/issues/1), PRs #21/#22): with Font Smasher the pack ships š ž „ “ ” … – from a glyph bundle; without it the build ships the sh/zh / ASCII fallback. Since [#23](https://github.com/dyyd/stardew-valley-estonian/issues/23) the DB holds the real spelling and punctuation (`tools/apply_real_spelling.py`); words that were rephrased to avoid š/ž wait for the owner's decision |
 | Placeholder format | Decided: `<x id="N"/>` tags survive TartuNLP and are reordered correctly |
+
+## Where things run now (Dec 2026)
+
+The Phase 0 table above describes the first setup, everything on Prometheus. Since then:
+
+- **Master database** on the t3code VM at `~/sdvet/work/strings.db`, backed up nightly by `~/sdvet/snapshot.sh`.
+  The proofreading tool (`python -m sdvet.review.server`) runs there as a systemd user unit on port 8770
+  (`--host 0.0.0.0`, reachable from the home network).
+- **GPU workers** (Prometheus and the PlayStation) never write to the master. Each takes a snapshot copy, runs its
+  passes (TartuNLP, TranslateGemma, quality scorers) into it and sends the worker DB back; it is merged with
+  `tools/merge_worker_db.py` (snapshot first, `--dry-run` first).
+- **Unpacked game content** lives on each machine that needs it. Code finds it without flags (`src/sdvet/paths.py`):
+  `--content`, else `$SDVET_CONTENT`, else the first existing of `~/sdvet/content-unpacked`,
+  `/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked`, `F:\sdvet\content-unpacked` (Windows) and the repo's `content/`.
 
 ## Phases and open questions
 

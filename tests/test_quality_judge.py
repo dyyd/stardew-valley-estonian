@@ -4,6 +4,7 @@ import importlib.util
 import math
 import sys
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -45,3 +46,14 @@ def test_run_scores_and_caches(tmp_path):
     assert judge.run(store, ask, out) == {rid: 5.0}
     assert judge.run(store, ask, quality.SignalFile(tmp_path / "j.jsonl")) == {rid: 5.0}
     assert len(calls) == 1
+
+
+def test_progress_line_survives_a_clock_that_does_not_move(tmp_path, monkeypatch):
+    # Windows' coarse clock can measure 0 s for a fast run (issue #40); the rows/s must not divide by it.
+    monkeypatch.setattr(judge, "time", SimpleNamespace(time=lambda: 1000.0))
+    store = Store(tmp_path / "s.db")
+    store.upsert_string("Strings/UI", "A", "Hello there, friend.", {}, grp="ui")
+    store.add_candidate(store.row_id("Strings/UI", "A"), "claude-opus-5-5", "multi", "Tere, sõber.", [])
+    lines = []
+    judge.run(store, lambda msgs: {"5": 0.0}, quality.SignalFile(tmp_path / "j.jsonl"), log=lines.append)
+    assert any("1/1 (" in line and "rows/s" in line for line in lines)
