@@ -52,12 +52,17 @@ WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 def word_stems(w: str) -> set[str]:
     """Stems that inflected forms of `w` start with: the first ~5 letters (shorter words lose their last
     letter so 'laut' matches 'lauda'), plus the common Estonian stem alternations: -ne adjectives
-    (kuldne -> kuldse), -as nouns (kangas -> kanga), contracting -el/-er/-ur/-ar/-al (pähkel -> pähkli)."""
+    (kuldne -> kuldse), -as nouns (kangas -> kanga), contracting -el/-er/-ur/-ar/-al (pähkel -> pähkli).
+
+    ``pood`` drops its d in the genitive (``poe``, ``poes``, ``poest``, ``poele``). The short stem ``poo``
+    matches ``pood``/``poodi`` but not those, so the genitive stem is included too."""
     out = {w[:5] if len(w) > 5 else w[:max(3, len(w) - 1)]}
     if len(w) >= 5 and w.endswith(("ne", "as")):
         out.add(w[:-2][:5])
     if len(w) >= 5 and w[-2:] in ("el", "er", "ur", "ar", "al"):
         out.add((w[:-2] + w[-1])[:5])
+    if w == "pood":
+        out.add("poe")
     return out
 
 
