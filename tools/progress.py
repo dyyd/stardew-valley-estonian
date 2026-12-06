@@ -29,7 +29,7 @@ IMAGES = ROOT / "notes" / "images.json"
 START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
 UNPATCHED = {"Strings/credits"}
-PEOPLE = {"owner-feedback"}
+PEOPLE = {"owner-feedback", "owner-review"}  # in-game notes; the review tool (sdvet.review)
 OWNER = "owner-feedback"
 DRAFT_ENGINES = ("tartunlp", "translategemma")
 # Score signals (scores.signal) of the planned quality steps, named after PLAN.md's signal table. A row counts for a
@@ -94,7 +94,8 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
                 coverage is batch membership: every row of a batch with a review file (``batches``, default
                 ``<db folder>/batches``), plus any row holding a ``grok-review`` candidate.
     proofread:  rows whose latest review decision is a person's accept/pick/edit: the owner's in-game feedback
-                (reviewer "owner-feedback") or the review tool (reviewer NULL). Tool-applied edits
+                (reviewer "owner-feedback") or the review tool (reviewer "owner-review"; NULL for reviews from
+                its first version). Tool-applied edits
                 ("grok-review-auto", "import-todo") are not proofreading, and a later flag or machine edit
                 cancels an earlier person's decision.
     """
