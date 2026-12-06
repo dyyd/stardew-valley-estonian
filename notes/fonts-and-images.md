@@ -27,5 +27,28 @@
   owner's sheet is built by `tools/image_sheet.py`. New areas are in `notes/images.json` with a phase (A-D).
 - Several `_international` variants replace a word with a picture (crane game, derby, desert festival) and
   tr-TR already says MAKS. in the fishing MAX label: those can be copied like the skip button.
-- Not every sign has variants: e.g. Pierre's "High quality seeds" map sign was not found among the localized
-  tilesheets (only the Billboard calendar picture has one), so it needs a manual look.
+- Pierre's "High quality seeds" is the Billboard calendar picture (owner, 2026-12-06): there is no separate map
+  sign.
+
+## Phase A: small UI text cut from official variants (2026-12-06)
+- `tools/image_text.py` is the engine and `tools/image_areas.py` holds the recipes, one `TextArea` per box.
+  Text pixels are the pixels where the variants disagree. The background is the colour every variant shares (one
+  value, or one per row for gradient buttons). Glyphs are split at empty columns and paired with the variant's
+  word, so a mismatch is an error. Missing letters are built from pieces of others (`part`/`union`/`mirror`).
+- Letters from another label are recoloured by palette rank, or by an ink/background blend on the gradient
+  journal buttons. Season names use explicit column cuts (joined script) and clear only the ink, which keeps the
+  snow and leaves.
+- `make_textures.write_text_areas` writes `Text_<id>.png` plus one EditImage/ToArea entry per box, including the
+  4 ControllerMaps copies (288 px apart). A word that leaves its box raises "does not fit". Such areas carry
+  `owner=(alternatives)` and are left out of the pack.
+- The mail NEW marker is copied from the wordless fr-FR "!", the same way as the skip button.
+- Pending owner choice: journal DONE (VALMIS 21 px in 19 px; OK / VALMIS) and options SET (MUUDA 22 px in 17 px;
+  SEA / MUUDA / SET). Previews: `tools/image_review.py` -> `~/sdvet/work/export/images/phase-a.html`.
+- The health H becomes T (tervis, owner's choice). No variant has a T, so it is a `DrawnArea`: a pixel pattern in
+  colours picked from the H itself, in all three sizes. The gold coin keeps its G (owner: it matches the gold
+  sign "g" in the texts), so it has no patch.
+- Help Wanted is the owner's "Otsitakse Abilist" (title case like the English); no variant has a capital O, so it is
+  the it-IT C plus its mirror image.
+- Owner decisions on all image rows: `~/sdvet/work/images/decisions.json` (outside git), shown by
+  `tools/image_sheet.py` as "owner decided".
+- ControllerMaps tr-TR redraws the hint frames, so tr-TR is left out of that asset's frame languages.

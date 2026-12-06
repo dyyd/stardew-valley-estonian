@@ -74,8 +74,27 @@ def test_write_sheet_copies_crops_and_marks_owner_choices(tmp_path):
     out = tmp_path / "export"
     stats = sheet.write_sheet(inv, tx, images, out)
     html = (out / "index.html").read_text(encoding="utf-8")
-    assert stats == {"rows": 1, "owner": 1, "phases": {"A": 1}}
+    assert stats == {"rows": 1, "owner": 1, "decided": 0, "phases": {"A": 1}}
     assert "needs owner choice" in html and "TUBLI!" in html
     assert "&lt;tight&gt;" in html  # notes are escaped
     assert (out / "crops" / r["crops"]["en"]).exists()
     assert f'src="crops/{r["crops"]["de-DE"]}"' in html
+
+
+def test_owner_decisions_mark_rows_by_region_id_or_label(tmp_path):
+    images = tmp_path / "images"
+    (images / "crops").mkdir(parents=True)
+    a, b, c = (region("LooseSprites/Cursors", (i, 1, 5, 5)) for i in (1, 2, 3))
+    inv = {"regions": [a, b, c]}
+    tx = {a["id"]: entry(what="help-wanted: heading", en="Help Wanted", et="Abi vajatakse"),
+          b["id"]: entry(what="max: fishing MAX", en="MAX", et="MAKS", fit="owner", alternatives=["MAKS", "MAX"]),
+          c["id"]: entry(what="rr: crossing", en="RR", et="RR", fit="owner", alternatives=["RR", "<RW>"])}
+    decisions = {"help-wanted": {"text": "OTSITAKSE ABILIST", "action": "translate"},
+                 b["id"]: {"text": None, "action": "keep", "note": "no patch"}}
+    out = tmp_path / "export"
+    stats = sheet.write_sheet(inv, tx, images, out, decisions)
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert stats["decided"] == 2 and stats["owner"] == 1  # RR still waits for a choice
+    assert html.count("owner decided") == 2 and "OTSITAKSE ABILIST" in html
+    assert "keep as is (no patch)" in html and "&lt;RW&gt;" in html
+    assert sheet.decision_for(sheet.build_rows(inv, tx)[0], decisions)["text"] == "OTSITAKSE ABILIST"
