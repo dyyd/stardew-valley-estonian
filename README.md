@@ -15,7 +15,7 @@ proofread in-game, worst lines first. Expect rough spots and please report them.
 |---|---|---|
 | 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
 | 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Second-opinion review: Grok 4.7 | `██░░░░░░░░` 18% | n/a |
+| 3. Second-opinion review: Grok 4.7 | `███░░░░░░░` 33% | n/a |
 | 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
 | 5. Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
 | 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
