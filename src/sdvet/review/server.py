@@ -9,7 +9,7 @@ API (all JSON; the page in ``review.html`` is the only client):
 
 - ``GET /api/meta``: groups, characters, score signals, font-check source.
 - ``GET /api/tree``: reviewed/total per group, asset and character.
-- ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&grok=1&low=signal:value``:
+- ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value``:
   a page of rows (game order, or worst first for ``queue``).
 - ``GET /api/row/<id>``: one row in full: sources, shipped Estonian, checks, Grok suggestion, scores, context.
 - ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"flag", "text"?, "note"?}``: saved as reviewer
@@ -29,7 +29,7 @@ from sdvet.build import DEFAULT_IMAGES
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 
-FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "grok", "low")
+FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low")
 
 
 def make_handler(review: Review):

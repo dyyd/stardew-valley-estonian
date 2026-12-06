@@ -205,8 +205,8 @@ they are JSON files in `~/sdvet/work/corrections/` (one per script, read via `--
 `sdvet.review.server` serves a local page (http://127.0.0.1:8770, bound to 127.0.0.1 only; from WSL the
 Windows browser opens the same address) for reading and fixing the Estonian without playing to each line.
 It lists rows in game order (group → asset → entry; event lines in script order) or worst first, with
-search (English or Estonian text, row id, key) and filters (group, character, not proofread yet, has a
-Grok suggestion, low score). Each line shows the English, the Estonian the pack ships (the build's own
+search (English or Estonian text, row id, key) and filters (group, character, not proofread yet, flagged by
+a person, has a Grok suggestion, low score). Each line shows the English, the Estonian the pack ships (the build's own
 `shipped_text`), German and Russian, the speaker, placeholders as chips such as `[player name]`, the
 length limit, check problems, the Grok suggestion and any quality scores, next to its neighbouring lines.
 
@@ -214,7 +214,8 @@ Keys: `j`/`k` next/previous, `a` approve, `e` edit, `f` flag with a note, `g` us
 `Ctrl+Enter` save. Every save is checked first (each placeholder exactly once, no case ending glued to a
 runtime slot, only characters the game fonts have, read from `--content`; without it a known set of
 forbidden characters is used). Saves are stored as reviewer `owner-review`: they count as proofread in
-`tools/progress.py`, win over machine text, and the next build ships them.
+`tools/progress.py`, win over machine text, and the next build ships them. A flag only marks a line for
+attention: the line keeps shipping its current Estonian and doesn't count as proofread until a person saves it again.
 
 ### Releasing
 

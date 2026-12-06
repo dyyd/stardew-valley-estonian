@@ -2,8 +2,10 @@
 
 Usage: python -m sdvet.build --groups ui,items --out DIR [--db STRINGS_DB] [--content CONTENT_DIR] [--assets DIR]
 
-Per row the shipped text is the reviewed ``final_text`` if any, else the ``claude-opus-5-5`` candidate when
-it has no problems (or only ``untranslated``); otherwise the row is skipped and the game falls back to English.
+Per row the shipped text is the reviewed ``final_text`` if any (a person's newest accept/pick/edit beats any machine
+review, and flags, a person's too, never stop a row from shipping; ``Store.decision``), else the ``claude-opus-5-5``
+candidate when it has no problems (or only ``untranslated``); otherwise the row is skipped and the game falls back to
+English.
 Typographic punctuation (dashes, curly quotes, ellipsis, no-break spaces) is replaced with ASCII (``normalise``)
 because the game fonts cannot draw all of it.
 Rows are reassembled per asset key against the ORIGINAL English asset in CONTENT_DIR:
@@ -61,7 +63,9 @@ class BuildError(ValueError):
 
 
 def choose(store: Store, string_id: int) -> tuple[str | None, str]:
-    """Return (text, reason): reason is 'reviewed'/'candidate' when text is set, else why it was skipped."""
+    """Return (text, reason): reason is 'reviewed'/'candidate' when text is set, else why it was skipped.
+    The review decision is ``Store.decision``: a person's newest accept/pick/edit beats any machine review. A
+    person's flag only marks the row for attention; the text keeps shipping."""
     final = store.final_text(string_id)
     if final is not None:
         return final, "reviewed"

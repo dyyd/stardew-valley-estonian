@@ -240,6 +240,34 @@ def test_save_actions_store_owner_reviews(srv):
     assert row["reviews"][-1]["action"] == "flag"
 
 
+def test_flags_and_machine_edits_follow_the_person_rule(srv):
+    """#19: a person's newest review decides proofread/flagged; machine reviews don't count, flags don't block."""
+    get, post, ids, path = srv
+    go, pebble = ids[("Strings/UI", "Btn_Go")], ids[("Strings/Objects", "Pebble_Name")]
+    yara = ids[("Characters/Dialogue/Yara", "Mon")]
+    store = Store(path)
+    store.add_review(yara, "edit", "Tere!", reviewer="import-todo")  # a later machine edit: still proofread
+    store.add_review(go, "edit", "Mine", reviewer="grok-review-auto")  # a machine edit alone: not proofread
+    store.add_review(go, "flag", "kahtlane", reviewer="grok-review-auto")  # a machine flag: not flagged
+    store.db.close()
+    assert post({"id": pebble, "action": "edit", "text": "Kivi"})[0] == 200
+    assert post({"id": pebble, "action": "flag", "note": "really?"})[0] == 200
+
+    def rows(q):
+        return {r["id"]: r for r in get("/api/list?" + q)[1]["rows"]}
+
+    flagged = rows("flagged=1")
+    assert list(flagged) == [pebble] and flagged[pebble]["flagged"] and not flagged[pebble]["done"]
+    assert flagged[pebble]["et"] == "Kivi" and flagged[pebble]["ship"] == "reviewed"  # the flag doesn't block it
+    assert pebble in rows("unreviewed=1") and go in rows("unreviewed=1") and yara not in rows("unreviewed=1")
+    everything = rows("limit=50")
+    assert everything[yara]["done"] and everything[yara]["et"] == "Hommikust!"
+    assert not everything[go]["flagged"] and everything[go]["et"] == "Mine"
+    assert get("/api/tree")[1]["done"] == 1  # only Yara
+    assert post({"id": pebble, "action": "approve"})[0] == 200  # a person's newer approval clears the flag
+    assert rows("flagged=1") == {} and rows("limit=50")[pebble]["done"]
+
+
 @pytest.mark.parametrize("text,error", [
     ("Tere, @. Ilus.", "portrait"),            # $h dropped
     ("Tere, @. @. Ilus päev.$h", "more often than in English"),
@@ -327,4 +355,4 @@ def test_owner_review_counts_as_proofread(db):
     store.add_review(ids[("Strings/UI", "Btn_Go")], "accept", "Edasi", reviewer=REVIEWER)
     store.db.close()
     assert progress.text_counts(path, path.parent / "batches")["proofread"] == 2
-    assert Counter(progress.latest_reviews(Store(path).db).values())[("accept", REVIEWER)] == 1
+    assert Counter(progress.person_decisions(Store(path).db).values())[("accept", REVIEWER)] == 1

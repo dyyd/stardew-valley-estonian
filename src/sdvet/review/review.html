@@ -93,6 +93,7 @@
   <label class="f">Group <select id="f-group"><option value="">all</option></select></label>
   <label class="f">Character <select id="f-speaker"><option value="">all</option></select></label>
   <label class="f"><input id="f-unreviewed" type="checkbox"> Not proofread yet</label>
+  <label class="f"><input id="f-flagged" type="checkbox"> Flagged by a person</label>
   <label class="f"><input id="f-grok" type="checkbox"> Has a Grok suggestion</label>
   <label class="f">Low <select id="f-signal"><option value="">score…</option></select>
     &lt; <input id="f-thr" type="number" step="any" value="0.5" style="width:60px"></label>
@@ -137,6 +138,7 @@ function filters() {
   if ($("f-speaker").value) f.speaker = $("f-speaker").value;
   if (S.asset) f.asset = S.asset;
   if ($("f-unreviewed").checked) f.unreviewed = 1;
+  if ($("f-flagged").checked) f.flagged = 1;
   if ($("f-grok").checked) f.grok = 1;
   if ($("f-signal").value) f.low = $("f-signal").value + ":" + ($("f-thr").value || "0.5");
   return f;
@@ -149,7 +151,7 @@ async function init() {
   $("f-speaker").innerHTML += S.meta.speakers.map(g => `<option>${esc(g)}</option>`).join("");
   const sigs = [...new Set([...S.meta.shown_signals.filter(s => S.meta.signals.includes(s)), ...S.meta.signals])];
   $("f-signal").innerHTML += sigs.map(g => `<option>${esc(g)}</option>`).join("");
-  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-grok", "f-signal", "f-thr"])
+  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-signal", "f-thr"])
     $(id).addEventListener("change", () => reload());
   let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => reload(), 250); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));

@@ -16,8 +16,9 @@ untranslated) plus ``grok-flag:<severity>``, so the review queue shows flagged r
 substring edits to the row's current shipped text (the reviews were made before the pre-import fixes, so the full suggestion could undo
 them), as a reviewed ``final_text`` with reviewer "grok-review-auto", and only when the suggestion passes the check.
 ``PROTECTED`` rows are never auto-applied: Grok flags their plural/formal "teie" as wrong, but Pierre speaks to a
-married couple (2723) and Morris writes to Pierre formally on purpose (14337). Idempotent; the DB is backed up once a
-day to ``strings.db.bak-<YYYYMMDD>-pre-grok-review``.
+married couple (2723) and Morris writes to Pierre formally on purpose (14337). Rows with a person's review are never
+auto-applied either (``sdvet.corrections.PersonGuard``, issue #19); they are listed as skipped. Idempotent; the DB is
+backed up once a day to ``strings.db.bak-<YYYYMMDD>-pre-grok-review``.
 """
 
 from __future__ import annotations
@@ -84,13 +85,17 @@ def load_auto(path: Path) -> dict[int, list[tuple[str, str]]]:
 
 
 def auto_apply(store: Store, records: list[dict], auto: dict[int, list[tuple[str, str]]], protected=None,
-               dry: bool = False) -> list[tuple]:
-    """Apply the ``auto`` edits of rows whose suggestion was stored with a clean check. Returns (id, old, new)."""
+               dry: bool = False, guard: corrections.PersonGuard | None = None) -> list[tuple]:
+    """Apply the ``auto`` edits of rows whose suggestion was stored with a clean check. Returns (id, old, new).
+    Rows with a person's review are skipped and recorded in ``guard`` (``corrections.PersonGuard``)."""
     protected = PROTECTED if protected is None else protected
+    guard = corrections.PersonGuard(store) if guard is None else guard
     log = []
     for rec in records:
         rid = rec["id"]
         if rid not in auto or rid in protected or rec["status"] != "stored" or rec["check"]:
+            continue
+        if guard.skip(rid, rec["file"]):
             continue
         current, _ = choose(store, rid)
         if current is None:
@@ -123,9 +128,10 @@ def main(argv: list[str] | None = None) -> None:
             print("backup:", dest)
     store = Store(db)
     records = import_reviews(store, Path(os.path.expanduser(a.root)), a.groups.split(","), a.dry)
-    applied = auto_apply(store, records, auto, dry=a.dry)
-    done = {rid for rid, _, _ in applied} | {r["id"] for r in records
-                                             if r["id"] in auto and choose(store, r["id"])[1] == "reviewed"}
+    guard = corrections.PersonGuard(store)
+    applied = auto_apply(store, records, auto, dry=a.dry, guard=guard)
+    done = {rid for rid, _, _ in applied} | {r["id"] for r in records if r["id"] in auto and
+                                             (store.decision(r["id"]) or {}).get("reviewer") == REVIEWER}
     by = {}
     for r in records:
         k = (r["file"].split("/")[0], r["severity"], "clean" if not r.get("check") else "check-problems",
@@ -139,6 +145,7 @@ def main(argv: list[str] | None = None) -> None:
           len(done), "rows carry the grok-review-auto text")
     for rid, old, new in applied:
         print(f"  {rid}\n    old: {old}\n    new: {new}")
+    guard.report()
     if not a.dry:
         with open(os.path.expanduser(a.log), "w", encoding="utf-8") as f:
             f.write("file\tid\tseverity\tcheck\tauto\tissue\tsuggestion\n")

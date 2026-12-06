@@ -14,15 +14,14 @@ from collections import Counter
 from pathlib import Path
 
 from sdvet.build import ENGINE, choose, shipped_text, split_key
-from sdvet.db import Store
+from sdvet.db import PEOPLE, PERSON_SQL, Store
 from sdvet.extract import GROUPS, group_of
 from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
 
-# Reviews saved by this tool. tools/progress.py counts them as proofread (its PEOPLE set).
+# Reviews saved by this tool: a person's reviews (sdvet.db.PEOPLE), so a later machine edit never replaces them.
 REVIEWER = "owner-review"
-# Reviewers whose accept/pick/edit is a person's proofreading (owner in-game notes, this tool; NULL = old tool).
-PEOPLE = ("owner-feedback", REVIEWER)
+assert REVIEWER in PEOPLE
 # Score signals shown when present (PLAN.md, issue #3), besides the older "confidence".
 SIGNALS = ("cometkiwi", "backtrans_chrf", "slor", "judge", "agreement", "confidence")
 GROK = "grok-review"
@@ -32,9 +31,12 @@ FALLBACK_FORBIDDEN = set(FALLBACK_SHOWN) | {"\u00a0"}  # no-break space
 PAGE = 50
 ROOT = Path(__file__).resolve().parents[3]
 
-# A row counts as proofread when its latest review is a person's accept/pick/edit (same rule as tools/progress.py).
-_PROOFREAD = f"""COALESCE((SELECT r.action != 'flag' AND (r.reviewer IS NULL OR r.reviewer IN
-    ({",".join(repr(p) for p in PEOPLE)})) FROM reviews r WHERE r.string_id = s.id ORDER BY r.id DESC LIMIT 1), 0)"""
+# The newest person's review of row s (sdvet.db.PEOPLE or NULL; machine reviews don't count, issue #19). The row is
+# proofread when that is an accept/pick/edit (same rule as tools/progress.py), and flagged when it is a flag. A
+# flagged row still ships its text (Store.decision); the flag only asks for a person's attention.
+_PERSON_LAST = f"(SELECT r.action FROM reviews r WHERE r.string_id = s.id AND {PERSON_SQL} ORDER BY r.id DESC LIMIT 1)"
+_PROOFREAD = f"COALESCE({_PERSON_LAST} != 'flag', 0)"
+_FLAGGED = f"COALESCE({_PERSON_LAST} = 'flag', 0)"
 
 
 # --- fonts -----------------------------------------------------------------------------------------------------
@@ -212,7 +214,8 @@ class Review:
 
     # --- listing --------------------------------------------------------------------------------------------
     def _where(self, f: dict) -> tuple[str, list]:
-        """SQL condition for the filters: group, asset, speaker, q (text, id or key), unreviewed, grok, low."""
+        """SQL condition for the filters: group, asset, speaker, q (text, id or key), unreviewed, flagged, grok,
+        low."""
         cond, args = ["1"], []
         if f.get("group"):
             cond.append("COALESCE(s.grp, sdvet_group(s.asset)) = ?")
@@ -225,6 +228,8 @@ class Review:
             args.append(f["speaker"])
         if f.get("unreviewed"):
             cond.append(f"NOT {_PROOFREAD}")
+        if f.get("flagged"):  # a person's newest review is a flag
+            cond.append(_FLAGGED)
         if f.get("grok"):
             cond.append("EXISTS (SELECT 1 FROM candidates c WHERE c.string_id = s.id AND c.engine = ?)")
             args.append(GROK)
@@ -249,20 +254,17 @@ class Review:
             return []
         marks = ",".join("?" * len(ids))
         rows = {r["id"]: r for r in self.db.execute(
-            f"SELECT s.id, s.asset, s.key, s.en, s.speaker, s.grp, s.max_len, {_PROOFREAD} AS done FROM strings s "
-            f"WHERE s.id IN ({marks})", ids)}
+            f"SELECT s.id, s.asset, s.key, s.en, s.speaker, s.grp, s.max_len, {_PROOFREAD} AS done, "
+            f"{_FLAGGED} AS flagged FROM strings s WHERE s.id IN ({marks})", ids)}
         grok = {r[0] for r in self.db.execute(
             f"SELECT DISTINCT string_id FROM candidates WHERE engine = ? AND string_id IN ({marks})", [GROK, *ids])}
-        flagged = {r[0] for r in self.db.execute(
-            f"SELECT r.string_id FROM reviews r WHERE r.string_id IN ({marks}) AND r.id = "
-            "(SELECT MAX(id) FROM reviews WHERE string_id = r.string_id) AND r.action = 'flag'", ids)}
         out = []
         for i in ids:
             r = rows[i]
             text, reason = shipped_text(self.store, r)
             out.append({"id": i, "asset": r["asset"], "key": r["key"], "speaker": r["speaker"],
                         "group": r["grp"] or group_of(r["asset"]), "en": r["en"], "et": text,
-                        "ship": reason, "done": bool(r["done"]), "grok": i in grok, "flagged": i in flagged,
+                        "ship": reason, "done": bool(r["done"]), "grok": i in grok, "flagged": bool(r["flagged"]),
                         **(extra or {}).get(i, {})})
         return out
 
