@@ -18,3 +18,14 @@
   LanguageCode (`Cursors.et`) is unverified.
 - Bielarusizatar replaces whole sheets (Billboard, Cursors, JunimoNote, JojaCDForm, ~20 map tilesheets).
 - Preferred for us: CP `EditImage` with FromArea/ToArea on just the text pieces, `When: {Language: et}`.
+
+## Inventory of image text (2026-12-06, issue #8 step 1)
+- `tools/image_inventory.py` diffs every `<asset>.<locale>.png` / `<asset>_international.png` against the English
+  image and clusters the changed pixels into rectangles: 38 assets have variants (Fonts/ skipped), 438 raw areas.
+  No variant differs in size from English.
+- Transcriptions and Estonian proposals live outside git (`~/sdvet/work/images/transcriptions.json`); the
+  owner's sheet is built by `tools/image_sheet.py`. New areas are in `notes/images.json` with a phase (A-D).
+- Several `_international` variants replace a word with a picture (crane game, derby, desert festival) and
+  tr-TR already says MAKS. in the fishing MAX label: those can be copied like the skip button.
+- Not every sign has variants: e.g. Pierre's "High quality seeds" map sign was not found among the localized
+  tilesheets (only the Billboard calendar picture has one), so it needs a manual look.

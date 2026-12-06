@@ -260,7 +260,8 @@ def test_release_notes_show_the_same_step_table(work, tmp_path):
     for name in progress.font_audit.SPRITETEXT:
         Image.new("RGBA", (128, 640)).save(content / "LooseSprites" / f"{name}.png")
     table = release.progress_table(work / "strings.db", content)
-    assert table.splitlines()[0] == "| Layer | **Text** (11 lines) | **Images with text** (15) |"
+    n_images = len(json.loads(progress.IMAGES.read_text(encoding="utf-8"))["images"])  # the repo's notes/images.json
+    assert table.splitlines()[0] == f"| Layer | **Text** (11 lines) | **Images with text** ({n_images}) |"
     assert "| Naturalness score: EstLLM-8B | Planned | n/a |" in table
     assert f"]({release.REPO_URL}/blob/main/notes/images.json)" in table and progress.START not in table
 
