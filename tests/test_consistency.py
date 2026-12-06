@@ -1,0 +1,134 @@
+"""The consistency check (sdvet.consistency, issue #31), on invented lines and an invented glossary."""
+
+import pytest
+
+from sdvet import consistency as c
+from sdvet.db import Store
+
+ENGINE = "claude-opus-5-5"
+
+# Invented glossary entries (the real ones live in data/glossary_decisions.json).
+DECISIONS = [
+    {"en": "Glimmer Stone", "et": "Helgikivi", "rejected": ["Säravkivi"]},
+    {"en": "Moon Hut", "et": "Kuuonn", "rejected": ["Moon Hut"]},
+    {"en": "Moon", "et": "Kuu", "rejected": []},
+    {"en": "Bramble", "et": "Ohakas", "rejected": ["Põõsas"], "residual": "the verb 'to bramble' is different"},
+    {"en": "Moonfall Inn", "et": "Moonfall Inn", "rejected": []},  # a name that stays English
+]
+
+
+def rows(*items):
+    return [({"id": i, "asset": "Strings/Test", "key": f"k{i}", "en": en}, et) for i, (en, et) in enumerate(items, 1)]
+
+
+def kinds(rep, explained=False):
+    return sorted((f.kind, f.term, tuple(f.ids)) for f in rep.findings if f.explained == explained)
+
+
+def test_stems_match_inflected_forms():
+    assert c.has_form("Leidsid helgikivi!", "Helgikivi")
+    assert c.has_form("Kuldse sõrmusega", "kuldne sõrmus")
+    assert c.has_form("pähkli koor", "pähkel")
+    assert not c.has_form("Leidsid kivi!", "Helgikivi")
+    assert c.has_form("mul on lima", "Lima") and not c.has_form("mul on lima", "Lima puu")
+    # word_start: the stem must start a word (rejected forms)
+    assert c.has_form("kirjumunad", "muna") and not c.has_form("kirjumunad", "muna", word_start=True)
+
+
+def test_glossary_rejected_and_ok_rows():
+    rep = c.check(rows(
+        ("A Glimmer Stone.", "Helgikivi."),  # 1 ok
+        ("Two Glimmer Stones here.", "Siin on kaks helgikivi."),  # 2 ok: plural, inflected
+        ("Find a Glimmer Stone.", "Leia säravkivi."),  # 3 rejected form
+        ("The Glimmer Stone glows.", "Kivi helendab."),  # 4 decided form missing
+        ("Glimmer stone, not säravkivi", "Helgikivi, mitte säravkivi"),  # 5 has the decided form: not reported
+    ), DECISIONS)
+    assert kinds(rep) == [("glossary", "Glimmer Stone", (4,)), ("rejected", "Glimmer Stone", (3,))]
+    assert [f.note for f in rep.findings if f.kind == "rejected"] == ["Säravkivi"]
+
+
+def test_longest_term_wins_and_rejected_only_where_the_english_has_the_term():
+    rep = c.check(rows(
+        ("Go to the Moon Hut.", "Mine Kuuonni."),  # 1 Moon Hut, not Moon
+        ("Look at the moon.", "Vaata kuud."),  # 2 Moon ok
+        ("A bush.", "Põõsas."),  # 3 'Põõsas' is rejected for Bramble only where the English says Bramble
+    ), DECISIONS)
+    assert kinds(rep) == []
+
+
+def test_residual_notes_explain_findings():
+    rep = c.check(rows(("Mind the Bramble.", "Ettevaatust, põõsas.")), DECISIONS)
+    assert kinds(rep) == [] and kinds(rep, explained=True) == [("rejected", "Bramble", (1,))]
+    assert rep.problems() == [] and rep.by_row() == {}
+    assert "1 explained" in rep.summary()
+
+
+def test_identical_lines_with_different_estonian():
+    rep = c.check(rows(
+        ("Thanks, @!$h", "Aitäh, @!$h"),
+        ("Thanks, @!$s", "Aitäh, @!$s"),  # a different portrait: same line, same Estonian by placeholder id
+        ("Thanks, @!$h", "Tänan, @!$h"),  # differs
+        ("Thanks, %farm!", "Aitäh, %farm!"),  # a different runtime insert: another line
+        ("Bye.", "Head aega."),
+        ("Bye.", "Head aega."),
+    ), [])
+    assert kinds(rep) == [("identical", "Thanks, @!$h", (1, 2, 3))]
+    f = rep.findings[0]
+    assert "'Aitäh, ·!·' ×2" in f.expected and "'Tänan, ·!·' ×1" in f.expected
+
+
+def test_group_key_and_transfer():
+    assert c.group_key("Hi, @.$h") == c.group_key("Hi, @.$s") != c.group_key("Hi, %pet.$h")
+    assert c.group_key("Hi.") != c.group_key("Hi!")
+    assert c.transfer("Tere, @.$h", "Hi, @.$h", "Hi, @.$s") == "Tere, @.$s"
+    assert c.transfer("Tere, @.$h", "Hi, @.$h", "Hi, @.$h") == "Tere, @.$h"
+    assert c.transfer("Tere, @! #$b#Jah.", "Hi, @.#$b#Yes.", "Hi, @.#$b#Yes.") == "Tere, @! #$b#Jah."
+    assert c.transfer("Tere%x", "Hi.", "Hi.") == "Tere%x"  # a code the English lacks is kept as it is
+
+
+def test_leftover_english_names():
+    rep = c.check(rows(
+        ("Sell the Glimmer Stone.", "Müü Glimmer Stone'i."),  # 1 English name left in, inflected
+        ("Meet at Moonfall Inn.", "Kohtume Moonfall Innis."),  # 2 a kept name that contains 'Moon': fine
+        ("Moon Hut", "Moon Hut"),  # 3 the English is a rejected form here: reported once, as rejected
+        ("Moon cake", "Kuukook"),  # 4
+        ("A rock.", "Glimmer Stone."),  # 5 the English does not have the term: not looked at
+        ("Moon and Moonfall Inn", "Moonfall Inn ja kuu"),  # 6
+    ), DECISIONS)
+    assert kinds(rep) == [("english", "Glimmer Stone", (1,)), ("rejected", "Moon Hut", (3,))]
+
+
+def test_report_files(tmp_path):
+    rep = c.check(rows(("Find a Glimmer Stone.", "Leia säravkivi."), ("Bye.", "Nägemist."), ("Bye.", "Tšau.")),
+                  DECISIONS)
+    tsv, txt = rep.write(tmp_path / "out")
+    lines = tsv.read_text(encoding="utf-8").splitlines()
+    assert lines[0].startswith("kind\tterm") and len(lines) == 1 + 1 + 2
+    assert "glossary 0, rejected 1, identical 1, english 0" in txt.read_text(encoding="utf-8")
+    assert rep.by_row()[2] == rep.by_row()[3] and len(rep.by_row()) == 3
+
+
+def test_check_store_reads_the_shipped_text_and_the_cli(tmp_path, capsys):
+    store = Store(tmp_path / "s.db")
+    store.bulk_upsert([dict(asset="Strings/UI", key=k, en=en, sources={}, grp="ui")
+                       for k, en in [("a", "A Glimmer Stone"), ("b", "A Glimmer Stone"), ("c", "Skipped")]])
+    for k, et in [("a", "Helgikivi"), ("b", "Säravkivi")]:
+        store.add_candidate(store.row_id("Strings/UI", k), ENGINE, "eng", et, [])
+    rep = c.check_store(store, ["ui"], DECISIONS)
+    assert len(rep.rows) == 2  # "Skipped" has no candidate, so it does not ship
+    assert kinds(rep) == [("identical", "A Glimmer Stone", (1, 2)), ("rejected", "Glimmer Stone", (2,))]
+    store.db.close()
+    dec = tmp_path / "dec.json"
+    dec.write_text(__import__("json").dumps(DECISIONS), encoding="utf-8")
+    with pytest.raises(SystemExit) as e:
+        c.main(["--db", str(tmp_path / "s.db"), "--decisions", str(dec), "--out", str(tmp_path / "r"), "--strict"])
+    assert e.value.code == 1
+    assert "rejected 1, identical 1" in capsys.readouterr().out
+    assert (tmp_path / "r" / "consistency.tsv").exists()
+    with pytest.raises(SystemExit, match="inside the repo"):
+        c.main(["--db", str(tmp_path / "s.db"), "--out", str(c.ROOT / "tmp-report")])
+
+
+def test_real_glossary_decisions_load():
+    decisions = c.load_decisions()
+    assert decisions and all({"en", "et"} <= set(d) for d in decisions)

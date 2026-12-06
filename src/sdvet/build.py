@@ -33,6 +33,10 @@ copies the referenced files to ``assets/glyphs/``, rewrites ``FromFile`` and gat
 plus ``HasMod`` Font Smasher. Without the bundle the build warns and ships the fallback text only (no ``HasMod``
 patches), unless ``--require-glyphs`` makes that an error.
 
+Consistency (``sdvet.consistency``): glossary terms, identical English lines with different Estonian and leftover
+English names in the shipped text are printed as a one-line warning; ``python -m sdvet.consistency`` writes the
+report.
+
 Textures: ``pack_assets/textures.json`` (written by ``tools/make_textures.py``) lists the static images that
 are copied to ``assets/``: the "EESTI" language-menu button (loaded as ``Mods/sdvet.EestiKeel/LanguageButton``,
 always, because the menu is shown before the language is switched) and the Estonian title buttons / small
@@ -532,6 +536,17 @@ def over_limit(store: Store, groups: set[str]) -> list[str]:
             if r["max_len"] and len(fallback(text)) > r["max_len"]]
 
 
+def consistency_warning(store: Store, groups: set[str]):
+    """Print the consistency check's summary (``sdvet.consistency``, issue #31) as a warning when it finds
+    anything; returns the report."""
+    from sdvet import consistency  # it imports shipped_rows from here
+
+    rep = consistency.check_store(store, groups)
+    if rep.problems():
+        print(f"warning: {rep.summary()} (report: uv run python -m sdvet.consistency --db ...)")
+    return rep
+
+
 def write_pack(out: Path, edits: dict[str, dict], assets: Path = PACK_ASSETS, glyphs: Path | None = None) -> None:
     """edits: {asset: {"common"|"full"|"fallback": {"Entries": ..., "Fields": ...}}} as made by ``mode_edits``.
     glyphs: the glyph bundle directory; required when any edit has a full-mode part."""
@@ -859,6 +874,7 @@ def main(argv: list[str] | None = None) -> None:
     long = over_limit(store, groups)
     if long:
         print(f"warning: {len(long)} shipped rows are over max_len in the fallback spelling: {long[:10]}")
+    consistency_warning(store, groups)
     print(f"{'asset':<34}{'entries':>8}")
     for asset, n in counts.items():
         print(f"{asset:<34}{n:>8}")

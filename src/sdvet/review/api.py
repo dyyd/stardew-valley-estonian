@@ -3,6 +3,13 @@
 Everything the page shows comes from here; ``server.py`` only maps URLs to these methods. The Estonian a row ships
 is ``sdvet.build.shipped_text`` (the same function the build uses), and a save is checked with ``sdvet.mask.check``
 plus the game fonts' character sets (``tools/font_audit.py``) before it is stored as an owner review.
+
+Identical lines (issue #30): rows whose masked English is the same (``sdvet.consistency.group_key``) are copies of one
+line. With ``grouped`` the list shows each such group once (``copies``, ``differ`` when the copies ship different
+Estonian), a row's details list its copies, and a save with ``ids`` (or ``apply_to_group``) stores the review on
+every listed copy, each as its own review row with its own checks; the Estonian is carried over to each copy with
+the codes at the same placeholder ids (``sdvet.consistency.transfer``). The "inconsistent" filter shows the rows the
+consistency check (``sdvet.consistency``, issue #31) reports.
 """
 
 from __future__ import annotations
@@ -10,9 +17,10 @@ from __future__ import annotations
 import importlib.util
 import json
 import re
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path
 
+from sdvet import consistency
 from sdvet.build import ENGINE, choose, shipped_text, split_key
 from sdvet.db import PEOPLE, PERSON_SQL, Store
 from sdvet.extract import GROUPS, group_of
@@ -146,6 +154,10 @@ class Review:
         self.full_mode = full_mode
         self.allowed = allowed_chars(full_mode)
         self._queue_cache = None
+        self._groups_cache = None
+        self._consistency_cache = None
+        self._inconsistent: set[int] = set()
+        self.db.create_function("sdvet_inconsistent", 1, lambda i: i in self._inconsistent)
 
     # --- checks ---------------------------------------------------------------------------------------------
     def problems(self, en: str, text: str, max_len: int | None = None) -> tuple[list[str], list[str]]:
@@ -226,7 +238,7 @@ class Review:
     # --- listing --------------------------------------------------------------------------------------------
     def _where(self, f: dict) -> tuple[str, list]:
         """SQL condition for the filters: group, asset, speaker, q (text, id or key), unreviewed, flagged, grok,
-        low."""
+        low, inconsistent."""
         cond, args = ["1"], []
         if f.get("group"):
             cond.append("COALESCE(s.grp, sdvet_group(s.asset)) = ?")
@@ -241,6 +253,9 @@ class Review:
             cond.append(f"NOT {_PROOFREAD}")
         if f.get("flagged"):  # a person's newest review is a flag
             cond.append(_FLAGGED)
+        if f.get("inconsistent"):  # in a finding of the consistency check
+            self._inconsistent = set(self.consistency()[1])
+            cond.append("sdvet_inconsistent(s.id)")
         if f.get("grok"):
             cond.append("EXISTS (SELECT 1 FROM candidates c WHERE c.string_id = s.id AND c.engine = ?)")
             args.append(GROK)
@@ -279,22 +294,93 @@ class Review:
                         **(extra or {}).get(i, {})})
         return out
 
-    def list(self, mode: str = "browse", offset: int = 0, limit: int = PAGE, **f) -> dict:
+    def list(self, mode: str = "browse", offset: int = 0, limit: int = PAGE, grouped: bool = False, **f) -> dict:
         """One page of rows. browse/search: game order (group, asset, then extraction order = order in the file and
-        in the event script). queue: the worst-first review queue (``Store.queue``) restricted to the filters."""
+        in the event script). queue: the worst-first review queue (``Store.queue``) restricted to the filters.
+        ``grouped``: identical lines (``copies``) shown once, at the first matching copy; ``total`` counts groups."""
         where, args = self._where(f)
         if mode == "queue":
             match = {r[0] for r in self.db.execute(f"SELECT s.id FROM strings s WHERE {where}", args)}
             q = [r for r in self._queue() if r["id"] in match]
+            if grouped:
+                q = self._collapse(q, lambda r: r["id"])
             page = q[offset:offset + limit]
             extra = {r["id"]: {"priority": round(r["priority"], 3)} for r in page}
-            return {"total": len(q), "offset": offset, "rows": self._brief([r["id"] for r in page], extra)}
-        total = self.db.execute(f"SELECT COUNT(*) FROM strings s WHERE {where}", args).fetchone()[0]
+            ids = [r["id"] for r in page]
+            return {"total": len(q), "offset": offset, "rows": self._brief(ids, self._copies_extra(ids, extra, grouped))}
         order = " ".join(f"WHEN '{g}' THEN {i}" for i, g in enumerate(GROUPS))
-        ids = [r[0] for r in self.db.execute(
-            f"SELECT s.id FROM strings s WHERE {where} ORDER BY CASE COALESCE(s.grp, sdvet_group(s.asset)) "
-            f"{order} ELSE 99 END, s.asset, s.id LIMIT ? OFFSET ?", [*args, limit, offset])]
-        return {"total": total, "offset": offset, "rows": self._brief(ids)}
+        sql = (f"SELECT s.id FROM strings s WHERE {where} ORDER BY CASE COALESCE(s.grp, sdvet_group(s.asset)) "
+               f"{order} ELSE 99 END, s.asset, s.id")
+        if grouped:
+            all_ids = self._collapse([r[0] for r in self.db.execute(sql, args)], lambda i: i)
+            total, ids = len(all_ids), all_ids[offset:offset + limit]
+        else:
+            total = self.db.execute(f"SELECT COUNT(*) FROM strings s WHERE {where}", args).fetchone()[0]
+            ids = [r[0] for r in self.db.execute(sql + " LIMIT ? OFFSET ?", [*args, limit, offset])]
+        return {"total": total, "offset": offset, "rows": self._brief(ids, self._copies_extra(ids, None, grouped))}
+
+    # --- identical lines (issue #30) --------------------------------------------------------------------------
+    def _groups(self) -> tuple[dict[int, str], dict[str, list[int]]]:
+        """(row id -> group key, group key -> row ids in id order), reused while the English is unchanged."""
+        stamp = self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:]
+        if self._groups_cache is None or self._groups_cache[0] != stamp:
+            key_of, members = {}, defaultdict(list)
+            for r in self.db.execute("SELECT id, en FROM strings ORDER BY id"):
+                key_of[r["id"]] = k = consistency.group_key(r["en"])
+                members[k].append(r["id"])
+            self._groups_cache = (stamp, key_of, dict(members))
+        return self._groups_cache[1], self._groups_cache[2]
+
+    def copies(self, string_id: int) -> list[int]:
+        """Ids of every copy of the row's line (the row itself included), in id order."""
+        key_of, members = self._groups()
+        return members.get(key_of.get(string_id), [string_id])
+
+    def _collapse(self, items: list, id_of) -> list:
+        key_of, _ = self._groups()
+        seen, out = set(), []
+        for x in items:
+            k = key_of.get(id_of(x))
+            if k not in seen:
+                seen.add(k)
+                out.append(x)
+        return out
+
+    def _copies_extra(self, ids: list[int], extra: dict | None, grouped: bool) -> dict:
+        extra = dict(extra or {})
+        if not grouped:
+            return extra
+        for i in ids:
+            cs = self.copies(i)
+            extra[i] = {**extra.get(i, {}), "copies": len(cs), "differ": len(cs) > 1 and self._differ(cs)}
+        return extra
+
+    def _differ(self, ids: list[int]) -> bool:
+        """True when the copies do not all ship the same Estonian (codes compared by placeholder id)."""
+        seen = set()
+        for r in self.db.execute(f"SELECT id, asset, key, en FROM strings WHERE id IN ({','.join('?' * len(ids))})",
+                                 ids):
+            text = shipped_text(self.store, r)[0]
+            seen.add(None if text is None else consistency.aligned(text, r["en"]))
+        return len(seen) > 1
+
+    def group(self, string_id: int) -> list[dict]:
+        """Every copy of the row's line, as list rows; ``norm``: the Estonian with the codes as placeholder ids, to
+        compare copies whose codes differ (a portrait ``$h`` vs ``$s``)."""
+        return [{**b, "norm": None if b["et"] is None else consistency.aligned(b["et"], b["en"])}
+                for b in self._brief(self.copies(string_id))]
+
+    # --- consistency check (issue #31) ------------------------------------------------------------------------
+    def consistency(self) -> tuple[str, dict[int, list[str]]]:
+        """(summary, row id -> messages) of ``sdvet.consistency`` over every group's shipped text, reused while
+        nothing changed (it reads every row: seconds on the real DB)."""
+        stamp = (self.db.execute("SELECT MAX(id), COUNT(*) FROM reviews").fetchone()[:],
+                 self.db.execute("SELECT MAX(id), COUNT(*) FROM candidates").fetchone()[:],
+                 self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:])
+        if self._consistency_cache is None or self._consistency_cache[0] != stamp:
+            rep = consistency.check_store(self.store)
+            self._consistency_cache = (stamp, rep.summary(), rep.by_row())
+        return self._consistency_cache[1], self._consistency_cache[2]
 
     def _queue(self) -> list[dict]:
         """``Store.queue`` in full, reused while nothing changed (it reads every row: ~0.5 s on 16k rows)."""
@@ -347,24 +433,44 @@ class Review:
                 "candidates": [{"engine": c["engine"], "source": c["source"], "text": c["text"],
                                 "problems": c["problems"], "scores": c["scores"]} for c in d["candidates"]],
                 "scores": {k: scores[k] for k in SIGNALS if k in scores},
-                "reviews": d["reviews"], "context": self.context(d)}
+                "reviews": d["reviews"], "context": self.context(d),
+                "copies": self.group(string_id) if len(self.copies(string_id)) > 1 else [],
+                # findings of the last consistency run (made by the "inconsistent" filter), if any
+                "consistency": self._consistency_cache[2].get(string_id, []) if self._consistency_cache else None}
 
     # --- saving ---------------------------------------------------------------------------------------------
     def save(self, data: dict) -> tuple[int, dict]:
         """Store a review as the owner's. ``action``: approve (the shipped text as it is), edit (``text``), grok
-        (the Grok suggestion), flag (``note``); ``dry`` only checks. Returns (HTTP status, body); a failed check stores nothing."""
+        (the Grok suggestion), flag (``note``); ``dry`` only checks. Returns (HTTP status, body); a failed check
+        stores nothing.
+
+        Identical lines: ``ids`` (copies of the row's line, ``copies``) or ``apply_to_group`` (all of them) stores
+        the review on each copy too, as its own review row. The text (row ``id``'s approved, edited or Grok text) is
+        carried over to each copy by placeholder id and checked per copy; one failing copy stores nothing. A copy
+        whose own shipped choice already is that text gets an accept, the others an edit."""
         try:
             sid = int(data["id"])
         except (KeyError, TypeError, ValueError):
             return 400, {"error": "id missing"}
-        r = self.db.execute("SELECT id, en, max_len FROM strings WHERE id = ?", (sid,)).fetchone()
+        r = self.db.execute("SELECT id, asset, key, en, max_len FROM strings WHERE id = ?", (sid,)).fetchone()
         if r is None:
             return 404, {"error": f"row {sid} not found"}
+        targets = [sid]
+        if data.get("apply_to_group") or data.get("ids"):
+            copies = self.copies(sid)
+            try:
+                wanted = copies if data.get("apply_to_group") else [int(i) for i in data["ids"]]
+            except (TypeError, ValueError):
+                return 400, {"error": "ids must be a list of row ids"}
+            if strays := sorted(set(wanted) - set(copies)):
+                return 422, {"error": f"not copies of row {sid}'s line: {strays}"}
+            targets += [i for i in dict.fromkeys(wanted) if i != sid]
         action = data.get("action")
         if action == "flag":
             note = (data.get("note") or "").strip()
-            self.store.add_review(sid, "flag", note or None, reviewer=REVIEWER)
-            return 200, {"ok": True}
+            for i in targets:
+                self.store.add_review(i, "flag", note or None, reviewer=REVIEWER)
+            return 200, {"ok": True, **({"saved": targets} if len(targets) > 1 else {})}
         if action == "approve":
             text, db_action = choose(self.store, sid)[0], "accept"
             if text is None:
@@ -381,13 +487,27 @@ class Review:
             text, db_action = grok["text"], "pick"
         else:
             return 400, {"error": f"unknown action {action!r}"}
-        errors, warnings = self.problems(r["en"], text, r["max_len"])
+        rows = {x["id"]: x for x in self.db.execute(
+            f"SELECT id, asset, key, en, max_len FROM strings WHERE id IN ({','.join('?' * len(targets))})", targets)}
+        plan, errors, warnings, per_copy = [], [], [], []
+        for i in targets:
+            x = rows[i]
+            t = consistency.transfer(text, r["en"], x["en"])
+            errs, warns = self.problems(x["en"], t, x["max_len"])
+            where = "" if i == sid else f"copy #{i} {x['asset']}:{x['key']}: "
+            errors += [where + e for e in errs]
+            warnings += [where + w for w in warns]
+            per_copy.append({"id": i, "errors": errs, "warnings": warns})
+            act = db_action if i == sid else ("accept" if t == choose(self.store, i)[0] else "edit")
+            plan.append((i, act, t))
+        extra = {"copies": per_copy} if len(targets) > 1 else {}
         if data.get("dry"):  # check only (the editor checks as you type)
-            return 200, {"ok": not errors, "errors": errors, "warnings": warnings}
+            return 200, {"ok": not errors, "errors": errors, "warnings": warnings, **extra}
         if errors:
-            return 422, {"error": "check failed", "errors": errors, "warnings": warnings}
-        self.store.add_review(sid, db_action, text, needed_edit=db_action != "accept", reviewer=REVIEWER)
-        return 200, {"ok": True, "warnings": warnings}
+            return 422, {"error": "check failed", "errors": errors, "warnings": warnings, **extra}
+        for i, act, t in plan:
+            self.store.add_review(i, act, t, needed_edit=act != "accept", reviewer=REVIEWER)
+        return 200, {"ok": True, "warnings": warnings, **({"saved": targets} if len(targets) > 1 else {})}
 
 
 def dumps(obj) -> bytes:

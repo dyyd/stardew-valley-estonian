@@ -371,3 +371,116 @@ def test_owner_review_counts_as_proofread(db):
     store.db.close()
     assert progress.text_counts(path, path.parent / "batches")["proofread"] == 2
     assert Counter(progress.person_decisions(Store(path).db).values())[("accept", REVIEWER)] == 1
+
+
+# --- identical lines (issue #30) and the consistency filter (issue #31) ---------------------------------------
+
+COPIES = [  # invented: one line in three places (different speakers and portraits), one of them translated apart
+    ("Characters/Dialogue/Zed", "Wed", "Nice hat, @.$h", "Zed", "dialogue", None, "Ilus müts, @.$h"),
+    ("Characters/Dialogue/Yara", "Wed", "Nice hat, @.$s", "Yara", "dialogue", None, "Ilus müts, @.$s"),
+    ("Data/Events/Glade", "78/f Yara 50#q0", "Nice hat, @.$h", "Yara", "events", 12, "Tore kübar, @.$h"),
+    ("Strings/UI", "Hat", "Nice hat, %farm.", None, "ui", None, "Ilus müts, %farm."),  # another insert: no copy
+]
+
+
+@pytest.fixture
+def copies_db(tmp_path):
+    store = Store(tmp_path / "copies.db")
+    store.bulk_upsert([dict(asset=a, key=k, en=en, sources={}, speaker=sp, grp=g, max_len=ml)
+                       for a, k, en, sp, g, ml, _ in COPIES])
+    ids = []
+    for a, k, *_, et in COPIES:
+        ids.append(store.row_id(a, k))
+        store.add_candidate(ids[-1], ENGINE, "eng", et, [])
+    return store, ids
+
+
+def test_grouped_list_shows_identical_lines_once(copies_db):
+    store, (zed, yara, ev, ui) = copies_db
+    rv = Review(store)
+    flat = rv.list()
+    assert flat["total"] == 4 and all("copies" not in r for r in flat["rows"])  # the old listing is unchanged
+    grouped = rv.list(grouped=True)
+    assert grouped["total"] == 2
+    by_id = {r["id"]: r for r in grouped["rows"]}
+    first = yara  # the first copy in game order (dialogue before events, Yara before Zed)
+    assert by_id[first]["copies"] == 3 and by_id[first]["differ"] is True
+    assert by_id[ui]["copies"] == 1 and by_id[ui]["differ"] is False
+    assert rv.list(grouped=True, speaker="Yara")["total"] == 1  # filters pick the rows, then copies collapse
+    copies = rv.row(zed)["copies"]
+    assert [c["id"] for c in copies] == sorted([zed, yara, ev]) and {c["speaker"] for c in copies} == {"Zed", "Yara"}
+    norms = {c["id"]: c["norm"] for c in copies}
+    assert norms[zed] == norms[yara] != norms[ev]  # $h vs $s is the same Estonian by placeholder id
+    assert rv.row(ui)["copies"] == []
+
+
+def test_save_applies_to_every_copy_with_per_copy_checks(copies_db):
+    store, (zed, yara, ev, ui) = copies_db
+    rv = Review(store)
+    status, body = rv.save({"id": zed, "action": "approve", "apply_to_group": True, "dry": True})
+    assert status == 200 and body["ok"] and [c["id"] for c in body["copies"]] == [zed, yara, ev]
+    assert body["warnings"] == [f"copy #{ev} Data/Events/Glade:78/f Yara 50#q0: 15 characters (sh/zh spelling), limit 12"]
+    assert store.db.execute("SELECT COUNT(*) FROM reviews").fetchone()[0] == 0  # dry stores nothing
+    status, body = rv.save({"id": zed, "action": "approve", "apply_to_group": True})
+    assert status == 200 and body["saved"] == [zed, yara, ev]
+    rev = {r["string_id"]: (r["action"], r["text"], r["reviewer"], r["needed_edit"]) for r in store.db.execute(
+        "SELECT * FROM reviews")}
+    assert rev == {zed: ("accept", "Ilus müts, @.$h", REVIEWER, 0),
+                   yara: ("accept", "Ilus müts, @.$s", REVIEWER, 0),  # its own portrait kept
+                   ev: ("edit", "Ilus müts, @.$h", REVIEWER, 1)}  # it shipped other Estonian
+    assert rv.list(grouped=True)["rows"][0]["differ"] is False
+    assert rv.tree()["done"] == 3  # progress stays per row
+
+
+def test_per_copy_override_and_bad_ids(copies_db):
+    store, (zed, yara, ev, ui) = copies_db
+    rv = Review(store)
+    assert rv.save({"id": zed, "action": "edit", "text": "Kena müts, @.$h", "ids": [zed, ev]})[0] == 200
+    texts = {r[0]: r[1] for r in store.db.execute("SELECT string_id, text FROM reviews")}
+    assert texts == {zed: "Kena müts, @.$h", ev: "Kena müts, @.$h"}  # Yara's copy left alone
+    status, body = rv.save({"id": zed, "action": "flag", "note": "?", "ids": [yara, ui]})
+    assert status == 422 and str(ui) in body["error"]
+    assert rv.save({"id": zed, "action": "flag", "note": "hm", "ids": [yara]}) == (200, {"ok": True,
+                                                                                        "saved": [zed, yara]})
+    assert rv.save({"id": zed, "action": "edit", "text": "Kena müts.$h", "apply_to_group": True})[1]["errors"] == [
+        "player name ('@') is missing", f"copy #{yara} Characters/Dialogue/Yara:Wed: player name ('@') is missing",
+        f"copy #{ev} Data/Events/Glade:78/f Yara 50#q0: player name ('@') is missing"]
+
+
+def test_inconsistent_filter_and_row_findings(copies_db):
+    store, (zed, yara, ev, ui) = copies_db
+    rv = Review(store)
+    assert rv.row(zed)["consistency"] is None  # no check run yet
+    ids = {r["id"] for r in rv.list(inconsistent=1, limit=50)["rows"]}
+    assert ids == {zed, yara, ev}
+    assert "identical 1" in rv.consistency()[0]
+    assert rv.row(zed)["consistency"][0].startswith("3 copies of the same English line")
+    rv.save({"id": ev, "action": "approve", "apply_to_group": True})
+    assert rv.list(inconsistent=1)["total"] == 0  # re-run after the save
+
+
+def test_grouped_api(copies_db, tmp_path):
+    store, (zed, yara, ev, ui) = copies_db
+    store.db.close()
+    box, ready = {}, threading.Event()
+
+    def run():
+        box["server"] = make_server(tmp_path / "copies.db", port=0)
+        ready.set()
+        box["server"].serve_forever()
+
+    threading.Thread(target=run, daemon=True).start()
+    assert ready.wait(10)
+    base = f"http://127.0.0.1:{box['server'].server_address[1]}"
+    try:
+        get = lambda p: json.loads(urllib.request.urlopen(base + p).read())  # noqa: E731
+        assert get("/api/list?grouped=1")["total"] == 2 and get("/api/list?grouped=0")["total"] == 4
+        assert [r["id"] for r in get(f"/api/group/{yara}")["rows"]] == [zed, yara, ev]
+        assert get("/api/list?inconsistent=1")["total"] == 3
+        assert get("/api/consistency")["rows"] == 3
+        req = urllib.request.Request(base + "/api/review", json.dumps(
+            {"id": zed, "action": "approve", "apply_to_group": True}).encode(), {"Content-Type": "application/json"})
+        assert json.loads(urllib.request.urlopen(req).read())["saved"] == [zed, yara, ev]
+    finally:
+        box["server"].shutdown()
+        box["server"].server_close()
