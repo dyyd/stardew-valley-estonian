@@ -81,9 +81,11 @@
   },
   {
     "en": "Stardrop Saloon",
-    "et": "Stardrop Saloon",
-    "rejected": [],
-    "reason": "Owner rule: place name stays English."
+    "et": "Tähepiisa kõrts",
+    "rejected": [
+      "Stardrop Saloon"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
   },
   {
     "en": "Slime",
@@ -306,12 +308,12 @@
   },
   {
     "en": "Star Token",
-    "et": "Tähemünt",
+    "et": "Tähežetoon",
     "rejected": [
-      "Tähežetoon",
+      "Tähemünt",
       "Tähemärk"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Tähemärk means a (text) character, so tähemünt; partitive after numerals 'tähemünti'. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): The casino token. Partitive after a numeral is tähežetoone."
   },
   {
     "en": "Tapper",
@@ -324,9 +326,11 @@
   },
   {
     "en": "Ginger Island",
-    "et": "Ginger Island",
-    "rejected": [],
-    "reason": "Place name stays English (was being counted as the crop Ginger)."
+    "et": "Ingverisaar",
+    "rejected": [
+      "Ginger Island"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26). The place, not the crop Ginger."
   },
   {
     "en": "Winter Star",
@@ -347,15 +351,19 @@
   },
   {
     "en": "Secret Woods",
-    "et": "Secret Woods",
-    "rejected": [],
-    "reason": "Named map area stays English (translator convention, MapPage note)."
+    "et": "Salamets",
+    "rejected": [
+      "Secret Woods"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
   },
   {
     "en": "Professor Snail",
-    "et": "Professor Snail",
-    "rejected": [],
-    "reason": "Character name stays English."
+    "et": "Professor Tigu",
+    "rejected": [
+      "Professor Snail"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
   },
   {
     "en": "Elliott's Cabin",
@@ -401,7 +409,7 @@
     "rejected": [
       "Calico muna"
     ],
-    "reason": "Item name row; 16 festival rows said 'Calico muna'. Calico = mottled, an item not a place; Calico Desert/Statue/Spin stay English as names."
+    "reason": "Item name row; 16 festival rows said 'Calico muna'. Calico = mottled, an item not a place; Calico Desert, Statue, Falls and Pizza are translated; CalicoJack and Calico Spin stay."
   },
   {
     "en": "Cloth",
@@ -560,7 +568,7 @@
     "et": "Moos",
     "rejected": [],
     "reason": "Artisan good name row.",
-    "residual": "Cave/River/Sea Jelly and 'Molten Jelly' are different items (tarretis)"
+    "residual": "The preserve is moos. Cave Jelly, River Jelly, Sea Jelly and Prismatic Jelly are želee, never meduus."
   },
   {
     "en": "Journey Of The Prairie King: The Motion Picture",
@@ -641,8 +649,8 @@
     "en": "Orange",
     "et": "Apelsin",
     "rejected": [],
-    "reason": "Fruit name row. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word.",
-    "residual": "homonym: the colour orange is apelsinivärvi (oranž cannot be drawn: no ž in the fonts)"
+    "reason": "Fruit name row. The colour orange is oranž (owner decision 2026-12-06, #29).",
+    "residual": "homonym: the colour orange is oranž; the fruit stays apelsin."
   },
   {
     "en": "Pants",
@@ -753,20 +761,21 @@
   },
   {
     "en": "The Miracle At Coldstar Ranch",
-    "et": "Ime Coldstari talus",
+    "et": "Ime Coldstari rantšos",
     "rejected": [
-      "Ime Coldstari rantšos",
+      "Ime Coldstari talus",
       "Ime Coldstar Ranchis"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); ranch -> talu like the temporary 'Marnie talu' (owner may pick another word for ranch). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): The film title. Marnie's Ranch stays Marnie karjatalu."
   },
   {
     "en": "The Zuzu City Express",
-    "et": "Zuzu City Express",
+    "et": "Zuzulinna ekspress",
     "rejected": [
+      "Zuzu City Express",
       "Zuzu City ekspress"
     ],
-    "reason": "Movie title rows (train name kept as a name) vs poster."
+    "reason": "Owner decision 2026-12-06 (#26)."
   },
   {
     "en": "Trash",
@@ -812,7 +821,7 @@
       "Marnie rantšo",
       "Marnie talu"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #3): Marnie karjatalu. The game fonts cannot draw š/ž, so 'rantšo' is out; the temporary 'Marnie talu' (notes #2) is replaced. Map label, 'near Marnie's ranch' (karjatalu lähedal), quest Robin's Lost Axe (karjatalust lõuna pool). 'Coldstar Ranch' (film) stays 'Coldstari talu'; Rancher stays 'Karjakasvataja'. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#26): Marnie karjatalu stays, not Marnie rantšo. Map label, lines about the ranch nearby, and Robin's Lost Axe."
   },
   {
     "en": "Decor",
@@ -838,37 +847,36 @@
   },
   {
     "en": "Shorts",
-    "et": "Lühkarid",
+    "et": "Šortsid",
     "rejected": [
-      "Šortsid",
+      "Lühkarid",
       "Lühikesed püksid"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); follows Lucky Purple Shorts = Õnnetoovad lillad lühkarid. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word.",
-    "residual": "furniture 'Messy Shorts' = Räpased lühikesed püksid"
+    "reason": "Owner decision 2026-12-06 (#29): Lucky Purple Shorts is Õnnetoovad lillad šortsid."
   },
   {
     "en": "Jungle",
-    "et": "Vihmamets",
+    "et": "Džungel",
     "rejected": [
-      "Džungel"
+      "Vihmamets"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Jungle Torch/Decal/Tank/Hut -> Vihmametsa tõrvik/kleebis/akvaarium/onn. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29)."
   },
   {
     "en": "Chocolate Cake",
-    "et": "Kakaokook",
+    "et": "Šokolaadikook",
     "rejected": [
-      "Šokolaadikook"
+      "Kakaokook"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); chocolate -> kakao- everywhere (Kakaopopkorn, kakaoküpsis, kakaoglasuur). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): chocolate compounds use šokolaadi- (Šokolaadipopkorn, šokolaadikook, šokolaadiglasuur)."
   },
   {
     "en": "Genie",
-    "et": "Lambivaim",
+    "et": "Džinn",
     "rejected": [
-      "Džinn"
+      "Lambivaim"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Genie Shoes/Pants -> Lambivaimukingad/-püksid. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): Genie Shoes/Pants are Džinnikingad and Džinnipüksid."
   },
   {
     "en": "Artichoke",
@@ -897,11 +905,11 @@
   },
   {
     "en": "Hot Pepper",
-    "et": "Terav pipar",
+    "et": "Tšillipipar",
     "rejected": [
-      "Tšillipipar"
+      "Terav pipar"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Mountain Chili -> Terav mägihautis. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29)."
   },
   {
     "en": "Cutlass",
@@ -909,31 +917,31 @@
     "rejected": [
       "Abordaažimõõk"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Steel Falchion -> Teraskõvermõõk. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): Stays Piraadimõõk. Steel Falchion stays Teraskõvermõõk. The š/ž spellings are not used."
   },
   {
     "en": "Blue Jazz",
-    "et": "Sinine jazz",
+    "et": "Sinine džäss",
     "rejected": [
-      "Sinine džäss"
+      "Sinine jazz"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); 'jazz' is a common Estonian spelling. Jazz Seeds -> Jazziseemned. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29): Jazz Seeds are Džässiseemned."
   },
   {
     "en": "Sashimi",
-    "et": "Sashimi",
+    "et": "Sašimi",
     "rejected": [
-      "Sašimi"
+      "Sashimi"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); the original romanisation. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29)."
   },
   {
     "en": "Frost Jelly",
-    "et": "Härmalimukas",
+    "et": "Härmaželee",
     "rejected": [
-      "Härmaželee"
+      "Härmalimukas"
     ],
-    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); jelly monsters are slimes (limukas). Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29)."
   },
   {
     "en": "Egg Festival",
@@ -1105,11 +1113,12 @@
   },
   {
     "en": "Sea Jelly",
-    "et": "Meretarretis",
+    "et": "Mereželee",
     "rejected": [
+      "Meretarretis",
       "meduus"
     ],
-    "reason": "Item name row; in running text 'tarretis', never 'meduus' (that is the Moonlight Jellies)."
+    "reason": "Owner decision 2026-12-06 (#29): Never meduus (that is the Moonlight Jellies)."
   },
   {
     "en": "kid (Mr. Qi)",
@@ -1154,11 +1163,11 @@
   },
   {
     "en": "Shadow Shaman",
-    "et": "Varjunõid",
+    "et": "Varjušamaan",
     "rejected": [
-      "Varjušamaan"
+      "Varjunõid"
     ],
-    "reason": "Monster name row; 'šamaan' needs š, which the fonts lack. Since #23 (2026-12-06) the pack ships š/ž (Font Smasher; the build makes the sh/zh fallback): the owner decides whether to return to the rejected š/ž word."
+    "reason": "Owner decision 2026-12-06 (#29)."
   },
   {
     "en": "Walleye",
@@ -1260,5 +1269,397 @@
       "komplekt"
     ],
     "reason": "Owner decision 2026-12-06 (notes #6, issue #2): a Community Center bundle is pakk everywhere (UI, completion lines, furniture), declined pakk / paki / pakki, plural pakid / pakkide / pakke; see also {0} Bundle. Kimp stays only for real bouquets (Bouquet = Lillekimp) and bunches."
+  },
+  {
+    "en": "Pelican Town",
+    "et": "Pelikanilinn",
+    "rejected": [
+      "Pelican Town"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Pelican Beach",
+    "et": "Pelikanirand",
+    "rejected": [
+      "Pelican Beach"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Zuzu City",
+    "et": "Zuzulinn",
+    "rejected": [
+      "Zuzu City"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Calico Desert",
+    "et": "Kirjukõrb",
+    "rejected": [
+      "Calico Desert"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Calico Statue",
+    "et": "Kirjukuju",
+    "rejected": [
+      "Calico Statue"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Calico Pizza",
+    "et": "Kirjupitsa",
+    "rejected": [
+      "Calico Pizza"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Calico Falls",
+    "et": "Kirjukosk",
+    "rejected": [
+      "Calico Falls"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Skull Cavern",
+    "et": "Koljukoobas",
+    "rejected": [
+      "Skull Cavern"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Cindersap Forest",
+    "et": "Tuhamahla mets",
+    "rejected": [
+      "Cindersap Forest",
+      "Tuhamets"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26). Not Tuhamets."
+  },
+  {
+    "en": "Fern Islands",
+    "et": "Sõnajalasaared",
+    "rejected": [
+      "Fern Islands"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Ferngill Republic",
+    "et": "Sõnajalamaa Vabariik",
+    "rejected": [
+      "Ferngill Republic"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Gem Sea",
+    "et": "Kalliskivimeri",
+    "rejected": [
+      "Gem Sea"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Gotoro Empire",
+    "et": "Gotoro keisririik",
+    "rejected": [
+      "Gotoro Empire",
+      "Gotoro impeerium"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Grampleton",
+    "et": "Gramplila",
+    "rejected": [
+      "Grampleton"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Prairie Island",
+    "et": "Preeriasaar",
+    "rejected": [
+      "Prairie Island"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Bluemire Hills",
+    "et": "Sinisoo künkad",
+    "rejected": [
+      "Bluemire Hills"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Willow Lane",
+    "et": "Paju tänav",
+    "rejected": [
+      "Willow Lane"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "River Road",
+    "et": "Jõe tee",
+    "rejected": [
+      "River Road"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Mountain Road",
+    "et": "Mäe tee",
+    "rejected": [
+      "Mountain Road"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Castle Village",
+    "et": "Lossiküla",
+    "rejected": [
+      "Castle Village"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Basket Town",
+    "et": "Korvilinn",
+    "rejected": [
+      "Basket Town"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Pine Mesa City",
+    "et": "Männimäe",
+    "rejected": [
+      "Pine Mesa City"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Point Drake",
+    "et": "Pardineem",
+    "rejected": [
+      "Point Drake"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Minister Valley",
+    "et": "Ministriorg",
+    "rejected": [
+      "Minister Valley"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Fort Josa",
+    "et": "Josa kindlus",
+    "rejected": [
+      "Fort Josa"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Chestervale",
+    "et": "Kesteriorg",
+    "rejected": [
+      "Chestervale"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Tanker Grove",
+    "et": "Tankerisalu",
+    "rejected": [
+      "Tanker Grove"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Gunger St.",
+    "et": "Gungeri tn",
+    "rejected": [
+      "Gunger St."
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Witch's Hut",
+    "et": "Nõiaonn",
+    "rejected": [
+      "Witch's Hut"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Sandy's Oasis",
+    "et": "Sandy oaas",
+    "rejected": [
+      "Sandy's Oasis"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Spa",
+    "et": "Spaa",
+    "rejected": [
+      "Spa"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Bathhouse",
+    "et": "Spaa",
+    "rejected": [
+      "Bathhouse",
+      "saunamaja"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Qi's Casino",
+    "et": "Qi klubi",
+    "rejected": [
+      "Qi's Casino"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Adventurer's Guild",
+    "et": "Seiklejate gild",
+    "rejected": [
+      "Adventurer's Guild"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Mr. Qi",
+    "et": "härra Qi",
+    "rejected": [
+      "Mr. Qi"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Mr. Lewis",
+    "et": "härra Lewis",
+    "rejected": [
+      "Mr. Lewis"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Mr. Morris",
+    "et": "härra Morris",
+    "rejected": [
+      "Mr. Morris"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Dr. Harvey",
+    "et": "doktor Harvey",
+    "rejected": [
+      "Dr. Harvey"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Queen of Sauce",
+    "et": "Kastmekuninganna",
+    "rejected": [
+      "Queen of Sauce"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Marcello's Books",
+    "et": "Marcello raamatupood",
+    "rejected": [
+      "Marcello's Books"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Joja Corporation",
+    "et": "Joja korporatsioon",
+    "rejected": [
+      "Joja Corporation"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "JojaCorn",
+    "et": "JojaMais",
+    "rejected": [
+      "JojaCorn"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Jade",
+    "et": "Jaad",
+    "rejected": [
+      "Jade",
+      "jadeiit"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Gourmand",
+    "et": "Gurmaan",
+    "rejected": [
+      "Gourmand"
+    ],
+    "reason": "Owner decision 2026-12-06 (#26)."
+  },
+  {
+    "en": "Junimo",
+    "et": "junimo",
+    "rejected": [],
+    "reason": "Owner decision 2026-12-06 (#26): lowercase as a species (junimo, junimod). Junimo Kart stays the game's name."
+  },
+  {
+    "en": "Stardew Valley",
+    "et": "Stardew Valley",
+    "rejected": [],
+    "reason": "Owner decision 2026-12-06 (#26): the title stays English."
+  },
+  {
+    "en": "Cave Jelly",
+    "et": "Koopaželee",
+    "rejected": [
+      "Koopatarretis"
+    ],
+    "reason": "Owner decision 2026-12-06 (#29)."
+  },
+  {
+    "en": "River Jelly",
+    "et": "Jõeželee",
+    "rejected": [
+      "Jõetarretis"
+    ],
+    "reason": "Owner decision 2026-12-06 (#29)."
+  },
+  {
+    "en": "Prismatic Jelly",
+    "et": "Prismaatiline želee",
+    "rejected": [
+      "Prismaatiline tarretis"
+    ],
+    "reason": "Owner decision 2026-12-06 (#29)."
   }
 ]

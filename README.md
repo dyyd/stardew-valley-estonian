@@ -17,11 +17,11 @@ proofread by a person, worst lines first. Expect rough spots and please report t
 |---|---|---|
 | 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
 | 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Second-opinion review: Grok 4.7 | `███░░░░░░░` 33% | n/a |
+| 3. Second-opinion review: Grok 4.7 | `██████████` 100% | n/a |
 | 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
 | 5. Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
 | 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
-| 7. Proofread by a person | `░░░░░░░░░░` 2% | `░░░░░░░░░░` 0% |
+| 7. Proofread by a person | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
 
 <sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
@@ -124,9 +124,10 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
   and signs painted into map tiles (Pierre's "High quality seeds", the sewer plate, the "dog" fence).
 - **Credits** (a list-type asset the build can't patch yet) and the **Desert Festival** event file.
-- **Names stay English by design**: characters (Linus, Pierre), places (Pelican Town, Calico Desert)
-  and stores. Titles are translated: Wizard → **Võlur**, Dwarf → **Kääbus**. Festival names are
-  translated (Munapüha, Lilletants, Talvetähe pidu, …).
+- **Personal names stay English**: characters (Linus, Pierre) and the brands Joja and Qi. They take
+  ordinary Estonian endings (Pierre'i). Places, businesses, festivals and titles are translated
+  (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" stays English. See
+  [Names](#names).
 
 ### Deliberately "incorrect" Estonian
 
@@ -138,12 +139,10 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   - the **sh/zh** spelling: *Artishokk* (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
   - plain punctuation: `"`, `-` and `...` (shop hours read `12:00-24:00`).
 
-  For now the translated lines themselves still use the sh/zh spelling and plain punctuation, so both
-  modes look the same until they are rewritten in real spelling
-  ([#23](https://github.com/dyyd/stardew-valley-estonian/issues/23)).
-  Some words were rephrased while the fonts had no š/ž, and stay that way for now: Hot Pepper →
-  *Terav pipar*, chocolate → *kakao-*, shorts → *Lühkarid*, cutlass → *Piraadimõõk*, jungle →
-  *Vihmamets*, "režiim" → *viis/kasutus*, Marnie's Ranch → *Marnie karjatalu*.
+  The translated lines use this real spelling and Estonian punctuation. Without Font Smasher the
+  pack switches to the sh/zh spelling and plain punctuation on its own.
+  A few words stay rephrased on purpose: a cutlass is *Piraadimõõk*, and one line says *üle võlli*
+  instead of *kitšilik*. Marnie's Ranch is *Marnie karjatalu*.
   The added glyphs copy the vanilla letter style, so they look out of place next to font
   replacements such as Cobalt Sans, and mods that recolour the bold font leave them vanilla brown.
   Font Smasher's author expects it not to work with Font Settings.
@@ -159,6 +158,86 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 - **Register**: villagers speak to you informally (*sina*). A few lines use formal or plural *teie*
   on purpose (a business letter, someone addressing a couple or a crowd).
 
+## Names
+
+Personal names stay English and take ordinary Estonian endings, with an apostrophe before the
+ending (Pierre'i, not Pierre i). The brands Joja and Qi stay English and inflect the same way.
+"Stardew Valley" stays English. **junimo** is a species and is written in lowercase
+(junimo, junimod); Junimo Kart keeps that name. Places, businesses, festivals and titles are
+translated. The table is the nominative, so a page on the English wiki is easy to find.
+
+### Places
+
+| English | Estonian |
+|---|---|
+| Pelican Town | Pelikanilinn |
+| Pelican Beach | Pelikanirand |
+| Zuzu City | Zuzulinn |
+| Calico Desert | Kirjukõrb |
+| Calico Statue | Kirjukuju |
+| Calico Pizza | Kirjupitsa |
+| Calico Falls | Kirjukosk |
+| Skull Cavern | Koljukoobas |
+| Ginger Island | Ingverisaar |
+| Cindersap Forest | Tuhamahla mets |
+| Secret Woods | Salamets |
+| Fern Islands | Sõnajalasaared |
+| Ferngill Republic | Sõnajalamaa Vabariik |
+| Gem Sea | Kalliskivimeri |
+| Gotoro Empire | Gotoro keisririik |
+| Grampleton | Gramplila |
+| Prairie Island | Preeriasaar |
+| Bluemire Hills | Sinisoo künkad |
+| Willow Lane | Paju tänav |
+| River Road | Jõe tee |
+| Mountain Road | Mäe tee |
+| Castle Village | Lossiküla |
+| Basket Town | Korvilinn |
+| Pine Mesa City | Männimäe |
+| Point Drake | Pardineem |
+| Minister Valley | Ministriorg |
+| Fort Josa | Josa kindlus |
+| Chestervale | Kesteriorg |
+| Tanker Grove | Tankerisalu |
+| Gunger St. | Gungeri tn |
+| Witch's Hut | Nõiaonn |
+
+### Businesses
+
+| English | Estonian |
+|---|---|
+| Stardrop Saloon | Tähepiisa kõrts |
+| Sandy's Oasis | Sandy oaas |
+| Spa | Spaa |
+| Bathhouse | Spaa |
+| Qi's Casino | Qi klubi |
+| Adventurer's Guild | Seiklejate gild |
+| Marnie's Ranch | Marnie karjatalu |
+| Pierre's General Store | Pierre'i pood |
+| Marcello's Books | Marcello raamatupood |
+
+JojaMart stays JojaMart. The saloon as a common noun is **kõrts**.
+
+### Titles and other names
+
+| English | Estonian |
+|---|---|
+| The Zuzu City Express | Zuzulinna ekspress |
+| Professor Snail | Professor Tigu |
+| Wizard | Võlur |
+| Dwarf | Kääbus |
+| Mr. Qi | härra Qi |
+| Mr. Lewis | härra Lewis |
+| Mr. Morris | härra Morris |
+| Dr. Harvey | doktor Harvey |
+| Queen of Sauce | Kastmekuninganna |
+| Joja Corporation | Joja korporatsioon |
+| JojaCorn | JojaMais |
+| Jade | Jaad |
+| Gourmand | Gurmaan |
+
+Festivals are translated too: Egg Festival is Munapüha, Flower Dance is Lilletants, the Feast
+of the Winter Star is Talvetähe pidu, and the rest follow the same way.
 ## How this repo is developed
 
 ### Pipeline
@@ -204,7 +283,7 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   labels must fit their boxes in that longer spelling). See `prompts/style-et.md`.
 - Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
 - [README.et.md](README.et.md) repeats the player-facing sections (intro, progress, installing,
-  caveats, reporting problems, licence) in Estonian. Change both files together.
+  caveats, names, reporting problems, licence) in Estonian. Change both files together.
 
 ### Usage
 

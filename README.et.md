@@ -22,11 +22,11 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
 |---|---|---|
 | 1. Masintõlke mustandid: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | – |
 | 2. Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `███░░░░░░░` 27% |
-| 3. Teine arvamus: Grok 4.7 | `███░░░░░░░` 33% | – |
+| 3. Teine arvamus: Grok 4.7 | `██████████` 100% | – |
 | 4. Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en) | `██████████` 98% | – |
 | 5. Loomulikkuse hinne: EstLLM-8B | `██████████` 98% | – |
 | 6. Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed | `██████████` 98% | – |
-| 7. Inimene on üle lugenud | `░░░░░░░░░░` 2% | `░░░░░░░░░░` 0% |
+| 7. Inimene on üle lugenud | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
 
 <sub>Uuendatud 2026-12-06 skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks (mängus või ülevaatustööriistas). Piltide nimekiri on failis [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
@@ -89,9 +89,10 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
   luugi silt, aia "dog"-silt).
 - **Lõputiitrid** (nimekirja tüüpi fail, mida pakk veel muuta ei oska) ja kõrbefestivali
   (Desert Festival) sündmuste fail.
-- **Nimed jäävad meelega inglise keelde**: tegelased (Linus, Pierre), kohad (Pelican Town, Calico
-  Desert) ja poed. Ametinimed on tõlgitud: Wizard → **Võlur**, Dwarf → **Kääbus**. Pidude nimed on
-  tõlgitud (Munapüha, Lilletants, Talvetähe pidu jne).
+- **Isikunimed jäävad inglise keelde**: tegelased (Linus, Pierre) ning kaubamärgid Joja ja Qi.
+  Need käänduvad tavaliselt (Pierre'i). Kohad, ärid, peod ja ametinimed on tõlgitud
+  (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" jääb inglise keelde. Vaata
+  [Nimed](#nimed).
 
 ### Meelega "vale" eesti keel
 
@@ -102,12 +103,10 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
   - **sh/zh** kirjapildile: *Artishokk* (artišokk), *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
   - lihtsatele kirjavahemärkidele `"`, `-` ja `...` (poe lahtiolekuaeg on `12:00-24:00`).
 
-  Praegu on tõlgitud read ise veel sh/zh kirjapildis ja lihtsate märkidega, nii et mõlemad
-  variandid näevad välja ühesugused, kuni read on õigesse kirjapilti tagasi viidud
-  ([#23](https://github.com/dyyd/stardew-valley-estonian/issues/23)).
-  Mõned sõnad sõnastati ümber ajal, kui fontides š-i ja ž-i polnud, ja jäävad praegu nii:
-  tšilli → *Terav pipar*, šokolaad → *kakao-*, šortsid → *Lühkarid*, džungel → *Vihmamets*,
-  režiim → *viis/kasutus*, Marnie rantšo → *Marnie karjatalu*; inglise *cutlass* on *Piraadimõõk*.
+  Tõlgitud read kasutavad seda õiget kirjapilti ja eesti kirjavahemärke. Ilma Font Smasherita
+  läheb pakk ise üle sh/zh kirjapildile ja lihtsatele märkidele.
+  Mõni sõna on meelega teisiti: *cutlass* on *Piraadimõõk* ja ühes reas on *kitšilik* asemel
+  *üle võlli*. Marnie rantšo on tõlkes *Marnie karjatalu*.
   Lisatud tähed on joonistatud mängu enda tähtede stiilis, nii et teiste fondimodidega (näiteks
   Cobalt Sans) ei sobi need kokku, ja modid, mis muudavad paksu fondi värvi, jätavad need
   tavaliseks pruuniks. Font Smasheri autori sõnul ei tööta see koos modiga Font Settings.
@@ -123,6 +122,86 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
 - **Pöördumine**: külaelanikud räägivad sinuga sina-vormis. Mõnes reas on meelega viisakas või
   mitmuse *teie* (ärikiri, pöördumine paari või rahvahulga poole).
 
+## Nimed
+
+Isikunimed jäävad inglise keelde ja käänduvad hariliku eestikeelse lõpuga. Lõpu ees on
+apostroof (Pierre'i, mitte Pierre i). Kaubamärgid Joja ja Qi jäävad samuti inglise keelde ja
+käänduvad samamoodi. "Stardew Valley" ei muutu. **junimo** on liigisõna ja kirjutatakse
+väiketähega (junimo, junimod); Junimo Kart jääb mängu nimeks. Kohad, ärid, peod ja ametinimed
+on tõlgitud. Tabelis on nimetav kääne, et ingliskeelsest vikist oleks lihtne järge otsida.
+
+### Kohad
+
+| Eesti | Inglise |
+|---|---|
+| Pelikanilinn | Pelican Town |
+| Pelikanirand | Pelican Beach |
+| Zuzulinn | Zuzu City |
+| Kirjukõrb | Calico Desert |
+| Kirjukuju | Calico Statue |
+| Kirjupitsa | Calico Pizza |
+| Kirjukosk | Calico Falls |
+| Koljukoobas | Skull Cavern |
+| Ingverisaar | Ginger Island |
+| Tuhamahla mets | Cindersap Forest |
+| Salamets | Secret Woods |
+| Sõnajalasaared | Fern Islands |
+| Sõnajalamaa Vabariik | Ferngill Republic |
+| Kalliskivimeri | Gem Sea |
+| Gotoro keisririik | Gotoro Empire |
+| Gramplila | Grampleton |
+| Preeriasaar | Prairie Island |
+| Sinisoo künkad | Bluemire Hills |
+| Paju tänav | Willow Lane |
+| Jõe tee | River Road |
+| Mäe tee | Mountain Road |
+| Lossiküla | Castle Village |
+| Korvilinn | Basket Town |
+| Männimäe | Pine Mesa City |
+| Pardineem | Point Drake |
+| Ministriorg | Minister Valley |
+| Josa kindlus | Fort Josa |
+| Kesteriorg | Chestervale |
+| Tankerisalu | Tanker Grove |
+| Gungeri tn | Gunger St. |
+| Nõiaonn | Witch's Hut |
+
+### Ärid
+
+| Eesti | Inglise |
+|---|---|
+| Tähepiisa kõrts | Stardrop Saloon |
+| Sandy oaas | Sandy's Oasis |
+| Spaa | Spa |
+| Spaa | Bathhouse |
+| Qi klubi | Qi's Casino |
+| Seiklejate gild | Adventurer's Guild |
+| Marnie karjatalu | Marnie's Ranch |
+| Pierre'i pood | Pierre's General Store |
+| Marcello raamatupood | Marcello's Books |
+
+JojaMart jääb JojaMartiks. Salongi ja salooni asemel on tekstis **kõrts**.
+
+### Ametinimed ja muud nimed
+
+| Eesti | Inglise |
+|---|---|
+| Zuzulinna ekspress | The Zuzu City Express |
+| Professor Tigu | Professor Snail |
+| Võlur | Wizard |
+| Kääbus | Dwarf |
+| härra Qi | Mr. Qi |
+| härra Lewis | Mr. Lewis |
+| härra Morris | Mr. Morris |
+| doktor Harvey | Dr. Harvey |
+| Kastmekuninganna | Queen of Sauce |
+| Joja korporatsioon | Joja Corporation |
+| JojaMais | JojaCorn |
+| Jaad | Jade |
+| Gurmaan | Gourmand |
+
+Peod on samuti tõlgitud: Egg Festival on Munapüha, Flower Dance on Lilletants, Feast of the
+Winter Star on Talvetähe pidu ja ülejäänud peod käivad sama moodi.
 ## Probleemidest teatamine
 
 Ava GitHubis uus [issue](https://github.com/dyyd/stardew-valley-estonian/issues) ja kirjelda, mida

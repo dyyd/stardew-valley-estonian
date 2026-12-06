@@ -1,7 +1,12 @@
 # Estonian style guide (draft)
 
 - NPCs address the player informally: **sina** (sa, sul, sind), never the formal "teie/te/soovite".
-- Character, place and festival names stay in English, uninflected where possible.
+- Place names, business names, festivals and titles are translated (see the glossary) and
+  inflected normally: Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur.
+- Personal names and the brands Joja and Qi stay English and are inflected normally. Keep the
+  apostrophe before an Estonian ending (Pierre'i, not Pierre i or Pierrei).
+- "Stardew Valley" stays English.
+- junimo is lowercase as a species (junimo, junimod). Junimo Kart stays the game's name.
 - Placeholders `<x id="N"/>` must each appear exactly once. Never attach a case ending or hyphen-suffix to one
   (`<x id="1"/>-ga`, `<x id="1"/>ile` are wrong): the game pastes a word there at runtime. Rephrase so the slot
   stays in the nominative, or put a noun next to it ("sõber <x id="1"/>", "talunik <x id="1"/>").
