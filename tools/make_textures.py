@@ -1,0 +1,533 @@
+"""Generate the Estonian button textures by cutting letters out of the vanilla language variants.
+
+Usage (from the repo root):
+    uv run python tools/make_textures.py [--content CONTENT_UNPACKED] [--out src/sdvet/pack_assets]
+    uv run python tools/make_textures.py --dump de-DE      # print the glyph segmentation of one variant
+
+Needs the fully unpacked game content (StardewXnbHack output, PNG files). Writes:
+
+- ``LanguageButton.png`` (174x78): the "EESTI" button for the language menu, normal state on top, hover below;
+- ``TitleButtons.png`` (same size as vanilla ``Minigames/TitleButtons.png``): the vanilla sheet with only the
+  New/Load/Co-op/Exit/Back text replaced, every other pixel identical.
+
+How it works: every vanilla variant draws the same button frame and only the text differs. For each button
+rectangle the pixels that are identical in ALL variants are frame/background ("unanimous"); every other pixel
+that is not the button's background colour belongs to the text of that variant. Text pixels are cut into glyphs
+at empty columns, glyphs (with their own anti-aliasing, taken from the same normal/hover state) are laid out
+left to right and centred, and the English text pixels are reset to the background colour first.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from collections import Counter
+from pathlib import Path
+
+from PIL import Image, ImageChops
+
+DEFAULT_CONTENT = Path("/mnt/c/Users/dyydt/Dev/sdvet/content-unpacked")
+DEFAULT_OUT = Path(__file__).resolve().parents[1] / "src" / "sdvet" / "pack_assets"
+
+TITLE_VARIANTS = ["", "de-DE", "fr-FR", "es-ES", "pt-BR", "it-IT", "hu-HU", "tr-TR", "ru-RU", "ja-JP", "ko-KR", "zh-CN"]
+NON_LATIN = {"ru-RU", "ja-JP", "ko-KR", "zh-CN"}
+
+# Title buttons: normal state at y=195, hover state 58 px lower; the text band sits above the icons.
+TITLE_TEXT = {i: (i * 74 + 7, 197, i * 74 + 65, 222) for i in range(4)}
+TITLE_HOVER_DY = 58
+BACK_TEXT = (303, 259, 348, 274)
+BACK_HOVER_DY = 27
+# "Developed by" line of the ConcernedApe splash: plain version on the left, bold one 112 px to the right.
+DEV_TEXT = (176, 315, 282, 333)
+DEV_BOLD_DX = 112
+DEV_NAME_Y = (340, 360)
+
+# LanguageButtons.png: 2 columns x 14 rows of 174x39 buttons, (normal, hover) pairs per language.
+LB_W, LB_H = 174, 39
+LANG_BUTTONS = {  # name -> (column, row of the normal state)
+    "English": (0, 0), "Espanol": (0, 2), "Portugues": (0, 4), "Russian": (0, 6), "Chinese": (0, 8),
+    "Japanese": (0, 10), "Deutsch": (0, 12),
+    "Francais": (1, 0), "Korean": (1, 2), "Turkce": (1, 4), "Italiano": (1, 6), "Magyar": (1, 8),
+}
+
+
+class TextureError(ValueError):
+    pass
+
+
+Rect = tuple[int, int, int, int]
+
+
+def shift(rect: Rect, dy: int) -> Rect:
+    return (rect[0], rect[1] + dy, rect[2], rect[3] + dy)
+
+
+class Slot:
+    """One button text area shared by several images/positions: knows the frame and the background."""
+
+    def __init__(self, sources: list[tuple[Image.Image, Rect]], banded: bool = False):
+        self.w = sources[0][1][2] - sources[0][1][0]
+        self.h = sources[0][1][3] - sources[0][1][1]
+        grids = []
+        for img, (x0, y0, x1, y1) in sources:
+            if (x1 - x0, y1 - y0) != (self.w, self.h):
+                raise TextureError("slot rectangles differ in size")
+            px = img.load()
+            grids.append([[px[x0 + x, y0 + y] for x in range(self.w)] for y in range(self.h)])
+        self.bg = Counter(c for g in grids for row in g for c in row).most_common(1)[0][0]
+        # per-row background for ``banded`` slots (the splash panel is made of horizontal colour bands); buttons
+        # have one flat background (their edge rows are mostly frame, so a per-row mode would pick the frame)
+        self.bg_row = ([Counter(c for g in grids for c in g[y]).most_common(1)[0][0] for y in range(self.h)]
+                       if banded else [self.bg] * self.h)
+        self.uni = [[grids[0][y][x] if all(g[y][x] == grids[0][y][x] for g in grids) else None
+                     for x in range(self.w)] for y in range(self.h)]
+
+    def text(self, img: Image.Image, rect: Rect) -> dict[tuple[int, int], tuple]:
+        px = img.load()
+        out = {}
+        for y in range(self.h):
+            for x in range(self.w):
+                c = px[rect[0] + x, rect[1] + y]
+                if self.uni[y][x] is None and not self.is_bg(c, y):
+                    out[(x, y)] = c
+        return out
+
+    def is_bg(self, c: tuple, y: int | None = None) -> bool:
+        # some variants use a background one step off (e.g. 255,255,191 vs 255,255,192)
+        bgs = {self.bg} if y is None else {self.bg, self.bg_row[y]}
+        return any(max(abs(a - b) for a, b in zip(c, bg)) <= 4 for bg in bgs)
+
+    def clear(self, img: Image.Image, rect: Rect, blank: dict | None = None) -> None:
+        """Reset every non-frame pixel to the row's background (or to ``blank[(x, y)]`` where given)."""
+        px = img.load()
+        for y in range(self.h):
+            for x in range(self.w):
+                u = self.uni[y][x]
+                if u is None or (self.text_like and self.text_like(u)):
+                    px[rect[0] + x, rect[1] + y] = (blank or {}).get((x, y), self.bg_row[y])
+
+    # optional predicate: unanimous pixels that are nevertheless text (every variant happens to draw a letter
+    # pixel there) and must be cleared too
+    text_like = None
+
+    def blank_from(self, donor: Image.Image, rect: Rect, text_rows: tuple[int, int]) -> dict:
+        """Blank button taken from a donor variant whose text stays inside ``text_rows``: its non-frame
+        pixels outside those rows (e.g. a bevel that differs per variant) are kept, the rest is background."""
+        px = donor.load()
+        return {(x, y): px[rect[0] + x, rect[1] + y]
+                for y in range(self.h) for x in range(self.w)
+                if self.uni[y][x] is None and not text_rows[0] <= y < text_rows[1]}
+
+    strict = True  # False: letters may cover unanimous non-background pixels (e.g. sparkles on the splash)
+
+    def free(self, x: int, y: int) -> bool:
+        if not (0 <= x < self.w and 0 <= y < self.h):
+            return False
+        return not self.strict or self.uni[y][x] is None or self.is_bg(self.uni[y][x], y)
+
+
+class Glyph:
+    """Pixels relative to (left edge, slot top). ``body`` = (top, bottom) rows of the letter without accents."""
+
+    def __init__(self, px: dict[tuple[int, int], tuple], body: tuple[int, int] | None = None):
+        if not px:
+            raise TextureError("empty glyph")
+        x0 = min(x for x, _ in px)
+        self.px = {(x - x0, y): c for (x, y), c in px.items()}
+        self.w = max(x for x, _ in self.px) + 1
+        self.body = body or (self.top, self.bottom)
+
+    @property
+    def top(self) -> int:
+        return min(y for _, y in self.px)
+
+    @property
+    def bottom(self) -> int:
+        return max(y for _, y in self.px)
+
+    def split_accent(self) -> tuple["Glyph", "Glyph", int]:
+        """(accent above the letter, letter body, empty rows between them)."""
+        rows = sorted({y for _, y in self.px})
+        for a, b in zip(rows, rows[1:]):
+            if b - a > 1:
+                acc = Glyph({p: c for p, c in self.px.items() if p[1] <= a})
+                body = Glyph({p: c for p, c in self.px.items() if p[1] >= b})
+                return acc, body, b - a - 1
+        raise TextureError("glyph has no separate accent")
+
+    def with_accent(self, accent: "Glyph", gap: int) -> "Glyph":
+        dx = (self.w - accent.w + 1) // 2
+        dy = self.top - gap - 1 - accent.bottom
+        px = dict(self.px)
+        for (x, y), c in accent.px.items():
+            px[(x + dx, y + dy)] = c
+        return Glyph(px, self.body)
+
+    def moved(self, dy: int) -> "Glyph":
+        return Glyph({(x, y + dy): c for (x, y), c in self.px.items()}, (self.body[0] + dy, self.body[1] + dy))
+
+    def centred(self, row: float) -> "Glyph":
+        """Move vertically so the letter body is centred on ``row``."""
+        return self.moved(round(row - (self.body[0] + self.body[1]) / 2))
+
+
+def segment(px: dict[tuple[int, int], tuple], splits: tuple[int, ...] = ()) -> list[Glyph]:
+    """Cut text pixels into glyphs at empty columns (and at the given extra x positions)."""
+    cols = sorted({x for x, _ in px})
+    groups, cur = [], []
+    for x in cols:
+        if cur and (x != cur[-1] + 1 or x in splits):
+            groups.append(cur)
+            cur = []
+        cur.append(x)
+    if cur:
+        groups.append(cur)
+    return [Glyph({p: c for p, c in px.items() if p[0] in set(g)}) for g in groups]
+
+
+def layout(glyphs: list[Glyph], spacing: int, kern: bool = True) -> tuple[list[int], int]:
+    """Left x of every glyph. With ``kern`` each glyph moves left until some row (with one row of tolerance
+    above/below) is ``spacing`` empty pixels away from what is already placed; without it glyph boxes are
+    ``spacing`` apart. Returns (xs, width)."""
+    right: dict[int, int] = {}  # row -> rightmost placed pixel
+    xs, x = [], 0
+    for g in glyphs:
+        if right and not kern:
+            x = max(right.values()) + spacing + 1
+        elif right:
+            left = {}
+            for (gx, gy), _ in g.px.items():
+                left[gy] = min(left.get(gy, gx), gx)
+            need = -10**6
+            for gy, lx in left.items():
+                for r in (gy - 1, gy, gy + 1):
+                    if r in right:
+                        need = max(need, right[r] + spacing + 1 - lx)
+            x = need if need > -10**6 else max(right.values()) + spacing + 1
+            # never tuck a glyph completely under the previous one
+            x = max(x, xs[-1] + (glyphs[len(xs) - 1].w + 1) // 2)
+        xs.append(x)
+        for (gx, gy), _ in g.px.items():
+            right[gy] = max(right.get(gy, -10**6), x + gx)
+    width = max(right.values()) + 1 - min(xs)
+    return xs, width
+
+
+def compose(img: Image.Image, slot: Slot, rect: Rect, glyphs: list[Glyph], spacing: int = 2,
+            center: float | None = None, kern: bool = True, blank: dict | None = None) -> None:
+    xs, total = layout(glyphs, spacing, kern)
+    if center is None:
+        center = slot.w / 2
+    x0 = round(center - total / 2)
+    for g, gx0 in zip(glyphs, xs):
+        for (gx, gy) in g.px:
+            if not slot.free(x0 + gx0 + gx, gy):
+                raise TextureError(f"text does not fit: pixel ({x0 + gx0 + gx},{gy}) of a {total}px word in {slot.w}px")
+    slot.clear(img, rect, blank)
+    pix = img.load()
+    for g, gx0 in zip(glyphs, xs):
+        for (gx, gy), c in g.px.items():
+            pix[rect[0] + x0 + gx0 + gx, rect[1] + gy] = c
+
+
+# --- title buttons -------------------------------------------------------------------------------------
+
+
+def load_title_variants(content: Path) -> dict[str, Image.Image]:
+    out = {}
+    for v in TITLE_VARIANTS:
+        name = "TitleButtons" + (f".{v}" if v else "") + ".png"
+        out[v or "en"] = Image.open(content / "Minigames" / name).convert("RGBA")
+    return out
+
+
+class TitleSource:
+    def __init__(self, variants: dict[str, Image.Image]):
+        self.variants = variants
+        self.slots = {}
+        for key, rect, dy in [*((i, r, TITLE_HOVER_DY) for i, r in TITLE_TEXT.items()), ("back", BACK_TEXT, BACK_HOVER_DY)]:
+            # the CJK/Cyrillic Back buttons have a different bevel, so only Latin variants define its frame
+            group = [im for v, im in variants.items() if key != "back" or v not in NON_LATIN]
+            for hover in (False, True):
+                r = shift(rect, dy if hover else 0)
+                self.slots[(key, hover)] = (Slot([(im, r) for im in group]), r)
+        group = [im for v, im in variants.items() if v not in NON_LATIN]
+        for bold in (False, True):
+            r = DEV_TEXT if not bold else (DEV_TEXT[0] + DEV_BOLD_DX, DEV_TEXT[1], DEV_TEXT[2] + DEV_BOLD_DX, DEV_TEXT[3])
+            slot = Slot([(im, r) for im in group], banded=True)
+            slot.strict = False
+            slot.text_like = lambda c: min(c[:3]) >= 240  # the splash text is white; sparkles are pale blue
+            self.slots[("dev", bold)] = (slot, r)
+            # the "ConcernedApe" line below is the same in every variant: its letters are cut by colour
+            n = (r[0], DEV_NAME_Y[0], r[2], DEV_NAME_Y[1])
+            self.slots[("name", bold)] = (slot, n)
+
+    def cut_name(self, x0: int, x1: int, bold: bool, threshold: int = 60) -> Glyph:
+        """Letter of the "ConcernedApe" line between columns x0..x1, positioned for the "Developed by" slot:
+        pixels clearly brighter than their row's background."""
+        slot, rect = self.slots[("dev", bold)]
+        _, n = self.slots[("name", bold)]
+        px = self.variants["en"].load()
+        out = {}
+        for y in range(4, 17):  # letter rows of the name line (skips the sparkles and the underline)
+            row = [px[n[0] + x, n[1] + y] for x in range(n[2] - n[0])]
+            bg = Counter(row).most_common(1)[0][0]
+            for x in range(x0, x1):
+                c = row[x]
+                if sum(c[:3]) - sum(bg[:3]) > threshold:
+                    out[(x, y)] = c
+        return Glyph(out)
+
+    def glyphs(self, lang: str, button, hover: bool, splits: tuple[int, ...] = ()) -> list[Glyph]:
+        slot, rect = self.slots[(button, hover)]
+        return segment(slot.text(self.variants[lang], rect), splits)
+
+    def cut(self, lang: str, button, x0: int, x1: int, hover: bool, y0: int = 0, y1: int = 999) -> Glyph:
+        """The text pixels of a variant's button in slot columns x0..x1 and rows y0..y1 (ends exclusive).
+        Normal and hover text sit at the same place in every vanilla variant."""
+        slot, rect = self.slots[(button, hover)]
+        return Glyph({p: c for p, c in slot.text(self.variants[lang], rect).items()
+                      if x0 <= p[0] < x1 and y0 <= p[1] < y1})
+
+
+# Glyph recipes: letter -> (variant, button, first column, end column[, first row, end row]) in slot
+# coordinates (see --dump).
+# LARGE = the New/Load/Co-op/Exit font, SMALL = the Back button font.
+LARGE = {
+    "U": ("de-DE", 0, 38, 54),     # NEU
+    "S": ("es-ES", 3, 4, 15),      # SALIR
+    "A": ("es-ES", 3, 15, 27),     # SALIR's A: narrow, and short enough to take the umlaut of Ä
+    "I": ("es-ES", 3, 36, 41),     # SALIR's I: plain (EXIT's serif I is too wide for LAADI)
+    "L": ("en", 1, 1, 12),         # LOAD
+    "D": ("en", 1, 41, 57),
+    "K": ("de-DE", 2, 6, 18),      # KOOP
+    "O": ("de-DE", 2, 18, 29),
+    "V": ("it-IT", 0, 34, 44),     # NUOVO
+    "J": ("hu-HU", 0, 27, 43),     # ÚJ
+    "Ü": ("tr-TR", 1, 13, 22),     # YÜKLE
+}
+SMALL = {  # rows limited to 1..13: the bevel below the text differs per variant
+    "T": ("pt-BR", "back", 22, 28, 1, 14),  # VOLTAR
+    "A": ("pt-BR", "back", 28, 34, 1, 14),
+    "G": ("tr-TR", "back", 4, 14, 1, 14),   # GERİ
+    "S": ("hu-HU", "back", 12, 19, 1, 14),  # VISSZA
+    "I": ("it-IT", "back", 1, 3, 1, 14),    # INDIETRO
+}
+CENTRE_ROW = {"large": 12, "small": 7}  # rows of the slot the letter bodies are centred on
+
+TITLE_LABELS = {0: "UUS", 1: "LAADI", 2: "KOOS", 3: "VÄLJU", "back": "TAGASI"}
+
+# Splash "Developed by" -> "Arendanud" (ConcernedApe). Lower-case letters sit on a baseline, so they are
+# bottom-aligned instead of centred. (variant or "name", plain x0, x1, bold x0, x1); "u" is an "n" turned
+# 180 degrees (no variant has a u); "A" comes from the "ConcernedApe" line.
+DEV_LABEL = "Arendanud"
+DEV = {
+    "A": ("name", 72, 79, 71, 78),
+    "r": ("es-ES", 33, 37, 32, 36),     # Desarrollado
+    "e": ("es-ES", 15, 20, 14, 19),
+    "a": ("es-ES", 26, 32, 25, 31),
+    "d": ("es-ES", 62, 68, 61, 67),
+    "n": ("pt-BR", 33, 38, 32, 37),     # Desenvolvido
+}
+DEV_ROWS = (3, 16)                      # rows of the "Developed by" slot holding letters (no descenders used)
+DEV_BASELINE = {False: 13, True: 14}    # bottom row of the letters: plain / bold
+DEV_CENTRE_X = 50
+
+# The Back button's bevel around the text differs between variants (and English text touches it), so its
+# blank comes from a donor whose text keeps clear of the bevel: (variant, first text row, end text row).
+BLANK_DONOR = {"back": ("pt-BR", 2, 12)}
+
+
+def letter(src: TitleSource, table: dict, ch: str, hover: bool) -> Glyph:
+    if ch == "Ä":
+        acc, _, gap = letter(src, table, "Ü", hover).split_accent()
+        return letter(src, table, "A", hover).with_accent(acc, gap)
+    if ch not in table:
+        raise TextureError(f"no glyph for {ch!r}")
+    return src.cut(*table[ch][:4], hover, *table[ch][4:])
+
+
+def make_title_buttons(content: Path, labels: dict = TITLE_LABELS) -> Image.Image:
+    src = TitleSource(load_title_variants(content))
+    out = src.variants["en"].copy()
+    for button, word in labels.items():
+        table, row = (SMALL, CENTRE_ROW["small"]) if button == "back" else (LARGE, CENTRE_ROW["large"])
+        for hover in (False, True):
+            slot, rect = src.slots[(button, hover)]
+            glyphs = [letter(src, table, ch, hover).centred(row) for ch in word]
+            blank = None
+            if button in BLANK_DONOR:
+                donor, r0, r1 = BLANK_DONOR[button]
+                blank = slot.blank_from(src.variants[donor], rect, (r0, r1))
+            # the thin Back font reads better without kerning
+            fit_compose(out, slot, rect, glyphs, kern=button != "back", blank=blank)
+    if DEV_LABEL:
+        for bold in (False, True):
+            slot, rect = src.slots[("dev", bold)]
+            glyphs = [dev_letter(src, ch, bold) for ch in DEV_LABEL]
+            compose(out, slot, rect, glyphs, spacing=1, center=DEV_CENTRE_X, kern=False)
+    return out
+
+
+def dev_letter(src: TitleSource, ch: str, bold: bool) -> Glyph:
+    key = "n" if ch == "u" else ch
+    lang, *xs = DEV[key]
+    x0, x1 = xs[2:] if bold else xs[:2]
+    if lang == "name":
+        g = src.cut_name(x0, x1, bold)
+    else:
+        g = src.cut(lang, "dev", x0, x1, bold, *DEV_ROWS)
+    if ch == "u":
+        g = Glyph({(g.w - 1 - x, -y): c for (x, y), c in g.px.items()})
+    return g.moved(DEV_BASELINE[bold] - g.bottom)
+
+
+def fit_compose(img: Image.Image, slot: Slot, rect: Rect, glyphs: list[Glyph], kern: bool = True,
+                blank: dict | None = None) -> int:
+    """Compose with the widest letter spacing (2, 1, 0) that fits; returns the spacing used."""
+    for spacing in (2, 1, 0):
+        try:
+            compose(img, slot, rect, glyphs, spacing, kern=kern, blank=blank)
+            return spacing
+        except TextureError as e:
+            err = e
+    raise err
+
+
+# --- language button -----------------------------------------------------------------------------------
+
+
+LB_TEXT = (17, 5, 157, 34)  # text area inside one button, centred (the frame edges are left alone)
+
+
+def _lb_rect(name: str, hover: bool, inner: bool = True) -> Rect:
+    col, row = LANG_BUTTONS[name]
+    x, y = col * LB_W, (row + hover) * LB_H
+    if not inner:
+        return (x, y, x + LB_W, y + LB_H)
+    return (x + LB_TEXT[0], y + LB_TEXT[1], x + LB_TEXT[2], y + LB_TEXT[3])
+
+
+def _lb_sheet(content: Path) -> Image.Image:
+    sheet = Image.open(content / "LooseSprites" / "LanguageButtons.png").convert("RGBA")
+    if sheet.size != (2 * LB_W, 14 * LB_H):
+        raise TextureError(f"unexpected LanguageButtons size {sheet.size}")
+    return sheet
+
+
+# "EESTI": letters as (language button, first column, end column) in text-area coordinates (see --dump-lang).
+LB_LETTERS = {"E": ("English", 18, 35), "S": ("English", 93, 105), "T": ("Turkce", 21, 37), "I": ("English", 80, 93)}
+LB_LABEL = "EESTI"
+LB_CENTRE_ROW = 14
+
+
+def make_language_button(content: Path) -> Image.Image:
+    sheet = _lb_sheet(content)
+    out = Image.new("RGBA", (LB_W, 2 * LB_H))
+    for hover in (False, True):
+        slot = Slot([(sheet, _lb_rect(n, hover)) for n in LANG_BUTTONS])
+        glyphs = []
+        for ch in LB_LABEL:
+            name, x0, x1 = LB_LETTERS[ch]
+            px = slot.text(sheet, _lb_rect(name, hover))
+            glyphs.append(Glyph({p: c for p, c in px.items() if x0 <= p[0] < x1}).centred(LB_CENTRE_ROW))
+        base = sheet.crop(_lb_rect("English", hover, inner=False))
+        compose(base, slot, LB_TEXT, glyphs, spacing=2)
+        out.paste(base, (0, hover * LB_H))
+    return out
+
+
+def dump_lang(content: Path, names: list[str]) -> None:
+    sheet = _lb_sheet(content)
+    slot = Slot([(sheet, _lb_rect(n, False)) for n in LANG_BUTTONS])
+    for name in names:
+        tp = slot.text(sheet, _lb_rect(name, False))
+        print(name)
+        print("    " + "".join(str(x // 100) for x in range(slot.w)))
+        print("    " + "".join(str(x // 10 % 10) for x in range(slot.w)))
+        print("    " + "".join(str(x % 10) for x in range(slot.w)))
+        for y in range(slot.h):
+            print(f"{y:3d} " + "".join("#" if (x, y) in tp else ("." if slot.uni[y][x] is None else "-")
+                                      for x in range(slot.w)))
+
+
+# --- regions copied from a vanilla variant whose wording already suits Estonian ----------------------------
+
+# (output file, asset, variant, search window): the patch is the part of the window where the variant differs
+# from English, applied with EditImage onto the same area.
+VARIANT_PATCHES = [
+    # intro road sign: "STARDEW VALLEY 0.5 mi." -> "STARDEW VALLEY 0,8 km" (es-ES keeps the name, uses km)
+    ("IntroSign.png", "Minigames/Intro", "es-ES", (40, 170, 120, 225)),
+    # event Skip button: "SKIP>" -> the wordless ">>>" button of de-DE
+    ("CursorsSkip.png", "LooseSprites/Cursors", "de-DE", (190, 400, 240, 430)),
+]
+
+
+def variant_patch(content: Path, asset: str, variant: str, window: Rect) -> tuple[Image.Image, Rect]:
+    en = Image.open(content / f"{asset}.png").convert("RGBA")
+    va = Image.open(content / f"{asset}.{variant}.png").convert("RGBA")
+    box = ImageChops.difference(en.crop(window), va.crop(window)).getbbox(alpha_only=False)
+    if box is None:
+        raise TextureError(f"{asset}.{variant} does not differ from English in {window}")
+    area = (window[0] + box[0], window[1] + box[1], window[0] + box[2], window[1] + box[3])
+    return va.crop(area), area
+
+
+def dump(content: Path, lang: str, buttons: list[str]) -> None:
+    src = TitleSource(load_title_variants(content))
+    for b in buttons or ["0", "1", "2", "3", "back"]:
+        bold = b.endswith("+")  # "dev+" = the bold/hover state
+        b = b.rstrip("+")
+        button = b if b in ("back", "dev") else int(b)
+        slot, rect = src.slots[(button, bold)]
+        tp = slot.text(src.variants[lang], rect)
+        print(f"{lang} {button}:")
+        print("    " + "".join(str(x // 10) for x in range(slot.w)))
+        print("    " + "".join(str(x % 10) for x in range(slot.w)))
+        for y in range(slot.h):
+            print(f"{y:3d} " + "".join("#" if (x, y) in tp else ("." if slot.uni[y][x] is None else "-")
+                                      for x in range(slot.w)))
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--content", type=Path, default=DEFAULT_CONTENT)
+    ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
+    ap.add_argument("--dump", metavar="VARIANT", help="print the text pixels of a TitleButtons variant (en, de-DE, ...)")
+    ap.add_argument("buttons", nargs="*", help="with --dump: buttons to print (0-3, back)")
+    ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
+    a = ap.parse_args(argv)
+    if a.dump_lang:
+        dump_lang(a.content, a.buttons or ["English", "Turkce"])
+        return
+    if a.dump:
+        dump(a.content, a.dump, a.buttons)
+        return
+    write_all(a.content, a.out)
+
+
+def write_all(content: Path, out: Path) -> list[dict]:
+    """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
+    ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
+    ``target`` None = the custom language button (its asset name is chosen by the build)."""
+    out.mkdir(parents=True, exist_ok=True)
+    entries = []
+
+    def save(img: Image.Image, name: str, target: str | None, action: str, area: Rect | None = None):
+        img.save(out / name)
+        entries.append({"file": name, "target": target, "action": action,
+                        "area": None if area is None else [area[0], area[1], area[2] - area[0], area[3] - area[1]],
+                        "size": list(img.size)})
+        print(f"wrote {out / name} {img.size}")
+
+    save(make_language_button(content), "LanguageButton.png", None, "Load")
+    save(make_title_buttons(content), "TitleButtons.png", "Minigames/TitleButtons", "Load")
+    for name, asset, variant, window in VARIANT_PATCHES:
+        img, area = variant_patch(content, asset, variant, window)
+        save(img, name, asset, "EditImage", area)
+    (out / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    return entries
+
+
+if __name__ == "__main__":
+    main()

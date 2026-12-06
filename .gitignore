@@ -1,0 +1,26 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.db
+*.db-journal
+*.db.bak*
+strings.db*
+# Unpacked game content is copyrighted; never commit it.
+content
+content*/
+*.xnb
+models
+# Batches and work files contain the original game text.
+batches/
+work/
+*.out.json
+*.review.json
+# Built pack output (contains translated game text).
+pack/
+\[CP\]*/
+*.zip
+# Generated from vanilla game art by tools/make_textures.py; regenerate locally.
+src/sdvet/pack_assets/
+# Release builds (zip, checksum, notes): uploaded to GitHub Releases, not committed.
+dist/

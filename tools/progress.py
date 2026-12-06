@@ -1,0 +1,240 @@
+"""Write the progress table at the top of README.md.
+
+    uv run python tools/progress.py --db ~/sdvet/work/strings.db [--batches DIR] [--content DIR] [--readme README.md]
+
+One row per step of the pipeline (PLAN.md), with a Text and an Images column. Text numbers come from the string
+database, the Grok review files next to the batches (never committed; see text_counts and step_counts for the
+counting rules) and the game fonts in the unpacked game content (``--content``, for the font audit); image numbers
+come from notes/images.json. Only counts and percentages end up in the README.
+The block between the progress markers is replaced; the rest of the file is untouched.
+"""
+from __future__ import annotations
+
+import argparse
+import datetime as dt
+import importlib.util
+import json
+import re
+import sqlite3
+from pathlib import Path
+
+from sdvet.build import DEFAULT_IMAGES, shipped_rows
+from sdvet.db import Store
+from sdvet.extract import group_of
+from sdvet.mask import check, mask
+from sdvet.passes.claude_batches import align
+
+ROOT = Path(__file__).resolve().parent.parent
+IMAGES = ROOT / "notes" / "images.json"
+START, END = "<!-- progress:start -->", "<!-- progress:end -->"
+GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
+UNPATCHED = {"Strings/credits"}
+PEOPLE = {"owner-feedback"}
+OWNER = "owner-feedback"
+DRAFT_ENGINES = ("tartunlp", "translategemma")
+# Score signals (scores.signal) of the planned quality steps, named after PLAN.md's signal table. A row counts for a
+# step once it has a score for any of the step's signals, on the row or on one of its candidates.
+SIGNALS = {
+    "meaning": ("cometkiwi", "backtrans_chrf"),
+    "naturalness": ("slor", "judge"),
+}
+
+_fa_spec = importlib.util.spec_from_file_location("font_audit", ROOT / "tools" / "font_audit.py")
+font_audit = importlib.util.module_from_spec(_fa_spec)
+_fa_spec.loader.exec_module(font_audit)
+
+
+def bar(done: int, total: int, width: int = 10) -> str:
+    pct = 100 * done / total if total else 0
+    full = round(pct / 100 * width)
+    return f"`{'█' * full}{'░' * (width - full)}` {pct:.0f}%"
+
+
+def num(n: int) -> str:
+    """Thousands separated by a space, the Estonian way (a comma would read as a decimal point)."""
+    return f"{n:,}".replace(",", " ")
+
+
+def scope_ids(con: sqlite3.Connection) -> set[int]:
+    return {r["id"] for r in con.execute("SELECT id, asset, grp FROM strings")
+            if (r["grp"] or group_of(r["asset"])) in GROUPS}
+
+
+def latest_reviews(con: sqlite3.Connection) -> dict[int, tuple[str, str | None]]:
+    """Row id -> (action, reviewer) of its latest review decision."""
+    latest = {}
+    for sid, action, reviewer in con.execute("SELECT string_id, action, reviewer FROM reviews ORDER BY id"):
+        latest[sid] = (action, reviewer)
+    return latest
+
+
+def grok_covered(con: sqlite3.Connection, batches: Path) -> set[int]:
+    """Row ids of every batch that has a Grok review file (``NNNN.review.json`` next to ``NNNN.json``), whether or
+    not Grok flagged them. A row whose English changed since the batch was made is left out (Grok reviewed a
+    different line). Backup folders (``*.bak*``) are ignored."""
+    en = dict(con.execute("SELECT id, en FROM strings"))
+    out = set()
+    for rf in sorted(batches.glob("*/[0-9][0-9][0-9][0-9].review.json")):
+        if ".bak" in rf.parent.name:
+            continue
+        rows = json.loads(rf.with_name(rf.name.replace(".review", "")).read_text(encoding="utf-8"))["rows"]
+        out |= {int(r["id"]) for r in rows if int(r["id"]) in en and mask(en[int(r["id"])])[0] == r["en"]}
+    return out
+
+
+def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
+    """Counts over the rows the build considers: every row of the seven groups (ui, items, dialogue, events, mail,
+    maps, other).
+
+    translated: rows the pack ships in Estonian, chosen exactly like the build (``sdvet.build.shipped_rows``: reviewed
+                text, else a clean Claude candidate; identical-to-English rows are not shipped), minus assets the
+                build cannot patch yet (``UNPATCHED``: the Strings/credits list, which the build log counts as
+                shipped text but then skips).
+    ai_checked: rows Grok reviewed, plus the proofread rows. Grok's review files only list the rows it flagged, so
+                coverage is batch membership: every row of a batch with a review file (``batches``, default
+                ``<db folder>/batches``), plus any row holding a ``grok-review`` candidate.
+    proofread:  rows whose latest review decision is a person's accept/pick/edit: the owner's in-game feedback
+                (reviewer "owner-feedback") or the review tool (reviewer NULL). Tool-applied edits
+                ("grok-review-auto", "import-todo") are not proofreading, and a later flag or machine edit
+                cancels an earlier person's decision.
+    """
+    batches = db.parent / "batches" if batches is None else batches
+    store = Store(db)
+    con = store.db
+    scope = scope_ids(con)
+    shipped = {r["id"] for r, _ in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED}
+    proofread = {sid for sid, (action, reviewer) in latest_reviews(con).items()
+                 if action != "flag" and (reviewer is None or reviewer in PEOPLE)} & scope
+    flagged = {sid for (sid,) in con.execute("SELECT DISTINCT string_id FROM candidates WHERE engine='grok-review'")}
+    ai_checked = (grok_covered(con, batches) | flagged | proofread) & scope
+    store.db.close()
+    return {"total": len(scope), "translated": len(shipped), "ai_checked": len(ai_checked),
+            "proofread": len(proofread)}
+
+
+def hard_check_failures(rows, fonts: dict[str, set[str]]) -> set[int]:
+    """Ids of shipped rows (``(row, text)`` pairs from ``shipped_rows``) that fail a hard check: a placeholder
+    missing, duplicated or added, a case ending glued to a runtime insert (``sdvet.mask.check`` on the text
+    re-masked onto the English placeholder ids), or a character a SpriteFont cannot draw (``tools/font_audit.py``)."""
+    bad = set()
+    for r, text in rows:
+        tokens = mask(r["en"])[1]
+        if check(align(text, tokens), tokens):
+            bad.add(r["id"])
+    ids = {(r["asset"], r["key"]): r["id"] for r, _ in rows}
+    errors, _ = font_audit.audit([(r["asset"], r["key"], r["en"], text) for r, text in rows], fonts)
+    return bad | {ids[(asset, key)] for asset, key, *_ in errors}
+
+
+def step_counts(db: Path, fonts: dict[str, set[str]]) -> dict[str, int]:
+    """Counts for the pipeline steps that text_counts does not cover, over the same rows.
+
+    drafted:         rows with at least one machine draft (``DRAFT_ENGINES``).
+    meaning,
+    naturalness:     rows with a score for one of the step's ``SIGNALS``; 0 means the step has not run yet.
+    hard_checked:    shipped rows (as in text_counts' translated) that pass every hard check
+                     (``hard_check_failures``; ``fonts`` as from ``font_audit.load_fonts``).
+    owner_proofread: proofread rows (as in text_counts) whose decision came from the owner's in-game testing.
+    """
+    store = Store(db)
+    con = store.db
+    scope = scope_ids(con)
+    marks = ",".join("?" * len(DRAFT_ENGINES))
+    drafted = {sid for (sid,) in con.execute(
+        f"SELECT DISTINCT string_id FROM candidates WHERE engine IN ({marks})", DRAFT_ENGINES)} & scope
+    scored = {}
+    for step, signals in SIGNALS.items():
+        marks = ",".join("?" * len(signals))
+        scored[step] = {sid for (sid,) in con.execute(
+            f"SELECT DISTINCT string_id FROM scores WHERE signal IN ({marks})", signals)} & scope
+    shipped = [(r, text) for r, text in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED]
+    passed = {r["id"] for r, _ in shipped} - hard_check_failures(shipped, fonts)
+    owner = {sid for sid, (action, reviewer) in latest_reviews(con).items()
+             if action != "flag" and reviewer == OWNER} & scope
+    store.db.close()
+    return {"drafted": len(drafted), **{k: len(v) for k, v in scored.items()}, "hard_checked": len(passed),
+            "owner_proofread": len(owner)}
+
+
+def image_counts(path: Path) -> dict[str, int]:
+    items = json.loads(path.read_text())["images"]
+    return {
+        "total": len(items),
+        "translated": sum(i["status"] in ("done", "checked") for i in items),
+        "proofread": sum(i["status"] == "checked" for i in items),
+    }
+
+
+def render(t: dict[str, int], i: dict[str, int], s: dict[str, int]) -> str:
+    """``t`` from text_counts, ``i`` from image_counts, ``s`` from step_counts."""
+    today = dt.date.today().isoformat()
+    total = t["total"]
+
+    def text(done: int) -> str:
+        return bar(done, total)
+
+    def planned(done: int) -> str:
+        return text(done) if done else "Planned"
+
+    rows = [
+        ("1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru)", text(s["drafted"]), "n/a"),
+        ("2. Translated: Claude Opus 5.5 (ships in the pack)", text(t["translated"]),
+         bar(i["translated"], i["total"])),
+        ("3. Second-opinion review: Grok 4.7", text(t["ai_checked"]), "n/a"),
+        ("4. Meaning check: CometKiwi + back-translation (TartuNLP et→en)", planned(s["meaning"]), "n/a"),
+        ("5. Naturalness score: EstLLM-8B", planned(s["naturalness"]), "n/a"),
+        ("6. Hard checks: placeholders, glued case endings, font glyphs", text(s["hard_checked"]), "n/a"),
+        ("7. Proofread by a person", text(t["proofread"]), bar(i["proofread"], i["total"])),
+    ]
+    if t["proofread"] == s["owner_proofread"]:
+        who = f"all {num(t['proofread'])} lines proofread so far come"
+    else:
+        who = f"{num(s['owner_proofread'])} of the {num(t['proofread'])} lines proofread so far come"
+    ahead = ""
+    if not (s["meaning"] and s["naturalness"]):
+        ahead = (" Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; "
+                 f"{who} from the owner's in-game testing, ahead of those steps.")
+    return "\n".join([
+        START,
+        f"| Step | **Text** ({num(total)} lines) | **Images with text** ({num(i['total'])}) |",
+        "|---|---|---|",
+        *(f"| {step} | {a} | {b} |" for step, a, b in rows),
+        "",
+        f"<sub>Updated {today} by `tools/progress.py`. A line counts as translated once the pack "
+        "ships Estonian for it; proofread means a person read and approved it (in-game or in the "
+        f"review tool).{ahead} Images are listed in [notes/images.json](notes/images.json).</sub>",
+        END,
+    ])
+
+
+def load_fonts(content: Path) -> dict[str, set[str]]:
+    if not (content / "Fonts").is_dir():
+        raise SystemExit(f"no unpacked game fonts in {content} (needed for the font audit); pass --content")
+    # a character missing only from SpriteText is a warning, not a failure, so its candidate set barely matters
+    return font_audit.load_fonts(content, font_audit.REPORT_CHARS)
+
+
+def table(db: Path, batches: Path | None = None, images: Path = IMAGES, content: Path = DEFAULT_IMAGES) -> str:
+    """The progress block for the README (also used for the release notes by ``sdvet.release``)."""
+    return render(text_counts(db, batches), image_counts(images), step_counts(db, load_fonts(content)))
+
+
+def main(argv: list[str] | None = None) -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--db", type=Path, required=True)
+    ap.add_argument("--batches", type=Path, help="batch folders with Grok review files (default: <db folder>/batches)")
+    ap.add_argument("--content", type=Path, default=DEFAULT_IMAGES, help="unpacked game content with the fonts")
+    ap.add_argument("--readme", type=Path, default=ROOT / "README.md")
+    ap.add_argument("--images", type=Path, default=IMAGES)
+    a = ap.parse_args(argv)
+    block = table(a.db.expanduser(), a.batches and a.batches.expanduser(), a.images, a.content.expanduser())
+    readme = a.readme.read_text()
+    new, n = re.subn(re.escape(START) + r".*?" + re.escape(END), block, readme, flags=re.S)
+    if n != 1:
+        raise SystemExit(f"expected one progress block in {a.readme}, found {n}")
+    a.readme.write_text(new)
+    print(block)
+
+
+if __name__ == "__main__":
+    main()

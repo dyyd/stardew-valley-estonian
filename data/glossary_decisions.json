@@ -1,0 +1,1255 @@
+[
+  {
+    "en": "Dwarf",
+    "et": "Kääbus",
+    "rejected": [
+      "Dwarf",
+      "Päkapikk"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): Dwarf is a title, not a name: translated everywhere (Strings/NPCNames, movie reactions, quests). Reverses the earlier 'stays English' rule. Race uses: see Dwarves/Dwarvish/Dwarven."
+  },
+  {
+    "en": "Dwarves",
+    "et": "Kääbused",
+    "rejected": [
+      "Päkapikud"
+    ],
+    "reason": "Owner rule: the race is kääbus/kääbused, not päkapikk (päkapikk = elf, used for 'Elf' in Dialogue.cs.714)."
+  },
+  {
+    "en": "Dwarvish",
+    "et": "Kääbuste",
+    "rejected": [
+      "Päkapikkude"
+    ],
+    "reason": "Owner rule (race). Dwarvish Helm = Kääbuste kiiver, Dwarvish Translation Guide = Kääbuskeele tõlkejuhend; adjective uses become kääbuste/kääbus-."
+  },
+  {
+    "en": "Dwarven",
+    "et": "Kääbuste",
+    "rejected": [
+      "Päkapikkude"
+    ],
+    "reason": "Owner rule (race); all rows already used kääbuste."
+  },
+  {
+    "en": "Statue Of The Dwarf King",
+    "et": "Kääbuste kuninga kuju",
+    "rejected": [
+      "Päkapikukuninga kuju"
+    ],
+    "reason": "Owner rule (race): the king of the dwarves."
+  },
+  {
+    "en": "Wearable Dwarf Helm",
+    "et": "Kantav kääbuste kiiver",
+    "rejected": [
+      "Kantav päkapikukiiver"
+    ],
+    "reason": "Owner rule (race); matches Dwarvish Helm = Kääbuste kiiver."
+  },
+  {
+    "en": "Wizard",
+    "et": "Võlur",
+    "rejected": [
+      "Wizard"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): Wizard is a title, not a name: NPC display name Võlur (capitalised as a name), map label Võluri torn, item texts 'mille Võlur kaotas'. Rasmodius stays. Reverses the earlier 'stays English' rule.",
+    "residual": "generic lowercase 'a wizard'/'Local wizard' and the signature '-M. Rasmodius, võlur' are lowercase võlur"
+  },
+  {
+    "en": "Wizard's Tower",
+    "et": "Võluri torn",
+    "rejected": [
+      "Wizardi torn"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): follows Wizard -> Võlur."
+  },
+  {
+    "en": "Gnome",
+    "et": "Gnoom",
+    "rejected": [],
+    "reason": "Owner rule; already consistent (Gnoomimüts, gnoomil)."
+  },
+  {
+    "en": "Stardrop",
+    "et": "Tähepiisk",
+    "rejected": [
+      "Tähetilk"
+    ],
+    "reason": "Owner rule. The item name row and Stardrop Tea said Tähetilk; the painting, notes, chat, perfection tracker and sorbet already said tähepiisk."
+  },
+  {
+    "en": "Stardrop Saloon",
+    "et": "Stardrop Saloon",
+    "rejected": [],
+    "reason": "Owner rule: place name stays English."
+  },
+  {
+    "en": "Slime",
+    "et": "Lima",
+    "rejected": [
+      "Limaolend"
+    ],
+    "reason": "Owner rule: the goo item Slime (Slime_Name, 'Requires 100 Slime', Slime Ball, slime on clothes) is lima; the monsters are limukas (see Slimes, Slime Egg, Slime Incubator, Tiger Slime).",
+    "residual": "homonym: the singular monster in running text correctly uses limukas"
+  },
+  {
+    "en": "Slimes",
+    "et": "Limukad",
+    "rejected": [
+      "Limad",
+      "Limaolendid"
+    ],
+    "reason": "Owner rule: plural 'slimes' is always the monster (the goo is uncountable)."
+  },
+  {
+    "en": "Tiger Slime",
+    "et": "Tiigerlimukas",
+    "rejected": [
+      "Tiigrilimukas",
+      "Tiigrilima",
+      "Tiigerlima"
+    ],
+    "reason": "Owner decision 2026-12-06 (notes #5): Tiigerlimukas everywhere: monster name, Tiigerlimuka muna (egg), Tiigerlimukate salu (Ginger Island grove) and running text. Compound with the nominative, like Tiigerforell."
+  },
+  {
+    "en": "Slime Incubator",
+    "et": "Limukainkubaator",
+    "rejected": [
+      "Limainkubaator"
+    ],
+    "reason": "Owner rule; the egg descriptions already said limukainkubaator."
+  },
+  {
+    "en": "Slime Egg",
+    "et": "Limukamuna",
+    "rejected": [
+      "Limamuna"
+    ],
+    "reason": "Owner rule. Coloured eggs keep the existing 'Sinise/Rohelise/Lilla/Punase limuka muna' (same words, egg of a blue slime); Slime Egg-Press -> Limukamunapress."
+  },
+  {
+    "en": "Slime Hutch",
+    "et": "Limukapuur",
+    "rejected": [
+      "Limaolendite puur"
+    ],
+    "reason": "Follows Slimes -> limukad; keeps the translator's 'puur' for hutch."
+  },
+  {
+    "en": "Barrel",
+    "et": "Tünn",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Cask",
+    "et": "Vaat",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Keg",
+    "et": "Käärimisvaat",
+    "rejected": [
+      "Vaat"
+    ],
+    "reason": "Owner rule: vaat is reserved for Cask. Fixed the Brewmaster's Guide, coffee bean and fairy dust rows."
+  },
+  {
+    "en": "Mystery Box",
+    "et": "Saladuskast",
+    "rejected": [
+      "Müsteeriumikarp"
+    ],
+    "reason": "Owner rule. Mystery Hat/Shirt names (Müsteeriumi-) were not changed: they are not 'Mystery Box'."
+  },
+  {
+    "en": "Golden Mystery Box",
+    "et": "Kuldne saladuskast",
+    "rejected": [
+      "Kuldne müsteeriumikarp"
+    ],
+    "reason": "Owner rule."
+  },
+  {
+    "en": "Mermaid",
+    "et": "Merineitsi",
+    "rejected": [
+      "Näkk"
+    ],
+    "reason": "Owner rule (Mermaid's Pendant = Merineitsi ripats already)."
+  },
+  {
+    "en": "Mermaid Boots",
+    "et": "Merineitsisaapad",
+    "rejected": [
+      "Näkisaapad"
+    ],
+    "reason": "Owner rule."
+  },
+  {
+    "en": "Cinder Shard",
+    "et": "Tuhakild",
+    "rejected": [
+      "Šlakikild"
+    ],
+    "reason": "Owner rule; the forge UI rows already said tuhakild."
+  },
+  {
+    "en": "Forage",
+    "et": "Korilus",
+    "rejected": [
+      "Metsaannid",
+      "Korjatud metsaannid"
+    ],
+    "reason": "Owner rule. Foraged/forageable items -> korilusesemed (already used for 'Forage Items')."
+  },
+  {
+    "en": "Foraging",
+    "et": "Korilus",
+    "rejected": [
+      "Kogumine"
+    ],
+    "reason": "Owner rule (skill name)."
+  },
+  {
+    "en": "Forager",
+    "et": "Korilane",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Coop",
+    "et": "Kanala",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Barn",
+    "et": "Laut",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Deluxe Barn",
+    "et": "Luksuslik laut",
+    "rejected": [
+      "Luksuslaut"
+    ],
+    "reason": "Follows the building's name row."
+  },
+  {
+    "en": "Deluxe Coop",
+    "et": "Luksuslik kanala",
+    "rejected": [
+      "Luksuskanala"
+    ],
+    "reason": "Follows the building's name row."
+  },
+  {
+    "en": "Shed",
+    "et": "Kuur",
+    "rejected": [],
+    "reason": "Owner rule; already consistent.",
+    "residual": "verb 'shed' (rabbits shed wool)"
+  },
+  {
+    "en": "Stable",
+    "et": "Tall",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Watering Can",
+    "et": "Kastekann",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Hoe",
+    "et": "Kõblas",
+    "rejected": [],
+    "reason": "Owner rule. Genitive is kõpla ('kõblase tõhusus', 'kõblaoskus' fixed to kõpla).",
+    "residual": "correct inflection 'Kõplaga' (b/p gradation) does not share the 5-letter stem"
+  },
+  {
+    "en": "Slingshot",
+    "et": "Kada",
+    "rejected": [
+      "Ritsikas"
+    ],
+    "reason": "Owner rule."
+  },
+  {
+    "en": "Chest",
+    "et": "Kirst",
+    "rejected": [],
+    "reason": "Owner rule; already consistent."
+  },
+  {
+    "en": "Bobber",
+    "et": "Ujuk",
+    "rejected": [
+      "Õngetarvik"
+    ],
+    "reason": "Owner rule. 'Fishing Tackle' (category) stays Õngetarvik."
+  },
+  {
+    "en": "Sprinkler",
+    "et": "Vihmuti",
+    "rejected": [
+      "Sprinkler"
+    ],
+    "reason": "Owner rule (Iridium/Quality Sprinkler names and attachment descriptions fixed)."
+  },
+  {
+    "en": "Star Token",
+    "et": "Tähemünt",
+    "rejected": [
+      "Tähežetoon",
+      "Tähemärk"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Tähemärk means a (text) character, so tähemünt; partitive after numerals 'tähemünti'."
+  },
+  {
+    "en": "Tapper",
+    "et": "Mahlakraan",
+    "rejected": [
+      "Mahlakoguja"
+    ],
+    "reason": "Owner rule for the machine.",
+    "residual": "homonym: the Foraging profession 'Tapper' (a person) is Mahlakoguja"
+  },
+  {
+    "en": "Ginger Island",
+    "et": "Ginger Island",
+    "rejected": [],
+    "reason": "Place name stays English (was being counted as the crop Ginger)."
+  },
+  {
+    "en": "Winter Star",
+    "et": "Talvetähe pidu",
+    "rejected": [
+      "Winter Star"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated. The holiday (Feast of the Winter Star) is Talvetähe pidu; the star itself Talvetäht (\"uskusime Talvetähte\", \"Talvetähe puu\").",
+    "residual": "'the winter star tree' in the Coldstar movie is a tree, rendered pühadepuu"
+  },
+  {
+    "en": "Feast of the Winter Star",
+    "et": "Talvetähe pidu",
+    "rejected": [
+      "Feast of the Winter Star"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated. Feast of the Winter Star is Talvetähe pidu."
+  },
+  {
+    "en": "Secret Woods",
+    "et": "Secret Woods",
+    "rejected": [],
+    "reason": "Named map area stays English (translator convention, MapPage note)."
+  },
+  {
+    "en": "Professor Snail",
+    "et": "Professor Snail",
+    "rejected": [],
+    "reason": "Character name stays English."
+  },
+  {
+    "en": "Elliott's Cabin",
+    "et": "Elliotti onn",
+    "rejected": [
+      "Elliotti majake"
+    ],
+    "reason": "Map label for an NPC home, translated descriptively like Harvey kliinik; a beach shack, not the farm Cabin building (Majake)."
+  },
+  {
+    "en": "Angler",
+    "et": "Merikurat",
+    "rejected": [],
+    "reason": "Item name row (the fish).",
+    "residual": "homonym: the Fishing profession and the derby NPC label 'Angler' are Õngitseja (a person)"
+  },
+  {
+    "en": "Battery Pack",
+    "et": "Akupakk",
+    "rejected": [
+      "Aku"
+    ],
+    "reason": "Item name row; lightning rod description now says akupakkideks."
+  },
+  {
+    "en": "Bed",
+    "et": "Voodi",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "idioms: 'go to bed' (magama), 'bed of rice/herbs' (padi), 'bed sores' (lamatised)"
+  },
+  {
+    "en": "Bread",
+    "et": "Sai",
+    "rejected": [
+      "Leib"
+    ],
+    "reason": "Item name row (a white wheat loaf); 3 description rows said leib."
+  },
+  {
+    "en": "Calico Egg",
+    "et": "Kirjumuna",
+    "rejected": [
+      "Calico muna"
+    ],
+    "reason": "Item name row; 16 festival rows said 'Calico muna'. Calico = mottled, an item not a place; Calico Desert/Statue/Spin stay English as names."
+  },
+  {
+    "en": "Cloth",
+    "et": "Kangas",
+    "rejected": [
+      "Riie"
+    ],
+    "reason": "Item name row; jukebox track 'Mines (Cloth)' fixed. (The old scan counted 'clothes' as Cloth; fixed in the script.)"
+  },
+  {
+    "en": "Clouds",
+    "et": "Pilved",
+    "rejected": [],
+    "reason": "Painting name row.",
+    "residual": "verb: 'darkness clouds your vision'"
+  },
+  {
+    "en": "Coal",
+    "et": "Süsi",
+    "rejected": [],
+    "reason": "Item name row; all rows use it.",
+    "residual": "inflection: sütt/söe/söetükk (i/ö stem change) do not share the stem"
+  },
+  {
+    "en": "Combat",
+    "et": "Võitlus",
+    "rejected": [],
+    "reason": "Skill name rows.",
+    "residual": "generic 'knocked out in combat' (lahingus)"
+  },
+  {
+    "en": "Combined Ring",
+    "et": "Liitsõrmus",
+    "rejected": [
+      "Ühendatud sõrmus"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Community Center",
+    "et": "Kogukonnakeskus",
+    "rejected": [
+      "Community Center"
+    ],
+    "reason": "Map and Junimo-note rows (and the glossary candidate) translate it; the poster now follows."
+  },
+  {
+    "en": "Deluxe Bait",
+    "et": "Luksussööt",
+    "rejected": [
+      "Eliitsööt"
+    ],
+    "reason": "Item name row (Deluxe- is luksus- elsewhere: Luksuslik laut)."
+  },
+  {
+    "en": "Egg",
+    "et": "Muna",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "fish eggs are kalamari/kudema, not muna"
+  },
+  {
+    "en": "Fall",
+    "et": "Sügis",
+    "rejected": [],
+    "reason": "Season name rows.",
+    "residual": "non-season uses: 'Rise And Fall', verb 'fall'"
+  },
+  {
+    "en": "Farming",
+    "et": "Põllundus",
+    "rejected": [
+      "Talupidamine"
+    ],
+    "reason": "Skill name rows; skill-XP book and 'Tips On Farming' note fixed.",
+    "residual": "generic 'a farming classic', starting-cabins help text keep talupidamine"
+  },
+  {
+    "en": "Fishing",
+    "et": "Kalapüük",
+    "rejected": [],
+    "reason": "Skill name rows.",
+    "residual": "generic compounds and verbs (püügiriba, kalastama, kalmaaripüük, Fishing Sisters = Kalaõed)"
+  },
+  {
+    "en": "Furnace",
+    "et": "Sulatusahi",
+    "rejected": [
+      "Ahi"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Golden Mask",
+    "et": "Kuldne mask",
+    "rejected": [
+      "Kuldmask"
+    ],
+    "reason": "Name rows disagreed (hat Kuldmask vs artifact Kuldne mask); 'Golden X -> Kuldne X' is the pattern for the other golden items (Kuldne ujuk, Kuldne saladuskast, Kuldne kookospähkel)."
+  },
+  {
+    "en": "Golden Relic",
+    "et": "Kuldne säilmeplaat",
+    "rejected": [
+      "Kuldne reliikvia"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Golden Tag",
+    "et": "Kuldne märk",
+    "rejected": [
+      "Kuldne silt"
+    ],
+    "reason": "Item name row; the derby dialogue already counted 'märke'."
+  },
+  {
+    "en": "Honey",
+    "et": "Mesi",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "homonym: 'honey' as a term of endearment is kullake/kallis"
+  },
+  {
+    "en": "Hopper",
+    "et": "Lehter",
+    "rejected": [],
+    "reason": "Item name row (1.6 machine that feeds items into a machine).",
+    "residual": "the coop/barn hay hopper is a different object (söödakast)"
+  },
+  {
+    "en": "Horse Flute",
+    "et": "Hobusevile",
+    "rejected": [
+      "Hobuseflööt"
+    ],
+    "reason": "Name rows disagreed; the object name row says Hobusevile and a whistle is how you call a horse in Estonian."
+  },
+  {
+    "en": "It Howls In The Rain",
+    "et": "See ulgub vihma käes",
+    "rejected": [
+      "Vihmas kostab ulg"
+    ],
+    "reason": "Movie title and opening scene (2 rows) vs poster (1 row): majority."
+  },
+  {
+    "en": "Jasper",
+    "et": "Jaspis",
+    "rejected": [],
+    "reason": "Mineral name row.",
+    "residual": "'M. Jasper' is an author name"
+  },
+  {
+    "en": "Jelly",
+    "et": "Moos",
+    "rejected": [],
+    "reason": "Artisan good name row.",
+    "residual": "Cave/River/Sea Jelly and 'Molten Jelly' are different items (tarretis)"
+  },
+  {
+    "en": "Journey Of The Prairie King: The Motion Picture",
+    "et": "Preeria kuninga teekond: film",
+    "rejected": [
+      "Journey Of The Prairie King: film"
+    ],
+    "reason": "Movie title rows and glossary candidate; the poster followed English."
+  },
+  {
+    "en": "Little Buddies",
+    "et": "Väikesed sõbrad",
+    "rejected": [],
+    "reason": "Painting name row.",
+    "residual": "Junimo hat 'väikeste sõprade' is the same words (b/p gradation)"
+  },
+  {
+    "en": "Loom",
+    "et": "Kangastelg",
+    "rejected": [],
+    "reason": "Machine name row.",
+    "residual": "verb 'loom overhead'"
+  },
+  {
+    "en": "Luck",
+    "et": "Õnn",
+    "rejected": [],
+    "reason": "Stat name row.",
+    "residual": "idioms 'Good luck' (Edu), 'Any luck?' (Kuidas läheb?)"
+  },
+  {
+    "en": "Lumber",
+    "et": "Saematerjal",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "ResourceCollectionQuest 'lumber' names the Wood resource (puit)"
+  },
+  {
+    "en": "Milk",
+    "et": "Piim",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "'Skim Milk' = lõss, 'Gather milk' = lüpsa"
+  },
+  {
+    "en": "Mill",
+    "et": "Veski",
+    "rejected": [],
+    "reason": "Building name row.",
+    "residual": "verb 'mill wheat' (jahvatada)"
+  },
+  {
+    "en": "Mining",
+    "et": "Kaevamine",
+    "rejected": [
+      "Kaevandamine"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): Kaevandamine (12 chars) overlapped the portrait in the skills tab; skill names must stay <= 10 chars (Põllundus 9, Kalapüük 8, Korilus 7, Kaevamine 9, Võitlus 7). Mastery, skill book, buff and farm texts follow (kaevamise, kaevamisega).",
+    "residual": "generic 'mining community' (kaevurikogukond)"
+  },
+  {
+    "en": "Mysterium",
+    "et": "Müsteerium",
+    "rejected": [
+      "Mysterium"
+    ],
+    "reason": "Movie title rows (title, scenes) vs poster: majority."
+  },
+  {
+    "en": "Natural Wonders: Exploring Our Vibrant World",
+    "et": "Looduseimed: avastame meie elurikast maailma",
+    "rejected": [
+      "Looduse imed: avastame meie elavat maailma"
+    ],
+    "reason": "Movie title rows vs poster."
+  },
+  {
+    "en": "Orange",
+    "et": "Apelsin",
+    "rejected": [],
+    "reason": "Fruit name row.",
+    "residual": "homonym: the colour orange is apelsinivärvi (oranž cannot be drawn: no ž in the fonts)"
+  },
+  {
+    "en": "Pants",
+    "et": "Püksid",
+    "rejected": [],
+    "reason": "Name row.",
+    "residual": "inflection pükse/pükste/pükstel does not share the 5-letter stem"
+  },
+  {
+    "en": "Pizza",
+    "et": "Pitsa",
+    "rejected": [
+      "Pizza"
+    ],
+    "reason": "Item name row; Calico Pizza dish name fixed."
+  },
+  {
+    "en": "Poppy",
+    "et": "Moon",
+    "rejected": [],
+    "reason": "Flower name row.",
+    "residual": "adjective 'poppy' (music style)"
+  },
+  {
+    "en": "Powdermelon",
+    "et": "Puudermelon",
+    "rejected": [
+      "Pulbermelon"
+    ],
+    "reason": "Crop name row; Powdermelon Soda followed the other form."
+  },
+  {
+    "en": "Qi Seasoning",
+    "et": "Qi maitseaine",
+    "rejected": [
+      "Qi-vürts"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Red Cabbage",
+    "et": "Punakapsas",
+    "rejected": [
+      "Punane kapsas"
+    ],
+    "reason": "Punakapsas is the standard Estonian word; 2 of 3 rows used it. Name and seed name rows changed."
+  },
+  {
+    "en": "Roe",
+    "et": "Kalamari",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "a chicken-name list entry and 'cured roe' (mari) in a description"
+  },
+  {
+    "en": "Sap",
+    "et": "Puumahl",
+    "rejected": [
+      "Vaik"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #3): back to Puumahl (reverts the 'Vaik' of notes #2). Oak Resin stays Tammevaik.",
+    "residual": "'derived from oak sap' in the Oak Resin description says 'tamme mahlast'; Pine Tar says 'männivaigust' (männivaik = pine resin; left as translated)"
+  },
+  {
+    "en": "Sea Cucumber",
+    "et": "Meripurikas",
+    "rejected": [
+      "Merikurk"
+    ],
+    "reason": "Item name row; meripurikas is the zoological Estonian name."
+  },
+  {
+    "en": "Secret Note",
+    "et": "Salajane märge",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "plural 'Salajased märkmed' (g/k gradation)"
+  },
+  {
+    "en": "Snail",
+    "et": "Tigu",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "plural teod (gradation)"
+  },
+  {
+    "en": "Squid Ink Ravioli",
+    "et": "Kalmaaritindiga ravioolid",
+    "rejected": [
+      "Kalmaari tindiravioli"
+    ],
+    "reason": "Item name row; the buff title followed the other form (its own note preferred this one)."
+  },
+  {
+    "en": "Summer Seeds",
+    "et": "Suveseemned",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "generic 'wild summer seeds' in its own description"
+  },
+  {
+    "en": "The Brave Little Sapling",
+    "et": "Väike vapper idu",
+    "rejected": [
+      "Vapper väike taimeke"
+    ],
+    "reason": "Movie title rows vs poster."
+  },
+  {
+    "en": "The Miracle At Coldstar Ranch",
+    "et": "Ime Coldstari talus",
+    "rejected": [
+      "Ime Coldstari rantšos",
+      "Ime Coldstar Ranchis"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); ranch -> talu like the temporary 'Marnie talu' (owner may pick another word for ranch)."
+  },
+  {
+    "en": "The Zuzu City Express",
+    "et": "Zuzu City Express",
+    "rejected": [
+      "Zuzu City ekspress"
+    ],
+    "reason": "Movie title rows (train name kept as a name) vs poster."
+  },
+  {
+    "en": "Trash",
+    "et": "Prügi",
+    "rejected": [
+      "Püügipraht"
+    ],
+    "reason": "Item name row.",
+    "residual": "one dialogue use in another sense (rämps)"
+  },
+  {
+    "en": "Well",
+    "et": "Kaev",
+    "rejected": [],
+    "reason": "Building name row.",
+    "residual": "interjection 'Well,' (Noh, No vaata)"
+  },
+  {
+    "en": "Wheat Seeds",
+    "et": "Nisuseemned",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "'crushed wheat seeds' in the flour description (nisuterad)"
+  },
+  {
+    "en": "Winter",
+    "et": "Talv",
+    "rejected": [],
+    "reason": "Season name rows.",
+    "residual": "festival name Winter Star"
+  },
+  {
+    "en": "Wood",
+    "et": "Puit",
+    "rejected": [],
+    "reason": "Item name row.",
+    "residual": "'the woods' (mets) and 'a piece of wood' (puutükk)"
+  },
+  {
+    "en": "Marnie's Ranch",
+    "et": "Marnie karjatalu",
+    "rejected": [
+      "Marnie rantšo",
+      "Marnie talu"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #3): Marnie karjatalu. The game fonts cannot draw š/ž, so 'rantšo' is out; the temporary 'Marnie talu' (notes #2) is replaced. Map label, 'near Marnie's ranch' (karjatalu lähedal), quest Robin's Lost Axe (karjatalust lõuna pool). 'Coldstar Ranch' (film) stays 'Coldstari talu'; Rancher stays 'Karjakasvataja'."
+  },
+  {
+    "en": "Decor",
+    "et": "Kaunistus",
+    "rejected": [
+      "Dekoor"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): item category; same word as Furniture_Decoration. 'Dekoratiivne X' item names are fine."
+  },
+  {
+    "en": "Leah's Cottage",
+    "et": "Leah majake",
+    "rejected": [
+      "Leah' majake"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): no bare trailing apostrophe after a name ('Leah' X'): Leah skulptuur, Leah portree, Leah nikerdusnuga. Apostrophe case forms (Pierre'i, George'i, Shane'i, Caroline'i) are listed for the owner, not changed; new texts avoid them (Pierre poes, George jaoks)."
+  },
+  {
+    "en": "Gate",
+    "et": "Värav",
+    "rejected": [],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the item description was reworded."
+  },
+  {
+    "en": "Shorts",
+    "et": "Lühkarid",
+    "rejected": [
+      "Šortsid",
+      "Lühikesed püksid"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); follows Lucky Purple Shorts = Õnnetoovad lillad lühkarid.",
+    "residual": "furniture 'Messy Shorts' = Räpased lühikesed püksid"
+  },
+  {
+    "en": "Jungle",
+    "et": "Vihmamets",
+    "rejected": [
+      "Džungel"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Jungle Torch/Decal/Tank/Hut -> Vihmametsa tõrvik/kleebis/akvaarium/onn."
+  },
+  {
+    "en": "Chocolate Cake",
+    "et": "Kakaokook",
+    "rejected": [
+      "Šokolaadikook"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); chocolate -> kakao- everywhere (Kakaopopkorn, kakaoküpsis, kakaoglasuur)."
+  },
+  {
+    "en": "Genie",
+    "et": "Lambivaim",
+    "rejected": [
+      "Džinn"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Genie Shoes/Pants -> Lambivaimukingad/-püksid."
+  },
+  {
+    "en": "Artichoke",
+    "et": "Artishokk",
+    "rejected": [
+      "Artišokk"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); no Estonian substitute, uses the standard sh fallback. Owner to confirm."
+  },
+  {
+    "en": "Eggplant",
+    "et": "Baklazhaan",
+    "rejected": [
+      "Baklažaan"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); no Estonian substitute, uses the standard zh fallback. Owner to confirm."
+  },
+  {
+    "en": "Anchovy",
+    "et": "Anshoovis",
+    "rejected": [
+      "Sardell",
+      "Anšoovis"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #4): Anshoovis. Estonians read 'sardell' as 'sausage'; the real word is anšoovis, written with the 'sh' fallback because the game fonts cannot draw š (same as Artishokk / Baklazhaan). Inflection: anshoovis / anshoovise / anshoovist / anshoovised. Sardine stays 'Sardiin'."
+  },
+  {
+    "en": "Hot Pepper",
+    "et": "Terav pipar",
+    "rejected": [
+      "Tšillipipar"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Mountain Chili -> Terav mägihautis."
+  },
+  {
+    "en": "Cutlass",
+    "et": "Piraadimõõk",
+    "rejected": [
+      "Abordaažimõõk"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later). Steel Falchion -> Teraskõvermõõk."
+  },
+  {
+    "en": "Blue Jazz",
+    "et": "Sinine jazz",
+    "rejected": [
+      "Sinine džäss"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); 'jazz' is a common Estonian spelling. Jazz Seeds -> Jazziseemned."
+  },
+  {
+    "en": "Sashimi",
+    "et": "Sashimi",
+    "rejected": [
+      "Sašimi"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); the original romanisation."
+  },
+  {
+    "en": "Frost Jelly",
+    "et": "Härmalimukas",
+    "rejected": [
+      "Härmaželee"
+    ],
+    "reason": "Owner rule 2026-12-06 (in-game notes #2): the game fonts cannot draw š/ž (owner: rephrase for now, a font fix may come later); jelly monsters are slimes (limukas)."
+  },
+  {
+    "en": "Egg Festival",
+    "et": "Munapüha",
+    "rejected": [
+      "Egg Festival"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Flower Dance",
+    "et": "Lilletants",
+    "rejected": [
+      "Flower Dance"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Luau",
+    "et": "Rannapidu",
+    "rejected": [
+      "Luau"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Dance of the Moonlight Jellies",
+    "et": "Kuuvalguse meduuside tants",
+    "rejected": [
+      "Dance of the Moonlight Jellies"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Stardew Valley Fair",
+    "et": "Stardew Valley laat",
+    "rejected": [
+      "Stardew Valley Fair"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Spirit's Eve",
+    "et": "Vaimude õhtu",
+    "rejected": [
+      "Spirit's Eve"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Festival of Ice",
+    "et": "Jääpidu",
+    "rejected": [
+      "Festival of Ice"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Night Market",
+    "et": "Ööturg",
+    "rejected": [
+      "Night Market"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Desert Festival",
+    "et": "Kõrbepidu",
+    "rejected": [
+      "Desert Festival"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Trout Derby",
+    "et": "Forellivõistlus",
+    "rejected": [
+      "Trout Derby"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "SquidFest",
+    "et": "Kalmaaripidu",
+    "rejected": [
+      "SquidFest"
+    ],
+    "reason": "Owner rule 2026-12-06: festival names are translated."
+  },
+  {
+    "en": "Pierre's",
+    "et": "Pierre'i pood",
+    "rejected": [
+      "Pierre pood",
+      "Pierre's General Store"
+    ],
+    "reason": "Owner keeps the 'i genitive: Pierre'i pood / poodi / poes, Pierre'i kuulutus. No English store names inside Estonian sentences."
+  },
+  {
+    "en": "Gridball",
+    "et": "ruudupall",
+    "rejected": [
+      "gridpall",
+      "gridball"
+    ],
+    "reason": "Invented sport; ruudupall (mail, maps, events). Player: profiruudupallur."
+  },
+  {
+    "en": "Largemouth Bass",
+    "et": "Suursuu-forellahven",
+    "rejected": [
+      "forelliahven"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Crispy Bass",
+    "et": "Krõbe forellahven",
+    "rejected": [
+      "krõbe ahven"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Mini-Jukebox",
+    "et": "Mini-muusikaautomaat",
+    "rejected": [
+      "minimuusikaboks"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Ice Pip",
+    "et": "Jääpisik",
+    "rejected": [
+      "jääpiiks"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Stardrop Tea",
+    "et": "Tähepiisa tee",
+    "rejected": [
+      "Tähetilga tee"
+    ],
+    "reason": "Item name row; follows Stardrop = Tähepiisk."
+  },
+  {
+    "en": "Tackle",
+    "et": "õngetarvik",
+    "rejected": [
+      "lisavarustus"
+    ],
+    "reason": "Fishing tackle (the item category of Spinner, Trap Bobber ...)."
+  },
+  {
+    "en": "Pickaxe",
+    "et": "Kirka",
+    "rejected": [],
+    "reason": "Item name row (Vaskkirka, Kuldkirka ...); dialogue 'kirka' matches."
+  },
+  {
+    "en": "Duggy",
+    "et": "Tuhnur",
+    "rejected": [
+      "Mutikas"
+    ],
+    "reason": "Monster name row (Data/Monsters)."
+  },
+  {
+    "en": "Sea Jelly",
+    "et": "Meretarretis",
+    "rejected": [
+      "meduus"
+    ],
+    "reason": "Item name row; in running text 'tarretis', never 'meduus' (that is the Moonlight Jellies)."
+  },
+  {
+    "en": "kid (Mr. Qi)",
+    "et": "noor sõber",
+    "rejected": [
+      "plika"
+    ],
+    "reason": "Owner: Qi's 'kid' stays neutral."
+  },
+  {
+    "en": "Journey Of The Prairie King",
+    "et": "Preeria kuninga teekond",
+    "rejected": [
+      "Preeriakuninga teekond",
+      "Journey Of The Prairie King"
+    ],
+    "reason": "Movie, notes and furniture rows; in sentences 'mängu \"Preeria kuninga teekond\"' so the title stays nominative. The arcade cabinet is the compound Preeriakuninga mänguautomaat."
+  },
+  {
+    "en": "Piña Colada",
+    "et": "Piña colada",
+    "rejected": [
+      "Pina Colada"
+    ],
+    "reason": "Item name row; the game fonts have ñ (tools/font_audit.py)."
+  },
+  {
+    "en": "Snowgoon",
+    "et": "lumekoll",
+    "rejected": [
+      "lumekoletis"
+    ],
+    "reason": "Festival of Ice snowman monster."
+  },
+  {
+    "en": "Shadow People",
+    "et": "varjurahvas",
+    "rejected": [
+      "varjuolendid"
+    ],
+    "reason": "Krobus's people."
+  },
+  {
+    "en": "Shadow Shaman",
+    "et": "Varjunõid",
+    "rejected": [
+      "Varjušamaan"
+    ],
+    "reason": "Monster name row; 'šamaan' needs š, which the fonts lack."
+  },
+  {
+    "en": "Walleye",
+    "et": "Kollane koha",
+    "rejected": [
+      "koha"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Lingcod",
+    "et": "Pikk-lõuhaug",
+    "rejected": [
+      "merikoha"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Blackberry Cobbler",
+    "et": "Põldmarjakook",
+    "rejected": [
+      "murakakook"
+    ],
+    "reason": "Item name row (blackberry = põldmari; muraka is cloudberry)."
+  },
+  {
+    "en": "Auto-Grabber",
+    "et": "Automaatkorjaja",
+    "rejected": [
+      "automaatne haarats"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Rarecrow",
+    "et": "Haruldane hernehirmutis",
+    "rejected": [
+      "erihirmutis"
+    ],
+    "reason": "Item name row."
+  },
+  {
+    "en": "Artisan Goods",
+    "et": "käsitöötooted",
+    "rejected": [
+      "käsitöökaubad",
+      "talutooted"
+    ],
+    "reason": "Item category row (Object.cs.12862 Käsitöötooted)."
+  },
+  {
+    "en": "a fresh / a / an (article slots)",
+    "et": "",
+    "rejected": [
+      "värske"
+    ],
+    "reason": "PurchasedItem_* {1} (and {3} in _5_Cooking) is an English article: empty in every non-English language (Lexicon.getProperArticleForWord) except SeedShop.cs.9701 'a fresh', which the pack ships empty. The Estonian lines glue the slot to the item name: 'selle: {1}{2}'."
+  },
+  {
+    "en": "Yam",
+    "et": "Jamss",
+    "rejected": [
+      "Bataat",
+      "Maguskartul"
+    ],
+    "reason": "Owner decision 2026-12-06 (notes #5): the crop and its seeds are jamss, declined like 'kass': jamss / jamsi / jamssi, plural jamsid / jamsside / jamsse; compounds take the genitive (Jamsiseemned) or end in -jamss (Lumejamss). Bataat is the sweet potato."
+  },
+  {
+    "en": "Glazed Yams",
+    "et": "Glasuuritud jamss",
+    "rejected": [
+      "Glasuuritud bataat",
+      "Glasuuritud maguskartulid"
+    ],
+    "reason": "Owner decision 2026-12-06 (notes #5): item name row; the TV recipe and Penny's secret note match."
+  },
+  {
+    "en": "Yam Seeds",
+    "et": "Jamsiseemned",
+    "rejected": [
+      "Bataadiseemned"
+    ],
+    "reason": "Owner decision 2026-12-06 (notes #5): item name row."
+  },
+  {
+    "en": "{0} Bundle",
+    "et": "{0} pakk",
+    "rejected": [
+      "Pakk: {0}",
+      "{0}"
+    ],
+    "reason": "Import to-do 2026-12-06: JunimoNote_BundleName frames the bundle label (Data/Bundles field 6 or Strings/BundleNames), so every bundle name is a genitive attribute: Laste pakk, Sepa pakk, Kevadsaagi pakk, Öise kalapüügi pakk. Bundle = pakk (Chat_Bundle 'Pakk valmis!')."
+  }
+]

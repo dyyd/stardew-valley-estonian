@@ -1,0 +1,20 @@
+{
+  "_doc": "Text drawn into images. status: todo | done (translated in the pack) | checked (owner saw it in-game and approved). Areas are x,y,w,h in the vanilla asset. Read by tools/progress.py.",
+  "images": [
+    {"id": "language-button", "asset": "Mods/sdvet.EestiKeel/LanguageButton", "what": "EESTI button in the language menu", "status": "done"},
+    {"id": "title-buttons", "asset": "Minigames/TitleButtons", "what": "New/Load/Co-op/Exit buttons, logo text, 'Developed by' splash", "status": "done"},
+    {"id": "intro-sign", "asset": "LooseSprites/Cursors (intro road sign)", "what": "Road sign in the bus intro", "status": "done"},
+    {"id": "skip-button", "asset": "LooseSprites/Cursors (skip button)", "what": "Cutscene skip button", "status": "done"},
+    {"id": "help-wanted", "asset": "LooseSprites/Billboard", "what": "'Help Wanted' board heading", "status": "todo"},
+    {"id": "calendar-weekdays", "asset": "LooseSprites/Billboard", "what": "Calendar weekday headings", "status": "todo"},
+    {"id": "day1-hint-a", "asset": "LooseSprites/Cursors", "area": "275,0,42,109", "what": "Day-1 tutorial hint sliding in from the left", "status": "todo"},
+    {"id": "day1-hint-b", "asset": "LooseSprites/Cursors", "area": "317,0,42,109", "what": "Day-1 tutorial hint sliding in from the left", "status": "todo"},
+    {"id": "journal-new", "asset": "LooseSprites/Cursors", "area": "317,410,23,9", "what": "Journal 'NEW!' label", "status": "todo"},
+    {"id": "season-names", "asset": "LooseSprites/Cursors", "what": "Season names drawn as images", "status": "todo"},
+    {"id": "bundle-notes", "asset": "LooseSprites/JunimoNote", "what": "Junimo bundle notes", "status": "todo"},
+    {"id": "joja-form", "asset": "LooseSprites/JojaCDForm", "what": "Joja Community Development form", "status": "todo"},
+    {"id": "sign-seeds", "asset": "Maps tilesheet (Town)", "what": "Pierre's 'High quality seeds' sign", "status": "todo"},
+    {"id": "sign-sewer", "asset": "Maps tilesheet (Town)", "what": "Sewer plate", "status": "todo"},
+    {"id": "sign-dog", "asset": "Maps tilesheet (Town)", "what": "Fence section with 'dog'", "status": "todo"}
+  ]
+}

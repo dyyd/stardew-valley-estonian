@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sdvet review</title>
+<style>
+  :root { --bg:#faf9f6; --panel:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#2f6f4e;
+          --warn:#b45309; --bad:#b42318; --ph-bg:#e8f0ec; --sel:#eef5f1; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --panel:#1f1f1c; --ink:#ecebe6; --muted:#9c9a92;
+          --line:#34332f; --accent:#6fbf94; --warn:#f0a35c; --bad:#f2836f; --ph-bg:#24352c; --sel:#22302a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink);
+         display:grid; grid-template-columns: 300px 1fr; height:100vh; }
+  #queue { border-right:1px solid var(--line); overflow:auto; background:var(--panel); }
+  #queue h2 { font-size:13px; text-transform:uppercase; letter-spacing:.05em; color:var(--muted); margin:12px 14px 6px; }
+  .q { padding:8px 14px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .q.active { background:var(--sel); }
+  .q .k { font-size:12px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .q .en { white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .pill { font-size:11px; padding:1px 6px; border-radius:9px; border:1px solid var(--line); margin-left:4px; }
+  .pill.bad { color:var(--bad); border-color:var(--bad); }
+  main { overflow:auto; padding:20px 28px 60px; max-width:980px; }
+  .meta { color:var(--muted); font-size:13px; margin-bottom:12px; }
+  .src { display:grid; grid-template-columns:36px 1fr; gap:4px 10px; margin-bottom:18px; }
+  .src b { color:var(--muted); font-size:12px; padding-top:2px; }
+  .ph { background:var(--ph-bg); border-radius:4px; padding:0 3px; font-family:ui-monospace, monospace; font-size:13px; }
+  .cand { border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:8px 0; background:var(--panel); cursor:pointer; }
+  .cand.sel { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .cand .h { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .cand .prob { color:var(--bad); font-size:12px; }
+  textarea { width:100%; min-height:70px; font:inherit; padding:8px; border:1px solid var(--line); border-radius:8px;
+             background:var(--panel); color:var(--ink); }
+  .row { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin:10px 0; }
+  button { font:inherit; padding:6px 12px; border-radius:6px; border:1px solid var(--line); background:var(--panel);
+           color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button.on { outline:2px solid var(--accent); }
+  kbd { font-size:11px; border:1px solid var(--line); border-radius:3px; padding:0 4px; color:var(--muted); }
+  .help { color:var(--muted); font-size:12px; margin-top:24px; }
+</style>
+</head>
+<body>
+<nav id="queue"><h2>Worst first</h2><div id="qlist"></div></nav>
+<main id="detail"><p class="meta">Loading…</p></main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => (s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+// Highlight Stardew codes so a reviewer sees what must survive.
+const codes = s => esc(s).replace(/(#\$[a-z]#|\[[A-Za-z][^\[\]]*\]|\{\d+\}|%[a-z][a-z0-9]*|@|\$(?:[a-z]|\d+)(?![A-Za-z0-9])|\^|#)/g,
+                                  '<span class="ph">$1</span>');
+let queue = [], cur = null, sel = 0, nat = null;
+
+async function loadQueue(keepId) {
+  queue = await (await fetch("/api/queue?limit=200")).json();
+  $("#qlist").innerHTML = queue.map((r, i) => `<div class="q" data-i="${i}">
+      <div class="k">${esc(r.asset)} · ${esc(r.key)}<span class="pill ${r.priority >= 10 ? "bad" : ""}">${
+        r.priority >= 10 ? "broken" : (r.confidence * 100).toFixed(0) + "%"}</span></div>
+      <div class="en">${esc(r.en)}</div></div>`).join("") || "<p class='meta' style='padding:14px'>Queue is empty.</p>";
+  document.querySelectorAll(".q").forEach(el => el.onclick = () => open(queue[+el.dataset.i].id));
+  if (queue.length) open(keepId && queue.find(r => r.id === keepId) ? keepId : queue[0].id);
+  else $("#detail").innerHTML = "<p class='meta'>Nothing left to review.</p>";
+}
+
+async function open(id) {
+  cur = await (await fetch("/api/row/" + id)).json();
+  sel = 0; nat = null;
+  document.querySelectorAll(".q").forEach(el => el.classList.toggle("active", queue[+el.dataset.i].id === id));
+  render();
+}
+
+function render() {
+  const s = cur.sources || {};
+  const srcRows = [["EN", cur.en], ["DE", s.de], ["RU", s.ru], ["FR", s.fr]].filter(([, t]) => t)
+    .map(([l, t]) => `<b>${l}</b><div>${codes(t)}</div>`).join("");
+  const cands = cur.candidates.map((c, i) => `<div class="cand ${i === sel ? "sel" : ""}" data-i="${i}">
+      <div class="h"><kbd>${i + 1}</kbd> ${esc(c.engine)} · from ${esc(c.source)} ${
+        Object.entries(c.scores).map(([k, v]) => `· ${esc(k)} ${(+v).toFixed(2)}`).join(" ")}</div>
+      <div>${codes(c.text)}</div>
+      ${c.problems.length ? `<div class="prob">${c.problems.map(esc).join(", ")}</div>` : ""}</div>`).join("");
+  $("#detail").innerHTML = `
+    <div class="meta">${esc(cur.asset)} · ${esc(cur.key)} · ${esc(cur.grp || "")}${cur.speaker ? " · " + esc(cur.speaker) : ""}${
+      cur.max_len ? " · max " + cur.max_len + " chars" : ""}</div>
+    <div class="src">${srcRows}</div>
+    ${cands || "<p class='meta'>No candidates yet.</p>"}
+    <textarea id="edit">${esc(cur.candidates[sel]?.text || "")}</textarea>
+    <div class="row">Sounds natural:
+      ${[1,2,3,4,5].map(n => `<button class="nat ${nat === n ? "on" : ""}" data-n="${n}">${n}</button>`).join("")}
+    </div>
+    <div class="row">
+      <button class="primary" id="save">Save <kbd>Ctrl+Enter</kbd></button>
+      <button id="flag">Flag for later <kbd>Ctrl+F</kbd></button>
+    </div>
+    <p class="help">Pick a candidate with <kbd>Alt+1</kbd>–<kbd>Alt+9</kbd> or a click, edit the text if needed, rate it, then save.
+      Highlighted codes must stay exactly as they are.</p>`;
+  document.querySelectorAll(".cand").forEach(el => el.onclick = () => pick(+el.dataset.i));
+  document.querySelectorAll(".nat").forEach(el => el.onclick = () => { nat = +el.dataset.n; render(); });
+  $("#save").onclick = save; $("#flag").onclick = () => submit("flag");
+}
+
+function pick(i) { if (i < cur.candidates.length) { sel = i; render(); } }
+
+function save() {
+  const text = $("#edit").value.trim(), orig = cur.candidates[sel]?.text || "";
+  const edited = text !== orig;
+  submit(edited ? "edit" : (sel === 0 ? "accept" : "pick"), text, edited);
+}
+
+async function submit(action, text = null, edited = null) {
+  await fetch("/api/review", { method: "POST", headers: {"Content-Type": "application/json"},
+    body: JSON.stringify({ id: cur.id, action, text, needed_edit: edited, naturalness: nat }) });
+  const i = queue.findIndex(r => r.id === cur.id);
+  await loadQueue(queue[i + 1]?.id);
+}
+
+document.addEventListener("keydown", e => {
+  if (!cur) return;
+  if (e.ctrlKey && e.key === "Enter") { e.preventDefault(); save(); }
+  else if (e.ctrlKey && e.key.toLowerCase() === "f") { e.preventDefault(); submit("flag"); }
+  else if (e.altKey && /^[1-9]$/.test(e.key)) { e.preventDefault(); pick(+e.key - 1); }
+});
+loadQueue();
+</script>
+</body>
+</html>

@@ -1,0 +1,30 @@
+name: Release check
+
+# Releases are built locally (the build needs the unpacked game text) and uploaded by hand. This checks the uploaded
+# zip with the same validator as `python -m sdvet.release`, which needs no game files.
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event.release.tag_name }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.13.10"
+      - name: Download the release assets
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'EestiKeel-*' --dir dist
+      - name: Check the checksum
+        working-directory: dist
+        run: sha256sum --check "EestiKeel-${TAG#v}.sha256"
+      - name: Validate the zip
+        run: uv run python -m sdvet.release validate "dist/EestiKeel-${TAG#v}.zip" --version "${TAG#v}"

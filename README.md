@@ -1,0 +1,272 @@
+# Stardew Valley in Estonian (Eesti keel)
+
+An Estonian (`et`) language pack for **Stardew Valley 1.6** on PC (Steam), built as a
+[Content Patcher](https://www.nexusmods.com/stardewvalley/mods/1915) content pack for
+[SMAPI](https://smapi.io/). Most of the text is machine-assisted translation that is being
+proofread in-game, worst lines first. Expect rough spots and please report them.
+
+> Status: work in progress, not released yet. UI, items, quests, dialogue, cutscenes, mail and
+> signs are translated; some text drawn into images is still English (see [Caveats](#caveats)).
+
+## Progress
+
+<!-- progress:start -->
+| Step | **Text** (15 809 lines) | **Images with text** (15) |
+|---|---|---|
+| 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
+| 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
+| 3. Second-opinion review: Grok 4.7 | `██░░░░░░░░` 18% | n/a |
+| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | Planned | n/a |
+| 5. Naturalness score: EstLLM-8B | Planned | n/a |
+| 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
+| 7. Proofread by a person | `░░░░░░░░░░` 2% | `░░░░░░░░░░` 0% |
+
+<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; all 316 lines proofread so far come from the owner's in-game testing, ahead of those steps. Images are listed in [notes/images.json](notes/images.json).</sub>
+<!-- progress:end -->
+
+## Installing
+
+### Requirements
+
+- Stardew Valley **1.6.15** or later (PC/Steam). Android and consoles can't load mods like this.
+- **SMAPI 4.x**: <https://smapi.io/>
+- **Content Patcher 2.9 or later**: <https://www.nexusmods.com/stardewvalley/mods/1915>
+
+Stardew only offers its 12 built-in languages, so an extra language always needs a mod loader.
+There is no way to play in Estonian from a plain, unmodded game.
+
+### Steps
+
+1. Install SMAPI with its installer. Then make Steam start the game through SMAPI: Steam Library →
+   right-click **Stardew Valley** → **Properties** → **General** → **Launch Options**, paste
+   (adjust the path if your library is elsewhere):
+   ```
+   "C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley\StardewModdingAPI.exe" %command%
+   ```
+   On Linux/macOS the SMAPI installer explains the equivalent.
+2. Unzip **Content Patcher** into the game's `Mods` folder.
+3. Download `EestiKeel-<version>.zip` from this repo's
+   [Releases page](https://github.com/dyyd/stardew-valley-estonian/releases) (pre-releases are
+   marked as such) and unzip it into `Mods`, so you have `Mods/[CP] Eesti keel/` containing
+   `manifest.json`, `content.json` and `LICENSE.md`. The `.sha256` file next to the zip lets you
+   check the download.
+4. Press **Play** in Steam. A black SMAPI console opens next to the game and should list
+   `Eesti keel` and `Content Patcher` among the loaded mods.
+5. On the title screen, open the language menu (the globe button) and pick **EESTI**.
+
+The game remembers the language you picked, so later launches start in Estonian straight away.
+The launch option is still needed: it is what makes Steam start the game through SMAPI, and
+without SMAPI no mods load, so EESTI disappears from the menu and the game falls back to a
+built-in language. (Starting `StardewModdingAPI.exe` directly works too; the launch option just
+lets you keep using Steam's Play button.)
+
+To uninstall, delete `Mods/[CP] Eesti keel/`. Saves are not changed by the mod; switching the
+language back to English is enough to play without it.
+
+### Instructions for an AI agent installing this mod
+
+Follow these steps exactly; stop and report instead of guessing if any check fails.
+
+1. Find the game folder: the directory containing `Stardew Valley.exe` (Windows) or
+   `StardewValley` (Linux/macOS). Default Windows path:
+   `C:\Program Files (x86)\Steam\steamapps\common\Stardew Valley`.
+2. Make sure no `Stardew Valley`, `StardewModdingAPI` or `StardewValley` process is running.
+   Do not close a running game without asking the user.
+3. Check SMAPI: `StardewModdingAPI.exe` (or `StardewModdingAPI` on Linux/macOS) exists in the game
+   folder. If not, tell the user to install SMAPI from <https://smapi.io/>; its installer is
+   interactive, so don't try to automate it.
+4. Check Content Patcher: a folder under `Mods/` whose `manifest.json` has
+   `"UniqueID": "Pathoschild.ContentPatcher"` and `Version` ≥ 2.9.0. If missing, tell the user to
+   download it (Nexus requires a login).
+5. Download the latest `EestiKeel-<version>.zip` from the
+   [Releases page](https://github.com/dyyd/stardew-valley-estonian/releases), check it against the
+   `.sha256` file next to it, and unzip it so its folder becomes `Mods/[CP] Eesti keel/`. If a folder with the same `UniqueID`
+   (`sdvet.EestiKeel`) already exists, replace that folder. Leave other mods alone, and change
+   nothing in the game folder outside `Mods/`.
+6. Make Steam launch SMAPI. Preferred: tell the user to paste this into Steam → Stardew Valley →
+   Properties → General → Launch Options, with `<game folder>` replaced by the path from step 1:
+   ```
+   "<game folder>\StardewModdingAPI.exe" %command%
+   ```
+   On Linux/macOS the value is `"<game folder>/StardewModdingAPI" %command%`.
+   If you must edit it yourself: it is stored in `Steam/userdata/<accountid>/config/localconfig.vdf`
+   as the key `LaunchOptions` inside the block `apps` → `413150` (Stardew Valley's app ID). VDF
+   strings escape `"` and `\`, so with the default path the line reads:
+   ```
+   "LaunchOptions"		"\"C:\\Program Files (x86)\\Steam\\steamapps\\common\\Stardew Valley\\StardewModdingAPI.exe\" %command%"
+   ```
+   Steam rewrites this file on exit, so edit it only while Steam is fully closed, back it up first,
+   and ask the user before shutting Steam down. If an `413150` block has no `LaunchOptions` key, add
+   it; if the user already has other launch options, keep them after `%command%`.
+7. Verify: after the user starts the game once, `SMAPI-latest.txt` in
+   `%AppData%\StardewValley\ErrorLogs\` (Windows) or `~/.config/StardewValley/ErrorLogs/`
+   (Linux/macOS) should contain `Eesti keel` in the loaded-mods list and no `ERROR` lines naming it.
+8. Tell the user to pick **EESTI** in the title screen's language menu. This is needed only once;
+   the game remembers the choice.
+
+## Caveats
+
+### Not translated (yet)
+
+- **Text drawn into pictures**: the community board heading ("Help Wanted"), calendar weekday
+  headings, the day-1 tutorial hints that slide in from the left, the journal's "NEW!" label,
+  season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
+  and signs painted into map tiles (Pierre's "High quality seeds", the sewer plate, the "dog" fence).
+  The title-screen buttons, the language button, the intro road sign and the cutscene skip button
+  are already Estonian.
+- **Credits** (a list-type asset the build can't patch yet) and the **Desert Festival** event file.
+- **Names stay English by design**: characters (Linus, Pierre), places (Pelican Town, Calico Desert)
+  and stores. Titles are translated: Wizard → **Võlur**, Dwarf → **Kääbus**. Festival names are
+  translated (Munapüha, Lilletants, Talvetähe pidu, …).
+
+### Deliberately "incorrect" Estonian
+
+- **No š or ž.** The game's fonts can't draw them (they show as a box), so:
+  - words with no Estonian substitute use the **sh/zh** spelling: *Artishokk* (artišokk),
+    *Baklazhaan* (baklažaan), *Anshoovis* (anšoovis);
+  - other words are rephrased: Hot Pepper → *Terav pipar*, chocolate → *kakao-*, shorts →
+    *Lühkarid*, cutlass → *Piraadimõõk*, jungle → *Vihmamets*, "režiim" → *viis/kasutus*,
+    Marnie's Ranch → *Marnie karjatalu*.
+- **Plain punctuation only.** The fonts lack Estonian „low-high“ quotes, the en dash and the ellipsis
+  character, so the pack uses `"`, `-` and `...` (shop hours read `12:00-24:00`).
+- **Runtime names can't be inflected.** The game pastes names and items into sentences (your name,
+  your farm, a random item), and Estonian would normally add a case ending. Those sentences are
+  rephrased so the pasted word stays in its base form ("Mesi (X)", "sina ja X", "X talus"), which
+  can read a little stiff. The English "a/an" slots insert nothing.
+- **Title-screen buttons** are built from letters cut out of the official translations' artwork.
+  "Co-op" is **KOOS** because "Ühismäng" doesn't fit and the artwork has no H/M/G; the "Developed
+  by" splash uses an upside-down *n* as the *u* in **Arendanud**.
+- **Formats**: 24-hour clock (`06:00`), dates like `E 1.` (weekday letter + day), thousands
+  separated by a space (`1 234 567`).
+- **Register**: villagers speak to you informally (*sina*). A few lines use formal or plural *teie*
+  on purpose (a business letter, someone addressing a couple or a crowd).
+
+## How this repo is developed
+
+### Pipeline
+
+1. **Extract**: the game's text (unpacked from `Content/` with StardewXnbHack) goes into a local
+   SQLite database, one row per string or per field of a `/`-separated record or cutscene line.
+2. **Mask**: game codes (`@`, `%noun`, `{0}`, `$h`, `#$b#`, `^`, `[LocalizedText …]`, …) become
+   `<x id="N"/>` placeholders so translators can't break them; each placeholder is marked as a
+   runtime *insert* (no case endings allowed next to it) or a *structural* code.
+3. **Translate** with several engines, using English, German, Russian (and French) as parallel
+   sources:
+   - **TartuNLP** (self-hosted Neurotõlge, `eng/ger/rus → est`) for first drafts,
+   - **Claude** (Opus 5.5) as the main translator: batches of 30-40 rows with all sources, the
+     machine drafts, glossary terms, placeholder meanings and neighbouring lines,
+   - **TranslateGemma 12B** (local, llama.cpp) as an extra vote,
+   - **Grok 4.7** as an independent second-opinion reviewer.
+4. **Check**: every line must keep each placeholder exactly once, keep field separators, contain no
+   case ending glued to a runtime slot, and use only characters the fonts can draw (`font_audit`).
+5. **Consistency**: one Estonian form per term (`glossary_decisions.json`), checked across all rows.
+6. **Review**: lines are queued worst-first (low agreement between engines, reviewer flags, high
+   visibility). The owner's in-game corrections are stored as reviewed text and are never
+   overwritten by later machine passes.
+7. **Build**: a Content Patcher pack is generated from the database: `Data/AdditionalLanguages`
+   registers `et`, every patch uses `"When": {"Language": "et"}`, records are rebuilt field by field
+   so non-text fields stay byte-identical, and a few images (language button, title buttons, intro
+   sign) are generated from vanilla artwork.
+
+### Ground rules
+
+- **Never commit game content**: no unpacked assets, no string database, no translation batches
+  (they contain the English source). `.gitignore` enforces the usual paths; check before pushing.
+- Style: simple, child-friendly spoken Estonian; translate the meaning, not the words; informal
+  *sina*; no š/ž; UI labels must fit their boxes. See `prompts/style-et.md`.
+- Tests: `uv run pytest`. Building needs a local copy of the game's unpacked text.
+
+### Usage
+
+Run from the repo root; the database and batches live outside the repo (`~/sdvet/work`).
+
+```
+uv run pytest                                                    # tests (no game files needed)
+uv run python -m sdvet.extract content ~/sdvet/work/strings.db   # unpacked text -> database
+uv run python tools/make_textures.py --content <unpacked PNGs>   # images (generated, not committed)
+uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
+uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table
+```
+
+Each script's docstring lists its options; `data/glossary_decisions.json` is a snapshot of the
+settled term decisions. The correction scripts (`tools/apply_*.py`, `fix_import_batches.py`,
+`import_grok_review.py`) hold only logic: the corrections themselves quote translated game lines, so
+they are JSON files in `~/sdvet/work/corrections/` (one per script, read via `--data`; format in
+`src/sdvet/corrections.py`).
+
+### Releasing
+
+Building the pack needs the unpacked game text, which never goes into the repo, so GitHub's runners
+can't build it. Releases are built locally and uploaded as GitHub Release assets:
+
+1. Commit and push, so the release tag points at the code that built it.
+2. Build, from the repo root (`tools/release.py` is the same command):
+   ```
+   uv run python -m sdvet.release build 0.1.0-alpha.1
+   ```
+   It builds the pack fresh from `~/sdvet/work/strings.db` (or `--reuse <pack dir>`, refused if
+   that build is older than the DB), writes the release manifest (Name "Eesti keel", the version,
+   Content Patcher ≥ 2.9.0, `UpdateKeys` only if given with `--update-key`), adds
+   `LICENSE-TRANSLATION.md` as `LICENSE.md`, zips `[CP] Eesti keel/` and validates the zip. Output in
+   `dist/` (gitignored): `EestiKeel-<version>.zip`, `EestiKeel-<version>.sha256` and
+   `release-notes-<version>.md` (progress table, install link, requirements, licence, caveats).
+3. Publish: `gh release create v<version> dist/EestiKeel-<version>.zip
+   dist/EestiKeel-<version>.sha256 --notes-file dist/release-notes-<version>.md`, with
+   `--prerelease` for versions like `0.1.0-alpha.1`.
+4. `.github/workflows/release-check.yml` then downloads the uploaded zip, checks the checksum and
+   runs the same validator (`python -m sdvet.release validate <zip> --version <version>`, no game
+   files needed), which catches a broken upload. `ci.yml` runs the tests on every push and pull
+   request; tests that need game files skip themselves.
+
+### Models used
+
+| Task | Model | How it was used |
+|---|---|---|
+| First drafts | [TartuNLP](https://github.com/TartuNLP/translation-worker) Neurotõlge, model [synest-fully-modular](https://huggingface.co/tartuNLP/synest-fully-modular), self-hosted | English, German and Russian lines each translated to Estonian (three drafts per line); so far run on the UI and item names only (progress step 1) |
+| Main translation | **Claude Opus 5.5** (Anthropic) | Picked over Sonnet 5.5 in an 80-line pilot. Translates every line in context (all source languages, the drafts, glossary, speaker, neighbouring lines) and writes the text that ships |
+| Extra vote | [TranslateGemma 12B](https://huggingface.co/google/translategemma-12b-it) (Google), Q5_K_M via llama.cpp | One draft each from English, German and Russian, like TartuNLP on the UI and item names only so far; used to measure agreement and suggest item names, never shipped directly |
+| Second-opinion review | **Grok 4.7** (xAI) | Reads Claude's output against the sources and flags wrong meanings, wrong terms and odd phrasing; flags go into the review queue |
+| Meaning check (planned, step 4) | [CometKiwi](https://huggingface.co/Unbabel/wmt22-cometkiwi-da), TartuNLP `est→eng` back-translation | Planned signals for catching reversed or dropped meaning, to order the review queue before proofreading; not run yet |
+| Naturalness score (planned, step 5) | [Llama-3.1-EstLLM-8B](https://huggingface.co/tartuNLP/Llama-3.1-EstLLM-8B-Instruct-1125) (TartuNLP/TalTech) | Planned "does this sound Estonian" score for ordering the review queue; tested, but needs a better prompt before it runs |
+| Proofreading | The owner, a native speaker | In-game corrections; these override every machine output |
+
+The pipeline code, build scripts and image generation were written with Claude Code (Claude
+Opus 5.5). No model is shipped with the pack; they only produce text.
+
+See [PLAN.md](PLAN.md) for the full plan and status, and [notes/](notes/) for research and open
+to-dos.
+
+## Related projects
+
+Other fan translations that add a language Stardew doesn't ship. All of them use the same
+mechanism as this pack: a Content Patcher entry in `Data/AdditionalLanguages` plus patches that
+apply only for that language. They differ mainly in fonts and images:
+
+- [Modding:Custom languages](https://stardewvalleywiki.com/Modding:Custom_languages) (official wiki
+  how-to for the mechanism)
+- [Vietnamese Translation 1.6](https://www.nexusmods.com/stardewvalley/mods/30379)
+- [Arabic Translation and Support](https://www.nexusmods.com/stardewvalley/mods/54833), which also
+  translates signs and graphics and handles right-to-left text
+- [Bielarusizatar (Belarusian)](https://www.curseforge.com/stardewvalley/mods/bielarusizatar-stardew-valley-belarusian)
+- [Stardew Valley - THAI](https://www.nexusmods.com/stardewvalley/mods/7052), which needs a separate
+  font adjuster for Thai vowel marks
+- [British English Localisation](https://www.nexusmods.com/stardewvalley/mods/20356), the same
+  mechanism used for a variant of an existing language
+- [Font Smasher](https://www.nexusmods.com/stardewvalley/mods/38900), a font framework that other
+  mods use to replace or extend the game's fonts
+
+## Reporting problems
+
+Open an issue and describe what you saw and where (which menu, character, place or event).
+Include the text as it appeared, in Estonian or still in English, and what you'd expect instead
+if you have a suggestion. Screenshots help most, especially for untranslated text or pictures.
+
+## Credits and licence
+
+- **Code** (pipeline, tools, tests, build scripts, docs): [MIT](LICENSE).
+- **Translation** (the Estonian text and images in the pack, and the translation data here): all
+  rights reserved; you may use the pack to play and share links and screenshots, but re-uploading,
+  modified versions and reuse in other mods need permission. See
+  [LICENSE-TRANSLATION.md](LICENSE-TRANSLATION.md); ask by opening an issue.
+- Stardew Valley and its content are © ConcernedApe. This project contains no game files, grants
+  no rights to the game's content, and is an unofficial fan translation.
