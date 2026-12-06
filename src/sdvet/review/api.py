@@ -24,7 +24,7 @@ REVIEWER = "owner-review"
 # Reviewers whose accept/pick/edit is a person's proofreading (owner in-game notes, this tool; NULL = old tool).
 PEOPLE = ("owner-feedback", REVIEWER)
 # Score signals shown when present (PLAN.md, issue #3), besides the older "confidence".
-SIGNALS = ("cometkiwi", "backtrans_chrf", "slor", "judge", "confidence")
+SIGNALS = ("cometkiwi", "backtrans_chrf", "slor", "judge", "agreement", "confidence")
 GROK = "grok-review"
 # Characters the game fonts are known to lack (font audit), used when the unpacked fonts are not available.
 FALLBACK_SHOWN = "šžŠŽ–—„“”’…"
@@ -61,9 +61,22 @@ def load_font_chars(content: Path | None) -> tuple[dict[str, set[str]] | None, s
 # --- placeholder chips -----------------------------------------------------------------------------------------
 
 _PH = re.compile(r'<x id="(\d+)"/>')
-_PERCENT = {"farm": "farm", "pet": "pet", "spouse": "spouse", "kid1": "child 1", "kid2": "child 2", "noun": "noun",
-            "adj": "adjective", "place": "place", "name": "name", "favorite": "favourite thing", "band": "band",
-            "book": "book", "year": "year", "season": "season", "time": "time", "firstnameletter": "first letter"}
+# %-codes found in the real English lines (dialogue, events, mail); the game pastes these in at runtime.
+_PERCENT = {"farm": "farm name", "pet": "pet name", "spouse": "spouse name", "kid1": "child 1", "kid2": "child 2",
+            "noun": "random noun", "adj": "random adjective", "place": "random place", "name": "random name",
+            "favorite": "favourite thing", "band": "band name", "book": "book title", "year": "year",
+            "season": "season", "time": "time of day", "firstnameletter": "first letter",
+            "secretsanta": "secret friend", "noturn": "doesn't turn", "fork": "branch point"}
+# Bracket codes whose first word alone is not a readable name (credits, 1.6 signs).
+_BRACKET = {"image": "credits image", "link": "credits link", "textcolor": "text colour", "letterbg": "letter background",
+            "farmerstat": "farmer stat"}
+_DIALOGUE_CMD = {"$q": "question", "$query": "question", "$r": "answer", "$c": "random chance", "$d": "if world state",
+                 "$p": "if earlier answer", "$action": "action"}
+
+
+def _words(name: str) -> str:
+    """``FishType`` -> "fish type"."""
+    return re.sub(r"(?<=[a-z])(?=[A-Z])", " ", name).lower()
 
 
 def label(code: str) -> str:
@@ -72,21 +85,24 @@ def label(code: str) -> str:
         return "player name"
     if code.startswith("%item"):
         return "attached item"
+    if code.startswith("%revealtaste"):
+        return "reveals gift taste"
     if m := re.fullmatch(r"%([a-z][a-z0-9]*)", code):
         return _PERCENT.get(m.group(1), m.group(1))
     if m := re.fullmatch(r"\{(\d+)\}", code):
         return f"value {int(m.group(1)) + 1}"
     if m := re.fullmatch(r"\{([A-Za-z][^{}:]*)(?::[^{}]*)?\}", code):
-        return m.group(1).lower()
+        return _words(m.group(1))
     if re.fullmatch(r"\[\d+(?: \d+)*\]", code):
         return "gift item"
     if m := re.fullmatch(r"\[([A-Za-z]+)[^\]]*\]", code):
         word = m.group(1)
-        return "item" if word.lower().startswith("item") else re.sub(r"(?<=[a-z])(?=[A-Z])", " ", word).lower()
-    return {"#$b#": "new box", "#$e#": "end", "^": "split", "#": "#", "|": "or", "\n": "line break", "[#]": "title",
-            "${": "gender switch", "}$": "end switch", "<": "heart", "=": "star", "~": "wave"}.get(
-        code, "question" if code.startswith(("$q", "$query")) else "answer" if code.startswith("$r") else
-        "portrait" if re.fullmatch(r"\$(?:[a-z]|\d+)", code) else code)
+        return "item" if word.lower().startswith("item") else _BRACKET.get(word.lower(), _words(word))
+    if m := re.fullmatch(r"(\$[a-z]+) .*", code):
+        return _DIALOGUE_CMD.get(m.group(1), m.group(1))
+    return {"#$b#": "new box", "#$e#": "end", "^": "split", "#": "segment break", "|": "or", "\n": "line break",
+            "[#]": "title", "${": "gender switch", "}$": "end switch", "<": "heart", "=": "star", "~": "wave"}.get(
+        code, "portrait" if re.fullmatch(r"\$(?:[a-z]|\d+)", code) else code)
 
 
 def chips(text: str | None) -> list:
@@ -134,6 +150,10 @@ class Review:
             if code is None:  # "unknown": described below by comparing the codes
                 continue
             name = f"{label(code)} ({code!r})"
+            if kind == "missing" and code == "@" and (glued := re.search(r"@[A-Za-z]+", text)):
+                # "@ile" is not the code any more (mask leaves "@word" alone), so it reads as missing
+                errors.append(f"case ending glued to {name}: {glued.group(0)!r}")
+                continue
             errors.append({"missing": f"{name} is missing", "duplicated": f"{name} appears more than once",
                            "inflected": f"case ending glued to {name}"}.get(kind, p))
         if any(p.startswith("unknown:") for p in problems):

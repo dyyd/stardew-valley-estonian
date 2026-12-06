@@ -243,7 +243,8 @@ def test_save_actions_store_owner_reviews(srv):
 @pytest.mark.parametrize("text,error", [
     ("Tere, @. Ilus.", "portrait"),            # $h dropped
     ("Tere, @. @. Ilus päev.$h", "more often than in English"),
-    ("Tere, @ile. Ilus päev.$h", "player name ('@') is missing"),  # "@ile" is not the code any more
+    ("Tere, @ile. Ilus päev.$h", "case ending glued to player name ('@')"),  # "@ile" is not the code any more
+    ("Tere. Ilus päev.$h", "player name ('@') is missing"),
     ("Tere, @. Ilus šokolaad.$h", "font cannot draw"),
     ("Tere, @. Ilus päev…$h", "font cannot draw"),
     ("Tere, @. Ilus päev.$h", "font cannot draw"),
@@ -261,7 +262,7 @@ def test_save_rejects_a_glued_case_ending(srv):
     s, body = post({"id": ids[("Strings/UI", "Coins")], "action": "edit", "text": "{0}st münti"})
     assert s == 422 and body["errors"] == ["case ending glued to value 1 ('{0}')"]
     s, body = post({"id": ids[("Strings/UI", "Coins")], "action": "edit", "text": "{0} münti %farm"})
-    assert body["errors"] == ["farm ('%farm') is not in the English line"]
+    assert body["errors"] == ["farm name ('%farm') is not in the English line"]
 
 
 def test_save_dry_check_and_bad_requests(srv):
@@ -286,9 +287,18 @@ def test_save_dry_check_and_bad_requests(srv):
 def test_chips_and_labels():
     assert chips("Dear @,^see %farm.") == ["Dear ", {"code": "@", "label": "player name", "kind": "insert"}, ",",
                                            {"code": "^", "label": "split", "kind": "structural"}, "see ",
-                                           {"code": "%farm", "label": "farm", "kind": "insert"}, "."]
+                                           {"code": "%farm", "label": "farm name", "kind": "insert"}, "."]
     assert label("{0}") == "value 1" and label("[ItemName (O)1]") == "item" and label("#$b#") == "new box"
     assert label("$h") == "portrait" and label("{Crop:Text}") == "crop"
+    # every code kind in the real lines gets a readable label, never the raw code
+    assert {c: label(c) for c in ("#", "$c .5", "$d bus", "$p 12", "$q -1 null", "$query X any", "$r -1 0 yes",
+                                  "%noun", "%adj", "%noturn", "%fork", "%revealtaste:Zed:12", "%secretsanta",
+                                  "{FishType:Text}", "[textcolor black]", "[letterbg Some\\Path 0]")} == {
+        "#": "segment break", "$c .5": "random chance", "$d bus": "if world state", "$p 12": "if earlier answer",
+        "$q -1 null": "question", "$query X any": "question", "$r -1 0 yes": "answer", "%noun": "random noun",
+        "%adj": "random adjective", "%noturn": "doesn't turn", "%fork": "branch point",
+        "%revealtaste:Zed:12": "reveals gift taste", "%secretsanta": "secret friend", "{FishType:Text}": "fish type",
+        "[textcolor black]": "text colour", "[letterbg Some\\Path 0]": "letter background"}
     assert chips(None) == []
 
 
