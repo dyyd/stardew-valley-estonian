@@ -16,12 +16,12 @@ proofread in-game, worst lines first. Expect rough spots and please report them.
 | 1. Machine drafts: TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
 | 2. Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
 | 3. Second-opinion review: Grok 4.7 | `██░░░░░░░░` 18% | n/a |
-| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | Planned | n/a |
-| 5. Naturalness score: EstLLM-8B | Planned | n/a |
+| 4. Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
+| 5. Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
 | 6. Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
 | 7. Proofread by a person | `░░░░░░░░░░` 2% | `░░░░░░░░░░` 0% |
 
-<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Steps 4 and 5 were planned to run before proofreading, to put the weakest lines first; all 316 lines proofread so far come from the owner's in-game testing, ahead of those steps. Images are listed in [notes/images.json](notes/images.json).</sub>
+<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
 
 ## Installing
