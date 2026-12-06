@@ -18,7 +18,8 @@ Rows are reassembled per asset key against the ORIGINAL English asset in CONTENT
 
 - plain keys replace a string value (never an object/list value);
 - ``#f<i>`` keys replace field i of a ``/`` (or ``^``) separated record, every other field kept byte-identical;
-- ``#q<N>`` keys replace the N-th quoted dialogue segment of an event script, the rest kept byte-identical.
+- ``#q<N>`` keys replace the N-th quoted dialogue segment of an event script, the rest kept byte-identical (also for
+  the event scripts stored in string assets, ``extract.is_embedded_script``, whose old whole-value rows are skipped).
 
 Records (``#f`` rows: hats, Quests, Monsters, NPCGiftTastes, TV/CookingChannel, Bundles, Boots, Achievements, ...)
 are shipped as Content Patcher ``Fields`` edits that set only the translated field indexes, so the pack doesn't ship
@@ -60,7 +61,8 @@ from sdvet import paths
 from sdvet.db import Store
 from sdvet.textmode import (FALLBACK, FALLBACK_FORBIDDEN, FULL, allowed_chars, fallback,  # noqa: F401 (re-exported)
                             normalise)
-from sdvet.extract import RECORD_SEP, TEXT_COMMANDS, _new_stats, asset_rows, group_of, script_segments
+from sdvet.extract import (RECORD_SEP, TEXT_COMMANDS, _new_stats, asset_rows, group_of, is_embedded_script,
+                           script_segments)
 
 ENGINE = "claude-opus-5-5"
 OK_PROBLEMS = {"untranslated"}
@@ -277,6 +279,10 @@ def assemble(asset: str, original: dict, rows: list[tuple[str, str]], skipped: C
             skipped["original value is not a string"] += 1
             continue
         if kind is None:
+            if is_embedded_script(original[k]):
+                # a whole-script row from before such scripts were split into #q rows: never ship the whole script
+                skipped["whole event script row (split into #q rows)"] += 1
+                continue
             plain[k] = text
         elif kind == "f":
             fields[k][n] = text
@@ -912,8 +918,9 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
                     errors += [f"{asset}/{k}: {e}" for e in list_entry_problems(asset, original[k], v)]
                 if isinstance(v, str) and "<x id=" in v:
                     errors.append(f"{asset}/{k}: leftover placeholder")
-                elif (asset.startswith(("Data/Events/", "Data/Festivals/")) and isinstance(original.get(k), str)
-                      and isinstance(v, str) and script_shape(v) != script_shape(original[k])):
+                elif (isinstance(original.get(k), str) and isinstance(v, str)
+                      and (asset.startswith(("Data/Events/", "Data/Festivals/")) or is_embedded_script(original[k]))
+                      and script_shape(v) != script_shape(original[k])):
                     errors.append(f"{asset}/{k}: event script structure changed")
             if counted:
                 counts[asset] = counts.get(asset, 0) + len(patch.get("Entries") or {})

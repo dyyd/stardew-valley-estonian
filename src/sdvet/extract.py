@@ -7,7 +7,9 @@ One row per translatable unit:
   path joined with ``/`` (a literal ``/`` in a key is escaped as ``\\/``);
 - event and festival scripts: every text argument of a dialogue command
   (``speak "..."``, ``message "..."``, ``quickQuestion #...`` ...), key
-  ``<scriptkey>#q<N>``; other languages are aligned by segment index;
+  ``<scriptkey>#q<N>``; other languages are aligned by segment index. The same goes for the few event scripts
+  stored as one value of a string asset (``is_embedded_script``: Skull Cavern, Ginger Island, forest pylon), key
+  ``<keypath>#q<N>``;
 - ``/``-separated record assets (Data/Monsters, hats, Quests ...): only the
   fields German usually translates, key ``<recordkey>#f<index>``
   (Data/Achievements is the same but ``^``-separated).
@@ -166,10 +168,23 @@ def _lang_flat(langs: dict) -> dict[str, dict[str, str]]:
     return {lang: dict(flatten(d)) for lang, d in langs.items()}
 
 
-def _plain_rows(asset, en, langs, grp, speaker):
+# An event script stored as one value of a string asset (Strings/Locations, Data/ExtraDialogue, Strings/1_6_Strings):
+# a whole script ("<music>/<x> <y>/farmer <x> <y> <dir>...") or a script tail the game appends ("pause <ms>/...").
+_SCRIPT_HEAD = re.compile(r"^[\w-]+/-?\d+ -?\d+/farmer -?\d+ -?\d+ \d|^pause \d+/")
+
+
+def is_embedded_script(text: str) -> bool:
+    """A string-asset value that is an event script with dialogue: extracted and rebuilt per ``#q`` segment."""
+    return bool(_SCRIPT_HEAD.match(text)) and bool(script_segments(text))
+
+
+def _plain_rows(asset, en, langs, grp, speaker, stats):
     flat = _lang_flat(langs)
     for key, text in flatten(en):
-        if has_letter(text):
+        if is_embedded_script(text):
+            others = {lang: f.get(key) for lang, f in flat.items()}
+            yield from _script_rows(asset, key, text, others, grp, stats)
+        elif has_letter(text):
             sources = {lang: f[key] for lang, f in flat.items() if isinstance(f.get(key), str)}
             yield dict(asset=asset, key=key, en=text, sources=sources, speaker=speaker, grp=grp)
 
@@ -267,7 +282,7 @@ def asset_rows(root: Path, asset: str, stats: dict):
     elif asset.startswith("Data/") and _is_record_asset(asset, en):
         yield from _record_rows(asset, en, langs, grp)
     else:
-        yield from _plain_rows(asset, en, langs, grp, asset_speaker(asset))
+        yield from _plain_rows(asset, en, langs, grp, asset_speaker(asset), stats[grp])
 
 
 def english_assets(root: Path) -> list[str]:

@@ -140,6 +140,42 @@ def test_validate_flags_event_scripts_whose_structure_changed(tmp_path):
     assert errors == ["Data/Events/Town/b: event script structure changed"]
 
 
+EMBEDDED = 'tune/-1000 -1000/farmer 5 7 2 Bob 4 4 0/skippable/speak Bob "Hi there, @."/pause 400/message "A sign."/end'
+
+
+def test_embedded_script_rows_patch_only_their_segments_and_whole_rows_are_skipped(tmp_path):
+    content = tmp_path / "content"
+    write(content, "Strings/Locations", {"Isle_Event": EMBEDDED, "Sign": "Closed"})
+    store = Store(tmp_path / "s.db")
+    store.upsert_string("Strings/Locations", "Isle_Event", EMBEDDED, {})  # an old whole-script row ...
+    store.replace_candidate(store.row_id("Strings/Locations", "Isle_Event"), "claude-opus-5-5", "eng",
+                            "skript on katki", [])  # ... with a whole-value translation that must never ship
+    extract(content, store)
+    store.replace_candidate(store.row_id("Strings/Locations", "Isle_Event#q0"), "claude-opus-5-5", "eng",
+                            'Tere, @. Ütle "juust".', [])
+    edits, skipped, _ = collect(store, content, {"maps"}, full_mode=False)
+    want = EMBEDDED.replace("Hi there, @.", "Tere, @. Ütle 'juust'.")
+    assert edits == {"Strings/Locations": {"common": {"Entries": {"Isle_Event": want}}}}
+    assert skipped["whole event script row (split into #q rows)"] == 1
+    assets, images = fake_assets(tmp_path)
+    out = tmp_path / "pack"
+    write_pack(out, edits, assets)
+    assert validate(out, content, images) == ([], {"Strings/Locations": 1})
+
+
+def test_validate_flags_embedded_scripts_whose_structure_changed(tmp_path):
+    content, out = tmp_path / "content", tmp_path / "pack"
+    write(content, "Strings/Locations", {"Isle_Event": EMBEDDED})
+    (out / "assets" / "data").mkdir(parents=True)
+    (out / "content.json").write_text(json.dumps({"Format": "2.9.0", "Changes": [
+        {"Action": "Include", "FromFile": "assets/data/x.json"}]}), encoding="utf-8")
+    (out / "assets" / "data" / "x.json").write_text(json.dumps({"Changes": [
+        {"Action": "EditData", "Target": "Strings/Locations", "When": {"Language": "et"},
+         "Entries": {"Isle_Event": EMBEDDED.replace('"A sign."', '"Silt."/pause 5')}}]}), encoding="utf-8")
+    errors, _ = validate(out, content)
+    assert errors == ["Strings/Locations/Isle_Event: event script structure changed"]
+
+
 # --- choosing text and the pack ------------------------------------------------------
 
 def test_credits_header_keeps_tag_glued():

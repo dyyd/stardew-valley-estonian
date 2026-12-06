@@ -129,7 +129,6 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
   Pierre's "High quality seeds" poster (a Billboard calendar picture), and signs painted into map tiles
   (the sewer plate, the "dog" fence).
-- The **Desert Festival** event file.
 - **Personal names stay English**: characters (Linus, Pierre) and the brands Joja and Qi. They take
   ordinary Estonian endings (Pierre'i). Places, businesses, festivals and titles are translated
   (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" stays English. See
