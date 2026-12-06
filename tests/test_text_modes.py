@@ -107,16 +107,23 @@ def test_record_as_whole_entry_is_split_by_mode_too():
 # --- building -----------------------------------------------------------------------------------------------------
 
 def glyph_bundle(root: Path) -> Path:
-    """An invented glyph bundle shaped like tools/make_glyphs.py's output."""
+    """An invented glyph bundle shaped like tools/make_glyphs.py's output (#21): our own textures loaded as
+    ``{{ModId}}/Glyphs/<name>``, Font Smasher's glyph data edited through ``TargetField: ["Glyphs"]``; plus an
+    EditImage with its own When, which the interface allows too."""
     g = root / "glyphs"
-    png(g / "font_bold.png", 256, 512)
+    png(g / "font_bold.png", 64, 16)
     png(g / "sprite" / "SpriteFont1.png", 32, 32)
     (g / "notes.txt").parent.mkdir(parents=True, exist_ok=True)
     (g / "notes.txt").write_text("not shipped", encoding="utf-8")
     (g / "glyphs.json").write_text(json.dumps([
-        {"Action": "Load", "Target": "LooseSprites/font_bold", "FromFile": "font_bold.png"},
-        {"Action": "EditData", "Target": "ichortower.FontSmasher/SpriteFont1",
-         "Entries": {"š": {"Texture": "x", "Glyph": [0, 0, 6, 12]}}},
+        {"LogName": "Estonian glyphs: BoldFont texture", "Action": "Load", "Target": "{{ModId}}/Glyphs/BoldFont",
+         "FromFile": "font_bold.png"},
+        {"Action": "EditData", "Target": "ichortower.FontSmasher/BoldFont", "TargetField": ["Glyphs"],
+         "Entries": {"š": {"Dialogue": {"Texture": "{{ModId}}/Glyphs/BoldFont", "SpriteIndex": 0},
+                           "Junimo": {"SpriteIndex": 307}}}},
+        {"Action": "EditData", "Target": "ichortower.FontSmasher/SpriteFont1", "TargetField": ["Glyphs"],
+         "Entries": {"š": {"Texture": "{{ModId}}/Glyphs/SpriteFont1", "ScaleMetrics": 100,
+                           "SourceRect": {"X": 0, "Y": 0, "Width": 6, "Height": 12}}}},
         {"Action": "EditImage", "Target": "ichortower.FontSmasher/SpriteFont1", "FromFile": "sprite/SpriteFont1.png",
          "When": {"HasFlag": "x"}},
     ]), encoding="utf-8")
@@ -173,9 +180,11 @@ def test_pack_with_glyph_bundle_ships_both_modes_and_the_glyphs(tmp_path, capsys
     # glyphs: referenced files copied under assets/glyphs/, paths rewritten, every patch gated on Font Smasher
     glyph = [c for c in changes if build.is_glyph_patch(c)]
     assert [(g["Action"], g.get("FromFile")) for g in glyph] == [
-        ("Load", "assets/glyphs/font_bold.png"), ("EditData", None),
+        ("Load", "assets/glyphs/font_bold.png"), ("EditData", None), ("EditData", None),
         ("EditImage", "assets/glyphs/sprite/SpriteFont1.png")]
-    assert glyph[2]["When"] == {"HasFlag": "x", **HAS_FS}
+    assert glyph[0]["Target"] == "{{ModId}}/Glyphs/BoldFont" and glyph[1]["TargetField"] == ["Glyphs"]
+    assert glyph[1]["Entries"]["š"]["Dialogue"]["Texture"] == "{{ModId}}/Glyphs/BoldFont"  # tokens left to CP
+    assert glyph[3]["When"] == {"HasFlag": "x", **HAS_FS}
     assert (out / "assets/glyphs/font_bold.png").exists() and (out / "assets/glyphs/sprite/SpriteFont1.png").exists()
     assert not (out / "assets/glyphs/notes.txt").exists() and not (out / "assets/glyphs/glyphs.json").exists()
     m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
@@ -299,7 +308,7 @@ def test_validator_checks_glyph_files_and_needs_glyphs_for_full_text(tmp_path):
     out, content, images = built(tmp_path)
     (out / "assets/glyphs/font_bold.png").unlink()
     errors, _ = validate(out, content, images)
-    assert any("glyph patch Load LooseSprites/font_bold: missing assets/glyphs/font_bold.png" in e for e in errors)
+    assert any("glyph patch Load {{ModId}}/Glyphs/BoldFont: missing assets/glyphs/font_bold.png" in e for e in errors)
     cj = json.loads((out / "content.json").read_text(encoding="utf-8"))
     cj["Changes"] = [c for c in cj["Changes"] if not build.is_glyph_patch(c)]
     (out / "content.json").write_text(json.dumps(cj), encoding="utf-8")

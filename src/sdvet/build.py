@@ -26,8 +26,9 @@ The pack registers the ``et`` custom language (Data/AdditionalLanguages) and edi
 ``"When": {"Language": "et"}``; one included data file per asset under ``assets/data/``.
 
 Glyphs: ``pack_assets/glyphs/`` (``--glyphs``; made by ``tools/make_glyphs.py``, never committed) holds PNGs plus
-``glyphs.json``, a list of Content Patcher patches (Load / EditData for ``LooseSprites/font_bold`` and
-``ichortower.FontSmasher/SpriteFont1|SmallFont|TinyFont``) with ``FromFile`` paths relative to the bundle. The build
+``glyphs.json``, a list of Content Patcher patches: a ``Load`` of each glyph texture as ``{{ModId}}/Glyphs/<name>``
+and ``EditData`` with ``TargetField: ["Glyphs"]`` on ``ichortower.FontSmasher/BoldFont|SpriteFont1|SmallFont|
+TinyFont`` (vanilla ``LooseSprites/font_bold`` is never replaced), with ``FromFile`` paths relative to the bundle. The build
 copies the referenced files to ``assets/glyphs/``, rewrites ``FromFile`` and gates every glyph patch on Language et
 plus ``HasMod`` Font Smasher. Without the bundle the build warns and ships the fallback text only (no ``HasMod``
 patches), unless ``--require-glyphs`` makes that an error.
