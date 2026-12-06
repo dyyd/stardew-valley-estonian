@@ -34,3 +34,10 @@ nuss nussima nussib
 
 # Accepted shipped words: "!word" means the owner has seen how the word can be misread and keeps it.
 # Its findings are then counted as explained by the consistency check.
+# Owner decision A (issue #45): titles, item names and labels were reworded (Köögimeister, Retseptiraamat); in
+# ordinary dialogue, mail and TV lines the context makes kok- clear, so these stay.
+!kokk !kokad !koka !kokanud !kokamaailm !kokandussaated !kokanõuanded !kokandusvõistlusel !kokaraamatust
+# Names: Koko-no-no (the drink) and PS Vita (credits).
+!koko !vita
+# Level-up info line, drawn in the small font where u and a are not look-alikes.
+!kukub

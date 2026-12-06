@@ -1731,7 +1731,7 @@
     "rejected": [
       "Koka"
     ],
-    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Kokk stays for a cook elsewhere (Chef: = Kokk:, Chef Hat = Kokamüts)."
+    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Owner decision A extends this to every title, item name and label: see Chef, Chef Hat, Chef Coat, Cookbook."
   },
   {
     "en": "Home Cook's",
@@ -1739,6 +1739,38 @@
     "rejected": [
       "Kodukoka"
     ],
-    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Kokk stays for a cook elsewhere (Chef: = Kokk:, Chef Hat = Kokamüts)."
+    "reason": "Owner decision 2026-12-06 (issue #45): in the SpriteText bundle font a and o look nearly alike, so 'Koka pakk' read as 'kaka pakk'. Chef's bundle = Köögimeistri (Köögimeistri pakk), Home Cook's bundle = Koduköögi (Koduköögi pakk); Koka/Kodukoka are rejected for these bundle names. Owner decision A extends this to every title, item name and label: see Chef, Chef Hat, Chef Coat, Cookbook."
+  },
+  {
+    "en": "Chef",
+    "et": "Köögimeister",
+    "rejected": [],
+    "reason": "Owner decision A 2026-12-06 (issue #45): the game fonts draw a and o nearly alike, so kok- in a title, item name or label reads as kak- (toilet words). Titles and labels use Köögimeister: the cooking channel speaker label 'Chef:' = 'Köögimeister:', head chef in item descriptions = köögimeister, achievements Sous Chef = Köögimeistri abi, Gourmet Chef = Gurmeeköögimeister (Cook = Köögisell, below them).",
+    "residual": "ordinary dialogue, mail and TV lines keep kokk/koka/kokad (a cook, 'you're the chef!'): the owner accepted them, context makes the meaning clear (data/confusable_words.txt !kokk ...)"
+  },
+  {
+    "en": "Chef Hat",
+    "et": "Köögimeistri müts",
+    "rejected": [
+      "Kokamüts"
+    ],
+    "reason": "Owner decision A 2026-12-06 (issue #45): the game fonts draw a and o nearly alike, so kok- in a title, item name or label reads as kak- (toilet words)."
+  },
+  {
+    "en": "Chef Coat",
+    "et": "Köögimeistri kuub",
+    "rejected": [
+      "Kokajakk"
+    ],
+    "reason": "Owner decision A 2026-12-06 (issue #45): the game fonts draw a and o nearly alike, so kok- in a title, item name or label reads as kak- (toilet words)."
+  },
+  {
+    "en": "Cookbook",
+    "et": "Retseptiraamat",
+    "rejected": [
+      "Kokaraamat"
+    ],
+    "reason": "Owner decision A 2026-12-06 (issue #45): the game fonts draw a and o nearly alike, so kok- in a title, item name or label reads as kak- (toilet words). Cookbook item names: Queen Of Sauce Cookbook = Retseptiraamat \"Kastmekuninganna\".",
+    "residual": "the TV host's 'secret cookbook' in her spoken line keeps kokaraamat (accepted in dialogue/TV, !kokaraamatust)"
   }
 ]
