@@ -1677,5 +1677,52 @@
       "Prismaatiline tarretis"
     ],
     "reason": "Owner decision 2026-12-06 (#29)."
+  },
+  {
+    "en": "Enchantment",
+    "et": "Loits",
+    "rejected": [
+      "Lummus",
+      "Nõiutud"
+    ],
+    "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
+  },
+  {
+    "en": "Enchant",
+    "et": "Loitsima",
+    "rejected": [
+      "Lummama",
+      "Lummus",
+      "Nõiutud"
+    ],
+    "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
+  },
+  {
+    "en": "Enchanted",
+    "et": "Loitsitud",
+    "rejected": [
+      "Nõiutud",
+      "Lummatud",
+      "Lummus"
+    ],
+    "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
+  },
+  {
+    "en": "Enchanting",
+    "et": "Loitsimine",
+    "rejected": [
+      "Lummamine",
+      "Lummus"
+    ],
+    "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
+  },
+  {
+    "en": "Enchanter's",
+    "et": "Loitsija",
+    "rejected": [
+      "Lummaja",
+      "Lummus"
+    ],
+    "reason": "Owner decision 2026-12-06: the enchant family is loits everywhere (matches Minecraft's official Estonian): enchantment = loits (pl. loitsud; weapon enchantments = Relvaloitsud), enchant/enchanting = loitsima/loitsimine, enchanted = loitsitud (rings, the Wizard's staff), Enchanter's bundle = Loitsija (Loitsija pakk). Lummus/nõiutud are rejected in this sense; lumm* stays in its normal sense (lummav = mesmerizing, lummatud = enthralled)."
   }
 ]
