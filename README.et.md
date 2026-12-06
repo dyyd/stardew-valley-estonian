@@ -92,8 +92,7 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
   "NEW!", aastaaegade nimed ja mõned teised `LooseSprites/Cursors` pildi tükid, junimode pakkide
   märkmed, Joja ankeet ja kaardile maalitud sildid (Pierre'i "High quality seeds", kanalisatsiooni
   luugi silt, aia "dog"-silt).
-- **Lõputiitrid** (nimekirja tüüpi fail, mida pakk veel muuta ei oska) ja kõrbefestivali
-  (Desert Festival) sündmuste fail.
+- Kõrbefestivali (Desert Festival) sündmuste fail.
 - **Isikunimed jäävad inglise keelde**: tegelased (Linus, Pierre) ning kaubamärgid Joja ja Qi.
   Need käänduvad tavaliselt (Pierre'i). Kohad, ärid, peod ja ametinimed on tõlgitud
   (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" jääb inglise keelde. Vaata

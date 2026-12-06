@@ -301,7 +301,7 @@ def progress_table(db: Path, fonts: Path | None = None) -> str:
 CAVEATS = [
     "Machine-assisted translation, only partly proofread: expect rough spots and please report them.",
     "Some text drawn into images (community board, calendar, bundle notes, map signs) is still English.",
-    "Credits and the Desert Festival event are not translated yet.",
+    "The Desert Festival event is not translated yet.",
     "Character, place and store names stay English by design.",
     "š, ž and Estonian quotes need Font Smasher (recommended); without it the pack spells them sh/zh and uses "
     "plain ASCII punctuation.",

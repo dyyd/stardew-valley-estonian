@@ -129,11 +129,19 @@ def kept_english_names(store: Store, groups: set[str]) -> list[str]:
     return out
 
 
+_CREDITS_LINK = re.compile(r"^\[link\] \S+ ")
+_CREDITS_ROLE = re.compile(r"^(.+) \([^()]*\)$")  # "<name> (<role>)": only the role is translated
+
+
 def credits_skip(en: str, text: str) -> str | None:
     if en.startswith("[image]"):
         return "credits sprite command"
     if text == en:
         return "credits name"
+    if (m := _CREDITS_LINK.match(en)) and not text.startswith(m.group(0)):
+        return "credits link changed"
+    if (m := _CREDITS_ROLE.match(en)) and not text.startswith(m.group(1) + " ("):
+        return "credits name changed"
     return None
 
 
@@ -349,6 +357,70 @@ def mode_edits(asset: str, original: dict, rows: list[tuple[str, str, str]], ski
     return {m: parts for m, parts in out.items() if parts}
 
 
+# --- list assets -----------------------------------------------------------------
+# Strings/credits is a JSON list of strings; the extractor keys its rows by list index. Content Patcher's EditData
+# keys a list-of-strings entry by the string itself (ListKeyValueEditor: the first entry equal to the key is replaced
+# in place, an unknown key is appended) or by position as "#N". The English line is the robust key (it survives
+# another mod inserting lines); "#N" is used only where the English line can't name the entry: a duplicate, a line
+# that itself reads as "#N", or one a translated line could shadow (CP would find the translation first).
+
+_POSITION_KEY = re.compile(r"^\s*#-?\d+$")
+
+
+def list_keys(original: list, texts: set[str] = frozenset()) -> list[str]:
+    """CP's key for every entry of a list of strings: the string, or "#index" when the string is repeated, reads
+    as a position, or is one of ``texts`` (the new values the patches write)."""
+    counts = Counter(original)
+    return [v if counts[v] == 1 and not _POSITION_KEY.match(v) and v not in texts else f"#{i}"
+            for i, v in enumerate(original)]
+
+
+def list_view(original: list) -> dict[str, str]:
+    """{CP key: English} for every way a patch may name an entry: "#index" always, the string when it is unique."""
+    view = {f"#{i}": v for i, v in enumerate(original)}
+    view.update({k: v for k, v in zip(list_keys(original), original) if not k.startswith("#")})
+    return view
+
+
+def list_mode_edits(asset: str, original: list, rows: list[tuple[str, str, str, str]], skipped: Counter) -> dict:
+    """``mode_edits`` for a list asset, rows being (db key = list index, English, full text, fallback text): whole
+    Entries keyed as in ``list_keys``. A row whose English no longer sits at its index is skipped."""
+    good = []
+    for k, en, a, b in rows:
+        if not k.isdigit() or int(k) >= len(original) or original[int(k)] != en:
+            skipped[f"{asset} line moved"] += 1
+        else:
+            good.append((int(k), a, b))
+    keys = list_keys(original, {t for _, a, b in good for t in (a, b)})
+    out = {m: {} for m in (COMMON, FULL, FALLBACK)}
+    for i, a, b in good:
+        if a == b:
+            out[COMMON][keys[i]] = a
+        else:
+            out[FULL][keys[i]], out[FALLBACK][keys[i]] = a, b
+    return {m: {"Entries": e} for m, e in out.items() if e}
+
+
+def list_shadowing(original: list, entries: dict) -> list[tuple[str, str]]:
+    """(key, problem) for a key CP would resolve to a different entry than the English one it names: a string key
+    equal to a value some patch writes (CP replaces the first equal string, which may be that translation)."""
+    written = {v for v in entries.values() if isinstance(v, str)}
+    return [(k, "a translated line equals this key") for k in entries if not _POSITION_KEY.match(k) and k in written
+            and entries[k] != k]
+
+
+def list_entry_problems(asset: str, en: str, v: str) -> list[str]:
+    """A credits line keeps its markup: no edited sprite command, the same [size] tag and link URL."""
+    if not asset.lower().startswith("strings/credits"):
+        return []
+    if en.startswith("[image]"):
+        return ["sprite command edited"] if v != en else []
+    for rx in (_CREDITS_HEADER, _CREDITS_LINK):
+        if (m := rx.match(en)) and not v.startswith(m.group(0)):
+            return ["markup changed"]
+    return []
+
+
 # --- pack ------------------------------------------------------------------------
 
 
@@ -512,9 +584,11 @@ def collect(store: Store, content: Path, groups: set[str], full_mode: bool = Tru
     every row ships its fallback text, so there is only a common patch per asset."""
     skipped, sources = Counter(), Counter()
     per_asset: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
+    en_of: dict[tuple[str, str], str] = {}
     for r, text in shipped_rows(store, groups, skipped, sources):
         fb = fallback(text)
         per_asset[r["asset"]].append((r["key"], text if full_mode else fb, fb))
+        en_of[r["asset"], r["key"]] = r["en"]
     edits = {}
     for asset, rows in sorted(per_asset.items()):
         path = content / f"{asset}.json"
@@ -522,11 +596,13 @@ def collect(store: Store, content: Path, groups: set[str], full_mode: bool = Tru
             skipped["asset missing"] += len(rows)
             continue
         original = load_asset(content, asset)
-        if not isinstance(original, dict):
-            # e.g. Strings/credits is a JSON list; CP keys list entries differently, not handled yet
-            skipped[f"{asset} is a list asset (not patched)"] += len(rows)
+        if isinstance(original, list):  # Strings/credits
+            patch = list_mode_edits(asset, original, [(k, en_of[asset, k], a, b) for k, a, b in rows], skipped)
+        elif not isinstance(original, dict):
+            skipped[f"{asset} is not a dictionary or list (not patched)"] += len(rows)
             continue
-        patch = mode_edits(asset, original, rows, skipped)
+        else:
+            patch = mode_edits(asset, original, rows, skipped)
         if patch:
             edits[asset] = patch
     return edits, skipped, sources
@@ -812,6 +888,12 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
             if mode == FULL and not glyph_patches:
                 errors.append(f"{asset}: full-mode text but the pack has no glyph patches")
             original = load_asset(content, asset)
+            is_list = isinstance(original, list)
+            if is_list:  # validate against {CP key: English}
+                if "Fields" in patch:
+                    errors.append(f"{asset}: Fields edit on a list asset")
+                errors += [f"{asset}/{k}: {e}" for k, e in list_shadowing(original, patch.get("Entries") or {})]
+                original = list_view(original)
             counted = mode != FALLBACK  # the fallback patch mirrors the full one
             if "Fields" in patch:
                 errors += validate_fields(asset, original, patch["Fields"], text_fields(content, asset))
@@ -823,6 +905,8 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
                     errors.append(f"{asset}/{k}: key not in English asset")
                 elif not isinstance(original[k], str) or not isinstance(v, str):
                     errors.append(f"{asset}/{k}: non-string value")
+                elif is_list:
+                    errors += [f"{asset}/{k}: {e}" for e in list_entry_problems(asset, original[k], v)]
                 if isinstance(v, str) and "<x id=" in v:
                     errors.append(f"{asset}/{k}: leftover placeholder")
                 elif (asset.startswith(("Data/Events/", "Data/Festivals/")) and isinstance(original.get(k), str)

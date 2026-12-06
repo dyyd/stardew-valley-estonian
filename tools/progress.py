@@ -30,7 +30,6 @@ ROOT = Path(__file__).resolve().parent.parent
 IMAGES = ROOT / "notes" / "images.json"
 START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
-UNPATCHED = {"Strings/credits"}
 OWNER = "owner-feedback"
 DRAFT_ENGINES = ("tartunlp", "translategemma")
 # Score signals (scores.signal) of the planned quality steps, named after PLAN.md's signal table. A row counts for a
@@ -91,9 +90,7 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
     maps, other).
 
     translated: rows the pack ships in Estonian, chosen exactly like the build (``sdvet.build.shipped_rows``: reviewed
-                text, else a clean Claude candidate; identical-to-English rows are not shipped), minus assets the
-                build cannot patch yet (``UNPATCHED``: the Strings/credits list, which the build log counts as
-                shipped text but then skips).
+                text, else a clean Claude candidate; identical-to-English rows are not shipped).
     ai_checked: rows Grok reviewed, plus the proofread rows. Grok's review files only list the rows it flagged, so
                 coverage is batch membership: every row of a batch with a review file (``batches``, default
                 ``<db folder>/batches``), plus any row holding a ``grok-review`` candidate.
@@ -107,7 +104,7 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
     store = Store(db)
     con = store.db
     scope = scope_ids(con)
-    shipped = {r["id"] for r, _ in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED}
+    shipped = {r["id"] for r, _ in shipped_rows(store, set(GROUPS))}
     proofread = {sid for sid, (action, _) in person_decisions(con).items() if action != "flag"} & scope
     flagged = {sid for (sid,) in con.execute("SELECT DISTINCT string_id FROM candidates WHERE engine='grok-review'")}
     ai_checked = (grok_covered(con, batches) | flagged | proofread) & scope
@@ -162,7 +159,7 @@ def step_counts(db: Path, fonts: dict[str, set[str]], full_mode: bool = False) -
         marks = ",".join("?" * len(signals))
         scored[step] = {sid for (sid,) in con.execute(
             f"SELECT DISTINCT string_id FROM scores WHERE signal IN ({marks})", signals)} & scope
-    shipped = [(r, text) for r, text in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED]
+    shipped = [(r, text) for r, text in shipped_rows(store, set(GROUPS))]
     passed = {r["id"] for r, _ in shipped} - hard_check_failures(shipped, fonts, full_mode)
     owner = {sid for sid, (action, reviewer) in person_decisions(con).items()
              if action != "flag" and reviewer == OWNER} & scope

@@ -26,6 +26,7 @@ _PATTERNS: list[tuple[str, str]] = [
     # 1.6 tokens: [LocalizedText ...], [ItemName ...]. The chat formats' [Error] and [Private] are visible labels
     # (Strings/UI Chat_*MessageFormat; the official translations translate them), so they stay text.
     ("insert", r"\[(?!(?:Error|Private)\])[A-Za-z][^\[\]]*\]"),
+    ("structural", r"^\[\d+\](?=\S)"),  # SpriteText size tag glued to the start of a credits line: [3]Code:
     ("insert", r"\[\d+(?: \d+)*\]"),  # item gift reference in dialogue: [253]
     ("insert", r"\{\d+\}"),  # string.Format slots
     ("insert", r"\{[A-Za-z][^{}]*\}"),  # special-order tokens: {Crop:Text} {Monster:LocalizedName} {Greeting}
