@@ -51,6 +51,18 @@ CREATE TABLE IF NOT EXISTS reviews (
 """
 
 
+# Reviewers who are people: the owner's in-game notes and the review tool (sdvet.review). A NULL reviewer is the
+# first version of the review tool, so it counts as a person too. Every other reviewer ("grok-review-auto",
+# "import-todo", ...) is a machine pass. tools/progress.py and the review tool use this same definition.
+PEOPLE = ("owner-feedback", "owner-review")
+# The same test as SQL, for a ``reviews`` row (alias r).
+PERSON_SQL = f"(r.reviewer IS NULL OR r.reviewer IN ({', '.join(repr(p) for p in PEOPLE)}))"
+
+
+def is_person(reviewer: str | None) -> bool:
+    return reviewer is None or reviewer in PEOPLE
+
+
 def _hash(text: str) -> str:
     return hashlib.sha256(text.encode()).hexdigest()[:16]
 
@@ -215,11 +227,30 @@ class Store:
             if action != "flag":
                 self.db.execute("UPDATE strings SET status='reviewed' WHERE id=?", (string_id,))
 
-    def final_text(self, string_id) -> str | None:
+    def person_review(self, string_id) -> dict | None:
+        """The newest review a person made on the row (any action, a flag too), or None."""
         r = self.db.execute(
-            "SELECT text FROM reviews WHERE string_id=? AND action != 'flag' ORDER BY id DESC LIMIT 1", (string_id,)
-        ).fetchone()
-        return r["text"] if r else None
+            f"SELECT r.id, r.action, r.text, r.reviewer FROM reviews r WHERE r.string_id=? AND {PERSON_SQL} "
+            "ORDER BY r.id DESC LIMIT 1", (string_id,)).fetchone()
+        return dict(r) if r else None
+
+    def decision(self, string_id) -> dict | None:
+        """The review that decides the row's text (issue #19): the newest person's review when there is one, so a
+        later machine edit never replaces an owner's correction, a later person's review still replaces an earlier
+        one, and a person's flag blocks the row (``final_text`` None, the build skips it). Without a person's
+        review: the newest machine accept/pick/edit (machine flags are ignored, as before). None: no decision."""
+        person = self.person_review(string_id)
+        if person is not None:
+            return person
+        r = self.db.execute(
+            "SELECT id, action, text, reviewer FROM reviews WHERE string_id=? AND action != 'flag' "
+            "ORDER BY id DESC LIMIT 1", (string_id,)).fetchone()
+        return dict(r) if r else None
+
+    def final_text(self, string_id) -> str | None:
+        """The reviewed text that ships (see ``decision``), or None (no review decision, or a person's flag)."""
+        d = self.decision(string_id)
+        return d["text"] if d and d["action"] != "flag" else None
 
 
 # How often a player sees each group; higher = proofread sooner.

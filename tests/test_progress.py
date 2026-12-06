@@ -40,8 +40,8 @@ def work(tmp_path):
         ("Data/mail", "m2", "Hello."),           # 7 English changed after its reviewed batch
         ("Strings/credits", "1", "[3]Code:"),    # 8 the build cannot patch the credits list
         ("Strings/UI", "D", "OK"),               # 9 identical to English: not shipped
-        ("Strings/UI", "E", "Date"),             # 10 review tool accept, then owner flag
-        ("Strings/UI", "F", "Fig"),              # 11 owner-feedback, later replaced by grok-review-auto
+        ("Strings/UI", "E", "Date"),             # 10 review tool accept, then owner flag: not shipped
+        ("Strings/UI", "F", "Fig"),              # 11 owner-feedback, then grok-review-auto: the owner's text wins
     ]
     for asset, key, en in rows:
         store.upsert_string(asset, key, en, {})
@@ -68,9 +68,10 @@ def work(tmp_path):
 
 def test_text_counts(work):
     t = progress.text_counts(work / "strings.db", work / "batches")
-    # ai_checked: 4 and 5 (reviewed batch, current English) + 1 (proofread); proofread: only 1 ends on a person's
-    # decision (10 was flagged afterwards, 11 was machine-edited afterwards)
-    assert t == {"total": 11, "translated": 8, "ai_checked": 3, "proofread": 1}
+    # translated: 10 is flagged by a person, so it is not shipped. ai_checked: 4 and 5 (reviewed batch, current
+    # English) + 1 and 11 (proofread); proofread: 1 and 11 (a later machine edit does not cancel a person's
+    # decision, #19), not 10 (flagged by a person afterwards)
+    assert t == {"total": 11, "translated": 7, "ai_checked": 4, "proofread": 2}
 
 
 def test_batches_default_to_the_db_folder(work):
@@ -79,7 +80,7 @@ def test_batches_default_to_the_db_folder(work):
 
 def test_missing_batches_count_only_flagged_and_proofread_rows(work):
     t = progress.text_counts(work / "strings.db", work / "nowhere")
-    assert t["ai_checked"] == 2
+    assert t["ai_checked"] == 3  # 5 (Grok candidate), 1 and 11 (proofread)
 
 
 def fonts(missing=""):
@@ -106,8 +107,8 @@ def test_step_counts(work):
     store.set_score(4, "agreement", 0.9)  # computed today, but not one of steps 4 and 5
     store.db.close()
     s = progress.step_counts(db, fonts())
-    # drafted: 1, 2, 4; hard_checked: all 8 translated rows pass; owner_proofread: only row 1 ends on an owner edit
-    assert s == {"drafted": 3, "meaning": 0, "naturalness": 0, "hard_checked": 8, "owner_proofread": 1}
+    # drafted: 1, 2, 4; hard_checked: all 7 translated rows pass; owner_proofread: 1 and 11 end on an owner edit
+    assert s == {"drafted": 3, "meaning": 0, "naturalness": 0, "hard_checked": 7, "owner_proofread": 2}
 
 
 def test_step_counts_count_rows_with_a_planned_signal(work):
@@ -130,8 +131,8 @@ def test_hard_checks_fail_on_placeholders_case_endings_and_fonts(work):
     add_shipped(db, "Strings/UI", "I", "Ranch", "Rantšo")              # š missing from the fonts
     add_shipped(db, "Strings/UI", "J", "{0}g", "{0}g kulda")           # fine: a unit letter is not a case ending
     s = progress.step_counts(db, fonts(missing="š"))
-    assert s["hard_checked"] == 9
-    assert progress.text_counts(db)["translated"] == 12
+    assert s["hard_checked"] == 8
+    assert progress.text_counts(db)["translated"] == 11
 
 
 def counts(**s):

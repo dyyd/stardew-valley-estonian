@@ -74,9 +74,11 @@ def _suspects(store: Store) -> list[int]:
 
 
 def apply(store: Store, edits: dict[tuple[str, str], corrections.Edit], rules: bool = True,
-          dry: bool = False) -> list[tuple[int, str, str, str, str, str]]:
+          dry: bool = False, guard: corrections.PersonGuard | None = None) -> list[tuple[int, str, str, str, str, str]]:
     """Returns the change log: (id, asset|key, en, old, new, reviewer); ``edits`` are stored with reviewer
-    "import-todo"."""
+    "import-todo", a machine reviewer, so rows with a person's review are skipped for them and recorded in
+    ``guard`` (issue #19). The ``retext`` rules are the owner's decisions (reviewer "owner-feedback")."""
+    guard = corrections.PersonGuard(store) if guard is None else guard
     log = []
 
     def change(row, current, new, reviewer):
@@ -97,6 +99,8 @@ def apply(store: Store, edits: dict[tuple[str, str], corrections.Edit], rules: b
         row = store.db.execute("SELECT id, asset, key, en FROM strings WHERE asset=? AND key=?", (asset, key)).fetchone()
         if row is None:
             raise EditError(f"no row {asset}|{key}")
+        if guard.skip(row["id"], f"{asset}|{key}"):
+            continue
         current, _ = choose(store, row["id"])
         change(row, current, target_text(current or "", edit), TODO_REVIEWER)
     return log
@@ -152,10 +156,12 @@ def main(argv: list[str] | None = None) -> None:
         b = backup(a.db)
         print(f"backup: {b}" if b else "backup: already exists for today")
     store = Store(a.db)
-    log = apply(store, corrections.key_edits(data["edits"]), dry=a.dry)
+    guard = corrections.PersonGuard(store)
+    log = apply(store, corrections.key_edits(data["edits"]), dry=a.dry, guard=guard)
     print(("would change" if a.dry else "changed"), len(log), "rows")
     for sid, where, en, old, new, reviewer in log:
         print(f"  {sid} {where} ({reviewer})\n    EN : {en[:160]}\n    old: {old[:160]}\n    new: {new[:160]}")
+    guard.report()
     if a.log and log:
         with open(a.log, "w", encoding="utf-8") as f:
             f.write("id\tasset|key\ten\told\tnew\treviewer\n")

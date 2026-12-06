@@ -19,7 +19,7 @@ import sqlite3
 from pathlib import Path
 
 from sdvet.build import DEFAULT_IMAGES, shipped_rows
-from sdvet.db import Store
+from sdvet.db import PERSON_SQL, PEOPLE, Store  # noqa: F401  (PEOPLE: the person reviewers, shared with the build)
 from sdvet.extract import group_of
 from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
@@ -29,7 +29,6 @@ IMAGES = ROOT / "notes" / "images.json"
 START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
 UNPATCHED = {"Strings/credits"}
-PEOPLE = {"owner-feedback"}
 OWNER = "owner-feedback"
 DRAFT_ENGINES = ("tartunlp", "translategemma")
 # Score signals (scores.signal) of the planned quality steps, named after PLAN.md's signal table. A row counts for a
@@ -60,10 +59,12 @@ def scope_ids(con: sqlite3.Connection) -> set[int]:
             if (r["grp"] or group_of(r["asset"])) in GROUPS}
 
 
-def latest_reviews(con: sqlite3.Connection) -> dict[int, tuple[str, str | None]]:
-    """Row id -> (action, reviewer) of its latest review decision."""
+def person_decisions(con: sqlite3.Connection) -> dict[int, tuple[str, str | None]]:
+    """Row id -> (action, reviewer) of its newest person's review (``sdvet.db.PEOPLE`` or NULL). That review decides
+    the row whatever machine reviews came later (``Store.decision``, issue #19)."""
     latest = {}
-    for sid, action, reviewer in con.execute("SELECT string_id, action, reviewer FROM reviews ORDER BY id"):
+    for sid, action, reviewer in con.execute(
+            f"SELECT r.string_id, r.action, r.reviewer FROM reviews r WHERE {PERSON_SQL} ORDER BY r.id"):
         latest[sid] = (action, reviewer)
     return latest
 
@@ -93,18 +94,17 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
     ai_checked: rows Grok reviewed, plus the proofread rows. Grok's review files only list the rows it flagged, so
                 coverage is batch membership: every row of a batch with a review file (``batches``, default
                 ``<db folder>/batches``), plus any row holding a ``grok-review`` candidate.
-    proofread:  rows whose latest review decision is a person's accept/pick/edit: the owner's in-game feedback
-                (reviewer "owner-feedback") or the review tool (reviewer NULL). Tool-applied edits
-                ("grok-review-auto", "import-todo") are not proofreading, and a later flag or machine edit
-                cancels an earlier person's decision.
+    proofread:  rows whose newest person's review (``sdvet.db.PEOPLE``: the owner's in-game feedback
+                "owner-feedback", the review tool "owner-review", or NULL from its first version) is an
+                accept/pick/edit. Tool-applied edits ("grok-review-auto", "import-todo") are not proofreading and
+                never replace a person's decision; a later flag by a person cancels it.
     """
     batches = db.parent / "batches" if batches is None else batches
     store = Store(db)
     con = store.db
     scope = scope_ids(con)
     shipped = {r["id"] for r, _ in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED}
-    proofread = {sid for sid, (action, reviewer) in latest_reviews(con).items()
-                 if action != "flag" and (reviewer is None or reviewer in PEOPLE)} & scope
+    proofread = {sid for sid, (action, _) in person_decisions(con).items() if action != "flag"} & scope
     flagged = {sid for (sid,) in con.execute("SELECT DISTINCT string_id FROM candidates WHERE engine='grok-review'")}
     ai_checked = (grok_covered(con, batches) | flagged | proofread) & scope
     store.db.close()
@@ -149,7 +149,7 @@ def step_counts(db: Path, fonts: dict[str, set[str]]) -> dict[str, int]:
             f"SELECT DISTINCT string_id FROM scores WHERE signal IN ({marks})", signals)} & scope
     shipped = [(r, text) for r, text in shipped_rows(store, set(GROUPS)) if r["asset"] not in UNPATCHED]
     passed = {r["id"] for r, _ in shipped} - hard_check_failures(shipped, fonts)
-    owner = {sid for sid, (action, reviewer) in latest_reviews(con).items()
+    owner = {sid for sid, (action, reviewer) in person_decisions(con).items()
              if action != "flag" and reviewer == OWNER} & scope
     store.db.close()
     return {"drafted": len(drafted), **{k: len(v) for k, v in scored.items()}, "hard_checked": len(passed),
