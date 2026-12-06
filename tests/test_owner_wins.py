@@ -1,4 +1,5 @@
-"""Issue #19: a person's review decides a row; later machine edits never replace it, and machine tools skip it."""
+"""Issue #19: a person's accept/pick/edit decides a row; later machine edits never replace it, and machine tools skip
+it. A person's flag only marks the row for attention: its text keeps shipping."""
 
 import importlib.util
 import sys
@@ -67,17 +68,26 @@ def test_a_later_persons_review_replaces_an_earlier_one(store):
     assert store.decision(a)["reviewer"] is None
 
 
-def test_a_persons_flag_blocks_shipping_until_a_person_reviews_again(store):
+def test_a_persons_flag_keeps_the_persons_text_shipping(store):
     b = rid(store, "B")
     store.add_review(b, "edit", "Pirnike", reviewer="owner-feedback")
     store.add_review(b, "flag", "vale sõna", reviewer="owner-review")
-    assert choose(store, b) == (None, "flagged by a person") and store.final_text(b) is None
-    store.add_review(b, "edit", "Masina pirn", reviewer="grok-review-auto")  # a machine cannot unblock it
-    assert choose(store, b) == (None, "flagged by a person")
-    store.add_review(b, "edit", "Pirn", reviewer="owner-review")
-    assert choose(store, b) == ("Pirn", "reviewed")
+    assert choose(store, b) == ("Pirnike", "reviewed") and store.person_flagged(b)
+    store.add_review(b, "edit", "Masina pirn", reviewer="grok-review-auto")  # the person's edit still wins
+    assert choose(store, b) == ("Pirnike", "reviewed") and store.person_flagged(b)
+    store.add_review(b, "edit", "Pirn", reviewer="owner-review")  # a newer person's edit clears the flag
+    assert choose(store, b) == ("Pirn", "reviewed") and not store.person_flagged(b)
     shipped = {r["key"]: t for r, t in shipped_rows(store, {"ui"})}
     assert shipped["B"] == "Pirn"
+
+
+def test_a_persons_flag_without_a_persons_edit_keeps_the_machine_text_shipping(store):
+    b, c = rid(store, "B"), rid(store, "C")
+    store.add_review(b, "edit", "Masina pirn", reviewer="import-todo")
+    store.add_review(b, "flag", "vale sõna", reviewer="owner-review")
+    assert choose(store, b) == ("Masina pirn", "reviewed") and store.person_flagged(b)
+    store.add_review(c, "flag", reviewer=None)  # no review text at all: the candidate keeps shipping
+    assert choose(store, c) == ("Ploom", "candidate") and store.decision(c) is None and store.person_flagged(c)
 
 
 def test_without_a_person_the_newest_machine_review_wins_and_machine_flags_are_ignored(store):
@@ -91,15 +101,15 @@ def test_without_a_person_the_newest_machine_review_wins_and_machine_flags_are_i
     assert choose(store, d) == ("Viiger", "candidate") and store.decision(d) is None
 
 
-def test_build_ships_the_persons_text(store):
+def test_build_ships_the_persons_text_and_flagged_rows(store):
     a, b = rid(store, "A"), rid(store, "B")
     store.add_review(a, "edit", "Õunake", reviewer="owner-feedback")
     store.add_review(a, "edit", "Masina õun", reviewer="import-todo")
     store.add_review(b, "flag", reviewer="owner-feedback")
     skipped = Counter()
     shipped = {r["key"]: t for r, t in shipped_rows(store, {"ui"}, skipped)}
-    assert shipped == {"A": "Õunake", "C": "Ploom", "D": "Viiger"}
-    assert skipped["flagged by a person"] == 1
+    assert shipped == {"A": "Õunake", "B": "Pirn", "C": "Ploom", "D": "Viiger"}
+    assert not skipped
 
 
 def test_person_guard_skips_and_reports_person_rows(store):

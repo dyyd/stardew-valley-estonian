@@ -36,8 +36,9 @@ class PersonGuard:
             store.add_review(row_id, "edit", new, reviewer="some-machine-pass")
         guard.report()
 
-    The build ignores machine reviews on such rows anyway (``Store.decision``); the guard keeps them out of the DB
-    and tells the owner which proposed edits were not applied."""
+    The build ignores machine reviews on rows with a person's accept/pick/edit anyway (``Store.decision``); the guard
+    keeps them out of the DB and tells the owner which proposed edits were not applied. A row whose only person's
+    review is a flag is skipped too: a machine edit would ship there, and the flag asks for a person to decide."""
 
     def __init__(self, store):
         self.store = store

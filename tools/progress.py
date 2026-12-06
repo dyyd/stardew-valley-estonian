@@ -60,8 +60,9 @@ def scope_ids(con: sqlite3.Connection) -> set[int]:
 
 
 def person_decisions(con: sqlite3.Connection) -> dict[int, tuple[str, str | None]]:
-    """Row id -> (action, reviewer) of its newest person's review (``sdvet.db.PEOPLE`` or NULL). That review decides
-    the row whatever machine reviews came later (``Store.decision``, issue #19)."""
+    """Row id -> (action, reviewer) of its newest person's review (``sdvet.db.PEOPLE`` or NULL), a flag included.
+    A row is proofread when this is an accept/pick/edit: whatever machine reviews came later, it decides the text
+    (``Store.decision``, issue #19). When it is a flag the row is not proofread, though its text keeps shipping."""
     latest = {}
     for sid, action, reviewer in con.execute(
             f"SELECT r.string_id, r.action, r.reviewer FROM reviews r WHERE {PERSON_SQL} ORDER BY r.id"):
@@ -97,7 +98,8 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
     proofread:  rows whose newest person's review (``sdvet.db.PEOPLE``: the owner's in-game feedback
                 "owner-feedback", the review tool "owner-review", or NULL from its first version) is an
                 accept/pick/edit. Tool-applied edits ("grok-review-auto", "import-todo") are not proofreading and
-                never replace a person's decision; a later flag by a person cancels it.
+                never replace a person's decision. A later flag by a person cancels it: a flagged row is not
+                proofread, though its text keeps shipping (it still counts as translated).
     """
     batches = db.parent / "batches" if batches is None else batches
     store = Store(db)

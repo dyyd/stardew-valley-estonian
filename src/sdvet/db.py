@@ -234,23 +234,27 @@ class Store:
             "ORDER BY r.id DESC LIMIT 1", (string_id,)).fetchone()
         return dict(r) if r else None
 
-    def decision(self, string_id) -> dict | None:
-        """The review that decides the row's text (issue #19): the newest person's review when there is one, so a
-        later machine edit never replaces an owner's correction, a later person's review still replaces an earlier
-        one, and a person's flag blocks the row (``final_text`` None, the build skips it). Without a person's
-        review: the newest machine accept/pick/edit (machine flags are ignored, as before). None: no decision."""
+    def person_flagged(self, string_id) -> bool:
+        """True when the row's newest person's review is a flag: the row needs a person's attention and does not
+        count as proofread, but its text keeps shipping (see ``decision``)."""
         person = self.person_review(string_id)
-        if person is not None:
-            return person
+        return person is not None and person["action"] == "flag"
+
+    def decision(self, string_id) -> dict | None:
+        """The review whose text ships (issue #19): the newest person's accept/pick/edit when there is one, so a
+        later machine edit never replaces an owner's correction and a later person's review replaces an earlier
+        one. Without one: the newest machine accept/pick/edit, as before. Flags never decide the text, a person's
+        flag included: it only marks the row for attention (``person_flagged``), and the text this rule picks keeps
+        shipping. None: no decision (the build falls back to the candidate)."""
         r = self.db.execute(
-            "SELECT id, action, text, reviewer FROM reviews WHERE string_id=? AND action != 'flag' "
-            "ORDER BY id DESC LIMIT 1", (string_id,)).fetchone()
+            f"SELECT r.id, r.action, r.text, r.reviewer FROM reviews r WHERE r.string_id=? AND r.action != 'flag' "
+            f"ORDER BY {PERSON_SQL} DESC, r.id DESC LIMIT 1", (string_id,)).fetchone()
         return dict(r) if r else None
 
     def final_text(self, string_id) -> str | None:
-        """The reviewed text that ships (see ``decision``), or None (no review decision, or a person's flag)."""
+        """The reviewed text that ships (see ``decision``), or None when the row has no accept/pick/edit."""
         d = self.decision(string_id)
-        return d["text"] if d and d["action"] != "flag" else None
+        return d["text"] if d else None
 
 
 # How often a player sees each group; higher = proofread sooner.
