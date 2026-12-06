@@ -20,7 +20,7 @@ work/
 pack/
 \[CP\]*/
 *.zip
-# Generated from vanilla game art by tools/make_textures.py; regenerate locally.
+# Generated from vanilla game art by tools/make_textures.py and tools/make_glyphs.py (glyphs/); regenerate locally.
 src/sdvet/pack_assets/
 # Release builds (zip, checksum, notes): uploaded to GitHub Releases, not committed.
 dist/
