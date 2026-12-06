@@ -13,17 +13,21 @@ API (all JSON; the page in ``review.html`` is the only client):
 - ``GET /api/meta``: groups, characters, score signals, font-check source.
 - ``GET /api/tree``: reviewed/total per group, asset and character.
 - ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value
-  &inconsistent=1&grouped=1``: a page of rows (game order, or worst first for ``queue``). ``inconsistent``: rows the
+  &inconsistent=1&grok_auto=1&grouped=1``: a page of rows (game order, or worst first for ``queue``). ``grok_auto``:
+  rows whose shipped text is an automatic Grok edit (each row has ``grok_auto``). ``inconsistent``: rows the
   consistency check (``sdvet.consistency``) reports. ``grouped``: rows with the same masked English (identical
   lines, issue #30) are listed once, with ``copies`` (how many) and ``differ`` (their shipped Estonian differs);
   without it every row is listed, as before.
 - ``GET /api/row/<id>``: one row in full: sources, shipped Estonian, checks, Grok suggestion, scores, context,
-  ``copies`` (every copy of an identical line, else empty) and ``consistency`` (the row's consistency findings from
+  ``history`` (every version: engine drafts and review rows, oldest first, who/action/text/when, the shipped one
+  marked), ``copies`` (every copy of an identical line, else empty) and ``consistency`` (the row's consistency findings from
   the last check run, or null before one).
 - ``GET /api/group/<id>``: every copy of the row's line (asset/key, speaker, shipped Estonian).
 - ``GET /api/consistency``: runs the consistency check (cached until the DB changes): summary and row count.
-- ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"flag", "text"?, "note"?, "dry"?, "ids"?,
-  "apply_to_group"?}``: saved as reviewer "owner-review" after the checks pass (422 with the problems otherwise).
+- ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"revert"|"flag", "text"?, "note"?,
+  "review_id"?|"candidate_id"?, "dry"?, "ids"?, "apply_to_group"?}``: saved as reviewer "owner-review" after the
+  checks pass (422 with the problems otherwise). ``revert`` stores an earlier version from ``history`` (by its
+  review or candidate id) again as an owner edit; history is never deleted.
   ``ids`` (copies of the row's line) or ``apply_to_group: true`` (all copies) saves the same review on each copy as
   its own review row, the text carried over by placeholder id and checked per copy (``copies`` in the answer).
 """
@@ -41,7 +45,7 @@ from sdvet.build import DEFAULT_IMAGES, GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 
-FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent")
+FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent", "grok_auto")
 
 
 def make_handler(review: Review):
