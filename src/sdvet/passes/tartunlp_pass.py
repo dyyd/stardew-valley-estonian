@@ -22,7 +22,7 @@ from dataclasses import dataclass
 
 import httpx
 
-from sdvet.agreement import score_agreement  # re-exported; scores every engine's drafts
+from sdvet.agreement import score_agreement  # re-exported; scores every draft engine (TranslateGemma discounted)
 from sdvet.db import Store
 from sdvet.engines.tartunlp import PUBLIC_URL, TartuNLP
 from sdvet.mask import check, mask, unmask

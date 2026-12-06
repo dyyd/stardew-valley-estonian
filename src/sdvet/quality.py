@@ -7,7 +7,9 @@ higher = better:
 - ``backtrans_chrf``: chrF of the TartuNLP et->en back-translation against the English;
 - ``slor``: SLOR of the Estonian line under the base EstLLM-8B;
 - ``judge``: G-Eval style 1-5 rating by EstLLM-8B-Instruct (optional);
-- ``agreement``: chrF agreement between the machine drafts (already stored by the TartuNLP pass).
+- ``agreement``: chrF agreement between the machine drafts (``sdvet.agreement``, stored by the draft passes and
+  ``tools/merge_worker_db.py``): TranslateGemma counts a tenth as much as TartuNLP, and its placeholder-broken
+  drafts are left out.
 
 Every scorer sees the line with its codes neutralised the same way (``neutralise``): runtime inserts become a name
 ("Alex", or "5" before the gold unit "g"), box and segment separators become line breaks, other codes are dropped.
