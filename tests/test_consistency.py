@@ -169,3 +169,21 @@ def test_check_store_reads_the_shipped_text_and_the_cli(tmp_path, capsys):
 def test_real_glossary_decisions_load():
     decisions = c.load_decisions()
     assert decisions and all({"en", "et"} <= set(d) for d in decisions)
+
+
+def test_real_glossary_enforces_loits_for_enchant():
+    """Owner decision 2026-12-06: the enchant family is loits/loitsima/loitsitud/Loitsija everywhere; lummus and
+    nõiutud are rejected in that sense, lumm* keeps its normal sense in other rows."""
+    rep = c.check(rows(
+        ("Two enchantments for the axe.", "Kaks lummust kirvele."),  # 1 rejected
+        ("Axe enchantments", "Kirveloitsud"),  # 2 ok
+        ("An enchanted hat.", "Nõiutud kübar."),  # 3 rejected
+        ("My enchanted hat!", "Mu loitsitud kübar!"),  # 4 ok
+        ("Enchanting the hat...", "Kübara loitsimine…"),  # 5 ok
+        ("The Enchanter's hat", "Lummaja kübar"),  # 6 rejected
+        ("An Enchanter's hat", "Loitsija kübar"),  # 7 ok
+        ("Hats can be enchanted twice.", "Kübaraid saab kaks korda loitsida."),  # 8 ok
+        ("The hat was mesmerizing.", "Kübar oli lummav."),  # 9 normal sense, no English term
+    ), c.load_decisions())
+    found = {(f.kind, i) for f in rep.findings for i in f.ids if f.kind != "identical"}
+    assert found == {("rejected", 1), ("rejected", 3), ("rejected", 6)}
