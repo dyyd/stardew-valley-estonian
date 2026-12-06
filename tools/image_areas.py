@@ -108,7 +108,7 @@ def help_letter(cut: Cutter, ch: str) -> Letter:
     return need(table, ch)()
 
 
-HELP_WANTED = TextArea("help-wanted", BILLBOARD, HW_BOX, 51, "Otsitakse Abilist", help_letter, spacing=3, space=9,
+HELP_WANTED = TextArea("help-wanted", BILLBOARD, HW_BOX, 51, "Otsitakse abilist", help_letter, spacing=3, space=9,
                        context=(70, 20, 270, 66))
 
 
@@ -248,6 +248,7 @@ GAMEPAD_HINTS = [
 
 JN_LANGS = LATIN + ("zh-CN",)  # zh-CN: a few letter pixels are shared by every Latin variant
 NEW_BOX, DONE_BOX, JN_BASE = (319, 412, 338, 417), (343, 412, 362, 417), 416
+DONE_WIDE = (342, 412, 363, 417)  # the whole inside of the DONE button
 
 
 def _jn(lang: str, box, word: str) -> Src:
@@ -280,25 +281,26 @@ def journal_letter(cut: Cutter, ch: str) -> Letter:
 
 
 def done_letter(cut: Cutter, ch: str) -> Letter:
-    """The journal letters with a 2 px S: VALMIS has six letters for the 19 px DONE button."""
-    if ch != "S":
+    """The journal letters with a cleaner M for VALMIS."""
+    if ch != "M":
         return journal_letter(cut, ch)
-    S = journal_letter(cut, "S")
-    # S as de's 2 px E/F: top and bottom bars and the middle cut to 2 columns, left side above, right side below
-    return union((part(S, cols=(0, 2), rows=(-4, -3)), 0, 0), (part(S, cols=(0, 1), rows=(-3, -2)), 0, 0),
-                 (part(S, cols=(1, 2), rows=(-2, -1)), -1, 0), (part(S, cols=(1, 2), rows=(-2, -1)), 0, 0),
-                 (part(S, cols=(2, 3), rows=(-1, 0)), -1, 0), (part(S, cols=(1, 3), rows=(0, 1)), -1, 0))
+    M = journal_letter(cut, "M")
+    stem = part(M, cols=(3, 4))  # tr's right stem, solid ink
+    # M: tr's 4 px M (a shaded pixel breaks its left stem) redrawn from its own ink pixels: two solid stems and
+    # the one-pixel V from the top of the left stem down to row 2 and up to the peak beside the right stem
+    return union((stem, -3, 0), (stem, 0, 0), (part(M, cols=(1, 2), rows=(-3, -2)), 0, 0),
+                 (part(M, cols=(2, 3), rows=(-4, -3)), 0, 0))
 
 
 JOURNAL = [
     TextArea("journal-new", CURSORS, NEW_BOX, JN_BASE, "UUS!", journal_letter, banded=True, recolour="blend",
              langs=JN_LANGS, centre=328.5, context=(312, 405, 370, 424)),
-    # 19 px: V A L M(tr, 4 px) I S(2 px) and five gaps need one gap less, so L and M sit together (the L's foot
-    # meets the M's stem at the baseline); the 21 px layout with every gap would put V and S against the frame.
-    TextArea("journal-done", CURSORS, DONE_BOX, JN_BASE, "VALMIS", done_letter, banded=True,
+    # VALMIS with every gap needs 21 px: the whole inside of the button, V and S against its frame (owner's choice
+    # over a tighter 19 px layout); clear="text" keeps the frame's corner highlights the letters don't cover, and
+    # the row colours come from the 19 px letter area (the highlights would win the vote in row 412).
+    TextArea("journal-done", CURSORS, DONE_WIDE, JN_BASE, "VALMIS", done_letter, banded=True, clear="text", bg_box=DONE_BOX,
              recolour="blend", langs=JN_LANGS, centre=352.5, context=(312, 405, 370, 424),
-             kern={("L", "M"): -1},
-             note="VALMIS (owner, 2026-12-06): 2 px S as in de's FERTIG, L and M without a gap to fit 19 px"),
+             note="VALMIS (owner, 2026-12-06): 1 px gaps, V and S against the frame; M redrawn from tr's"),
 ]
 
 
@@ -389,12 +391,11 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
 
 # Suvi is short: set with en's one empty column between letters (Summer's u, m, m have it) and centred in its
 # box; the white birds above it move to the sides, as fr (Été), pt and hu move them for their words: the single
-# bird to the left end, the pair to the right end, clear of the S and the i's dot.
+# bird to the left end, the pair to the right end, clear of the S and the i's dot (owner approved).
 # zh-CN: every Latin variant happens to draw a few letter pixels at the same place (e.g. (227, 442) in summer,
 # (210, 442) in spring); without it they count as frame and an English pixel stays next to the Estonian word.
 SEASON_LANGS = LATIN + ("zh-CN",)
 SUMMER_PAIR, SUMMER_SINGLE = (233, 438, 240, 440), (243, 438, 246, 440)
-SUMMER_KEEP_BIRDS = {"clear": "ink", "moves": ()}
 SEASONS = [
     TextArea(f"season-names-{season}", CURSORS, SEASON_BOXES[season], SEASON_BASE[season], et, season_letter,
              clear="ink", recolour="rank", spacing=0, langs=SEASON_LANGS, context=(184, 434, 256, 460))
@@ -404,9 +405,7 @@ SEASONS.insert(1, TextArea(
     "season-names-summer", CURSORS, SEASON_BOXES["summer"], SEASON_BASE["summer"], "Suvi", season_letter,
     clear="box", recolour="rank", spacing=1, centre=237, langs=SEASON_LANGS, context=(184, 434, 256, 460),
     moves=((SUMMER_PAIR, 14, 0), (SUMMER_SINGLE, -22, 0)),
-    options=(("birds kept, word at the left end like en's Summer", {**SUMMER_KEEP_BIRDS, "centre": 229.5}),
-             ("birds kept, word 2 px left of centre (S clear of the birds)", {**SUMMER_KEEP_BIRDS, "centre": 235.5})),
-    note="Centred, birds moved to the ends (as fr/pt/hu move them); two placements with the birds kept below."))
+    note="Centred, birds moved to the ends (as fr/pt/hu move them); owner approved, 2026-12-06."))
 AREAS += SEASONS
 
 

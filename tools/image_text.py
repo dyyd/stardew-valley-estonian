@@ -291,6 +291,17 @@ class TextArea:
     moves: tuple[tuple[Rect, int, int], ...] = ()
     # other placements shown on the review sheet next to the shipped one: (label, field overrides)
     options: tuple[tuple[str, dict], ...] = ()
+    # where the background and ink colours are measured when the box reaches into frame highlights (same rows as
+    # ``box``); default: the box itself
+    bg_box: Rect | None = None
+
+    @property
+    def colour_box(self) -> Rect:
+        if self.bg_box is None:
+            return self.box
+        if (self.bg_box[1], self.bg_box[3]) != (self.box[1], self.box[3]):
+            raise TextureError(f"{self.id}: bg_box {self.bg_box} must have the rows of the box {self.box}")
+        return self.bg_box
 
     @property
     def rect(self) -> list[int]:
@@ -305,7 +316,7 @@ class TextArea:
 def target_colours(cut: Cutter, area: TextArea) -> tuple[list[Colour], list[Colour]]:
     """(row backgrounds, ink palette) of the English text in the area."""
     img = cut.content.image(area.asset, "en")
-    frame = cut.frame(area.asset, area.box, area.langs)
+    frame = cut.frame(area.asset, area.colour_box, area.langs)
     bg = frame.bg(img, area.banded)
     px = frame.text(img, bg)
     if area.clear == "ink":
@@ -410,7 +421,7 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
 def english_centre(cut: Cutter, area: TextArea) -> float:
     """Centre column of the English text in the area (the box centre when there is none)."""
     img = cut.content.image(area.asset, "en")
-    frame = cut.frame(area.asset, area.box, area.langs)
+    frame = cut.frame(area.asset, area.colour_box, area.langs)
     px = frame.text(img, frame.bg(img, area.banded))
     if area.clear == "ink":
         px = ink_pixels(px)
@@ -449,7 +460,7 @@ def colour_fn(cut: Cutter, area: TextArea, letter: Letter, bg: list[Colour], ink
 def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 0) -> None:
     x0, y0, x1, y1 = area.box
     en = cut.content.image(area.asset, "en")
-    bg = cut.frame(area.asset, area.box, area.langs).bg(en, area.banded)
+    bg = cut.frame(area.asset, area.colour_box, area.langs).bg(en, area.banded)
     pix = img.load()
     if area.clear == "box":
         frame = cut.frame(area.asset, area.box, area.langs)
@@ -461,7 +472,7 @@ def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 
             for x in range(x0, x1):
                 pix[x + dx, y + dy] = bg[y - y0]
         return
-    text = cut.frame(area.asset, area.box, area.langs).text(en, bg)
+    text = cut.frame(area.asset, area.colour_box, area.langs).text(en, bg)
     if area.clear == "ink":
         text = ink_pixels(text)
     for (x, y) in text:

@@ -253,3 +253,12 @@ def test_moves_paint_english_decoration_elsewhere_in_the_box(content):
     assert all(out[(x - 13, y)] == en[(x, y)] for y in range(5, 10) for x in range(20, 23))
     with pytest.raises(mt.TextureError, match="leaves the box"):
         it.render(cut, area(word="B", clear="box", centre=36, moves=((a_box, -16, 0),)))
+
+
+def test_bg_box_measures_colours_in_a_smaller_box_with_the_same_rows(content):
+    cut = it.Cutter(it.Content(content))
+    wide = area(box=(5, 4, 43, 11), bg_box=BOX, clear="text")  # reaches the columns next to the frame
+    out = pixels(it.render(cut, wide))
+    assert all(out[(x, y)] in (BG, INK, SHADE) for y in range(4, 11) for x in range(6, 42))
+    with pytest.raises(mt.TextureError, match="rows"):
+        it.render(cut, area(bg_box=(6, 5, 42, 11)))
