@@ -142,6 +142,10 @@ def _referenced(patches: list[dict], files: dict[str, bytes], errors: list[str],
             for k, v in (p.get("Entries") or {}).items():
                 if isinstance(v, str) and "<x id=" in v:
                     errors.append(f"{target}/{k}: leftover placeholder")
+            for k, fs in (p.get("Fields") or {}).items():
+                for i, v in (fs.items() if isinstance(fs, dict) else ()):
+                    if isinstance(v, str) and "<x id=" in v:
+                        errors.append(f"{target}/{k} field {i}: leftover placeholder")
 
 
 def validate_zip(data: bytes, version: str | None = None) -> list[str]:

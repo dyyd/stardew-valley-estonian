@@ -5,8 +5,11 @@ from collections import Counter
 
 import pytest
 
+from cpsim import CPError, apply_patch
+from sdvet import build
 from sdvet.build import (BUTTON_ASSET, BuildError, assemble, collect, english_name_kept, fix_credits, main,
-                         normalise, png_size, rebuild_record, rebuild_script, segment_spans, validate, write_pack)
+                         normalise, patch_edits, png_size, rebuild_record, rebuild_script, segment_spans, validate,
+                         write_pack)
 from sdvet.db import Store
 from sdvet.extract import extract, script_segments
 
@@ -163,9 +166,9 @@ def test_build_pack_picks_reviewed_then_clean_candidate(tmp_path, capsys):
         store.replace_candidate(rid("Strings/credits", k), "claude-opus-5-5", "eng", t, [])
     edits, skipped, sources = collect(store, content, {"ui", "items"})
     assert edits == {
-        "Data/Boots": {"504": "Sneakers/Õhuke./50/1/0/0/Tossud"},
-        "Strings/UI": {"A": "Õunake", "B": "Banaan"},
-        "Strings/credits": {"1": "[3]Kood:"},
+        "Data/Boots": {"Fields": {"504": {"1": "Õhuke.", "6": "Tossud"}}},
+        "Strings/UI": {"Entries": {"A": "Õunake", "B": "Banaan"}},
+        "Strings/credits": {"Entries": {"1": "[3]Kood:"}},
     }
     assert skipped == Counter({"candidate has problems": 1, "no candidate": 2, "credits sprite command": 1,
                                "credits name": 1})
@@ -180,6 +183,10 @@ def test_build_pack_picks_reviewed_then_clean_candidate(tmp_path, capsys):
     assert (out / "assets" / "LanguageButton.png").exists()
     m = json.loads((out / "manifest.json").read_text(encoding="utf-8"))
     assert m["UniqueID"] == "sdvet.EestiKeel" and m["Version"] == "0.1.0-dev"
+    boots = json.loads((out / "assets" / "data" / "Data_Boots.json").read_text(encoding="utf-8"))["Changes"][0]
+    assert "Entries" not in boots and boots["Fields"] == {"504": {"1": "Õhuke.", "6": "Tossud"}}
+    original = json.loads((content / "Data" / "Boots.json").read_text(encoding="utf-8"))
+    assert apply_patch("Data/Boots", original, boots) == {"504": "Sneakers/Õhuke./50/1/0/0/Tossud"}
 
 
 # --- textures ----------------------------------------------------------------------------
@@ -279,3 +286,132 @@ def test_english_name_kept_in_name_description_rows():
     assert english_name_kept(en, "Hilltop Test Farm_Väljamõeldud vihje.")
     assert not english_name_kept(en, "Mäefarm_Väljamõeldud vihje.")
     assert not english_name_kept("Farm_Ranching", "Farm_Ranching")
+
+
+# --- Content Patcher Fields edits for records ----------------------------------------------
+# Invented records, shaped like the game's (name/description text fields between numeric fields).
+
+GIFTS = {"Gus": "Thanks, pal!/100 200/Hmm, not bad./300/Ugh./400/Yuck!/500 600/Okay./700/ "}
+WIDGETS = {"7": "Spoon Hat/A shiny spoon./true/true//Spoon Hat", "8": "Fork Hat/Pointy./false/true//Fork Hat"}
+MEDALS = {"0": "Seedling^Plant 3 seeds^true^-1^-1", "1": "Sprout^Water 9 seeds^true^0^-1"}
+
+
+def rows_of(tmp_path, asset, data):
+    """Extract the invented asset like the game's and return its (key, English) rows."""
+    content = tmp_path / "content"
+    write(content, asset, data)
+    store = Store(tmp_path / f"{asset.replace('/', '_')}.db")
+    extract(content, store)
+    rows = store.db.execute("SELECT key, en FROM strings WHERE asset=?", (asset,))
+    return content, [(r["key"], r["en"]) for r in rows]
+
+
+def estonian(rows):
+    """A stand-in translation that changes every text field."""
+    return [(k, f"ET {en}") for k, en in rows]
+
+
+@pytest.mark.parametrize("asset,data", [("Data/NPCGiftTastes", GIFTS), ("Data/hats", WIDGETS),
+                                        ("Data/Achievements", MEDALS)])
+def test_records_become_fields_edits_that_round_trip(tmp_path, asset, data):
+    _, rows = rows_of(tmp_path, asset, data)
+    assert rows and all("#f" in k for k, _ in rows)
+    tr = estonian(rows)
+    expected = {**data, **assemble(asset, data, tr, Counter())}
+    patch = patch_edits(asset, data, tr, Counter())
+    assert set(patch) == {"Fields"}
+    assert apply_patch(asset, data, patch) == expected
+    # every Fields index is a translated (text) field; non-text fields are never shipped
+    text_idx = {(build.split_key(k)[0], str(build.split_key(k)[2])) for k, _ in rows}
+    assert {(k, i) for k, fs in patch["Fields"].items() for i in fs} == text_idx
+    # English text in, nothing out
+    assert patch_edits(asset, data, rows, Counter()) == {}
+
+
+def test_fields_edit_leaves_non_text_fields_alone_even_when_another_mod_changed_them(tmp_path):
+    _, rows = rows_of(tmp_path, "Data/NPCGiftTastes", GIFTS)
+    patch = patch_edits("Data/NPCGiftTastes", GIFTS, estonian(rows), Counter())
+    assert patch["Fields"]["Gus"] == {"0": "ET Thanks, pal!", "2": "ET Hmm, not bad.", "4": "ET Ugh.",
+                                      "6": "ET Yuck!", "8": "ET Okay."}
+    modded = {"Gus": GIFTS["Gus"].replace("100 200", "100 200 999")}  # another mod adds a loved gift
+    got = apply_patch("Data/NPCGiftTastes", modded, patch)["Gus"].split("/")
+    assert got[1] == "100 200 999" and got[0] == "ET Thanks, pal!"
+
+
+def test_only_changed_fields_are_patched_and_achievements_split_on_caret(tmp_path):
+    _, rows = rows_of(tmp_path, "Data/Achievements", MEDALS)
+    tr = [(k, "Idake" if en == "Sprout" else en) for k, en in rows]
+    patch = patch_edits("Data/Achievements", MEDALS, tr, Counter())
+    assert patch == {"Fields": {"1": {"0": "Idake"}}}
+    assert apply_patch("Data/Achievements", MEDALS, patch)["1"] == "Idake^Water 9 seeds^true^0^-1"
+
+
+def test_plain_strings_and_event_scripts_stay_whole_entries():
+    segs = script_segments(SCRIPT)
+    ok = next(i for i, g in enumerate(segs) if g.text == "Ok.")
+    ev = patch_edits("Data/Events/Town", {"k": SCRIPT}, [(f"k#q{ok}", "Olgu.")], Counter())
+    assert ev == {"Entries": {"k": SCRIPT.replace('"Ok."', '"Olgu."')}}
+    plain = patch_edits("Strings/UI", {"A": "Apple/Pie"}, [("A", "Õunakook")], Counter())
+    assert plain == {"Entries": {"A": "Õunakook"}}
+
+
+def test_record_falls_back_to_whole_entry_when_fields_cannot_express_it(monkeypatch):
+    # keys differing only by case: CP would group their Fields edits under one key
+    data = {"cap": "Cap/A cap./1", "CAP": "Big Cap/A big cap./2", "hood": "Hood/Warm./3"}
+    rows = [("cap#f1", "Müts."), ("CAP#f1", "Suur müts."), ("hood#f1", "Soe.")]
+    patch = patch_edits("Data/hats", data, rows, Counter())
+    assert patch == {"Entries": {"cap": "Cap/Müts./1", "CAP": "Big Cap/Suur müts./2"},
+                     "Fields": {"hood": {"1": "Soe."}}}
+    assert apply_patch("Data/hats", data, patch) == {**data, **assemble("Data/hats", data, rows, Counter())}
+    # the extractor splitting on another delimiter than CP does: whole entries only
+    monkeypatch.setitem(build.RECORD_SEP, "Data/hats", "^")
+    caret = {"hood": "Hood^Warm.^3"}
+    assert patch_edits("Data/hats", caret, [("hood#f1", "Soe.")], Counter()) == {"Entries": {"hood": "Hood^Soe.^3"}}
+
+
+def test_cp_simulation_rejects_what_cp_would_warn_about():
+    with pytest.raises(CPError):
+        apply_patch("Data/hats", WIDGETS, {"Fields": {"9": {"0": "x"}}})
+    with pytest.raises(CPError):
+        apply_patch("Data/hats", WIDGETS, {"Fields": {"7": {"6": "x"}}})
+
+
+def pack_with(tmp_path, asset, data, patch):
+    content, out = tmp_path / "content", tmp_path / "pack"
+    write(content, asset, data)
+    (out / "assets" / "data").mkdir(parents=True)
+    (out / "content.json").write_text(json.dumps({"Format": "2.9.0", "Changes": [
+        {"Action": "Include", "FromFile": "assets/data/x.json"}]}), encoding="utf-8")
+    (out / "assets" / "data" / "x.json").write_text(json.dumps({"Changes": [
+        {"Action": "EditData", "Target": asset, "When": {"Language": "et"}, **patch}]}), encoding="utf-8")
+    return out, content
+
+
+def test_validate_accepts_fields_edits_of_text_fields(tmp_path):
+    out, content = pack_with(tmp_path, "Data/hats", WIDGETS, {"Fields": {"7": {"0": "Lusikamüts", "1": "Läikiv."}}})
+    assert validate(out, content) == ([], {"Data/hats": 1})
+
+
+@pytest.mark.parametrize("fields,message", [
+    ({"7": {"4": "x"}}, "not a text field"),
+    ({"7": {"9": "x"}}, "no such field"),
+    ({"7": {"x": "x"}}, "no such field"),
+    ({"9": {"0": "x"}}, "key not in English asset"),
+    ({"7": {"1": "a/b"}}, "contains separator"),
+    ({"7": {"1": '<x id="1"/>'}}, "leftover placeholder"),
+    ({"7": {"1": 5}}, "non-string value"),
+    ({"7": {}}, "empty or malformed"),
+])
+def test_validate_rejects_bad_fields_edits(tmp_path, fields, message):
+    out, content = pack_with(tmp_path, "Data/hats", WIDGETS, {"Fields": fields})
+    errors, _ = validate(out, content)
+    assert len(errors) == 1 and message in errors[0], errors
+
+
+def test_validate_rejects_entry_and_fields_for_one_key_and_case_twins(tmp_path):
+    out, content = pack_with(tmp_path, "Data/hats", WIDGETS, {"Entries": {"7": WIDGETS["7"]},
+                                                              "Fields": {"7": {"1": "Läikiv."}}})
+    assert validate(out, content)[0] == ["Data/hats/7: both an entry and a Fields edit"]
+    twins = {"a": "A/x./1", "A": "B/y./2"}
+    out, content = pack_with(tmp_path / "2", "Data/hats", twins, {"Fields": {"a": {"1": "x"}, "A": {"1": "y"}}})
+    assert sum("only by case" in e for e in validate(out, content)[0]) == 2

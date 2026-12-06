@@ -12,6 +12,11 @@ Rows are reassembled per asset key against the ORIGINAL English asset in CONTENT
 - ``#f<i>`` keys replace field i of a ``/`` (or ``^``) separated record, every other field kept byte-identical;
 - ``#q<N>`` keys replace the N-th quoted dialogue segment of an event script, the rest kept byte-identical.
 
+Records (``#f`` rows: hats, Quests, Monsters, NPCGiftTastes, TV/CookingChannel, Bundles, Boots, Achievements, ...)
+are shipped as Content Patcher ``Fields`` edits that set only the translated field indexes, so the pack doesn't ship
+vanilla non-text fields again and doesn't overwrite other mods' edits to them (``patch_edits``). Plain strings and
+event scripts stay whole-entry ``Entries``: CP can't edit one quoted segment of a script.
+
 The pack registers the ``et`` custom language (Data/AdditionalLanguages) and edits the BASE assets with
 ``"When": {"Language": "et"}``; one included data file per asset under ``assets/data/``.
 
@@ -32,7 +37,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from sdvet.db import Store
-from sdvet.extract import RECORD_SEP, TEXT_COMMANDS, group_of, script_segments
+from sdvet.extract import RECORD_SEP, TEXT_COMMANDS, _new_stats, asset_rows, group_of, script_segments
 
 ENGINE = "claude-opus-5-5"
 OK_PROBLEMS = {"untranslated"}
@@ -273,6 +278,36 @@ def assemble(asset: str, original: dict, rows: list[tuple[str, str]], skipped: C
     return {k: v for k, v in out.items() if v != original[k]}
 
 
+# --- Content Patcher Fields ----------------------------------------------------------
+
+
+def cp_field_sep(asset: str) -> str:
+    """The delimiter Content Patcher splits a string entry on for ``Fields``: ``^`` for Data/Achievements (CP 1.18.1+),
+    ``/`` for every other asset (ContentPatcher EditDataPatch.GetStringFieldDelimiter)."""
+    return "^" if asset.lower() == "data/achievements" else "/"
+
+
+def patch_edits(asset: str, original: dict, rows: list[tuple[str, str]], skipped: Counter) -> dict:
+    """The EditData edits for one asset: ``{"Entries": {key: value}, "Fields": {key: {"<index>": text}}}`` (empty
+    parts left out). Records become Fields edits of only the fields that differ from the English; plain strings and
+    event scripts are whole Entries. A record falls back to a whole entry when Fields can't express it exactly:
+    the extractor's separator differs from CP's for the asset, or another Fields key differs from it only by case
+    (CP groups Fields by entry key ignoring case)."""
+    whole = assemble(asset, original, rows, skipped)
+    records = {split_key(k)[0] for k, _ in rows if split_key(k)[1] == "f"} & set(whole)
+    sep = RECORD_SEP.get(asset, "/")
+    if sep != cp_field_sep(asset):
+        records = set()
+    folded = Counter(k.lower() for k in records)
+    records = {k for k in records if folded[k.lower()] == 1}
+    entries = {k: v for k, v in whole.items() if k not in records}
+    fields = {}
+    for k in sorted(records):
+        old, new = original[k].split(sep), whole[k].split(sep)
+        fields[k] = {str(i): n for i, (o, n) in enumerate(zip(old, new)) if o != n}
+    return {part: v for part, v in (("Entries", entries), ("Fields", fields)) if v}
+
+
 # --- pack ------------------------------------------------------------------------
 
 
@@ -380,7 +415,7 @@ def shipped_rows(store: Store, groups: set[str], skipped: Counter | None = None,
 
 
 def collect(store: Store, content: Path, groups: set[str]):
-    """Return ({asset: {key: value}}, skipped Counter, sources Counter)."""
+    """Return ({asset: patch_edits(...)}, skipped Counter, sources Counter)."""
     skipped, sources = Counter(), Counter()
     per_asset: dict[str, list[tuple[str, str]]] = defaultdict(list)
     for r, text in shipped_rows(store, groups, skipped, sources):
@@ -396,13 +431,14 @@ def collect(store: Store, content: Path, groups: set[str]):
             # e.g. Strings/credits is a JSON list; CP keys list entries differently, not handled yet
             skipped[f"{asset} is a list asset (not patched)"] += len(rows)
             continue
-        entries = assemble(asset, original, rows, skipped)
-        if entries:
-            edits[asset] = entries
+        patch = patch_edits(asset, original, rows, skipped)
+        if patch:
+            edits[asset] = patch
     return edits, skipped, sources
 
 
-def write_pack(out: Path, edits: dict[str, dict[str, str]], assets: Path = PACK_ASSETS) -> None:
+def write_pack(out: Path, edits: dict[str, dict], assets: Path = PACK_ASSETS) -> None:
+    """edits: {asset: {"Entries": ..., "Fields": ...}} as made by ``patch_edits``."""
     textures = load_textures(assets)
     if out.exists():
         shutil.rmtree(out)
@@ -410,9 +446,10 @@ def write_pack(out: Path, edits: dict[str, dict[str, str]], assets: Path = PACK_
     for t in textures:
         shutil.copyfile(assets / t["file"], out / "assets" / t["file"])
     changes = language_changes() + texture_changes(textures)
-    for asset, entries in edits.items():
+    for asset, parts in edits.items():
         rel = asset_file(asset)
-        patch = {"Action": "EditData", "Target": asset, "When": {"Language": LANG}, "Entries": entries}
+        patch = {"Action": "EditData", "Target": asset, "When": {"Language": LANG}}
+        patch.update({part: parts[part] for part in ("Entries", "Fields") if parts.get(part)})
         _dump(out / rel, {"Changes": [patch]})
         changes.append({"Action": "Include", "FromFile": rel})
     _dump(out / "manifest.json", manifest())
@@ -475,8 +512,57 @@ def validate_images(out: Path, changes: list[dict], images: Path | None) -> list
     return errors
 
 
+def text_fields(content: Path, asset: str) -> dict[str, set[int]]:
+    """{entry key: indexes of its text fields}, as the extractor finds them in the English asset."""
+    out: dict[str, set[int]] = defaultdict(set)
+    for r in asset_rows(content, asset, _new_stats()):
+        k, kind, n = split_key(r["key"])
+        if kind == "f":
+            out[k].add(n)
+    return out
+
+
+def validate_fields(asset: str, original: dict, fields, text_idx: dict[str, set[int]]) -> list[str]:
+    """A Fields edit may only set existing text field indexes of an existing string record, with plain text."""
+    if not isinstance(fields, dict):
+        return [f"{asset}: Fields is not an object"]
+    errors = []
+    sep = cp_field_sep(asset)
+    if RECORD_SEP.get(asset, "/") != sep:
+        errors.append(f"{asset}: Fields edits, but CP splits on {sep!r} and the extractor on "
+                      f"{RECORD_SEP.get(asset, '/')!r}")
+    folded = Counter(k.lower() for k in fields)
+    for k, fs in fields.items():
+        if folded[k.lower()] > 1:
+            errors.append(f"{asset}/{k}: Fields key differs from another only by case")
+        if k not in original:
+            errors.append(f"{asset}/{k}: key not in English asset")
+            continue
+        if not isinstance(original[k], str):
+            errors.append(f"{asset}/{k}: Fields edit of a non-string value")
+            continue
+        if not isinstance(fs, dict) or not fs:
+            errors.append(f"{asset}/{k}: empty or malformed Fields edit")
+            continue
+        n = len(original[k].split(sep))
+        for i, v in fs.items():
+            where = f"{asset}/{k} field {i}"
+            if not (isinstance(i, str) and i.isdigit()) or int(i) >= n:
+                errors.append(f"{where}: no such field (record has {n})")
+                continue
+            if int(i) not in text_idx.get(k, ()):
+                errors.append(f"{where}: not a text field")
+            if not isinstance(v, str):
+                errors.append(f"{where}: non-string value")
+            elif "<x id=" in v:
+                errors.append(f"{where}: leftover placeholder")
+            elif sep in v:
+                errors.append(f"{where}: contains separator {sep!r}")
+    return errors
+
+
 def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list[str], dict[str, int]]:
-    """Return (errors, patched entries per asset)."""
+    """Return (errors, patched entries per asset; a record with a Fields edit counts once)."""
     errors, counts = [], {}
     for p in sorted(out.rglob("*.json")):
         try:
@@ -495,7 +581,13 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
             if patch.get("When") != {"Language": LANG}:
                 errors.append(f"{asset}: patch not conditioned on Language {LANG}")
             original = load_asset(content, asset)
-            for k, v in patch["Entries"].items():
+            if "Fields" in patch:
+                errors += validate_fields(asset, original, patch["Fields"], text_fields(content, asset))
+                fields = patch["Fields"] if isinstance(patch["Fields"], dict) else {}
+                overlap = set(fields) & set(patch.get("Entries") or {})
+                errors += [f"{asset}/{k}: both an entry and a Fields edit" for k in sorted(overlap)]
+                counts[asset] = counts.get(asset, 0) + len(fields)
+            for k, v in (patch.get("Entries") or {}).items():
                 if k not in original:
                     errors.append(f"{asset}/{k}: key not in English asset")
                 elif not isinstance(original[k], str) or not isinstance(v, str):
@@ -505,7 +597,7 @@ def validate(out: Path, content: Path, images: Path | None = None) -> tuple[list
                 elif (asset.startswith(("Data/Events/", "Data/Festivals/")) and isinstance(original.get(k), str)
                       and isinstance(v, str) and script_shape(v) != script_shape(original[k])):
                     errors.append(f"{asset}/{k}: event script structure changed")
-            counts[asset] = counts.get(asset, 0) + len(patch["Entries"])
+            counts[asset] = counts.get(asset, 0) + len(patch.get("Entries") or {})
     return errors, counts
 
 
