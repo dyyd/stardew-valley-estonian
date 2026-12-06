@@ -4,15 +4,19 @@ choose.
 
 Usage (from the repo root):
     uv run python tools/image_review.py --content ~/sdvet/content-unpacked [--out ~/sdvet/work/export/images]
-                                        [--name phase-a] [--scale 4]
+                                        [--name phase-a] [--scale 4] [--before DIR]
 
-Writes ``<out>/<name>.html`` and its PNGs under ``<out>/<name>/`` (outside git: they show game art).
+Writes ``<out>/<name>.html`` and its PNGs under ``<out>/<name>/`` (outside git: they show game art). ``--before``
+is a copy of an earlier ``<out>/<name>/`` folder with its ``.html`` next to it (``DIR.html``): every area whose
+Estonian render changed since then also shows the earlier render, so the owner sees before and after.
 """
 
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import html
+import re
 from pathlib import Path
 
 import image_areas
@@ -55,7 +59,29 @@ figure{margin:0} figcaption{font-size:12px;color:var(--muted)} img{image-renderi
 """
 
 
-def write_review(content: Path, out: Path, name: str = "phase-a", scale: int = 4) -> dict:
+def earlier_renders(before: Path | None, words: dict[str, str]) -> dict[str, Path]:
+    """Area id -> its Estonian render in an earlier sheet: ``<id>.et.png``, or for an area that was waiting for
+    the owner then, the preview of the alternative that is now its word (found by its caption in the HTML)."""
+    if before is None or not before.is_dir():
+        return {}
+    found = {p.name[:-len(".et.png")]: p for p in before.glob("*.et.png")}
+    page = before.with_suffix(".html")
+    if page.exists():
+        text = page.read_text(encoding="utf-8")
+        for src, caption in re.findall(r'<img src="[^"]*/([^"/]+\.alt\d+\.png)"[^>]*><figcaption>([^<]*)</figcaption>',
+                                       text):
+            aid = src.split(".alt")[0]
+            label = html.unescape(caption).split(". ", 1)[-1].split(" (")[0]
+            if aid not in found and words.get(aid) == label:
+                found[aid] = before / src
+    return found
+
+
+def same_pixels(a: Image.Image, b: Image.Image) -> bool:
+    return a.size == b.size and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes()
+
+
+def write_review(content: Path, out: Path, name: str = "phase-a", scale: int = 4, before: Path | None = None) -> dict:
     c = image_text.Content(content)
     cut = image_text.Cutter(c)
     img_dir = out / name
@@ -77,11 +103,15 @@ def write_review(content: Path, out: Path, name: str = "phase-a", scale: int = 4
              f'<p class="muted">Every picture is ×{scale}, nearest neighbour; magenta = transparent. '
              "English, Estonian, then the Estonian in its place on the sheet. Areas marked <b>needs owner "
              "choice</b> are not in the pack: pick one of the rendered alternatives.</p>")]
-    stats = {"done": [], "owner": []}
+    stats = {"done": [], "owner": [], "changed": []}
+    earlier = earlier_renders(before, {a.id: a.word for a in image_areas.AREAS if hasattr(a, "word")})
     # the full sheets with every shipped area applied, so the context pictures show neighbours translated too
     sheets: dict[str, Image.Image] = {}
+    without: dict[str, Image.Image] = {}  # area id -> the full sheet with every shipped area except this one
     for area in image_areas.AREAS:
         if not area.owner:
+            if getattr(area, "options", ()):
+                without[area.id] = sheets.get(area.asset, c.image(area.asset))
             sheets[area.asset] = image_text.render(cut, area, img=sheets.get(area.asset, c.image(area.asset)))
     for vname, asset, variant, window in make_textures.VARIANT_PATCHES:
         if vname in image_areas.VARIANT_COPIES:
@@ -105,11 +135,23 @@ def write_review(content: Path, out: Path, name: str = "phase-a", scale: int = 4
         figs = [fig(save(magnify(en, padded(area.box), scale), f"{area.id}.en.png"), "English")]
         if not owner:
             et = image_text.render(cut, area)
-            figs.append(fig(save(magnify(et, padded(area.box), scale), f"{area.id}.et.png"), "Estonian"))
+            et_crop = magnify(et, padded(area.box), scale)
+            old = earlier.get(area.id)
+            if old is not None and not same_pixels(Image.open(old), et_crop):
+                figs.append(fig(save(Image.open(old), f"{area.id}.before.png"), "Before (previous render)"))
+                stats["changed"].append(area.id)
+            figs.append(fig(save(et_crop, f"{area.id}.et.png"), "Estonian" + (" (after)" if old else "")))
             figs.append(fig(save(magnify(sheets[area.asset], ctx, scale), f"{area.id}.sheet.png"),
                             "Estonian in the sheet"))
             stats["done"].append(area.id)
         parts.append('<div class="row">' + "".join(figs) + "</div>")
+        if not owner and getattr(area, "options", ()):
+            opts = []
+            for i, (label, overrides) in enumerate(area.options):
+                im = image_text.render(cut, dataclasses.replace(area, **overrides), img=without[area.id])
+                opts.append(fig(save(magnify(im, ctx, scale), f"{area.id}.opt{i}.png"), f"{i + 2}. {label}"))
+            parts.append('<div class="muted">Other placements (not in the pack; the one above is 1.):</div>'
+                         '<div class="row">' + "".join(opts) + "</div>")
         if owner:
             alts = []
             for i, word in enumerate(area.owner):
@@ -165,10 +207,12 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--name", default="phase-a")
     ap.add_argument("--scale", type=int, default=4)
+    ap.add_argument("--before", type=Path, help="copy of an earlier <out>/<name>/ folder (its .html beside it)")
     a = ap.parse_args(argv)
-    stats = write_review(a.content.expanduser(), a.out, a.name, a.scale)
-    print(f"{len(stats['done'])} areas in the pack, {len(stats['owner'])} need an owner choice "
-          f"-> {a.out / (a.name + '.html')}")
+    stats = write_review(a.content.expanduser(), a.out, a.name, a.scale,
+                         a.before.expanduser() if a.before else None)
+    print(f"{len(stats['done'])} areas in the pack, {len(stats['owner'])} need an owner choice, "
+          f"{len(stats['changed'])} changed since --before -> {a.out / (a.name + '.html')}")
 
 
 if __name__ == "__main__":

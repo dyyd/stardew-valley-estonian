@@ -40,9 +40,13 @@ def weekday_letter(cut: Cutter, ch: str) -> Letter:
     L = cut.letter(_wd("it-IT", 0, "L"), "L")
     P = cut.letter(_wd("hu-HU", 4, "P"), "P")
     K = cut.letter(_wd("hu-HU", 1, "K"), "K")
+    leg = part(K, cols=(3, 5), rows=(-3, 1))  # the lower leg: two 2-row steps out to the baseline
     table = {
         "T": lambda: cut.letter(_wd("en", 1, "T"), "T"),
-        "K": lambda: K,
+        # K: hu's K reaches only the second row with its arm, so it reads as a lowercase k next to the other
+        # capitals; its stem and middle with the lower leg mirrored upwards as the arm (up to the cap line)
+        "K": lambda: union((part(K, cols=(0, 1)), 0, 0), (part(K, cols=(0, 3), rows=(-4, -3)), 0, 0), (leg, 0, 0),
+                           *[(part(leg, rows=(y, y + 1)), 0, -8 - 2 * y) for y in (-3, -2, -1, 0)]),
         "L": lambda: L,
         "P": lambda: P,
         # E: the F with the L's bottom bar cut to the F's width
@@ -275,14 +279,26 @@ def journal_letter(cut: Cutter, ch: str) -> Letter:
     return need(table, ch)()
 
 
+def done_letter(cut: Cutter, ch: str) -> Letter:
+    """The journal letters with a 2 px S: VALMIS has six letters for the 19 px DONE button."""
+    if ch != "S":
+        return journal_letter(cut, ch)
+    S = journal_letter(cut, "S")
+    # S as de's 2 px E/F: top and bottom bars and the middle cut to 2 columns, left side above, right side below
+    return union((part(S, cols=(0, 2), rows=(-4, -3)), 0, 0), (part(S, cols=(0, 1), rows=(-3, -2)), 0, 0),
+                 (part(S, cols=(1, 2), rows=(-2, -1)), -1, 0), (part(S, cols=(1, 2), rows=(-2, -1)), 0, 0),
+                 (part(S, cols=(2, 3), rows=(-1, 0)), -1, 0), (part(S, cols=(1, 3), rows=(0, 1)), -1, 0))
+
+
 JOURNAL = [
     TextArea("journal-new", CURSORS, NEW_BOX, JN_BASE, "UUS!", journal_letter, banded=True, recolour="blend",
              langs=JN_LANGS, centre=328.5, context=(312, 405, 370, 424)),
-    TextArea("journal-done", CURSORS, DONE_BOX, JN_BASE, "VALMIS", journal_letter, banded=True,
+    # 19 px: V A L M(tr, 4 px) I S(2 px) and five gaps need one gap less, so L and M sit together (the L's foot
+    # meets the M's stem at the baseline); the 21 px layout with every gap would put V and S against the frame.
+    TextArea("journal-done", CURSORS, DONE_BOX, JN_BASE, "VALMIS", done_letter, banded=True,
              recolour="blend", langs=JN_LANGS, centre=352.5, context=(312, 405, 370, 424),
-             owner=("OK", "VALMIS"),
-             note="VALMIS needs 21 px in the 19 px button (FERTIG fits only with 2 px letters); "
-                  "OK is pt-BR's official label"),
+             kern={("L", "M"): -1},
+             note="VALMIS (owner, 2026-12-06): 2 px S as in de's FERTIG, L and M without a gap to fit 19 px"),
 ]
 
 
@@ -295,11 +311,17 @@ def set_letter(cut: Cutter, ch: str) -> Letter:
     en = Src(CURSORS, "en", SET_BOX, "SET", SET_BASE)
     pt = Src(CURSORS, "pt-BR", SET_BOX, "AJUST", SET_BASE - 1)   # pt letters are a row shorter; base on top
     hu = Src(CURSORS, "hu-HU", SET_BOX, "MÓD", SET_BASE)
+    S, E = cut.letter(en, "S"), cut.letter(en, "E")
+    stem = part(E, cols=(0, 1))
+    corner = part(S, cols=(0, 1), rows=(-5, -4))  # the S's shaded top-left corner
     table = {
-        "S": lambda: cut.letter(en, "S"),
-        "E": lambda: cut.letter(en, "E"),
+        "S": lambda: S,
+        "E": lambda: E,
         "T": lambda: cut.letter(en, "T"),
-        "A": lambda: cut.letter(pt, "A"),
+        # A: pt's A is a row shorter than en's S and E, so it is built from en's E: two stems, the top bar
+        # between them with the S's shaded corners, and the middle bar one row lower as the crossbar
+        "A": lambda: union((stem, 0, 0), (stem, 3, 0), (part(E, cols=(1, 3), rows=(-5, -4)), 0, 0),
+                           (part(E, cols=(1, 3), rows=(-3, -2)), 0, 1), (corner, 0, 0), (corner, 3, 0)),
         "U": lambda: cut.letter(pt, "U"),
         "M": lambda: cut.letter(hu, "M"),
         "D": lambda: cut.letter(hu, "D"),
@@ -307,18 +329,17 @@ def set_letter(cut: Cutter, ch: str) -> Letter:
     return need(table, ch)()
 
 
-OPTIONS_SET = TextArea("options-set", CURSORS, SET_BOX, SET_BASE, "MUUDA", set_letter, centre=304.5,
+OPTIONS_SET = TextArea("options-set", CURSORS, SET_BOX, SET_BASE, "SEA", set_letter, centre=304.5,
                        langs=LATIN[:-2] + ("hu-HU",), context=(290, 425, 320, 443),
-                       owner=("SEA", "MUUDA", "SET"),
-                       note="MUUDA needs 22 px in the 17 px button; SEA fits (A from pt-BR, a row shorter); "
-                            "SET keeps the English button")
+                       note="SEA (owner, 2026-12-06): S and E from en, A built from en's E and S strokes")
 
 
 AREAS: list[TextArea] = [*WEEKDAYS, HELP_WANTED, *DAY1_HINTS, *GAMEPAD_HINTS, *JOURNAL, OPTIONS_SET]
 
 # --- season names (Cursors) -------------------------------------------------------------------------------------
 # A joined script with a translucent drop shadow, one colour per season; the letters touch, so they are cut by
-# column ranges. The 5-row hand of en/de (fr's Hiver has the same size); T from hu (same capital height).
+# column ranges. The 5-row hand of en/de/es (fr's Hiver has the same size); T and l from hu's Tél (same capital
+# height). v and i come from es's Invierno (a pointed v, an i with its dot), a from es's Primav.
 
 SEASON_BOXES = {"spring": (188, 438, 220, 447), "summer": (220, 437, 254, 447),
                 "fall": (188, 447, 220, 458), "winter": (220, 447, 254, 458)}
@@ -330,12 +351,12 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
         return Src(CURSORS, lang, SEASON_BOXES[season], word, SEASON_BASE[season], ink_only=True)
     summer = s("en", "Summer", "summer")
     spring = s("en", "Spring", "spring")
-    fall = s("en", "Fall", "fall")
     herbst = Src(CURSORS, "de-DE", SEASON_BOXES["fall"], "Herbst", 453, ink_only=True)
-    hiver = s("fr-FR", "Hiver", "winter")
     fruehling = Src(CURSORS, "de-DE", SEASON_BOXES["spring"], "Frühling", 444, ink_only=True)
     sommer = s("de-DE", "Sommer", "summer")
-    tavasz = s("hu-HU", "Tavasz", "spring")
+    invierno = Src(CURSORS, "es-ES", SEASON_BOXES["winter"], "Invierno", 454, ink_only=True)
+    primav = Src(CURSORS, "es-ES", SEASON_BOXES["spring"], "Primav.", 445, ink_only=True)
+    tel = s("hu-HU", "Tél", "winter")
     u = cut.columns(summer, 225, 229)
     o = cut.columns(sommer, 225, 229)
     m_stem = part(cut.columns(sommer, 229, 235), cols=(0, 2), rows=(-3, 1))  # 4 rows of the m's left stem
@@ -348,16 +369,17 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
         "S": lambda: cut.columns(summer, 221, 225),
         "u": lambda: u,
         "e": lambda: cut.columns(summer, 241, 246),
-        "i": lambda: cut.columns(hiver, 231, 233),
+        "i": lambda: cut.columns(invierno, 232, 234),
         "g": lambda: cut.columns(spring, 213, 218),
         "s": lambda: cut.columns(herbst, 207, 211),
-        "l": lambda: cut.columns(fall, 204, 207),
-        "v": lambda: cut.columns(hiver, 233, 237),
-        "T": lambda: cut.columns(tavasz, 189, 197),
+        "v": lambda: cut.columns(invierno, 228, 232),
+        # T: hu's Tél; the end of its bar shares columns with the é
+        "T": lambda: union((cut.columns(tel, 229, 233), 0, 0), (cut.columns(tel, 233, 235, 449, 451), 4, 0)),
+        "l": lambda: cut.columns(tel, 238, 242),  # Talv's l: hu's (Tél), with its foot curling right
+        "a": lambda: cut.columns(primav, 208, 212),
         # ü: the u with the dots of de's Frühling, one empty row above it as there
         "ü": lambda: accent(u, union((cut.columns(fruehling, 198, 202, 439, 440), 0, -1))),
-        # a: de's o (Sommer) closed with the m's stem on the right; d: the same with the stem up to the capitals
-        "a": lambda: a,
+        # d: de's o (Sommer) closed with the m's stem on the right, the stem up to the capitals
         "d": lambda: union((a, 0, 0), (m_stem, 2, -3)),
         # K: de's b stem (one row taller) with the middle of the s as the lower leg and, flipped, the upper arm
         "K": lambda: union((b_stem, 0, 0), (part(b_stem, rows=(-5, -4)), 0, -1), (s_up, 2, -3), (s_diag, 2, 1)),
@@ -365,11 +387,26 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
     return need(table, ch)()
 
 
+# Suvi is short: set with en's one empty column between letters (Summer's u, m, m have it) and centred in its
+# box; the white birds above it move to the sides, as fr (Été), pt and hu move them for their words: the single
+# bird to the left end, the pair to the right end, clear of the S and the i's dot.
+# zh-CN: every Latin variant happens to draw a few letter pixels at the same place (e.g. (227, 442) in summer,
+# (210, 442) in spring); without it they count as frame and an English pixel stays next to the Estonian word.
+SEASON_LANGS = LATIN + ("zh-CN",)
+SUMMER_PAIR, SUMMER_SINGLE = (233, 438, 240, 440), (243, 438, 246, 440)
+SUMMER_KEEP_BIRDS = {"clear": "ink", "moves": ()}
 SEASONS = [
     TextArea(f"season-names-{season}", CURSORS, SEASON_BOXES[season], SEASON_BASE[season], et, season_letter,
-             clear="ink", recolour="rank", spacing=0, context=(184, 434, 256, 460))
-    for season, et in (("spring", "Kevad"), ("summer", "Suvi"), ("fall", "Sügis"), ("winter", "Talv"))
+             clear="ink", recolour="rank", spacing=0, langs=SEASON_LANGS, context=(184, 434, 256, 460))
+    for season, et in (("spring", "Kevad"), ("fall", "Sügis"), ("winter", "Talv"))
 ]
+SEASONS.insert(1, TextArea(
+    "season-names-summer", CURSORS, SEASON_BOXES["summer"], SEASON_BASE["summer"], "Suvi", season_letter,
+    clear="box", recolour="rank", spacing=1, centre=237, langs=SEASON_LANGS, context=(184, 434, 256, 460),
+    moves=((SUMMER_PAIR, 14, 0), (SUMMER_SINGLE, -22, 0)),
+    options=(("birds kept, word at the left end like en's Summer", {**SUMMER_KEEP_BIRDS, "centre": 229.5}),
+             ("birds kept, word 2 px left of centre (S clear of the birds)", {**SUMMER_KEEP_BIRDS, "centre": 235.5})),
+    note="Centred, birds moved to the ends (as fr/pt/hu move them); two placements with the birds kept below."))
 AREAS += SEASONS
 
 

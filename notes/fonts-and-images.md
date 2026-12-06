@@ -42,8 +42,19 @@
   4 ControllerMaps copies (288 px apart). A word that leaves its box raises "does not fit". Such areas carry
   `owner=(alternatives)` and are left out of the pack.
 - The mail NEW marker is copied from the wordless fr-FR "!", the same way as the skip button.
-- Pending owner choice: journal DONE (VALMIS 21 px in 19 px; OK / VALMIS) and options SET (MUUDA 22 px in 17 px;
-  SEA / MUUDA / SET). Previews: `tools/image_review.py` -> `~/sdvet/work/export/images/phase-a.html`.
+- Journal DONE is VALMIS (owner). Six letters with 1 px gaps need 21 px, the button's letter area is 19 px (en and de
+  keep a column free next to the frame; V or S against the frame merges with it), so S is 2 px wide like de's
+  FERTIG letters and L and M sit without a gap.
+- Options SET is SEA (owner). pt's A is a row shorter than en's S and E, so the A is built from en's E (stems, bars)
+  with the S's shaded corner.
+- Calendar K (kolmapäev): hu's K reaches only the second row with its arm and reads as a lowercase k; its lower
+  leg is mirrored up as the arm. No other variant of the Billboard draws a capital K.
+- Season names: fr's Hiver gives a dotless i and a round-bottomed v (too close to u), so v and i come from es's
+  Invierno, a from es's Primav. (the old a was de's o closed with an m stem), T and l from hu's Tél. Suvi uses
+  en's one empty column between letters and sits centred; the white birds move to the ends of the box (fr, pt
+  and hu move them too, `TextArea.moves`). `TextArea.options` shows other placements on the review sheet.
+- Review sheet: `tools/image_review.py --before <copy of the old images/phase-a folder>` shows the previous render
+  next to each changed area -> `~/sdvet/work/export/images/phase-a.html`.
 - The health H becomes T (tervis, owner's choice). No variant has a T, so it is a `DrawnArea`: a pixel pattern in
   colours picked from the H itself, in all three sizes. The gold coin keeps its G (owner: it matches the gold
   sign "g" in the texts), so it has no patch.

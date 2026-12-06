@@ -241,3 +241,15 @@ def test_write_text_areas_ships_drawn_areas(content, tmp_path):
     entries = mt.write_text_areas(content, out, [drawn()])
     assert entries == [{"file": "Text_drawn.png", "target": "Sprites/Sign", "action": "EditImage",
                         "area": [20, 4, 4, 3], "size": [4, 3]}]
+
+
+def test_moves_paint_english_decoration_elsewhere_in_the_box(content):
+    """A decoration of the English image (here its "A") moved to make room, as official variants move birds."""
+    c = it.Content(content)
+    cut = it.Cutter(c)
+    en = pixels(c.image("Sprites/Sign"))
+    a_box = (20, 5, 23, 10)  # the English "A" at x 20..22
+    out = pixels(it.render(cut, area(word="B", clear="box", centre=36, moves=((a_box, -13, 0),))))
+    assert all(out[(x - 13, y)] == en[(x, y)] for y in range(5, 10) for x in range(20, 23))
+    with pytest.raises(mt.TextureError, match="leaves the box"):
+        it.render(cut, area(word="B", clear="box", centre=36, moves=((a_box, -16, 0),)))

@@ -286,6 +286,11 @@ class TextArea:
     note: str = ""
     context: Rect | None = None          # region shown around the area in the review sheet
     kern: dict = field(default_factory=dict)  # (left char, right char) -> extra spacing
+    # decorations (e.g. birds) of the English image moved to make room, as official variants do: (rect of the
+    # English image, dx, dy); painted after clearing, before the letters. Use with clear="box".
+    moves: tuple[tuple[Rect, int, int], ...] = ()
+    # other placements shown on the review sheet next to the shipped one: (label, field overrides)
+    options: tuple[tuple[str, dict], ...] = ()
 
     @property
     def rect(self) -> list[int]:
@@ -385,9 +390,17 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
     if outside and strict:
         raise TextureError(f"{area.id}: {word!r} does not fit: {total}px wide in a {x1 - x0}px box, "
                            f"{len(outside)} pixels outside {area.box}")
+    en_px = cut.content.image(area.asset, "en").load()
+    decor = {(x + mx, y + my): en_px[x, y] for (rx0, ry0, rx1, ry1), mx, my in area.moves
+             for y in range(ry0, ry1) for x in range(rx0, rx1) if en_px[x, y][3]}
+    stray = [p for p in decor if not (x0 <= p[0] < x1 and y0 <= p[1] < y1)]
+    if stray:
+        raise TextureError(f"{area.id}: moved decoration leaves the box {area.box} at {stray[0]}")
     for dx, dy in [(0, 0), *area.copies]:
         clear(cut, area, out, dx, dy)
         pix = out.load()
+        for (px_, py), c in decor.items():
+            pix[px_ + dx, py + dy] = c
         for (px_, py), c in pixels.items():
             if 0 <= px_ + dx < out.width and 0 <= py + dy < out.height:
                 pix[px_ + dx, py + dy] = c
