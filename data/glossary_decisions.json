@@ -1251,5 +1251,14 @@
       "{0}"
     ],
     "reason": "Import to-do 2026-12-06: JunimoNote_BundleName frames the bundle label (Data/Bundles field 6 or Strings/BundleNames), so every bundle name is a genitive attribute: Laste pakk, Sepa pakk, Kevadsaagi pakk, Öise kalapüügi pakk. Bundle = pakk (Chat_Bundle 'Pakk valmis!')."
+  },
+  {
+    "en": "Bundle",
+    "et": "pakk",
+    "rejected": [
+      "kimp",
+      "komplekt"
+    ],
+    "reason": "Owner decision 2026-12-06 (notes #6, issue #2): a Community Center bundle is pakk everywhere (UI, completion lines, furniture), declined pakk / paki / pakki, plural pakid / pakkide / pakke; see also {0} Bundle. Kimp stays only for real bouquets (Bouquet = Lillekimp) and bunches."
   }
 ]
