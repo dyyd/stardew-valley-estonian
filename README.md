@@ -299,6 +299,8 @@ uv run pytest                                                    # tests (no gam
 uv run python -m sdvet.extract content ~/sdvet/work/strings.db   # unpacked text -> database
 uv run python tools/make_textures.py --content <unpacked PNGs>   # images (generated, not committed)
 uv run python tools/make_glyphs.py ...                           # š ž „ “ ” … – glyphs (generated, not committed)
+uv run python tools/image_inventory.py --content <unpacked PNGs> # text areas in images: diff vs official variants -> ~/sdvet/work/images
+uv run python tools/image_sheet.py                               # owner's comparison sheet (needs transcriptions.json) -> ~/sdvet/work/export/images
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
 uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the progress table (both READMEs)
