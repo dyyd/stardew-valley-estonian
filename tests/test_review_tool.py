@@ -268,6 +268,97 @@ def test_flags_and_machine_edits_follow_the_person_rule(srv):
     assert rows("flagged=1") == {} and rows("limit=50")[pebble]["done"]
 
 
+def test_history_lists_drafts_and_every_review(srv):
+    """#32: every version of a row (engine drafts, then each review row with who/action/when), the shipped one
+    marked, people beating machines as in Store.decision."""
+    get, post, ids, path = srv
+    tue = ids[("Characters/Dialogue/Zed", "Tue")]
+    store = Store(path)
+    store.add_candidate(tue, "tartunlp", "eng", "Kohtume, @.", [])
+    store.add_review(tue, "edit", "Kohtumiseni, @.", reviewer="grok-review-auto")
+    store.db.close()
+    _, row = get(f"/api/row/{tue}")
+    hist = row["history"]
+    assert [(h["kind"], h["who"], h["action"]) for h in hist] == [
+        ("draft", ENGINE, "draft"), ("draft", "grok-review", "draft"), ("draft", "tartunlp", "draft"),
+        ("review", "grok-review-auto", "edit")]
+    assert [h["shipped"] for h in hist] == [False, False, False, True]
+    assert not any(h["person"] for h in hist) and all(h["created"] for h in hist)
+    assert row["grok_auto"] and row["et"] == "Kohtumiseni, @."
+    # the owner's edit, then a later machine edit and a flag: the owner's text still ships and is marked
+    assert post({"id": tue, "action": "edit", "text": "Head aega, @."})[0] == 200
+    store = Store(path)
+    store.add_review(tue, "edit", "Nägemist, @.", reviewer="real-spelling-punct")
+    store.db.close()
+    assert post({"id": tue, "action": "flag", "note": "kontrolli"})[0] == 200
+    _, row = get(f"/api/row/{tue}")
+    tail = [(h["who"], h["action"], h["text"], h["person"], h["shipped"]) for h in row["history"][3:]]
+    assert tail == [("grok-review-auto", "edit", "Kohtumiseni, @.", False, False),
+                    (REVIEWER, "edit", "Head aega, @.", True, True),
+                    ("real-spelling-punct", "edit", "Nägemist, @.", False, False),
+                    (REVIEWER, "flag", "kontrolli", True, False)]
+    assert row["et"] == "Head aega, @." and not row["grok_auto"]
+    # a row with no review ships its main-engine draft, which is marked
+    _, go = get(f"/api/row/{ids[('Strings/UI', 'Btn_Go')]}")
+    assert [(h["who"], h["shipped"]) for h in go["history"]] == [(ENGINE, True)]
+
+
+def test_grok_auto_filter_and_pill(srv):
+    get, post, ids, path = srv
+    tue, go = ids[("Characters/Dialogue/Zed", "Tue")], ids[("Strings/UI", "Btn_Go")]
+    store = Store(path)
+    store.add_review(tue, "edit", "Kohtumiseni, @.", reviewer="grok-review-auto")
+    store.add_review(go, "edit", "Mine", reviewer="grok-review-auto")
+    store.add_review(go, "edit", "Edasi", reviewer="owner-feedback")  # a person's text beats the Grok edit
+    store.db.close()
+    rows = get("/api/list?grok_auto=1")[1]["rows"]
+    assert [r["id"] for r in rows] == [tue] and rows[0]["grok_auto"]
+    assert not {r["id"]: r for r in get("/api/list?limit=50")[1]["rows"]}[go]["grok_auto"]
+
+
+def test_revert_saves_an_earlier_version_as_an_owner_edit(srv):
+    get, post, ids, path = srv
+    tue = ids[("Characters/Dialogue/Zed", "Tue")]
+    store = Store(path)
+    store.add_review(tue, "edit", "Kohtumiseni, @.", reviewer="grok-review-auto")
+    store.db.close()
+    hist = get(f"/api/row/{tue}")[1]["history"]
+    claude = next(h for h in hist if h["who"] == ENGINE)
+    assert post({"id": tue, "action": "revert", "candidate_id": claude["id"]}) == (200, {"ok": True, "warnings": []})
+    _, row = get(f"/api/row/{tue}")
+    assert row["et"] == "Näeme, @." and not row["grok_auto"]
+    last = row["history"][-1]
+    assert (last["who"], last["action"], last["text"], last["shipped"]) == (REVIEWER, "edit", "Näeme, @.", True)
+    assert len(row["history"]) == len(hist) + 1  # nothing deleted
+    # back to the Grok edit by its review id: again a new owner edit
+    grok = next(h for h in hist if h["who"] == "grok-review-auto")
+    assert post({"id": tue, "action": "revert", "review_id": grok["id"]})[0] == 200
+    store = Store(path)
+    assert [tuple(r) for r in store.db.execute(
+        "SELECT action, text, reviewer, needed_edit FROM reviews WHERE string_id=? ORDER BY id", (tue,))] == [
+        ("edit", "Kohtumiseni, @.", "grok-review-auto", None), ("edit", "Näeme, @.", REVIEWER, 1),
+        ("edit", "Kohtumiseni, @.", REVIEWER, 1)]
+    assert shipped_text(store, store.row(tue)) == ("Kohtumiseni, @.", "reviewed")
+
+
+def test_revert_checks_and_bad_requests(srv):
+    get, post, ids, path = srv
+    tue, go = ids[("Characters/Dialogue/Zed", "Tue")], ids[("Strings/UI", "Btn_Go")]
+    store = Store(path)
+    bad = store.add_candidate(tue, "tartunlp", "eng", "Näeme.", [])  # lost the player name
+    store.add_review(tue, "flag", "hmm", reviewer=REVIEWER)
+    flag = store.db.execute("SELECT MAX(id) FROM reviews").fetchone()[0]
+    other = store.db.execute("SELECT id FROM candidates WHERE string_id=?", (go,)).fetchone()[0]
+    store.db.close()
+    s, body = post({"id": tue, "action": "revert", "candidate_id": bad})
+    assert s == 422 and any("player name" in e for e in body["errors"])
+    assert post({"id": tue, "action": "revert", "review_id": flag})[0] == 422
+    assert post({"id": tue, "action": "revert", "candidate_id": other})[0] == 404  # another row's draft
+    assert post({"id": tue, "action": "revert", "review_id": "x"})[0] == 400
+    assert post({"id": tue, "action": "revert"})[0] == 400
+    assert Store(path).db.execute("SELECT COUNT(*) FROM reviews WHERE string_id=?", (tue,)).fetchone()[0] == 1
+
+
 @pytest.mark.parametrize("text,error", [
     ("Tere, @. Ilus.", "portrait"),            # $h dropped
     ("Tere, @. @. Ilus päev.$h", "more often than in English"),

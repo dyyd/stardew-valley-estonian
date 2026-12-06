@@ -72,7 +72,15 @@
   .ctx .c { padding:3px 6px; border-radius:4px; cursor:pointer; display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:13px; }
   .ctx .c.on { background:var(--sel); }
   .ctx .c .sp { color:var(--muted); font-size:11px; }
-  .hist { font-size:12px; color:var(--muted); }
+  .ver { padding:6px 0; border-top:1px solid var(--line); }
+  .ver:first-of-type { border-top:0; }
+  .ver .who { font-size:11.5px; color:var(--muted); display:flex; gap:6px; align-items:center; flex-wrap:wrap; }
+  .ver .who b { color:var(--ink); font-weight:600; }
+  .ver .who button { margin-left:auto; padding:1px 8px; font-size:12px; }
+  .ver.ship { box-shadow:inset 3px 0 var(--accent); padding-left:8px; }
+  .ver .fl { color:var(--muted); font-style:italic; border:0; padding:0; margin:2px 0; font-size:13px; }
+  ins { background:var(--ph); text-decoration:none; border-radius:3px; }
+  del { color:var(--bad); }
   #toast { position:fixed; bottom:14px; right:14px; background:var(--ink); color:var(--bg); padding:6px 12px;
            border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none; }
   #toast.show { opacity:.92; }
@@ -101,6 +109,7 @@
   <label class="f"><input id="f-unreviewed" type="checkbox"> Not proofread yet</label>
   <label class="f"><input id="f-flagged" type="checkbox"> Flagged by a person</label>
   <label class="f"><input id="f-grok" type="checkbox"> Has a Grok suggestion</label>
+  <label class="f"><input id="f-grokauto" type="checkbox"> Shipped text is Grok's automatic edit</label>
   <label class="f"><input id="f-inconsistent" type="checkbox"> Inconsistent (glossary, identical lines)</label>
   <label class="f"><input id="f-grouped" type="checkbox" checked> Group identical lines</label>
   <label class="f">Low <select id="f-signal"><option value="">score…</option></select>
@@ -148,6 +157,7 @@ function filters() {
   if ($("f-unreviewed").checked) f.unreviewed = 1;
   if ($("f-flagged").checked) f.flagged = 1;
   if ($("f-grok").checked) f.grok = 1;
+  if ($("f-grokauto").checked) f.grok_auto = 1;
   if ($("f-inconsistent").checked) f.inconsistent = 1;
   if ($("f-grouped").checked) f.grouped = 1;
   if ($("f-signal").value) f.low = $("f-signal").value + ":" + ($("f-thr").value || "0.5");
@@ -161,7 +171,7 @@ async function init() {
   $("f-speaker").innerHTML += S.meta.speakers.map(g => `<option>${esc(g)}</option>`).join("");
   const sigs = [...new Set([...S.meta.shown_signals.filter(s => S.meta.signals.includes(s)), ...S.meta.signals])];
   $("f-signal").innerHTML += sigs.map(g => `<option>${esc(g)}</option>`).join("");
-  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-inconsistent", "f-grouped", "f-signal", "f-thr"])
+  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-grokauto", "f-inconsistent", "f-grouped", "f-signal", "f-thr"])
     $(id).addEventListener("change", () => reload());
   let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => reload(), 250); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));
@@ -227,7 +237,7 @@ function rowHtml(r, i) {
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
     <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
       ${r.copies > 1 ? `<span class="pill" title="identical English in ${r.copies} rows">×${r.copies}</span>` : ""}${r.differ ? '<span class="pill bad" title="the copies ship different Estonian">differs</span>' : ""}
-      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}</div>
+      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}</div>
     <div class="en">${esc(r.en)}</div>
     <div class="et${r.et == null ? " none" : ""}">${r.et == null ? esc("not shipped: " + r.ship) : esc(r.et)}</div></div>`;
 }
@@ -248,7 +258,6 @@ function renderDetail(check) {
   const d = S.cur; if (!d) return;
   const srcs = Object.entries(d.sources || {}).filter(([k]) => LANGS[k]);
   const scores = Object.entries(d.scores || {});
-  const hist = d.reviews.slice(-4).reverse();
   $("detail").innerHTML = `
     <div class="meta">#${d.id} · ${esc(d.group)} · ${esc(d.asset)} · ${esc(d.key)}${d.speaker ? " · <b>" + esc(d.speaker) + "</b>" : ""}
       ${d.max_len ? ` · limit ${d.max_len} chars` : ""}</div>
@@ -256,6 +265,7 @@ function renderDetail(check) {
       <b>EN</b><div>${chipHtml(d.en_chips)}</div>
       <b>ET</b><div class="et">${d.et == null ? `<span class="pill bad">not shipped: ${esc(d.ship)}</span>`
         : chipHtml(d.et_chips) + ` <span class="pill ${d.ship === "reviewed" ? "ok" : ""}">${esc(d.ship)}</span>`}
+        ${d.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}
         ${d.et != null && d.max_len ? `<span class="pill ${d.et.length > d.max_len ? "bad" : ""}">${d.et.length}/${d.max_len}</span>` : ""}</div>
       ${srcs.map(([k, v]) => `<b>${LANGS[k]}</b><div class="muted">${showText(v)}</div>`).join("")}
     </div>
@@ -274,12 +284,48 @@ function renderDetail(check) {
       ${d.grok.length ? `<button onclick="send('grok')">Use Grok's suggestion <kbd>g</kbd></button>` : ""}
     </div>
     <div id="editor"></div>
-    ${hist.length ? `<div class="hist">${hist.map(r => `${esc(r.created)} · ${esc(r.action)} · ${esc(r.reviewer || "review tool")}${r.text ? ": " + esc(r.text) : ""}`).join("<br>")}</div>` : ""}
+    ${d.history?.length ? versionsHtml(d) : ""}
     <h2>In context</h2>
     <div class="ctx">${d.context.map(c => `<div class="c${c.id === d.id ? " on" : ""}" data-id="${c.id}">
         <div>${c.speaker ? `<span class="sp">${esc(c.speaker)}</span> ` : ""}${esc(c.en)}</div>
         <div>${c.et == null ? `<span class="muted">(${esc(c.ship)})</span>` : esc(c.et)}</div></div>`).join("")}</div>`;
   for (const el of $("detail").querySelectorAll(".ctx .c, .copy .k")) el.onclick = () => openId(+el.dataset.id);
+  for (const el of $("detail").querySelectorAll(".ver button[data-vid]"))
+    el.onclick = () => send("revert", {[el.dataset.kind === "draft" ? "candidate_id" : "review_id"]: +el.dataset.vid});
+}
+
+// Other versions (issue #32): every engine draft and review row, oldest first, each diffed word by word against
+// the shipped text (struck: only in the shipped text, highlighted: only in this version). "Use this version" saves
+// it again as the owner's edit (the same checks as Edit); nothing is ever deleted.
+function wordDiff(a, b) {  // a: this version, b: shipped -> HTML
+  const A = a.split(/(\s+)/).filter(Boolean), B = b.split(/(\s+)/).filter(Boolean);
+  if (A.length * B.length > 250000) return showText(a);
+  const L = Array.from({length: A.length + 1}, () => new Uint16Array(B.length + 1));
+  for (let i = A.length - 1; i >= 0; i--) for (let j = B.length - 1; j >= 0; j--)
+    L[i][j] = A[i] === B[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  let out = "", i = 0, j = 0;
+  while (i < A.length || j < B.length) {
+    if (i < A.length && j < B.length && A[i] === B[j]) { out += showText(A[i]); i++; j++; }
+    else if (j < B.length && (i >= A.length || L[i][j + 1] >= L[i + 1][j])) { out += `<del>${showText(B[j])}</del>`; j++; }
+    else { out += `<ins>${showText(A[i])}</ins>`; i++; }
+  }
+  return out;
+}
+function versionsHtml(d) {
+  const cur = d.et ?? d.chosen;
+  const rows = d.history.map(h => {
+    const flag = h.action === "flag";
+    const same = !flag && h.text != null && h.text === cur;
+    const body = flag ? `<div class="fl">${h.text ? "flag: " + esc(h.text) : "flagged"}</div>`
+      : h.text == null ? "" : `<div>${cur == null || same ? showText(h.text) : wordDiff(h.text, cur)}</div>`;
+    const use = !flag && h.text && !same
+      ? `<button data-kind="${h.kind}" data-vid="${h.id}" title="save this text again as your edit">Use this version</button>` : "";
+    return `<div class="ver${h.shipped ? " ship" : ""}"><div class="who"><b>${esc(h.who)}</b>
+      <span>${esc(h.action)}</span><span>${esc(h.created)}</span>
+      <span class="pill ${h.person ? "ok" : ""}">${h.person ? "person" : "machine"}</span>
+      ${h.shipped ? '<span class="pill ok">shipped</span>' : same ? '<span class="pill">same as shipped</span>' : ""}${use}</div>${body}</div>`;
+  });
+  return `<div class="box"><h3>Other versions · ${d.history.length} (oldest first; <del>struck</del>: only in the shipped text, <ins>marked</ins>: only in this version)</h3>${rows.join("")}</div>`;
 }
 
 // Identical lines (issue #30): every copy of the line, ticked = a save applies to it too (untick for a per-copy
@@ -346,23 +392,24 @@ async function send(action, text) {
   const body = {id: d.id, action};
   if (action === "edit") body.text = text;
   if (action === "flag") body.note = $("note")?.value || "";
+  if (action === "revert") Object.assign(body, text);
   const ids = copyIds(); if (ids && ids.length > 1) body.ids = ids;
   const {status, data} = await api("/api/review", body);
   if (status !== 200) {
     if (action === "edit") return liveCheck();
     $("editor").innerHTML = `<div class="box"><h3>Not saved</h3><ul class="errs">${
       (data.errors || [data.error]).map(e => `<li>${esc(e)}</li>`).join("")}</ul>${
-      action === "approve" || action === "grok" ? "<div class='small muted'>Fix it with Edit (e).</div>" : ""}</div>`;
+      action === "approve" || action === "grok" || action === "revert" ? "<div class='small muted'>Fix it with Edit (e).</div>" : ""}</div>`;
     return;
   }
-  toast({approve: "Approved", edit: "Saved", grok: "Grok's suggestion saved", flag: "Flagged"}[action] +
+  toast({approve: "Approved", edit: "Saved", grok: "Grok's suggestion saved", revert: "Earlier version saved", flag: "Flagged"}[action] +
         (data.saved?.length > 1 ? ` (${data.saved.length} copies)` : "") +
         (data.warnings?.length ? " · " + data.warnings.join("; ") : ""));
   S.editing = null;
   const i = S.sel;
   const fresh = (await api("/api/row/" + d.id)).data;
   if (i >= 0 && S.rows[i]?.id === d.id) {
-    Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, done: action !== "flag", flagged: action === "flag",
+    Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, grok_auto: fresh.grok_auto, done: action !== "flag", flagged: action === "flag",
                               differ: new Set(fresh.copies.map(c => c.norm)).size > 1});
     $("r" + i).outerHTML = rowHtml(S.rows[i], i);
     $("r" + i).onclick = () => select(i); $("r" + i).dataset.b = 1;

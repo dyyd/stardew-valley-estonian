@@ -57,6 +57,9 @@ CREATE TABLE IF NOT EXISTS reviews (
 PEOPLE = ("owner-feedback", "owner-review")
 # The same test as SQL, for a ``reviews`` row (alias r).
 PERSON_SQL = f"(r.reviewer IS NULL OR r.reviewer IN ({', '.join(repr(p) for p in PEOPLE)}))"
+# Which review's text ships (``Store.decision``), as SQL over the ``reviews`` rows of one string (alias r): the first
+# row of ``WHERE <string filter> AND {DECISION_SQL}``. Used by ``decision`` and the review tool's list filters.
+DECISION_SQL = f"r.action != 'flag' ORDER BY {PERSON_SQL} DESC, r.id DESC LIMIT 1"
 
 
 def is_person(reviewer: str | None) -> bool:
@@ -247,8 +250,8 @@ class Store:
         flag included: it only marks the row for attention (``person_flagged``), and the text this rule picks keeps
         shipping. None: no decision (the build falls back to the candidate)."""
         r = self.db.execute(
-            f"SELECT r.id, r.action, r.text, r.reviewer FROM reviews r WHERE r.string_id=? AND r.action != 'flag' "
-            f"ORDER BY {PERSON_SQL} DESC, r.id DESC LIMIT 1", (string_id,)).fetchone()
+            f"SELECT r.id, r.action, r.text, r.reviewer FROM reviews r WHERE r.string_id=? AND {DECISION_SQL}",
+            (string_id,)).fetchone()
         return dict(r) if r else None
 
     def final_text(self, string_id) -> str | None:

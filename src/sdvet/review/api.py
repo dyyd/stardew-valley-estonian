@@ -10,6 +10,12 @@ Estonian), a row's details list its copies, and a save with ``ids`` (or ``apply_
 every listed copy, each as its own review row with its own checks; the Estonian is carried over to each copy with
 the codes at the same placeholder ids (``sdvet.consistency.transfer``). The "inconsistent" filter shows the rows the
 consistency check (``sdvet.consistency``, issue #31) reports.
+
+History (issue #32): a row's details list every version of its Estonian (``history``): the engine drafts and every
+review row, oldest first, with who made it, what it did and when; the review whose text ships (``Store.decision``)
+is marked. A save with action ``revert`` stores one of those versions again as a normal owner edit (same checks as
+an edit; nothing is deleted). Rows whose shipped text is an automatic Grok edit (``grok-review-auto`` decides) are
+marked ``grok_auto`` and can be listed with the ``grok_auto`` filter.
 """
 
 from __future__ import annotations
@@ -22,7 +28,7 @@ from pathlib import Path
 
 from sdvet import consistency
 from sdvet.build import ENGINE, choose, shipped_text, split_key
-from sdvet.db import PEOPLE, PERSON_SQL, Store
+from sdvet.db import DECISION_SQL, PEOPLE, PERSON_SQL, Store, is_person
 from sdvet.extract import GROUPS, group_of
 from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
@@ -35,6 +41,7 @@ assert REVIEWER in PEOPLE
 # Score signals shown when present (PLAN.md, issue #3), besides the older "confidence".
 SIGNALS = ("cometkiwi", "backtrans_chrf", "slor", "judge", "agreement", "confidence")
 GROK = "grok-review"
+GROK_AUTO = "grok-review-auto"  # Grok suggestions applied by a machine pass (tools/import_grok_review.py)
 # Characters the vanilla game fonts are known to lack (font audit), used when the unpacked fonts are not available;
 # the glyph bundle adds some of them back (textmode.allowed_chars).
 FALLBACK_SHOWN = "šžŠŽ–—„“”’…"
@@ -49,6 +56,9 @@ ROOT = Path(__file__).resolve().parents[3]
 _PERSON_LAST = f"(SELECT r.action FROM reviews r WHERE r.string_id = s.id AND {PERSON_SQL} ORDER BY r.id DESC LIMIT 1)"
 _PROOFREAD = f"COALESCE({_PERSON_LAST} != 'flag', 0)"
 _FLAGGED = f"COALESCE({_PERSON_LAST} = 'flag', 0)"
+# The shipped text of row s is an automatic Grok edit: the review that decides (Store.decision) is grok-review-auto.
+_GROK_AUTO = (f"COALESCE((SELECT r.reviewer FROM reviews r WHERE r.string_id = s.id AND {DECISION_SQL}) = "
+              f"'{GROK_AUTO}', 0)")
 
 
 # --- fonts -----------------------------------------------------------------------------------------------------
@@ -238,7 +248,7 @@ class Review:
     # --- listing --------------------------------------------------------------------------------------------
     def _where(self, f: dict) -> tuple[str, list]:
         """SQL condition for the filters: group, asset, speaker, q (text, id or key), unreviewed, flagged, grok,
-        low, inconsistent."""
+        grok_auto, low, inconsistent."""
         cond, args = ["1"], []
         if f.get("group"):
             cond.append("COALESCE(s.grp, sdvet_group(s.asset)) = ?")
@@ -259,6 +269,8 @@ class Review:
         if f.get("grok"):
             cond.append("EXISTS (SELECT 1 FROM candidates c WHERE c.string_id = s.id AND c.engine = ?)")
             args.append(GROK)
+        if f.get("grok_auto"):  # the shipped text is an automatic Grok edit
+            cond.append(_GROK_AUTO)
         if f.get("low"):  # "signal:threshold", on the row or one of its candidates
             sig, _, thr = f["low"].partition(":")
             cond.append("EXISTS (SELECT 1 FROM scores sc WHERE sc.string_id = s.id AND sc.signal = ? AND sc.value < ?)")
@@ -281,7 +293,7 @@ class Review:
         marks = ",".join("?" * len(ids))
         rows = {r["id"]: r for r in self.db.execute(
             f"SELECT s.id, s.asset, s.key, s.en, s.speaker, s.grp, s.max_len, {_PROOFREAD} AS done, "
-            f"{_FLAGGED} AS flagged FROM strings s WHERE s.id IN ({marks})", ids)}
+            f"{_FLAGGED} AS flagged, {_GROK_AUTO} AS grok_auto FROM strings s WHERE s.id IN ({marks})", ids)}
         grok = {r[0] for r in self.db.execute(
             f"SELECT DISTINCT string_id FROM candidates WHERE engine = ? AND string_id IN ({marks})", [GROK, *ids])}
         out = []
@@ -291,6 +303,7 @@ class Review:
             out.append({"id": i, "asset": r["asset"], "key": r["key"], "speaker": r["speaker"],
                         "group": r["grp"] or group_of(r["asset"]), "en": r["en"], "et": text,
                         "ship": reason, "done": bool(r["done"]), "grok": i in grok, "flagged": bool(r["flagged"]),
+                        "grok_auto": bool(r["grok_auto"]),
                         **(extra or {}).get(i, {})})
         return out
 
@@ -409,6 +422,28 @@ class Review:
             "SELECT id FROM strings WHERE asset = ? AND id > ? ORDER BY id LIMIT 3", (r["asset"], r["id"]))]
         return self._brief([*reversed(before), r["id"], *after])
 
+    def history(self, string_id: int) -> list[dict]:
+        """Every version of the row's Estonian, oldest first: the engine drafts (``kind`` "draft", ``who`` the
+        engine) and every review row (``kind`` "review", ``who`` the reviewer, "review tool" for NULL), with
+        ``action``, ``text`` (a flag's note), ``created`` and ``person`` (``sdvet.db.PEOPLE``). ``shipped`` marks
+        the version the pack ships (``choose``: the deciding review, else the latest main-engine draft)."""
+        decision = self.store.decision(string_id)
+        chosen, reason = choose(self.store, string_id)
+        drafts = self.db.execute("SELECT id, engine, source, text, problems, created FROM candidates "
+                                 "WHERE string_id = ? ORDER BY id", (string_id,)).fetchall()
+        main = [c["id"] for c in drafts if c["engine"] == ENGINE]
+        out = [{"kind": "draft", "id": c["id"], "who": c["engine"], "action": "draft", "text": c["text"],
+                "created": c["created"], "person": False, "source": c["source"],
+                "problems": json.loads(c["problems"]),
+                "shipped": reason == "candidate" and bool(main) and c["id"] == main[-1]} for c in drafts]
+        out += [{"kind": "review", "id": r["id"], "who": r["reviewer"] or "review tool", "action": r["action"],
+                 "text": r["text"], "created": r["created"], "person": is_person(r["reviewer"]),
+                 "shipped": decision is not None and r["id"] == decision["id"] and chosen is not None}
+                for r in self.db.execute("SELECT id, action, text, created, reviewer FROM reviews "
+                                         "WHERE string_id = ? ORDER BY id", (string_id,))]
+        # drafts usually come before any review; same-second rows keep table order (drafts, then reviews)
+        return sorted(out, key=lambda h: h["created"] or "")
+
     def row(self, string_id: int) -> dict | None:
         if not self.db.execute("SELECT 1 FROM strings WHERE id = ?", (string_id,)).fetchone():
             return None
@@ -433,7 +468,9 @@ class Review:
                 "candidates": [{"engine": c["engine"], "source": c["source"], "text": c["text"],
                                 "problems": c["problems"], "scores": c["scores"]} for c in d["candidates"]],
                 "scores": {k: scores[k] for k in SIGNALS if k in scores},
-                "reviews": d["reviews"], "context": self.context(d),
+                "reviews": d["reviews"], "history": self.history(string_id),
+                "grok_auto": (self.store.decision(string_id) or {}).get("reviewer") == GROK_AUTO,
+                "context": self.context(d),
                 "copies": self.group(string_id) if len(self.copies(string_id)) > 1 else [],
                 # findings of the last consistency run (made by the "inconsistent" filter), if any
                 "consistency": self._consistency_cache[2].get(string_id, []) if self._consistency_cache else None}
@@ -441,7 +478,8 @@ class Review:
     # --- saving ---------------------------------------------------------------------------------------------
     def save(self, data: dict) -> tuple[int, dict]:
         """Store a review as the owner's. ``action``: approve (the shipped text as it is), edit (``text``), grok
-        (the Grok suggestion), flag (``note``); ``dry`` only checks. Returns (HTTP status, body); a failed check
+        (the Grok suggestion), revert (an earlier version from ``history``: ``review_id`` or ``candidate_id``, saved as
+        an edit), flag (``note``); ``dry`` only checks. Returns (HTTP status, body); a failed check
         stores nothing.
 
         Identical lines: ``ids`` (copies of the row's line, ``copies``) or ``apply_to_group`` (all of them) stores
@@ -485,6 +523,11 @@ class Review:
             if grok is None:
                 return 422, {"error": "no Grok suggestion for this row"}
             text, db_action = grok["text"], "pick"
+        elif action == "revert":
+            text, err = self._version(sid, data)
+            if err:
+                return err
+            db_action = "edit"
         else:
             return 400, {"error": f"unknown action {action!r}"}
         rows = {x["id"]: x for x in self.db.execute(
@@ -508,6 +551,26 @@ class Review:
         for i, act, t in plan:
             self.store.add_review(i, act, t, needed_edit=act != "accept", reviewer=REVIEWER)
         return 200, {"ok": True, "warnings": warnings, **({"saved": targets} if len(targets) > 1 else {})}
+
+
+    def _version(self, sid: int, data: dict) -> tuple[str | None, tuple[int, dict] | None]:
+        """The text of one of the row's earlier versions (``review_id`` or ``candidate_id``), or an error answer."""
+        for field, table in (("review_id", "reviews"), ("candidate_id", "candidates")):
+            if data.get(field) is None:
+                continue
+            try:
+                vid = int(data[field])
+            except (TypeError, ValueError):
+                return None, (400, {"error": f"{field} must be a number"})
+            v = self.db.execute(f"SELECT * FROM {table} WHERE id = ? AND string_id = ?", (vid, sid)).fetchone()
+            if v is None:
+                return None, (404, {"error": f"no {field} {vid} on row {sid}"})
+            if table == "reviews" and v["action"] == "flag":
+                return None, (422, {"error": "a flag has no Estonian to restore"})
+            if not (v["text"] or "").strip():
+                return None, (422, {"error": "that version has no text"})
+            return v["text"], None
+        return None, (400, {"error": "revert needs review_id or candidate_id"})
 
 
 def dumps(obj) -> bytes:
