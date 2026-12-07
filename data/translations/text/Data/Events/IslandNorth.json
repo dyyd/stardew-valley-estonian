@@ -1,0 +1,106 @@
+{
+  "asset": "Data/Events/IslandNorth",
+  "rows": {
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q0": {
+      "et": "Vabandust…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "4ab35227d8ddb4ed"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q1": {
+      "et": "Raske on meeles pidada, et tuleb rääkida… tavaliselt…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9daf0e89208cb1a2"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q2": {
+      "et": "Sa arvad, et ma olen veider, eks?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0f45e6ac76fcd0e"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q3": {
+      "et": "#Üldse mitte#Natuke, aga ma olen harjunud#(Kraaksu valjult)",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d36a78297cd1ef7"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q4": {
+      "et": "Aitäh, et seda ütled.",
+      "source": "claude-opus-5-5",
+      "en_hash": "238f5600bc828d86"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q5": {
+      "et": "Aitäh, mina olen ka sinuga harjunud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c51c36054c9562c8"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q6": {
+      "et": "Hehe… Sa lähed selles päris osavaks!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "af676cdf47064dcc"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q7": {
+      "et": "Vahel mõtlen, kui teistsugune mu elu oleks, kui mind poleks kunagi sellele saarele uhutud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "756eb502b3397df9"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q8": {
+      "et": "Kodus ei hoolinud ma lindudest eriti. Mulle ei tulnud pähegi kuulata, mida nad räägivad.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "db6958cae7ae5f45"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q9": {
+      "et": "Kuigi see on vist tavaline… tavaliste laste puhul.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "78b794fd5cd3124b"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q10": {
+      "et": "Huvitav, mida… tavalised lapsed minu kohta ütleksid…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fe64be1384b3c0ff"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q11": {
+      "et": "Kas sa arvad, et minust võiks kunagi jälle tavaline laps saada?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "51f2ba4e329df049"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q12": {
+      "et": "#Jah#Ei#Võib-olla…",
+      "source": "real-spelling-punct",
+      "en_hash": "06f4abbcd3dbde7d"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q13": {
+      "et": "Hmmm… Sul on vist õigus.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "083954108f27dacc"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q14": {
+      "et": "Kuigi elu sellel saarel on andnud mulle palju kogemusi, mida tavalised lapsed kunagi ei saaks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "65ca3c226b29c116"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q15": {
+      "et": "Kui papagoisid poleks olnud… kes teab, mis minust oleks saanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "f5562f1cf0938447"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q16": {
+      "et": "Mul on hea meel, et nendega kohtusin. Pean neid alati oma pereks, isegi kui see teeb mind natuke imelikuks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "798ba0219e6faf64"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q17": {
+      "et": "Igatahes, aitäh, et minuga rääkisid, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53a69ad5dc85a9b4"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q18": {
+      "et": "Võib-olla saad kunagi ka sina meie pere liikmeks, hehe.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "891caeb45f6cb5b7"
+    },
+    "6497421\\/e 6497423\\/f Leo 1000\\/w sunny\\/t 600 1800\\/Hl leoMoved#q19": {
+      "et": "Tule, ma õpetan sulle, kuidas papagoikeeles öelda \\\"Mängime!\\\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "5627fe2101f6a62c"
+    }
+  },
+  "untranslated": {}
+}

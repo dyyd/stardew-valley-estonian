@@ -1,0 +1,1341 @@
+{
+  "asset": "Strings/MovieReactions",
+  "rows": {
+    "Abigail_dislike_AfterMovie": {
+      "et": "*haigutus*… see oli ikka päris igav, eks?$6",
+      "source": "real-spelling-punct",
+      "en_hash": "4305b73a34918fd1"
+    },
+    "Abigail_dislike_BeforeMovie": {
+      "et": "Treileri järgi tundub see üks paras unerohi…$6",
+      "source": "real-spelling-punct",
+      "en_hash": "1288fffe7eb8f9c3"
+    },
+    "Abigail_dislike_DuringMovie": {
+      "et": "Ärata mind, kui midagi huvitavat juhtub.$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "532af0e748adf549"
+    },
+    "Abigail_like_AfterMovie": {
+      "et": "See oli huvitav… Mida küll mina samas olukorras oleksin teinud?",
+      "source": "real-spelling-punct",
+      "en_hash": "dc53c0df190171e3"
+    },
+    "Abigail_like_BeforeMovie": {
+      "et": "Hei! Aitäh kutse eest, mulle meeldib kinos käia.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f15b648520c57675"
+    },
+    "Abigail_love_AfterMovie": {
+      "et": "See oli päris üle võlli, aga mulle meeldis.$h",
+      "source": "owner-feedback",
+      "en_hash": "4699130a2d24cddb"
+    },
+    "Abigail_love_BeforeMovie": {
+      "et": "Ma armastan õudusfilme… Loodan, et see on hirmus!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6339674c98466f5e"
+    },
+    "Abigail_love_DuringMovie": {
+      "et": "Haha! See pole hirmus, aga ma jumaldan seda.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9834be6309e9180d"
+    },
+    "Abigail_love_DuringMovie_2": {
+      "et": "Abigail itsitab!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7c6e397bfbbb025"
+    },
+    "Abigail_spring_movie_1_AfterMovie": {
+      "et": "See oli tõesti huvitav. Kõige rohkem meeldisid mulle pesukarud… nad on nii armsad!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "cf21ccc1d4dba5e4"
+    },
+    "Abigail_spring_movie_1_BeforeMovie": {
+      "et": "Ootan põnevusega, et saaks \"avastada meie elurikast maailma\"… sina ka?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "15db19bc2a18c53d"
+    },
+    "Abigail_spring_movie_1_DuringMovie": {
+      "et": "Seda ma ei teadnudki!",
+      "source": "claude-opus-5-5",
+      "en_hash": "974f6f8bc358e734"
+    },
+    "Abigail_summer_movie_0_AfterMovie": {
+      "et": "Noh, näitlemine oli kohutav, aga mul oli ikkagi väga tore.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "744dc74b05cd6b0b"
+    },
+    "Abigail_summer_movie_0_BeforeMovie": {
+      "et": "Ma ei suuda uskuda, et \"Preeria kuningast\" tehti film… Loodan, et see on hea!",
+      "source": "real-spelling-punct",
+      "en_hash": "337cd996f0301b46"
+    },
+    "Abigail_summer_movie_0_DuringMovie": {
+      "et": "Kuula… see vana tuttav muusika on ka sees.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "b7dbb11389318fec"
+    },
+    "Alex_dislike_AfterMovie": {
+      "et": "Ma ei oska öelda, kas see oli igav või ma lihtsalt pole piisavalt tark, et sellest aru saada…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ce7ee83059012f5e"
+    },
+    "Alex_dislike_BeforeMovie": {
+      "et": "See film tundub natuke nohiklik, aga annan sellele võimaluse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "249f572f0501355c"
+    },
+    "Alex_like_AfterMovie": {
+      "et": "Hei, see oli päris hea. Aitäh, et mind kutsusid, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d867bbca2162239d"
+    },
+    "Alex_like_BeforeMovie": {
+      "et": "Hei, ma olen päris elevil, et filmi vaatama saan! Aga mingit näksi on mul küll vaja…",
+      "source": "real-spelling-punct",
+      "en_hash": "7321162464886e8f"
+    },
+    "Alex_love_AfterMovie": {
+      "et": "See oli võimas! Mu jalad surisevad siiani elevusest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04991c82ab55bc50"
+    },
+    "Alex_love_BeforeMovie": {
+      "et": "Ma olen seda juba ammu näha tahtnud. Aitäh pileti eest, @!",
+      "source": "claude-opus-5-5",
+      "en_hash": "03f6443f133526e9"
+    },
+    "Alex_summer_movie_1_AfterMovie": {
+      "et": "Hah! Mulle tõesti meeldis. Aga ma ei tea, kas ma suudaksin selliste gluteenikettade peal ellu jääda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "483e639f780e0384"
+    },
+    "Alex_summer_movie_1_BeforeMovie": {
+      "et": "See pidi päris naljakas olema, ootan seda põnevusega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcb7cfa1fa0a457a"
+    },
+    "Caroline_dislike_AfterMovie": {
+      "et": "See oli tobe… Pierre'ile meeldiks see kindlasti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0576b942fbcf1e7a"
+    },
+    "Caroline_dislike_BeforeMovie": {
+      "et": "Mul on tunne, et see valmistab pettumuse… Aga tahan seda siiski proovida.",
+      "source": "real-spelling-punct",
+      "en_hash": "9bd14f321f53b7b8"
+    },
+    "Caroline_like_AfterMovie": {
+      "et": "Polnud paha! Pean kodus Abigaililt küsima, ta on seda kindlasti näinud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2663639a24dcb04d"
+    },
+    "Caroline_like_BeforeMovie": {
+      "et": "\"{0}\"… Mul pole aimugi, millest see räägib! Loodan, et seal vägivalda pole.",
+      "source": "real-spelling-punct",
+      "en_hash": "5e63e36fc9c9d814"
+    },
+    "Caroline_love_AfterMovie": {
+      "et": "See oli võluv. Suur aitäh, et mind kutsusid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e73026e846cb0a4"
+    },
+    "Caroline_love_BeforeMovie": {
+      "et": "See film näeb nii armas välja, ma lootsin väga, et keegi mind kutsub!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d9d02e1d413fb16"
+    },
+    "Caroline_love_DuringMovie": {
+      "et": "Loodan, et vaesel väikesel saab kõik korda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7297b2f1380b900b"
+    },
+    "Caroline_summer_movie_0_AfterMovie": {
+      "et": "See oli suurepärane! Kostüümide ja kõige muuga tundus see tõesti ehtne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e6ab21f41bd71c0"
+    },
+    "Caroline_summer_movie_0_BeforeMovie": {
+      "et": "Mulle on alati meeldinud Metsiku Lääne filmid, nii et ootan seda väga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a635e02c00fdef6"
+    },
+    "Clint_like_AfterMovie": {
+      "et": "Hei… see oli päris lõbus… eks?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f8ed0b693d11f7c6"
+    },
+    "Clint_like_BeforeMovie": {
+      "et": "Nii et täna on \"poisteõhtu\", jah? Kas see tähendab, et pean ise oma näksid ostma?^Oh… K… Kas meil on siis kohting?$4",
+      "source": "real-spelling-punct",
+      "en_hash": "b0f71590ff9a59c3"
+    },
+    "Clint_like_DuringMovie": {
+      "et": "See on lihtsalt… *luks*… Joja Cola.$h^*sosistab*…Kui sa, ee… oled väsinud… võid pea mu… mu õlale panna. Heh… või ei!$4",
+      "source": "real-spelling-punct",
+      "en_hash": "2934b630e15fa115"
+    },
+    "Clint_like_DuringMovie_2": {
+      "et": "Clint võtab lonkse sildita plasku seest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3c47474a90d54be"
+    },
+    "Clint_winter_movie_1_AfterMovie": {
+      "et": "See film oli masendav…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7e46b441deca3e33"
+    },
+    "Clint_winter_movie_1_BeforeMovie": {
+      "et": "See pidi vist armastusfilm olema, eks? *ohe*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bb1f8e93d5fb81e"
+    },
+    "Clint_winter_movie_1_DuringMovie": {
+      "et": "Miks talle SEE tüüp meeldib? Täiesti ebarealistlik, kui minult küsida…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "bfacb9d0a23a33c3"
+    },
+    "Clint_winter_movie_1_DuringMovie_2": {
+      "et": "Clint kortsutab kulmu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef51a2066c5aa31c"
+    },
+    "Demetrius_like_AfterMovie": {
+      "et": "Hmm… Huvitav, millist inimmotivatsiooni tahku selle filmi narratiiv rahuldab?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "56cd9e33d9e8352b"
+    },
+    "Demetrius_like_BeforeMovie": {
+      "et": "Isegi kui film on halb, on seda huvitav analüüsida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce8fbbfd362b20f9"
+    },
+    "Demetrius_spring_movie_1_AfterMovie": {
+      "et": "Noh, mõndagi nad kindlasti ilustasid, aga enamjaolt oli see siiski õige! Igatahes oli mul tore.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9722c8a1bd741c69"
+    },
+    "Demetrius_spring_movie_1_BeforeMovie": {
+      "et": "See on täpselt minu teema… tead ju, et see meeldib mulle kindlasti.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "61e1752591f3712c"
+    },
+    "Demetrius_spring_movie_1_DuringMovie": {
+      "et": "Tehniliselt võttes pole see õige…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "57434224d31ef96f"
+    },
+    "Demetrius_spring_movie_1_DuringMovie_2": {
+      "et": "Demetrius sügab lõuga…",
+      "source": "real-spelling-punct",
+      "en_hash": "ef38dee1ded81407"
+    },
+    "Demetrius_summer_movie_1_AfterMovie": {
+      "et": "Suurepärane film… aga huvitav, kas väljaspool seda planeeti on tõesti elu?",
+      "source": "real-spelling-punct",
+      "en_hash": "60f53fbb143dfd82"
+    },
+    "Demetrius_summer_movie_1_BeforeMovie": {
+      "et": "See film toimub väidetavalt \"futuristlikus\" ühiskonnas… huvitav näha, milline see välja näeb!",
+      "source": "real-spelling-punct",
+      "en_hash": "d1632bc6c9380ff9"
+    },
+    "Demetrius_winter_movie_0_AfterMovie": {
+      "et": "Jama! See oli täiesti ebateaduslik!$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "d76a4a8a9557a211"
+    },
+    "Demetrius_winter_movie_0_BeforeMovie": {
+      "et": "Lugesin selle kohta ajalehest… ei tundunud minu teema olevat. Aga annan sellele võimaluse.",
+      "source": "real-spelling-punct",
+      "en_hash": "18a9d95caafc5b61"
+    },
+    "Demetrius_winter_movie_1_AfterMovie": {
+      "et": "Filmikunst on tollest ajast ikka pika tee käinud, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1fce8d10f19e17b"
+    },
+    "Demetrius_winter_movie_1_BeforeMovie": {
+      "et": "Väike jalutuskäik lumes paneb vere ikka korralikult liikuma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73ebc49ffd0c7c32"
+    },
+    "Demetrius_winter_movie_1_DuringMovie": {
+      "et": "Südame igatsused…? Oh! Sa mõtled \"oksütotsiini kõrgenenud taset limbilises süsteemis\".",
+      "source": "real-spelling-punct",
+      "en_hash": "f9874b9f55e52816"
+    },
+    "Demetrius_winter_movie_1_DuringMovie_2": {
+      "et": "Demetrius kortsutab kulmu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a087f078fbd63dc9"
+    },
+    "Dwarf_love_AfterMovie": {
+      "et": "Ma ei saanud mitte midagi aru, aga vilkuvad tuled olid lummavad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "124dbcdf19f4aa97"
+    },
+    "Dwarf_love_BeforeMovie": {
+      "et": "Oh, vau! Palee, mis on ehitatud ainult meelelahutuse jaoks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a30684987956d238"
+    },
+    "Dwarf_love_DuringMovie": {
+      "et": "Kääbus näib olevat sügavas transis...",
+      "source": "owner-feedback",
+      "en_hash": "8db192cc2d93ac9d"
+    },
+    "Elliott_dislike_AfterMovie": {
+      "et": "See oli väga argine, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "eabe46bfac398b2c"
+    },
+    "Elliott_dislike_BeforeMovie": {
+      "et": "Valetaksin, kui ütleksin, et ootan seda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ce0d2413b02c2401"
+    },
+    "Elliott_like_AfterMovie": {
+      "et": "Väga huvitav… Selle üle mõtisklen ma veel tükk aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "e7296bb9584f3bb3"
+    },
+    "Elliott_like_BeforeMovie": {
+      "et": "Olen vältinud igasugust infot selle filmi kohta… Mulle meeldib minna täiesti \"pimesi\"!",
+      "source": "real-spelling-punct",
+      "en_hash": "aa1f4830cd2cd6e1"
+    },
+    "Elliott_love_AfterMovie": {
+      "et": "Tunnen, nagu oleks mu vaim laetud… nagu oleks filmi energia minusse kandunud. Uskumatu!",
+      "source": "real-spelling-punct",
+      "en_hash": "7491329a1fedc60f"
+    },
+    "Elliott_love_BeforeMovie": {
+      "et": "Aiman ette, et sellest saab suurepärane õhtu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5fff046d122f897"
+    },
+    "Emily_dislike_AfterMovie": {
+      "et": "Mu energiatase on pärast seda filmi madal…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "5717940db0c77bb5"
+    },
+    "Emily_dislike_BeforeMovie": {
+      "et": "Tavaliselt käin ma positiivsemaid filme vaatamas, nii et see tuleb huvitav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d878adf4b554e80c"
+    },
+    "Emily_dislike_DuringMovie": {
+      "et": "Yoba, palun kaitse mind selle filmi tumeda energia eest.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "94205b7205343778"
+    },
+    "Emily_dislike_DuringMovie_2": {
+      "et": "Emily sosistab omaette…",
+      "source": "real-spelling-punct",
+      "en_hash": "8330a042cb0e787c"
+    },
+    "Emily_like_AfterMovie": {
+      "et": "Pärast seda on mul positiivne tunne… järelikult oli see hea film!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a0a1bce1cb2bc18a"
+    },
+    "Emily_like_BeforeMovie": {
+      "et": "Mul on hea meel sinuga filmi vaadata! Ma kipun ekraani täiesti ära kaduma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b47d97d68c1e74bb"
+    },
+    "Emily_love_AfterMovie": {
+      "et": "See film tundus omamoodi väga vaimne… kas pole? Mulle meeldis väga!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "94c1bddb4df181fb"
+    },
+    "Emily_love_BeforeMovie": {
+      "et": "Kui ma selle filmi plakatit nägin, tekkis mul pealaes väga positiivne tunne.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3ddcd1c694913fc"
+    },
+    "Emily_spring_movie_1_AfterMovie": {
+      "et": "Tunnen end natuke targemana kui enne… sina ka?",
+      "source": "real-spelling-punct",
+      "en_hash": "10a0fda509a01bf4"
+    },
+    "Emily_spring_movie_1_BeforeMovie": {
+      "et": "Sõin selle filmi jaoks valmistumiseks peotäie pähkleid… ajutoit!",
+      "source": "real-spelling-punct",
+      "en_hash": "4c9ca4adbd2cb410"
+    },
+    "Evelyn_dislike_AfterMovie": {
+      "et": "Pidin suurema osa ajast silmad kinni hoidma…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1b5a9d010468cbfd"
+    },
+    "Evelyn_dislike_BeforeMovie": {
+      "et": "Ma pole kunagi õudusfilmidest lugu pidanud, aga püüan olla avatud meelega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d009a33a72810492"
+    },
+    "Evelyn_dislike_DuringMovie": {
+      "et": "Kas juba läbi on?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f8506f058b69186"
+    },
+    "Evelyn_dislike_DuringMovie_2": {
+      "et": "Evelyn katab silmi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "14d445df9ea66971"
+    },
+    "Evelyn_like_AfterMovie": {
+      "et": "Mul on hea meel, et korralikke filme ikka veel tehakse… Mul oli väga lõbus!",
+      "source": "real-spelling-punct",
+      "en_hash": "8bb1498c3c970d1b"
+    },
+    "Evelyn_like_BeforeMovie": {
+      "et": "Väga armas sinust üks vana proua kinno kutsuda.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac795018f7cdc22d"
+    },
+    "Evelyn_love_AfterMovie": {
+      "et": "Mulle väga meeldis… nüüd tead, miks \"{0}\" klassikaks peetakse.",
+      "source": "real-spelling-punct",
+      "en_hash": "2318f96c90d60193"
+    },
+    "Evelyn_love_BeforeMovie": {
+      "et": "Enne kui see kino linna tuli, polnud ma kakskümmend aastat filmi näinud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d8b502e22ace9da"
+    },
+    "George_dislike_AfterMovie": {
+      "et": "Häbiväärne! Mis rämpsu nad tänapäeval \"filmi\" pähe müüvad… ",
+      "source": "real-spelling-punct",
+      "en_hash": "40b3b3e884e006ac"
+    },
+    "George_dislike_BeforeMovie": {
+      "et": "Hmph… Ma teen selle ajal väikese uinaku.",
+      "source": "real-spelling-punct",
+      "en_hash": "0015df91dbe4438a"
+    },
+    "George_like_AfterMovie": {
+      "et": "Heh. Võrreldes enamiku tänapäeva filmidega polnud see paha.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "22f8056b1397ee59"
+    },
+    "George_like_BeforeMovie": {
+      "et": "Hmph… Kinod pole enam endised… Aga film ise võib päris hea olla.",
+      "source": "real-spelling-punct",
+      "en_hash": "ddd0373bbc4f68a1"
+    },
+    "George_love_AfterMovie": {
+      "et": "Heh! See oli tegelikult päris hea! Aitäh kutse eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc221c523438e273"
+    },
+    "George_love_BeforeMovie": {
+      "et": "Ajaleht andis sellele \"5 tärni\", nii et olen nõus proovima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "589466dea4a25d9b"
+    },
+    "Gus_fall_movie_0_AfterMovie": {
+      "et": "Mis selle mõte oli? Ma ei saa aru. Võib-olla olen liiga vana.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "04ade0c6910896a8"
+    },
+    "Gus_fall_movie_0_BeforeMovie": {
+      "et": "Räägitakse, et see film on \"ebatavaline\"… kas see tähendab, et see on halb?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5fc8d7295af8e4f4"
+    },
+    "Gus_like_AfterMovie": {
+      "et": "Polnud üldse paha. Mul on väga hea meel, et tulin!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e592b88df81ef69"
+    },
+    "Gus_like_BeforeMovie": {
+      "et": "*nuuts* *nuuts* … Siin lõhnab millegi maitsva järele…",
+      "source": "real-spelling-punct",
+      "en_hash": "dafda9c00400d6bc"
+    },
+    "Gus_summer_movie_1_AfterMovie": {
+      "et": "Harrastusgurmaanina oli see veider gluteenitoidu kinnisidee ikka täitsa naljakas.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe021cb4c57d9e3f"
+    },
+    "Gus_summer_movie_1_BeforeMovie": {
+      "et": "Nägin selle reklaami telekast. Tundub väga naljakas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4200744b2d06c1ef"
+    },
+    "Gus_winter_movie_0_AfterMovie": {
+      "et": "See oli südantsoojendav… ja kuidagi tundub see muinasjutuline vili seal nii maitsev. Tahaks seda kunagi ise maitsta.",
+      "source": "real-spelling-punct",
+      "en_hash": "0e920262d8f48940"
+    },
+    "Gus_winter_movie_0_BeforeMovie": {
+      "et": "Pühad pole päris pühad enne, kui oled näinud filmi \"{0}\"!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f489500fc9ba109e"
+    },
+    "Haley_dislike_AfterMovie": {
+      "et": "*haigutus*… Mis? Oh… millest see film nüüd jälle rääkis?$7",
+      "source": "real-spelling-punct",
+      "en_hash": "90648bb38a80bfa6"
+    },
+    "Haley_dislike_BeforeMovie": {
+      "et": "Oh, on see üks neist \"fantaasia\"-filmidest?$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e8bdb7ca4aee2a1"
+    },
+    "Haley_like_AfterMovie": {
+      "et": "See viimane stseen… mida nad sellega öelda tahtsid?",
+      "source": "real-spelling-punct",
+      "en_hash": "9bce61b441943a70"
+    },
+    "Haley_like_BeforeMovie": {
+      "et": "Kõik räägivad sellest filmist, nii et olen seda juba ammu näha tahtnud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6321ae4ccd16905e"
+    },
+    "Haley_winter_movie_0_AfterMovie": {
+      "et": "Mul on hea meel, et lõpp oli õnnelik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "939ecd9239277825"
+    },
+    "Haley_winter_movie_0_BeforeMovie": {
+      "et": "Mmm… Siin on mõnus ja soe. Talvel on kõige parem kinos käia.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3b8cb64632f10f42"
+    },
+    "Haley_winter_movie_1_AfterMovie": {
+      "et": "See oli väga romantiline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d626dae17d31c84"
+    },
+    "Haley_winter_movie_1_BeforeMovie": {
+      "et": "Mmm… Siin on mõnus ja soe. Talvel on kõige parem kinos käia.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3b8cb64632f10f42"
+    },
+    "Harvey_dislike_AfterMovie": {
+      "et": "Mu keha tundub pärast seda filmi nagu põletikus…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "94be6b89328e4db8"
+    },
+    "Harvey_dislike_BeforeMovie": {
+      "et": "See film tundub minu jaoks natuke liiga pingeline…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "803db668dbf86530"
+    },
+    "Harvey_dislike_DuringMovie": {
+      "et": "Mul hakkab nõrk…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "7658852fb59abf75"
+    },
+    "Harvey_dislike_DuringMovie_2": {
+      "et": "Harvey vererõhk tõuseb taevasse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "738b5605835fccf1"
+    },
+    "Harvey_like_AfterMovie": {
+      "et": "See oli huvitav! \"{0}\" ei lähe mul niipea meelest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ef9840a2e390087"
+    },
+    "Harvey_like_BeforeMovie": {
+      "et": "Ma ei vaata eriti filme, aga see on hästi vastu võetud, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc64cc0fddb0029d"
+    },
+    "Harvey_love_AfterMovie": {
+      "et": "See oli suurepärane! Mul on tõesti hea meel, et mind siia tõid, @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "754b2988a5969a99"
+    },
+    "Harvey_love_BeforeMovie": {
+      "et": "Lugesin selle filmi kohta ajalehes Zuzulinna Päevaleht ülivaimustunud arvustust…",
+      "source": "owner-review",
+      "en_hash": "ee679b9bf0fbd445"
+    },
+    "Harvey_love_DuringMovie": {
+      "et": "Paneb tõesti mõtlema, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4ed0ccc5fb2cfe9"
+    },
+    "Harvey_spring_movie_1_AfterMovie": {
+      "et": "Mul on kõrgusekartus, nii et need kõrged lennuvõtted võtsid mul põlved nõrgaks… Aga kokkuvõttes oli mul tore.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "faa6bf19cc92d5dc"
+    },
+    "Harvey_spring_movie_1_BeforeMovie": {
+      "et": "Mul on selle pärast natuke närv sees… *neelatus*",
+      "source": "real-spelling-punct",
+      "en_hash": "4e56584a967a4148"
+    },
+    "Harvey_spring_movie_1_DuringMovie": {
+      "et": "Mul on hirm!$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "75ccbab7bb25f638"
+    },
+    "Harvey_spring_movie_1_DuringMovie_2": {
+      "et": "Harvey väriseb!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1db88d0ba5bb8d92"
+    },
+    "Jas_horror_AfterMovie": {
+      "et": "*nuuks*…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "56db1b7a831bf072"
+    },
+    "Jas_horror_BeforeMovie": {
+      "et": "Ma… Ma ei tea, kas mul on lubatud seda vaadata…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cffb43e143e4e796"
+    },
+    "Jas_horror_DuringMovie": {
+      "et": "Mul on hirm…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dfaf5f2e6321c09c"
+    },
+    "Jas_horror_DuringMovie_2": {
+      "et": "Jas väriseb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac37fe0a71398104"
+    },
+    "Jas_like_AfterMovie": {
+      "et": "Minu meelest oli hea! Seal oli… ee… hea \"dia-roog\"! …eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "bbb72a1c0445db03"
+    },
+    "Jas_like_BeforeMovie": {
+      "et": "See on suurte film, eks? Ma saan hakkama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa9c62fc17be27c6"
+    },
+    "Jas_like_DuringMovie": {
+      "et": "Jas noogutab ja piilub kõrvale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3e813084d9ac7f4"
+    },
+    "Jas_love_AfterMovie": {
+      "et": "See oli nii lõbus! Aitäh, et mind kaasa võtsid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a26263afcc5207e"
+    },
+    "Jas_love_BeforeMovie": {
+      "et": "Mul on nii hea meel, et saan filmi vaadata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3be8a494324f495"
+    },
+    "Jas_love_DuringMovie": {
+      "et": "Jas on vaimustuses!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e84e82a299491c4"
+    },
+    "Jodi_like_AfterMovie": {
+      "et": "Ma pole suur filmisõber… aga mul oli tore! Aitäh, @.",
+      "source": "real-spelling-punct",
+      "en_hash": "63d644c75366c4ea"
+    },
+    "Jodi_like_BeforeMovie": {
+      "et": "Loodan, et toolid on pehmed, ma olen terve päeva jalul olnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "48586f598c9a63b0"
+    },
+    "Jodi_love_AfterMovie": {
+      "et": "See oli armas… Filmi teema kõnetas mind tõesti. Aitäh, et mind kaasa võtsid!",
+      "source": "real-spelling-punct",
+      "en_hash": "e1312b7101d1c7f7"
+    },
+    "Jodi_love_BeforeMovie": {
+      "et": "Nägin seda filmi kunagi ammu. See on väga romantiline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae61a6949e33e852"
+    },
+    "Kent_dislike_AfterMovie": {
+      "et": "See oli minu jaoks raske. Aga hindan siiski, et mind kutsusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "625a07bd4b78dabd"
+    },
+    "Kent_dislike_BeforeMovie": {
+      "et": "Ma pole selle filmi suhtes päris kindel…",
+      "source": "real-spelling-punct",
+      "en_hash": "e3671b9888d01caa"
+    },
+    "Kent_dislike_DuringMovie": {
+      "et": "Kenti tabab külm higi…",
+      "source": "real-spelling-punct",
+      "en_hash": "41d1299692e5f57d"
+    },
+    "Kent_like_AfterMovie": {
+      "et": "See oli tore. Kui filmi süvened, kaovad kõik mured ja hädad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "112d85604e4d686f"
+    },
+    "Kent_like_BeforeMovie": {
+      "et": "Aitäh, et mind kinno kutsusid, @. Tsiviilellu tagasi harjuda pole lihtne, aga sinu tõttu tunnen end siin tõesti oodatuna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23a3e7f51da10edc"
+    },
+    "Kent_like_DuringMovie": {
+      "et": "See on suurepärane… tuletab meelde lihtsamaid aegu…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "105be3ac07b46a64"
+    },
+    "Kent_like_DuringMovie_2": {
+      "et": "Kenti näol on haruldane naeratus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "133e47ecbc49e754"
+    },
+    "Krobus_*_AfterMovie": {
+      "et": "Niisiis, teie liigile meeldib tundide kaupa vilkuvaid tulesid jõllitada? Väga huvitav…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "f95f6c0022aba1ce"
+    },
+    "Krobus_*_BeforeMovie": {
+      "et": "*köhatus*… Tere! Olen väga elevil, et viibin visuaalse meelelahutuse keskuses ja tarbin paisutatud maisi… täpselt nagu sina!$8#$b#*sosin*… kuidas mul läheb?$8",
+      "source": "real-spelling-punct",
+      "en_hash": "bd0abfad1d05c5c2"
+    },
+    "Krobus_fall_movie_0_AfterMovie": {
+      "et": "Ma pole harjunud riideid kandma… See on väga ebamugav!$8",
+      "source": "real-spelling-punct",
+      "en_hash": "d06a0db2e21ae29e"
+    },
+    "Krobus_fall_movie_0_BeforeMovie": {
+      "et": "Psst… Hei, see olen mina, Krobus. Kas sa tundsid mu ära?$8#$b#Kui keegi meile läheneb, räägid sina, eks?$8",
+      "source": "real-spelling-punct",
+      "en_hash": "fb442b998c72e65d"
+    },
+    "Krobus_fall_movie_0_DuringMovie": {
+      "et": "Kõik varjurahva liikmed pole sellised!$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "a157104d33b6c284"
+    },
+    "Krobus_fall_movie_0_DuringMovie_2": {
+      "et": "Krobus keeb vaikselt…",
+      "source": "real-spelling-punct",
+      "en_hash": "f27fada1713d748f"
+    },
+    "Leah_dislike_AfterMovie": {
+      "et": "See oli ikka üsna lihtsameelne, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb3cbc8cf5132ee3"
+    },
+    "Leah_dislike_BeforeMovie": {
+      "et": "Plakati järgi tundub see üsna labane.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b58d31879829dcb1"
+    },
+    "Leah_like_AfterMovie": {
+      "et": "See oli lihtne, aga hea… Nagu kinomaailma lohutustoit.",
+      "source": "real-spelling-punct",
+      "en_hash": "17cf0d73f5a5d331"
+    },
+    "Leah_like_BeforeMovie": {
+      "et": "Ma ei tea, mida sellest filmist oodata, aga püüan olla avatud meelega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a306e7d93a1860d1"
+    },
+    "Leah_love_AfterMovie": {
+      "et": "See oli suurepärane! Lugu oli väga vabalt seotud, aga vist oligi mõte kõnetada tundeid, mitte mõistust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fce3f329f6dce7b"
+    },
+    "Leah_love_BeforeMovie": {
+      "et": "See film tekitab minus tõesti huvi… Salapärane on mu nõrkus.",
+      "source": "real-spelling-punct",
+      "en_hash": "c755ccefedf82a64"
+    },
+    "Leah_spring_movie_1_AfterMovie": {
+      "et": "See oli suurepärane. Olen peaaegu kindel, et nägin ühes neist Stardew Valley õhuvõtetest isegi oma majakest!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "adce367b13842ae1"
+    },
+    "Leah_spring_movie_1_BeforeMovie": {
+      "et": "Kuulsin, et selles on tõeliselt kauneid loodusvõtteid… Ootan seda väga!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "b9f71cf65ce3f3fa"
+    },
+    "Leo_like_AfterMovie": {
+      "et": "Vau… see oli nagu võlukunst!",
+      "source": "real-spelling-punct",
+      "en_hash": "fc65189bd18b271a"
+    },
+    "Leo_like_BeforeMovie": {
+      "et": "Mul on väga hea meel siin olla. Kõik on nii huvitav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a937f37d0857519"
+    },
+    "Leo_like_DuringMovie": {
+      "et": "Leo paistab filmist väga huvitatud olevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29a5ab8d1bec8051"
+    },
+    "Leo_love_AfterMovie": {
+      "et": "Kas sa nägid? Nad näitasid saari, kust ma pärit olen… Sõnajalasaared!$h",
+      "source": "owner-feedback",
+      "en_hash": "14ac5e60e51c7714"
+    },
+    "Leo_love_BeforeMovie": {
+      "et": "Ootan seda põnevusega… Ma tahan maailma kohta kõike teada saada!",
+      "source": "real-spelling-punct",
+      "en_hash": "9860bed508730da0"
+    },
+    "Leo_love_DuringMovie": {
+      "et": "Leo on ekraani külge kleepunud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b62d9e97bdb76bdd"
+    },
+    "Lewis_dislike_AfterMovie": {
+      "et": "Hmm… Huvitav, kas selle filmi sõnumid on meie kogukonnale ikka head?",
+      "source": "real-spelling-punct",
+      "en_hash": "7fca65db200fac5a"
+    },
+    "Lewis_dislike_BeforeMovie": {
+      "et": "Hmm… Eks ole huvitav näha, mida noored tänapäeval vaatavad…",
+      "source": "real-spelling-punct",
+      "en_hash": "3e1713884966fbe8"
+    },
+    "Lewis_like_AfterMovie": {
+      "et": "Hah! See polnud üldse paha… Ütleksin, et see on \"linnapea poolt heaks kiidetud\".$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9640be2619730369"
+    },
+    "Lewis_like_BeforeMovie": {
+      "et": "Linnapeana pean teadma, milliseid filme meie kogukonnas näidatakse. Peame ju järgmise põlvkonna õrnade meelte pärast muretsema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9a96abff3161860"
+    },
+    "Lewis_spring_movie_1_AfterMovie": {
+      "et": "Fantastiline! Stardew Valley paistis seal ikka imeilus, eks? Kui nad vaid oleks ka Pelikanilinna ennast näidanud…$h",
+      "source": "owner-feedback",
+      "en_hash": "9a108c137c7aad26"
+    },
+    "Lewis_spring_movie_1_BeforeMovie": {
+      "et": "Kuberner ise soovitas mulle seda filmi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b2eac995d74d2cd"
+    },
+    "Lewis_summer_movie_0_AfterMovie": {
+      "et": "Heh, see oli suurepärane! Tõi tõesti vanad ajad meelde…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bc613a3bf891f63d"
+    },
+    "Lewis_summer_movie_0_BeforeMovie": {
+      "et": "Vaatasin lapsena kauboifilme… Tore näha, et see kunst on ikka veel elus!",
+      "source": "real-spelling-punct",
+      "en_hash": "7069d61a67d09f7a"
+    },
+    "Lewis_summer_movie_0_DuringMovie": {
+      "et": "(Huvitav, millist vuntsivaha ta kasutab?)",
+      "source": "claude-opus-5-5",
+      "en_hash": "44101a941f344d4b"
+    },
+    "Lewis_summer_movie_0_DuringMovie_2": {
+      "et": "Linnapea Lewis tundub olevat sügavalt mõtteis…",
+      "source": "real-spelling-punct",
+      "en_hash": "c34e5c5fecdc4f4b"
+    },
+    "Linus_dislike_AfterMovie": {
+      "et": "Ma pole nii paljude muljetega harjunud… vabandust, kui olin pettumust valmistav külaline, @. Hindan siiski väga, et mind kutsusid!",
+      "source": "real-spelling-punct",
+      "en_hash": "e1faa6c5c8a90e37"
+    },
+    "Linus_dislike_BeforeMovie": {
+      "et": "Tunnen end siin võõrana… Loodan, et ma kedagi ei sega.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4e9c52eb1e0f6e92"
+    },
+    "Linus_dislike_DuringMovie": {
+      "et": "Linus vaatab maha…",
+      "source": "real-spelling-punct",
+      "en_hash": "7b8f4b05ab7b09f5"
+    },
+    "Linus_spring_movie_1_AfterMovie": {
+      "et": "Milleks ekraani jõllitada, kui neid asju saab ise kogeda?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "385ad7a778c46c6d"
+    },
+    "Linus_spring_movie_1_BeforeMovie": {
+      "et": "Tunnen end siin võõrana… Loodan, et ma kedagi ei sega.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4e9c52eb1e0f6e92"
+    },
+    "Linus_spring_movie_1_DuringMovie": {
+      "et": "Linus vaatab maha…",
+      "source": "real-spelling-punct",
+      "en_hash": "7b8f4b05ab7b09f5"
+    },
+    "Marnie_like_AfterMovie": {
+      "et": "Mul oli väga tore, @! Aitäh, et minu peale mõtlesid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05ecb0c14f3d72b9"
+    },
+    "Marnie_like_BeforeMovie": {
+      "et": "Filmide osas pole ma eriti valiv… mulle meeldib peaaegu kõik!",
+      "source": "real-spelling-punct",
+      "en_hash": "43830232e7283bc2"
+    },
+    "Marnie_love_AfterMovie": {
+      "et": "Oh, mul on nii hea meel, et perel läks lõpuks kõik hästi. Ja lehmadel ka!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "891509c9dd93d724"
+    },
+    "Marnie_love_BeforeMovie": {
+      "et": "Ma tean, et see film meeldib mulle väga! Nii armas sinust, et mind kutsusid, @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "db91956662a3d8d5"
+    },
+    "Maru_like_AfterMovie": {
+      "et": "Viimase stseeniga tegid nad huvitava valiku. Mida nad sinu arust sellega öelda tahtsid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "84b06cd8748f48e5"
+    },
+    "Maru_like_BeforeMovie": {
+      "et": "Mulle väga meeldib kinos käia, isegi kui film on halb!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd33a5d7c4a476bc"
+    },
+    "Maru_spring_movie_1_AfterMovie": {
+      "et": "See oli tõesti huvitav! Mul polnud aimugi, et suurlinnas nii palju elu leidub.",
+      "source": "claude-opus-5-5",
+      "en_hash": "229d2b74d17388a1"
+    },
+    "Maru_spring_movie_1_BeforeMovie": {
+      "et": "Hei, @! Ootan seda väga… Loodan, et õpime palju!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fa338cc1c09d21d9"
+    },
+    "Maru_spring_movie_1_DuringMovie": {
+      "et": "Ah, selge… see on väga huvitav!",
+      "source": "real-spelling-punct",
+      "en_hash": "9d7db34c16daa4b2"
+    },
+    "Maru_spring_movie_1_DuringMovie_2": {
+      "et": "Maru teeb märkmeid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d3c2cb3f9a13477"
+    },
+    "Maru_summer_movie_1_AfterMovie": {
+      "et": "Noh, midagi *sellist* pole ma oma teleskoobiga küll kunagi näinud… aga see oli tõesti vinge!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "438a98eb3199d86e"
+    },
+    "Maru_summer_movie_1_BeforeMovie": {
+      "et": "See on ulmefilm, eks? Ulme juures meeldib mulle muu hulgas vaadata kõiki neid veidraid tehnoloogiaid, mis nad välja mõtlevad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfda25db459e24ce"
+    },
+    "Pam_*_AfterMovie": {
+      "et": "Heh, see polnudki paha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c32e1ec5c3ca795"
+    },
+    "Pam_*_BeforeMovie": {
+      "et": "Hei, tibu. Aitäh kutse eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be8bb4d81d7c5f9a"
+    },
+    "Penny_*_AfterMovie": {
+      "et": "Nii tore on jälle perega koos midagi ette võtta!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c63b487f131d3689"
+    },
+    "Penny_*_BeforeMovie": {
+      "et": "Emaga filmi vaadates meenuvad mulle kohe vanad ajad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a34dd64f6e570c5"
+    },
+    "Penny_*_DuringMovie": {
+      "et": "(Pam ja Penny vaatavad pingsalt!)",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea041ddacf99e962"
+    },
+    "Penny_comedy_AfterMovie": {
+      "et": "Uhh, mul on naermisest kõht krampis…!",
+      "source": "real-spelling-punct",
+      "en_hash": "a9c3b8043d07e772"
+    },
+    "Penny_comedy_BeforeMovie": {
+      "et": "Olen elevil, tahaks täna korralikult naerda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a3872181c7d42fc"
+    },
+    "Penny_comedy_DuringMovie": {
+      "et": "Kas nad tõesti just…?! Hahahaha!",
+      "source": "real-spelling-punct",
+      "en_hash": "827ada968cd62154"
+    },
+    "Penny_dislike_AfterMovie": {
+      "et": "Vabandust, kui ma sul filmi ära rikkusin, see lihtsalt polnud päris minu maitse…",
+      "source": "real-spelling-punct",
+      "en_hash": "bf29fc8df2f84e32"
+    },
+    "Penny_dislike_BeforeMovie": {
+      "et": "Ise poleks ma seda ilmselt valinud, aga püüan olla avatud meelega…",
+      "source": "real-spelling-punct",
+      "en_hash": "87dad9336e9f6bfd"
+    },
+    "Penny_family_AfterMovie": {
+      "et": "Pean kindlasti kunagi lapsed ka seda vaatama tooma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc2866a145a56f6f"
+    },
+    "Penny_family_BeforeMovie": {
+      "et": "Oh, \"{0}\"! See tundub armas ja lõbus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1fd9ea523dde753"
+    },
+    "Penny_family_DuringMovie": {
+      "et": "(Penny naeratab)",
+      "source": "claude-opus-5-5",
+      "en_hash": "53c319eb0a914753"
+    },
+    "Penny_horror_AfterMovie": {
+      "et": "Loodan, et ma täna öösel õudusunenägusid ei näe!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a609193c31b81ee"
+    },
+    "Penny_horror_BeforeMovie": {
+      "et": "Olen natuke närvis… Ma ei vaata tavaliselt õudusfilme.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2627cc33c9e7fc1b"
+    },
+    "Penny_horror_DuringMovie": {
+      "et": "Ma ei suuda vaadata…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dbde45b00a206ae0"
+    },
+    "Penny_like_AfterMovie": {
+      "et": "See oli suurepärane! Aitäh, et seda minuga vaatasid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5edad0a0c939d576"
+    },
+    "Penny_like_BeforeMovie": {
+      "et": "Hei, ma olen selle kohta head kuulnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "62639c2e68fb334e"
+    },
+    "Penny_love_AfterMovie": {
+      "et": "Imeline! Loodan, et nad teevad järje ka!",
+      "source": "claude-opus-5-5",
+      "en_hash": "537d4d33c7e7cdf1"
+    },
+    "Penny_love_BeforeMovie": {
+      "et": "Ooo, ma olen seda nii väga näha tahtnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7c26be8435edd56"
+    },
+    "Penny_seen_dislike_BeforeMovie": {
+      "et": "Hmm, ma arvan, et {2} viis mind seda vaatama…",
+      "source": "real-spelling-punct",
+      "en_hash": "c1cf9afe16ea1c98"
+    },
+    "Penny_seen_like_BeforeMovie": {
+      "et": "Nägin seda juba, {2} oli kaasas. Päris hea oli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a64af2c6508477e0"
+    },
+    "Penny_seen_love_BeforeMovie": {
+      "et": "Ooo, \"{0}\"! Nägin seda juba, {2} oli ka kaasas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "67c21e3ce4148d6f"
+    },
+    "Penny_spring_movie_0_AfterMovie": {
+      "et": "Aitäh, et mind siia kaasa võtsid, ma ei jõua ära oodata, et lastele rääkida, kui hea see oli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "eade3df4830e3e74"
+    },
+    "Penny_spring_movie_0_BeforeMovie": {
+      "et": "Ootan seda väga! Jas ja Vincent on sellest lakkamatult rääkinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c9436168d98acaf"
+    },
+    "Penny_spring_movie_0_DuringMovie": {
+      "et": "Vau, küll on vist raske niimoodi oma perest lahkuda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "adf4751da5acfa57"
+    },
+    "Penny_spring_movie_0_DuringMovie_2": {
+      "et": "Penny näib pisaraid tagasi hoidvat…",
+      "source": "real-spelling-punct",
+      "en_hash": "ac32c03c970d22b1"
+    },
+    "Pierre_like_AfterMovie": {
+      "et": "Polnud paha! Huvitav, kas neil on mingit fännikaupa, mida ma poodi võiksin võtta…",
+      "source": "real-spelling-punct",
+      "en_hash": "2503522af7345d27"
+    },
+    "Pierre_like_BeforeMovie": {
+      "et": "Ma olen tavaliselt kogu aeg tööga hõivatud, nii et on väga tore midagi sellist ette võtta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1b163fc9caff5d4"
+    },
+    "Pierre_love_AfterMovie": {
+      "et": "Hah! See polnud see, mida ootasin, aga lõpuks meeldis mulle väga! Ma tundsin Wumbuses ennast tõesti ära.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7df00d385b44f194"
+    },
+    "Pierre_love_BeforeMovie": {
+      "et": "Kasvasin üles vanade ulmefilmide peal, nii et olen uudishimulik, milline on selle žanri tänapäevane film.",
+      "source": "owner-feedback",
+      "en_hash": "217f36b9ce180095"
+    },
+    "Robin_like_AfterMovie": {
+      "et": "See oli väga lõbus, @. Mul on hea meel, et seda tegime.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fda072db998ee07f"
+    },
+    "Robin_like_BeforeMovie": {
+      "et": "Ma ei tea täpselt, millest see film räägib, aga see polegi tähtis! Hea on lihtsalt kodust välja saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b443588a86986b0"
+    },
+    "Robin_love_AfterMovie": {
+      "et": "Ma olen nüüd täitsa hoos! See oli suurepärane.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f5ab671465102e1"
+    },
+    "Robin_love_BeforeMovie": {
+      "et": "Olen viimasel ajal end kuidagi loiult tundnud, nii et märulirohke film on täpselt see, mida vajan.",
+      "source": "claude-opus-5-5",
+      "en_hash": "534933e3ad8893b5"
+    },
+    "Sam_dislike_AfterMovie": {
+      "et": "Jah… Ee… See üks tegelane oli huvitav… Ja, ee… heh…$10",
+      "source": "real-spelling-punct",
+      "en_hash": "2288b5c8d82549fa"
+    },
+    "Sam_dislike_BeforeMovie": {
+      "et": "See on mingi vana film, kus palju räägitakse, eks? Hmm… $s",
+      "source": "real-spelling-punct",
+      "en_hash": "90289b5e59152284"
+    },
+    "Sam_dislike_DuringMovie": {
+      "et": "Ah? Oh! Jah… Film on… huvitav…$10",
+      "source": "real-spelling-punct",
+      "en_hash": "190f45f58f2f03cd"
+    },
+    "Sam_dislike_DuringMovie_2": {
+      "et": "Sam mängib oma pihukonsooliga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f66bd39c01915e1f"
+    },
+    "Sam_horror_AfterMovie": {
+      "et": "See oli päris hea! Tavaliselt filmid mind ei hirmuta, aga see võttis natuke kõhedaks… Vincenti ma seda vaatama küll ei too.",
+      "source": "real-spelling-punct",
+      "en_hash": "c8e0125e46a490f0"
+    },
+    "Sam_horror_BeforeMovie": {
+      "et": "Sulle siis meeldivad õudusfilmid, jah? See on natuke üllatav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f918626797967e13"
+    },
+    "Sam_like_AfterMovie": {
+      "et": "See polnud paha! Võib-olla peaks Vincenti ka seda vaatama tooma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e91ccc63d41efe6"
+    },
+    "Sam_like_BeforeMovie": {
+      "et": "Hei, aitäh kutse eest, @... On ikka tore, et meil on nüüd linnas kino.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cbf32a2394d526f"
+    },
+    "Sam_summer_movie_1_AfterMovie": {
+      "et": "*psst*… Ära kellelegi ütle, aga ma kannan samasuguseid sokke nagu Wumbus.",
+      "source": "real-spelling-punct",
+      "en_hash": "a3fd564d1310e44f"
+    },
+    "Sam_summer_movie_1_BeforeMovie": {
+      "et": "Oh sa poiss, ma olen nii elevil! Kuulsin, et sel on äge filmimuusika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3eee98c1aaaeaa5"
+    },
+    "Sam_summer_movie_1_DuringMovie": {
+      "et": "See film on nii naljakas! Kust nad selle kõik välja mõtlevad?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "849890a6e754593c"
+    },
+    "Sam_summer_movie_1_DuringMovie_2": {
+      "et": "Sam ei suuda naeru tagasi hoida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f064305828b64317"
+    },
+    "Sandy_love_AfterMovie": {
+      "et": "See oli väga lõbus, aitäh kutse eest! Peaksin varsti koju hakkama minema…",
+      "source": "real-spelling-punct",
+      "en_hash": "b8fa69fc353af200"
+    },
+    "Sandy_love_BeforeMovie": {
+      "et": "Mul on nii hea meel, et on põhjus Pelikanilinna tulla!",
+      "source": "owner-feedback",
+      "en_hash": "d396689584a39dfe"
+    },
+    "Sebastian_dislike_AfterMovie": {
+      "et": "Sihtrühmale on see ilmselt täitsa hea film, aga minu jaoks see lihtsalt pole.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c6f6d3a5f2c9df1"
+    },
+    "Sebastian_dislike_BeforeMovie": {
+      "et": "Loodan, et see on lühike…",
+      "source": "real-spelling-punct",
+      "en_hash": "549d8917721e0a80"
+    },
+    "Sebastian_like_AfterMovie": {
+      "et": "Polnud just parim üldse, aga mul oli päris tore… aitäh kutse eest.",
+      "source": "real-spelling-punct",
+      "en_hash": "492230695711a36d"
+    },
+    "Sebastian_like_BeforeMovie": {
+      "et": "*kehitab õlgu*… Filmi plakat nägi päris lahe välja, nii et olen nõus.",
+      "source": "real-spelling-punct",
+      "en_hash": "e6b21f0339776293"
+    },
+    "Sebastian_love_AfterMovie": {
+      "et": "Parim film, mida ma ammu näinud olen… Huvitav, kuidas nad mõned neist eriefektidest tegid?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4ae4f5b559181ec6"
+    },
+    "Sebastian_love_BeforeMovie": {
+      "et": "Hei. Kuulsin, et see film on päris sünge… Ootan seda.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1ada1bdbcc9b6942"
+    },
+    "Sebastian_love_DuringMovie": {
+      "et": "See operaatoritöö on täiesti teisel tasemel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "375d86caf0d826b9"
+    },
+    "Sebastian_love_DuringMovie_2": {
+      "et": "Sebastian muigab laialt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "304320f546c96a05"
+    },
+    "Shane_dislike_AfterMovie": {
+      "et": "Mul on masendus…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "bb0351b4373b7a34"
+    },
+    "Shane_dislike_BeforeMovie": {
+      "et": "Õh… see saab valus olema.",
+      "source": "real-spelling-punct",
+      "en_hash": "c981be3fba6d458b"
+    },
+    "Shane_dislike_DuringMovie": {
+      "et": "Shane on toolis kössi vajunud…",
+      "source": "real-spelling-punct",
+      "en_hash": "4d6c734838fc4bcd"
+    },
+    "Shane_like_AfterMovie": {
+      "et": "Olgu, tunnistan… minu meelest oli see päris hea.",
+      "source": "real-spelling-punct",
+      "en_hash": "b26c853b182b16fa"
+    },
+    "Shane_like_BeforeMovie": {
+      "et": "Mõh… Jah, see võib vist okei olla. *nuuts* *nuuts* … mingi näks aitaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "de60c716c289d0ff"
+    },
+    "Shane_love_AfterMovie": {
+      "et": "Kui vaatad head filmi, võid kõik muu unustada… See on kingitus.",
+      "source": "real-spelling-punct",
+      "en_hash": "4531e153137e1e54"
+    },
+    "Shane_love_BeforeMovie": {
+      "et": "Heh. Tegelikult tahan seda isegi näha…",
+      "source": "real-spelling-punct",
+      "en_hash": "916a99cc949915de"
+    },
+    "Shane_love_DuringMovie": {
+      "et": "Olgu, see on hea…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "7af318ede6b1a91f"
+    },
+    "Shane_love_DuringMovie_2": {
+      "et": "Shane püüab mitte naeratada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9c2d13abed19f32"
+    },
+    "Shane_summer_movie_0_AfterMovie": {
+      "et": "Olgu, tunnistan… minu meelest oli see päris hea.",
+      "source": "real-spelling-punct",
+      "en_hash": "b26c853b182b16fa"
+    },
+    "Shane_summer_movie_0_BeforeMovie": {
+      "et": "Mõh… Jah, see võib vist okei olla. *nuuts* *nuuts* … mingi näks aitaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "de60c716c289d0ff"
+    },
+    "Shane_summer_movie_0_DuringMovie": {
+      "et": "Ma hoian kaabaka poolt… *röh*",
+      "source": "real-spelling-punct",
+      "en_hash": "86daa3829fed37c5"
+    },
+    "Vincent_dislike_AfterMovie": {
+      "et": "See oli igav… Ma ei saanud midagi aru.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f479524a5e0b2a74"
+    },
+    "Vincent_dislike_BeforeMovie": {
+      "et": "A… Aga… See film on ju suurtele, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c2fb7ed78a506c09"
+    },
+    "Vincent_dislike_DuringMovie": {
+      "et": "Vincent nihverdab toolil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52741fcdd819193e"
+    },
+    "Vincent_love_AfterMovie": {
+      "et": "See oli nii lõbus! Ma tahan seda uuesti vaatama minna!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "861380bcfef7c96f"
+    },
+    "Vincent_love_BeforeMovie": {
+      "et": "Ma olen nii elevil! Emme ütles, et ma saan kommi ka!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f91b87654615216"
+    },
+    "Vincent_love_DuringMovie": {
+      "et": "Vincentil on megalõbus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8cd9a2a557fa52e7"
+    },
+    "Willy_like_AfterMovie": {
+      "et": "Ah, see tuletab mulle meelde üht lugu, mida mu vana isa rääkida armastas…",
+      "source": "real-spelling-punct",
+      "en_hash": "74b8b99521ffc1ee"
+    },
+    "Willy_like_BeforeMovie": {
+      "et": "Hehe… Tasuta filmist ma küll kunagi ära ei ütle!",
+      "source": "real-spelling-punct",
+      "en_hash": "bc530e9d3e94b5cb"
+    },
+    "Wizard_*_AfterMovie": {
+      "et": "Sa kiskusid mind mu uurimistöö juurest ära *selle* pärast?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ac5ffc07da52e5b"
+    },
+    "Wizard_fall_movie_0_AfterMovie": {
+      "et": "Neile, kes esoteerilisi saladusi tunnevad, oli sellel sügav tähendus…",
+      "source": "real-spelling-punct",
+      "en_hash": "22a75b099cf1b0a1"
+    },
+    "Wizard_fall_movie_0_BeforeMovie": {
+      "et": "Tunnen, et seda hoonet läbib täna õhtul salapärane vägi…",
+      "source": "real-spelling-punct",
+      "en_hash": "cd4b5a97173fb11f"
+    },
+    "Wizard_fall_movie_0_DuringMovie": {
+      "et": "Ja mõelda vaid… asjatundmatu inimene ei aimagi, et see kõik on töötlemata, ehtne filmimaterjal!",
+      "source": "real-spelling-punct",
+      "en_hash": "22b4760f4b4d4ea2"
+    },
+    "Wizard_fall_movie_0_DuringMovie_2": {
+      "et": "Võlur vaatab, silmis sädelus...",
+      "source": "owner-feedback",
+      "en_hash": "f0e37ad1b945e4c2"
+    }
+  },
+  "untranslated": {}
+}

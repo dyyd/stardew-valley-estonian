@@ -1,0 +1,243 @@
+{
+  "asset": "Strings/MovieConcessions",
+  "rows": {
+    "AppleSlices_Description": {
+      "et": "Krõmpsud ja magusad väikesed viilud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c99a79cad219c515"
+    },
+    "AppleSlices_Name": {
+      "et": "Õunaviilud",
+      "source": "claude-opus-5-5",
+      "en_hash": "efa9d27780e590fe"
+    },
+    "BlackLicorice_Description": {
+      "et": "Sitke komm intensiivse ja terava maitsega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347d6f3a7cb11376"
+    },
+    "BlackLicorice_Name": {
+      "et": "Must lagrits",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6a73e40412c1073"
+    },
+    "CappuccinoMousseCake_Description": {
+      "et": "Väike šokolaadikook, glasuuritud cappuccino-vahuga.",
+      "source": "owner-feedback",
+      "en_hash": "689a6d443915913e"
+    },
+    "CappuccinoMousseCake_Name": {
+      "et": "Cappuccino-vahukook",
+      "source": "claude-opus-5-5",
+      "en_hash": "bac14b5f3b8fce44"
+    },
+    "ChocolatePopcorn_Description": {
+      "et": "Tavaline popkorn... aga šokolaadikattega.",
+      "source": "owner-feedback",
+      "en_hash": "42d8b37ffec34a32"
+    },
+    "ChocolatePopcorn_Name": {
+      "et": "Šokolaadipopkorn",
+      "source": "owner-feedback",
+      "en_hash": "830f21f218370e17"
+    },
+    "CottonCandy_Description": {
+      "et": "Suur roosa pilv kedratud suhkrust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb315b2a18342e3c"
+    },
+    "CottonCandy_Name": {
+      "et": "Suhkruvatt",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8a8d2fa3e4d921e"
+    },
+    "Fries_Description": {
+      "et": "Õhukesed kartuliribad, õlis friteeritud ja kergelt soolatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed6c789e6ab8d0bc"
+    },
+    "Fries_Name": {
+      "et": "Friikartulid",
+      "source": "claude-opus-5-5",
+      "en_hash": "59c492206d0de64d"
+    },
+    "HummusSnackPack_Description": {
+      "et": "Krõmpsuv ja tervislik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf565e50ac258741"
+    },
+    "HummusSnackPack_Name": {
+      "et": "Hummuse suupistepakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c240f2bd6e5d323"
+    },
+    "IceCreamSandwich_Description": {
+      "et": "Vaniljejäätis kahe šokolaadiküpsise vahel.",
+      "source": "owner-feedback",
+      "en_hash": "c6e3d5b91b1b2e50"
+    },
+    "IceCreamSandwich_Name": {
+      "et": "Jäätisevõileib",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc95b21e6714ecfb"
+    },
+    "JasmineTea_Description": {
+      "et": "Roheline tee lõhnavate jasmiiniõitega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af0742059b609055"
+    },
+    "JasmineTea_Name": {
+      "et": "Jasmiinitee",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee921a752c8fb6e4"
+    },
+    "Jawbreaker_Description": {
+      "et": "Suur kõva komm, millest jätkub terveks filmiks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ff13178c374c033"
+    },
+    "Jawbreaker_Name": {
+      "et": "Lõuamurdja",
+      "source": "claude-opus-5-5",
+      "en_hash": "09ad5dc258281045"
+    },
+    "JojaCola_Description": {
+      "et": "Ekstrasuur topsitäis Joja kuulsaimat limonaadi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4c4a61e3cfe4016"
+    },
+    "JojaCorn_Description": {
+      "et": "Joja patenteeritud maisitoit, mis on rikkalikult kaetud \"või\"-kastmega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6182dedffac864f5"
+    },
+    "JojaCorn_Name": {
+      "et": "JojaMais",
+      "source": "owner-feedback",
+      "en_hash": "8e445aa774a722f8"
+    },
+    "KaleSmoothie_Description": {
+      "et": "Täis vitamiine ja kiudaineid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8835a6187cc26da3"
+    },
+    "KaleSmoothie_Name": {
+      "et": "Lehtkapsasmuuti",
+      "source": "claude-opus-5-5",
+      "en_hash": "299a2e39b4d41312"
+    },
+    "Nachos_Description": {
+      "et": "Voolav vürtsikas juust värskelt praetud tortillakrõpsudel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7408d9cf3e922139"
+    },
+    "Nachos_Name": {
+      "et": "Nachod",
+      "source": "claude-opus-5-5",
+      "en_hash": "e20723e6f9085460"
+    },
+    "PanzanellaSalad_Description": {
+      "et": "Suvine salat saiast ja tomatitest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4a41c5606492029"
+    },
+    "PanzanellaSalad_Name": {
+      "et": "Panzanella salat",
+      "source": "claude-opus-5-5",
+      "en_hash": "79ceca6792dc241c"
+    },
+    "PersonalPizza_Description": {
+      "et": "Pitsa, mis on nii väike, et sobib suupisteks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6d38c038874d47c"
+    },
+    "PersonalPizza_Name": {
+      "et": "Minipitsa",
+      "source": "claude-opus-5-5",
+      "en_hash": "492de0aaa1bdbdd3"
+    },
+    "Popcorn_Description": {
+      "et": "Paisutatud maisiterad, kergelt soolaga puistatud ja võiga üle niristatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0c217cf9941b343"
+    },
+    "Popcorn_Name": {
+      "et": "Popkorn",
+      "source": "claude-opus-5-5",
+      "en_hash": "951e689364c979cc"
+    },
+    "RockCandy_Description": {
+      "et": "Maitsestatud suhkrukristallid käepärase pulga otsas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cf51548eee8f2f1"
+    },
+    "RockCandy_Name": {
+      "et": "Kristallkomm",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f7d2fa110327d9e"
+    },
+    "SalmonBurger_Description": {
+      "et": "Paks lõhetükk kergelt röstitud seesamikuklis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b1f697343ee395c"
+    },
+    "SalmonBurger_Name": {
+      "et": "Lõheburger",
+      "source": "claude-opus-5-5",
+      "en_hash": "05840326390604b1"
+    },
+    "SaltedPeanuts_Description": {
+      "et": "Klassikaline soolane maiuspala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31d54267a08b5f36"
+    },
+    "SaltedPeanuts_Name": {
+      "et": "Soolatud maapähklid",
+      "source": "claude-opus-5-5",
+      "en_hash": "b42201fab5130cdd"
+    },
+    "SourSlimes_Description": {
+      "et": "Pisikesed eri värvi kummilimukad. Need on üle puistatud ülihapu pulbriga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdbc5efe4f90604d"
+    },
+    "SourSlimes_Name": {
+      "et": "Hapud limukad",
+      "source": "claude-opus-5-5",
+      "en_hash": "e604c2a0d09891c5"
+    },
+    "StarCookie_Description": {
+      "et": "Tähekujuline murekook vikerkaarevärviliste suhkrupuistetega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce140070c216f0e3"
+    },
+    "StarCookie_Name": {
+      "et": "Täheküpsis",
+      "source": "claude-opus-5-5",
+      "en_hash": "0778dd5b488a4757"
+    },
+    "StardropSorbet_Description": {
+      "et": "Üksainus tilk tähepiisa essentsi muudab selle sorbeti erakordseks maiuspalaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b136300ed228f039"
+    },
+    "StardropSorbet_Name": {
+      "et": "Tähepiisa sorbett",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a351c1ea33119ce"
+    },
+    "TrufflePopcorn_Description": {
+      "et": "Vana sordi popkorn trühvlisoolaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a904a14dd273b784"
+    },
+    "TrufflePopcorn_Name": {
+      "et": "Trühvlipopkorn",
+      "source": "claude-opus-5-5",
+      "en_hash": "b003e22159a6457e"
+    }
+  },
+  "untranslated": {
+    "JojaCola_Name": "c148a1096e19b2c4"
+  }
+}

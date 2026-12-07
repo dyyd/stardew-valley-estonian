@@ -1,0 +1,356 @@
+{
+  "asset": "Characters/Dialogue/Harvey",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Oh! See on… noh, see on midagi. Ma ei oodanud, et keegi teab, et täna on mu sünnipäev.",
+      "source": "real-spelling-punct",
+      "en_hash": "053d89c2039364b2"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Oh! Suur aitäh! Ma ei oodanud, et keegi teab, et täna on mu sünnipäev.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9240a3ffdff3d1d1"
+    },
+    "AcceptGift_(O)348": {
+      "et": "Mulle? Milline kink! See näeb suurepärane välja!$h#$b#Tead, arsti seisukohalt ma alkoholi tarvitamist ei soovitaks…#$b#Aga ei saa salata, kui hea on vahel lõõgastuda ja nautida klaasi head Stardew Valley veini!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "24956b2785e47dd0"
+    },
+    "AcceptGift_(O)432": {
+      "et": "Mulle? Aitäh! See on suurepärane pastale peale niristada.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "49a50066053dbf7c"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Sa annad selle mulle? Mul on au. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c237f66dc8945028"
+    },
+    "FlowerDance_Accept": {
+      "et": "Oh! Sa… tahad minuga tantsida?$4#$b#…Jah. Väga hea meelega!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6bc7fea5c72afe80"
+    },
+    "FlowerDance_Accept_Spouse": {
+      "et": "Olen seda terve pärastlõuna oodanud! Sa särad värskes kevadõhus, mu arm.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "74a4c24b8dcb210d"
+    },
+    "FlowerDance_Decline": {
+      "et": "Oh! Vabandust… Ma, ee… kavatsen kelleltki teiselt küsida.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a0e8fcea21aec4ca"
+    },
+    "Fri4": {
+      "et": "Kui tahad mu korteris aega veeta, pole mul midagi selle vastu. Elan kliiniku kohal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56d3fdd593a86bb3"
+    },
+    "Fri10": {
+      "et": "Astu minu juurest läbi, kui sul on kunagi vaja konfidentsiaalset läbivaatust.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "57389d06ae8ed7e3"
+    },
+    "Fri": {
+      "et": "Ilus päev, eks?#$e#Tahaks, et mul oleks vähem tööd.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "53c3d33a5e39cd7e"
+    },
+    "GreenRain": {
+      "et": "Tõin igaks juhuks natuke meditsiinitarbeid kaasa. Ole väljas ettevaatlik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4b38a26e59ec363"
+    },
+    "GreenRain_2": {
+      "et": "Kui see esimest korda juhtus, muretsesime kõik, et vihm võib ohtlik olla.#$b#Aga mis siis, kui see on tegelikult kehale kasulik? Kes teab… Vähemalt taimedele paistab see hästi mõjuvat.",
+      "source": "real-spelling-punct",
+      "en_hash": "ca02e0492f2c7d8b"
+    },
+    "Introduction": {
+      "et": "Väga meeldiv tutvuda. Mina olen Harvey, kohalik arst.#$e#Teen kõigile Pelikanilinna elanikele regulaarseid läbivaatusi ja raviprotseduure. See on rahuldust pakkuv töö.#$e#Loodan, et ka sinu töö hakkab aja jooksul sama palju rahuldust pakkuma.$h",
+      "source": "owner-feedback",
+      "en_hash": "9c0ee71027e91c5a"
+    },
+    "Mon2": {
+      "et": "Tunnen end vastutavana kogu selle kogukonna tervise eest… see on natuke pingeline.#$e#See on päris väike kogukond ja mul on õnn, et saan oma patsientidega head suhted luua.",
+      "source": "real-spelling-punct",
+      "en_hash": "78163395f95be993"
+    },
+    "Mon6": {
+      "et": "Tahaksin Stardew Valleysse kauemaks jääda. Lõpuks hakkan end kogukonna osana tundma.#$e#Hea on teada, et oled kasulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3d488e68511bdd2"
+    },
+    "Mon10": {
+      "et": "Oh! Tere, @.$l#$e#Kas sul on… mõni meditsiiniline küsimus?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "0df1a80d706d350b"
+    },
+    "Mon": {
+      "et": "Kliinikus müüme ka mõnda käsimüügiravimit… astu julgelt läbi, kui tunned end kurnatuna.#$b#Ma tean, et talunikutöö on päris väsitav… ära pinguta üle!",
+      "source": "real-spelling-punct",
+      "en_hash": "3a1c32d7dd034299"
+    },
+    "Resort": {
+      "et": "Räägin sulle ühe väikese saladuse… Ma oskan ujuda ainult käiste abil.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e6777d9a475fb00f"
+    },
+    "Resort_Bar": {
+      "et": "Sellise palavusega on tähtis piisavalt juua. Küsin Gusilt, kas tal on kookosvett!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "46ddee5f3beb49e7"
+    },
+    "Resort_Chair": {
+      "et": "Tore on vahel võimalus puhata.#$b#Raske on tegelikult oma muredest lahti lasta…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4649d3669025e251"
+    },
+    "Resort_Entering": {
+      "et": "Päikesekreem? Olemas…#$b#Päikesekübar? Olemas…",
+      "source": "real-spelling-punct",
+      "en_hash": "816692c81f5adee2"
+    },
+    "Resort_Leaving": {
+      "et": "Kui saad päikesepõletuse, võib natuke aaloekreemi nahka rahustada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b2e305fd6fea49b"
+    },
+    "Resort_Shore": {
+      "et": "Kammisin kogu ranna klaasikildude järele läbi. Me ei taha ju, et keegi jala katki lõikaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1196f30c5c511000"
+    },
+    "Sat4": {
+      "et": "Tulin siia, sest mulle meeldis väikelinna õhkkond ja võimalus patsiente tervikuna ravida.#$e#Olen seda tõesti armastama hakanud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "74ef5588d2300abe"
+    },
+    "Sat10": {
+      "et": "*ohe*… Hakkan end kuidagi vanana tundma…#$e#Mida vanemaks saad, seda rohkem mälestusi sul kanda on. See võib üle jõu käia.$s#$e#Ma arvan, et sinuga koos püsin noorem.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "f9329616a603e1fb"
+    },
+    "Sat": {
+      "et": "Kas ma saan sinu heaks midagi teha?#$e#Hoia end.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e8f48602e372e28"
+    },
+    "Sun6": {
+      "et": "Kujuta ette, et patsiendi elu on täielikult sinu kätes ja sa ei suuda teda elus hoida… see on midagi, mis kummitab sind igavesti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "30f9312ea9c51b63"
+    },
+    "Sun": {
+      "et": "Hmm… Mul on raske ots otsaga kokku tulla. Mul pole piisavalt patsiente.#$e#Vist peaksin püüdma patsiente naaberlinnadest saada…",
+      "source": "real-spelling-punct",
+      "en_hash": "80289e0fafe36d62"
+    },
+    "Thu8": {
+      "et": "$query PLAYER_NPC_RELATIONSHIP current any married roommate#Arstina tean hästi, kui kasulik on kodus tehtud toit. Aga mul on nii kiire, et raske on end süüa tegema sundida.$s|Arsti töö on raske. Ma ei söö nii hästi, kui peaksin.$s#$e#Kui ma üksi ei elaks, oleks see vist lihtsam.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea202c3b000f5d78"
+    },
+    "Thu": {
+      "et": "Toitumine on tähtis, nii et söö kindlasti hästi. Püüa rohkem köögivilju süüa!#$e#Kodus tehtud toit on parim. Kas sa teed ise süüa?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a5d6f2e0f76d5af"
+    },
+    "Tue8": {
+      "et": "$query PLAYER_NPC_RELATIONSHIP current any married roommate#Ära tööta end üle, @. Arsti korraldus!#$e#Kui meie talunikud haigeks jäävad, kust me siis toitu saame? Sind on vaja!$h|Ära tööta end üle, @. Arsti korraldus!#$e#Su tervis on mulle tähtis.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "f685cc7d71eb22a9"
+    },
+    "Tue": {
+      "et": "Astu julgelt mu vastuvõtule, kui tunned end haigena.#$e#Aga sa oled noor. Tõenäoliselt püsid terve ka ilma pingutamata.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1eeab525a33630e"
+    },
+    "Wed4": {
+      "et": "Tahaksin sind paremini tundma õppida, @. Jätame arsti ja patsiendi suhte kõrvale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4468a69a3f273b20"
+    },
+    "Wed6": {
+      "et": "Tore, et mul on linnas sõber.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "65cb5038217ebdc0"
+    },
+    "Wed8": {
+      "et": "Sa näed väga terve ja särav välja. See on hea.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "de7c4ba958e1b0ce"
+    },
+    "Wed": {
+      "et": "Pea meeles, et aevastades kata suu.#$e#Siis pese kindlasti käed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d32a2af8083bdd8e"
+    },
+    "breakUp": {
+      "et": "…S…Sina…?$s#$b#*neelatab*… Ma… Ma arvan, et mul hakkab paha…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a62e352106aa0b75"
+    },
+    "dating_Harvey": {
+      "et": "Ma pole kunagi varem midagi sellist tundnud…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "8afca61fe024387d"
+    },
+    "dating_Harvey_memory_oneday": {
+      "et": "Olen sinust nii palju mõelnud, et suudan vaevu tööd teha.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5771c331f6761a2"
+    },
+    "dating_Maru_memory_oneday": {
+      "et": "Maru on viimasel ajal ebatavaliselt rõõmus olnud… Kuulsin, et sul võib sellega pistmist olla.",
+      "source": "real-spelling-punct",
+      "en_hash": "ef7411f41743ede1"
+    },
+    "divorced": {
+      "et": "Ma… ma ei suuda sind vaadata. Palun säästa mind edasisest valust.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dbbbaaa7416532e8"
+    },
+    "dumped_Guys": {
+      "et": "Mul on tööga kiire. Ma ei saa sinuga rääkida.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "14f3c21cef0e8a7a"
+    },
+    "eventSeen_56_memory_fourweeks": {
+      "et": "Olen juba paar aastat koostanud „loomade kontrollnimekirja“. Tahan näha iga liiki, kes orus elab!",
+      "source": "real-spelling-punct",
+      "en_hash": "c08d88f04c7760d9"
+    },
+    "eventSeen_56_memory_twoweeks": {
+      "et": "Proovisin kord ise hapukurke teha…$s#$e#Ee, ütleme nii… Konnad, keda me keskkoolis lahkasime, lõhnasid nendega võrreldes nagu roosid…",
+      "source": "real-spelling-punct",
+      "en_hash": "e51699e3c99f2f83"
+    },
+    "eventSeen_56": {
+      "et": "Väikese linna arstina ei saa sa jätta oma patsientidega isiklikku sidet loomata. See võib olla nii hea kui ka halb…",
+      "source": "real-spelling-punct",
+      "en_hash": "d6d7e79e47df9705"
+    },
+    "eventSeen_58_memory_fourweeks": {
+      "et": "Ma ei tea, miks mul oli tantsuaeroobika tunnis käimise pärast häbi. Mu jalad on nii tugevaks muutunud, peaksin end tundma julge nagu lõvi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ab663a4ccd7ebd4"
+    },
+    "eventSeen_58_memory_oneweek": {
+      "et": "Noh, kuna sa nüüd tead mu saladust, võin sulle ka uudiseid rääkida… Sel nädalal hingeldasin pärast aeroobikatundi palju vähem!",
+      "source": "real-spelling-punct",
+      "en_hash": "66bbd20e6f11cb7a"
+    },
+    "eventSeen_58_memory_twoweeks": {
+      "et": "Sain aeroobikatunnis nii hea trenni, et võin vist end täna õhtul pasta primaveraga premeerida…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6f6c5c8c5e530c49"
+    },
+    "eventSeen_571102_memory": {
+      "et": "Ma pole kunagi kellelegi oma lennukihobist rääkinud… Vist tunnen end sinuga rääkides lihtsalt mugavalt.",
+      "source": "real-spelling-punct",
+      "en_hash": "0f1916af310783b2"
+    },
+    "eventSeen_571102_memory_oneweek": {
+      "et": "Arstina saad oma patsiente ainult teatud määrani aidata…#$e#Olen varem teinud seda viga, et lasin end liiga palju tunnetel kaasa viia… Ma ei lase sel enam juhtuda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ff7fb51cab532134"
+    },
+    "event_aerobics1": {
+      "et": "Aitäh, @. Olen selle eest tänulik.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1ec004dc39964de"
+    },
+    "event_aerobics2": {
+      "et": "*ohe*… ebaviisakas.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "80b732ae9562287d"
+    },
+    "event_george1": {
+      "et": "Aitäh, @.$h#$b#Näed, George, ma püüan sind lihtsalt aidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "24f58faddadda31c"
+    },
+    "event_george2": {
+      "et": "*ohe*$s#$b#Kuule, George. Kui sa tahad nii käituda, pean ma su naisele rääkima. Ma ei usu, et ta sellest rõõmus on.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aebca9699ac2c1dd"
+    },
+    "event_grave1": {
+      "et": "…Sul on õigus.#$b#…Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "f6a0274de08df6a0"
+    },
+    "event_grave2": {
+      "et": "*ohe*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ed689ec51bfe152"
+    },
+    "event_heart1": {
+      "et": "Oh! Haiglad teevad sind närviliseks, mis?#$b#Püüa lihtsalt lõdvestuda. Ma olen siin, et aidata.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d8df9d5704db9d2"
+    },
+    "event_heart2": {
+      "et": "Olgu. See on arusaadav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "14781a94b00be8b9"
+    },
+    "event_heart3": {
+      "et": "Ee. Olgu… Kui sa nii ütled.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "99ef40addccff1cf"
+    },
+    "fall_Fri": {
+      "et": "Kas sa oled kaevanduses käinud, @?#$e#See on ohtlik koht. Ma ei soovita seda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "96e81e6974aff381"
+    },
+    "fall_Sat": {
+      "et": "Kui sööd teatud toite, oled tublim.#$e#„Taluniku lõunasöök“ annab sulle toitaineid, mida on vaja, et paremini kasta ja saaki koristada!",
+      "source": "real-spelling-punct",
+      "en_hash": "920e0d5e9456d247"
+    },
+    "married_Harvey": {
+      "et": "See on mu elu kõige õnnelikum hetk…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "354529864dc0289a"
+    },
+    "married_Maru": {
+      "et": "Palju õnne abiellumise puhul, @. Maru juba teatas mulle, et jätkab kliinikus töötamist, mis on suur kergendus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "63d7702ee47c20f5"
+    },
+    "secondChance_Guys": {
+      "et": "Ma tahan sind tagasi oma ellu, @. Olen valmis juhtunu unustama.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c271fa6d6969868"
+    },
+    "summer_Fri": {
+      "et": "Suvel jäävad inimesed harva haigeks. See on tore, aga see tähendab ka mulle vähem tööd.",
+      "source": "claude-opus-5-5",
+      "en_hash": "621e879e1a66a733"
+    },
+    "summer_Mon": {
+      "et": "Mõõdukalt päikest võtta on okei. Lihtsalt ära kõrbe.#$e#Olgu. Hoia end! Püsi terve.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e509efe6bd97a33b"
+    },
+    "summer_Thu": {
+      "et": "Trenn on tähtis, aga ära end liiga ära kurna, muidu satud mu kliinikusse!#$e#Kuula kindlasti oma keha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3596a7bf0dbda02c"
+    },
+    "winter_Sun": {
+      "et": "Mul on piinlik seda öelda, aga gripihooajal teenin palju rohkem raha.#$e#Kui inimesed enam haigeks ei jääks, jääksin vist tööta.#$e#Ära saa valesti aru! Ma tahan, et inimesed oleksid terved… tõesti!",
+      "source": "real-spelling-punct",
+      "en_hash": "86a3b87c5794a5c0"
+    },
+    "winter_Wed": {
+      "et": "Praegu on gripihooaeg, nii et ole eriti ettevaatlik.#$e#Pese kindlasti tihti käsi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e86c5f85873be6fc"
+    }
+  },
+  "untranslated": {}
+}

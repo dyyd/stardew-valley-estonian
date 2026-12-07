@@ -1,0 +1,64 @@
+{
+  "asset": "Data/Events/CommunityCenter",
+  "rows": {
+    "Punch#q1": {
+      "et": "See ei tähenda midagi. Teen lihtsalt 75% allahindluse ja kõik mu kliendid roomavad tagasi ja paluvad andestust. Küll sa näed!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ba36d2f178e8c7e"
+    },
+    "Punch#q2": {
+      "et": "Ei… Mitte seekord, Morris.$u#$b#Minu arust on aeg see asi lõplikult selgeks teha.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "626bb9ff0855ce4b"
+    },
+    "Punch#q3": {
+      "et": "Oh? Ja kuidas sa seda teha tahad?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "533b40947af999ad"
+    },
+    "Punch#q4": {
+      "et": "Hah! Kui algeline…",
+      "source": "real-spelling-punct",
+      "en_hash": "e7e6dcaf5ce9a0a4"
+    },
+    "Punch#q5": {
+      "et": "Kui sa kardad minuga kakelda, too oma töökaaslane! Või on kõik Joja töötajad sellised argpüksid?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "b01c127d37224d8d"
+    },
+    "Punch#q6": {
+      "et": "Sõima mind nii palju kui tahad… aga ÄRA JULGE Joja head nime mustata!$u",
+      "source": "real-spelling-punct",
+      "en_hash": "34a1a2984afa0e2c"
+    },
+    "Punch#q8": {
+      "et": "Ha! Tubli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "492d830e4f4d39f6"
+    },
+    "Punch#q9": {
+      "et": "Sa oled veel nõrgem kui su köögiviljaletti!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d89d4e939c17801"
+    },
+    "Punch#q10": {
+      "et": "Ja sa lööd täpselt nagu Joja…$u#$b#Kogus enne kvaliteeti!",
+      "source": "real-spelling-punct",
+      "en_hash": "10a080d99bf6f322"
+    },
+    "Punch#q11": {
+      "et": "Anna talle!",
+      "source": "claude-opus-5-5",
+      "en_hash": "21f7e350c38f55e9"
+    },
+    "Punch#q12": {
+      "et": "Morrisest ja tema JojaMarti sõpradest pole sellest ajast midagi kuulda olnud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee21b81cba85e2bb"
+    }
+  },
+  "untranslated": {
+    "Punch#q0": "185285d9f35f89eb",
+    "Punch#q7": "2eb96423afb13c7b"
+  }
+}

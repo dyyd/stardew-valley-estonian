@@ -1,0 +1,86 @@
+{
+  "asset": "Strings/schedules/Emily",
+  "rows": {
+    "Fri.000": {
+      "et": "Milline armas kangastelg. Olen praegu taevas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "061f7dcd63ddd070"
+    },
+    "Sandy_Birthday_Bones": {
+      "et": "Kas sa suudad seda kohta uskuda?#$e#See on nii salapärane…",
+      "source": "real-spelling-punct",
+      "en_hash": "5f21f7dedac07abf"
+    },
+    "Sandy_Birthday_Bye": {
+      "et": "See oli lõbus!#$b#Ma tahan varsti tagasi tulla!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a96f2ac1aed53e0"
+    },
+    "Sandy_Birthday_Camel": {
+      "et": "Mulle meeldib loomade seltsis olla.#$e#See maailm on täis vaime ja võlu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "63076b371a001c6a"
+    },
+    "Sandy_Birthday_Greeting": {
+      "et": "Tere, Sandy! Tõin sulle selle kingituse. Loodan, et see meeldib sulle!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9891d5ad237f56b6"
+    },
+    "Sandy_Birthday_Hangout": {
+      "et": "Mul on nii hea meel, et sain tööst vaba päeva!$h#$e#Olen rahul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "592aec7f4d621683"
+    },
+    "Sandy_Birthday_Lake": {
+      "et": "Puuh… Palav on!#$e#Paistab hea päev ujumiseks.#$e#Vees on kindlasti mõnus ja jahe.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c7d45aeb151ac422"
+    },
+    "marriage_Fri.000": {
+      "et": "Ma otsin lihtsalt merineitsisid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bdbaf69f5ef74ea"
+    },
+    "marriage_Fri.001": {
+      "et": "Ma tulen siia puuvilju nuusutama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "95894b48ed0a316d"
+    },
+    "marriage_Fri.002": {
+      "et": "Reede õhtuti on palju tegemist, nii et aitan vanast harjumusest. See on lõbus!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1deb97683e9c755"
+    },
+    "marriage_Mon.000": {
+      "et": "Tore on vanas kodus käia. See on mälestusi täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "473132626f3f5798"
+    },
+    "marriage_Mon.001": {
+      "et": "Püüan täna korralikult jalutada. Mu jalad on nagu keedetud makaronid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe2aed458d266d9c"
+    },
+    "marriage_Mon.002": {
+      "et": "Paistab, et Gusil on ilma minuta raske kõike korraldada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "22eec631e50fa570"
+    },
+    "winter_11.000": {
+      "et": "Enamik meist käib kord aastas arsti juures kontrollis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cdd941c5e8e1897"
+    },
+    "winter_11.001": {
+      "et": "Doktor, kui võimalik, tahaksin „looduslikku ravi“.",
+      "source": "real-spelling-punct",
+      "en_hash": "4db8d3e8c1b4a6ad"
+    },
+    "winter_15.000": {
+      "et": "See paat on vist mu lemmik. Nii eriline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e38b4ca31e467a46"
+    }
+  },
+  "untranslated": {}
+}

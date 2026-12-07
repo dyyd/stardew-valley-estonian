@@ -1,0 +1,1834 @@
+{
+  "asset": "Strings/StringsFromMaps",
+  "rows": {
+    "AnimalShop.1": {
+      "et": "Ahh… eriti suur futani mängukaru! See on nii kohev, et vaevu püsib püsti.",
+      "source": "real-spelling-punct",
+      "en_hash": "71e7a9dbb3611c11"
+    },
+    "AnimalShop.2": {
+      "et": "Ahh… eriti suur futani mängukaru! See on nii kohev, et vaevu püsib püsti.",
+      "source": "real-spelling-punct",
+      "en_hash": "71e7a9dbb3611c11"
+    },
+    "AnimalShop.3": {
+      "et": "Junimo värviraamat – luksusväljaanne",
+      "source": "real-spelling-punct",
+      "en_hash": "2d6600d79fba5f45"
+    },
+    "AnimalShop.4": {
+      "et": "Väike pere on kogunenud õhtusöögilaua ümber. Oot… peale Vanaisa. Ta on mingil põhjusel voodi alla kinni jäänud.",
+      "source": "real-spelling-punct",
+      "en_hash": "f2d77511b8b0b909"
+    },
+    "AnimalShop.5": {
+      "et": "Väike pere on kogunenud õhtusöögilaua ümber. Oot… peale Vanaisa. Ta on mingil põhjusel voodi alla kinni jäänud.",
+      "source": "real-spelling-punct",
+      "en_hash": "f2d77511b8b0b909"
+    },
+    "AnimalShop.6": {
+      "et": "Sa sorid Marnie kummutis. Seal on peamiselt pikad kleidid, aga ka üks paar pruune traksse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e3e914ab1b2a91e"
+    },
+    "AnimalShop.7": {
+      "et": "Sa sorid Marnie isiklikus sahtlis. Seal pole midagi huvitavat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23d6563c62dd33d2"
+    },
+    "AnimalShop.8": {
+      "et": "Paistab, et ta kasutab raadiot äratuskellana.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bd009c75b304f13"
+    },
+    "AnimalShop.9": {
+      "et": "Kastinukk lebab laiali, käed imelikult kõveras. Ta tühjad silmad vaatavad külmalt kaugusesse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0712d1459139086a"
+    },
+    "AnimalShop.10": {
+      "et": "See on Mega Station. Selles on mäng, aga see käib läbi Code Sultan XL-i. Paistab, et keegi on sohki teinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd5315dd9d585201"
+    },
+    "AnimalShop.11": {
+      "et": "Kuidas kanu kasvatada",
+      "source": "claude-opus-5-5",
+      "en_hash": "5118dfb0d01f5c25"
+    },
+    "AnimalShop.12": {
+      "et": "Segamini meisterdamise asjad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "023b5796e5a8ad27"
+    },
+    "AnimalShop.13": {
+      "et": "See ei paista kasutatud. Võib-olla on see kollektsioonipall.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27a504a7316e4ac5"
+    },
+    "AnimalShop.14": {
+      "et": "Väike värvikarp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e149c01a0cd730a6"
+    },
+    "AnimalShop.15": {
+      "et": "Siin on vanaaegne kell ja väike kuldne ehtekarp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1efe4c4020e40510"
+    },
+    "AnimalShop.16": {
+      "et": "Ei tundu, et Jas seda palju kasutaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a4a25978f5aaa16"
+    },
+    "AnimalShop.17": {
+      "et": "See on lukus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a828da7fc55069d"
+    },
+    "AnimalShop.18": {
+      "et": "Mmm… mikrolaineahju pitsa.",
+      "source": "real-spelling-punct",
+      "en_hash": "fa41b6c59c273581"
+    },
+    "AnimalShop.19": {
+      "et": "Paistab, et keegi lõikas köögivilju, aga jättis pooleli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e22f61776cf36b68"
+    },
+    "AnimalShop.20": {
+      "et": "Miks sa mu prügikastis sorid?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "3bd0f883f344c599"
+    },
+    "AnimalShop.21": {
+      "et": "Peamiselt tühjad pitsakarbid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f7f40453cb89eb9"
+    },
+    "ArchaeologyHouse.1": {
+      "et": "Gotoro keisririigi ajalugu",
+      "source": "owner-feedback",
+      "en_hash": "338790f028807f06"
+    },
+    "ArchaeologyHouse.2": {
+      "et": "Kas sõda Gotoro keisririigiga on vajalik? Eriline vaatenurk, autor P. W. Kranzhauer",
+      "source": "owner-feedback",
+      "en_hash": "478bb23f651ed049"
+    },
+    "ArchaeologyHouse.3": {
+      "et": "Rännakud üle Kalliskivimere",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a9a9841513656c1"
+    },
+    "ArchaeologyHouse.4": {
+      "et": "Stardew Valley geoloogiline ajalugu",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6f36f6377e1c0b8"
+    },
+    "ArchaeologyHouse.5": {
+      "et": "Kirjukõrbe taimed ja loomad",
+      "source": "owner-feedback",
+      "en_hash": "436ce45f15a1bc65"
+    },
+    "ArchaeologyHouse.6": {
+      "et": "Tähtede atlas",
+      "source": "claude-opus-5-5",
+      "en_hash": "eaaea2af87f752fe"
+    },
+    "ArchaeologyHouse.7": {
+      "et": "See on räbaldunud, aga ikka armas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "350c82e1d00d2a0e"
+    },
+    "ArchaeologyHouse.8": {
+      "et": "Sõbralik väike limukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd699dfe18fbb132"
+    },
+    "ArchaeologyHouse.9": {
+      "et": "Lähme tallu. Kanad teevad kaak-kaak. Sead teevad röh-röh. Kitsed teevad mää-mää.#Pardid teevad prääks-prääks. Küülikud teevad nuuh-nuuh. Lehmad teevad ammuu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ca5bb5eb2121f5c"
+    },
+    "BathHouse_MensLocker.1": {
+      "et": "See kapp haiseb kohutavalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "021f6a4c04ed519c"
+    },
+    "BathHouse_MensLocker.2": {
+      "et": "Kas tahad riietega pesema minna?",
+      "source": "claude-opus-5-5",
+      "en_hash": "002586e549c6ab14"
+    },
+    "BathHouse_MensLocker.3": {
+      "et": "Sa oled liiga nõrk, et seda tõsta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a84f32ed6f759f21"
+    },
+    "BathHouse_MensLocker.4": {
+      "et": "Alexi kapp… Ukse sisse on kleebitud hunnik kulturistide pilte.",
+      "source": "real-spelling-punct",
+      "en_hash": "c7d4ccb96a20048f"
+    },
+    "BathHouse_WomensLocker.1": {
+      "et": "Naiste asjad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "700a54be73642b31"
+    },
+    "BathHouse_WomensLocker.2": {
+      "et": "See on Penny kapp. Sees on volangidega ujumistrikoo.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db33005dc1885dbd"
+    },
+    "BathHouse_WomensLocker.3": {
+      "et": "See on Abigaili kapp. See haiseb päris hullult.",
+      "source": "claude-opus-5-5",
+      "en_hash": "298e5e81527113d1"
+    },
+    "Blacksmith.1": {
+      "et": "Sees on kassett \"Bluusi kuldkogu, 2. osa\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e7ef2ff5bd44b4c"
+    },
+    "Blacksmith.2": {
+      "et": "Sa sorid Clinti isiklikes asjades. Seal on virn sepapõllesid, mõned ajakirjad, vana mõõk ja ilus pilt tema emast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2523e03b03579730"
+    },
+    "Blacksmith.3": {
+      "et": "Sa sorid Clinti isiklikes asjades. Seal on virn sepapõllesid, mõned ajakirjad, vana mõõk ja ilus pilt tema emast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2523e03b03579730"
+    },
+    "Blacksmith.4": {
+      "et": "Kallis Emily,^ma tean, et sa pead mind ainult sõbraks.^See on minu süü. Olen liiga arg. Mul ei ole kunagi julgust sulle tõtt öelda.^Seepärast kirjutan selle kirja iseendale ja kortsutan selle kindlasti kokku ja viskan nurka.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7885f8d6029c2479"
+    },
+    "Blacksmith.5": {
+      "et": "See on professionaalne sulatusahi. Sisse piiludes näed, kuidas sula metall mullitab ja keerleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee984a691e64eb51"
+    },
+    "Blacksmith.6": {
+      "et": "See on professionaalne sulatusahi. Sisse piiludes näed, kuidas sula metall mullitab ja keerleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee984a691e64eb51"
+    },
+    "Blacksmith.7": {
+      "et": "Clinti hea alasi. See on tehtud iriidiumisulamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a681b3ae5031ac67"
+    },
+    "Blacksmith.8": {
+      "et": "Clinti hea alasi. See on tehtud iriidiumisulamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a681b3ae5031ac67"
+    },
+    "Blacksmith.9": {
+      "et": "Siin on virn metallitöö jooniseid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2e4bc2c6dab5590"
+    },
+    "Blacksmith.10": {
+      "et": "See on tahma täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7de132d7afeab564"
+    },
+    "BusStop.1": {
+      "et": "` Bussipeatus^> Pelikanilinn",
+      "source": "owner-feedback",
+      "en_hash": "ab01b004888a8008"
+    },
+    "Club.1": {
+      "et": "Welwick: Täna pole mu õnnepäev. Uhh… ma jõin liiga palju.",
+      "source": "real-spelling-punct",
+      "en_hash": "769afd1f7c26a251"
+    },
+    "Club.2": {
+      "et": "Mees: Kuule, kas sa ei näe, et ma olen hõivatud? Mul läheb praegu hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "abc9bb8e01737c8b"
+    },
+    "ElliottHouse.1": {
+      "et": "See on Leah maal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34c08bb9da0e6b51"
+    },
+    "ElliottHouse.2": {
+      "et": "Elliotti töölaud. See on kaetud märkmete ja kortsus paberitega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27f1143d28418dcb"
+    },
+    "ElliottHouse.3": {
+      "et": "See on tühi riiulilahter.",
+      "source": "claude-opus-5-5",
+      "en_hash": "268ec1e6be09c106"
+    },
+    "ElliottHouse.4": {
+      "et": "Paistab, et Elliott proovib kasvatada bonsaipuud. Seni näeb see lahe välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e071d7a2d5ae69b7"
+    },
+    "ElliottHouse.5": {
+      "et": "See on väike palm, mis on toodud Kirjukõrbest.",
+      "source": "owner-feedback",
+      "en_hash": "aead52b74be7ed0d"
+    },
+    "ElliottHouse.6": {
+      "et": "Paistab, et Elliott proovib kasvatada bonsaipuud. Seni näeb see lahe välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e071d7a2d5ae69b7"
+    },
+    "Farm.1": {
+      "et": "Vanaisa pühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a08a0e9f13e1151"
+    },
+    "Farm_Combat.1": {
+      "et": "Vanaisa pühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a08a0e9f13e1151"
+    },
+    "Farm_Fishing.1": {
+      "et": "Vanaisa pühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a08a0e9f13e1151"
+    },
+    "Farm_Foraging.1": {
+      "et": "Vanaisa pühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a08a0e9f13e1151"
+    },
+    "Farm_Mining.1": {
+      "et": "Vanaisa pühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a08a0e9f13e1151"
+    },
+    "FishShop.1": {
+      "et": "See viib üles väikesesse magamisnurka. Sinna minna ei tohi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3676f2bb93315f3"
+    },
+    "FishShop.2": {
+      "et": "See on kalastustarvete kast. See on täis lante, ujukeid, konkse ja õngenööri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ea359cdb7beac1a"
+    },
+    "FishShop.3": {
+      "et": "Fregati väike mudel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8784df0e93785e3e"
+    },
+    "FishShop.4": {
+      "et": "Seal siblivad väikesed roosad krevetid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ff89e0bdd91efbc"
+    },
+    "FishShop.5": {
+      "et": "Noh, see on kast täis vingerdavaid usse. See haiseb kohutavalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1072e03b31781038"
+    },
+    "FishShop.6": {
+      "et": "Peibutussööda ämber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "03acdf926a774bc4"
+    },
+    "FishShop.7": {
+      "et": "Paistab nagu konnakudu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdd0c2878e8491e9"
+    },
+    "Forest.1": {
+      "et": "` Talu^> Pelikanilinn",
+      "source": "owner-feedback",
+      "en_hash": "3fcf32cc4f4bcdb4"
+    },
+    "HaleyHouse.1": {
+      "et": "See on lukus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a828da7fc55069d"
+    },
+    "HaleyHouse.2": {
+      "et": "Sa piilud kiiresti Haley isiklikku kummutisse. See on riideid täis topitud. ",
+      "source": "claude-opus-5-5",
+      "en_hash": "356e59d74c002fab"
+    },
+    "HaleyHouse.3": {
+      "et": "Sa piilud kiiresti Haley isiklikku kummutisse. See on riideid täis topitud. ",
+      "source": "claude-opus-5-5",
+      "en_hash": "356e59d74c002fab"
+    },
+    "HaleyHouse.4": {
+      "et": "See on väike futani mängukaru!",
+      "source": "claude-opus-5-5",
+      "en_hash": "739be77a4d59dbf9"
+    },
+    "HaleyHouse.5": {
+      "et": "See on tühi päevik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1027285a4b2c24c"
+    },
+    "HaleyHouse.6": {
+      "et": "Poti peal on väike kiri. \"Et sa mind meeles peaksid. -Sandy\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "57e9795b7b5922be"
+    },
+    "HaleyHouse.7": {
+      "et": "See on rull sinist kangast. Sellest on tükke välja lõigatud ja servas on väikesed tikitud mustrid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f691e8bd672ebed"
+    },
+    "HaleyHouse.8": {
+      "et": "See on Emily arvuti. Sellel on parool, nii et sa ei saa seal nuhkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "41d0508aa2189940"
+    },
+    "HaleyHouse.9": {
+      "et": "\"Leitud moed: fotod Zuzulinna tänavatelt\"",
+      "source": "owner-feedback",
+      "en_hash": "f0b65a9e14930b7e"
+    },
+    "HaleyHouse.10": {
+      "et": "See on uhke tualettlaud. Laual on igasuguseid kreeme, värve ja puudreid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27cba7d892945296"
+    },
+    "HaleyHouse.11": {
+      "et": "See on Haley fotoaparaat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c550faf781108f16"
+    },
+    "HaleyHouse.12": {
+      "et": "\"Vehkimine eesmärgiga: tantsukunst tänapäeval\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d4f265531c8c573"
+    },
+    "HaleyHouse.13": {
+      "et": "\"Ehita ise oma pimik\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f55e8c951ace432"
+    },
+    "HaleyHouse.14": {
+      "et": "See on gloobus. Hei, seal on Stardew Valley!",
+      "source": "claude-opus-5-5",
+      "en_hash": "31e1866b1d1d1077"
+    },
+    "HaleyHouse.15": {
+      "et": "Ahi lõhnab magusalt nagu värsked tassikoogid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ccbb56a718ab0ce"
+    },
+    "HaleyHouse.16": {
+      "et": "Tassikoogid, piim, tihedalt suletud purk kornisone ja kinoasalat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eac583278b7e437b"
+    },
+    "HaleyHouse.17": {
+      "et": "Meie armsad tüdrukud!^Igatseme teid ja loodame, et saate üksi hästi hakkama. Lahkusime eile õhtul Sõnajalasaartelt, kus olime kaks kuud.^See oli imeline kogemus… soovitame väga.^Sööge tervislikult ja ärge unustage elektriarvet maksmast!^^Armastusega, ema ja isa",
+      "source": "owner-feedback",
+      "en_hash": "39588700b440ac4e"
+    },
+    "HaleyHouse.18": {
+      "et": "Ajakiri \"Supermoetüdruk\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3cdef31e3735f43"
+    },
+    "HarveyRoom.1": {
+      "et": "Sõnajalamaa Vabariigi ja Gotoro keisririigi hävituslennukite võrdlus.",
+      "source": "owner-feedback",
+      "en_hash": "d90c32a0a8138bcc"
+    },
+    "HarveyRoom.2": {
+      "et": "Siit on ilus vaade Stardew Valley taevale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "17222b126da59ad0"
+    },
+    "HarveyRoom.3": {
+      "et": "See on Harvey lennukimudelite kogu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f91dae9e66633c3"
+    },
+    "HarveyRoom.4": {
+      "et": "See on Harvey lennukimudelite kogu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f91dae9e66633c3"
+    },
+    "HarveyRoom.5": {
+      "et": "See on keeruline raadiosaatja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db855fbd752c51be"
+    },
+    "HarveyRoom.6": {
+      "et": "See on keeruline raadiosaatja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db855fbd752c51be"
+    },
+    "HarveyRoom.7": {
+      "et": "Sees on kassett: \"Klassikalise džässi kogumik\"",
+      "source": "owner-feedback",
+      "en_hash": "f9012e4a0da25973"
+    },
+    "HarveyRoom.8": {
+      "et": "\"Tee ise! Põlveoperatsioon\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ea736dbdffa2814"
+    },
+    "HarveyRoom.9": {
+      "et": "\"Kopsu kõrgvererõhu üksik rändur\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "d59aea1dcf6034ff"
+    },
+    "HarveyRoom.10": {
+      "et": "Sa ei leidnud midagi ja nüüd haisevad su käed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2caf017121c2a414"
+    },
+    "HarveyRoom.11": {
+      "et": "See paistab palju kasutatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c070de74e15c6f1a"
+    },
+    "HarveyRoom.12": {
+      "et": "See on kiirtoitu täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6ab886f4b668d18"
+    },
+    "HarveyRoom.13": {
+      "et": "\"Maa ja õhu raadioside reeglid\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f77b11ecb7e28dd"
+    },
+    "HarveyRoom.14": {
+      "et": "See on täitsa tavaline teler. See on ajalookanali peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1873b72870fbbae5"
+    },
+    "Hospital.1": {
+      "et": "Anuma märk. See on siin, et lohutada neid, kes usuvad Yobasse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a97bd46a3766818b"
+    },
+    "Hospital.2": {
+      "et": "See on proovipurk. Parem ära pane oma sõrmi sinna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6846c9136988ef25"
+    },
+    "Hospital.3": {
+      "et": "Ilmselt pole hea mõte oma käsi sinna toppida. See on täis kasutatud süstlaid, musti vatitikke ja väikseid otsikuid, mida Harvey inimestele kõrva toppis.",
+      "source": "grok-review-auto",
+      "en_hash": "23f51ed3a9a827f0"
+    },
+    "Hospital.4": {
+      "et": "Kas elu on vahel raske? Kas sul on raske keskenduda? Räägi oma arstiga Pravoloksinoonist.^(Pravoloksinoon ei sobi kõigile. Kõrvalmõjud võivad olla unetus, tugev viha, kurgu kontrollimatu paistetus, huulte püsiv värvimuutus, juuste väljalangemine ja insult. Väga harvadel juhtudel (1 juhul 500-st) lagunesid katsealustel täielikult üks või mitu luud.) ",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1306f8146fd34c0"
+    },
+    "Hospital.5": {
+      "et": "\"Ära levita haigusi… Kata aevastus!\"",
+      "source": "real-spelling-punct",
+      "en_hash": "87df5681e6674cdb"
+    },
+    "Hospital.6": {
+      "et": "Sellel kliinikul on Sõnajalamaa Vabariigi terviseameti luba ravi pakkuda.",
+      "source": "owner-feedback",
+      "en_hash": "5d7130abe53f0154"
+    },
+    "Hospital.7": {
+      "et": "Hei, see taim on võlts!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2e7cfee6e991a26"
+    },
+    "IslandShrine_Shrine": {
+      "et": "Kui tumedad pilved nutavad, alusta teekonda,^et leida neli muinasjutulist kalliskivilindu.^Igal päeval üks: põhjas, lõunas, idas või läänes.^Pane nende kingid mu uksele õigesse järjekorda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b539875304599b3a"
+    },
+    "JojaMart.1": {
+      "et": "Hoisin-kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "97f14ebf0a92d086"
+    },
+    "JojaMart.2": {
+      "et": "\"Vahtrakaste\"… Väga siirupi moodi!",
+      "source": "real-spelling-punct",
+      "en_hash": "0cb98adeb8798b34"
+    },
+    "JojaMart.3": {
+      "et": "Suhkruvabad vahukommid",
+      "source": "claude-opus-5-5",
+      "en_hash": "759f29c904f53786"
+    },
+    "JojaMart.4": {
+      "et": "Tacokaste beebidele",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbcf0873773ae459"
+    },
+    "JojaMart.5": {
+      "et": "Hoisin-kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "97f14ebf0a92d086"
+    },
+    "JojaMart.6": {
+      "et": "Sool",
+      "source": "claude-opus-5-5",
+      "en_hash": "150fe5514030b143"
+    },
+    "JojaMart.7": {
+      "et": "Proteiinibatoonid",
+      "source": "claude-opus-5-5",
+      "en_hash": "f28f01974ba49a65"
+    },
+    "JojaMart.8": {
+      "et": "Suhkruvaba pulgakomm",
+      "source": "claude-opus-5-5",
+      "en_hash": "a58b9874629e562b"
+    },
+    "JojaMart.9": {
+      "et": "24 viljaga sai",
+      "source": "owner-feedback",
+      "en_hash": "7a6031e468126e69"
+    },
+    "JojaMart.10": {
+      "et": "\"Vahtra\" siirup",
+      "source": "claude-opus-5-5",
+      "en_hash": "096a56df761b7a25"
+    },
+    "JojaMart.11": {
+      "et": "Juuksegeel – Elektrisinine",
+      "source": "real-spelling-punct",
+      "en_hash": "52c5577fd070cf6f"
+    },
+    "JojaMart.12": {
+      "et": "Vanaema kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "642bbdd2ae59a0ce"
+    },
+    "JojaMart.13": {
+      "et": "Konservsupp",
+      "source": "claude-opus-5-5",
+      "en_hash": "b78c8588c38ad82c"
+    },
+    "JojaMart.14": {
+      "et": "Topeltvõiga ranch-krõpsud",
+      "source": "claude-opus-5-5",
+      "en_hash": "16494edf888c7636"
+    },
+    "JojaMart.15": {
+      "et": "JojaCo universaalkaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "4893a6f948e45e6f"
+    },
+    "JojaMart.16": {
+      "et": "Kringlisnäkid",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2331d7ecf6678b0"
+    },
+    "JojaMart.17": {
+      "et": "JojaDieet – Vähese rasvaga oad! Magusas suhkrukastmes",
+      "source": "real-spelling-punct",
+      "en_hash": "d93cc2177d18cb6c"
+    },
+    "JojaMart.18": {
+      "et": "Proteiinijoogid",
+      "source": "claude-opus-5-5",
+      "en_hash": "da7d68550fbf1219"
+    },
+    "JojaMart.19": {
+      "et": "11 viljaga sai",
+      "source": "owner-feedback",
+      "en_hash": "210bad1aa9fa9757"
+    },
+    "JojaMart.20": {
+      "et": "D-klassi toiduõli",
+      "source": "claude-opus-5-5",
+      "en_hash": "31f07beedb0d5a08"
+    },
+    "JojaMart.21": {
+      "et": "Juuksegeel – Eriti tugev hoie",
+      "source": "real-spelling-punct",
+      "en_hash": "726fd537fbfadc81"
+    },
+    "JojaMart.22": {
+      "et": "Väga mahe kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "953f8a6de9448c26"
+    },
+    "JojaMart.23": {
+      "et": "Churrode valmistamise komplekt koju",
+      "source": "claude-opus-5-5",
+      "en_hash": "813d7bbc53ee1274"
+    },
+    "JojaMart.24": {
+      "et": "Sai, rikastatud vajalike toitainetega",
+      "source": "claude-opus-5-5",
+      "en_hash": "a485555dde9fdebc"
+    },
+    "JojaMart.25": {
+      "et": "Grillsuitsu krõpsud mesquite'i maitsega",
+      "source": "claude-opus-5-5",
+      "en_hash": "64d928d5364c7353"
+    },
+    "JojaMart.26": {
+      "et": "JojaDieet – Vähese rasvaga oad! Magusas suhkrukastmes",
+      "source": "real-spelling-punct",
+      "en_hash": "d93cc2177d18cb6c"
+    },
+    "JojaMart.27": {
+      "et": "Marinara-kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "1007abbfae132f54"
+    },
+    "JojaMart.28": {
+      "et": "100% puhas meemaitseline \"kaste\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0193b963e1163c08"
+    },
+    "JojaMart.29": {
+      "et": "Valge seene limonaad",
+      "source": "claude-opus-5-5",
+      "en_hash": "690ababb6760f931"
+    },
+    "JojaMart.30": {
+      "et": "Joodav glasuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "8654286df6571c2c"
+    },
+    "JojaMart.31": {
+      "et": "Idandatud nisuga sai",
+      "source": "owner-feedback",
+      "en_hash": "3d721d708cdd81f7"
+    },
+    "JojaMart.32": {
+      "et": "Osaliselt hüdrogeenitud maisiõli",
+      "source": "claude-opus-5-5",
+      "en_hash": "294ba81c8352e361"
+    },
+    "JojaMart.33": {
+      "et": "Hambaniit",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4bebb6c5bb25b57"
+    },
+    "JojaMart.34": {
+      "et": "Mahe kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "119e7007080b7fce"
+    },
+    "JojaMart.35": {
+      "et": "100% puhas meemaitseline \"kaste\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0193b963e1163c08"
+    },
+    "JojaMart.36": {
+      "et": "Konserveeritud krevetid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aae322b7af46aca8"
+    },
+    "JojaMart.37": {
+      "et": "Kaneelisuhkru krõpsud",
+      "source": "claude-opus-5-5",
+      "en_hash": "78fdf46ceb6a2ae1"
+    },
+    "JojaMart.38": {
+      "et": "Valge seene limonaad",
+      "source": "claude-opus-5-5",
+      "en_hash": "690ababb6760f931"
+    },
+    "JojaMart.40": {
+      "et": "Pärm",
+      "source": "claude-opus-5-5",
+      "en_hash": "440d69de48e9cdbb"
+    },
+    "JojaMart.41": {
+      "et": "Proteiinipulber",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a3bca891791adf9"
+    },
+    "JojaMart.42": {
+      "et": "Kakaotsepeliinid",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f3ddf3aa0ec9ec9"
+    },
+    "JojaMart.43": {
+      "et": "Kaerasai",
+      "source": "owner-review",
+      "en_hash": "582c23a54f8ff342"
+    },
+    "JojaMart.44": {
+      "et": "Kunstvõi – See on odav!",
+      "source": "real-spelling-punct",
+      "en_hash": "4e5df81d98652aed"
+    },
+    "JojaMart.45": {
+      "et": "Suuvesi",
+      "source": "claude-opus-5-5",
+      "en_hash": "12f05eab8dc60f34"
+    },
+    "JojaMart.46": {
+      "et": "Vii-mind-kiirabisse kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "31fe6fa1350db094"
+    },
+    "JojaMart.47": {
+      "et": "Pärm",
+      "source": "claude-opus-5-5",
+      "en_hash": "440d69de48e9cdbb"
+    },
+    "JojaMart.48": {
+      "et": "Kuivatatud krevetisnäkk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db6da38c5f107281"
+    },
+    "JojaMart.49": {
+      "et": "Suhkruroo krõpsud",
+      "source": "claude-opus-5-5",
+      "en_hash": "61998241156ff694"
+    },
+    "JojaMart.50": {
+      "et": "Suhkrutuutud",
+      "source": "claude-opus-5-5",
+      "en_hash": "22427cc79ef48795"
+    },
+    "JojaMart.51": {
+      "et": "Pulberhommikusöök – Lisa ainult vett. (Munad ja kartulid)",
+      "source": "real-spelling-punct",
+      "en_hash": "42933ee10651794c"
+    },
+    "JojaMart.52": {
+      "et": "Värinamahl",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6eef1316158d804"
+    },
+    "JojaMart.53": {
+      "et": "Lollikaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "db8b22b9dcf47add"
+    },
+    "JojaMart.54": {
+      "et": "Tume sai",
+      "source": "owner-feedback",
+      "en_hash": "ee293403432f9052"
+    },
+    "JojaMart.55": {
+      "et": "Koorepulber",
+      "source": "claude-opus-5-5",
+      "en_hash": "30feed240591d272"
+    },
+    "JojaMart.56": {
+      "et": "Hambapasta",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fd4a497a2fb8ec2"
+    },
+    "JojaMart.57": {
+      "et": "Talumatult piinav leegikaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "401a26b0e26b1ee1"
+    },
+    "JojaMart.58": {
+      "et": "Suhkrutuutud",
+      "source": "claude-opus-5-5",
+      "en_hash": "22427cc79ef48795"
+    },
+    "JojaMart.59": {
+      "et": "Odav vein",
+      "source": "claude-opus-5-5",
+      "en_hash": "8edd238ea1d74acd"
+    },
+    "JojaMart.60": {
+      "et": "Pulberhommikusöök – Lisa ainult vett. (Munad ja kartulid)",
+      "source": "real-spelling-punct",
+      "en_hash": "42933ee10651794c"
+    },
+    "JojaMart.61": {
+      "et": "Vegan vorst",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d0e3f03826a1137"
+    },
+    "JojaMart.62": {
+      "et": "Suhkrutähed",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd7b923d1ed44b92"
+    },
+    "JojaMart.63": {
+      "et": "Pulbervein",
+      "source": "claude-opus-5-5",
+      "en_hash": "dec47b7e4eebc172"
+    },
+    "JojaMart.64": {
+      "et": "Plahvatusmahl",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8ae4c5f2d33525c"
+    },
+    "JojaMart.65": {
+      "et": "Rukkileib",
+      "source": "owner-review",
+      "en_hash": "e3adc9e1d65ce10e"
+    },
+    "JojaMart.66": {
+      "et": "Võipulber",
+      "source": "claude-opus-5-5",
+      "en_hash": "61731d2d452ea4a7"
+    },
+    "JojaMart.67": {
+      "et": "Kätepesuseep",
+      "source": "claude-opus-5-5",
+      "en_hash": "f70eff74d2b9e8b7"
+    },
+    "JojaMart.68": {
+      "et": "Kõrvetava valu kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d41d036408818c4"
+    },
+    "JojaMart.69": {
+      "et": "Suhkrutähed",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd7b923d1ed44b92"
+    },
+    "JojaMart.70": {
+      "et": "Ekstriim krõpsud",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7ce0c36c6da39ef"
+    },
+    "JojaMart.71": {
+      "et": "Ekstriim krõpsud põrgukastmega",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4478dffc1c69c18"
+    },
+    "JojaMart.72": {
+      "et": "Pulbervein",
+      "source": "claude-opus-5-5",
+      "en_hash": "dec47b7e4eebc172"
+    },
+    "JojaMart.73": {
+      "et": "Kookospähkli viljaliha",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f36b6e94f08dd82"
+    },
+    "JojaMart.74": {
+      "et": "Kummikommid",
+      "source": "claude-opus-5-5",
+      "en_hash": "82707edaa82126e8"
+    },
+    "JojaMart.75": {
+      "et": "Munapuder purgis",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c82b749ca7a1e63"
+    },
+    "JojaMart.76": {
+      "et": "Sinine Tulnuka ENERGIA… LENDA KOSMOSESSE",
+      "source": "real-spelling-punct",
+      "en_hash": "94c1b0f2b0eef136"
+    },
+    "JojaMart.77": {
+      "et": "Viinamarja näksikivikesed",
+      "source": "claude-opus-5-5",
+      "en_hash": "e05d18d53c86a77c"
+    },
+    "JojaMart.78": {
+      "et": "Juuretisega sai",
+      "source": "owner-feedback",
+      "en_hash": "6854d70b774a2807"
+    },
+    "JojaMart.79": {
+      "et": "Joja õli – Salajane maitsvate õlide segu. Kasuta seda kõigeks.",
+      "source": "real-spelling-punct",
+      "en_hash": "0ac9d1b64af5651a"
+    },
+    "JojaMart.80": {
+      "et": "Joja universaalne puhastusvahend – Kasuta seda pesu pesemiseks, nõude pesemiseks, käte pesemiseks, sampoonina ja isegi hambapastana! Sega see JojaToiduga ja saad maitsva glasuuri.",
+      "source": "real-spelling-punct",
+      "en_hash": "21817d9b90c475a4"
+    },
+    "JojaMart.81": {
+      "et": "Põrgukaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "35e2f1b86387e21a"
+    },
+    "JojaMart.82": {
+      "et": "Kummikommid",
+      "source": "claude-opus-5-5",
+      "en_hash": "82707edaa82126e8"
+    },
+    "JojaMart.83": {
+      "et": "Puhtast gluteenist kettad ja hokilitrid.",
+      "source": "grok-review-auto",
+      "en_hash": "8ed9793e59966e49"
+    },
+    "JojaMart.84": {
+      "et": "Munapuder purgis",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c82b749ca7a1e63"
+    },
+    "JojaMart.85": {
+      "et": "Puuviljanäksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "483b33f6003399e1"
+    },
+    "JojaMart.86": {
+      "et": "Kalakonserv… nüüd hambaid valgendava kastmega.",
+      "source": "real-spelling-punct",
+      "en_hash": "630b81c536a3f942"
+    },
+    "JojaMart.87": {
+      "et": "Hüpermahl",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d238db2243ff01c"
+    },
+    "JojaMart.88": {
+      "et": "Maasikamaitselised pulgakommid",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a29332e7e2f51ce"
+    },
+    "JojaMart.89": {
+      "et": "Sai",
+      "source": "claude-opus-5-5",
+      "en_hash": "e882154bb2efd873"
+    },
+    "JojaMart.90": {
+      "et": "Rapsiõli",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b4bf9fe2d99c5cb"
+    },
+    "JojaMart.91": {
+      "et": "Pesupulber – nüüd 10 korda lõhnavam!",
+      "source": "real-spelling-punct",
+      "en_hash": "218cffe1df601f26"
+    },
+    "JojaMart.92": {
+      "et": "Tulekaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b29ef554d6d6af8"
+    },
+    "JojaMart.93": {
+      "et": "Puuviljanäksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "483b33f6003399e1"
+    },
+    "JojaMart.94": {
+      "et": "JojaToit… See on nagu maisijahu, aga mitmekülgsem. Sellega saab küpsetada, paksendada ja magustada. Sega see veega ja saad meie kuulsa kastme.",
+      "source": "real-spelling-punct",
+      "en_hash": "ad38564308a806da"
+    },
+    "JojaMart.95": {
+      "et": "Süsivesikutuutud. Maitsvad väikesed tuutukujulised näksid, mis täidavad su kõhukoti.",
+      "source": "grok-review-auto",
+      "en_hash": "61342b9a3e61c1bc"
+    },
+    "JojaMart.96": {
+      "et": "Kalakonserv… nüüd hambaid valgendava kastmega.",
+      "source": "real-spelling-punct",
+      "en_hash": "630b81c536a3f942"
+    },
+    "JojaMart.97": {
+      "et": "Kauboikaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f3f912972de4ae4"
+    },
+    "JojaMart.98": {
+      "et": "Vaakumpakendis marineeritud seened",
+      "source": "claude-opus-5-5",
+      "en_hash": "aeadb4e1ad93f596"
+    },
+    "JojaMart.99": {
+      "et": "Valmistoidud purgis",
+      "source": "claude-opus-5-5",
+      "en_hash": "008340eaba273057"
+    },
+    "JojaMart.100": {
+      "et": "JojaCola VÕIMAS",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc091d776a50a83b"
+    },
+    "JojaMart.101": {
+      "et": "Sinakasrohelised suhkrukuulid",
+      "source": "claude-opus-5-5",
+      "en_hash": "244a0de86d3e5228"
+    },
+    "JojaMart.102": {
+      "et": "Eraldi pakendatud pannkoogid",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8adcfbecb91a5f3"
+    },
+    "JojaMart.103": {
+      "et": "Eriti puhas oliivimaitseline õli",
+      "source": "claude-opus-5-5",
+      "en_hash": "501eb0a38a5a0d75"
+    },
+    "JojaMart.104": {
+      "et": "Pesupulber",
+      "source": "claude-opus-5-5",
+      "en_hash": "24f3f97c1dd4844f"
+    },
+    "JojaMart.105": {
+      "et": "Terav kaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "00216d67a76fba28"
+    },
+    "JojaMart.106": {
+      "et": "Vaakumpakendis marineeritud seened",
+      "source": "claude-opus-5-5",
+      "en_hash": "aeadb4e1ad93f596"
+    },
+    "JojaMart.107": {
+      "et": "Pasta purgis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "35c3fe6811411abe"
+    },
+    "JojaMart.108": {
+      "et": "Maisijahu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d16156babcd0f60e"
+    },
+    "JojaMart.109": {
+      "et": "Valmistoidud purgis",
+      "source": "claude-opus-5-5",
+      "en_hash": "008340eaba273057"
+    },
+    "JoshHouse.1": {
+      "et": "Emme!^Kui sa seda loed, tähendab see, et mind pole enam. Mul on nii kahju, et pidid selle läbi elama. Tea, et ma armastan teid mõlemat.^Ära ole liiga kurb, ma olen nüüd Yoba juures. ^Mu viimane palve: hoolitse Alexi eest. Tal on vaja peret, midagi kindlat. Ta on hea poiss.^ Armastusega^Clara",
+      "source": "claude-opus-5-5",
+      "en_hash": "6810c660e54513d7"
+    },
+    "JoshHouse.2": {
+      "et": "Raadio mängib vanu lugusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b99ac1783a5dd01c"
+    },
+    "JoshHouse.3": {
+      "et": "\"Ruudupalli proffide 44. hooaeg: numbrid ja tabelid\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "a09ed95ab6416b9b"
+    },
+    "JoshHouse.4": {
+      "et": "\"Kuidas kaotusega toime tulla\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cda08e59e6b90c4"
+    },
+    "JoshHouse.5": {
+      "et": "Ajakiri \"Megalihased\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "baef26ebe9bccecc"
+    },
+    "JoshHouse.6": {
+      "et": "See on 14-kilone raskus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4c4db660db2cdef"
+    },
+    "JoshHouse.7": {
+      "et": "Sa piilud Alexi sahtlisse. Seal on riided, juuksegeel ja karp ruudupallikaarte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b8962b0940c607a"
+    },
+    "JoshHouse.8": {
+      "et": "Sa piilud Alexi sahtlisse. Seal on riided, juuksegeel ja karp ruudupallikaarte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b8962b0940c607a"
+    },
+    "JoshHouse.9": {
+      "et": "See on Alexi ruudupallikiiver. Paistab, et ta hoiab seda läikivana.",
+      "source": "claude-opus-5-5",
+      "en_hash": "073ea668031c40de"
+    },
+    "JoshHouse.10": {
+      "et": "See on ruudupall.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0581df71c3f5429b"
+    },
+    "JoshHouse.11": {
+      "et": "See on hästi varustatud külmkapp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a9200cb556b349b"
+    },
+    "JoshHouse.12": {
+      "et": "\"Küpsised igaks aastaajaks\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "4035441db72b8f4e"
+    },
+    "JoshHouse.13": {
+      "et": "\"Tumesinine elu: söekaevuri mälestused\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "bbde39872ccf3825"
+    },
+    "JoshHouse.14": {
+      "et": "See on tühi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45236a796de7884d"
+    },
+    "LeahHouse.1": {
+      "et": "See on veel pooleli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29d7b8247f6e5557"
+    },
+    "LeahHouse.2": {
+      "et": "See on virn Leah maale. Peamiselt maastikud ja looduse uurimused.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05eeeeb5b9dbc3d9"
+    },
+    "LeahHouse.3": {
+      "et": "\"Talutarkused: praktiline juhend\"",
+      "source": "owner-feedback",
+      "en_hash": "7d3e60939ee0eeb1"
+    },
+    "LeahHouse.4": {
+      "et": "\"Kuidas tulla toime pealetükkivate inimestega\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "e34fe2bc17248e72"
+    },
+    "LeahHouse.5": {
+      "et": "See on puuskulptuur, mille kallal Leah töötab. Sellel on imeline seedri lõhn.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11f24d9067ed00c8"
+    },
+    "LeahHouse.6": {
+      "et": "Sõnumeid pole.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d051ca97c4a0f75"
+    },
+    "ManorHouse.1": {
+      "et": "Linnapea ahi vajaks korralikku puhastust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "59a15aa4397d9d67"
+    },
+    "ManorHouse.2": {
+      "et": "Traditsiooniline teelaud. Linnapea võtab teed vist väga tõsiselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "98e58666b6c86405"
+    },
+    "ManorHouse.3": {
+      "et": "Kas sa homme õhtul ei tuleks?^Kui tuled tagumisest aknast, ei märka keegi.^Tahaksin sind tihemini näha.^Tean, et sul on kiire, aga kas sa ei leiaks minu jaoks aega?^Loodan sind homme näha.^-M",
+      "source": "claude-opus-5-5",
+      "en_hash": "861845db06069691"
+    },
+    "Mountain.1": {
+      "et": "` Raudtee ",
+      "source": "claude-opus-5-5",
+      "en_hash": "3545c1535ee9d34b"
+    },
+    "MovieTheater_Child2": {
+      "et": "Simon: Emme! Ma tahan šokolaadiga popkorni! *lürps*",
+      "source": "owner-feedback",
+      "en_hash": "7d5186cd35d40f24"
+    },
+    "MovieTheater_Child": {
+      "et": "Simon: Emme! Ma tahan kommi! *lürps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdc45198fd942f86"
+    },
+    "MovieTheater_ConcessionMan2": {
+      "et": "Kinokülastaja: Ah, vaata, kuidas popkorn paugub! Oh, need hääled… need lõhnad!",
+      "source": "real-spelling-punct",
+      "en_hash": "1419bdfa57b444b1"
+    },
+    "MovieTheater_ConcessionMan": {
+      "et": "Kinokülastaja: Õhh… Liiga palju näksivalikuid!",
+      "source": "real-spelling-punct",
+      "en_hash": "2b6ff7f1a2851f9c"
+    },
+    "MovieTheater_CraneMan2": {
+      "et": "Kraanamees: Peaaegu… kohe…",
+      "source": "real-spelling-punct",
+      "en_hash": "169af18e551bc76c"
+    },
+    "MovieTheater_CraneMan": {
+      "et": "Kraanamees: Ei saa rääkida… olen hoos.",
+      "source": "real-spelling-punct",
+      "en_hash": "f7f9e04a86ce254f"
+    },
+    "MovieTheater_CraneOccupied": {
+      "et": "Kraanamängu mängib praegu keegi teine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "72112433e33d69a1"
+    },
+    "MovieTheater_CranePlay": {
+      "et": "Kas mängid kraanamängu? (Maksab {0}g)",
+      "source": "claude-opus-5-5",
+      "en_hash": "a92f70b61d153598"
+    },
+    "MovieTheater_Governor2": {
+      "et": "Kuberner: Ma pean kindlasti oma proua siia suppi sööma ja filmi vaatama tooma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "833073d42e204c90"
+    },
+    "MovieTheater_Governor": {
+      "et": "Kuberner: Tore näha, et orus läheb majandusel hästi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "74fac70a1f91bf15"
+    },
+    "MovieTheater_Gunther2": {
+      "et": "Hei, @. Ma nägin just ise seda filmi… polnud paha!",
+      "source": "real-spelling-punct",
+      "en_hash": "9c2108934008ce5c"
+    },
+    "MovieTheater_Gunther": {
+      "et": "Hei, ma tahaksin hea meelega juttu ajada, aga pean muuseumi tagasi minema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "02abc225af92bcd7"
+    },
+    "MovieTheater_Lupini2": {
+      "et": "Lupini: Amatöörid! Mu vennapoja 2. sünnipäeva kodusel videol oli parem operaatoritöö!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9652c89b8192b253"
+    },
+    "MovieTheater_Lupini": {
+      "et": "Lupini: Amatöörid! Lavakujundus oli täiesti igav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b7626feae5f46f4"
+    },
+    "MovieTheater_Marcello2": {
+      "et": "Marcello: Milline valik! Ma võtan vist 12 viljaga vürtsika sinepi. Hehe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdedac7bd74ad092"
+    },
+    "MovieTheater_Marcello": {
+      "et": "Marcello: Milline valik! Ma võtan vist burbooni-majoneesi. Hehe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "31a336a3cb92faaa"
+    },
+    "MovieTheater_Marlon2": {
+      "et": "See oli huvitav film… mis sina arvasid, Gil?#$b#…Gil?#$b#…Ta magab nagu kott.",
+      "source": "real-spelling-punct",
+      "en_hash": "265f7476e53ea253"
+    },
+    "MovieTheater_Marlon": {
+      "et": "Gil magas terve filmi maha… nagu ikka.",
+      "source": "real-spelling-punct",
+      "en_hash": "c6b4c26bc8de5536"
+    },
+    "MovieTheater_Morris2": {
+      "et": "Ahh, see on meie väga tähtis investeerimispartner! Naudi etendust ja ära unusta sisse tulles kotti JojaMaisi osta!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5fbc97873c2bf27b"
+    },
+    "MovieTheater_Morris": {
+      "et": "Nagu näed, on kino suur edu!$h#$b#Mis mõttes…? Sinu investeeringu tasu? Noh, see on keeruline, tead… võib natuke aega võtta, saad aru küll… *pomin*$2",
+      "source": "real-spelling-punct",
+      "en_hash": "e1b95ea365b0b1af"
+    },
+    "MovieTheater_Mother2": {
+      "et": "Naine: Kuidas oleks mõne õunaviiluga? Ei? *ohe*… olgu…",
+      "source": "real-spelling-punct",
+      "en_hash": "484ee1bf424d5244"
+    },
+    "MovieTheater_Mother": {
+      "et": "Naine: Simon, kas sa ei taha midagi tervislikku? *ohe*… olgu…",
+      "source": "real-spelling-punct",
+      "en_hash": "28ff9d6055563397"
+    },
+    "MovieTheater_PurpleHairLady": {
+      "et": "Naine: Kao minema… Mul on kiire, suhtlen kuberneriga!",
+      "source": "real-spelling-punct",
+      "en_hash": "930dba1ac6124655"
+    },
+    "MovieTheater_RedCapGuy2": {
+      "et": "Mees: Istusin esimeses reas… suur viga.",
+      "source": "real-spelling-punct",
+      "en_hash": "53de9c4d5d828e03"
+    },
+    "MovieTheater_RedCapGuy": {
+      "et": "Mees: Oi-oi… Ma olen vist selle koha jaoks liiga peenelt riides…",
+      "source": "real-spelling-punct",
+      "en_hash": "8ede8597981b715f"
+    },
+    "MovieTheater_ShortsMan2": {
+      "et": "Nurgamees: Psst… Ma just nägin seda filmi ja… Rahu! Ma ei räägi sulle sisu ära.",
+      "source": "real-spelling-punct",
+      "en_hash": "f6c9429079a30aea"
+    },
+    "MovieTheater_ShortsMan": {
+      "et": "Nurgamees: Brr… siin on natuke tuuletõmbust… Hea, et panin pikad püksid jalga!",
+      "source": "real-spelling-punct",
+      "en_hash": "618dd6967702f090"
+    },
+    "MovieTheater_Welwick2": {
+      "et": "Welwick: Ma näen su tulevikus suuri asju… Kui sa ostad sellele filmile palju pileteid!",
+      "source": "real-spelling-punct",
+      "en_hash": "dfc24c554220960a"
+    },
+    "MovieTheater_Welwick": {
+      "et": "Welwick: Hmm, siin pole palju inimesi… ja ma panin sellesse filmi nii palju raha!",
+      "source": "real-spelling-punct",
+      "en_hash": "d3aa8ada5235587e"
+    },
+    "PirateBartender_PirateClothes": {
+      "et": "BAARMEN: Kuule! Ma pole sinusugust varem näinud. Aga kui sul on piraadi välimus, siis üks jook on minu poolt! Harr harr!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ac69101c1cef250"
+    },
+    "PirateBartender_PirateClothes_NoMore": {
+      "et": "BAARMEN: Tagasi lisa järele, mis? Harr harr! Sulle aitab, sõber…",
+      "source": "real-spelling-punct",
+      "en_hash": "d741cbfd67aa5891"
+    },
+    "Pirates1": {
+      "et": "ROHELINE: Sa olid alati ema lemmik! Uääääää",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1135a688b926057"
+    },
+    "Pirates2": {
+      "et": "PUNANE: Mamma mia! Rahune maha, vend. Ai!",
+      "source": "claude-opus-5-5",
+      "en_hash": "abdfd34f78bb04b0"
+    },
+    "Pirates3": {
+      "et": "HÄSTI RIIETATUD PIRAAT: *köh*… Jarr.#…#…Ei kõla usutavalt, mis?#*ohe*…#Ausalt öeldes ma ei tahagi tegelikult piraat olla. Ma kasvataksin parem palme.#Kahjuks palmiäriga raha ei teeni…",
+      "source": "real-spelling-punct",
+      "en_hash": "5c5033b93a7bb25c"
+    },
+    "Pirates4": {
+      "et": "MUSTKAJAKAS: Jarr, sõber. Sul peab olema terav silm, kui leidsid meie salajase lahe. Jo-hoo!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d74fc1565c9bbf5"
+    },
+    "Pirates5": {
+      "et": "SÜNGE PIRAAT: Kaugetelt meredelt üks jube lugu, õudusunenägu, mis su und kummitama jääb…#Kesköö oli, kui kaotasin oma käed… ühele metsikule süvamere koletisele…#Jarr, see on tõsi…#…#…#..............#..............................................#Olgu, ma teen nalja. Tegelikult kaotasin need, kui proovisin mikserist munakoort välja õngitseda.#Ahh… mu kuulsad koogitaigna päevad on läbi…",
+      "source": "real-spelling-punct",
+      "en_hash": "902a13a06b4d9505"
+    },
+    "Pirates6": {
+      "et": "Ta on täiesti uimane…",
+      "source": "real-spelling-punct",
+      "en_hash": "789036a3a163501f"
+    },
+    "Pirates7_0": {
+      "et": "NOOLEMEES: Kas mängid noolemängu? Sul on 20 noolt, et saada täpselt 301 punkti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "55791ffe4ab5514f"
+    },
+    "Pirates7_1": {
+      "et": "NOOLEMEES: Teeme asja huvitavamaks. Kui saad 15 noolega täpselt 301 punkti, avaldad mulle muljet, sõber!",
+      "source": "grok-review-auto",
+      "en_hash": "90eb85a6404dd377"
+    },
+    "Pirates7_2": {
+      "et": "NOOLEMEES: Ahh, tore sind jälle näha, sõber! Vaatame, kas saad 301 punkti… 10 noolega!",
+      "source": "real-spelling-punct",
+      "en_hash": "0b6c9b4ccd903fe9"
+    },
+    "Pirates7_3": {
+      "et": "NOOLEMEES: Ahoi! Kas see pole mitte mu sõber… vana kindel käsi! Kuidas oleks noolemänguga vanade aegade mälestuseks?",
+      "source": "real-spelling-punct",
+      "en_hash": "d49c12a46ee7028c"
+    },
+    "Pirates7_Lose": {
+      "et": "NOOLEMEES: Jarr… Järgmine kord läheb paremini…",
+      "source": "real-spelling-punct",
+      "en_hash": "f1c0b65e449e3c5c"
+    },
+    "Pirates7_Win": {
+      "et": "NOOLEMEES: No vaata aga! See oli hea viskamine!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d7992ace9c44262"
+    },
+    "Pirates7_WinNoPrize": {
+      "et": "Tule tagasi millal iganes!",
+      "source": "claude-opus-5-5",
+      "en_hash": "46e6ce16ba6067f4"
+    },
+    "Pirates7_WinPrize": {
+      "et": "Siin on sulle väike kingitus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2625b3c4a292da92"
+    },
+    "Pirates7_Win_Perfect": {
+      "et": "NOOLEMEES: Merekarud ja tormituuled! See on täiuslik mäng!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b32dfd8ed251848"
+    },
+    "Pirates8": {
+      "et": "BAARMEN: Kuule, sõber!… Grogi ja maiuspalu saavad ainult piraadid.",
+      "source": "real-spelling-punct",
+      "en_hash": "b14eaceaac3547fe"
+    },
+    "Saloon.1": {
+      "et": "Siin on pooltühi õllekann.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90e8ae25a7772757"
+    },
+    "Saloon.2": {
+      "et": "Kokandussaated. 24/7 kokanõuanded, mängusaated ja restoraniarvustused.",
+      "source": "claude-opus-5-5",
+      "en_hash": "95e7364c16977b7c"
+    },
+    "SamHouse.1": {
+      "et": "See on tühi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45236a796de7884d"
+    },
+    "SamHouse.2": {
+      "et": "Munad, sai, porgandid ja piim.",
+      "source": "owner-feedback",
+      "en_hash": "35e7fb0bdd3eafcc"
+    },
+    "SamHouse.3": {
+      "et": "Jodi!^Kuna ma tulen varsti koju, tahan sulle mõnda asja rääkida.^Ma ei pruugi olla sama mees, keda sa mäletad. Olen siin näinud asju, mis on mind tõsiselt raputanud. Mul on olnud väga raske rahuneda.^Ma ei taha sind hirmutada ega kurvastada. Ma lihtsalt ei taha, et sa ehmuksid, kui ma tagasi tulen.^Pea meeles, ükskõik kuidas ma ka ei käituks, sina ja lapsed olete mulle kõik.^Varsti näeme.^-Kent",
+      "source": "claude-opus-5-5",
+      "en_hash": "14eabd201b132eac"
+    },
+    "SamHouse.4": {
+      "et": "See on uudistekanali peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1204dc2e997ef52b"
+    },
+    "SamHouse.5": {
+      "et": "Kitarrimediaatorid ja rula rattad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5bf2240c62dd4a5"
+    },
+    "SamHouse.6": {
+      "et": "Siin on hunnik eriti tugevat juuksegeeli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2f1093f2fac6b0c"
+    },
+    "SamHouse.7": {
+      "et": "Siin on hunnik rulaajakirju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f39ad9ce127842d"
+    },
+    "SamHouse.8": {
+      "et": "\"UFO-de saladused\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "825ad33e81e7233a"
+    },
+    "SamHouse.9": {
+      "et": "Sami elektrikitarr. Sellel on kaks aktiivset helipead ja tremolokang.",
+      "source": "grok-review-auto",
+      "en_hash": "a95186ec0c395d4d"
+    },
+    "SamHouse.10": {
+      "et": "--Tunnistus--^Nimi: Vincent^^Lugemine: C^Õigekiri: D^Matemaatika: C^Ühiskonnaõpetus: B-^Kunst: B-^Kehaline:A^^Märkus:Vince on hea poiss, aga võiks natuke rohkem õppida!^  -Penny",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6026167512eb20c"
+    },
+    "SamHouse.11": {
+      "et": "See on Sami arvuti. Tal on suur arvutimängude kogu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa51f46c79f56413"
+    },
+    "SamHouse.12": {
+      "et": "Vincenti mänguasjad on mööda tuba laiali.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f33c449f112dd01"
+    },
+    "ScienceHouse.1": {
+      "et": "Kosmoseplakat",
+      "source": "claude-opus-5-5",
+      "en_hash": "795685368df58960"
+    },
+    "ScienceHouse.2": {
+      "et": "Vidinameistri kohta on Maru arvuti päris vana. Ta salvestab oma faile ikka veel diskettidele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "527d89359fdb67f0"
+    },
+    "ScienceHouse.3": {
+      "et": "\"Kuidas teine abielu õnnestub\" ja \"Praktilised nõuanded uutele kasuisadele\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "68b147cbfc11848b"
+    },
+    "ScienceHouse.4": {
+      "et": "Siin on hunnik puutööajakirju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "71a4a56f7a490935"
+    },
+    "ScienceHouse.5": {
+      "et": "\"Keerulised närvivõrgud\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f993e74cfea6c9a"
+    },
+    "ScienceHouse.6": {
+      "et": "See on lukus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a828da7fc55069d"
+    },
+    "ScienceHouse.7": {
+      "et": "See on mingi seade, mille kallal Maru töötab. See näeb üsna kokkuklopsitud välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70a9e9ef62d37f31"
+    },
+    "ScienceHouse.8": {
+      "et": "Tähekaardid igaks aastaajaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b9fb129273e65af"
+    },
+    "ScienceHouse.9": {
+      "et": "Palju limonaadi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2db8f8733a54a6cb"
+    },
+    "ScienceHouse.10": {
+      "et": "Perioodilisustabel",
+      "source": "claude-opus-5-5",
+      "en_hash": "0479acb7dd82f40e"
+    },
+    "ScienceHouse.11": {
+      "et": "Üks Robini kirvestest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e1c0d07d770ac24"
+    },
+    "ScienceHouse.12": {
+      "et": "Keeduklaaside komplekt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c98ef13d69213f50"
+    },
+    "ScienceHouse.13": {
+      "et": "Stereomikroskoop",
+      "source": "claude-opus-5-5",
+      "en_hash": "45d1150a49748da8"
+    },
+    "ScienceHouse.14": {
+      "et": "Stereomikroskoop.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1e94d2b5831abd7"
+    },
+    "SebastianRoom.1": {
+      "et": "Raadio pole vooluvõrgus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "16e5e607b9b2b489"
+    },
+    "SebastianRoom.2": {
+      "et": "Pildiromaan",
+      "source": "claude-opus-5-5",
+      "en_hash": "86ac15fb6db4e940"
+    },
+    "SebastianRoom.3": {
+      "et": "\"Solarioni kroonikad:mäng\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "ddb2745eb794c0e5"
+    },
+    "SeedShop.1": {
+      "et": "\"11 soolosonaati puuflöödile\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd59aa4f90d810b9"
+    },
+    "SeedShop.2": {
+      "et": "Merisiga David",
+      "source": "claude-opus-5-5",
+      "en_hash": "48d4a48d1842f2a5"
+    },
+    "SeedShop.3": {
+      "et": "Merisiga David",
+      "source": "claude-opus-5-5",
+      "en_hash": "48d4a48d1842f2a5"
+    },
+    "SeedShop.4": {
+      "et": "\"Väikeettevõtte püsiv väärtus\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5de6e26188f314a"
+    },
+    "SeedShop.5": {
+      "et": "\"Lapsevanema algkursus:kuidas teismeiga üle elada\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e042303915eccc4"
+    },
+    "SeedShop.6": {
+      "et": "See on värskeid köögivilju täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "37a8b1c2e6c14aad"
+    },
+    "SeedShop.7": {
+      "et": "\"Preeria kuninga teekond: konsooliversioon\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c5b600653a04c54"
+    },
+    "SeedShop.8": {
+      "et": "\"Miks JojaCo tuleb peatada\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "19437b5a61724684"
+    },
+    "SeedShop.9": {
+      "et": "Härra Pierre!^Mul on kahju tuua halbu uudiseid, aga pean oma kohuseks teatada hiljutisest sündmusest, mis ohustab väga teie elatist.^Joja Co. on otsustanud laieneda Pelikanilinna.^Protestimiseks on liiga hilja. Joja ehitajad on uue JojaMarti ehitusega juba alustanud.^^See on teile kindlasti kohutav uudis. Nii palju aastaid äri… kohalik püsiväärtus… ja nüüd võimsa, tõhusa ja kasumliku firma varjus. Kui kahju!^^Uue JojaMarti juhatajana tunnen end teie olukorra eest mingil määral isiklikult vastutavana. Seepärast pakun teile toidukaupade abimüüja kohta. Palk alates 5g tunnis. Ootan teie CV-d!^^-Härra Morris, juhataja^Pelikanilinna JojaMart",
+      "source": "owner-feedback",
+      "en_hash": "8e0831a8fa167af4"
+    },
+    "SeedShop.10": {
+      "et": "Vaimude laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "44b88e4063ad46d9"
+    },
+    "SeedShop.12": {
+      "et": "See kapp on täis treeningvahendeid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "97fa4f86d17b20d4"
+    },
+    "Town-Christmas.1": {
+      "et": "Kliinik – Avatud 9:00 - 15:00",
+      "source": "real-spelling-punct",
+      "en_hash": "cce4490bad05936a"
+    },
+    "Town-Christmas.2": {
+      "et": "See on vana ja pleekinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e1615b78fe78daec"
+    },
+    "Town-Christmas.3": {
+      "et": "\"Meie armas Mona\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfc090a048b0bbaa"
+    },
+    "Town-Christmas.4": {
+      "et": " Arheoloogiabüroo – Avatud 8:00 - 18:00",
+      "source": "real-spelling-punct",
+      "en_hash": "c809de16711409ec"
+    },
+    "Town-EggFestival.1": {
+      "et": "Kliinik – Avatud 9:00 - 15:00",
+      "source": "real-spelling-punct",
+      "en_hash": "cce4490bad05936a"
+    },
+    "Town-EggFestival.2": {
+      "et": "See on vana ja pleekinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e1615b78fe78daec"
+    },
+    "Town-EggFestival.3": {
+      "et": "\"Meie armas Mona\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfc090a048b0bbaa"
+    },
+    "Town-EggFestival.4": {
+      "et": " Arheoloogiabüroo – Avatud 8:00 - 18:00",
+      "source": "real-spelling-punct",
+      "en_hash": "c809de16711409ec"
+    },
+    "Town-Fair.1": {
+      "et": "Turist: Oh… ma ei suuda enam ühtegi ampsu sellest grillvõileivast võtta… kõht on nii täis.",
+      "source": "real-spelling-punct",
+      "en_hash": "40064655c5121707"
+    },
+    "Town-Fair.2": {
+      "et": "Kas sa oled tugev nagu mina? Purusta kivi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4918ba7507d40526"
+    },
+    "Town-Fair.3": {
+      "et": "Kliinik – Avatud 9:00 - 15:00",
+      "source": "real-spelling-punct",
+      "en_hash": "cce4490bad05936a"
+    },
+    "Town-Fair.4": {
+      "et": "Turist: Vau. See on suurim juustuketas, mida ma kunagi näinud olen. Väga muljetavaldav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9df70a71137e05a"
+    },
+    "Town-Fair.5": {
+      "et": "Turist: Bussisõit siia oli pikk, aga täiesti seda väärt! See org on nii ilus. Simon armastab seda… eks, Simon?",
+      "source": "real-spelling-punct",
+      "en_hash": "a6405d051c047256"
+    },
+    "Town-Fair.6": {
+      "et": "Turist: Teil on siin ilus linn. Mõnus ja hubane ja tõeline kogukonnatunne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3244d7255e0f587"
+    },
+    "Town-Fair.7": {
+      "et": "See on vana ja pleekinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e1615b78fe78daec"
+    },
+    "Town-Fair.8": {
+      "et": " Arheoloogiabüroo – Avatud 8:00 - 18:00",
+      "source": "real-spelling-punct",
+      "en_hash": "c809de16711409ec"
+    },
+    "Town-Halloween.1": {
+      "et": "Kliinik – Avatud 9:00 - 15:00",
+      "source": "real-spelling-punct",
+      "en_hash": "cce4490bad05936a"
+    },
+    "Town-Halloween.2": {
+      "et": "See on vana ja pleekinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e1615b78fe78daec"
+    },
+    "Town-Halloween.3": {
+      "et": "\"Meie armas Mona\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfc090a048b0bbaa"
+    },
+    "Town-Halloween.4": {
+      "et": " Arheoloogiabüroo – Avatud 8:00 - 18:00",
+      "source": "real-spelling-punct",
+      "en_hash": "c809de16711409ec"
+    },
+    "Town.1": {
+      "et": "Kliinik – Avatud 9:00 - 15:00",
+      "source": "real-spelling-punct",
+      "en_hash": "cce4490bad05936a"
+    },
+    "Town.3": {
+      "et": "See on vana ja pleekinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e1615b78fe78daec"
+    },
+    "Town.4": {
+      "et": "\"Meie armas Mona\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfc090a048b0bbaa"
+    },
+    "Town.5": {
+      "et": " Arheoloogiabüroo – Avatud 8:00 - 18:00",
+      "source": "real-spelling-punct",
+      "en_hash": "c809de16711409ec"
+    },
+    "Trailer.1": {
+      "et": "\"Õpetaja käsiraamat: 2. klass\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b6fd1d9ec9eca6f"
+    },
+    "Trailer.2": {
+      "et": "\"Marcie ja maa-alune loss\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "52b38d5b6a4174c4"
+    },
+    "Trailer.3": {
+      "et": "\"Solarioni kroonikad\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "03cc6e1ed624083c"
+    },
+    "Trailer.4": {
+      "et": "See on tühje õllepudeleid täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0209c8874a3f7790"
+    },
+    "Trailer.5": {
+      "et": "\"Haldjad, junimod ja teised muinasjutud\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f93dee7b491bce1"
+    },
+    "WitchHut.1": {
+      "et": "Kes iganes siin elab, talle meeldib väga puhas põrand!",
+      "source": "claude-opus-5-5",
+      "en_hash": "62b841018c31d167"
+    },
+    "WitchHut.2": {
+      "et": "Ilmselt oleks halb mõte oma õrna kätt sinna toppida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ac61802255c8ab1"
+    },
+    "WitchHut.3": {
+      "et": "See luu on ilmselt baktereid täis. Sa otsustad seda mitte puudutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b94523dbbe2825e6"
+    },
+    "WitchHut.4": {
+      "et": "Sa võtad pudelilt korgi ja lehvitad lõhna oma ninna. Lõhn on üllatavalt meeldiv, natuke aprikoosi ja vürtsika marja moodi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1b1ab900d0b2f9b"
+    },
+    "WitchHut.5": {
+      "et": "Needa maakohta!… Võluraamat maanõiale",
+      "source": "real-spelling-punct",
+      "en_hash": "31abda4cf3bf9a38"
+    },
+    "WitchHut.6": {
+      "et": "Sa püüad talle silma mitte vaadata…",
+      "source": "real-spelling-punct",
+      "en_hash": "615d20d638bb4d8a"
+    }
+  },
+  "untranslated": {
+    "Forest.2": "143ac3d0e84bf0fc",
+    "JojaMart.39": "fedc3770f56aee1f"
+  }
+}

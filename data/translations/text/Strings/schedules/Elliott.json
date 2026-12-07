@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Elliott",
+  "rows": {
+    "marriage_Mon.000": {
+      "et": "Tere, @. Vaatan lihtsalt siit laineid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f4096459d0fab48"
+    },
+    "summer_9.000": {
+      "et": "Tere. Mis sind siia kohutavasse kohta toob?",
+      "source": "claude-opus-5-5",
+      "en_hash": "98879977d14d6929"
+    },
+    "summer_9.001": {
+      "et": "Mu selg on valutanud, doktor… tead küll, kogu see küürus istumine, kui romaani kirjutan.",
+      "source": "real-spelling-punct",
+      "en_hash": "218bedffdd6d294f"
+    },
+    "winter_17.000": {
+      "et": "Eksootiliste kaupmeeste laevastik, kes rändab mööda maailma kujuteldamatute rikkuste otsingul… milline seiklus!",
+      "source": "real-spelling-punct",
+      "en_hash": "02f7a3c80a597593"
+    }
+  },
+  "untranslated": {}
+}

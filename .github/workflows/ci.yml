@@ -18,3 +18,5 @@ jobs:
       - run: uv sync --locked
       # No game files on the runner: tests that need them skip themselves.
       - run: uv run pytest
+      # The committed translations: schema, only et/source/en_hash per row, canonical order (issue #64).
+      - run: uv run python -m sdvet.export_translations --check

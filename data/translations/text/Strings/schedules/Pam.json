@@ -1,0 +1,16 @@
+{
+  "asset": "Strings/schedules/Pam",
+  "rows": {
+    "spring_25.000": {
+      "et": "*porin*… Doktor Tarkpea… *porin*$4",
+      "source": "real-spelling-punct",
+      "en_hash": "b99f21b7400924e7"
+    },
+    "spring_25.001": {
+      "et": "Kui palju ma iga päev joon? Mis küsimus see selline on?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "60a3ab71e30d618f"
+    }
+  },
+  "untranslated": {}
+}

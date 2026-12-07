@@ -1,0 +1,69 @@
+{
+  "asset": "Data/Events/Mine",
+  "rows": {
+    "100162\\/t 600 2600#q1": {
+      "et": "…Ma just piilusin sellesse vanasse kaevanduskäiku.#$b#See on olnud aastakümneid mahajäetud.",
+      "source": "real-spelling-punct",
+      "en_hash": "722edf67a532446d"
+    },
+    "100162\\/t 600 2600#q2": {
+      "et": "Ikkagi on seal all ilmselt head maaki.#$b#Aga pime paik, mida keegi pole nii kaua seganud… Ma kardan, et maak pole ainus, mida sealt leiad…",
+      "source": "real-spelling-punct",
+      "en_hash": "5918c8c42f0924e5"
+    },
+    "100162\\/t 600 2600#q3": {
+      "et": "Säh, võta see. Sul võib seda vaja minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9649921a051d8fb"
+    },
+    "100162\\/t 600 2600#q4": {
+      "et": "Mu nimi on muide Marlon. Ma juhin siinsamas väljas seiklejate gildi.#$b#Ma hoian sul silma peal. Näita, mida sa suudad, ja võib-olla kaalun sind liikmeks võtta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "344de6534814ddec"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q0": {
+      "et": "$q 776589 null#*nuuks*$s#$r 776589 20 Event_Cave2_1#Mis juhtus?#$r 776589 40 Event_Cave2_2#Kas sinuga on kõik korras?",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd97bcb3fa0d9469"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q1": {
+      "et": "Tead ju, et olen juba tükk aega mõõgavõitlust harjutanud…$9#$b#Noh, ma otsustasin, et täna on see päev, kui lähen koobastesse…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "06839045559f9035"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q2": {
+      "et": "…aga mul hakkas hirm. Ma ei suutnud.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "506a7d5b86c6e03d"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q3": {
+      "et": "$q 34 null#Ma ei olegi vist nii vapper, kui arvasin…$8#$r 34 20 Event_Cave_1#Minuga oled sa kaitstud.#$r 34 40 Event_Cave_2#Ka mina kardan vahel.#$r 34 -50 Event_Cave_3#Sa nutad nagu titt. Lõpeta.",
+      "source": "real-spelling-punct",
+      "en_hash": "6ae97df1bc0445f4"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q4": {
+      "et": "@, ma… Sa meeldid mulle väga… Ja mitte ainult sõbrana. Sa tead seda, eks?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "a4446e63c30a20b3"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q5": {
+      "et": "Ma ei suuda uskuda, et ma seda päriselt ütlen… Aga ma ei suuda seda enam endas hoida. Olen nii tundnud juba ammu.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "727d3864d4c94516"
+    },
+    "901756\\/f Abigail 2500\\/t 1700 2400\\/o Abigail#q6": {
+      "et": "Sa ei pea praegu midagi ütlema. Jääme lihtsalt natukeseks siia…$l^Ma ei teadnud, et võin teiste tüdrukute vastu nii tunda… enne kui sinuga kohtusin.",
+      "source": "real-spelling-punct",
+      "en_hash": "d39c959211966c7b"
+    },
+    "PlayerKilled#q1": {
+      "et": " {2}, ärka üles!",
+      "source": "claude-opus-5-5",
+      "en_hash": "be5a82ed7192d202"
+    }
+  },
+  "untranslated": {
+    "100162\\/t 600 2600#q0": "01042a46847a7ce3",
+    "PlayerKilled#q0": "b024e067f128e011"
+  }
+}

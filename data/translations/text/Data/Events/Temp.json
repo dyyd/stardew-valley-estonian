@@ -1,0 +1,241 @@
+{
+  "asset": "Data/Events/Temp",
+  "rows": {
+    "decorate#q0": {
+      "et": "Kaunistada?$s#$b#Ee, olgu.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "469597006b139e2d"
+    },
+    "decorate#q1": {
+      "et": "Nii et see on parim, mis sulle praegu pähe tuleb? Siin… selles väikeses pimedas toas koos minuga?$u#$b#Huvitav.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "1d9ae49dd42cb560"
+    },
+    "decorate#q2": {
+      "et": "Noh, pimik näeb nüüd küll tore välja… Aitäh, @.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "cce98f2ee8bee621"
+    },
+    "heavy#q0": {
+      "et": "Tere kõigile. Me oleme Pelikanilinnast… Ee… ja meie nimi on 'Goblinihävitaja'$8",
+      "source": "owner-feedback",
+      "en_hash": "478f1a0e02a3ac63"
+    },
+    "heavy#q1": {
+      "et": "$p 20#See laul räägib põlluharimisest, kaevandamisest ja puude raiumisest.|$p 8820#See laul räägib linnast meres.|$p 8821#See laul räägib rongidest.|Läheb lahti…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "4dbbbf33625b89dc"
+    },
+    "heavy#q2": {
+      "et": "$p 78#Vau! Need elektroonilised helid olid lausa kosmilised!$h|Vuhuu! See oli vinge!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcb05cb79f103d93"
+    },
+    "heavy#q3": {
+      "et": "$p 79#See oli vinge! Uus kantriklassika!|Tubli töö, poisid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "35c0e30f43bc3b74"
+    },
+    "heavy#q4": {
+      "et": "$p 77#Mulle meeldis väga see raske vahepala lõpus.|Mulle meeldis väga see bassiosa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "151fd8300f4b8e06"
+    },
+    "heavy#q5": {
+      "et": "Aitäh kõigile!$h#$b#Aga tegelikult väärib aplausi hoopis @! Ilma ${tema^tema}$ abita poleks me üldse otsustanud, millist muusikat teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a67add562740377"
+    },
+    "heavy#q6": {
+      "et": "Nii et sa oled siis nagu bändi auliige?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0089e6bbb801fd08"
+    },
+    "heavy#q7": {
+      "et": "Oh! Ja ärge unustage väljudes meie demokassetti kaasa võtta… Ainult 10g!",
+      "source": "real-spelling-punct",
+      "en_hash": "d6f492d1f33175ec"
+    },
+    "heavy#q8": {
+      "et": "See läks hästi! Aitäh veel kord, et meiega tulid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0dcc58e23a979f7"
+    },
+    "heavy#q9": {
+      "et": "Hei. Kontsert oli tohutu edu! Aitäh veel kord, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19775ff8e6476cdf"
+    },
+    "honkytonk#q0": {
+      "et": "Tere kõigile. Me oleme Pelikanilinnast… Ee… ja meie nimi on 'Lutsernid'$8",
+      "source": "owner-feedback",
+      "en_hash": "d8a8762c561d9bd9"
+    },
+    "honkytonk#q1": {
+      "et": "$p 20#See laul räägib põlluharimisest, kaevandamisest ja puude raiumisest.|$p 8820#See laul räägib linnast meres.|$p 8821#See laul räägib rongidest.|Läheb lahti…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "4dbbbf33625b89dc"
+    },
+    "honkytonk#q2": {
+      "et": "$p 78#Vau! Need elektroonilised helid olid lausa kosmilised!$h|Vuhuu! See oli vinge!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcb05cb79f103d93"
+    },
+    "honkytonk#q3": {
+      "et": "$p 79#Tubli! Uus kantriklassika!|Tubli töö, poisid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "411d9c611ed384a7"
+    },
+    "honkytonk#q4": {
+      "et": "$p 77#Mulle meeldis väga see raske vahepala lõpus.|Mulle meeldis väga see bassiosa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "151fd8300f4b8e06"
+    },
+    "honkytonk#q5": {
+      "et": "Aitäh kõigile!$h#$b#Aga tegelikult väärib aplausi hoopis @! Ilma ${tema^tema}$ abita poleks me üldse otsustanud, millist muusikat teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a67add562740377"
+    },
+    "honkytonk#q6": {
+      "et": "Nii et sa oled siis nagu bändi auliige?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0089e6bbb801fd08"
+    },
+    "honkytonk#q7": {
+      "et": "Oh! Ja ärge unustage väljudes meie demokassetti kaasa võtta… Ainult 10g!",
+      "source": "real-spelling-punct",
+      "en_hash": "d6f492d1f33175ec"
+    },
+    "honkytonk#q8": {
+      "et": "See läks hästi! Aitäh veel kord, et meiega tulid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0dcc58e23a979f7"
+    },
+    "honkytonk#q9": {
+      "et": "Hei. Kontsert oli tohutu edu! Aitäh veel kord, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19775ff8e6476cdf"
+    },
+    "leave#q0": {
+      "et": "Oh, sa pead juba minema?$s#$b#Noh… olgu. Tsau.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "aac25f0e8091af80"
+    },
+    "leave#q1": {
+      "et": "Vau… ei arvanud, et ${ta^ta}$ nii taipamatu on.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "edc6cec89f869eaf"
+    },
+    "leave#q2": {
+      "et": "Ma arvasin, et sul on midagi tähtsat teha…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "32f112221e5f9a56"
+    },
+    "poppy#q0": {
+      "et": "Tere kõigile. Me oleme Pelikanilinnast… Ee… ja meie nimi on 'Pelikanid'$8",
+      "source": "owner-feedback",
+      "en_hash": "cf303a6c9037e52b"
+    },
+    "poppy#q1": {
+      "et": "$p 20#See laul räägib põlluharimisest, kaevandamisest ja puude raiumisest.|$p 8820#See laul räägib linnast meres.|$p 8821#See laul räägib rongidest.|Läheb lahti…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "4dbbbf33625b89dc"
+    },
+    "poppy#q2": {
+      "et": "$p 78#Vau! Need elektroonilised helid olid lausa kosmilised!$h|Vuhuu! See oli vinge!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcb05cb79f103d93"
+    },
+    "poppy#q3": {
+      "et": "$p 79#See oli vinge! Uus kantriklassika!|Tubli töö, poisid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "35c0e30f43bc3b74"
+    },
+    "poppy#q4": {
+      "et": "$p 77#Mulle meeldis väga see raske vahepala lõpus.|Mulle meeldis väga see bassiosa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "151fd8300f4b8e06"
+    },
+    "poppy#q5": {
+      "et": "Aitäh kõigile!$h#$b#Aga tegelikult väärib aplausi hoopis @! Ilma ${tema^tema}$ abita poleks me üldse otsustanud, millist muusikat teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a67add562740377"
+    },
+    "poppy#q6": {
+      "et": "Nii et sa oled siis nagu bändi auliige?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0089e6bbb801fd08"
+    },
+    "poppy#q7": {
+      "et": "Oh! Ja ärge unustage väljudes meie demokassetti kaasa võtta… Ainult 10g!",
+      "source": "real-spelling-punct",
+      "en_hash": "d6f492d1f33175ec"
+    },
+    "poppy#q8": {
+      "et": "See läks hästi! Aitäh veel kord, et meiega tulid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0dcc58e23a979f7"
+    },
+    "poppy#q9": {
+      "et": "Hei. Kontsert oli tohutu edu! Aitäh veel kord, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19775ff8e6476cdf"
+    },
+    "techno#q0": {
+      "et": "Tere kõigile. Me oleme Pelikanilinnast… Ee… ja meie nimi on 'Xenon Chip 3.0'.$8",
+      "source": "owner-feedback",
+      "en_hash": "27687862035621ba"
+    },
+    "techno#q1": {
+      "et": "$p 20#See laul räägib põlluharimisest, kaevandamisest ja puude raiumisest.|$p 8820#See laul räägib linnast meres.|$p 8821#See laul räägib rongidest.|Läheb lahti…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "4dbbbf33625b89dc"
+    },
+    "techno#q2": {
+      "et": "$p 78#Vau! Need elektroonilised helid olid lausa kosmilised!$h|Vuhuu! See oli vinge!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcb05cb79f103d93"
+    },
+    "techno#q3": {
+      "et": "$p 79#See oli vinge! Uus kantriklassika!|Tubli töö, poisid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "35c0e30f43bc3b74"
+    },
+    "techno#q4": {
+      "et": "$p 77#Mulle meeldis väga see raske vahepala lõpus.|Mulle meeldis väga see bassiosa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "151fd8300f4b8e06"
+    },
+    "techno#q5": {
+      "et": "Aitäh kõigile!$h#$b#Aga tegelikult väärib aplausi hoopis @! Ilma ${tema^tema}$ abita poleks me üldse otsustanud, millist muusikat teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a67add562740377"
+    },
+    "techno#q6": {
+      "et": "Nii et sa oled siis nagu bändi auliige?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0089e6bbb801fd08"
+    },
+    "techno#q7": {
+      "et": "Oh! Ja ärge unustage väljudes meie demokassetti kaasa võtta… Ainult 10g!",
+      "source": "real-spelling-punct",
+      "en_hash": "d6f492d1f33175ec"
+    },
+    "techno#q8": {
+      "et": "See läks hästi! Aitäh veel kord, et meiega tulid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0dcc58e23a979f7"
+    },
+    "techno#q9": {
+      "et": "Hei. Kontsert oli tohutu edu! Aitäh veel kord, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19775ff8e6476cdf"
+    },
+    "tooBold#q0": {
+      "et": "Mul on nii piinlik…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "221e127154b48cfe"
+    }
+  },
+  "untranslated": {}
+}

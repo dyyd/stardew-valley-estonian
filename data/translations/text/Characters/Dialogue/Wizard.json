@@ -1,0 +1,126 @@
+{
+  "asset": "Characters/Dialogue/Wizard",
+  "rows": {
+    "AcceptGift_(O)StardropTea": {
+      "et": "Ah, mis meil siin on? Haruldane ja võimas eliksiir, paistab. Jah, see on mu ainetekirstu kena lisandus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ad693dbc2150af8"
+    },
+    "Fri6": {
+      "et": "Olin kunagi ammu abielus. Pärast seda, kui me naisega lahku läksime, hakkas ta mööda maad ringi lendama ja kõike, mida nägi, needma.#$e#See pole kuigi küps viis oma viha välja näidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4812c7854dc21c8c"
+    },
+    "Fri": {
+      "et": "Ma arvan, et linnarahvas kardab mind.#$e#See on kahju, aga vist on inimlik tundmatut karta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f44d20a90a33c12"
+    },
+    "GreenRain": {
+      "et": "Kuigi need imelikud vihmad võivad hirmutada, pole täna midagi karta.#$e#Tegelikult on see paljudele elusolenditele suure rõõmu päev.",
+      "source": "claude-opus-5-5",
+      "en_hash": "194d9990575ebe3e"
+    },
+    "GreenRain_2": {
+      "et": "Loodus on võimas jõud, sellega ei tasu mängida.#$e#Vabanda mind, aga on erilisi asju, millega saan tegeleda ainult sel päeval.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45996501e0ebe50b"
+    },
+    "Introduction": {
+      "et": "Ah, jah. Ennustasin sinu tulekut juba ammu, noor @.#$e#Siiski on sinu saatus lõpuks sinu enda kätes.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ce2cf462361db6d"
+    },
+    "Mon4": {
+      "et": "Väljaspool inimeste tsivilisatsiooni avab loodus tõeliselt oma saladused.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bb70c7e4e5d94c7"
+    },
+    "Mon8": {
+      "et": "Maailmas on paiku, mida tänapäeva mõtteviis pole veel rikkunud, kus võlukunst on endiselt täiesti elus…",
+      "source": "real-spelling-punct",
+      "en_hash": "7ba8cf9e5c629e31"
+    },
+    "Mon": {
+      "et": "Ah, jah. Olen sinu tulevikust palju näinud, noor @.#$e#Kui ma sulle seda räägiksin, võiksid tagajärjed olla rasked.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c62a364af4c067bc"
+    },
+    "MovieInvitation": {
+      "et": "Hmm… Võiksin vist sind saata… jah. Kui sina kohale jõuad, ilmun ka mina. Hüvasti.",
+      "source": "real-spelling-punct",
+      "en_hash": "88e5545b7138ff2d"
+    },
+    "Sat2": {
+      "et": "Kas oled metsavaimudega mingit edu saavutanud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "11d90dc76e52cb31"
+    },
+    "Sat6": {
+      "et": "Kuigi teadus võib meie maailma ainet täpselt kirjeldada, ei seleta see kunagi kõige sügavamaid saladusi…",
+      "source": "real-spelling-punct",
+      "en_hash": "dcd2006ddf39da89"
+    },
+    "Sat": {
+      "et": "Ettevaatust, sa seisad võimsa maagilise välja kohal.#$e#Tead, ehitasin oma onni meelega just siia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "086a19436e3b8b79"
+    },
+    "Sun": {
+      "et": "Vahel jälgin kohalikke külaelanikke salaja.#$e#Loodan leida õpipoisi. Kunagi lahkun ma sellest surelike maailmast, aga mu salateadused peavad jätkuma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "193af202eac82c42"
+    },
+    "Thu10": {
+      "et": "Sa ei tohi kellelegi öelda… aga mul on põhjust arvata, et üks kohalikest on tegelikult minu tütar…#$e#Võin eksida… Seda juhtub harva, aga juhtub.",
+      "source": "real-spelling-punct",
+      "en_hash": "d79cdb72fcbd4813"
+    },
+    "Thu": {
+      "et": "Meie ümber on palju saladusi. Kui tahad neid avastada, pead olema kannatlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1297a99f0e10d0ea"
+    },
+    "Tue4": {
+      "et": "Usaldan sind piisavalt, et lasta sind oma keldrisse. Kohtle seda, mida sealt leiad, austusega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2393a077230c1248"
+    },
+    "Tue8": {
+      "et": "Tervitus, @. Loodan, et sa pole musta maagiaga tegelenud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "185840431521fdb8"
+    },
+    "Tue10": {
+      "et": "Kui tegelikkuse loob mõistus, siis see, kes valdab mõistuse jõudu, võiks tegelikkust juhtida…",
+      "source": "real-spelling-punct",
+      "en_hash": "d00847c16cc0d18e"
+    },
+    "Tue": {
+      "et": "Kui sul pole mulle midagi tähtsat öelda, jäta mind rahule. Mul on palju tööd.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11e15d4d694ecdb5"
+    },
+    "Wed": {
+      "et": "Elementaalide keele mõistmiseks kulub aastaid õppimist.#$e#Nende keelt rääkida nõuab terve elu pühendunud vaeva.#$e#Ja nüüd, kui lubad…",
+      "source": "real-spelling-punct",
+      "en_hash": "4aed21a94180a98b"
+    },
+    "accept_868": {
+      "et": "Ah… arktiline kild.#$b#Tõepoolest väga võimas aine, mis on tugevalt täidetud jää jõuga.#$b#Kui sa ei pahanda, võtan selle.#$b#…#$b#…Ee…Sa oled ikka veel siin. Oh. Sa tahad midagi?#$b#…Võta see.",
+      "source": "real-spelling-punct",
+      "en_hash": "f58d81cc7a5656a2"
+    },
+    "married": {
+      "et": "Abielu… hmm? Loodan, et sul läheb paremini kui minul…",
+      "source": "real-spelling-punct",
+      "en_hash": "b5844ef87ba9524c"
+    },
+    "roommates_Krobus": {
+      "et": "Kellegagi nagu Krobus koos elada on paras katsumus. Aga kindlasti on see mõlemale väga tasuv.#$e#Tunnistan, et olen väga huvitatud, mis sellisest ebatavalisest sõprusest välja tuleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc877dc41055a997"
+    }
+  },
+  "untranslated": {}
+}

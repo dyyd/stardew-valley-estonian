@@ -1,0 +1,136 @@
+{
+  "asset": "Data/EngagementDialogue",
+  "rows": {
+    "Abigail0": {
+      "et": "Hehe. Mina? Abielus? Ei arvanud kunagi, et see juhtub.$h#$e#Meil saab koos väga lõbus olema.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8a06d68fbe381cb"
+    },
+    "Abigail1": {
+      "et": "Olen taluniku kihlatu. Vau!$h#$e#Meie elu on nüüdsest hoopis teistsugune.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "453fe6f1cc86703e"
+    },
+    "Alex0": {
+      "et": "@, see on parim asi, mis juhtuda sai.$l#$e#Ma ei jõua ära oodata.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c270b0323c873361"
+    },
+    "Alex1": {
+      "et": "Mulle hakkab väga meeldima talunik olla.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a6d8a21a811bd90"
+    },
+    "Elliott0": {
+      "et": "Talu on kirjutamiseks nii armas koht. Ootan seda väga.$h#$e#Meist saab suurepärane paar.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9ba7c58bd012fa9"
+    },
+    "Elliott1": {
+      "et": "See saab olema tõeline seiklus! Olen väga elevil. Kas sina ei ole?$h#$e#Võime minu majakest rannamajana kasutada.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae845da7acfd1eeb"
+    },
+    "Emily0": {
+      "et": "Kas sa usud, et kolime varsti kokku? Ma pole kunagi kellegagi peale oma pere koos elanud.#$e#See on… põnev.",
+      "source": "real-spelling-punct",
+      "en_hash": "cce5e87a8396d575"
+    },
+    "Emily1": {
+      "et": "Ma teadsin alati, et meie vahel juhtub midagi tähtsat… Ma lihtsalt ei arvanud, et just see!$h#$e#Papagoi on ka elevil.",
+      "source": "real-spelling-punct",
+      "en_hash": "14bc9076e679f0ca"
+    },
+    "Haley0": {
+      "et": "Ma olen nii õnnelik!$h#$e#See on täpselt nii, nagu ma alati unistasin.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9830da3af7c197f"
+    },
+    "Haley1": {
+      "et": "Pole hullu. Ma tean, et meil ei saa mesinädalaid olla, sest sinu talu eest on vaja hoolitseda.#$e#Ma olen nüüd ka talunik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "796c45d97da2b589"
+    },
+    "Harvey0": {
+      "et": "Oh issand! Mul on enne pulmi nii palju ette valmistada! Olen närvis.$l#$e#Kergem hakkab, kui oleme sinu talus sisse elanud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7787872bfdf6c9bb"
+    },
+    "Harvey1": {
+      "et": "Olen väga õnnelik.$h#$e#See oli alati minu salajane soov.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c4e1a7c001b16d9"
+    },
+    "Krobus0": {
+      "et": "@... Ma kardan, et peame seda saladuses hoidma… Ei minu ega sinu rahvas ei leppiks sellega, et me koos elame.",
+      "source": "real-spelling-punct",
+      "en_hash": "1557f30d12b34ba1"
+    },
+    "Krobus1": {
+      "et": "Sa tead ju, et minuga koos elada on väga imelik, eks? Ma ei saa majast välja minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "c407ce903c7eb44b"
+    },
+    "Leah0": {
+      "et": "…$l#$e#Olen natuke närvis. Aga õnnelik.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "593c9ec6b62cf3de"
+    },
+    "Leah1": {
+      "et": "Olen alati unistanud talus elamisest.$h#$e#Ma saan olema nii õnnelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0930aa0c6626f614"
+    },
+    "Maru0": {
+      "et": "Olen väga elevil.$h#$b#Minust saab sinu naine. Hehe.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a8c88d4c6d9ba82"
+    },
+    "Maru1": {
+      "et": "Pean end vaimselt ette valmistama, et saada taluniku naiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "355d179c168c4359"
+    },
+    "Penny0": {
+      "et": "@.. Mul on natuke hirm. See on nii suur muutus!#$e#Ära muretse, ma olen ka väga õnnelik.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2384d5557273cc3"
+    },
+    "Penny1": {
+      "et": "Varsti on meil väike talupere.$l#$e#Mul on nii hea meel, et sa minu vastu nii tunned.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebd8d97f04b95ddc"
+    },
+    "Sam0": {
+      "et": "Ma saan sinu abikaasana väga õnnelik olema, @.$l#$e#Olen elevil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2270817dd4161582"
+    },
+    "Sam1": {
+      "et": "Ei osanud kunagi unistadagi, et see juhtub. Mul on nii vedanud.$l#$e#Ma ei jõua pulmi ära oodata.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b346220715d09fe1"
+    },
+    "Sebastian0": {
+      "et": "Paari päeva pärast elan talus. Ma ei suuda seda uskuda.$h#$e#Aga ma olen õnnelik.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "0006b00aa71c63fe"
+    },
+    "Sebastian1": {
+      "et": "Kui sa linna tulid, ei arvanud ma, et ühel päeval sinuga abiellun.$l#$e#Elu on imelik, mis?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "26b92d60ba2391f0"
+    },
+    "Shane0": {
+      "et": "Osa minust mõtleb, kas see kõik pole mingi keeruline vemp.#$e#Ma ei suuda uskuda, et sa tahad tõesti minusugusega abielluda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f7e62992335f50f"
+    },
+    "Shane1": {
+      "et": "@... Mu pea käib ringi ja ma pole täna isegi õlut joonud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4670e652ed17e9b5"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,171 @@
+{
+  "asset": "Characters/Dialogue/George",
+  "rows": {
+    "AcceptGift_(O)StardropTea": {
+      "et": "Hmm… *lonks*… aaah… Maitseb täpselt nagu emme tuunikalavorm! Maitsev!",
+      "source": "real-spelling-punct",
+      "en_hash": "34994ee3501e6c8e"
+    },
+    "Fri4": {
+      "et": "Mu vanaisa oli talunik. See on auväärne amet.#$e#Kui ma poleks nii neetult vana, tuleksin su tallu ja näitaksin sulle mõnda nippi…",
+      "source": "real-spelling-punct",
+      "en_hash": "5cd25bf1ecc2efde"
+    },
+    "Fri8": {
+      "et": "Olen mõelnud… Võib-olla olen olnud natuke tõre.$s#$e#Varem arvasin, et keegi ei hooli meist, vanadest inimestest.",
+      "source": "real-spelling-punct",
+      "en_hash": "990e4bf34c5b56c9"
+    },
+    "Fri10": {
+      "et": "Tead, ma olen tõesti kõigi vastu tõre vanamees olnud. Aga nüüd tundub, et pehmenen nagu vana küps puuvili. Hehe!$h#$e#Hoia end, poiss.^Hoia end, tüdruk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a29f7578c002dc5"
+    },
+    "Fri": {
+      "et": "Nii et sa oled talunik, mis? Vähemalt on see aus töö.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a53267e4c2df9c1"
+    },
+    "GreenRain": {
+      "et": "Noh, noh, kullake… Ära muretse.%noturn#$b#Isegi kui see on mürgine, hingasin vanasti söekaevanduses ühe minutiga rohkem mürgist gaasi sisse… Ja ikka olen elus ja terve!",
+      "source": "real-spelling-punct",
+      "en_hash": "6a7e38810fb12d58"
+    },
+    "GreenRain_2": {
+      "et": "Paistab, et noortel tuleb pärast seda natuke rohkem umbrohtu kitkuda… Hehe…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "62b0d1b157a64b4b"
+    },
+    "Introduction": {
+      "et": "Hmph… Tüütu, et kõigi nende uute inimestega peab tutvuma, mis?#$b#Nimi on muide George. Nüüd kao minema… Hmph.",
+      "source": "real-spelling-punct",
+      "en_hash": "df8400bc9fd4d615"
+    },
+    "Mon6": {
+      "et": "Imestan, et sa tahad minusuguse vanamehega sõber olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70c9cc34694d446c"
+    },
+    "Mon": {
+      "et": "Ma pole eriti jutukas. Eriti võõrastega, kui sa ei pahanda, et nii ütlen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "12c6307b1472dc75"
+    },
+    "MovieInvitation": {
+      "et": "Sa tahad minusuguse vanamehega kinno minna? …Noh… olgu. Saame seal kokku.",
+      "source": "real-spelling-punct",
+      "en_hash": "67c5f63e4de84d74"
+    },
+    "Sat": {
+      "et": "Nädalavahetus ei erine minu jaoks muust ajast.#$e#Nii see on, kui oled pensionil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "28049196937bfaa7"
+    },
+    "Sun": {
+      "et": "Kas sul pole külm? Enam ei tehta selliseid kampsuneid nagu vanasti.#$e#*ohe*",
+      "source": "claude-opus-5-5",
+      "en_hash": "dba086cf041da770"
+    },
+    "Thu6": {
+      "et": "Tere, @. Tahad minuga telekat vaadata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7fd0536b1170f164"
+    },
+    "Thu10": {
+      "et": "Kui oled nii vana kui mina, on palju raskem uute asjadega harjuda.#$e#Kunagi saad aru, mida ma mõtlen.#$e#Mine, naudi elu, kuni oled veel noor.",
+      "source": "claude-opus-5-5",
+      "en_hash": "77d9a347188c0272"
+    },
+    "Thu": {
+      "et": "Ma ei saa praegu rääkida, noormees.^Ma ei saa praegu rääkida, preili.#$e#Mu lemmiksaade käib.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af230b5ad78292fa"
+    },
+    "Tue10": {
+      "et": "Tead, ma ei peaks oma jalgade pärast liiga masenduses olema.#$e#Peaksin lihtsalt rõõmus olema, et olen elus.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb436bde71fa06c1"
+    },
+    "Tue": {
+      "et": "Hmph… Paistab, et jälle üks sünge päev.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9f5d52925327ee07"
+    },
+    "Wed8": {
+      "et": "Tahaks, et mu jalad töötaksid, siis saaksin Alexiga palli visata.$s#$e#Seda ei juhtu kunagi.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e0099102d8d2318"
+    },
+    "Wed10_inlaw_Alex": {
+      "et": "Pean tunnistama, et mulle tundus… kummaline… et kaks meest on koos. Aga sa oled nii tore noormees ja ma tean, et te armastate teineteist… Olen meelt muutnud.^Sa oled nüüd pere liige… ja ma ei saaks uhkem olla.",
+      "source": "real-spelling-punct",
+      "en_hash": "ddeb3c55d721538d"
+    },
+    "Wed10": {
+      "et": "@! Las ma lülitan selle neetud teleka välja, siis saame natuke juttu ajada.$h#$e#Noh, mida noored tänapäeval teevad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c724f2236b0039d"
+    },
+    "Wed": {
+      "et": "Alex on mu lapselaps. Kas ma olen sulle seda juba rääkinud?#$e#Ah? Räägi valjemini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25d84d25f9fd359f"
+    },
+    "Wed_inlaw_Alex": {
+      "et": "Kuidas saavad kaks meest abielluda? See on ebaloomulik… Hmph. Vist olen lihtsalt „vanamoodne“…^Sa oled nüüd pere liige. Mul on hea meel, et mu lapselaps leidis nii toreda naise.",
+      "source": "real-spelling-punct",
+      "en_hash": "7ddce71b70a68c93"
+    },
+    "WinterStar_GiveGift_After": {
+      "et": "Sulle ei meeldi, mis? Pah! Tänapäeva lapsed… ei hinda midagi. See oli kallis ja mul pole raha nagu raba, tead!",
+      "source": "real-spelling-punct",
+      "en_hash": "b9217f2649349969"
+    },
+    "accept_867": {
+      "et": "Mis see on?#$b#Hmph… nii et kõigepealt vajutad seda nuppu? Mida see nupp teeb? Hmph… *porin*#$b#Hehe! Noh, vaata aga! Uus kanal!$h#$b#Võta, see on sulle. See on kivi, mille leidsin, kui olin vanasti söekaevur. Naljakas lugu, see on üle neljakümne aasta siniselt helendanud ja külmaks jäänud. Nagu võluväel!",
+      "source": "real-spelling-punct",
+      "en_hash": "d39ce558c4f61632"
+    },
+    "divorced_once": {
+      "et": "Hmph… valisid lihtsa tee, mis?#$e#Tänapäeva inimesed kohtlevad abielu nagu telekat… Kui igav hakkab, vaheta lihtsalt kanalit! Minu ajal… *porin*",
+      "source": "real-spelling-punct",
+      "en_hash": "b5c2e649402383d5"
+    },
+    "eventSeen_18_memory_oneweek": {
+      "et": "Võin tunduda ajast maha jäänud, aga kui oled nii kaua elanud kui mina, õpid elu kohta ühte-teist. Seda nimetatakse „tarkuseks“.#$b#Noored ei näe suurt pilti. Kust nad seda ka näeksid?",
+      "source": "real-spelling-punct",
+      "en_hash": "36c680de5bf046a4"
+    },
+    "eventSeen_502969_memory_oneweek": {
+      "et": "Ma ei tea, mida sa tegid, aga need pesukarud pole eelmisest nädalast saadik tagasi tulnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "383ef5cfc87009e4"
+    },
+    "joja_Begin": {
+      "et": "Nii et… vana kogukonnakeskus on läinud, mis? Kuhu küll väikelinna väärtused jäid? Kahju, kuidas ajad on muutunud…",
+      "source": "real-spelling-punct",
+      "en_hash": "c27afb62aa75985e"
+    },
+    "married_Alex": {
+      "et": "…Hmph.^Tahaksin enne kõngemist vanavanaisaks saada. Arvad, et saad sellega hakkama?",
+      "source": "real-spelling-punct",
+      "en_hash": "10bae79aa1b93f11"
+    },
+    "pamHouseUpgrade": {
+      "et": "Aitäh, et selle logu vana haagise asendasid… uut maja on palju meeldivam vaadata.#$e#Tead, kihla vean, et see tõstab ka meie maja väärtust!",
+      "source": "real-spelling-punct",
+      "en_hash": "2a649a37a155e18d"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Noh… see uus maja varjab natuke mu vaadet jõele… aga see näeb küll parem välja kui see vana plekkpurk, kus Pam elas.",
+      "source": "real-spelling-punct",
+      "en_hash": "9bc138cc7f30652a"
+    },
+    "winter_1": {
+      "et": "Ohh… Nii külm on.#$e#Noorena ei hammusta külm nii kõvasti.",
+      "source": "real-spelling-punct",
+      "en_hash": "17e92ceef1814b3c"
+    }
+  },
+  "untranslated": {}
+}

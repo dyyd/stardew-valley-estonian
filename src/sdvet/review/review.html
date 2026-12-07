@@ -121,6 +121,7 @@
   <label class="f"><input id="f-grok" type="checkbox"> Has a Grok suggestion</label>
   <label class="f"><input id="f-grokauto" type="checkbox"> Shipped text is Grok's automatic edit</label>
   <label class="f"><input id="f-inconsistent" type="checkbox"> Inconsistent (glossary, identical lines)</label>
+  <label class="f"><input id="f-stale" type="checkbox"> Stale import (the English changed)</label>
   <label class="f"><input id="f-grouped" type="checkbox" checked> Group identical lines</label>
   <label class="f">Low <select id="f-signal"><option value="">score…</option></select>
     &lt; <input id="f-thr" type="number" step="any" value="0.5" style="width:60px"></label>
@@ -173,6 +174,7 @@ function filters() {
   if ($("f-grok").checked) f.grok = 1;
   if ($("f-grokauto").checked) f.grok_auto = 1;
   if ($("f-inconsistent").checked) f.inconsistent = 1;
+  if ($("f-stale").checked) f.stale = 1;
   if ($("f-grouped").checked) f.grouped = 1;
   if ($("f-signal").value) f.low = $("f-signal").value + ":" + ($("f-thr").value || "0.5");
   return f;
@@ -185,7 +187,7 @@ async function init() {
   $("f-speaker").innerHTML += S.meta.speakers.map(g => `<option>${esc(g)}</option>`).join("");
   const sigs = [...new Set([...S.meta.shown_signals.filter(s => S.meta.signals.includes(s)), ...S.meta.signals])];
   $("f-signal").innerHTML += sigs.map(g => `<option>${esc(g)}</option>`).join("");
-  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-grokauto", "f-inconsistent", "f-grouped", "f-signal", "f-thr"])
+  for (const id of ["f-group", "f-speaker", "f-unreviewed", "f-flagged", "f-grok", "f-grokauto", "f-inconsistent", "f-stale", "f-grouped", "f-signal", "f-thr"])
     $(id).addEventListener("change", () => reload());
   let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => reload(), 250); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));
@@ -288,7 +290,7 @@ function rowHtml(r, i) {
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
     <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
       ${r.copies > 1 ? `<span class="pill" title="identical English in ${r.copies} rows">×${r.copies}</span>` : ""}${r.differ ? '<span class="pill bad" title="the copies ship different Estonian">differs</span>' : ""}
-      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}
+      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}${r.stale ? '<span class="pill bad" title="imported translation: the English changed since, see its import-stale draft">stale</span>' : ""}
       ${r.proofread_before ? '<span class="pill" title="a person had proofread this line before the sample was drawn">proofread before</span>' : ""}
       ${r.rating ? `<span class="pill ok" title="naturalness ${r.rating.naturalness}, ${r.rating.needed_edit ? "edited" : "approved"}">${r.rating.naturalness}${r.rating.needed_edit ? " · edited" : ""}</span>` : ""}</div>
     <div class="en">${esc(r.en)}</div>

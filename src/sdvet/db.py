@@ -48,6 +48,8 @@ CREATE TABLE IF NOT EXISTS reviews (
     created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
     reviewer TEXT              -- who decided (e.g. "owner-feedback"); NULL = review tool
 );
+CREATE INDEX IF NOT EXISTS reviews_string ON reviews(string_id);
+CREATE INDEX IF NOT EXISTS candidates_string ON candidates(string_id);
 """
 
 
@@ -71,7 +73,12 @@ def _hash(text: str) -> str:
 
 
 class Store:
-    def __init__(self, path: str | Path):
+    def __init__(self, path: str | Path, readonly: bool = False):
+        """``readonly``: open the file read-only (an export from the master database); the schema is not touched."""
+        if readonly:
+            self.db = sqlite3.connect(f"file:{Path(path).resolve()}?mode=ro", uri=True)
+            self.db.row_factory = sqlite3.Row
+            return
         self.db = sqlite3.connect(path)
         self.db.row_factory = sqlite3.Row
         self.db.execute("PRAGMA foreign_keys = ON")

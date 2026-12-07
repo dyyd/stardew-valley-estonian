@@ -1,0 +1,336 @@
+{
+  "asset": "Characters/Dialogue/MarriageDialogueShane",
+  "rows": {
+    "Bad_5": {
+      "et": "Kuule, ma tahan lihtsalt üksi olla. Äkki lähed õue ja teed natuke aega oma asju?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1bad87edd0d372a1"
+    },
+    "Bad_6": {
+      "et": "Mida sa tahad? Sa räägid nagu Marnie oma halval päeval. Mine ära.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "db22798ad16b17c9"
+    },
+    "Bad_7": {
+      "et": "Taluelu on tegelikult väga igav. Mida ma siin teen?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "694df9b7bf6cb5d9"
+    },
+    "Bad_8": {
+      "et": "Jah… *luksub* … Muidugi, kullake. Nagu sa ütled… *luksub*",
+      "source": "real-spelling-punct",
+      "en_hash": "d643a39942560502"
+    },
+    "Good_0": {
+      "et": "*Nuuskib*… *nuuskib*… mmm… mis imeline lõhn sul on? Peperoni-parfüüm?$6",
+      "source": "real-spelling-punct",
+      "en_hash": "14281227c6a99966"
+    },
+    "Good_1": {
+      "et": "Sa oled minust palju ilusam, tead seda?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea350a908e375688"
+    },
+    "Good_2": {
+      "et": "Nimi „Shane“ tähendab „Yoba kingitus“… Milline nali.",
+      "source": "real-spelling-punct",
+      "en_hash": "3ab29166ef81b2c9"
+    },
+    "Good_3": {
+      "et": "Mul on täna suurepärane tuju… Tunnelers võitis eile õhtul suurelt.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "001def27cea6df7b"
+    },
+    "Good_4": {
+      "et": "Hei, kui ma kunagi tõre paistan, ära tee välja. Mul on vahel imelikud tujud, aga see pole sinu pärast… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "1912023f82b696fa"
+    },
+    "Good_5": {
+      "et": "Ah… taluelu on küll parem kui Jojas töötamine. See koht oli vastik.$h#$e#Arvad, et eespool oli masendav? Sõber, oleksid pidanud tagaruumi nägema…",
+      "source": "real-spelling-punct",
+      "en_hash": "efbcdd4e7c21c225"
+    },
+    "Good_6": {
+      "et": "Ah… see on alles elu. Mingeid kohustusi, õhtul Tunnelersi mäng, külmik täis kõiki häid asju, mida mehel vaja võib minna.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fbb04637402e38fb"
+    },
+    "Good_8": {
+      "et": "Mul pole täna eriti tuju tööd teha. Võib-olla vaatan, mis telekast tuleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23a8e7507428dd16"
+    },
+    "Good_9": {
+      "et": "Ah… Mõtled, miks mul see rumal irve näol on? Sul on ikka tõesti lühike mälu, mis? *punastab*$h",
+      "source": "real-spelling-punct",
+      "en_hash": "e70c4135c471f90c"
+    },
+    "Indoor_Day_0": {
+      "et": "Ahh… vahel tundub elu nagu aeglane, hall udu… saad aru, mida ma mõtlen?",
+      "source": "real-spelling-punct",
+      "en_hash": "9b8b8aafea14a245"
+    },
+    "Indoor_Day_1": {
+      "et": "Hei. Võta see… panin liiga palju mikrolaineahju. [195 215 206]#$e#Vabandust, kui see on löga.",
+      "source": "real-spelling-punct",
+      "en_hash": "b90584bea62fed77"
+    },
+    "Indoor_Day_2": {
+      "et": "Tee mulle üks teene… kui ma suren, kasuta mu tuhka kanadele maisi väetamiseks.",
+      "source": "real-spelling-punct",
+      "en_hash": "a4d48db5cb392aac"
+    },
+    "Indoor_Day_3": {
+      "et": "*musi*… Mmm, maitseb nagu keegi oleks pitsarulle näksinud.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "67f5ad172b0b2611"
+    },
+    "Indoor_Day_4": {
+      "et": "Ma võin küll palju omaette hoida ja vahel õnnetu paista… aga ma hindan tõesti kogu tööd, mida sa teed. Mul on vedanud.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "320645ce4a3786d4"
+    },
+    "Indoor_Night_0": {
+      "et": "Joon veel paar õlut, enne kui öösel silmad kinni panen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90a74a3861ae0fbb"
+    },
+    "Indoor_Night_1": {
+      "et": "Kui… Kui vaid… ah, mõtlesin just kuulsusrikastele aegadele, kui mängisin kooli koondises ruudupalli.$6#$b#Aga nüüd olen vana ja nõrk…",
+      "source": "real-spelling-punct",
+      "en_hash": "b3350156fc283d9c"
+    },
+    "Indoor_Night_2": {
+      "et": "Uhh… *korin*… Kõht on natuke punnis… uhh… liiga palju Joja universaalset dipikastet.",
+      "source": "real-spelling-punct",
+      "en_hash": "27486fd82682424e"
+    },
+    "Indoor_Night_3": {
+      "et": "Ahh… tahaksin, et oleksin 15 sentimeetrit pikem ja palju targem…#$e#Ma meeldin sulle sellisena, nagu ma olen? Mul on ikka veel raske seda mõista…",
+      "source": "real-spelling-punct",
+      "en_hash": "b3431489b988c78e"
+    },
+    "Indoor_Night_4": {
+      "et": "Vaatasin terve päeva telekat ja nüüd on mu jalad nagu pehme tainas. Vist pean homseni rahulikult võtma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "86c40ddae99334b3"
+    },
+    "Neutral_0": {
+      "et": "Oh, kas sa vajad minult midagi? Vabandust, mul on praegu natuke kiire.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6f5874d829a26fe"
+    },
+    "Neutral_2": {
+      "et": "Äkki räägid mulle oma päevast täna õhtul voodis? Mul on praegu natuke kiire…",
+      "source": "real-spelling-punct",
+      "en_hash": "29f3efc2263ad198"
+    },
+    "Neutral_3": {
+      "et": "Jojas töötamine oli tüütu, aga vähemalt sain vahel inimestega suhelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9b8dec2251147e9"
+    },
+    "Neutral_4": {
+      "et": "Mis, tahad, et ma nõud ära peseksin? Teen ära… kunagi…",
+      "source": "real-spelling-punct",
+      "en_hash": "0f97dde054e87f09"
+    },
+    "Neutral_5": {
+      "et": "Kas meil on rahaga kõik korras? Ma ei taha Jojasse tööle tagasi minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b462bcbd2d697aef"
+    },
+    "Neutral_6": {
+      "et": "Kui pead linna sõpradega kohtuma, mine aga. Mul on hea teleka ja paari suure õllepurgi seltsis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5ba15b751c383d1"
+    },
+    "Neutral_8": {
+      "et": "Uhh… korista, korista, korista. Pühi, pühi, pühi. Pese. Keeda. Tee voodi… Oh, noh. Elu on okei.",
+      "source": "real-spelling-punct",
+      "en_hash": "d1a92585c70a2994"
+    },
+    "OneKid_0": {
+      "et": "Imelik, noorena vandusin, et mul ei tule kunagi last. Huvitav, mis minuga juhtus?$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7f49cb99610f780"
+    },
+    "OneKid_1": {
+      "et": "%kid1 peab kindlasti palju mune saama… Beebil peavad need jalad kasvama!",
+      "source": "real-spelling-punct",
+      "en_hash": "3e497dad58ed7630"
+    },
+    "OneKid_3": {
+      "et": "Issi Shane on teenistuseks valmis…$6#$e#Ahh… vanuigi olen magusaks muutunud.",
+      "source": "real-spelling-punct",
+      "en_hash": "60a439a8722eb98a"
+    },
+    "Outdoor_0": {
+      "et": "Ma ei maganud eile öösel hästi, nii et loodan, et värske õhk paneb mahlad voolama.#$e#Mis mahlad, küsid? Heh… sa oled imelik.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "88eb557f781e8d68"
+    },
+    "Outdoor_1": {
+      "et": "Vahel jään seisma ja saan aru, et ma pole midagi muud kui kott mahlast, löga liha.#$e#Aga hei… pole hullu… mis see elu ikka on?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "da3e67691814cabd"
+    },
+    "Outdoor_2": {
+      "et": "Kui järele mõelda… mul läheb hästi. Mu elu on päris tore.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "472eb88631b2e6de"
+    },
+    "Outdoor_3": {
+      "et": "Ooohh… mu keel on paistes, sõin liiga palju täidetud paprikapalle.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "52035ede379bcf4e"
+    },
+    "Outdoor_4": {
+      "et": "Hei, @. Sa magasid nagu beebi, nii et hiilisin voodist välja ja tegin talus hommikuse jalutuskäigu. Kõik paistab korras olevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bff5603587847432"
+    },
+    "Rainy_Day_0": {
+      "et": "Loodan, et Jasil ja Marniel läheb ilma minuta hästi.#$e#Ma ei muretse eriti… Jas on juba piisavalt vana, et ise loomade eest hoolitseda.",
+      "source": "real-spelling-punct",
+      "en_hash": "ccf0dd631d173bdd"
+    },
+    "Rainy_Day_1": {
+      "et": "Tead mis? Ma arvan, et olen pärast sinu juurde kolimist natuke kaalust alla võtnud.$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "885baceb09d53c43"
+    },
+    "Rainy_Day_2": {
+      "et": "Võta… võta see.[346 174 303 305 215]#$e#Ostsin neid mõni aeg tagasi ja nende säilivusaeg saab kohe läbi…",
+      "source": "real-spelling-punct",
+      "en_hash": "27a8408dd4da84b3"
+    },
+    "Rainy_Day_3": {
+      "et": "Ahh… mul pole täna tuju midagi kasulikku teha.",
+      "source": "real-spelling-punct",
+      "en_hash": "f10724e31c10c8fa"
+    },
+    "Rainy_Day_4": {
+      "et": "@, kas peaksin täna midagi kasulikku tegema?… või lihtsalt igavesti tukkuma?",
+      "source": "real-spelling-punct",
+      "en_hash": "869456860321a2e5"
+    },
+    "Rainy_Night_0": {
+      "et": "Hmm… paistab hea õhtu olevat, et paar pitsarulli mikrolaineahjus soojaks teha.#$e#Mõned teevad neid ahjus, aga minu jaoks võtab see liiga kaua. Pealegi meeldib mulle see löga tekstuur.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "893a2ea86338e662"
+    },
+    "Rainy_Night_1": {
+      "et": "Vihma tipp-tapp-tipp viib mind teise aega… teise kohta.",
+      "source": "real-spelling-punct",
+      "en_hash": "72b4babae3c24106"
+    },
+    "Rainy_Night_2": {
+      "et": "Vist… kui mul oleksid püksid, oleksin täna õue läinud… aga ei.",
+      "source": "real-spelling-punct",
+      "en_hash": "ae1e39bcebf613cc"
+    },
+    "Rainy_Night_3": {
+      "et": "Mulle meeldib sünge ilm, aga kanadest on mul natuke kahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5f6cccf3586760d"
+    },
+    "Rainy_Night_4": {
+      "et": "Tipp-tapp-tipp-tapp-tipp… Mul hakkab janu.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "01e597848d82891e"
+    },
+    "TwoKids_0": {
+      "et": "Andsin lastele juba kaks kaussi pitsapahvihelbeid. Nad on tükk aega kõhud täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5242f93a42c0489a"
+    },
+    "TwoKids_1": {
+      "et": "Ütlen ausalt… mulle piisab kahest lapsest.",
+      "source": "real-spelling-punct",
+      "en_hash": "53872669132cee71"
+    },
+    "TwoKids_2": {
+      "et": "Uhh… %kid2 on täna paras jõnglane. Küllap minult päritud…",
+      "source": "real-spelling-punct",
+      "en_hash": "ffc49ed2fd8570f8"
+    },
+    "TwoKids_3": {
+      "et": "*Ohkab*… Kui vaid saaks lapsed üheks aastaajaks Joja töölaagrisse saata…#$e#Teen lihtsalt nalja.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4b1314010a0e749e"
+    },
+    "fall_1": {
+      "et": "Hmm… vist pean aastaaja tähistamiseks paar kasti kõrvitsaõlut ostma…$6",
+      "source": "real-spelling-punct",
+      "en_hash": "ac65cb9d9139ef59"
+    },
+    "fall_15": {
+      "et": "Aitan homme laadal nagu ikka Marniet loomadega. Sina lihtsalt puhka ja lõbutse.$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "f075640d2fc3d92f"
+    },
+    "fall_17": {
+      "et": "Hakkan oma vanust tõesti tundma… ja see ei meeldi mulle üldse.",
+      "source": "real-spelling-punct",
+      "en_hash": "0e89e10676c12562"
+    },
+    "funLeave_Shane": {
+      "et": "Lähen täna välja, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b02af5b44fac1d0"
+    },
+    "funReturn_Shane": {
+      "et": "Vabandust, kui olen higine… See oli paras jalutuskäik… Ahh, ma olen vormist väljas.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "7d02c9587932b25b"
+    },
+    "patio_Shane": {
+      "et": "Charliel läheb hästi.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "842aad0da126f400"
+    },
+    "spring_1": {
+      "et": "Ooo… mu tuikav pea. Mitu ma eile õhtul jõin?",
+      "source": "real-spelling-punct",
+      "en_hash": "f04c89030ac90143"
+    },
+    "spring_12": {
+      "et": "Munapüha on vist mu lemmik… tead ju, milline ma olen, lähen hulluks kõige pärast, mis kanadega seotud on.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "482bd0b39344da86"
+    },
+    "spring_23": {
+      "et": "Ah jaa. Homme on Lilletants. Hei, kui see teeb sind õnnelikuks, olen ka mina õnnelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ed305d0496b5e07"
+    },
+    "summer_1": {
+      "et": "Mulle meeldib sel aastaajal kõiki troopilisi taimi näha. Org muutub nii lopsakaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "976c9a8b018eefd2"
+    },
+    "summer_10": {
+      "et": "Võib-olla paastun homse Rannapeoni. Kõht peab tühi olema, et saaksin selle tulikuuma supiga täita.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3de7c9c620729b3"
+    },
+    "summer_27": {
+      "et": "Mis su plaanid sügiseks on? Mina proovin oma toidulauale rohkem veini lisada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d4d3896d491f445"
+    },
+    "winter_1": {
+      "et": "Kas sul on talveks suuri plaane? Mina vist vaatan palju telekat ja olen lihtsalt kodus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e740efe088fce83"
+    },
+    "winter_28": {
+      "et": "Noh, jälle üks aasta möödas… Näen natuke vanem välja, aga see on ka kõik.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "0d9d4d6e437122e7"
+    }
+  },
+  "untranslated": {}
+}

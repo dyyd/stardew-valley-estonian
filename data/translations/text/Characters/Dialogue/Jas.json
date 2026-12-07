@@ -1,0 +1,208 @@
+{
+  "asset": "Characters/Dialogue/Jas",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Sünnipäevakink? Oh… See ei meeldi mulle.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d9ef11624f34cd2b"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Vau, sünnipäevakink! Mulle meeldib!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfcdb88ccf236a73"
+    },
+    "AcceptGift_(O)103": {
+      "et": "Oh, väike nukk! Ta on natuke must, aga ma pesen ta puhtaks. Aitäh!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba36922d830c55fd"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Kas sa oled kindel? See lõhnab nii hästi! Joon ainult natukene päevas.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d36dde19ccb44a0c"
+    },
+    "AcceptGift_(TR)FairyBox": {
+      "et": "Vau, see on nii ilus! Ja sees on haldjas? *itsitab*… Ma kuulen, kuidas ta laulab. Temast saab mu salajane sõber.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "eef4cd64d44733fd"
+    },
+    "AcceptGift_Negative_alcohol_item": {
+      "et": "Ee… Ma ei tohi seda juua. Kas see pole täiskasvanutele?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2da0bafa8cf00d6a"
+    },
+    "AcceptGift_Negative_coffee_item": {
+      "et": "Oh… Marnie tädi ei luba mul veel kohvi juua…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e966c77e88551793"
+    },
+    "AcceptGift_Positive_doll_item": {
+      "et": "Oh, ta meeldib mulle! Ta sobib mu teiste sõpradega hästi kokku.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b61d71ee840dc186"
+    },
+    "Fri2": {
+      "et": "Kas sulle meeldib mu juukselint?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e9c460b14e84548"
+    },
+    "Fri4": {
+      "et": "Mulle meeldib talus elada… kõige rohkem meeldib mulle värske jäätis meie lehmade piimast.",
+      "source": "real-spelling-punct",
+      "en_hash": "f63d14a7b16aec6e"
+    },
+    "Fri": {
+      "et": "… Ma ei tunne sind.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "c09ab24784f08074"
+    },
+    "GreenRain": {
+      "et": "Mul on hirm…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dfaf5f2e6321c09c"
+    },
+    "GreenRain_2": {
+      "et": "Loodan, et vihm ei tee mu kleiti roheliseks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "91fbb866045902d2"
+    },
+    "Introduction": {
+      "et": "…$u#$b#Tere…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "1e627cdd495d8941"
+    },
+    "Mon4": {
+      "et": "Tere, härra @.^Tere, preili @.#$e#Talus on lõbus elada.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "221b77110e5d6ce9"
+    },
+    "Mon": {
+      "et": "Oh… Kas sa otsid Marnie tädi?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "a514a7b74afd7921"
+    },
+    "Resort": {
+      "et": "Marnie tädi ütles, et ma ei tohi päikese käes ära kõrbeda… Aga kui ma kiiresti kõnnin, on jahe, nii et küllap on kõik korras.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9b5d27c50cca00b7"
+    },
+    "Resort_Entering": {
+      "et": "Ma näen krabi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "39223bdacd02f989"
+    },
+    "Resort_Leaving": {
+      "et": "Mul on liiva kinga sees…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9ab673b13477322e"
+    },
+    "Resort_Shore": {
+      "et": "Ma korjan merekarpe… Ma teen kaelakee!",
+      "source": "real-spelling-punct",
+      "en_hash": "bb7eb0999fe43c85"
+    },
+    "Sat2": {
+      "et": "Vahel otsin jõest vähke. Ära Marnie tädile ütle… aga ma andsin kord ühe lehmale süüa.#$e#Talle meeldis väga.",
+      "source": "real-spelling-punct",
+      "en_hash": "01ff086bf5654ba5"
+    },
+    "Sat8": {
+      "et": "Sa oled minu vastu alati nii kena, ${härra^preili}$ @.$h#$e#Suured inimesed on tavaliselt pahad ja igavad, aga sina oled teistsugune.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb60976e261f5d1a"
+    },
+    "Sat": {
+      "et": "Sa lõhnad nagu rohi.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "9847fc690d4ca0fd"
+    },
+    "Sun2": {
+      "et": "Shane on palju ära ja Marnie tädil on kogu aeg kiire… nii et pean ise mänge välja mõtlema.#$e#Ma olen kõigi oma mänguasjade eest tänulik.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "7d0333910197e9be"
+    },
+    "Sun10": {
+      "et": "Kas sa teadsid, et Shane on mu ristiisa? Ta oli mu vanemate sõber.$s#$e#…nad surid. *nuuts*$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b92cc0de2766bf1b"
+    },
+    "Sun": {
+      "et": "Ee… t…tahad sa midagi?$u#$e#Ma ei tohi võõrastega rääkida.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "8388dca8f339cc62"
+    },
+    "Thu2": {
+      "et": "Preili Penny õpetab mulle kirjatähtedega kirjutamist.$h#$e#Tal on nii ilus käekiri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5bfa0345214ad93"
+    },
+    "Thu": {
+      "et": "Ma ei tohi võõrastega rääkida…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "567bc49c3bc2cd74"
+    },
+    "Tue6": {
+      "et": "Võid mu nukkudega mängida, kui tahad. Lihtsalt kammi pärast nende juuksed ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a3716f7dff6aa9f"
+    },
+    "Tue": {
+      "et": "Mis on? *itsitab*$h#$e#…tere.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a1f5988b0f0f14e"
+    },
+    "Wed2": {
+      "et": "…Tere.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "ddcd5a36f2759b39"
+    },
+    "Wed4": {
+      "et": "Marnie tädi ei luba mul pärast kella kuut õue minna. See pole aus!$s#$e#Ma ei karda enam pimedat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "279ae59196457aef"
+    },
+    "cropMatured_595": {
+      "et": "$y 'Ee... Kas sa oled kunagi haldjat näinud?_Jah_Vau! Mina tahan ka näha.$h_Ei_...Mina ka mitte.$s'",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e07a8212bd22802"
+    },
+    "eventSeen_3910974": {
+      "et": "*itsitab* …vaata, mul on päris jänku-kalliskividega sussid!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "b0172be80a916eda"
+    },
+    "eventSeen_3910975_memory_oneweek": {
+      "et": "Nägin õudusunenägu, et maja põles…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "83c298b05c4025c3"
+    },
+    "eventSeen_3910975": {
+      "et": "…Kas Shanega saab kõik korda?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7e394eac8a5f5b58"
+    },
+    "married": {
+      "et": "*ohe*… Loodan, et saan ka kunagi abielluda.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "1580b8261973985a"
+    },
+    "married_Shane": {
+      "et": "Loodan, et Shane tuleb ikka mind vaatama…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a5c299225b989003"
+    },
+    "movieTheater": {
+      "et": "Marnie tädi ütleb, et ma pole veel nii vana, et üksi kinno minna…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b2569f9ee1de55ca"
+    },
+    "reject_869": {
+      "et": "Õäk, vastik!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e5cdeaff8181f07"
+    }
+  },
+  "untranslated": {
+    "Wed": "7bde8a1768bc4f0c"
+  }
+}

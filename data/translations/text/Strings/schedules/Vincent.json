@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Vincent",
+  "rows": {
+    "spring_11.000": {
+      "et": "*nuuks*… Täna saan süsti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4641a2ddcec8f7f8"
+    },
+    "spring_11.001": {
+      "et": "*neelatab*… Emme, ära sunni mind.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3684948dd76da0fd"
+    },
+    "spring_11.002": {
+      "et": "Kas ma saan pulgakommi, et olin nii julge?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c5e02557071fba2"
+    },
+    "winter_16.000": {
+      "et": "Ma tahan paadiga sõita!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "faf901bebd5289d8"
+    }
+  },
+  "untranslated": {}
+}

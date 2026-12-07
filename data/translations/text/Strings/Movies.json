@@ -1,0 +1,430 @@
+{
+  "asset": "Strings/Movies",
+  "rows": {
+    "BraveLittleSapling_Description": {
+      "et": "Animeeritud perekomöödia väikesest idust, kes läheb võluseiklusele, et puuks saada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc3cebe0b2cb8399"
+    },
+    "BraveLittleSapling_Scene1": {
+      "et": "Väike vapper idu",
+      "source": "claude-opus-5-5",
+      "en_hash": "c449343c78f7d7dc"
+    },
+    "BraveLittleSapling_Scene2": {
+      "et": "Väike vapper idu lahkub kodust. Ta kõhkleb hetke ja pöörab ümber, teades, et ei tule veel pikka aega tagasi…",
+      "source": "real-spelling-punct",
+      "en_hash": "613b48c6623a2ba3"
+    },
+    "BraveLittleSapling_Scene3": {
+      "et": "Tema metsatuka teised idud on kogunenud linna servale ja lehvitavad elevil oksakestega hüvastijätuks…!",
+      "source": "real-spelling-punct",
+      "en_hash": "72dabd9c42b355ca"
+    },
+    "BraveLittleSapling_Scene4": {
+      "et": "Oh ei! Täiesti ootamatult hakkab sadama…! Väike idu paneb jooksu, kui pea kohal kogunevad äikesepilved…",
+      "source": "real-spelling-punct",
+      "en_hash": "73961db9f5eb21ce"
+    },
+    "BraveLittleSapling_Scene5": {
+      "et": "Kartes oma elu pärast ja lõputust paduvihmast heidutatuna hakkab väike vapper idu lootust kaotama…",
+      "source": "real-spelling-punct",
+      "en_hash": "4c013186752cdbb3"
+    },
+    "BraveLittleSapling_Scene6": {
+      "et": "…Aga mis see on…? Idu tunneb pealaes kerget kõdi… ",
+      "source": "real-spelling-punct",
+      "en_hash": "c342f0451bbf3b0b"
+    },
+    "BraveLittleSapling_Scene7": {
+      "et": "Võib-olla oligi tal vaja veidi vihma, et alustada oma teekonda puuks saamise poole!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b351e46151d729b"
+    },
+    "BraveLittleSapling_Scene8": {
+      "et": "Head teed, väike sõber!",
+      "source": "claude-opus-5-5",
+      "en_hash": "867efcae426a686d"
+    },
+    "BraveLittleSapling_Title": {
+      "et": "Väike vapper idu",
+      "source": "claude-opus-5-5",
+      "en_hash": "c449343c78f7d7dc"
+    },
+    "ItHowlsInTheRain_Description": {
+      "et": "Grupp noori asub otsima salapärase heli allikat. (Vajalik vanema järelevalve)",
+      "source": "claude-opus-5-5",
+      "en_hash": "09fe34702d0d318c"
+    },
+    "ItHowlsInTheRain_Scene1": {
+      "et": "See ulub vihma käes ",
+      "source": "owner-feedback",
+      "en_hash": "bb6ba68d9dd27764"
+    },
+    "ItHowlsInTheRain_Scene2": {
+      "et": "\"Järgnev salvestis leiti mahajäetud videokaamerast 50 kilomeetrit Gramplilast lõuna pool\"",
+      "source": "owner-feedback",
+      "en_hash": "a98e35dd9d97d55d"
+    },
+    "ItHowlsInTheRain_Scene3": {
+      "et": "\"Kas kuulsite? Vist tuli sealt metsast… Lähme…\"",
+      "source": "real-spelling-punct",
+      "en_hash": "de01cd2cd12c32a1"
+    },
+    "ItHowlsInTheRain_Scene4": {
+      "et": "\"(Raske hingamine)… Vaata!\"",
+      "source": "real-spelling-punct",
+      "en_hash": "0bff990841e4061f"
+    },
+    "ItHowlsInTheRain_Scene5": {
+      "et": "(Kaamera sööstab nõksatades metsa)",
+      "source": "claude-opus-5-5",
+      "en_hash": "e42bfac19b8346fd"
+    },
+    "ItHowlsInTheRain_Scene6_2": {
+      "et": "Ahh! ",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf4d7478114a6d19"
+    },
+    "ItHowlsInTheRain_Scene6": {
+      "et": "\"Oh, see oled ainult sina, Gary… *ahh* *ahh*… Ära kahma mul käest kinni!\"",
+      "source": "real-spelling-punct",
+      "en_hash": "36d4130a537ac349"
+    },
+    "ItHowlsInTheRain_Scene7": {
+      "et": "\"Vaata! See on põõsas…\"",
+      "source": "real-spelling-punct",
+      "en_hash": "63d156f7924b9495"
+    },
+    "ItHowlsInTheRain_Scene9": {
+      "et": "(Kosta on summutatud karjeid ja kummalist lohisevat sahinat)",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7ca155de7d48f24"
+    },
+    "ItHowlsInTheRain_Scene10": {
+      "et": "See on ikka veel kuskil seal… ",
+      "source": "real-spelling-punct",
+      "en_hash": "5c80b69589a67290"
+    },
+    "ItHowlsInTheRain_Title": {
+      "et": "See ulub vihma käes",
+      "source": "owner-feedback",
+      "en_hash": "3e4c96f510a261df"
+    },
+    "JourneyOfThePrairieKing_Description": {
+      "et": "Armastatud videomäng jõuab kinolinale!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba3d36c2910c8516"
+    },
+    "JourneyOfThePrairieKing_Scene1": {
+      "et": "\"Preeria kuninga teekond: film\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c5e75e4519adbcc"
+    },
+    "JourneyOfThePrairieKing_Scene2": {
+      "et": "Taas tolmusel vanal rajal näeme, kuidas Preeria kuningas valvab väärtuslikku aaret täis vankrikaravani.",
+      "source": "claude-opus-5-5",
+      "en_hash": "39e922c74e319dc7"
+    },
+    "JourneyOfThePrairieKing_Scene3": {
+      "et": "Kuid meie kangelase teadmata jälgib kuri lindprii teda lähedalt kaljult…",
+      "source": "real-spelling-punct",
+      "en_hash": "2c6ab7c09e2b24e7"
+    },
+    "JourneyOfThePrairieKing_Scene4": {
+      "et": "\"Lõpuks ometi saan sellest enesega rahulolevast šerifist lahti ja pistan aardega plehku... Ma olen selle ära teeninud!\"",
+      "source": "owner-feedback",
+      "en_hash": "26434319ff4519e8"
+    },
+    "JourneyOfThePrairieKing_Scene5": {
+      "et": "\"Ohoo! Tundub, et see kivivaring sööstab otse vankrikaravani poole.\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c6bafdd869d7a15"
+    },
+    "JourneyOfThePrairieKing_Scene6": {
+      "et": "Preeria kuningas kuuleb kaugelt nõrka mürinat… Vaata!",
+      "source": "real-spelling-punct",
+      "en_hash": "0c015835d0f2ae12"
+    },
+    "JourneyOfThePrairieKing_Scene7": {
+      "et": "Välkkiirelt mõeldes laseb ta lasu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "668bebcf1567f3a5"
+    },
+    "JourneyOfThePrairieKing_Scene8": {
+      "et": "Aga mis see on? Vesi lendab igale poole!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bbd7d1cb4d28d66"
+    },
+    "JourneyOfThePrairieKing_Scene9": {
+      "et": "Jälle õnnestus tal! Paks muda peatab varingu paigal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c7370bd5abae7cc"
+    },
+    "JourneyOfThePrairieKing_Scene10": {
+      "et": "Vankrikaravan on päästetud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "243f1d3d3482812c"
+    },
+    "JourneyOfThePrairieKing_Scene11": {
+      "et": "Lõpp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c10d6238791b38a0"
+    },
+    "JourneyOfThePrairieKing_Title": {
+      "et": "Preeria kuninga teekond: film",
+      "source": "claude-opus-5-5",
+      "en_hash": "2940b04bbd48a7df"
+    },
+    "MiracleAtColdstarRanch_Description": {
+      "et": "Kõigile raskustele vaatamata hoiab üks pere elus Talvetähe pühade vaimu…",
+      "source": "real-spelling-punct",
+      "en_hash": "0601833d4dbc0b43"
+    },
+    "MiracleAtColdstarRanch_Scene1": {
+      "et": "\"Ime Coldstari rantšos\"",
+      "source": "owner-feedback",
+      "en_hash": "27543fb72a66ac58"
+    },
+    "MiracleAtColdstarRanch_Scene2": {
+      "et": "Homme on Talvetähe pidu ja juba kolm nädalat järjest on lund sadanud.",
+      "source": "import-todo",
+      "en_hash": "898a302c080f25bb"
+    },
+    "MiracleAtColdstarRanch_Scene3": {
+      "et": "Coldstarite pere on lõksus… linna on võimatu pääseda. Õnneks on lehmadel piisavalt heina, et hakkama saada.",
+      "source": "real-spelling-punct",
+      "en_hash": "372066fb8fa1a0ed"
+    },
+    "MiracleAtColdstarRanch_Scene5": {
+      "et": "…Aga perel on toit otsa saanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "7bc5761357f58f54"
+    },
+    "MiracleAtColdstarRanch_Scene7": {
+      "et": "Ometi trotsib papa Coldstar ohtlikke olusid, et pühadepuu maha võtta…",
+      "source": "real-spelling-punct",
+      "en_hash": "11dd245e6a1906dd"
+    },
+    "MiracleAtColdstarRanch_Scene9": {
+      "et": "Näljast hoolimata ehib pere puu ja hoiab nii elus Talvetähe lubadust.",
+      "source": "import-todo",
+      "en_hash": "5c207dbd976084a1"
+    },
+    "MiracleAtColdstarRanch_Scene11": {
+      "et": "Sel ööl toimub midagi ebatavalist…",
+      "source": "real-spelling-punct",
+      "en_hash": "839c55350f62c26d"
+    },
+    "MiracleAtColdstarRanch_Scene12_2": {
+      "et": "\"Me uskusime Talvetähte ja seepärast meid ei unustatud!\"",
+      "source": "import-todo",
+      "en_hash": "4b47b25e57a56ad5"
+    },
+    "MiracleAtColdstarRanch_Scene12": {
+      "et": "Järgmisel päeval avastab mama Coldstar hämmastusega, et puud ehivad kosmilised viljad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e90840721fb60371"
+    },
+    "MiracleAtColdstarRanch_Scene13": {
+      "et": "Nad jagasid tähepiisa vilja omavahel. Kuigi see oli väike, oli see kõige toitvam ja maitsvam eine, mida nad kunagi söönud olid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3b4d17084b4669b"
+    },
+    "MiracleAtColdstarRanch_Scene14": {
+      "et": "Pere on päästetud ja lootus elab edasi. Talvetähe lubadus on taas peetud…",
+      "source": "real-spelling-punct",
+      "en_hash": "2d22393ad5bcefa6"
+    },
+    "MiracleAtColdstarRanch_Title": {
+      "et": "Ime Coldstari rantšos",
+      "source": "owner-feedback",
+      "en_hash": "51f296bd9219491d"
+    },
+    "Mysterium_Description": {
+      "et": "Piilu kesköö loori taha… Pead seda ise kogema, et uskuda!",
+      "source": "real-spelling-punct",
+      "en_hash": "9abf44a0a93c27ef"
+    },
+    "Mysterium_Scene1": {
+      "et": "\"Müsteerium\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "30db92d1c5f86823"
+    },
+    "Mysterium_Scene2": {
+      "et": "Nõrk siluett pimeduses…",
+      "source": "real-spelling-punct",
+      "en_hash": "f61273c30b3b76dc"
+    },
+    "Mysterium_Scene5": {
+      "et": "Kõle ja tundmatu kosmosetühjus… kus ootavad kirjeldamatud õudused.",
+      "source": "real-spelling-punct",
+      "en_hash": "05bdce29e1fc8c07"
+    },
+    "Mysterium_Scene8": {
+      "et": "Ekraanil vahelduvad seosetud, teispoolsed stseenid…",
+      "source": "real-spelling-punct",
+      "en_hash": "072229a371db70b4"
+    },
+    "Mysterium_Scene10": {
+      "et": "\"Sa PEAD oma sõpradele ütlema, et nad täna õhtul MÜSTEERIUMI vaatama tuleksid…\"",
+      "source": "real-spelling-punct",
+      "en_hash": "0dfcc5884aaf5863"
+    },
+    "Mysterium_Scene11": {
+      "et": "\"…Või ma külastan sind su unes!\"",
+      "source": "real-spelling-punct",
+      "en_hash": "ae9f66fee0bb8d6c"
+    },
+    "Mysterium_Title": {
+      "et": "Müsteerium",
+      "source": "claude-opus-5-5",
+      "en_hash": "90bb4ecbf7cb067e"
+    },
+    "NaturalWonders_Description": {
+      "et": "Tee ringreis läbi Sõnajalamaa Vabariigi… Sõnajalasaartelt Zuzulinnani on see maailm elu täis!",
+      "source": "owner-feedback",
+      "en_hash": "034e48c3a8342d45"
+    },
+    "NaturalWonders_Scene1": {
+      "et": "\"Looduseimed: avastame meie elurikast maailma\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3600d15122b67d6"
+    },
+    "NaturalWonders_Scene2": {
+      "et": "Sõnajalasaared, troopiline paradiis 130 kilomeetrit lõunarannikust eemal. Saared tekkisid piirkonna vulkaanilise tegevuse tõttu ja kasvavad siiani…",
+      "source": "owner-feedback",
+      "en_hash": "8bb5123aa796d85e"
+    },
+    "NaturalWonders_Scene3": {
+      "et": "Lõunaookeani soe kliima võimaldab erakordset elurikkust… lühidalt öeldes kihab saar elust!",
+      "source": "real-spelling-punct",
+      "en_hash": "b25562f51e4bc659"
+    },
+    "NaturalWonders_Scene4": {
+      "et": "Nüüd liigume põhja poole, Zuzulinna sagimisse. See on betooni ja terase maailm, mida valgustab linnatulede kuma.",
+      "source": "owner-feedback",
+      "en_hash": "dfa9302de592ef2e"
+    },
+    "NaturalWonders_Scene5": {
+      "et": "Tingimused võivad olla karmid, aga elu leidub siingi küllaga…",
+      "source": "real-spelling-punct",
+      "en_hash": "7e062e1a079f2eec"
+    },
+    "NaturalWonders_Scene6": {
+      "et": "Kaugel läänes, avara Kalliskivimere keskel, asub üksildane Preeriasaar. Hoolimata nimest on saarel väga mitmekesine loodus.",
+      "source": "owner-feedback",
+      "en_hash": "7ece26eeec68dd73"
+    },
+    "NaturalWonders_Scene7": {
+      "et": "Saar on kuulus oma arvuka pesukarupopulatsiooni poolest!",
+      "source": "claude-opus-5-5",
+      "en_hash": "66fc715241a9190b"
+    },
+    "NaturalWonders_Scene8": {
+      "et": "Lõpuks naaseme mandrile, et külastada üht mandri kõige meeldivamat paika… Stardew Valley.",
+      "source": "real-spelling-punct",
+      "en_hash": "361283eb6a82c03a"
+    },
+    "NaturalWonders_Scene9": {
+      "et": "Oru parasvöötme kliima on täiuslik kodu paljudele metsaloomadele ja putukatele. Kui kaunis paik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec132f06410d738a"
+    },
+    "NaturalWonders_Title": {
+      "et": "Looduseimed: avastame meie elurikast maailma",
+      "source": "claude-opus-5-5",
+      "en_hash": "d44d49353a77a1b8"
+    },
+    "Wumbus_Description": {
+      "et": "Absurdne ulmekomöödia ühe teiselt tähelt pärit muhklikku kuti elust ja olemisest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be7434fd9bae6fc5"
+    },
+    "Wumbus_Scene1": {
+      "et": "\"Wumbus\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dac065d02721b42"
+    },
+    "Wumbus_Scene2": {
+      "et": "Alati muretu Wumbus sirutab end välja ja naudib oma planeedi päikese soojust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "14514f616eacefc9"
+    },
+    "Wumbus_Scene3": {
+      "et": "Tema ustav teener Toidubot hoolitseb, et praetud gluteenikettaid ja \"punast kastet\" jätkuks lakkamatult.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9bb03810efcf2b1"
+    },
+    "Wumbus_Scene4": {
+      "et": "Wumbus püüab oma vennapoja Rosseli huvi tähesüsteemi kultuuri ja asjaajamiste vastu äratada, aga Rosselile see muljet ei avalda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43dcb036fcbd9573"
+    },
+    "Wumbus_Scene5": {
+      "et": "\"Pöh!\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca4963f22ff80d7d"
+    },
+    "Wumbus_Scene6": {
+      "et": "Film on humoorikas pilguheit Wumbuse veidrasse argiellu, maailma, kus tehnoloogia ja ühiskond on äärmuseni \"arenenud\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "cec4224923c411ff"
+    },
+    "Wumbus_Scene7": {
+      "et": "Paljud stseenid püüavad nalja leida tänapäeva elustiili absurdsusest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "472f894c903d6795"
+    },
+    "Wumbus_Scene8": {
+      "et": "Kuid ehkki meelelahutusvõimalusi on peaaegu lõputult, armastavad Wumbus ja tema sõbrad ikka koguneda maitsva \"pitsa\" (valmistatud 100% gluteenmaterjalidest) taha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a16f13f29ecbd95d"
+    },
+    "ZuzuCityExpress_Description": {
+      "et": "Armastatud filmiklassika, mis on tänapäeva kinode jaoks hoolikalt taastatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2eadfe17333809d1"
+    },
+    "ZuzuCityExpress_Scene1": {
+      "et": "\"Zuzulinna ekspress\"",
+      "source": "owner-feedback",
+      "en_hash": "211077093607c81f"
+    },
+    "ZuzuCityExpress_Scene2": {
+      "et": "Zuzulinna ekspress teeb jäiselt rannikult viimase sõidu lõunasse… See on kolmepäevane teekond!",
+      "source": "owner-feedback",
+      "en_hash": "551ecd7bdc6cce8f"
+    },
+    "ZuzuCityExpress_Scene3": {
+      "et": "Noor daam vaatab igatsevalt aknast välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eeedaa580d4ecc72"
+    },
+    "ZuzuCityExpress_Scene6": {
+      "et": "Film käsitleb ajatut teemat… mõistuse ja tunnete vahelist võitlust.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a9ffdd10b1dd9ee"
+    },
+    "ZuzuCityExpress_Scene7": {
+      "et": "Kas ta kuulab oma kaine mõistuse häält või südame igatsust?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0beefe3cdd35a417"
+    },
+    "ZuzuCityExpress_Scene8": {
+      "et": "Film lõpeb enne, kui me seda teada saame…",
+      "source": "real-spelling-punct",
+      "en_hash": "ce44044f2c156ae2"
+    },
+    "ZuzuCityExpress_Title": {
+      "et": "Zuzulinna ekspress",
+      "source": "owner-feedback",
+      "en_hash": "74fcd0b8d98002c4"
+    }
+  },
+  "untranslated": {
+    "ItHowlsInTheRain_Scene8_2": "12f3f3e37ed9a000",
+    "ItHowlsInTheRain_Scene8": "508ba24fc42db935",
+    "Wumbus_Title": "b75d2cda86917f99"
+  }
+}

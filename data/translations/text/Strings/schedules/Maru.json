@@ -1,0 +1,46 @@
+{
+  "asset": "Strings/schedules/Maru",
+  "rows": {
+    "marriageJob.000": {
+      "et": "Ma olen tööl, kullake! Ära lase doktoril näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19e0c2a8292d594b"
+    },
+    "marriageJob.001": {
+      "et": "Tore, et tulid mind vaatama.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "35cf7f651d85662b"
+    },
+    "marriageJob.002": {
+      "et": "Mu tööpäev on peaaegu läbi…",
+      "source": "real-spelling-punct",
+      "en_hash": "71c98c82713808f2"
+    },
+    "marriage_Mon.000": {
+      "et": "Hei! Ema paistab ilma minu abita hästi hakkama saavat. Ta on tugev naine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "98f81d138d8bda0b"
+    },
+    "marriage_Mon.001": {
+      "et": "Isal läheb oma katsega hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "888638f456fd71a7"
+    },
+    "marriage_Mon.002": {
+      "et": "Loodan, et Penny otsustab kunagi abielluda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de8e9a468d7cfe12"
+    },
+    "summer.000": {
+      "et": "Universumi suurust on raske päriselt mõista.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8b1aff7e973db46"
+    },
+    "winter_16.000": {
+      "et": "Vau, selle asja tehnoloogia on hämmastav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d0dc5e75080eeb6"
+    }
+  },
+  "untranslated": {}
+}

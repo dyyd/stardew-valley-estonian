@@ -1,0 +1,46 @@
+{
+  "asset": "Strings/schedules/Penny",
+  "rows": {
+    "marriageJob.000": {
+      "et": "Tere, kullake. Armas, et tulid mind tööle vaatama.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d80138ed14704485"
+    },
+    "marriage_Mon.000": {
+      "et": "Tere, kullake! Teen lihtsalt natuke sisseoste.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4495d0911a448a82"
+    },
+    "marriage_Mon.001": {
+      "et": "Ära muretse, ostan selle oma raha eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0c4ddfff2b84547"
+    },
+    "marriage_Mon.002": {
+      "et": "Huvitav, kas Maru kunagi abiellub?",
+      "source": "claude-opus-5-5",
+      "en_hash": "05b01bd47e3de817"
+    },
+    "rain2.000": {
+      "et": "Lähen kohe sisse, tahtsin lihtsalt hetke vaikust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e13cb753aa835dd"
+    },
+    "winter_4.000": {
+      "et": "Mul on täna pärastlõunal kliinikus aeg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "065585f1dfe7d7b5"
+    },
+    "winter_4.001": {
+      "et": "Hei! Natuke privaatsust, palun?$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdb2919be54e7ba3"
+    },
+    "winter_15.000": {
+      "et": "Kas sa tunned seda lõhna? Õhk on siin nii vürtsikas…",
+      "source": "real-spelling-punct",
+      "en_hash": "1d8f51200f5b7f69"
+    }
+  },
+  "untranslated": {}
+}

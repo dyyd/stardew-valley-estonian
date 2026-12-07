@@ -1,0 +1,1106 @@
+{
+  "asset": "Data/Quests",
+  "rows": {
+    "1#f1": {
+      "et": "Kohtumine Võluriga",
+      "source": "owner-review",
+      "en_hash": "45199f62d23502f4"
+    },
+    "1#f2": {
+      "et": "Said kirja kohalikult võlurilt. Ta väidab, et tal on teavet vana kogukonnakeskuse kohta.",
+      "source": "owner-review",
+      "en_hash": "3399249228f3c3a7"
+    },
+    "1#f3": {
+      "et": "Sisene Võluri torni.",
+      "source": "owner-review",
+      "en_hash": "6a2ae5e9aa3d5ec5"
+    },
+    "2#f1": {
+      "et": "Salapärane Qi",
+      "source": "owner-review",
+      "en_hash": "32cd684d49ce5a0d"
+    },
+    "2#f2": {
+      "et": "Leidsid salajasest lukustatud karbist kummaliste juhistega kirja. Sellele on alla kirjutanud keegi 'härra Qi'.",
+      "source": "owner-feedback",
+      "en_hash": "1dbec14723e9a9bc"
+    },
+    "2#f3": {
+      "et": "Jäta vikerkaarekarp rongiplatvormil olevasse kasti.",
+      "source": "owner-review",
+      "en_hash": "b1fc37b8d74959e9"
+    },
+    "3#f1": {
+      "et": "Salapärane Qi",
+      "source": "owner-review",
+      "en_hash": "32cd684d49ce5a0d"
+    },
+    "3#f2": {
+      "et": "Leidsid veel ühe kirja, mille on kirjutanud 'härra Qi'. Seekord on palve veelgi veidram.",
+      "source": "owner-feedback",
+      "en_hash": "4790b935b22d3db5"
+    },
+    "3#f3": {
+      "et": "Pane 10 peeti linnapea Lewise külmkappi.",
+      "source": "owner-review",
+      "en_hash": "633684358220b156"
+    },
+    "4#f1": {
+      "et": "Salapärane Qi",
+      "source": "owner-review",
+      "en_hash": "32cd684d49ce5a0d"
+    },
+    "4#f2": {
+      "et": "Leidsid linnapea külmkapist veel ühe kummalise kirja. Seekord on juhised mõistatuslikumad.",
+      "source": "owner-review",
+      "en_hash": "72bc86cc90780cf7"
+    },
+    "4#f3": {
+      "et": "\"Anna liivadraakonile tema viimane eine.\"",
+      "source": "owner-review",
+      "en_hash": "0e63ccfe9c5e2179"
+    },
+    "5#f1": {
+      "et": "Salapärane Qi",
+      "source": "owner-review",
+      "en_hash": "32cd684d49ce5a0d"
+    },
+    "5#f2": {
+      "et": "Leidsid liivadraakoni silmast veel ühe kirja. Paistab, et härra Qi kummaline aardejaht on lõpule jõudnud.",
+      "source": "owner-feedback",
+      "en_hash": "2b357b4ad56350ee"
+    },
+    "5#f3": {
+      "et": "Uuri oma maja kõrval olevat saematerjali hunnikut.",
+      "source": "owner-review",
+      "en_hash": "06cbb00a89b1da1d"
+    },
+    "6#f1": {
+      "et": "Alustuseks",
+      "source": "owner-review",
+      "en_hash": "d00eca1bae674280"
+    },
+    "6#f2": {
+      "et": "Kui tahad saada talunikuks, pead alustama põhitõdedest. Kobesta kõplaga mulda ja külva siis seemnepakist seemned kobestatud mulda. Kasta iga päev, kuni saak on koristamiseks valmis.",
+      "source": "owner-review",
+      "en_hash": "b2f5b3a32397a0b7"
+    },
+    "6#f3": {
+      "et": "Kasvata ja korja üks pastinaak.",
+      "source": "owner-review",
+      "en_hash": "eecc0b76ab9406ec"
+    },
+    "7#f1": {
+      "et": "Loomakasvatus",
+      "source": "owner-review",
+      "en_hash": "ca22b93d08eafdd7"
+    },
+    "7#f2": {
+      "et": "Kohalik puusepp Robin elab linnast põhja pool. Toormaterjali ja raha eest ehitab ta sinu tallu uusi hooneid. Loomade pidamiseks on sul vaja, et ta ehitaks kanala või lauda.",
+      "source": "owner-review",
+      "en_hash": "5ade959bcae0044d"
+    },
+    "7#f3": {
+      "et": "Ehita kanala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "49b1af65688ab7d9"
+    },
+    "8#f1": {
+      "et": "Edasiminek",
+      "source": "claude-opus-5-5",
+      "en_hash": "74ab7c9dbf2788b1"
+    },
+    "8#f2": {
+      "et": "Kogemuste kasvades avastad uusi meisterdamisretsepte, mis suurendavad tulu ja teevad elu lihtsamaks. Näiteks hernehirmutis hoiab varesed su kallitest saakidest eemal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c736b09eec5817c"
+    },
+    "8#f3": {
+      "et": "Jõua põllunduses 1. tasemele ja meisterda hernehirmutis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52f9e0453a61ee90"
+    },
+    "9#f1": {
+      "et": "Tutvumine",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d654bf97be021e4"
+    },
+    "9#f2": {
+      "et": "Oleks kena end linnas kõigile tutvustada. Mõni ootab ehk põnevusega, et uue talunikuga tuttavaks saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a55e0718c99718c6"
+    },
+    "10#f1": {
+      "et": "Vasemaak",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4afba87f0f428ad"
+    },
+    "10#f2": {
+      "et": "Leidsid tüki vasemaaki. Sa ei tea, milleks seda kasutada, aga kohalik sepp peaks teadma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dcc121ab558f6b8"
+    },
+    "10#f3": {
+      "et": "Vii tükk vasemaaki Clinti sepikotta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a9639d206f14de1"
+    },
+    "11#f1": {
+      "et": "Täie hooga edasi",
+      "source": "claude-opus-5-5",
+      "en_hash": "25d36eabfebe485c"
+    },
+    "11#f2": {
+      "et": "Kui kavatsed edasi kaevata, peaksid ehitama sulatusahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "314e49dab4878ae4"
+    },
+    "11#f3": {
+      "et": "Meisterda sulatusahi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2fb0f6c28381b43"
+    },
+    "12#f1": {
+      "et": "Sulatamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ac38c619a13b271"
+    },
+    "12#f2": {
+      "et": "Nüüd, kui oled sulatusahju ehitanud, saad metalli sulatada. Clinti juhiste järgi peaks sulatusahjust tulema vasekang, kui paned sinna 5 vasemaaki ja 1 tüki sütt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "51eaed3219023e4f"
+    },
+    "12#f3": {
+      "et": "Sulata sulatusahjus vasekang.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af8a6c80a53870f1"
+    },
+    "13#f1": {
+      "et": "Randa",
+      "source": "claude-opus-5-5",
+      "en_hash": "31ccac3c1b71aed9"
+    },
+    "13#f2": {
+      "et": "Keegi Willy kutsus sind linnast lõuna pool asuvasse randa. Ta ütleb, et tal on sulle midagi anda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "610973d070320e4f"
+    },
+    "13#f3": {
+      "et": "Külasta linnast lõuna pool asuvat randa enne kella 17:00.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f1a35952435cbf7"
+    },
+    "14#f1": {
+      "et": "Avasta kaevandust",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba54b9603de3da55"
+    },
+    "14#f2": {
+      "et": "Linnast põhja pool mägedes on vana kaevandus. Seal võib olla väärtuslikke mineraale, aga Marlon vihjas, et see võib olla ohtlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fc5e2518a39e6db"
+    },
+    "14#f3": {
+      "et": "Jõua kaevanduses 5. korrusele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "332689c89260e714"
+    },
+    "15#f1": {
+      "et": "Vastuvõtukatse",
+      "source": "claude-opus-5-5",
+      "en_hash": "52ecdf2a2d1cc3a9"
+    },
+    "15#f2": {
+      "et": "Kui suudad tappa 10 limukat, oled välja teeninud koha seiklejate gildis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b5976f1779c3233"
+    },
+    "15#f3": {
+      "et": "Limukaid tapetud: 0 (vaja 10).",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d9b986f9baea2c0"
+    },
+    "16#f1": {
+      "et": "Vastuvõtukatse",
+      "source": "claude-opus-5-5",
+      "en_hash": "52ecdf2a2d1cc3a9"
+    },
+    "16#f2": {
+      "et": "Said edukalt 10 limukast jagu. Nüüd võid astuda seiklejate gildi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f922e249b4517e53"
+    },
+    "16#f3": {
+      "et": "Astu seiklejate gildi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60f38df78effa490"
+    },
+    "17#f1": {
+      "et": "Sügavamale kaevandusse",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3291639094ea08d"
+    },
+    "17#f2": {
+      "et": "Paistab, et kaevanduse lift töötab endiselt. Sellega saad kiiresti naasta iga liftiukse juurde, mille oled avastanud. Võiks ette võtta sügavama retke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "66622b185b79b88f"
+    },
+    "17#f3": {
+      "et": "Jõua kaevanduses 40. korrusele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73270722b3509aa7"
+    },
+    "18#f1": {
+      "et": "Põhjani?",
+      "source": "claude-opus-5-5",
+      "en_hash": "35cf6094dbc945ba"
+    },
+    "18#f2": {
+      "et": "Põhja pole siiani näha. Kui sügavale see ulatub?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f7b095d59747cb7"
+    },
+    "18#f3": {
+      "et": "Jõua kaevanduse põhja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0290fa1eb5dc3769"
+    },
+    "19#f1": {
+      "et": "Pealuuvõti",
+      "source": "claude-opus-5-5",
+      "en_hash": "410aec913fa63c3a"
+    },
+    "19#f2": {
+      "et": "Leidsid kaevanduse põhjast kummalise välimusega võtme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "464c25dd1df143c7"
+    },
+    "19#f3": {
+      "et": "Uuri välja, milleks pealuuvõti on.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34d1eb350921c8b6"
+    },
+    "20#f1": {
+      "et": "Qi väljakutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec94e0cbfbf75a25"
+    },
+    "20#f2": {
+      "et": "Sind on kutsutud jõudma Koljukoopa 25. korrusele. Kui see õnnestub, on sulle lubatud kopsakas tasu.",
+      "source": "owner-feedback",
+      "en_hash": "9fa09a1b1b2371c2"
+    },
+    "20#f3": {
+      "et": "Jõua Koljukoopa 25. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "7805796d8aa2fd49"
+    },
+    "21#f1": {
+      "et": "Marnie palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "94633107a9d50fa8"
+    },
+    "21#f2": {
+      "et": "Marnie käis talus ja palus sul tuua talle koopaporgandi. Ta üritab oma kitsi rääkima õpetada ja koopaporgand on nende lemmiknäks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45d849977cca458b"
+    },
+    "21#f3": {
+      "et": "Vii koopaporgand Marnie poodi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bca8c229dcc0d450"
+    },
+    "22#f1": {
+      "et": "Kalavorm",
+      "source": "claude-opus-5-5",
+      "en_hash": "fef8124dfcc8acd0"
+    },
+    "22#f2": {
+      "et": "Jodi astus talust läbi ja kutsus sind kell 19:00 õhtusöögile. Tema ainus palve oli, et tooksid kalavormi jaoks suursuu-forellahvena.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84e34cb9ef42eba9"
+    },
+    "22#f3": {
+      "et": "Mine kell 19:00 Jodi majja, kaasas suursuu-forellahven.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23500d209993c182"
+    },
+    "23#f1": {
+      "et": "Arheoloogia",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a50bcaf1c94a075"
+    },
+    "23#f2": {
+      "et": "Leidsid iidse välimusega eseme. Kas see võiks olla mingi ammune artefakt? Ehk teab vastust kohaliku muuseumi kuraator Gunther.",
+      "source": "claude-opus-5-5",
+      "en_hash": "deec05633ac5b531"
+    },
+    "23#f3": {
+      "et": "Külasta Guntherit muuseumis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9343fa60962b2ebf"
+    },
+    "24#f1": {
+      "et": "Arheoloogia",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a50bcaf1c94a075"
+    },
+    "24#f2": {
+      "et": "Gunther küsis, kas kaaluksid muuseumile annetada leitud uusi artefakte või mineraale. Ta lubab sind aeg-ajalt haruldaste asjadega tasustada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90aa6387dbcefebc"
+    },
+    "24#f3": {
+      "et": "Anneta muuseumile artefakt või mineraal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9afa35792f1cecc2"
+    },
+    "25#f1": {
+      "et": "Kuidas sõpru võita",
+      "source": "claude-opus-5-5",
+      "en_hash": "05b9b870a4a952b7"
+    },
+    "25#f2": {
+      "et": "Kingitused on suurepärane viis sõprust luua. Õpi tundma iga inimese maitset ja varsti oled populaarne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c91bbb2089005f30"
+    },
+    "25#f3": {
+      "et": "Kingi kellelegi midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0452176983a18d5"
+    },
+    "26#f1": {
+      "et": "\"Rotiprobleem\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e53f233b8066d1e"
+    },
+    "26#f2": {
+      "et": "Kogukonnakeskuses toimub midagi imelikku…",
+      "source": "real-spelling-punct",
+      "en_hash": "4d9ca64157862e53"
+    },
+    "26#f3": {
+      "et": "Uuri kogukonnakeskust",
+      "source": "claude-opus-5-5",
+      "en_hash": "16d6d8fa16e95fe3"
+    },
+    "27#f1": {
+      "et": "Goblini probleem",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1dcc8f743989307"
+    },
+    "27#f2": {
+      "et": "Tee Nõiaonni juurde on goblin ette jäänud. Peab olema mingi viis teda eemale saada… Võib-olla peaksin goblinite kohta rohkem teavet otsima.",
+      "source": "owner-feedback",
+      "en_hash": "31fef33e99fb3517"
+    },
+    "27#f3": {
+      "et": "Pääse Nõiaonni.",
+      "source": "owner-feedback",
+      "en_hash": "649b5e91c6e6ea66"
+    },
+    "28#f1": {
+      "et": "Tume talisman",
+      "source": "claude-opus-5-5",
+      "en_hash": "7bc98877464e7b51"
+    },
+    "28#f2": {
+      "et": "Võlur palus mul tuua tema endise naise majast võlutinti… aga sisse pääsemiseks on mul vaja tumedat talismani.",
+      "source": "real-spelling-punct",
+      "en_hash": "08b5bdb00769649b"
+    },
+    "28#f3": {
+      "et": "Mine kanalisatsiooni ja küsi Krobuselt tumeda talismani kohta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b4b65ad7e96ae20"
+    },
+    "29#f1": {
+      "et": "Kummaline kiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "918d470887907fef"
+    },
+    "29#f2": {
+      "et": "Leidsid vaevu loetava kirja, milles palutakse tuua \"vahdra siirupit\" \"salaja mettsa\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7e7329aa07678e0"
+    },
+    "29#f3": {
+      "et": "Vii \"vahdra siirupit\" \"salaja mettsa\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "0430d7e9fa6e8496"
+    },
+    "30#f1": {
+      "et": "Mõistatuslik kiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "7aa5c813d76aa3dc"
+    },
+    "30#f2": {
+      "et": "Leidsid kirja, kus seisab: \"Keegi ootab sind Koljukoopa 100. korrusel\"",
+      "source": "owner-feedback",
+      "en_hash": "b524cee690c6addf"
+    },
+    "30#f3": {
+      "et": "Jõua Koljukoopa 100. korrusele",
+      "source": "owner-feedback",
+      "en_hash": "7751963f4b487517"
+    },
+    "31#f1": {
+      "et": "Talvine mõistatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ad8f5ce2ed68089"
+    },
+    "31#f2": {
+      "et": "Nägid bussipeatuse juures kahtlase välimusega kogu. Kui see sind märkas, põgenes see linna poole. Kas kuskil võiks olla vihje, kuhu see läks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d6a8859395820a1"
+    },
+    "31#f3": {
+      "et": "Leia varjuline kogu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b22ae18cc39879d"
+    },
+    "100#f1": {
+      "et": "Robini kadunud kirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "c26c6de9724f549a"
+    },
+    "100#f2": {
+      "et": "Robin kaotas oma lemmikkirve. Viimati mäletab ta seda kasutamas, kui raius puid Marnie karjatalust lõuna pool.",
+      "source": "owner-feedback",
+      "en_hash": "74af037a54c88f35"
+    },
+    "100#f3": {
+      "et": "Leia Robini kadunud kirves.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00dde96604c5208b"
+    },
+    "100#f9": {
+      "et": "Hei, sa leidsid mu kirve! Milline kergendus… Teise kirvega, mida kasutasin, raiusin endal peaaegu varba otsast. Aitäh!",
+      "source": "real-spelling-punct",
+      "en_hash": "3009444904f112e3"
+    },
+    "101#f1": {
+      "et": "Jodi palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ba04a08883c25f5"
+    },
+    "101#f2": {
+      "et": "Jodi vajab retsepti jaoks värsket lillkapsast. Ta palub sul talle ühe tuua.",
+      "source": "claude-opus-5-5",
+      "en_hash": "feafb3c497ec72e7"
+    },
+    "101#f3": {
+      "et": "Vii Jodile lillkapsas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "64b3fb4a9d99b31d"
+    },
+    "101#f9": {
+      "et": "Oi, see näeb nii isuäratav välja! Aitäh, just seda ma tahtsingi. Sellest tuleb mu kollase karri jaoks täiuslik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "377e92185813ca5f"
+    },
+    "102#f1": {
+      "et": "Linnapea \"šortsid\"",
+      "source": "owner-feedback",
+      "en_hash": "7ef3c6bf21755b23"
+    },
+    "102#f2": {
+      "et": "Linnapea Lewis on kaotanud oma lillad \"šortsid\". Ta palub sul need üles leida ja tagasi tuua… Diskreetselt.",
+      "source": "owner-feedback",
+      "en_hash": "edfb2d0a1f3dd005"
+    },
+    "102#f3": {
+      "et": "Leia linnapea Lewise lillad šortsid ja vii need talle tagasi.",
+      "source": "owner-feedback",
+      "en_hash": "7bcc64d280de7fbd"
+    },
+    "102#f9": {
+      "et": "Sa leidsid need… kust? …Oh!…Ee…Hehe.#$b#Sealt? Mul pole aimugi, kuidas need sinna sattusid…*köhh*#$b#See jääb meie vahele. Selge?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "7b86dfc47080b49b"
+    },
+    "103#f1": {
+      "et": "Pamil on janu",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b735b034d678d57"
+    },
+    "103#f2": {
+      "et": "Pam ihkab heledat õlut. Tavaline vana õlu ei kõlba. Kui sul on humalat ja käärimisvaat, saad selle ise pruulida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b303f0d993481703"
+    },
+    "103#f3": {
+      "et": "Vii Pamile hele õlu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a2cc966c3f19041"
+    },
+    "103#f9": {
+      "et": "Anna siia. *luristab*… Ahh, see on see õige.#$b#Tõeliselt mõnus ja humalane… tsitruse ja männi noodid, aga tugeva keremiga, mis hoiab asja maa peal.#$b#Aitäh, kullake. See tähendab mulle palju. Teadsin, et võin sinu peale loota.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "7893a318423bbd83"
+    },
+    "104#f1": {
+      "et": "Saagiuuring",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac4c57505eb22086"
+    },
+    "104#f2": {
+      "et": "Demetrius vajab oma uurimistöö jaoks värsket melonit.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4909224931f2a9c4"
+    },
+    "104#f3": {
+      "et": "Vii Demetriusele melon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06c07a9427f6d7c2"
+    },
+    "104#f9": {
+      "et": "See on täiuslik! Just seda mul uurimistööks vaja oligi. Raske on seda mitte ära süüa! Suur aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05b84b5c15a3aebc"
+    },
+    "105#f1": {
+      "et": "Põlveravi",
+      "source": "claude-opus-5-5",
+      "en_hash": "39129e397d5f695a"
+    },
+    "105#f2": {
+      "et": "George vajab valutava põlve leevendamiseks tšillipipart.",
+      "source": "owner-feedback",
+      "en_hash": "38e87f62974170a2"
+    },
+    "105#f3": {
+      "et": "Vii George jaoks tšillipipar.",
+      "source": "owner-feedback",
+      "en_hash": "d0e627160cf761ce"
+    },
+    "105#f9": {
+      "et": "Läks ikka kaua küll… hmph… Noh, vähemalt on see korralikult vürtsikas. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "4d0cf3b3008a1e90"
+    },
+    "106#f1": {
+      "et": "Lehmade maiuspala",
+      "source": "claude-opus-5-5",
+      "en_hash": "468c3cc952535d90"
+    },
+    "106#f2": {
+      "et": "Marnie tahab oma lehmadele erilise maiuspala pakkuda. Ta palub ühte kimpu amaranti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fce4d1cff44e17e"
+    },
+    "106#f3": {
+      "et": "Vii Marniele üks kimp amaranti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e068665a535fa5c"
+    },
+    "106#f9": {
+      "et": "Oh, amarant, mida palusin! Suur aitäh… mu lehmadele hakkab see väga meeldima!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5e839bbb0c2a4321"
+    },
+    "107#f1": {
+      "et": "Põldmarjakorv",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fe33ba3db159260"
+    },
+    "107#f2": {
+      "et": "On põldmarjahooaeg, aga Linus ei leia oma korvi! Ta palub sul aidata seda leida. Tal pole aimugi, kus see on.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc4edec3ca5eefa1"
+    },
+    "107#f3": {
+      "et": "Leia Linuse korv ja vii see talle tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be235d153b816e16"
+    },
+    "107#f9": {
+      "et": "Mu korv! Aitäh. See tähendab mulle palju.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "28bbda761c00db63"
+    },
+    "108#f1": {
+      "et": "Kõrvitsate nikerdamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "50bcadca8c233dae"
+    },
+    "108#f2": {
+      "et": "Caroline tahab koos tütrega kõrvitsat nikerdada. Ta palus sul talust ühe tuua.",
+      "source": "claude-opus-5-5",
+      "en_hash": "96954406419bdc05"
+    },
+    "108#f3": {
+      "et": "Vii Carolinele kõrvits.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0f641a0c0838025"
+    },
+    "108#f9": {
+      "et": "Oh, kõrvits! Väga hea… Abigail on nii õnnelik, kui seda näeb. Aitäh, @!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0e803006b81262df"
+    },
+    "109#f1": {
+      "et": "Püüa kalmaari",
+      "source": "grok-review-auto",
+      "en_hash": "ee6b8f2d307010d1"
+    },
+    "109#f2": {
+      "et": "Willy kutsub sind kalmaari püüdma. Ta ütleb, et neid saab püüda ookeanist talveöödel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1d76005e62386ed"
+    },
+    "109#f3": {
+      "et": "Vii Willyle kalmaar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43da1a5fc924d0b7"
+    },
+    "109#f9": {
+      "et": "Hei, sa said hakkama! Pole paha. Üldse mitte paha. Olen täitsa vaimustuses.#$b#Talv on hea aeg vana õng välja võtta, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "83f90d98cde088dd"
+    },
+    "110#f1": {
+      "et": "Clinti katse",
+      "source": "claude-opus-5-5",
+      "en_hash": "16742e160d0612d4"
+    },
+    "110#f2": {
+      "et": "Clint tahab, et annaksid Emilyle ametüsti. Ta tahab, et ütleksid, et see on temalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "20810420b50e3aaa"
+    },
+    "110#f3": {
+      "et": "Vii Emilyle ametüst.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b31bd3dbee3d1109"
+    },
+    "110#f9": {
+      "et": "Oh, mu lemmikkivi! Sa oled nii armas!$h#$b#Mis? Kellelt see on?$u#$b#Oh, sa said selle Clinti juurest? Noh, mind ei huvita, kust sa selle said, see on imeilus! Aitäh! *musi*$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b1fb7ead94ef90d"
+    },
+    "111#f1": {
+      "et": "Tume reagent",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f3145bff25246f3"
+    },
+    "111#f2": {
+      "et": "Võlur tahab, et laskuksid kaevandusse ja tooksid talle tühjuse-essentsi. Tal on seda vaja mingiks tumedaks maagiaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfbf1a40a29529d0"
+    },
+    "111#f3": {
+      "et": "Vii Võlurile tühjuse-essents.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6eceb79b4b0f04da"
+    },
+    "111#f9": {
+      "et": "Ah, sa tõid selle. Oled välja teeninud minu tänu ja 1000g tasu. Nüüd mine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcde73deb16c1575"
+    },
+    "112#f1": {
+      "et": "Teene Clintile",
+      "source": "claude-opus-5-5",
+      "en_hash": "40a5833374b12367"
+    },
+    "112#f2": {
+      "et": "Clint sai uue vasara ja tahab seda mitmesuguste metallide peal proovida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "650929f6505b226f"
+    },
+    "112#f3": {
+      "et": "Vii Clintile rauakang.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d92f50a94ba20cb4"
+    },
+    "112#f9": {
+      "et": "Hei, see on rauakang, mida palusin. Paistab tugev… täiuslik.#$b#Aitäh, @. Hindan seda.",
+      "source": "real-spelling-punct",
+      "en_hash": "d9ab1779d218dc07"
+    },
+    "113#f1": {
+      "et": "Robini palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a82372184ca1686"
+    },
+    "113#f2": {
+      "et": "Robin kirjutas sulle ja palus natuke kõvapuitu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f40aab852a4d804"
+    },
+    "113#f3": {
+      "et": "Vii Robinile 10 tükki kõvapuitu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "88976b4ee7ec0d6b"
+    },
+    "113#f9": {
+      "et": "Oh, sa tõid selle! Tean, et võin alati sinu peale loota, @.$h#$b#Mhmh… See puit on täiuslik. Täpselt see, mida vajan. Aitäh!",
+      "source": "real-spelling-punct",
+      "en_hash": "5c83b2687d4f4666"
+    },
+    "114#f1": {
+      "et": "Kalahautis",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e29f7e0d64d3a9f"
+    },
+    "114#f2": {
+      "et": "Gus tahab teha kalahautist, aga tal on vaja valget tuuni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c824baf7d25bbe2"
+    },
+    "114#f3": {
+      "et": "Vii Gusile valge tuun.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d549205147b869d7"
+    },
+    "114#f9": {
+      "et": "*nuuh*…*nuuh*… Mis see on? Siin lõhnab valge tuuni järele!#$b#Ahaa! Sa tõid selle! Tuhat tänu!",
+      "source": "real-spelling-punct",
+      "en_hash": "9d08244bc22047fa"
+    },
+    "115#f1": {
+      "et": "Värske puuvili",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff1bd0fb334972fb"
+    },
+    "115#f2": {
+      "et": "Emily igatseb kevade maitset. Ta palub värsket aprikoosi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c8a2bb6cc60932f"
+    },
+    "115#f3": {
+      "et": "Vii Emilyle aprikoos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "907e7266de33366e"
+    },
+    "115#f9": {
+      "et": "Oh… Sa pidasid sõna! Aitäh, see näeb isuäratav välja!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "00cde053eacf571c"
+    },
+    "116#f1": {
+      "et": "Vanaema kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "25af5c5d03a838d9"
+    },
+    "116#f2": {
+      "et": "Evelyn tahab oma abikaasat kingitusega üllatada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0fcd8ab0cc8b5cc4"
+    },
+    "116#f3": {
+      "et": "Vii Evelynile porru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "65a701d8d9696afa"
+    },
+    "116#f9": {
+      "et": "Oh, aitäh, kullake. See porru näeb maitsev välja. George on nii rõõmus.#$b#Talle meeldib, kui teen hommikusöögiks porruga mune.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e43bcced8b54532"
+    },
+    "117#f1": {
+      "et": "Pierre'i kuulutus",
+      "source": "owner-review",
+      "en_hash": "46661795414580cf"
+    },
+    "117#f2": {
+      "et": "Pierre maksab \"head raha\" sellele, kes toob talle taldriku sašimit. Paistab, et tal on selle järele kohutav isu.",
+      "source": "owner-feedback",
+      "en_hash": "3d8ae3eec7602921"
+    },
+    "117#f3": {
+      "et": "Vii Pierre'ile natuke sašimit.",
+      "source": "owner-feedback",
+      "en_hash": "51d7642305b796a4"
+    },
+    "117#f9": {
+      "et": "Oli ka aeg! Mul hakkasid juba käed värisema, nii väga tahtsin seda kala. *mäts*… Mmm, see on alles hea.#$b#Aitäh, @.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a902ca2594aeb1af"
+    },
+    "118#f1": {
+      "et": "Veeuuring",
+      "source": "claude-opus-5-5",
+      "en_hash": "848f66aa8bd36c17"
+    },
+    "118#f2": {
+      "et": "Demetrius uurib kohalike kerakalade toksiinitaset. Ta palub sul talle ühe tuua.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eae0875e8b8aa543"
+    },
+    "118#f3": {
+      "et": "Vii Demetriusele kerakala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "02485f599a9a20e8"
+    },
+    "118#f9": {
+      "et": "Seal sa oled. Isend näeb täiuslik välja. Panen selle kohe jää peale. Aitäh, @!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7e5ee5671750048"
+    },
+    "119#f1": {
+      "et": "Sõduri täht",
+      "source": "claude-opus-5-5",
+      "en_hash": "97be098b4e319a3b"
+    },
+    "119#f2": {
+      "et": "Kent tahab oma naisele pulma-aastapäevaks tähtvilja kinkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3aefa06db29c86fc"
+    },
+    "119#f3": {
+      "et": "Vii Kentile tähtvili.",
+      "source": "claude-opus-5-5",
+      "en_hash": "778cd431edc60eeb"
+    },
+    "119#f9": {
+      "et": "Hei. Sss… Ära lase Jodil näha.#$b#Ah, see paistab mahlane. Talle hakkab see meeldima. Suur aitäh.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a63a106d86839944"
+    },
+    "120#f1": {
+      "et": "Linnapea vajadus",
+      "source": "claude-opus-5-5",
+      "en_hash": "e03984bb8ccbac8a"
+    },
+    "120#f2": {
+      "et": "Linnapea Lewis tahab trühvliõli. Ta ei seleta, milleks. Võib-olla pole see sinu asi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb900fb679fb9cde"
+    },
+    "120#f3": {
+      "et": "Vii Lewisele pudel trühvliõli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fa8182616ebc893"
+    },
+    "120#f9": {
+      "et": "Said õli? Las ma vaatan…#$b#Kõrge kvaliteet… väga libe. Suurepärane. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "019a80143f56d0a2"
+    },
+    "121#f1": {
+      "et": "Otsitakse: homaar",
+      "source": "claude-opus-5-5",
+      "en_hash": "51d3527242d22f54"
+    },
+    "121#f2": {
+      "et": "Gus pani üles kuulutuse, et otsib värsket homaari.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f7b6ecf46661190"
+    },
+    "121#f3": {
+      "et": "Vii Gusile homaar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3395840a8e6ac6e"
+    },
+    "121#f9": {
+      "et": "Siin lõhnab värske homaari järele. Oh, see on hea.$h#$b#Hoia end, sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2f4ddbdcc0d4777"
+    },
+    "122#f1": {
+      "et": "Pamil on vaja voolu",
+      "source": "claude-opus-5-5",
+      "en_hash": "34d99ddd8cba4c10"
+    },
+    "122#f2": {
+      "et": "Pami teleripuldil on patarei tühi. Tal on raske diivani ja teleri nupu vahet käia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29747f36841a2032"
+    },
+    "122#f3": {
+      "et": "Vii Pamile akupakk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7816a95e96105bc8"
+    },
+    "122#f9": {
+      "et": "Hei, sa tõid akupaki! Aitäh, kullake… Sa oled mu elupäästja!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f078654b8fade686"
+    },
+    "123#f1": {
+      "et": "Võimukepp",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a2f11c2ad8a29d1"
+    },
+    "123#f2": {
+      "et": "Võlur loob erakordse võimsusega kepi. Kes teab, milleks. Selle valmimiseks on tal vaja iriidiumikangi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f35b5e8cb6b35895"
+    },
+    "123#f3": {
+      "et": "Vii Võlurile iriidiumikang.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1f5c3200552a9a5"
+    },
+    "123#f9": {
+      "et": "Ah, hinnaline iriidium. Tegid head tööd, @. Sul on minu tänu. Nüüd lahku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0904281433b7483c"
+    },
+    "124#f1": {
+      "et": "Püüa pikk-lõuhaugu",
+      "source": "grok-review-auto",
+      "en_hash": "ed7b5f071d570198"
+    },
+    "124#f2": {
+      "et": "Willy esitab sulle väljakutse: püüa pikk-lõuhaugu.",
+      "source": "grok-review-auto",
+      "en_hash": "50d77a7190d22b6a"
+    },
+    "124#f3": {
+      "et": "Vii Willyle pikk-lõuhaug.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecfb669a44cc82f4"
+    },
+    "124#f9": {
+      "et": "Hei, see on alles koll! Sul on kindlasti kalamehe veri soontes.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4add935f4b5c0f89"
+    },
+    "125#f1": {
+      "et": "Eksootilised napsid",
+      "source": "claude-opus-5-5",
+      "en_hash": "26679ff4a83eab07"
+    },
+    "125#f2": {
+      "et": "Gus tahab teha kokteili Koko-no-no, aga tal on peamine koostisosa puudu.",
+      "source": "owner-feedback",
+      "en_hash": "1894de1b65904219"
+    },
+    "125#f3": {
+      "et": "Vii Gusile kookospähkel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "28e6fd3641e22e81"
+    },
+    "125#f9": {
+      "et": "Kookospähkel! See on alles rahustav vaatepilt mu talvistele silmadele.$h#$b#Sellest tuleb mu coco-no-no jaoks täiuslik. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc4eb0922611c1dc"
+    },
+    "126#f1": {
+      "et": "Naise palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a3ba460ec6b23e8"
+    },
+    "126#f2": {
+      "et": "Su naine palus sul salajase projekti jaoks tuua 200 kiudu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ace54fd87502c01"
+    },
+    "126#f3": {
+      "et": "Vii Emilyle 200 kiudu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebb9d122eb1e7661"
+    },
+    "126#f9": {
+      "et": "Oh, see paistab täiuslik… ja jätkusuutlikult hangitud ka! Suur aitäh, @.$h#$b#Nüüd on mul tööd küllaga. Läheb veel paar päeva, enne kui see valmis saab…",
+      "source": "real-spelling-punct",
+      "en_hash": "d46d435bc3c48605"
+    },
+    "127#f1": {
+      "et": "Haley koogimäng",
+      "source": "claude-opus-5-5",
+      "en_hash": "35b1c0350dca7421"
+    },
+    "127#f2": {
+      "et": "Su naine korraldab linnaväljakul heategevusliku koogimängu. Ta palus sul tuua šokolaadikoogi.",
+      "source": "owner-feedback",
+      "en_hash": "821e99676f65c8d5"
+    },
+    "127#f3": {
+      "et": "Tule päikeselisel hommikul šokolaadikoogiga linna.",
+      "source": "owner-feedback",
+      "en_hash": "69c8bbca54883052"
+    },
+    "128#f9": {
+      "et": "See kaelakee! Kust sa selle leidsid?$7#$b#Noh, aitäh, et selle mulle tõid, @. Ema ei saa iialgi teada…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "8ff29bac45847bd4"
+    },
+    "129#f9": {
+      "et": "Mis see on? Mu vana kaelakee?$s#$b#Imelik, ma ei märganudki, et see oli kadunud… Noh, aitäh, et selle tagasi tõid, @.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3b46dc1c677a801d"
+    },
+    "130#f1": {
+      "et": "Piraadi naine",
+      "source": "claude-opus-5-5",
+      "en_hash": "923668a25dca98ef"
+    },
+    "130#f2": {
+      "et": "Ingverisaarel elav vanaproua palub sul leida mälestuseseme oma mehe järelt. Ta andis sulle vana kaldale uhutud foto ühest sõdurist, lootes, et sellest on kuidagi abi.",
+      "source": "owner-feedback",
+      "en_hash": "6e57d8429140b438"
+    },
+    "130#f3": {
+      "et": "Leia mälestusese, mis kuulus Birdie mehele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fb6986abc62370b"
+    },
+    "131#f1": {
+      "et": "Willy väljakutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c90fb864097795b"
+    },
+    "131#f2": {
+      "et": "Willy kutsus sind püüdma 3 liivakala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a04a0ad4db15ebbe"
+    },
+    "131#f3": {
+      "et": "Püüa 3 liivakala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8445f4432e62c34"
+    },
+    "132#f1": {
+      "et": "Alustuseks",
+      "source": "owner-review",
+      "en_hash": "d00eca1bae674280"
+    },
+    "132#f2": {
+      "et": "Kui tahad saada talunikuks, pead alustama põhitõdedest. Toida oma kanu iga päev: lase neil õues rohtu süüa või pane heina nende küna. Kui nad on täiskasvanud, korja muna!",
+      "source": "claude-opus-5-5",
+      "en_hash": "14a319f725c5e8d7"
+    },
+    "132#f3": {
+      "et": "Korja oma kanadelt muna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a99b2a0d8d98c9c"
+    },
+    "133#f1": {
+      "et": "Loomade söötmine",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdc2a45094556d09"
+    },
+    "133#f2": {
+      "et": "Kohalik puusepp Robin elab linnast põhja pool. Toormaterjali ja raha eest ehitab ta sinu tallu uusi hooneid. Kui ehitad silo, saad hakata vikatiga ise rohtu niitma ja seda loomade söödaks hoiule panema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "75fda9f2f93b3e93"
+    },
+    "133#f3": {
+      "et": "Ehita silo.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1dcae21af7074378"
+    },
+    "134#f1": {
+      "et": "Hiiglaslik känd",
+      "source": "owner-review",
+      "en_hash": "49e02ad65aa66e50"
+    },
+    "134#f2": {
+      "et": "Suur puu minu talust lõuna pool kukkus tormiga ümber. 100 kõvapuiduga võiksin kännust midagi huvitavat teha…",
+      "source": "real-spelling-punct",
+      "en_hash": "861302acacbee596"
+    },
+    "134#f3": {
+      "et": "Korrasta hiiglaslik känd.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8eb6efd745f830b4"
+    }
+  },
+  "untranslated": {}
+}

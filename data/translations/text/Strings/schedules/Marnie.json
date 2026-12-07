@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/Marnie",
+  "rows": {
+    "Tue.000": {
+      "et": "Täna öösel magan hästi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "defc37144dc141f0"
+    },
+    "fall_18.000": {
+      "et": "Ee… Doktor Harvey? See on ju täiesti konfidentsiaalne, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "a5cd410944f4f722"
+    },
+    "winter_16.000": {
+      "et": "Oohh… Peen lilla siid. Seda JojaMartist ei leia!",
+      "source": "real-spelling-punct",
+      "en_hash": "2f5e2225bf0234b0"
+    },
+    "winter_18.000": {
+      "et": "Mulle tundub, et Jasile tegelikult meeldib arsti juures käia. Milline ebatavaline väike tüdruk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2ff9a6346b202fb"
+    },
+    "winter_18.001": {
+      "et": "Meil on aeg kell 13.30.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10dcc8dcb6df6204"
+    },
+    "winter_18.002": {
+      "et": "Ee… Doktor Harvey? Kui sa talle süsti teed, kas me saaksime kaks pulgakommi?",
+      "source": "real-spelling-punct",
+      "en_hash": "8c64a8bdc8e9f1db"
+    }
+  },
+  "untranslated": {}
+}

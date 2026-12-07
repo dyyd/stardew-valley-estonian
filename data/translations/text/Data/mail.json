@@ -1,0 +1,901 @@
+{
+  "asset": "Data/mail",
+  "rows": {
+    "Beat_PK": {
+      "et": "Palju õnne!!^^Sa võitsid mängu „Preeria kuninga teekond“ ja sind valiti juhuslikult meie erilise võitjate loosi! ^Võitsid oma päris enda Preeria kuninga mänguautomaadi!^Nüüd saad „Preeria kuninga teekonda“ mängida mugavalt kodus.^^Sa oled selle ära teeninud!^-Preeria kuninga arendajad %item id (BC)141 %%[#]P.K. Palju õnne!",
+      "source": "real-spelling-punct",
+      "en_hash": "3d6abc03ae61d29d"
+    },
+    "Bouquet": {
+      "et": "@,^paistab, et oled mõne linnaelanikuga lähedasemaks saamas. Kui tahad kellelegi näidata, et ta meeldib sulle rohkem kui sõbrana, pead talle andma ühe minu ilusatest lillekimpudest. Müün neid nüüd väga õiglase hinnaga! Kui tahad kunagi pere luua, on see esimene samm! ^   -Pierre[#]Lillekimpudest",
+      "source": "claude-opus-5-5",
+      "en_hash": "97bb00e7a9652613"
+    },
+    "CF_Fish": {
+      "et": "Hea @!^ Su kalastusoskus on parem kui isegi mu vanal isal… see avaldab mulle muljet. ^ Seda tähepiiska on antud Willy vanemalt Willy nooremale juba… oh, mine tea. Vist tuhat aastat.^Kuna mul lapsi pole… tahan, et see jääks sulle.^^ -Willy   ^  %item id (O)434 1 %%[#]Willy pere aare",
+      "source": "real-spelling-punct",
+      "en_hash": "98071f5b697dbde9"
+    },
+    "Caroline": {
+      "et": "Hea @!^Siin on üks köögivili mu väikesest aiast maja taga. Sul on ilmselt rohkem köögivilju, kui oskad nendega teha, aga mis seal ikka.   ^   -Caroline%item id (O)190 1 (O)192 1 (O)24 1 %%[#]Caroline kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "bec026582f9872f2"
+    },
+    "CarolineCooking": {
+      "et": "Hea @!^Pole midagi rahuldustpakkuvamat kui süüa teha värsketest köögiviljadest oma aiast! Panin kaasa retsepti, mis sind aitab. Hoia end, ^   -Caroline%item cookingRecipe %%[#]Caroline retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "803d056f418d2c95"
+    },
+    "CarolineTea": {
+      "et": "Hea @!^^Aitäh, et astusid eile mu talveaeda. Tavaliselt joon teed üksi, aga sinuga koos oli lõbus!^^Panin kaasa juhised, kuidas oma teed kasvatada ja valmistada. Ma ei sunni, aga kui sa seda kasvatama hakkad, too mulle kindlasti üks kruus!^^-Caroline%item craftingRecipe Tea_Sapling %%[#]Caroline teekiri",
+      "source": "owner-feedback",
+      "en_hash": "3680100d5fa01fbc"
+    },
+    "Clint": {
+      "et": "Ee, tere…     ^Vabandust, ma pole kirjade kirjutamises hea. Tegin ühe metallikangi liiga palju ja mõtlesin, et ehk on sul seda vaja.  ^   -Sepp Clint %item id (O)334 1 (O)335 1 (O)336 1 %%[#]Clinti kingitus",
+      "source": "real-spelling-punct",
+      "en_hash": "8be1d06cc4034a0d"
+    },
+    "ClintCooking": {
+      "et": "Noh, ma tean paari retsepti.^Mõtlesin, et saadan sulle ühe… äkki aitab see sul rohkem maaki kaevata või midagi.^Hoia end. ^   -Clint%item cookingRecipe %%[#]Clinti retsept",
+      "source": "real-spelling-punct",
+      "en_hash": "95543257c90e7e12"
+    },
+    "ClintReward2": {
+      "et": "Ee, tere…     ^Aitäh, et aitasid mul veel koletisi minema lüüa.^^Võib-olla järgmine kord hoolitsen nende eest ise… kui aega on!^^Võta see asi. Leidsin selle tagaruumist…^^   -Sepp Clint%item id (O)286 10 (O)287 5 (O)231 3 %%[#]Clinti teine tänu",
+      "source": "real-spelling-punct",
+      "en_hash": "434d19b49cea5869"
+    },
+    "ClintReward": {
+      "et": "Ee, tere…     ^Aitäh, et aitasid mul neid koletisi minema lüüa.^^Ma ei karda üldse! …Aga see peaks kaevanduse kõigile teistele turvalisemaks tegema… eks?^^Võta see joonis. (Loodan, et mind on pärast seda ikka veel vaja…)^^   -Sepp Clint%item craftingRecipe Geode_Crusher %%[#]Clinti tänu",
+      "source": "real-spelling-punct",
+      "en_hash": "178cc1e4ee150db8"
+    },
+    "Demetrius": {
+      "et": "Hea @!^Tegin hiljuti välitööd ja leidsin selle proovi. ^Loodan, et see on sinu jaoks sama huvitav kui minule.    ^   -Demetrius%item id (O)392 1 (O)394 1 (O)132 1 (O)66 1 %%[#]Demetriuse kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "35d346ce57ddb492"
+    },
+    "DemetriusCooking": {
+      "et": "Tahtsin tänada, et tunned mu töö vastu huvi. Siin on üks retsept, mis mulle meeldib. ^   -Demetrius%item cookingRecipe %%[#]Demetriuse retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7503e74ebb3052b"
+    },
+    "DemetriusReward": {
+      "et": "Tere, @!^^Aitäh, et aitasid kaladega.^Loodus oskab tavaliselt asju tasakaalus hoida, aga mõnikord võivad inimeste tehtud asjad tasakaalu rikkuda.^^Panin kaasa ühe teadusajakirja joonise, mis võib sulle huvi pakkuda.^^-Demetrius%item craftingRecipe Farm_Computer %%[#]Demetriuse tänu",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8b3c5841f6b8678"
+    },
+    "DesertFestival": {
+      "et": "Hea @!^^Homme algab Kirjukõrbes kolmepäevane Kõrbepidu.^^Nüüd, kui buss jälle sõidab, on meil kõigil hea meel, et saame jätkata seda vana ja armastatud traditsiooni.^^Seal on mänge, tasuta süüa, auhindu ja palju muud!^^Lisaks valitakse igal päeval kaks linlast, kes peavad väikest poodi, nii et astu kindlasti läbi ja vaata, mida neil pakkuda on.^^Näeme seal!^-Lewis[#]Kõrbepeo meeldetuletus",
+      "source": "owner-feedback",
+      "en_hash": "fc330c12b574da3d"
+    },
+    "Duck": {
+      "et": "Hea @!^Sa oled näidanud, et oskad kanu kasvatada, nii et nüüd müün oma poes ka parte!       ^   -Marnie[#]Pardid müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "349fc86b32b585cd"
+    },
+    "Emily": {
+      "et": "Tere!^Kuidas läheb? Loodan, et kingitus, mille saatsin, meeldib sulle… Noh, head aega! +   ^   -Emily %item id (O)397 1 (O)428 1 (O)440 1 %%[#]Emily kingitus",
+      "source": "real-spelling-punct",
+      "en_hash": "dd00483a28cd7b55"
+    },
+    "EmilyCamping": {
+      "et": "@,^lähme telkima! ^^ Saame kokku Salametsas pärast kella 22.^^ Armastusega, Emily[#]Emily kutse",
+      "source": "owner-feedback",
+      "en_hash": "838c34bf2117b30c"
+    },
+    "EmilyClothingTherapy": {
+      "et": "@,^mul on üks uus hull mõte ja tahan sind sellesse kaasata… Selle nimi on „riieteteraapia“.^^Tule palun täna linnapea majja, et näha, millega on tegu.^^ Armastusega, Emily[#]Emily mõte",
+      "source": "real-spelling-punct",
+      "en_hash": "85429a8da4f09ab0"
+    },
+    "EmilyCooking": {
+      "et": "@!^Pööra see kiri ümber, sealt leiad juhised, kuidas teha üks ülitervislik söök!^Tunned end energilisena. Varsti näeme. ^   -Emily%item cookingRecipe %%[#]Emily tervislik retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "a76ed16c6784b6af"
+    },
+    "EmilyDoneCamping": {
+      "et": "Aitäh, et olid eile õhtul minuga… Mul oli väga tore.^Mul on tegelikult hea meel, et see karu välja ilmus!^^Varsti näeme^^  Armastusega, Emily[#]Emily kiri",
+      "source": "real-spelling-punct",
+      "en_hash": "5d37aa7c989fae70"
+    },
+    "Evelyn": {
+      "et": "Tere, kullake.  Loodan, et su talul läheb hästi.^ Saadan sulle oma köögist midagi väikest… Loodan, et see postis puruks ei läinud.  ^   -Evelyn  %item id (O)216 1 (O)220 1 (O)223 1 %%[#]Evelyni kingitus",
+      "source": "real-spelling-punct",
+      "en_hash": "ec3fd5fbae5cdb85"
+    },
+    "EvelynCooking": {
+      "et": "Hea @!^Tavaliselt ma oma retsepte ei jaga… aga kuna sa oled olnud minu ja George vastu nii armas, kirjutasin selle sulle üles. ^   -Evelyn%item cookingRecipe %%[#]Evelyni retsept",
+      "source": "real-spelling-punct",
+      "en_hash": "58605ed39ebd4190"
+    },
+    "FizzIntro": {
+      "et": "Tere.^^Kuulsin, et tegeled ühe väga erilise väljakutsega.^^Mul on sinu aitamiseks „täiuslik“ lahendus.^^Saame kokku Ingverisaare veealuses koopas.^^-Fizz^Joja eriteenuste osakond[#]Kiri Fizzilt",
+      "source": "owner-feedback",
+      "en_hash": "1179dfda5f60e328"
+    },
+    "George": {
+      "et": "Leidsin head kivi. ^Äkki saad sellega midagi ehitada.  ^   -George %item id (O)390 35 %%[#]George kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "38de5b0970c27e06"
+    },
+    "GeorgeCooking": {
+      "et": "Mõtlesin, et annan sulle selle retsepti, mis mul vedeles. Proovi seda mitte kõrbema lasta. ^   -George%item cookingRecipe %%[#]George retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "8583b31d8d020c29"
+    },
+    "Goats": {
+      "et": "Hea @!^Nüüd saab mu loomapoest kitsi osta. Sul on seni hästi läinud!       ^   -Marnie[#]Kitsed müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "495ef270e881a088"
+    },
+    "GreenRainGus": {
+      "et": "Nägin eile õhtul ilmateadet.^^Ma pole kindel, mis juhtub, aga kui keegi tahab kõrtsis varju otsida, hoian selle terve päeva lahti.^^-Gus[#]Varjupaik kõrtsis",
+      "source": "owner-feedback",
+      "en_hash": "aab64c0efe701301"
+    },
+    "Gus": {
+      "et": "@!^Tegin sulle täna hommikul kõrtsis väikese maiuse. Head isu!   ^   -Sinu sõber Gus%item id (O)224 1 (O)213 1 (O)211 1 (O)207 1 (O)200 1 (O)195 1 (O)198 1 %%[#]Gusi kingitus",
+      "source": "owner-feedback",
+      "en_hash": "1d2fc95b9d92d478"
+    },
+    "GusCooking": {
+      "et": "Hea @!^Siin on retsept minu kõrtsist. Jagan seda ainult headele sõpradele! ^   -Gus%item cookingRecipe %%[#]Gusi retsept",
+      "source": "owner-feedback",
+      "en_hash": "9d84fc294ac6fb9b"
+    },
+    "Jodi": {
+      "et": "Hea @!^Tellisin aeda liiga palju väetist!! Sina leiad sellele kindlasti hea kasutuse. Hoia end!  ^   -Jodi %item id (O)368 5 (O)369 5 (O)370 5 %%[#]Jodi kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce18fec6df51e227"
+    },
+    "JodiCooking": {
+      "et": "@,^see minu retsept võitis kokandusvõistlusel 1. koha! Loodan, et see meeldib sulle. Aitäh, et oled sõber! ^   -Jodi%item cookingRecipe %%[#]Jodi retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdac88ca46d376d2"
+    },
+    "JunimoKart": {
+      "et": "Palju õnne!!^^Sa läbisid kõik „JunimoKarti“ tasemed… sa oled tegelikult esimene inimene terves Sõnajalamaa Vabariigis, kes sellega hakkama sai!^Sinu auhind: Junimo Kardi koduversioon!^^Lõbutse!^-Junimo Kardi arendajad %item id (BC)159 %%[#]Junimo Kart õnnestus!",
+      "source": "owner-feedback",
+      "en_hash": "70379f6fd61bcfbf"
+    },
+    "Kent": {
+      "et": "Tere, @.^See asi kogus tööriistakuuris tolmu. Mõtlesin, et sulle võiks see kasulik olla.  ^   -Kent%item id (O)286 1 (O)287 1 (O)288 1 (O)787 1 %%[#]Kenti kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "8551f1485742c38d"
+    },
+    "KentCooking": {
+      "et": "Sain selle retsepti välismaalt. Head isu.^Tahan tänada, et lasksid mul end teretulnuna tunda. ^^   -Kent%item cookingRecipe %%[#]Kenti retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fcdd8b42a146b03"
+    },
+    "KrobusCrafting": {
+      "et": "@, ma ei tea päris täpselt, kuidas inimeste kirjasüsteem töötab, nii et palusin Võluril aidata seda kirja kirjutada.^^Loodan, et sul läheb hästi.^^Tahtsin sinuga seda jagada… need on märkmed, kuidas minu rahvas üht asja ehitab.^^   -Krobus%item craftingRecipe Dark_Sign %%[#]Kiri Krobuselt",
+      "source": "real-spelling-punct",
+      "en_hash": "c44b5b7d724d9288"
+    },
+    "LeoCooking": {
+      "et": "@,^siin on üks toit minu kodust, mida mina ja mu pere armastame. Loodan, et see meeldib sulle. ^^  -Leo^^P.S. Willy aitas mul seda kirjutada.%item cookingRecipe %%[#]Leo retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "500d26f93f21af8b"
+    },
+    "Lewis": {
+      "et": "@!^Mul on väga hea meel, et sinust on saanud osa meie kogukonnast! Panin kaasa Stardew Valley põllumajandusfondi 500g suuruse rahakingi, et saaksid oma head tööd jätkata. ^Äkki saad selle eest seemneid juurde osta.  ^  Lugupidamisega, härra Lewis%item money 500 501 %%[#]Lewise kingitus",
+      "source": "owner-feedback",
+      "en_hash": "5518a5a7a07cc4b2"
+    },
+    "LewisCooking": {
+      "et": "@,^pea meeles, et sööksid tervislikult, muidu pole sul piisavalt energiat, et kõvasti tööd teha! Panin kaasa ühe oma lemmikretseptidest. Kasuta kindlasti küpseid tomateid! ^   -Lewis%item cookingRecipe %%[#]Lewise retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "d37d4d74baf820a2"
+    },
+    "Linus": {
+      "et": "Tere, sõber.^Mägijärv on mulle viimasel ajal lahke olnud. Tahan oma õnne sinuga jagada.  ^   -Linus %item id (O)136 1 (O)143 1 (O)202 1 (O)227 1 (O)228 1 %%[#]Linuse kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6061c1b24f081d1"
+    },
+    "LinusCooking": {
+      "et": "@,^kuidas sul läheb? Panin kaasa juhised, kuidas teha üht mu lemmikkalaroogadest. ^   -Linus%item cookingRecipe %%[#]Linuse retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "471bb715c02f4f87"
+    },
+    "MSB_Lewis": {
+      "et": "@,^tahtsin tänada, et täitsid mu eritellimuse. Kogu su kõva töö on Pelikanilinna mainet palju parandanud.^Siin on tänutäheks „minisaatekast“.^Pane see ükskõik kuhu ja ma käin oma ringil kindlasti sealt läbi.^^   -Lewis%item id (BC)248 %%[#]Lewise tänu",
+      "source": "owner-feedback",
+      "en_hash": "6b6e9404a0cd62b2"
+    },
+    "MSB_Pierre": {
+      "et": "Hea @!^^Paistab, et „Pierre'i parim toodang“ ei meeldinud inimestele nii palju, kui lootsin…^^Igatahes, siin on mu vana „minisaatekast“.^Kui saad järgmine kord kätte toodangut, mis on väärt „Pierre'i parima“ luksusbrändi nime, äkki saadad selle minu poole?^^   -Pierre%item id (BC)248 %%[#]Pierre'i parim toodang",
+      "source": "real-spelling-punct",
+      "en_hash": "87f71aa255981657"
+    },
+    "MarlonRecovery": {
+      "et": "@,^leidsin su kadunud asja.^^Ole järgmine kord ettevaatlikum!^   -Marlon%item itemRecovery %%[#]Marlon leidis su asja",
+      "source": "claude-opus-5-5",
+      "en_hash": "06fabb8b49075cb0"
+    },
+    "Marnie": {
+      "et": "Hea @!^Sa oled nii hea naaber, et mõtlesin saata sulle natuke loomasööta, et su töö oleks kergem. Jätka samas vaimus! ^   -Marnie %item id (O)178 30 %%[#]Marnie kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d8b7be2e63d9818"
+    },
+    "MarnieCooking": {
+      "et": "Hea naaber!^Kui ma loomade eest ei hoolitse, meeldib mulle köögis katsetada. Kuna meist on saanud sõbrad, tahan sinuga mõnda retsepti jagada.^Loodan, et see meeldib sulle! ^   -Marnie%item cookingRecipe %%[#]Marnie retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "a09c36268581740c"
+    },
+    "MarniePetAdoption": {
+      "et": "Hea @!^^Paistab, et oled oma lemmiklooma eest väga hästi hoolitsenud! Mul on selle üle väga hea meel!^^Aga on veel palju armsaid loomi, kes vajavad kodu… Kui oled huvitatud, hakkan oma poes lemmikloomi uude koju andma.^^Pea ainult meeles, et selle eest tuleb maksta loa tasu ja et iga lemmikloom tahab õues oma toidukaussi, muidu on ta õnnetu. Robin ehitab hea meelega lisakausse, tasu eest muidugi.^^Varsti näeme!^-Marnie[#]Kiri lemmikloomade kohta",
+      "source": "real-spelling-punct",
+      "en_hash": "01281cc01066ef23"
+    },
+    "MarniePetRejectedAdoption": {
+      "et": "Hea @!^^Loodan, et sul läheb hästi.^^Ma tean, et kui viimati küsisin, otsustasid sa lemmiklooma mitte võtta. Aga kui oled meelt muutnud, saab nüüd mu poest lemmikloomi uude koju võtta.^^Näeme!^-Marnie[#]Kiri lemmikloomade kohta",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd713ac2d7e5c50a"
+    },
+    "Pam": {
+      "et": "Hei. ^Leidsin selle kuskilt sahtlist. Mõtlesin, et sulle kulub ära.   ^   -Pam %item id (O)346 1 (O)349 1 (O)787 1 %%[#]Pami kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "360b283a8b158f06"
+    },
+    "PamCooking": {
+      "et": "Kuule, noor,^siin on retsept ühele maiusele, mida mu isa vanasti tegi. Küpseta aeglaselt. ^   -Pam%item cookingRecipe %%[#]Pami retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcdf55389cafb734"
+    },
+    "PennyCleanTrailer": {
+      "et": "Vabandust selle pärast, mis eile meil juhtus… Mu emal on vahel halb tuju.^Palun unusta see lihtsalt ära.  ^   -Penny[#]Penny vabandus",
+      "source": "real-spelling-punct",
+      "en_hash": "950b91cfecdee5ac"
+    },
+    "Pierre": {
+      "et": "Hea klient!^Aitäh, et külastasid Pierre'i poodi! Kaasas on sinu boonusprogrammi tagasimakse. Peatse kohtumiseni! ^   -Pierre^  P.S. Vabandust valmisteksti pärast, @. Naudi! %item money 250 601  %%[#]Pierre'i kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cd2a7191c3f9af4"
+    },
+    "PierreCooking": {
+      "et": "TÄIESTI SALAJANE:^Siin on mu kuulsa mustikatordi retsept.^Ära kellelegi räägi! Annan selle sulle, sest me oleme nii head sõbrad. ^   -Pierre%item cookingRecipe %%[#]Pierre'i kuulus tort",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7fa38bb748d9b2f"
+    },
+    "Pigs": {
+      "et": "Hea @!^Sa oled pärast saabumist palju arenenud. Seepärast otsustasin hakata oma poes sigu müüma. Need sead on õpetatud leidma peeneid trühvleid!       ^   -Marnie[#]Sead müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f4069e01e5cade8"
+    },
+    "QiChallengeComplete": {
+      "et": "Sa tegid ära.^ See avaldab mulle väga muljet.^ Naudi oma auhinda.^   -Qi. %item money 10000 %%[#]Qi väljakutse täidetud",
+      "source": "grok-review-auto",
+      "en_hash": "e7063bc2eb7e833b"
+    },
+    "Rabbits": {
+      "et": "Hea @!^Nüüd on mu loomapoes küülikud! Nad annavad sulle kohevat villa …ja muudki!       ^   -Marnie[#]Küülikud müügil!",
+      "source": "real-spelling-punct",
+      "en_hash": "61c61efb5738dfbb"
+    },
+    "RarecrowSociety": {
+      "et": "Hea @!^^Sinu pühendumus on tõesti muljetavaldav…^^Ainult vähestel õnnestub koguda kõik haruldased hernehirmutised!^^Palun võta selle saavutuse mälestuseks vastu see joonis.^   -Zuzulinna haruldaste hernehirmutiste selts%item craftingRecipe Deluxe_Scarecrow %%[#]Erihirmutiste seltsilt",
+      "source": "owner-feedback",
+      "en_hash": "46e73673a1fdabe4"
+    },
+    "Robin": {
+      "et": "Tere!^Mul oli natuke puitu üle… Mõtlesin, et ehk kulub sulle ära. Hoia end!  ^   -Robin %item id (O)388 50 %%[#]Robini kingitus",
+      "source": "real-spelling-punct",
+      "en_hash": "233a26fb5cf165b2"
+    },
+    "RobinCooking": {
+      "et": "Hea @!^Siin on üks vana retsept, mille mu vanaema mulle edasi andis. Head isu!   ^   -Robin%item cookingRecipe %%[#]Robini pere retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "9473bc97127cb11a"
+    },
+    "Sandy": {
+      "et": "Tervitused Kirjukõrbest!^Tule mulle varsti külla, mul on siin nii igav :(. Panin kaasa kingituse kõrbest. Võid tulla ja mind isiklikult tänada!   ^   -Sandy %item id (O)88 1 (O)90 1 (O)218 1 %%[#]Sandy kingitus",
+      "source": "owner-feedback",
+      "en_hash": "912d294085467ffa"
+    },
+    "SandyCooking": {
+      "et": "Hea @!^Mul oli siin kõrbes nii igav, et kirjutasin sulle kirja. Kaasas on retsept ühele maitsvale supile. Tule mulle varsti külla! ^   -Sandy%item cookingRecipe %%[#]Sandy retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "6095e03ffda3c40b"
+    },
+    "SeaAmulet": {
+      "et": "@,^annan sulle selle nõu, sest sa meeldid mulle ja ma tahan, et jääksid Pelikanilinna. Kui tuleb päev, mil tahad kellelegi abieluettepaneku teha, pead talle andma „merineitsi ripatsi“. Ära muretse, kõik Pelikanilinnas teavad, mida see amulett tähendab. See on siinkandis iidne traditsioon. Edu! ^   -Lewis[#]Merineitsi ripatsitest",
+      "source": "owner-feedback",
+      "en_hash": "b242b5e8ade75aa8"
+    },
+    "Shane": {
+      "et": "Hei,^mõtlesin, et oleks lõbus sulle kirja saata. Aga ma ei tea päris täpselt, mida kirjutada.^ Siin, panin sulle kaasa ühe maiuse. Ära kellelegi räägi, aga ma näpsasin selle ammu JojaMarti tagaruumist.^Olgu, varsti näeme. ^   -Shane %item id (O)215 1 (O)206 1 %%[#]Shane kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "86febcaead358465"
+    },
+    "ShaneCooking": {
+      "et": "@,^leidsin selle retsepti ajakirjast ja see tundus huvitav. Kui teed seda, võid mulle ka maitsta anda. hehe. ^   -Shane%item cookingRecipe %%[#]Shane retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "711dd1d88c80f00b"
+    },
+    "Sheep": {
+      "et": "Hea @!^Sa oled näidanud, et oskad lehmi kasvatada, nii et nüüd müün oma poes ka lambaid!       ^   -Marnie[#]Lambad müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5decbe50d1b6340d"
+    },
+    "WillyCooking": {
+      "et": "Hea @!^Tahan jagada üht vana retsepti, mida mu isa vanasti tegi. Tähtis on, et kala oleks VÄRSKE.  ^   -Willy%item cookingRecipe %%[#]Willy vana retsept",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b0898ebdf6d613f"
+    },
+    "WillyTropicalFish": {
+      "et": "@,^^Palju õnne eduka kalaretke puhul saarel. Olen sinu üle uhke!^^Siin, võta see eriline akvaarium. See on su majas väga ilus.^^-Willy%item id (F)2312 %%[#]Willy troopiline väljakutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e781c1ac06278c5"
+    },
+    "Wizard": {
+      "et": "Tervitus, noor õpilane.^Panin sellesse pakki ühe salapärase tähendusega eseme. Kasuta seda targalt.   ^   -M. Rasmodius, võlur%item id (O)422 1 (O)82 1 (O)84 1 (O)70 1 %%[#]Võluri kingitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "2351a39e354872a7"
+    },
+    "WizardReward2": {
+      "et": "Tänu ektoplasmale, mille mulle tõid, tegin võlutehnika vallas suure läbimurde.^^Kaasas on joonis ühe väga kasuliku masina jaoks…^^   -M. Rasmodius, võlur%item craftingRecipe Mini-Obelisk %%[#]Võluri läbimurre",
+      "source": "real-spelling-punct",
+      "en_hash": "665372b0f5f03db7"
+    },
+    "WizardReward": {
+      "et": "Proov, mille tõid, andis suurepärase ülevaate kurjade olendite, keda kutsume „koletisteks“, tegevusest.^^Valmistasin vänge tinktuuri, mis neid olendeid joovastab. Kasuta seda ettevaatlikult…^^   -M. Rasmodius, võlur%item craftingRecipe Monster_Musk %%[#]Võluri avastus",
+      "source": "real-spelling-punct",
+      "en_hash": "73b5e96c8bf16a31"
+    },
+    "WoodChipper": {
+      "et": "Hei @,^^tahtsin lihtsalt öelda, et mul on müügil uus asi… selle nimi on „puiduhakkur“.^^Sellega saad kõvapuidu lõhkuda mitmeks tükiks tavalist puitu!^^Ma tean, et talvel on puitu raske saada, nii et kui su varud lõpevad, võiksid endale ühe hankida.^       -Robin[#]Puiduhakkuri teade",
+      "source": "real-spelling-punct",
+      "en_hash": "24b11f30aebde378"
+    },
+    "abbySpiritBoard": {
+      "et": "Tere, @.^Tule kunagi pärast pimedat minu tuppa… Äkki kella 20 paiku. ^Ma tahan sulle midagi näidata. ^   -Abby[#]Abby kiri",
+      "source": "real-spelling-punct",
+      "en_hash": "3f4d756978a568e1"
+    },
+    "adoptionLetter": {
+      "et": "Hea @ ja abikaasa!^Palju õnne! Teie lapsendamistaotlus on heaks kiidetud.^Teeme kõvasti tööd, et valida teile kõige sobivam beebi.^Teie uus pereliige saabub 2 nädala pärast.^^-Sõnajalamaa lapsendamisagentuur[#]Lapsendamise teade",
+      "source": "owner-feedback",
+      "en_hash": "b3ea3a5af6f22472"
+    },
+    "afterArtShow": {
+      "et": "Hea @!^Aitäh veel kord, et tulid mu kunstinäitusele. See oli nii edukas! Müüsin peaaegu kõik oma skulptuurid ja kõik olid nii positiivsed ja julgustavad! Loodan sind varsti jälle näha.  ^   -Leah[#]Leah tänukiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c6765fdaeb3e547"
+    },
+    "afterSamShow": {
+      "et": "@,^kontsert oli rokkiv edu! Tahtsin veel kord tänada, et aitasid selle vinge bändi luua. Me poleks ilma sinuta hakkama saanud!   ^   -Sam[#]Sami tänukiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "514c7d4a609227bb"
+    },
+    "carolineSO": {
+      "et": "Tere, @!^^Lewis rääkis mulle, et oled saarelt palju toiduaineid saatnud! Nii tore, et saab uusi saadusi… see avab terve uue maailma toiduvõimalusi!^Panin sulle kaasa kingituse… mõned joonised, mis võivad sulle kasulikud olla.^^-Caroline%item craftingRecipe Solar_Panel %%[#]Caroline troopilised toiduained",
+      "source": "real-spelling-punct",
+      "en_hash": "64cbfae605a69625"
+    },
+    "ccBulletinThankYou": {
+      "et": "Hea @!^Kõik linnas räägivad viimasel ajal sinu suurest heldusest!^Paistab, et inimeste kodudesse on ilmunud pakke asjadega, mille kohta nad aastaid tagasi kogukonnakeskuse teadetetahvlile kirjutasid! Ja kõik pakid on saadetud sinu talust!^Aitäh, et nägid nii palju vaeva… me kõik siin linnas oleme rõõmsad! ^   -Linnapea Lewis[#]Tänu teadetetahvli eest",
+      "source": "real-spelling-punct",
+      "en_hash": "7f0035ee78242c3a"
+    },
+    "dad1": {
+      "et": "Kallis @!^  Kas oled oma uue eluga juba harjunud? Ma ei suuda uskuda, et sa oled nüüd täiskasvanud… Aeg lendab tõesti. Nüüd, kui sa oled ära, on mul nii palju raha üle, et panin kaasa väikese kingituse.^  Armastusega, isa.%item money 500 501 %%[#]Isalt",
+      "source": "real-spelling-punct",
+      "en_hash": "59eef4271628e23b"
+    },
+    "dad2": {
+      "et": "Kallis @!^  Kuidas maaelu sul läheb? Siin on ilma sinuta üksik olnud, aga ma olen uhke selle üle, mida sa teed.^  Armastusega, isa  ^  P.S. Leidsin ümbriku rahaga, mille Vanaisa sulle jättis. %item money 500 501 %%[#]Isalt #2",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e1ffdd9cfe24c03"
+    },
+    "dad3": {
+      "et": "Kallis @!^  Lugesin kohalikus lehes artiklit sinust! Mulle avaldab väga muljet, kui hästi sul talus läheb! Jätka samas vaimus ja vana armas isa võib lõpuks ikkagi Sõnajalasaarte luksusbangalos pensionipõlve pidada ;).^  Armastusega, isa[#]Isalt #3",
+      "source": "owner-feedback",
+      "en_hash": "9938ad2d2e28916f"
+    },
+    "dad4": {
+      "et": "Kallis @!^ Ma tean, et sul on talus kiire ja seepärast ei saa sa külla tulla. Ma saan aru. Sa oled nii kõvasti tööd teinud… jätka samas vaimus ja sa saad kõigega hakkama! ^ Armastusega, isa  ^  P.S. Panin kaasa natuke head kivi %item id (O)390 30 %%[#]Isalt #4",
+      "source": "real-spelling-punct",
+      "en_hash": "aba9ce884c8c4b28"
+    },
+    "elliottBoat": {
+      "et": "Saame sadamas kokku mõnel päikesepaistelisel hommikul. Mul on midagi mõttes. ^   -Elliott[#]Elliotti kiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a54934429f14fec"
+    },
+    "elliottLetter1": {
+      "et": "@, mu kallis,^^Jõudsin just Gramplilasse, et ringreisi alustada. Olin unustanud, kui kärarikas linn on! Tänavad on rahvast täis… kõik kas tormavad hullult või on mõtetes nii kadunud, et ei märka ümbrust. Igatsen juba Pelikanilinna!^^Alustan ringreisi täna õhtul ühes kohalikus raamatupoes. Pean tunnistama, et avalik esinemine teeb mind natuke närviliseks… mu kõht tundub, nagu oleks see keeratud pehmeks kringliks ja kastetud vürtsikasse juustukastmesse. Soovi mulle edu!^^-Armastusega, Elliott^^P.S. Loodan, et sul oli rahulik öö ja sa ei kartnud liiga palju üksi selles suures majas! %item conversationTopic ElliottGone2 0 %%[#]Kiri mu mehelt",
+      "source": "owner-feedback",
+      "en_hash": "e13ffce42481af0c"
+    },
+    "elliottLetter2": {
+      "et": "Mu kallis @,^^Esimene ettelugemine läks hästi, kuigi kuulajaid oli natuke vähem, kui lootsin. Siiski müüsin piisavalt raamatuid, et maksta oma (putukaid täis) hotellitoa eest!^^Mõne tunni pärast sõidan Zuzulinnasse. Kui eilne ettelugemine oli soojendus, siis järgmine on tõeline ilutulestik…^^Igatsen sind väga. Pea meeles, et sööksid hästi! Oh, ja ära unusta külmkappi jäänud krabikooke…^-Armastusega, Elliott %item conversationTopic ElliottGone3 0 %%[#]Kiri mu mehelt 2",
+      "source": "owner-feedback",
+      "en_hash": "ad0e7e77d22dac24"
+    },
+    "elliottLetter3": {
+      "et": "Mu armas @,^^Eilne õhtu Zuzulinnas oli paras elamus! Paistab, et siin on suur kirjandusrahvas… mu ettelugemisele tuli paarkümmend inimest!^^Andsin isegi paar autogrammi… imelik on olla kellegi silmis tähtis. Kõik sõltub vaatenurgast, see on suur illusioon… sest tegelikult pole ma keegi eriline. Ainult sinu pühendunud Elliott, nagu alati.^^Praegu olen üksi oma hotellitoas ja „manustan“ Joja soodusmenüüd…^^Kas see on söök?^Või ainult mass?^Ei pea ma kaua mõtlema:^see on vist mass.^^Ootan, et saaksin varsti koju tulla. Loodan, et krabikoogid maitsesid.^^-Armastusega, Elliott %item conversationTopic ElliottGone4 0 %%[#]Kiri mu mehelt 3",
+      "source": "owner-feedback",
+      "en_hash": "4c1b903ee1b4df28"
+    },
+    "elliottLetter4": {
+      "et": "Unes, kui näen kõrgelt alla,^vaatan päikselist merd ma.^Kui kaugeid randu olen näinud,^aga aeg katab mälu pilvega.^^On ainult üks igavene paik,^kuhu kord ma jäädavalt lähen:^armas org, kus kallis ootab -^meie väike kodu tiigi ääres.^^-Elliott %item conversationTopic ElliottGone5 0 %%[#]Kiri mu mehelt 4",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f0c1f1d04244c21"
+    },
+    "elliottLetter5": {
+      "et": "Mu kallis @,^^Ma ei hakka sind oma ettelugemiste üksikasjadega tüütama. Need on enamasti ühesugused.^^Sinu aeg on kindlasti palju põnevam olnud! Ma ei jõua ära oodata, et tagasi tulla ja näha, mis vahepeal tehtud on.^^Pikkadel sõitudel linnade vahel lõbustan end sellega, et panen silmad kinni ja kujutan ette talu… näen käärimisvaate täis magusat veini, sulatusahju, kus leegitseb kallis maak, ja meie väikest kööki kaneeli ja muskaatpähkli lõhnaga. Seal on nii palju, mida nautida!^^Ainult ära jää kaevandusse liiga hiljaks, mu kallis. Seal on ohtlik! Kui pead minema… võta palju toitu kaasa.^^-Armastusega, Elliott %item conversationTopic ElliottGone6 0 %%[#]Kiri mu mehelt 5",
+      "source": "real-spelling-punct",
+      "en_hash": "dc5f9a731f0fb555"
+    },
+    "elliottLetter6": {
+      "et": "Mu kallis @,^^See on mu viimane kiri enne kojutulekut. Mul oli tore reis… kuigi midagi väga põnevat ei juhtunud. Tore oli kohtuda inimestega, kellele mu looming meeldib, aga ma igatsen koju.^^Ootan meie väikese maja mõnusust, rahuldust pakkuvat talutööd, kodust sööki ja kõige rohkem seda, et saan sinuga flanelllinade vahel soojas olla.^^Varsti näeme!^-Armastusega, Elliott %item conversationTopic ElliottGone7 0 %%[#]Kiri mu mehelt 6",
+      "source": "real-spelling-punct",
+      "en_hash": "1394b273dceaa6d3"
+    },
+    "elliottReading": {
+      "et": "@,^mul on suurepärane uudis… mu romaan on valmis!! Täna pärastlõunal loen seda raamatukogus avalikult ette. Loodan sind seal näha! ^   -Elliott[#]Elliotti ettelugemine",
+      "source": "real-spelling-punct",
+      "en_hash": "d30c5a96bfdc2d3e"
+    },
+    "emilyStones": {
+      "et": "Tere, @!^^Aitäh veel kord imeliste kalliskivide eest.^Need sobivad suurepäraselt mu energia tasakaalustamise tööks!^Tahtsin sind tänada selle erilise kingitusega. Loodan, et teed sellega imelisi asju!^^-Emily%item id (BC)247 %%[#]Emily kalliskivid",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c379791722a4792"
+    },
+    "fall_3_1": {
+      "et": "Hea @!^Tahaksin oma lehmadele erilise maiuse anda. Nad on nii tublid tüdrukud ja ka näljased. Kas saaksid mulle tuua ühe kimbu amaranti? Nad armastavad seda. ^Aitäh, kullake.^   -Marnie %item quest 106 %%[#]Marnie palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "fab391b8c6f9f42a"
+    },
+    "fall_6_2": {
+      "et": "Otsin: 1 värske homaar imelise supi jaoks, mida teen.^Kes: Gus, Tähepiisa kõrtsi omanik^Tasu: 800g %item quest 121 %%[#]Gus vajab homaari",
+      "source": "owner-feedback",
+      "en_hash": "e57f1c334e61ada0"
+    },
+    "fall_8_1": {
+      "et": "Tere,^praegu on põldmarjade aeg. Põõsad on neid täis. Tahaksin neid korjata, aga kaotasin oma korvi. Kas saad aidata?^   -Linus%item quest 107 %%[#]Linus kaotas korvi",
+      "source": "claude-opus-5-5",
+      "en_hash": "571b7cb553995d3d"
+    },
+    "fall_9": {
+      "et": "Hea @!^Täpselt nädala pärast peame linnaväljakul Stardew Valley laata!^See on aasta suurim sündmus, mis toob meie tagasihoidlikku linna inimesi üle kogu maa.^Kui tahad, võid laadal teha talunäituse. Too lihtsalt kuni 9 asja, mis näitavad kõige paremini su oskusi. Hinnatakse su näituse kvaliteeti ja mitmekesisust.^Laat algab kell 9… ära maha maga!^   -Linnapea Lewis[#]Stardew Valley laada teade",
+      "source": "real-spelling-punct",
+      "en_hash": "df536eb856589d93"
+    },
+    "fall_15": {
+      "et": "Hea @!^Tahan sulle meelde tuletada, et Stardew Valley laat on homme.^Ära unusta talunäituse jaoks oma 9 asja kaasa võtta.^Pea meeles, laat algab kell 9 linnaväljakul. Näeme seal!^   -Linnapea Lewis[#]Stardew Valley laada meeldetuletus",
+      "source": "claude-opus-5-5",
+      "en_hash": "18527a8f5cd1090e"
+    },
+    "fall_19_1": {
+      "et": "@!^Tahaksin sinult ühe kõrvitsa osta. Tahame tütrega nikerdada kõrvitsalaterna eelseisvaks Vaimude õhtuks. ^   -Caroline%item quest 108 %%[#]Caroline palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "44fa4b092a20758a"
+    },
+    "fall_19_2": {
+      "et": "TEADE^Kas kellelgi on üks neist akupakkidest? Mu teleri pult sai tühjaks ja kanali vahetamiseks diivanilt tõusmine on paras jama.^  -Pam%item quest 122 %%[#]Pam vajab abi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d122a598f688d705"
+    },
+    "fall_26": {
+      "et": "Hea @!^Kas tunned õhus jahedust? See võib olla lihtsalt talve lähenemine…^Või võib see olla mõne tumeda vaimu kõdi, kes on siin, et aidata meil tähistada homset pidu… Vaimude õhtut.^Kui tahad osa võtta, tule kell 22 linna.^  -Linnapea Lewis[#]Vaimude õhtu teade",
+      "source": "real-spelling-punct",
+      "en_hash": "db21f2d7388455b4"
+    },
+    "fertilizers2": {
+      "et": "Hea @!^Nüüd müün paremaid väetisi ja ka uusi seemneid! Varsti näeme. ^   -Pierre[#]Pierre'i head väetised",
+      "source": "claude-opus-5-5",
+      "en_hash": "2077b41cb9197966"
+    },
+    "fertilizers": {
+      "et": "Hea naaber!^Loodan, et oled oma uues kodus sisse elanud. Kirjutan, et anda teada: Pierre'i poes müüakse nüüd väetisi! Astu läbi ja vaata, kas saad endale paarkümmend kasti lubada!  ^   -Pierre[#]Pierre'i väetised",
+      "source": "claude-opus-5-5",
+      "en_hash": "327f31bd97173f97"
+    },
+    "fishing2": {
+      "et": "Mul on müügil mõned uued asjad…^Luksuslik õng ja sööt, mida saab selle külge panna!^Söödaga hakkavad kalad kiiremini näkkama. Loodan sind varsti näha! ^   -Willy[#]Willy uued asjad",
+      "source": "real-spelling-punct",
+      "en_hash": "2ce959b6804ae21f"
+    },
+    "fishing6": {
+      "et": "Astu poest läbi ja vaata uusi õngesid, mida müün.^Need on parimad, mida raha eest saab… ja neid saab eri õngetarvikutega kohandada!^Loodan sind varsti näha! ^   -Willy[#]Willy uued asjad #2",
+      "source": "real-spelling-punct",
+      "en_hash": "1e397c3b67309e71"
+    },
+    "foundLostTools": {
+      "et": "Hea @!^Keegi viskas eile õhtul su tööriistad kadunud asjade kasti.^^Astu linnapea kabinetist läbi, et need kätte saada. ^^  -Linnapea Lewis[#]Kadunud tööriistad",
+      "source": "claude-opus-5-5",
+      "en_hash": "e516d246f51ff778"
+    },
+    "georgeGifts": {
+      "et": "Hea @!^^Suur aitäh porrulaukude eest. Need näevad värsked ja maitsvad välja. George'ile meeldivad need kindlasti.^^Täna üllatan teda 12 väikese kingipakitud aardega (tänu sulle!). Astu läbi, kui tahad juures olla!^^-Evelyn^^P.S. Palun võta see kingitus vastu. Arvan, et see meeldib sulle!%item id (BC)246 %%[#]Evelyni tänukiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "40efd783e0e895f8"
+    },
+    "guildQuest": {
+      "et": "Näen, et oled vanas kaevanduses ringi uurinud. Sul on seikleja vaim, nii palju ma näen.^Kui suudad tappa 10 limukat, oled välja teeninud koha mu Seiklejate gildis. ^Ole ettevaatlik.    -Marlon %item quest 15 true %%[#]Ülesanne: tapa limukaid",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcf8fabe0e3b02fa"
+    },
+    "guntherBones": {
+      "et": "Tere, @!^^Aitäh kõigi luude eest. Mul on siin palju sorteerimist! Mõelda vaid, iga kild kuulus kunagi elavale, hingavale kehale. Põnev.^^Palun võta tänukingiks vastu see eriline meisterdamisretsept!^^-Gunther%item craftingRecipe Bone_Mill %%[#]Guntheri kiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b49c8faefb819f5"
+    },
+    "gusGiantOmelet": {
+      "et": "Tere, @!^^Aitäh munade eest.^Munakollased näevad imelised välja… Arvan, et sellest saab mu kõige parem omlett!^^Palun võta see kingitus vastu.^^-Gus%item id (BC)216 %%[#]Gusi kuulus omlett",
+      "source": "real-spelling-punct",
+      "en_hash": "7da259427e7e1bb5"
+    },
+    "haleyGarden": {
+      "et": "@,^mõtlesin, et oleks lõbus sulle kirjake kirjutada.^ Mul oli eile lehmadega nii lõbus… Hakkan aru saama, miks sa taluniku elu valisid! Loodan sind varsti näha.  ^   -Haley[#]Haley kiri",
+      "source": "owner-feedback",
+      "en_hash": "851d4ea7619a8221"
+    },
+    "harveyBalloon": {
+      "et": "@,^mul on sulle üllatus. Saame raudtee ääres kokku. ^   -Harvey[#]Harvey üllatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "27a3dd6fe9daf256"
+    },
+    "hatter": {
+      "et": "Tere.^^Mina müüb mütse. Okei, togija?^^Tule vana vana vana majja, togija. Too münte.^^-mütsihiir[#]Tsauki, togija",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f41f78c6b4b6685"
+    },
+    "incubator": {
+      "et": "Hea @!^^Aitäh, et ostsid kanala laienduse! Lisaks sellele, et kanalasse mahub nüüd kaks korda rohkem loomi, panin sinna ka inkubaatori. ^Inkubaatori kasutamiseks pane lihtsalt muna sisse. Kui kanalas on veel ruumi, koorub muna mõne päeva pärast!^^Nagu ikka, aitäh, et minu teenuseid kasutad.^-Robin[#]Inkubaatorist",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae3ac06dc12d9596"
+    },
+    "joshMessage": {
+      "et": "@,^saame täna õhtul pärast pimedat kõrtsis kokku. ^   -Alex[#]Alexi kutse",
+      "source": "owner-feedback",
+      "en_hash": "550d92ae77cd331f"
+    },
+    "landslideDone": {
+      "et": "Head JojaMarti kliendid!^Meie töötajad on eemaldanud maalihke, mille põhjustasid meie puurimistööd mägijärve lähedal. Tuletan meelde, et meie puurimistööd on täiesti seaduslikud (vastavalt algatusele L61091, JojaCo muudatus). Kohaliku looduse vastutustundlik hoidmine on meie kõige tähtsam eesmärk! ^^Vabandame ebamugavuste pärast, mida see õnnetus võis põhjustada.^Nagu alati, hindame teie jätkuvat toetust ja ostlemist!^^-Morris,^Joja klientide rahulolu esindaja[#]Joja eemaldas maalihke",
+      "source": "claude-opus-5-5",
+      "en_hash": "25685ef29ed6b86c"
+    },
+    "lewisStatue": {
+      "et": "@,^^Edaspidi oleksin väga tänulik, kui sa ei paneks mu ISIKLIKKE asju linna kõigile näha!^^Ma olen väga pahane!^^Võta see raha ja ära räägi mu „projektist“ kunagi kellelegi.%item money 750 751 %%[#]Lewise vihane kiri",
+      "source": "real-spelling-punct",
+      "en_hash": "034f263183bc28fc"
+    },
+    "linusTrashCleanup": {
+      "et": "Tere, @!^^Aitäh, et aitasid mul orgu koristada.^Vesi näeb palju puhtam välja. Arvan, et kõik on selle eest tänulikud. Mina igatahes olen.^Tänutäheks tahtsin sulle õpetada, kuidas ise kiudu kasvatada. Loodan, et see on kasulik.^^-Linus%item craftingRecipe Fiber_Seeds %%[#]Linuse tänu",
+      "source": "claude-opus-5-5",
+      "en_hash": "3df33d425ea75a9b"
+    },
+    "marnieAutoGrabber": {
+      "et": "@,^mul on müügil uus asi… Selle nimi on „automaatkorjaja“.^^See masin lüpsab su lehmi ja kitsi, pügab su lambaid, korjab mune ja kitkub su villaseid küülikuid… täiesti ise!^^See on „luksuskaup“, nii et küsin selle eest 25 000g.^^    -Marnie[#]Automaatse haaratsi teade",
+      "source": "real-spelling-punct",
+      "en_hash": "b563d3542d12c149"
+    },
+    "mom1": {
+      "et": "Kallis @!^  Kuidas sul läheb, kullake? Ma olen sind nii väga igatsenud sellest ajast, kui sa ära läksid. Loodan, et talupidaja elu on just selline, nagu lootsid. ^   Armastusega, ema.   ^   P.S. Saatsin sulle su lemmikküpsiseid < %item id (O)223 1 %%[#]Emalt",
+      "source": "grok-review-auto",
+      "en_hash": "db8598dd94f8c404"
+    },
+    "mom2": {
+      "et": "Kallis @!^  Ma pole sinust nii ammu midagi kuulnud, kullake. Kodus on kõik endine. Igatsen sind väga. ^  Armastusega, ema ^ P.S. Leidsin ümbriku rahaga, mille Vanaisa sulle jättis. %item money 500 501 %%[#]Emalt #2",
+      "source": "claude-opus-5-5",
+      "en_hash": "be5d1090b58c4f45"
+    },
+    "mom3": {
+      "et": "Kallis @!^  Nägin kohalikus lehes artiklit sinust! Paistab, et maaelu sobib sulle hästi! Olen sinu üle nii uhke. Hoia end, kullake. Armastusega, ema[#]Emalt #3",
+      "source": "claude-opus-5-5",
+      "en_hash": "605591dee96d4e22"
+    },
+    "mom4": {
+      "et": "Kallis @!^ Kuidas läheb? Sa teenid selles talus kindlasti tohutult raha. Ära unusta oma vana armsat ema, kui oled miljonär! ^  Armastusega, ema   ^   P.S. Head isu koogiga!%item id (O)221 1 %%[#]Emalt #4",
+      "source": "claude-opus-5-5",
+      "en_hash": "852c53923a983eb3"
+    },
+    "newsstory": {
+      "et": "Tervitus, @.^Meil on hea meel teatada, et sinu talu tuleb Stardew Valley Tribune'i järgmise nädala rubriiki „Tõusvad tähed“! Palju õnne. Sinu kiire areng avaldab meile muljet. ^   -SVT[#]Uudislugu",
+      "source": "real-spelling-punct",
+      "en_hash": "02c862b14ff6c38c"
+    },
+    "pamNewChannel": {
+      "et": "Kuule, noor,^^aitäh „mahla“ eest. Sellel oli kindlasti …väga eriline… maitse.^^Muuseas, kas oled kunagi vaadanud kanalit 736? Seal on aastaaegade kalapüügisaade, mis võiks sulle huvi pakkuda.^^Hoia end,^-Pam[#]Pami nõuanne",
+      "source": "real-spelling-punct",
+      "en_hash": "eeffaf8bc7740fed"
+    },
+    "passedOut1_Billed_Female": {
+      "et": "Hea proua @!^Eile õhtul leidis üks Joja töötaja su teadvusetuna. Saatsime arstid, et sind turvaliselt koju tuua.^Meil on hea meel, et sinuga on kõik korras!^^(Selle teenuse eest on sulle esitatud arve: {0}g)^^-Morris^Joja klientide rahulolu esindaja[#]Joja arve",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7323206e7799e23"
+    },
+    "passedOut1_Billed_Male": {
+      "et": "Hea härra @!^Eile õhtul leidis üks Joja töötaja su teadvusetuna. Saatsime arstid, et sind turvaliselt koju tuua.^Meil on hea meel, et sinuga on kõik korras!^^(Selle teenuse eest on sulle esitatud arve: {0}g)^^-Morris^Joja klientide rahulolu esindaja[#]Joja arve",
+      "source": "claude-opus-5-5",
+      "en_hash": "14d2c0b476e4b964"
+    },
+    "passedOut1_NotBilled_Female": {
+      "et": "Hea proua @!^Eile õhtul leidis üks Joja töötaja su teadvusetuna. Saatsime arstid, et sind turvaliselt koju tuua.^Meil on hea meel, et sinuga on kõik korras!^^Kuna sul pole raha, olime seaduse järgi kohustatud seda teenust tasuta pakkuma.^^-Morris^Joja klientide rahulolu esindaja[#]Seadusega nõutud teade",
+      "source": "claude-opus-5-5",
+      "en_hash": "caeb786d6b16fa99"
+    },
+    "passedOut1_NotBilled_Male": {
+      "et": "Hea härra @!^Eile õhtul leidis üks Joja töötaja su teadvusetuna. Saatsime arstid, et sind turvaliselt koju tuua.^Meil on hea meel, et sinuga on kõik korras!^^Kuna sul pole raha, olime seaduse järgi kohustatud seda teenust tasuta pakkuma.^^-Morris^Joja klientide rahulolu esindaja[#]Seadusega nõutud teade",
+      "source": "claude-opus-5-5",
+      "en_hash": "44c455f2a4b5a488"
+    },
+    "passedOut2": {
+      "et": "@, ^Sul vedas, et ma sind eile öösel leidsin! Sa olid teadvusetu ja keegi soris su taskutes. Mul pole aimugi, kui palju raha ta võttis… ta jooksis minema kohe, kui ma lähemale tulin. Ole ettevaatlikum!^^-Linus[#]Kiri Linuselt",
+      "source": "real-spelling-punct",
+      "en_hash": "df8c51090c6db95a"
+    },
+    "passedOut3_Billed": {
+      "et": "@,^keegi tõi sind eile öösel kliinikusse. Sa olid väsimusest kokku kukkunud!^Pead enda eest paremini hoolitsema ja mõistlikul ajal magama minema.^Esitasin sulle ravikulude eest arve: {0}g.^^-Doktor Harvey[#]Doktor Harvey vastuvõtult",
+      "source": "owner-feedback",
+      "en_hash": "293f372c4cb1d451"
+    },
+    "passedOut3_NotBilled": {
+      "et": "@,^keegi tõi sind eile öösel kliinikusse. Sa olid väsimusest kokku kukkunud!^Pead enda eest paremini hoolitsema ja mõistlikul ajal magama minema.^Kuna sul pole raha, ravisin sind tasuta.^^-Doktor Harvey[#]Harvey tasuta ravi",
+      "source": "owner-feedback",
+      "en_hash": "c046f71e3cc91f1e"
+    },
+    "passedOut4": {
+      "et": "@, ^^Leidsin su kell 3 öösel oma ringkäigul, nägu mudas.^^Proovi järgmine kord natuke varem koju jõuda!^^     -Marlon[#]Kiri Marlonilt",
+      "source": "claude-opus-5-5",
+      "en_hash": "f24961ef7cc83dbf"
+    },
+    "passedOutIsland": {
+      "et": "@,^^Sa ei tulnudki paadi juurde, nii et läksin sind otsima.^^Leidsin su mullast pikali ja paar papagoid tõmbasid su taskutest kulda välja!^^Pidin sind kogu tee paadini vedama. Mu jalad on nagu kaks mageveekrevetti…^-Willy",
+      "source": "real-spelling-punct",
+      "en_hash": "79d10e3a50db4ecd"
+    },
+    "passedOutIsland_Leo": {
+      "et": "Tere, @!^^Eile öösel leidsin su pimedas magamas.^See polnud väga ohutu koht, nii et linnusõbrad lennutasid su voodisse.^Palun ole nüüdsest ettevaatlik.^^-Leo^^P.S. Willy aitas mul seda kirjutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa8aff07c3a2ba41"
+    },
+    "pennySpa": {
+      "et": "Saame spaas kokku, kui on pime. ^   -Penny[#]Penny kiri",
+      "source": "owner-feedback",
+      "en_hash": "9df22af110a54d5d"
+    },
+    "pierreBackpack": {
+      "et": "REKLAAM:^„Leian kogu aeg lahedaid asju, aga mu seljakott on täis!“^^Kas see kõlab tuttavalt? Pierre aitab sind!^^Astu TÄNA läbi Pierre'i poest ja vaata meie soodsat 24 kohaga seljakotti!^ Varsti näeme![#]Seljakotid Pierre'i poest",
+      "source": "real-spelling-punct",
+      "en_hash": "5087aea9828e4572"
+    },
+    "pierreHours": {
+      "et": "REKLAAM:^^Pierre'i pood on nüüd avatud 7 päeva nädalas![#]Pierre'i pikemad lahtiolekuajad",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac37003823b81c8b"
+    },
+    "quest10": {
+      "et": "@,^kuulsin, et oled linnas inimesi aidanud! Kõik tunduvad väga tänulikud. Annan sulle selle kuu auhinna „Parim naaber“ (koos väikese rahalise auhinnaga). Jätka samas vaimus! ^   -Linnapea%item money 500 501 %%[#]Parim naaber",
+      "source": "real-spelling-punct",
+      "en_hash": "37e44252492c8cd0"
+    },
+    "quest35": {
+      "et": "Hea @!^Sa oled pärast siia kolimist linnas nii palju aidanud… kõik räägivad mulle, kui toredaid asju sa nende heaks teinud oled! Palun võta vastu see tänuauhind. ^   -Linnapea%item money 2500 2501 %%[#]Lewise tänu",
+      "source": "real-spelling-punct",
+      "en_hash": "4242c43291e9f49d"
+    },
+    "quest100": {
+      "et": "@,^mul on hea meel teatada, et sind on valitud „Aasta naabriks“! Sellega kaasneb 10 000g auhind! Palju õnne! Kõik linnas tahavad sind tänada kõige eest, mida oled teinud. ^   -Linnapea%item money 10000 10001 %%[#]Aasta naaber",
+      "source": "real-spelling-punct",
+      "en_hash": "7a68a53e0297ac46"
+    },
+    "robinKitchenLetter": {
+      "et": "Hea talunik @!^^Tahan vabandada, et tegin esimesel kohtumisel nalja su Vanaisa vana maja üle. See on tegelikult tore väike maja!^^Aga kunagi võib sul vaja minna rohkem ruumi. Siin saan mina aidata. Kui tood mulle materjale ja maksad tasu, saan su maja suuremaks teha.^(Jätkub järgmisel lehel)^^Esimese laiendusega tuleb köök. Köögis saad teha kõiki retsepte, mida oled õppinud!^^Igatahes loodan, et hakkad end Stardew Valleys koduselt tundma!^^    Sinu kohalik puusepp^        Robin[#]Robini teenused",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d23ad3f8271a007"
+    },
+    "robinResource": {
+      "et": "Hei @,^^palju õnne, et said mu väikese väljakutsega hakkama. See avaldab mulle muljet!^^Lisaboonusena panin kaasa uut tüüpi kirstu joonise. Head kasutamist!^^-Robin^^^^P.S. Nüüd, kui sul on nii palju materjale, miks mitte tulla ehitustööd tellima?%item craftingRecipe Stone_Chest %%[#]Robini materjalijaht",
+      "source": "grok-review-auto",
+      "en_hash": "73356c572380d07e"
+    },
+    "robinWell": {
+      "et": "Robin siin!^Ma tean, et su talus on palju kive laiali.^Kui sul on neid üle, võiksid lasta mul endale kaevu ehitada.^Kaevu saab panna ükskõik kuhu oma talus ja seal on mugav kastekannu täita.^^Kui oled valmis, astu minu poest läbi 75 kivi ja 1000g-ga.^-Robin[#]Ehita kaev",
+      "source": "claude-opus-5-5",
+      "en_hash": "e53384b002183174"
+    },
+    "samMessage": {
+      "et": "@,^saame täna õhtul pärast pimedat minu maja ees kokku. ^   -Sam[#]Sami kiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "54b15684953ff77d"
+    },
+    "skullCave": {
+      "et": "Näen, et oled Koljukoopa sisenenud. Hästi tehtud.^Mul on sulle parem väljakutse, noor. Jõua vähemalt 25 korrust sügavale. Kui suudad, saadan sulle mäetäie $.^  Sinu sõber, härra Qi %item quest 20 %%[#]Qi väljakutse",
+      "source": "owner-feedback",
+      "en_hash": "32952eee81f09d46"
+    },
+    "spring_1_2": {
+      "et": "Teade:^^Robini poes ja Clinti poes on materjalide hind tõusnud.[#]Teade materjalide hinnast",
+      "source": "claude-opus-5-5",
+      "en_hash": "27ddcfa1180d61de"
+    },
+    "spring_2_1": {
+      "et": "Tere,^tulin just kalaretkelt tagasi. Tule kunagi randa.^Mul on sulle midagi.^-Willy %item quest 13 true %%[#]Willy kutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "3abb24490b0d8f70"
+    },
+    "spring_6_2": {
+      "et": "@!^Mul on kohutav isu värske aprikoosi järele. Ma pole poest ühtegi leidnud, nii et küsin sinult. Maksan sulle selle eest hästi!^   -Emily%item quest 115 %%[#]Emily palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f9861fc892c7804"
+    },
+    "spring_11_1": {
+      "et": "KADUNUD:^Kaotasin oma lemmikkirve! Kui leiad selle, too palun kohe tagasi. Ilma selleta on mul raske. Leidjale 250g.^   -Robin%item quest 100 %%[#]Robin kaotas kirve",
+      "source": "claude-opus-5-5",
+      "en_hash": "c39c04d361fb789c"
+    },
+    "spring_12": {
+      "et": "Hea @!^Homme peame linnaväljakul Munapüha. ^^Kui tahad tulla, saabu kella 9 ja 14 vahel.^Iga-aastast munajahti ei taha sa ju maha magada!^  -Linnapea Lewis[#]Munapüha teade",
+      "source": "claude-opus-5-5",
+      "en_hash": "2687c1d0745b2515"
+    },
+    "spring_15_1": {
+      "et": "Tere, kullake…^^Ma tean, et alles alustad aednikuna, nii et tahtsin sulle ühe väikese nõuande anda.^^Enamik taimi kasvab ainult ühel aastaajal. Kui saabub suvi, surevad kõik su kevadised taimed. Nii et plaani ette!^^-Vanaema Evelyn[#]Evelyni nõuanne",
+      "source": "real-spelling-punct",
+      "en_hash": "de995acb1d2f1001"
+    },
+    "spring_15_2": {
+      "et": "Hea @!^Tahaksin oma meest kingitusega üllatada. Talle meeldib väga porrulauk. Kas saaksid mulle ühe tuua?^   -Vanaema Evelyn%item quest 116 %%[#]Evelyni üllatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d3291b95df04bf5"
+    },
+    "spring_19_1": {
+      "et": "Talunik @!^Mul on sulle palve. Mul on ühe retsepti jaoks vaja värsket lillkapsast. Kas saaksid mulle ühe tuua?^   -Jodi%item quest 101 %%[#]Jodi palub lillkapsast",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8316b584ad31f47"
+    },
+    "spring_21_2": {
+      "et": "TEADE^Pierre siin… Ma tahan väga-väga taldrikutäit sašimit. Maksan hästi sellele, kes mulle seda toob.^   -Pierre%item quest 117 %%[#]Pierre'i isu",
+      "source": "owner-feedback",
+      "en_hash": "7f524f061a3e0055"
+    },
+    "spring_23": {
+      "et": "Hea @!^Homme tuleme kõik kokku Lilletantsuks.^^Kui leiad endale partneri, võid isegi ise tantsust osa võtta!^Tantsime väikesel lagendikul metsa taga linnast läänes. Kui oled huvitatud, saabu kella 9 ja 14 vahel.^  -Linnapea Lewis[#]Lilletantsu teade",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd51f3d3c1ac0e0e"
+    },
+    "stardewHeroMine": {
+      "et": "Salajane sõnum: Kui jõuad veel kord kaevanduse põhja, ootab sind saladus. Ole ettevaatlik, kaevandus on muutunud ohtlikumaks.[#]Salajane sõnum",
+      "source": "claude-opus-5-5",
+      "en_hash": "a03e97af5d7070ca"
+    },
+    "summer_3_1": {
+      "et": "@!^Nii piinlik… Kaotasin oma õnnetoovad lillad šortsid. Räägin sulle, sest arvan, et võin sind usaldada.^Kui leiad need, too need mulle VAIKSELT tagasi. Maksan hästi.^Aitäh.^   -Linnapea Lewis%item quest 102 %%[#]Lewis palub teenet",
+      "source": "owner-feedback",
+      "en_hash": "b4117a642a5e50b6"
+    },
+    "summer_6_2": {
+      "et": "Otsin kalameest^Mul on vaja head kerakala. Teen katset kerakala mürgiga.^Tasu: 1000g^ -Demetrius%item quest 118 %%[#]Demetriuse mürgiuuring",
+      "source": "claude-opus-5-5",
+      "en_hash": "16ca70ceb3774f63"
+    },
+    "summer_10": {
+      "et": "Hea @!^Homme kogume kõik randa iga-aastasele Pelikanilinna rannapeole.^^Peo tipphetk on ühine supipott, kuhu igaüks midagi lisab. Too kindlasti midagi head!^Peole tuleb kuberner ise, nii et käitu kindlasti viisakalt.^Tule randa kella 9 ja 14 vahel.^   -Linnapea Lewis[#]Rannapeo teade",
+      "source": "owner-feedback",
+      "en_hash": "f0c4d4e57c2719f5"
+    },
+    "summer_14_1": {
+      "et": "Kuule, noor,^mu kurk on kuiv nagu kõrbeluu. Mul on kange isu heleda õlle järele. Kas sul on? Tavaline õlu ei sobi. Mul on vaja heledat õlut.^   -Pam%item quest 103 %%[#]Pami palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "f388c7ea8c322174"
+    },
+    "summer_15_2": {
+      "et": "Hea talunik @!^Tahaksin oma naisele meie pulma-aastapäevaks tähtvilja kinkida. Kas kasvatad neid oma talus? Kui tooksid mulle ühe, oleksin väga tänulik.^   -Kent%item quest 119 %%[#]Kent vajab kingitust",
+      "source": "claude-opus-5-5",
+      "en_hash": "744ae0d92ab8bd8a"
+    },
+    "summer_20_1": {
+      "et": "@!^Kogun andmeid mulla aluselisuse ja taimede suhkrusisalduse seose kohta. Lühidalt: mul on vaja värsket melonit sinu talust. Kui tooksid mulle ühe, oleksin väga tänulik.^   -Demetrius%item quest 104 %%[#]Demetrius palub proovi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d48d4bbd4dfad4cf"
+    },
+    "summer_21_2": {
+      "et": "@,^mul on vaja trühvliõli. Ära küsi, miks.^ -Linnapea Lewis%item quest 120 %%[#]Lewise palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e46fd99de98aec8"
+    },
+    "summer_25_1": {
+      "et": "Talunik @!^Mu põlv teeb jälle tempe ja tead, mis aitab? ^Selle neetud asja hõõrumine tšillipipraga.^ Häda on selles, et mu varud on otsas. Kui sul on üks üle, oleksin väga tänulik.^   -George %item quest 105 %%[#]George vajab pipart",
+      "source": "owner-feedback",
+      "en_hash": "050ffbb4683732ea"
+    },
+    "summer_28": {
+      "et": "Hea @!^Täna õhtul umbes kell 22 toimub haruldane ja ilus sündmus.^^Kuuvalguse meduusid ujuvad oma pikal teekonnal talveks lõunasse Pelikanilinnast mööda.^^Me kõik kogume randa seda vaatama. Seda ei taha sa maha magada!^Näeme õhtul,^ -Demetrius[#]Kuuvalguse meduuside tants",
+      "source": "owner-feedback",
+      "en_hash": "5f27ff62e331ef00"
+    },
+    "willyBackRoomInvitation": {
+      "et": "@,^^Tegin poe tagaruumi lahti.^Tule läbi, kui sul aega on.^Tahan sulle midagi näidata.^^-Willy[#]Willy kutse tagaruumi",
+      "source": "claude-opus-5-5",
+      "en_hash": "88ff7bb615a13060"
+    },
+    "willyBugWadCutscene": {
+      "et": "^^   -Willy%item craftingRecipe Quality_Bobber %%[#]Willy tänu",
+      "source": "claude-opus-5-5",
+      "en_hash": "89d6c80456686ad0"
+    },
+    "willyHours": {
+      "et": "Hea uudis!^^Tänu sulle on vana paat jälle merekõlblik!^^Astu tagaruumist läbi, kui tahad sõitma minna.^^Mu pood on nüüd iga päev avatud kell 8, nii et saad vara alustada.^^-Willy[#]Willy paat",
+      "source": "claude-opus-5-5",
+      "en_hash": "133c1b22a1d20b9d"
+    },
+    "winter_2_1": {
+      "et": "Kuule, mul on sulle väike väljakutse:^    Püüa mulle kalmaar.^Neid saab püüda ookeanist öösel. Aga nad tulevad välja ainult talvel.^   -Willy%item quest 109 %%[#]Willy väljakutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a56e353480bdae9"
+    },
+    "winter_5_2": {
+      "et": "@,^teen loitsitud võlukeppi, millel on tohutu jõud.^Aga mul on puudu üks asi: iriidiumikang.^Olen valmis maksma selle eest 5 korda turuhinna. Too see nii kiiresti kui saad.^ -M. Rasmodius, võlur %item quest 123 %%[#]Võlur vajab haruldast asja",
+      "source": "owner-feedback",
+      "en_hash": "12e192942dc813e9"
+    },
+    "winter_6_1": {
+      "et": "Mul on üks ebatavaline palve. Kas saad seda saladuses hoida?^ Tahan, et viiksid Emilyle ühe ametüsti. See on tema lemmikkivi. Ütle talle, et see on minult.^   -Clint %item quest 110 %%[#]Clinti ebatavaline palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "0096703b2bf36025"
+    },
+    "winter_7": {
+      "et": "Hea @!^Homme kogume kõik Marnie maja ette Jääpeole.^^See on talve pidu… seal on lumememmed, jääskulptuurid ja jääaugu kalapüügi võistlus!^Kui tahad osa võtta, saabu kella 9 ja 14 vahel.^  -Linnapea Lewis[#]Jääpeo teade",
+      "source": "real-spelling-punct",
+      "en_hash": "4ac1555de096f7d4"
+    },
+    "winter_12_1": {
+      "et": "@!^Uurin varjudega ennustamise unustatud kunsti. Mul on vaja asja nimega „tühjuse essents“. Too see mulle ja sind tasustatakse.^ -M. Rasmodius, võlur %item quest 111 %%[#]Võluri palve",
+      "source": "real-spelling-punct",
+      "en_hash": "896911a69d5d514b"
+    },
+    "winter_13_2": {
+      "et": "Mul on sulle uus väljakutse: püüa mulle pikk-lõuhaug.^Neid pole kerge kätte saada, aga ma tean, et sa suudad.^  -Willy%item quest 124 %%[#]Willy väljakutse #2",
+      "source": "claude-opus-5-5",
+      "en_hash": "5fde84edea542a2f"
+    },
+    "winter_14": {
+      "et": "Alates homsest jääb Pelikanilinna iga-aastaseks ööturuks randuma rändkaupmeeste laevastik.^^Turg algab kell 17 ja on sadamas järgmised kolm päeva.^^Peost osa võtmiseks tule pärast kella 17 randa. Kohv on tasuta![#]Ööturu teade",
+      "source": "owner-feedback",
+      "en_hash": "02da54cee4033971"
+    },
+    "winter_17_1": {
+      "et": "@,^vabandust, et jälle tülitan, aga mul on vaja veel üht teenet.^Sain uue haamri ja tahan seda eri metallidega proovida.^Kas saaksid sulatada rauakangi ja selle mulle tuua? ^Aitäh.^ -Clint %item quest 112 %%[#]Clinti palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdb4e2ba7dd15c56"
+    },
+    "winter_18": {
+      "et": "Hea @!^Tahan sulle rääkida ühest peatsest sündmusest: Talvetähe peost. See on aeg, mil kogukond tuleb kokku ja meenutab kogu head õnne, mis meil sel aastal on olnud.^Üks armastatud traditsioon on „salajane kingivahetus“, kus igale linlasele loositakse keegi teine. Peo päeval toovad kõik oma salasõbrale kingi ja üllatavad teda millegi erilisega!^Sel aastal on sinu salasõber:^    %secretsanta ^Ära kellelegi räägi! Pidu toimub 25. kuupäeval kell 9-14 linnaväljakul. Näeme siis! ^   -Linnapea Lewis[#]Salajane kinkija",
+      "source": "real-spelling-punct",
+      "en_hash": "bc021e82f18ace9f"
+    },
+    "winter_19_2": {
+      "et": "Hea @!^Ma ei tea enam, mida teha. Tahan väga teha kõrtsis Koko-no-no jooki, aga mul pole kuidagi võimalik kookospähklit saada!^Kas saad mind aidata?^  -Gus%item quest 125 %%[#]Gus vajab kookospähklit",
+      "source": "owner-feedback",
+      "en_hash": "3d81ad1711830f74"
+    },
+    "winter_21_1": {
+      "et": "@!^Kuidas läheb? Loodan, et talv pole sulle liiga raske olnud.^Igatahes kirjutan, et paluda sinult natuke kõvapuitu. Mul on vaja umbes kümme tükki, kui sul on.^Kui ei ole, pole hullu. Hoia end!^  -Robin%item quest 113 %%[#]Robini palve",
+      "source": "claude-opus-5-5",
+      "en_hash": "76f71fe4f49cf90a"
+    },
+    "winter_24": {
+      "et": "Hea @!^Homme on Talvetähe pidu.^Kas said kingi oma „salasõbrale“… %secretsanta?^Pidu algab kell 9 linnaväljakul. Näeme siis! ^   -Linnapea Lewis[#]Talvetähe peo meeldetuletus",
+      "source": "real-spelling-punct",
+      "en_hash": "2d0105ae13d39d77"
+    },
+    "winter_26_1": {
+      "et": "Hea @!^Tahan teha kalahautist, aga mul on vaja valget tuuni! Ma tean, et nende aeg on peaaegu läbi… vabandust, et nii viimasel hetkel ütlen. Kas saaksid mulle ühe püüda?^   -Gus%item quest 114 %%[#]Gus vajab üht kala",
+      "source": "real-spelling-punct",
+      "en_hash": "7a0f4399ed1e4059"
+    },
+    "wizardJunimoNote": {
+      "et": "Mu allikad ütlevad, et oled vanas kogukonnakeskuses ringi nuhkinud.^Miks sa mulle külla ei tule?^Mu kambrid on metsajärvest läänes, kivitornis. Mul võib olla teavet sinu… „rotiprobleemi“ kohta.^   -M. Rasmodius, võlur %item quest 1 true %%[#]Võluri kutse",
+      "source": "real-spelling-punct",
+      "en_hash": "6abc9ba1c1895676"
+    }
+  },
+  "untranslated": {}
+}

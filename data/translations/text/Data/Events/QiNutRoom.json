@@ -1,0 +1,51 @@
+{
+  "asset": "Data/Events/QiNutRoom",
+  "rows": {
+    "10040609#q0": {
+      "et": "Vaata aga vaata… Kes see siis minu salajasse pähklitoast üles leidis.",
+      "source": "real-spelling-punct",
+      "en_hash": "612871de07baaa8c"
+    },
+    "10040609#q1": {
+      "et": "See avaldab mulle tõesti muljet.#$b#Kuigi saare täielikuks avamiseks oli vaja vaid väikest osa pähklitest, otsustasid sa endast veel rohkem anda.#$b#Sa tahtsid sellest salauksest nii väga sisse saada, et tegid selleks kõik ja rohkemgi.#$b#See tahe teebki sind eriliseks, noor sõber. Sinus on väga eriline energia.",
+      "source": "grok-review-auto",
+      "en_hash": "09666b680f00f901"
+    },
+    "10040609#q2": {
+      "et": "Seda öeldes…#$b#Sa ju ei arvanud, et väljakutse siin lõpeb?#$b#Ei… Hah. Hah. Hah… Tegelikult on väljakutse alles alanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "4cb95db8604b0c84"
+    },
+    "10040609#q3": {
+      "et": "Vasakul leiad tahvli mõne väga huvitava võimalusega.#$b#Need väljakutsed, mis ma just sinu jaoks välja mõtlesin, panevad sind proovile päris viimase piirini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6397eb5bff9755bf"
+    },
+    "10040609#q4": {
+      "et": "Aga kui suudad mu väljakutsed edukalt läbida, teenid erilist raha… Ma kutsun neid 'Qi kalliskivideks'.",
+      "source": "real-spelling-punct",
+      "en_hash": "c25e7de4f4eb0acd"
+    },
+    "10040609#q5": {
+      "et": "Ainult ära pane neid suhu, noor sõber… Need on väga radioaktiivsed. Heh. heh. heh…",
+      "source": "real-spelling-punct",
+      "en_hash": "991134a62f8e31d0"
+    },
+    "10040609#q6": {
+      "et": "Paremal oleva masinaga saad need Qi kalliskivid vahetada haruldaste ja võimsate auhindade vastu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "286952c64b99875c"
+    },
+    "10040609#q7": {
+      "et": "Kõlab huvitavalt, eks?#$b#Jah… Mul on tunne, et sinusugusele meeldib see väga…",
+      "source": "real-spelling-punct",
+      "en_hash": "b2c15f507f94fc59"
+    },
+    "10040609#q8": {
+      "et": "Ja nüüd, vabandust… Mul on tähtsaid asju ajada.",
+      "source": "real-spelling-punct",
+      "en_hash": "1555fb637a38b968"
+    }
+  },
+  "untranslated": {}
+}

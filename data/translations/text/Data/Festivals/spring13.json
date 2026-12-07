@@ -1,0 +1,466 @@
+{
+  "asset": "Data/Festivals/spring13",
+  "rows": {
+    "???": {
+      "et": "Ah, kanalisatsioon voolab täna kiiresti. Siin läheb mõnusalt niiskeks… täpselt nii, nagu mulle meeldib.",
+      "source": "real-spelling-punct",
+      "en_hash": "55d0f5dae8095c72"
+    },
+    "AbbyWin#q0": {
+      "et": "Siin on su auhind, Abigail. Head kasutamist!",
+      "source": "claude-opus-5-5",
+      "en_hash": "491188853add92fd"
+    },
+    "AbbyWin#q1": {
+      "et": "Noh, see oligi tänavune Munapüha. Aitäh kõigile, et tulite!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8e1e279363eba7a"
+    },
+    "Abigail": {
+      "et": "Munade otsimine on nagu aardejaht.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a5b46da9e5b651f"
+    },
+    "Abigail_spouse": {
+      "et": "Kao minema, me oleme vastased, kuni munajaht läbi saab!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "905ed68f469f3077"
+    },
+    "Abigail_y2": {
+      "et": "$y 'Kas sinu meelest olen ma munajahi jaoks liiga vana?_Jah_Hmmh... sa räägid nagu mu ema!$a_Ei_Jah, mina ka nii arvan. Kui mul on ikka lõbus, miks peaks lõpetama?'",
+      "source": "claude-opus-5-5",
+      "en_hash": "af3e1f8e4c86c609"
+    },
+    "Alex": {
+      "et": "Püüan iga päev vähemalt kolm muna ära süüa.#$e#Mul on seda valku jalgade jaoks vaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6aed8ff3b694aa9"
+    },
+    "Alex_spouse": {
+      "et": "Ohh… Ma sõin vist tosin kõvaks keedetud muna liiga palju…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b151610c53c31fe8"
+    },
+    "Alex_y2": {
+      "et": "Huvitav, mis mu käte ja jalgadega juhtuks, kui ma sööksin kolmkümmend muna päevas?",
+      "source": "claude-opus-5-5",
+      "en_hash": "24056ab4ec5627ef"
+    },
+    "Caroline": {
+      "et": "Abbyle on munajaht alati meeldinud, juba päris pisikesest peale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b28237020fe4935"
+    },
+    "Caroline_y2": {
+      "et": "Võib-olla on see natuke igav, aga need peod on hea võimalus naabritega suhelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a931d61962dc0f48"
+    },
+    "Clint": {
+      "et": "Kas süüa on veel?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d482793d5e800f0"
+    },
+    "Clint_y2": {
+      "et": "Oh ei… *neelatus*… Sel aastal on peamiselt salat…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "085cf1f7d69a617f"
+    },
+    "Demetrius": {
+      "et": "Muna… milline imelik asi, mida süüa.",
+      "source": "real-spelling-punct",
+      "en_hash": "b395f9f13d1d0306"
+    },
+    "Demetrius_y2": {
+      "et": "Hei, @, kas maitsesid mu karpkalamarja pirukat?#$b#…Mis on? See on ju \"muna\" pidu, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "a0f62a45c251b0ab"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "dd444a8ad7bdc4dd"
+    },
+    "Elliott": {
+      "et": "Kui töö vahel puhkad, oled pikas plaanis tublim.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e1f7c0f80c798ef"
+    },
+    "Elliott_spouse": {
+      "et": "Mulle meeldib näha sind nii rahulikuna, kallis.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ce34c65a275129a"
+    },
+    "Elliott_y2": {
+      "et": "Ole ettevaatlik, et sa kogemata ronga muna ei võtaks. Nad peavad sinu peale viha kogu ülejäänud elu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce370faa169ce6d9"
+    },
+    "Emily": {
+      "et": "Ma olen koidust saati üleval olnud ja mune värvinud… see on alati mu lemmikosa sellest aastaajast.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "dfce3d051dc3b23c"
+    },
+    "Emily_y2": {
+      "et": "Sel aastal õmblesin mõnele munale väikesed püksid ja mütsid. Need näevad nii armsad välja!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b25a9867fe5f014f"
+    },
+    "Evelyn": {
+      "et": "See pidu on olnud traditsioon nii kaua, kui ma mäletan.#$b#Traditsioon seob meid nii mineviku kui ka tulevikuga… see on rahustav.",
+      "source": "real-spelling-punct",
+      "en_hash": "367396432a9cd6f6"
+    },
+    "Evelyn_y2": {
+      "et": "$y 'Kas sul on talus kanu?_Jah_Oh, tore! Ma olen kindel, et nad munevad kõige maitsvamaid mune...$h_Ei_Kevad oleks suurepärane aeg kanade pidamisega alustada, kas pole?'",
+      "source": "claude-opus-5-5",
+      "en_hash": "40761f2187ac92d9"
+    },
+    "Event.cs.1862": {
+      "et": "Oma korjatud munad kokku pannes… Jas ja Vincent!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "f1ae6ae79a333ea9"
+    },
+    "George": {
+      "et": "Mille üle kõik nii rõõmsad on? Hmmh…#$b#Munad… miks just munad?",
+      "source": "real-spelling-punct",
+      "en_hash": "42cfe6ba52d883b3"
+    },
+    "George_y2": {
+      "et": "Evelyn tegi hommikusöögiks mune porruga, nii et mul on hea tuju.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a075f5b9639e2832"
+    },
+    "Gus": {
+      "et": "Loodan, et kõigile toit maitseb… Ma olen päevi kokanud, et kõik valmis saaks.#$b#Praemunad, keedetud munad, vees hautatud munad, täidetud munad, munapuder, šokolaadimunad… kõike on!$h",
+      "source": "owner-feedback",
+      "en_hash": "eda8cf557e073bb6"
+    },
+    "Gus_y2": {
+      "et": "Sss… ära räägi kellelegi, aga sel aastal proovisin midagi teistsugust… Pardimunad vanillikreemis!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "23327210a1b705ab"
+    },
+    "Haley": {
+      "et": "See pidu on okei… aga tegelikult ootan ma Lilletantsu.",
+      "source": "real-spelling-punct",
+      "en_hash": "3b7da6ed7141f1b2"
+    },
+    "Haley_spouse": {
+      "et": "Tahtsin natuke mune süüa, aga siis meenus, et ma pean kevadist dieeti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4296ed74459e48ac"
+    },
+    "Haley_y2": {
+      "et": "Oh! Ma pean ennast veel jänese juures pildistada laskma. Kas mu juuksed on korras?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6294ce6172a480a1"
+    },
+    "Harvey": {
+      "et": "Munadel on tasakaalustatud toitumises kindlasti oma koht.#$e#Oih… Ma peaksin praegu oma arstimütsi peast võtma.$11",
+      "source": "real-spelling-punct",
+      "en_hash": "b923213df66760d5"
+    },
+    "Harvey_spouse": {
+      "et": "Kuidas kõigil läheb? Ma puhkan siin natuke aega. Ootan juba, et näeksin sind munajahil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cf5de50bebbcbef"
+    },
+    "Harvey_y2": {
+      "et": "Munad on head, aga ma ei soovitaks süüa kolmkümmend päevas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "59e2da8e8769fb52"
+    },
+    "Jas": {
+      "et": "Loodan, et leian mõne muna enne, kui Vincent kõik ära võtab…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "063bff7d93a7e75a"
+    },
+    "Jas_y2": {
+      "et": "Ma annan endast parima, et sel aastal võita!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc0e03f81cd1b515"
+    },
+    "Jodi": {
+      "et": "Vincent armastab seda pidu… on rõõm näha teda nii õnnelikuna.",
+      "source": "real-spelling-punct",
+      "en_hash": "78b87885653eda0e"
+    },
+    "Jodi_y2": {
+      "et": "Kent paistab sellistel suurtel kogunemistel alati natuke närviline olevat…",
+      "source": "real-spelling-punct",
+      "en_hash": "37decba37e8ec386"
+    },
+    "Kent": {
+      "et": "Ausalt öeldes ei ole ma munade suur sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f46a4f0b689fcf18"
+    },
+    "Leah": {
+      "et": "Mmmm… See puuviljajook on ebatavaliselt hea.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c21589cd9b574f08"
+    },
+    "Leah_spouse": {
+      "et": "Mul pole linnas kunagi palju sõpru olnud, nii et need üritused on mulle alati natuke igavad. Aga puhvet meeldib mulle küll.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8cde33304aff811b"
+    },
+    "Leah_y2": {
+      "et": "Hmm… Puuviljajook pole nii hea kui eelmisel aastal. Midagi on puudu!",
+      "source": "real-spelling-punct",
+      "en_hash": "3087d476626ff8e7"
+    },
+    "Leo": {
+      "et": "Munajahi mõte on natuke imelik… aga need munad vist ei kuulu kellelegi minu perest…$s#$b#Ah, mis seal ikka, ma lähen ikkagi kaasa!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a86e538080d26430"
+    },
+    "Lewis": {
+      "et": "Kas sul on lõbus, @?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac14032680bd7b2c"
+    },
+    "Linus": {
+      "et": "Keegi ei räägi minuga eriti… Ma tulen ainult täidetud munade pärast.",
+      "source": "real-spelling-punct",
+      "en_hash": "15fff6db73ccb0fc"
+    },
+    "Linus_y2": {
+      "et": "Ma lipsan natuke hiljem sisse ja söön midagi. Mul on silm peal sellel isuäratava välimusega pirukal!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1abb12b6eb082c6"
+    },
+    "Marlon": {
+      "et": "Isegi oma haige jalaga ei jäta ma ühtegi linnapidu vahele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6aa289accec00a4"
+    },
+    "Marlon_y2": {
+      "et": "Kas sa oled kunagi limukamune jahtinud? Vat see on alles tõeline katsumus…",
+      "source": "real-spelling-punct",
+      "en_hash": "c17e1289395340a5"
+    },
+    "Marnie": {
+      "et": "Tere tulemast Munapühale… selle eest võib tänada mu toredaid kanu.",
+      "source": "real-spelling-punct",
+      "en_hash": "a6efcb4482ad8b5c"
+    },
+    "Marnie_y2": {
+      "et": "Mune munevad kanad, aga kukkedel on ka tähtis roll… nad kaitsevad kanu ja ei lase neil omavahel kakelda!#$b#See tähendab õnnelikumaid kanu ja paremaid mune…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bad73646493f60bd"
+    },
+    "Maru": {
+      "et": "Ma ootan neid kokkutulekuid alati… siis tundub org nagu päris kogukond.",
+      "source": "real-spelling-punct",
+      "en_hash": "36202a19572f89ae"
+    },
+    "Maru_spouse": {
+      "et": "Ajan siin Pennyga juttu. Kas sa oled munadest juba kõhu täis saanud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "205014c5afc30a5b"
+    },
+    "Maru_y2": {
+      "et": "Kas arvad, et võidad sel aastal munajahi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "642a77660fe66925"
+    },
+    "Pam": {
+      "et": "Hehe… Ma panin puuviljajoogi sisse midagi head.$h#$e#Psst… see jääb meie vahele, kullake.",
+      "source": "real-spelling-punct",
+      "en_hash": "04d5ec022a6ae342"
+    },
+    "Pam_y2": {
+      "et": "Kuule… Kui sa mulle mune söödad, siis on mul teravat kastet vaja, kullake!",
+      "source": "real-spelling-punct",
+      "en_hash": "c02914d36e4f60d8"
+    },
+    "Penny": {
+      "et": "Lapsed on seda pidu juba nädalaid oodanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "511bb33e7349d811"
+    },
+    "Penny_spouse": {
+      "et": "Maru püüab mind veenda täidetud muna sööma. Ma pole kindel, kas mu kõht selle välja kannatab…",
+      "source": "real-spelling-punct",
+      "en_hash": "1002cdb8aa248faf"
+    },
+    "Penny_y2": {
+      "et": "Loodetavasti leiab Vincent sel aastal mõne muna… #$b#Tal oleks hea tunda, et temalgi on võiduvõimalus.",
+      "source": "real-spelling-punct",
+      "en_hash": "4fa034d45c10d2c7"
+    },
+    "Pierre": {
+      "et": "Hei! Kuidas sa siia taha said?$u#$b#Ära midagi puutu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6807761ec7ad3391"
+    },
+    "Pierre_y2": {
+      "et": "Proovid salaja diili teha, mis? Hah! Ma imetlen su julgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52aa6453776e0d47"
+    },
+    "Robin": {
+      "et": "Kevad on aasta kiireim aeg… nii et on tore võtta vaba päev ja sõpradega juttu ajada.",
+      "source": "real-spelling-punct",
+      "en_hash": "d7913c874ed6e007"
+    },
+    "Robin_y2": {
+      "et": "On nii hea pärast seda pikka ja külma talve jälle õues olla, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "192c08be85a2bc20"
+    },
+    "Sam": {
+      "et": "*nuuh*… bu… bu dina… allergia…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "16272cc88b68986a"
+    },
+    "Sam_spouse": {
+      "et": "Seltskond on ikka samasugune. Kas sul on tore?",
+      "source": "grok-review-auto",
+      "en_hash": "ea26a5890eaedf76"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Vanasti oli meil mädamunaloopimine…#$b#Linnapea Lewis tegi sellele päris kiiresti lõpu.",
+      "source": "real-spelling-punct",
+      "en_hash": "502269e27a02a291"
+    },
+    "Sebastian_spouse": {
+      "et": "Ma hoian munajahil sulle pöialt.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c22feea66349bc4"
+    },
+    "Sebastian_y2": {
+      "et": "Tead mis? Ma igatsen natuke talve taga… see on omamoodi lihtsam.",
+      "source": "real-spelling-punct",
+      "en_hash": "77d9efe3b5ccb729"
+    },
+    "Shane": {
+      "et": "Meie kanad on selle peo jaoks ületunde teinud.#$b#Nad väärivad täna õhtul parimat… kausitäis magusat kollast maisi!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3b179f0a21377ab1"
+    },
+    "Shane_y2": {
+      "et": "Mõned neist munadest munesid kanad alles täna hommikul. Näed? Need on veel soojad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ca76025e8f408f2"
+    },
+    "Vincent": {
+      "et": "Millal munajaht algab?! Ma olen nii elevil!!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6e9252cb0a668e2"
+    },
+    "Vincent_y2": {
+      "et": "Ma tahan elada ühe suure muna sees!",
+      "source": "claude-opus-5-5",
+      "en_hash": "62be8c0c7fb40bb4"
+    },
+    "Willy": {
+      "et": "Mõnikord peidan ma muna liiga hästi ära ja keegi ei leia seda…#$b#Noh, kuni suvi kätte jõuab. Siis toob kuum õhk mädaneva lõhna välja… Hehe. $h",
+      "source": "real-spelling-punct",
+      "en_hash": "c3fe85b9fb463227"
+    },
+    "Willy_y2": {
+      "et": "Jah… vihmastel päevadel leiab nendest vetest sägasid. Neid on raske püüda, aga see on vaeva väärt!",
+      "source": "real-spelling-punct",
+      "en_hash": "bc82b75ebd6b3237"
+    },
+    "Wizard": {
+      "et": "Hmm… Ja mis siis toore sisalikumuna kohta, söestunud luuüdiga üle puistatud?",
+      "source": "real-spelling-punct",
+      "en_hash": "6dc126fade345f67"
+    },
+    "afterEggHunt#q0": {
+      "et": "Vau, vaadake kui palju mune!$h#$b#Kui ma vaid saaksin teid, lapsed, sama tõhusalt prahti korjama panna, oleks meil puhtaim linn terves Kalliskivimere kandis! *muigab*$h",
+      "source": "owner-feedback",
+      "en_hash": "b9d5d6c7e96b9266"
+    },
+    "afterEggHunt#q1": {
+      "et": "Ja nüüd tänavuse munajahi võitja…",
+      "source": "real-spelling-punct",
+      "en_hash": "f224fff56a91d8a8"
+    },
+    "afterEggHunt#q2": {
+      "et": "Siin on su auhind! Head kasutamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "badf0efa1ede743e"
+    },
+    "afterEggHunt#q3": {
+      "et": "Noh, see oligi tänavune Munapüha. Aitäh kõigile, et tulite!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8e1e279363eba7a"
+    },
+    "afterEggHunt_y2#q0": {
+      "et": "Vau, vaadake kui palju mune!$h#$b#Kui ma vaid saaksin teid, lapsed, sama tõhusalt prahti korjama panna, oleks meil puhtaim linn terves Kalliskivimere kandis! *muigab*$h",
+      "source": "owner-feedback",
+      "en_hash": "b9d5d6c7e96b9266"
+    },
+    "afterEggHunt_y2#q1": {
+      "et": "Ja nüüd tänavuse munajahi võitja…",
+      "source": "real-spelling-punct",
+      "en_hash": "f224fff56a91d8a8"
+    },
+    "afterEggHunt_y2#q2": {
+      "et": "Siin on su auhind! Head kasutamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "badf0efa1ede743e"
+    },
+    "afterEggHunt_y2#q3": {
+      "et": "Noh, see oligi tänavune Munapüha. Aitäh kõigile, et tulite!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8e1e279363eba7a"
+    },
+    "mainEvent#q0": {
+      "et": "On aeg tänase peo tipphetkeks… Iga-aastane kevadine munajaht!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fd509821e1ac4059"
+    },
+    "mainEvent#q1": {
+      "et": "Rahunege nüüd, lapsed. Teil läheb kogu jõudu vaja, kui tahate kõige rohkem mune leida ja erilise auhinna koju viia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a82eb7a5fe7d0986"
+    },
+    "mainEvent#q2": {
+      "et": "Nii… Kas kõik on valmis?",
+      "source": "real-spelling-punct",
+      "en_hash": "0a9e9009168fff11"
+    },
+    "mainEvent#q3": {
+      "et": "Munajaht algab!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3fdcb44d43a62d3"
+    },
+    "mainEvent_y2#q0": {
+      "et": "On aeg tänase peo tipphetkeks… Iga-aastane kevadine munajaht!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fd509821e1ac4059"
+    },
+    "mainEvent_y2#q1": {
+      "et": "Rahunege nüüd, lapsed. Teil läheb kogu jõudu vaja, kui tahate kõige rohkem mune leida ja erilise auhinna koju viia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a82eb7a5fe7d0986"
+    },
+    "mainEvent_y2#q2": {
+      "et": "Nii… Kas kõik on valmis?",
+      "source": "real-spelling-punct",
+      "en_hash": "0a9e9009168fff11"
+    },
+    "mainEvent_y2#q3": {
+      "et": "Munajaht algab!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3fdcb44d43a62d3"
+    },
+    "name": {
+      "et": "Munapüha",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab977a1f9a17cd9d"
+    }
+  },
+  "untranslated": {}
+}

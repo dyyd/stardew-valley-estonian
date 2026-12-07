@@ -1,0 +1,116 @@
+{
+  "asset": "Strings/SimpleNonVillagerDialogues",
+  "rows": {
+    "derby_contestent0": {
+      "et": "Kalamees: Tulin selle pärast lausa Gramplilast.||Kalamees: Ilma kotitäie forellideta ma siit ei lahku!",
+      "source": "owner-feedback",
+      "en_hash": "457c97e44450ab6f"
+    },
+    "derby_contestent1": {
+      "et": "Meremees: Vist panin end selle ürituse jaoks liiga peenelt riidesse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31c992a47ad35d03"
+    },
+    "derby_contestent2": {
+      "et": "Meremees: No muidugi… mingi tüüp tuleb kohale minuga täpselt samas riietuses. Kui piinlik!",
+      "source": "real-spelling-punct",
+      "en_hash": "47c221f5eaa4433d"
+    },
+    "derby_contestent3": {
+      "et": "Kalamees: Vabandust, ma tahaksin vaikust ja rahu nautida.||Kalamees: …||Kalamees: …||Kalamees: …||Kalamees: Kas sa vihjest aru ei saa?||Kalamees: …||Kalamees: …||Kalamees: …||Kalamees: Kohe võetakse keegi pannile, ja see pole forell.||Kalamees: …",
+      "source": "real-spelling-punct",
+      "en_hash": "a84e6ada3061206d"
+    },
+    "derby_contestent4": {
+      "et": "Kalaõed: Meie oleme kuulsad kalaõed!||Kalaõed: Püüame kalu nii palju, kui ise tahame! Nää-nää-nää!",
+      "source": "claude-opus-5-5",
+      "en_hash": "186c4f0af9cc471c"
+    },
+    "derby_contestent5": {
+      "et": "Õngitseja: Kuidas läheb? Mind on seni hammustanud ainult sääsed…",
+      "source": "real-spelling-punct",
+      "en_hash": "e83dfa807d55be05"
+    },
+    "derby_contestent6": {
+      "et": "Forellimees: Seal, kust ma tulen, kutsutakse mind Forellimeheks.||Forellimees: Jep, õppisin viis aastat mõtlema nagu forell. Tegelikult üsna lihtne: söök, söök, söök, koema, puhata, veel sööki.||Forellimees: Mulle endalegi meeldib süüa. Kudemine mul eriti hästi välja ei tule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "406b67416864ab47"
+    },
+    "derby_contestent7": {
+      "et": "Kalamees: Tahad rahvamassist eemale saada? Mul oli sama mõte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8589b02788d378a"
+    },
+    "derby_contestent8": {
+      "et": "Kalastusproff: Tean, et see pole võistlus, aga siiski… kes kõige rohkem märke saab, võib terve ülejäänud aasta kelkida!||Kalastusproff: Talvel tulen tagasi Kalmaaripeole… See on alles tõeline katsumus!||Kalastusproff: Forellipüügi saladus on see, et sööt peab paistma nii isuäratav, et nad lihtsalt ei suuda jätta hammustamata…",
+      "source": "real-spelling-punct",
+      "en_hash": "60e9d4a81b710cba"
+    },
+    "derby_contestent9": {
+      "et": "Kalamees: Ah, see on alles elu. Pole midagi rahulikumat kui forellipüügipäev.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27072feaff58ba42"
+    },
+    "winter_derby_contestent0": {
+      "et": "Kalamees: Kalmaarid tulevad tavaliselt välja ainult öösel. Aga nad viskasid vette mingit erilist söödat, mis hoiab neid terve päeva aktiivsena.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b287372674a936bb"
+    },
+    "winter_derby_contestent1": {
+      "et": "Meremees: Külma õhu käes tunnen end sitkena nagu tükk kuivatatud liha.||Meremees: Kui õhk on liiga soe, tunnen end nagu puding.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de2f5a019fe000f1"
+    },
+    "winter_derby_contestent2": {
+      "et": "Meremees: Tule siia, kalmaarike, kalmaarike…",
+      "source": "real-spelling-punct",
+      "en_hash": "36cb8ad0f90482cb"
+    },
+    "winter_derby_contestent3": {
+      "et": "Kalamees: Sa oled kohalik, jah? Loodan, et sul pole midagi selle vastu, kui ma mõne su toreda kalmaari näppan…",
+      "source": "real-spelling-punct",
+      "en_hash": "5644dc52cd7fc2b7"
+    },
+    "winter_derby_contestent4": {
+      "et": "Kalaõed: Meie oleme kuulsad kalaõed.||Kalaõed: Kalmaare püüame lapsest saati. Nää-nää-nää!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8968af2a9d8858bb"
+    },
+    "winter_derby_contestent5": {
+      "et": "Õngitseja: Brrr… Külm on! Ehk ei ole talvine merepüük minu jaoks.||Õngitseja: Ma olen pigem CarpFesti tüüp…",
+      "source": "real-spelling-punct",
+      "en_hash": "22a2a424e2e8c52f"
+    },
+    "winter_derby_contestent6": {
+      "et": "Forellimees: Noh, kalmaarid on forellidest natuke erinevad, aga püüan neid ikka sama hästi.||Forellimees: Hakka parem püüdma, kui tahad auhinnale lootust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9236d491da6e205c"
+    },
+    "winter_derby_contestent7": {
+      "et": "Kalamees: Naine saatis mind teele termosetäie kuuma kohviga. Küll on alles naine!",
+      "source": "claude-opus-5-5",
+      "en_hash": "85fc54b6b3cabaa9"
+    },
+    "winter_derby_contestent8": {
+      "et": "Kalastusproff: Šš... Ma ei taha kalmaare ära hirmutada.||Kalastusproff: Tulin siia rahvamassist eemale. Kalmaarid võivad olla arad.||Kalastusproff: Sa võid siin muidugi püüda, kui tahad. Ole lihtsalt vaikselt.",
+      "source": "owner-feedback",
+      "en_hash": "ad8484cd23d100f3"
+    },
+    "winter_derby_contestent9": {
+      "et": "Kalamees: Võitmise pärast ma eriti ei muretse. Tahan lihtsalt õhkkonda nautida.||Kalamees: Suvel on ilm küll ilusam, aga karmis talves on midagi erilist. Ja mis elu see oleks ilma vastanditeta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "104f44fe31d37b2e"
+    },
+    "winter_derby_contestent10": {
+      "et": "Kalamees: Mu sõrmed on täiesti läbi külmunud, nii et naudin siin lihtsalt tassikest kuuma siidrit. Edu sulle!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1d7944b7a725935"
+    },
+    "winter_derby_contestent11": {
+      "et": "Kalmaarikokk: Oh, ära minust välja tee… Ma olen siin ainult kalmaari hulgihindade pärast!||Kalmaarikokk: No mida sa ootad? Need kalmaarid ise end kinni ei püüa!",
+      "source": "real-spelling-punct",
+      "en_hash": "f340fdf0b21cc951"
+    }
+  },
+  "untranslated": {}
+}

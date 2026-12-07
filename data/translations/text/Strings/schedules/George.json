@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/George",
+  "rows": {
+    "23.000": {
+      "et": "Hmph… Naine sunnib mind täna kliinikusse minema.",
+      "source": "real-spelling-punct",
+      "en_hash": "b7661e81301bdca4"
+    },
+    "23.001": {
+      "et": "*porin*… Kasutud arstid… *porin*",
+      "source": "real-spelling-punct",
+      "en_hash": "8e940b1bea9c9e2e"
+    },
+    "23.002": {
+      "et": "Noh, kui kaua mul veel jäänud on, doktor?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea1d8e23a6b8c84a"
+    },
+    "Sun.000": {
+      "et": "Ma pole kunagi usklik olnud, aga noh… ma olen vana.",
+      "source": "real-spelling-punct",
+      "en_hash": "e11273922bc884cb"
+    },
+    "Sun.001": {
+      "et": "Hehehe… Jätsin kiriku vahele, et siia tulla! Loodan, et Yoba minu peale väga vihane ei ole.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1cc9e5df344c2d38"
+    },
+    "winter_17.000": {
+      "et": "Ma olen siin ainult tasuta kohvi pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00739c01fe96253e"
+    }
+  },
+  "untranslated": {}
+}

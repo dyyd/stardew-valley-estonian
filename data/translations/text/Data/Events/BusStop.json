@@ -1,0 +1,173 @@
+{
+  "asset": "Data/Events/BusStop",
+  "rows": {
+    "60367\\/u 0#q0": {
+      "et": "Tere! Sina oled vist @.#$b#Mina olen Robin, kohalik puusepp. Linnapea Lewis saatis mind sulle vastu, et sulle su uue kodu juurde teed näidata. Ta on praegu seal ja teeb su saabumiseks korda.#$b#Talu on siinsamas, tule mulle järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "098144e41b88ce30"
+    },
+    "60367\\/u 0#q1": {
+      "et": "See on %farm talu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae67913b341f607c"
+    },
+    "60367\\/u 0#q2": {
+      "et": "Mis viga?#$b#Jah, see on natuke võssa kasvanud, aga selle segaduse all on hea muld!#$b#Natukese vaevaga saad selle kiiresti korda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f977638b5311f8a2"
+    },
+    "60367\\/u 0#q3": {
+      "et": "…Ja siin me oleme, sinu uus kodu.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2827416a2e0a4dcc"
+    },
+    "60367\\/u 0#q4": {
+      "et": "Ah, uus talunik!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "352e72d75f8a5cbf"
+    },
+    "60367\\/u 0#q5": {
+      "et": "Tere tulemast! Mina olen Lewis, Pelikanilinna linnapea.#$b#Tead, kõik on sinu kohta küsinud.#$b#Ega iga päev keegi uus siia koli. See on päris suur sündmus!",
+      "source": "owner-feedback",
+      "en_hash": "d48fea595eddfddd"
+    },
+    "60367\\/u 0#q6": {
+      "et": "Niisiis… Sa kolid oma vanaisa vanasse majakesse.#$b#See on hea maja… väga 'maalähedane'.",
+      "source": "real-spelling-punct",
+      "en_hash": "7a95bcefe3477b43"
+    },
+    "60367\\/u 0#q7": {
+      "et": "Maalähedane? Nii võib ka öelda… $4#$b#'Lagunev' oleks ehk natuke täpsem.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "c0461d870f4024c9"
+    },
+    "60367\\/u 0#q8": {
+      "et": "Ebaviisakas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3dbfbf8e4b3e49d"
+    },
+    "60367\\/u 0#q9": {
+      "et": "Ära teda kuula, @. Ta tahab lihtsalt, et sa rahulolematu oleksid ja ostaksid temalt maja täiustusi.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "05ae35d80b4c61d7"
+    },
+    "60367\\/u 0#q10": {
+      "et": "Hmph.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de75a1fe80369fa9"
+    },
+    "60367\\/u 0#q11": {
+      "et": "Igatahes… Sa oled pikast teekonnast kindlasti väsinud. Puhka natuke.#$b#Homme võiksid veidi linna avastada ja end tutvustada.#$b#Linlastele meeldiks see.",
+      "source": "real-spelling-punct",
+      "en_hash": "6b85b8ddb1bf4e50"
+    },
+    "60367\\/u 0#q12": {
+      "et": "Oh, peaaegu unustasin. Kui sul on midagi müüa, pane see lihtsalt siia kasti. Ma tulen öösel ja korjan selle ära.#$b#Noh… Edu!",
+      "source": "real-spelling-punct",
+      "en_hash": "8a7cd5a8417367d0"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q0": {
+      "et": "Tere, @. Aitäh, et tulid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6f723a0f4f5aec7"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q1": {
+      "et": "Noh, meie varustus on juba peal… Paistab, et kõik on valmis.",
+      "source": "real-spelling-punct",
+      "en_hash": "0a56d10459c0c22b"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q2": {
+      "et": "Hea küll, kõik… läheme bussi!$u",
+      "source": "real-spelling-punct",
+      "en_hash": "9e46bcec7608defe"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q3": {
+      "et": "*neelatus*… Mul hakkab päris närv sees.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "c7b1bcfdb36e9eb1"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q4": {
+      "et": "Okei, siin me oleme… soovi mulle edu!$u",
+      "source": "real-spelling-punct",
+      "en_hash": "2ca1ea214c14d9db"
+    },
+    "4081148\\/e 47\\/t 1600 1900#q5": {
+      "et": "Hei. Kontsert läks suurepäraselt! Aitäh veel kord, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19775ff8e6476cdf"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q0": {
+      "et": "Hei, seal sa oled!$6#$b#Mul on hea meel, et otsustasid tulla. Peaksime minema hakkama…$6",
+      "source": "real-spelling-punct",
+      "en_hash": "e098b1efec1614c1"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q1": {
+      "et": "Oleme peaaegu kohal…",
+      "source": "real-spelling-punct",
+      "en_hash": "ceace404d6385188"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q2": {
+      "et": "*neelatus* …mängueelne närv…$10",
+      "source": "real-spelling-punct",
+      "en_hash": "6abe78d0df7a3a9b"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q3": {
+      "et": "Säh, tõin sulle veel ühe külma…",
+      "source": "real-spelling-punct",
+      "en_hash": "32a745a864349483"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q4": {
+      "et": "Hei, ma olen tahtnud öelda… $6#$b#Aitäh, et sa olid minuga kõige selle aja… mu ärevuse, masenduse… noh, tead küll…$6#$b#Sa oled olnud mulle väga hea sõber.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "0125f9543171d6dc"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q5": {
+      "et": "Igatahes…  see on su esimene ruudupallimäng, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "2762cc6b2f7fa607"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q6": {
+      "et": "$q -1 null#Noh, mis sa arvad?#$r -1 10 event_stadium1#Lärmakas… Nüüd oskan kodust rahu rohkem hinnata.#$r -1 10 event_stadium2#Lõbus… Pelikanilinn tundub selle kõrval väga igav.",
+      "source": "owner-feedback",
+      "en_hash": "b88b1ff34c6dedf1"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q7": {
+      "et": "Ahh!! Vaata, Tunnelers ründab!$10",
+      "source": "claude-opus-5-5",
+      "en_hash": "924fd28c7858dff7"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q8": {
+      "et": "Värav!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "edf64a26db3b021b"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q9": {
+      "et": "Värav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "962035eaa78581d3"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q11": {
+      "et": "Ee… Vabandust… Läksin natuke hoogu.$10#$b#Võib-olla jõin ühe liiga palju…",
+      "source": "real-spelling-punct",
+      "en_hash": "5677562b5dc42ab2"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q12": {
+      "et": "Noh… see oli igatahes hea mäng.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "aa50504867d4826a"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q13": {
+      "et": "Ah jaa… ja me võitsime ka.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "0d5beda9ed7b9c16"
+    },
+    "9581348\\/e 2128292\\/t 1600 1800#q14": {
+      "et": "Noh… näeme varsti.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "fadeb97355953670"
+    }
+  },
+  "untranslated": {
+    "9581348\\/e 2128292\\/t 1600 1800#q10": "ebb983b9559aced6"
+  }
+}

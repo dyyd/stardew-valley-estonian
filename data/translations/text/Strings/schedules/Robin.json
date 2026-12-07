@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Robin",
+  "rows": {
+    "Tue.000": {
+      "et": "Me saame igal nädalal kokku, et üksteist terve olemise juures toetada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7fa2981e216cb140"
+    },
+    "summer_18.000": {
+      "et": "Mida sinusugune terve noor inimene siin teeb?",
+      "source": "claude-opus-5-5",
+      "en_hash": "980ce0566a58692b"
+    },
+    "summer_18.001": {
+      "et": "Midagi halba pole teatada, doktor. Tunnen end sama tervena kui alati.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f92e43f6faf949b8"
+    },
+    "winter_16.000": {
+      "et": "Mulle meeldib kõige rohkem paate vaadata. Puidu kriuksumine on kuidagi rahustav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a456bd56645e7a2"
+    }
+  },
+  "untranslated": {}
+}

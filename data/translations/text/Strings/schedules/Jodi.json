@@ -1,0 +1,46 @@
+{
+  "asset": "Strings/schedules/Jodi",
+  "rows": {
+    "Tue.000": {
+      "et": "Ohhh… Mu käed on nagu tarretis… $s",
+      "source": "real-spelling-punct",
+      "en_hash": "a3133c5d01e0f6e6"
+    },
+    "spring.000": {
+      "et": "Pssst… ta magab.",
+      "source": "real-spelling-punct",
+      "en_hash": "61b5be23d6cd73d7"
+    },
+    "spring_11.000": {
+      "et": "Vincent vihkab arsti juures käimist kõige rohkem, aga tal tuleb lihtsalt leppida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7b9cd24c4907c2e"
+    },
+    "spring_11.001": {
+      "et": "Ole julge, Vincent. Mõtle oma isale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1f5e602414e1e6b"
+    },
+    "spring_11.002": {
+      "et": "Doktor Harvey? Muretsen Vincenti pikkuse pärast. Kas ta pole oma vanuse kohta natuke lühike?",
+      "source": "claude-opus-5-5",
+      "en_hash": "49625c1b45cae388"
+    },
+    "spring_11.003": {
+      "et": "Vincent oli täna arsti juures väga julge. Olen tema üle uhke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "42e918e333622c51"
+    },
+    "spring_18.000": {
+      "et": "Hei! Sa ei saa lihtsalt privaatse vastuvõtu ajal sisse tormata!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "cefe4ff8e9240d76"
+    },
+    "winter_17.000": {
+      "et": "Küllap on nii põnev mööda maailma reisida nagu nemad… *ohh*…",
+      "source": "real-spelling-punct",
+      "en_hash": "84db56bc72d0a219"
+    }
+  },
+  "untranslated": {}
+}

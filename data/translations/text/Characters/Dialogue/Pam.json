@@ -1,0 +1,361 @@
+{
+  "asset": "Characters/Dialogue/Pam",
+  "rows": {
+    "AcceptGift_(O)StardropTea": {
+      "et": "Kurat võtaks… ei oleks iial arvanud, et sellise kingi saan. Sa tegid mu päeva ilusaks, noor!",
+      "source": "real-spelling-punct",
+      "en_hash": "86438bcd11527e20"
+    },
+    "Fri2": {
+      "et": "Tead, mõtlesin, et… tahaksin, et mul oleks mõni hobi. Midagi muud kui igal õhtul selles kõrtsis passimine.#$e#Kas sul on mõtteid?#$e#…Ehh. Võib-olla mängin iseendaga kabet.",
+      "source": "owner-feedback",
+      "en_hash": "3d05ee0d02bf0874"
+    },
+    "Fri": {
+      "et": "Iga päev on täpselt nagu eelmine…$s#$b#Kui ma vaid oleksin rikkana sündinud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a85a793fe6746edd"
+    },
+    "GreenRain": {
+      "et": "See on märk Kõigevägevamalt… Me oleme hukule määratud...%noturn$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7ce141a164d0d62c"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, vist pole maailmalõpp veel käes, noor…#$e#Ah, mis seal ikka, tagasi vana kaheksast viieni töö juurde…",
+      "source": "real-spelling-punct",
+      "en_hash": "c3f0c3b40fba5097"
+    },
+    "GreenRain_2": {
+      "et": "Ma arvan, et need vihmad on jõudemonstratsioon… hoiatus.#$b#Võid öelda, et see tuleb loodusest, Yobalt, kust iganes… aga mina arvan nii.#$e#Ma mõtlen, et me ei tohi liiga upsakaks minna. Muidu võib rohelise vihma asemel tulla verepunane vihm… Saad aru?",
+      "source": "real-spelling-punct",
+      "en_hash": "04c83476b335e5f4"
+    },
+    "Introduction": {
+      "et": "Hei, noor. Minu nimi on Pam.#$e#Ära ole tola, siis saame hästi läbi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04146545bddd76ef"
+    },
+    "Mon": {
+      "et": "#$1 PamDrank#Uhhh… mu pea…$k#$e#Tead, ma sööksin tervislikumat toitu, kui mul oleks selleks raha.#$e#Hei, sul kasvab talus küllap palju head kraami, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "d66806c26fd7cdfa"
+    },
+    "MovieInvitation": {
+      "et": "Kohtumine vana Pamiga, mis? Hah!$h^Tüdrukute õhtu vana Pamiga, mis? Hah!$h#$b#Muidugi, noor… Näeme seal.",
+      "source": "real-spelling-punct",
+      "en_hash": "f21fe79b34b5877b"
+    },
+    "Resort": {
+      "et": "Heh… Willy andis meile kõigile siia sõites tüki oma kuivatatud kala. Maitsev!",
+      "source": "real-spelling-punct",
+      "en_hash": "b1697045ed88c248"
+    },
+    "Resort_Bar": {
+      "et": "See on eriline päev, noor… Tellin midagi erilist. Topelt!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "59cf63005589bdf1"
+    },
+    "Resort_Chair": {
+      "et": "See on alles mugav! Võib-olla võtan isegi kingad jalast!$h#$e#Parem ära vaata mu jalgu liiga lähedalt, noor.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c02fa7606ed468a5"
+    },
+    "Resort_Shore": {
+      "et": "Paistab, et siin ujub ringi mingeid eriliseid kalu. Järgmine kord pean oma õnge kaasa võtma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "572ada2da9fde965"
+    },
+    "Saloon6": {
+      "et": "Hei, noor. Ostaksin sulle joogi välja, kui mul raha oleks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c8030642921f6dd"
+    },
+    "Saloon": {
+      "et": "Pole midagi paremat kui lonks head kraami, et need vanad luud soojaks saada…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "676393035ca22cbb"
+    },
+    "Saloon_Entry": {
+      "et": "Ah… Lõpuks./Mul on vaja juua./Gus! Anna mulle tavalist./Hei, ma olen tagasi!/Oh poiss, küll mul on janu!/Mu kurk on kuiv!",
+      "source": "real-spelling-punct",
+      "en_hash": "ae86f5f077e592c3"
+    },
+    "Saloon_Fri": {
+      "et": "Kuule, Gus! Anna mulle veel üks kõige kangemat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "42379ff1a0a17ce8"
+    },
+    "Saloon_Sat": {
+      "et": "%Pam ei vasta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e48e64111242f8a"
+    },
+    "Saloon_Sun": {
+      "et": "%Pam paistab olevat omadega väljas. Parem jäta ta praegu rahule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e958f423c0fc9c09"
+    },
+    "Saloon_Thu": {
+      "et": "*lonks* … Olen terve pärastlõuna seda jooki oodanud. Heh heh.",
+      "source": "real-spelling-punct",
+      "en_hash": "893dc947074f6b81"
+    },
+    "Saloon_Tue": {
+      "et": "Hei, Gus! Anna mulle veel üks ring! *luksub*$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "99a09eb9795fca38"
+    },
+    "Saloon_Wed": {
+      "et": "*Ohkab*… Hei, noor. Sa oled liiga noor, et sellises kohas nukrutseda.",
+      "source": "real-spelling-punct",
+      "en_hash": "06d2db59e8167527"
+    },
+    "Sat4": {
+      "et": "Tahaksin, et öösel tuleks päkapikkude salk ja koristaks mu maja ära. Hahahaha.$h#$e#Sööksin praegu hea meelega pastinaaki.#$e#Kui mu jalad nii kanged poleks, käiksin vahel mägedes.",
+      "source": "claude-opus-5-5",
+      "en_hash": "47d210013a91b06f"
+    },
+    "Sat": {
+      "et": "Vaata, et su saapad oleksid puhtad, enne kui mu majas ringi tammud.$u#$e#Sodi koristamine on tüütu. Seda peaksid juba teadma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc4789f6dca71a4a"
+    },
+    "Sun": {
+      "et": "Kas oled Gusiga sõber? Ta on päris hea mees.#$e#Ta annab mulle sünnipäeval isegi tasuta õlut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d8cf284726698e7"
+    },
+    "Thu4_inlaw_Penny": {
+      "et": "Kodus üksi on hirmus üksildane…",
+      "source": "real-spelling-punct",
+      "en_hash": "cbf8e48979ca47cf"
+    },
+    "Thu4": {
+      "et": "Penny ütleb, et ma veedan kõrtsis liiga palju aega…$s",
+      "source": "owner-feedback",
+      "en_hash": "1ef55ac7ff46d1b1"
+    },
+    "Thu": {
+      "et": "#$1 PamDrunk#Blähh… jõin eile õhtul kõrtsis ühe karamellporteri liiga palju… Mine ära.$k#$e#Mu maja pole ilus, aga vähemalt on see jõe ääres.#$e#Hei. Penny on minu tütreke. Ole tema vastu kena või jäta ta rahule, selge?",
+      "source": "owner-feedback",
+      "en_hash": "b8fc39c5236ec3be"
+    },
+    "Trailer_Entry": {
+      "et": "Penny! Kas sa tegid õhtusöögi?/Penny! Kas oled oma tööd ära teinud?/Penny! Kas oled kodus?/Hei! Olen kodus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cfd4db1ab8d2449"
+    },
+    "Tue2": {
+      "et": "Lugesin täna hommikul ajalehte, aga siis läks tuju ära. See on üks mäda maailm, noor.#$e#Hoia pea selge ja saad terve nahaga läbi…#$b#Nii ütles mu papi alati. Heh heh heh.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2d964a8ec20d287d"
+    },
+    "Tue": {
+      "et": "Hei, sina! Ära nuhi haagise ümber, kui ma ära olen. Selge?$u#$e#Vabandust, aga võõrastega pean ettevaatlik olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dcb7bdae7cb19d6"
+    },
+    "Wed": {
+      "et": "$d bus#Sa ei kujuta ette, kui hea meel mul on, et buss jälle sõidab! Tunnen end jälle elavana.|Viimasel ajal on raske olnud. Mind koondati bussijuhi töölt. Kui saaksin selle töö tagasi, võiksin sind Kirjukõrbesse sõidutada.",
+      "source": "owner-feedback",
+      "en_hash": "6b79cca763f30333"
+    },
+    "cc_Bus": {
+      "et": "Hei, kas kuulsid vanast bussist?#$b#Jah… Olen jälle sadulas, noor… hehe. Tunne on hea.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "32638631e0a340a0"
+    },
+    "divorced_Penny": {
+      "et": "Penny tuli nuttes koju… mida sa talle tegid?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "849f41ccb9e0c7a5"
+    },
+    "event_credit1": {
+      "et": "Hei, pane suu kinni! Keegi ei ütle mulle, mida teha!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "652045029a60d897"
+    },
+    "event_credit2": {
+      "et": "…ei ole? See on kohutav!$s#$b#…Oh.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5c99a418d49a9ac5"
+    },
+    "fall_Fri": {
+      "et": "Iga päev on sama vana rutiin…$s#$e#Kas sul on ka see mure, talunik?",
+      "source": "real-spelling-punct",
+      "en_hash": "70f2049ba98a878c"
+    },
+    "fall_Sat": {
+      "et": "Kas teeksid mulle heateo ja koristaksid mu maja ära?#$e#Teen nalja.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f47ac3466ec7d1c"
+    },
+    "fall_Sun4": {
+      "et": "Igatsen oma vana veoautojuhi tööd. Sõitsin mööda kogu orgu, kohtasin inimesi, kuulasin raadiot.#$e#Ajad ikka muutuvad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cdba505dceccdb7"
+    },
+    "fall_Sun": {
+      "et": "Kas sul tööd ei ole?#$e#Ole tänulik, et sul on töö, ja ära kogu aeg mööda linna nukrutsedes ringi luusi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70fa5e717943d05a"
+    },
+    "fall_Thu": {
+      "et": "Penny on ainus, kes mul on, nii et kohtle teda hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6040c0f8f75f871"
+    },
+    "fall_Tue4": {
+      "et": "Ma olin ka kunagi noor. Raske uskuda, mis?#$e#Kui suureks saad, läheb aeg ikka kiiresti.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "54dd7c2549a740a0"
+    },
+    "fall_Tue": {
+      "et": "Kui ma sind paremini tunneksin, oleksin jutukam.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ba0c5fb27ed61b5"
+    },
+    "fall_Wed": {
+      "et": "*Ohh*… vist pistan täna õhtul jälle külmutatud toidu mikrolaineahju.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9a6977c906a6709b"
+    },
+    "married_Alex": {
+      "et": "Nii et sa abiellusid Mullneri poisiga, mis?#$b#Kas võtad selle haiseva vana koera ka endaga kaasa?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2dd3c97e425642f8"
+    },
+    "married_Penny": {
+      "et": "Ma hakkan seda tüdrukut väga igatsema…$s#$b#Kohtle mu Pennyt hästi. Kuuled?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "20192782b7f0654c"
+    },
+    "pamHouseUpgrade": {
+      "et": "Ma ei suuda uskuda, et sa mulle maja ostsid! Kas siin on mingi konks?#$e#Vabandust, ma pole harjunud, et inimesed nii kenad on…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "691aedb8ca5c6bc3"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Ma ei suuda uskuda, et keegi mulle maja ostis! Huvitav, kas see on mingi pettus?#$e#Vabandust, ma pole harjunud, et inimesed nii kenad on…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e7ecb0bc17072937"
+    },
+    "pamHouseUpgrade_memory_oneweek": {
+      "et": "Uus maja on imeline. Aitäh veel kord, noor!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "04052376cac1d60c"
+    },
+    "reject_867": {
+      "et": "Vau, vaata seda… See on nagu mingi tulevikuasi.#$b#Hehe, vabandust, noor… Ma ei oska sellega midagi teha. Seal on rohkem nuppe kui mul ajurakke!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "aa07a255a0b73e57"
+    },
+    "structureBuilt_Fish Pond": {
+      "et": "Kuulsin, et lasid kalatiigi ehitada… Heh, mul oli lapsena ka kalatiik.#$b#Seal saab kasvatada peaaegu igasugust kala… Aga mõned uhkemad kalad on tõeliselt nõudlikud!",
+      "source": "real-spelling-punct",
+      "en_hash": "8b949c32ecc6ef28"
+    },
+    "summer_Fri": {
+      "et": "…Jah?#$e#Sa oled kena noormees. Miks sa raiskad oma aega sellise vana eidega rääkimiseks?^Sa oled ilus tüdruk. Miks sa raiskad oma aega minusugusega rääkimiseks?",
+      "source": "real-spelling-punct",
+      "en_hash": "9bd65be9600011eb"
+    },
+    "summer_Sat2": {
+      "et": "Ära sest vanast koerast maja kõrval välja tee.#$b#Ta võib sind kurjalt vaadata, aga sealt kastist ta sajas aastaski püsti ei tõuse.#$b#Vanapoisi nimi? Dusty.",
+      "source": "claude-opus-5-5",
+      "en_hash": "18d247136091f5fc"
+    },
+    "summer_Sat": {
+      "et": "Keegi on mu hoovi üle kurtnud… et see on segamini. Kas see olid sina?$u#$e#Hmmm…",
+      "source": "real-spelling-punct",
+      "en_hash": "3d8f4aabe01fb75b"
+    },
+    "summer_Thu4": {
+      "et": "Kuidagi satun ma alati mingil hetkel kõrtsi.#$e#See on mu majale liiga lähedal. Pole tervislik.",
+      "source": "owner-feedback",
+      "en_hash": "e407dbec0b8957b3"
+    },
+    "summer_Thu": {
+      "et": "Oh, tere, talunik.#$e#Ma võõrastega eriti juttu ei puhu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bb24710c22e636d"
+    },
+    "summer_Tue2": {
+      "et": "Oh, see on härra @.^Oh, see on preili @.#$e#Kas vajad mu abi või midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "10c67be49dbca979"
+    },
+    "summer_Tue6": {
+      "et": "Mul olid kunagi ka lootused ja unistused nagu sul… Aga vaata mind nüüd.$s#$e#Elu ei lähe alati nii, nagu ootad.#$e#Ah, mis seal ikka. Pole mõtet mõelda sellele, mida sul pole.",
+      "source": "real-spelling-punct",
+      "en_hash": "70ce15b0924d05c7"
+    },
+    "summer_Tue": {
+      "et": "Tere, võõras.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e3021940ff40ba5"
+    },
+    "summer_Wed4": {
+      "et": "Kui su talul väga hästi läheb, võib see kohalikku majandust turgutada.#$e#Siis on kõigil tööd ja kõik on õnnelikud, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebdf5e699d129057"
+    },
+    "summer_Wed": {
+      "et": "Kohalik talu on meie linnale hea asi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a59a4e9583a590d"
+    },
+    "winter_Fri": {
+      "et": "Pennyle meeldivad ikka vanad raamatud. Ma arvan, et ta on palju targem, kui mina kunagi olin.#$e#Mul on hea meel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eaa90db46860a201"
+    },
+    "winter_Mon": {
+      "et": "Kas sul seal talus sigu ka on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1482bd008e18b5bf"
+    },
+    "winter_Sat": {
+      "et": "Peaks vist kalastama hakkama, jõgi on ju nii lähedal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "defdc12388b388bc"
+    },
+    "winter_Sun": {
+      "et": "Ähh… mu esihoov on üks segadus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0072eeb473f89553"
+    },
+    "winter_Thu": {
+      "et": "Kohutavalt külm on. Käik kõrtsi peaks mind soojendama, mis sa arvad? Hehee.#$e#Miks sa hiljem kõrtsi ei astu, et pisut rõõmujooki maitsta?",
+      "source": "owner-feedback",
+      "en_hash": "89794077fc4b468a"
+    },
+    "winter_Tue4_inlaw_Penny": {
+      "et": "Kuule. Parem kohtle Pennyt seal oma vanas talus hästi. Ta on ainus, kes mul on!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c247f26ffbb3786"
+    },
+    "winter_Tue4": {
+      "et": "Loodan lihtsalt, et Pennyl on ees hea elu. Kui sul kunagi lapsed on, saad aru, mida ma tunnen.#$e#…Talvel on nii kuiv. Mu nahk on nagu vana pärgament.",
+      "source": "real-spelling-punct",
+      "en_hash": "e0f8ab83eae3e451"
+    },
+    "winter_Tue": {
+      "et": "Tahad must midagi, lapsuke? Parem otsi mujalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ed446988f2a8be1"
+    },
+    "winter_Wed": {
+      "et": "Tere, lapsuke. Mis teed?#$e#Mina lihtsalt veedan aega, nagu alati.",
+      "source": "claude-opus-5-5",
+      "en_hash": "afcad22bdeed41cc"
+    },
+    "wonIceFishing": {
+      "et": "Olgu, olgu… sa võitsid mind kalapüügivõistlusel ausalt, noor.#$e#Hmm… võib-olla oli mu viga see, et kasutasin söödaks õllepaneeringus seent…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "78f6801ce8ee2a48"
+    }
+  },
+  "untranslated": {}
+}

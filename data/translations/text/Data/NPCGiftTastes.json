@@ -1,0 +1,851 @@
+{
+  "asset": "Data/NPCGiftTastes",
+  "rows": {
+    "Abigail#f0": {
+      "et": "See meeldib mulle tõsiselt! Sa oled parim, @!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8acf5ced58f84caf"
+    },
+    "Abigail#f2": {
+      "et": "Hei, kust sa teadsid, et mul on kõht tühi? See näeb maitsev välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "367079f87f3f979d"
+    },
+    "Abigail#f4": {
+      "et": "Mida ma sellega tegema peaksin?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ace992bcfe38289"
+    },
+    "Abigail#f6": {
+      "et": "Mida sa küll mõtlesid? See on kohutav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b405baf3d52eb0aa"
+    },
+    "Abigail#f8": {
+      "et": "Sa tõid mulle kingituse? Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcb4d1a3f9e0fca9"
+    },
+    "Alex#f0": {
+      "et": "Hei, äge! Ma armastan seda kraami!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f75d53ae9d002011"
+    },
+    "Alex#f2": {
+      "et": "See on lahe! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1dfacd01be0c918a"
+    },
+    "Alex#f4": {
+      "et": "Ee… Okei. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "c0e56c971f92b82f"
+    },
+    "Alex#f6": {
+      "et": "Kas sa räägid tõsiselt? See on prügi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "524ce701647980d4"
+    },
+    "Alex#f8": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa7b1c1d5fb1fd6"
+    },
+    "Caroline#f0": {
+      "et": "Oh, @... sa hellitad mind! See meeldib mulle väga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "098887bf115aa83c"
+    },
+    "Caroline#f2": {
+      "et": "Mulle? See on nii läbimõeldud kingitus! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0c866f83c2874a9"
+    },
+    "Caroline#f4": {
+      "et": "Oh… selge. Ma, ee… leian sellele kindlasti hea kasutuse…",
+      "source": "real-spelling-punct",
+      "en_hash": "e2a9e78a5696dbde"
+    },
+    "Caroline#f6": {
+      "et": "Ee… ma võiksin seda vist komposti jaoks kasutada…",
+      "source": "real-spelling-punct",
+      "en_hash": "3a25392f32e2ae20"
+    },
+    "Caroline#f8": {
+      "et": "Oh, kui armas. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "36e8de8f7647cd77"
+    },
+    "Clint#f0": {
+      "et": "Jaa! See on täpselt see, mida ma otsisin!",
+      "source": "claude-opus-5-5",
+      "en_hash": "05cedd14a907f33b"
+    },
+    "Clint#f2": {
+      "et": "See on tore kingitus. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6303675dbae9845"
+    },
+    "Clint#f4": {
+      "et": "*Ohe*…",
+      "source": "real-spelling-punct",
+      "en_hash": "f0fe86b02a6509ab"
+    },
+    "Clint#f6": {
+      "et": "See teeb mind kurvaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5eb8852caa213b1b"
+    },
+    "Clint#f8": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f51bead488e14b65"
+    },
+    "Demetrius#f0": {
+      "et": "Sa annad selle mulle? See on hämmastav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d358a7640619d445"
+    },
+    "Demetrius#f2": {
+      "et": "Aitäh! See on väga huvitav eksemplar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b94b9078e5a41196"
+    },
+    "Demetrius#f4": {
+      "et": "…Mis see on?",
+      "source": "real-spelling-punct",
+      "en_hash": "1598b26a6145699d"
+    },
+    "Demetrius#f6": {
+      "et": "See on vastik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a823e8e1eef0e949"
+    },
+    "Demetrius#f8": {
+      "et": "See oli sinust väga tähelepanelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af9d78fd1a89da09"
+    },
+    "Dwarf#f0": {
+      "et": "Hei, see kraam meeldib mulle väga. Kaevandustest leiab suurepäraseid asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d76876e2f8cd50e"
+    },
+    "Dwarf#f2": {
+      "et": "Ah, see meenutab mulle kodu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a79ccbd8efdb7be2"
+    },
+    "Dwarf#f4": {
+      "et": "Hmm… Kas inimestele meeldib selline asi?",
+      "source": "real-spelling-punct",
+      "en_hash": "b177d17ddb9ec274"
+    },
+    "Dwarf#f6": {
+      "et": "Mind ei huvita, mis liiki sa oled. See on väärtusetu prügi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ead3546cced2453e"
+    },
+    "Dwarf#f8": {
+      "et": "Annetus! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a942d066842aeea4"
+    },
+    "Elliott#f0": {
+      "et": "@, see on imeilus kingitus! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "86ed9241bedd475c"
+    },
+    "Elliott#f2": {
+      "et": "See on mulle? Suurepärane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f97269a2159b471"
+    },
+    "Elliott#f4": {
+      "et": "Hmm… See mulle eriti ei meeldi.",
+      "source": "real-spelling-punct",
+      "en_hash": "6a84e43f34a18e16"
+    },
+    "Elliott#f6": {
+      "et": "See ese tekitab minus kohutava tunde. Pean sellest lahti saama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "824112b89101f8a4"
+    },
+    "Elliott#f8": {
+      "et": "Oh, kingitus! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5d4ec0fea33a429"
+    },
+    "Emily#f0": {
+      "et": "See kingitus on vapustav! Suur-suur aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfbbd55f55ad14c9"
+    },
+    "Emily#f2": {
+      "et": "Aitäh! Ma tunnen sellest kingitusest positiivset energiat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c3d5b3ede0bd397"
+    },
+    "Emily#f4": {
+      "et": "Vabandust, @. See mulle ei meeldi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "87c853dd6871f42b"
+    },
+    "Emily#f6": {
+      "et": "Sellel kingitusel on tugev negatiivne energia. Ma ei talu seda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "abda6203b738bd5c"
+    },
+    "Emily#f8": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa7b1c1d5fb1fd6"
+    },
+    "Evelyn#f0": {
+      "et": "*ahhetab*… See on lausa imeline!$u#$e#Sa tegid ühe vana daami väga õnnelikuks.",
+      "source": "real-spelling-punct",
+      "en_hash": "ad578dcc9748e160"
+    },
+    "Evelyn#f2": {
+      "et": "Oi, see näeb imeline välja! See on sinust väga lahke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a82adcb545da3c6"
+    },
+    "Evelyn#f4": {
+      "et": "Ee, kuhu ma selle panen?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e425eec477e73960"
+    },
+    "Evelyn#f6": {
+      "et": "…see haiseb kohutavalt.",
+      "source": "real-spelling-punct",
+      "en_hash": "d30a2ebb30557266"
+    },
+    "Evelyn#f8": {
+      "et": "Kui tore. Aitäh, kullake.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c30e56a7c529902a"
+    },
+    "George#f0": {
+      "et": "See on mu lemmikasi! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3dec7fe183afa068"
+    },
+    "George#f2": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f51bead488e14b65"
+    },
+    "George#f4": {
+      "et": "See on kohutav kingitus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e622aa51a859d17"
+    },
+    "George#f6": {
+      "et": "See on vist halvim kingitus, mida ma iial näinud olen. Tänan väga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebe72f9a981037ef"
+    },
+    "George#f8": {
+      "et": "Kingitus? Hmm…#$e#Kas sa tahad midagi vastu?",
+      "source": "real-spelling-punct",
+      "en_hash": "add312628a075034"
+    },
+    "Gus#f0": {
+      "et": "Sa annad selle… mulle? Ma olen sõnatu.",
+      "source": "real-spelling-punct",
+      "en_hash": "46761cf1567ba239"
+    },
+    "Gus#f2": {
+      "et": "Oi, issand! Kas sa oled kindel?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6a5a37a5fd9fb46"
+    },
+    "Gus#f4": {
+      "et": "Ei, ei, ei…",
+      "source": "real-spelling-punct",
+      "en_hash": "20088985b3292233"
+    },
+    "Gus#f6": {
+      "et": "See on täielik rämps. Ma olen solvunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ed9c03621b9e743"
+    },
+    "Gus#f8": {
+      "et": "Oh, kui armas. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "36e8de8f7647cd77"
+    },
+    "Haley#f0": {
+      "et": "Oh issand, see on mu lemmikasi!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbdff944dee6bcd5"
+    },
+    "Haley#f2": {
+      "et": "*ahhetab*…mulle? Aitäh!",
+      "source": "real-spelling-punct",
+      "en_hash": "17c54d0340886a1f"
+    },
+    "Haley#f4": {
+      "et": "Ähh…see on nii rumal kingitus.",
+      "source": "real-spelling-punct",
+      "en_hash": "51a074c6dff95447"
+    },
+    "Haley#f6": {
+      "et": "Vastik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee72a04d50fbff6f"
+    },
+    "Haley#f8": {
+      "et": "Aitäh. Mulle meeldivad kingitused.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d8b1cb6240d7477"
+    },
+    "Harvey#f0": {
+      "et": "See on mulle? See on mu lemmikkraam! Nagu oleksid mu mõtteid lugenud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3eb16faba235518"
+    },
+    "Harvey#f2": {
+      "et": "See on nii tore kingitus. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "94a888823a03309a"
+    },
+    "Harvey#f4": {
+      "et": "Hmm… Kas sa oled kindel, et see on tervislik?",
+      "source": "real-spelling-punct",
+      "en_hash": "cadfad9319ea2841"
+    },
+    "Harvey#f6": {
+      "et": "…Ma vist olen selle vastu allergiline.",
+      "source": "real-spelling-punct",
+      "en_hash": "da13ce9ea819274d"
+    },
+    "Harvey#f8": {
+      "et": "Aitäh. See on sinust väga lahke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac9755cdccccf79a"
+    },
+    "Jas#f0": {
+      "et": "*ahhetab*…Vau!! Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "752122ce569a1cca"
+    },
+    "Jas#f2": {
+      "et": "Mulle meeldivad kingitused! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cbfab7b64a930c7"
+    },
+    "Jas#f4": {
+      "et": "Kas see on kingitus? Oh…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f97c37b6ce80eeaf"
+    },
+    "Jas#f6": {
+      "et": "Õäk. See on jälk.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6de996e351fabf3"
+    },
+    "Jas#f8": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3afdda2c098fc834"
+    },
+    "Jodi#f0": {
+      "et": "Oh, sa oled selline kullake! See meeldib mulle väga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d4cff7321f19f15"
+    },
+    "Jodi#f2": {
+      "et": "Aitäh! See teeb mu päeva tõeliselt eriliseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4f660e50f7aca6d"
+    },
+    "Jodi#f4": {
+      "et": "Hmm, noh, ma saan selle alati komposti panna…",
+      "source": "real-spelling-punct",
+      "en_hash": "b8cf96b3adfc2409"
+    },
+    "Jodi#f6": {
+      "et": "*Öäkk*… Ma vihkan seda…",
+      "source": "real-spelling-punct",
+      "en_hash": "f06788adb55b26b9"
+    },
+    "Jodi#f8": {
+      "et": "See on sinust nii kena! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "deb68a680d603d6a"
+    },
+    "Kent#f0": {
+      "et": "Oh…! Ema andis mulle seda, kui ma väike poiss olin. See toob tagasi imelisi mälestusi. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "76c9b2e7998c43fc"
+    },
+    "Kent#f2": {
+      "et": "Hei, see on küll tõeliselt hea kingitus. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "680b6e009070676e"
+    },
+    "Kent#f4": {
+      "et": "Ah… See on… mis see täpselt on? Hmm…",
+      "source": "real-spelling-punct",
+      "en_hash": "0d7dd09493776225"
+    },
+    "Kent#f6": {
+      "et": "See… Seda anti mulle Gotoro vangilaagris. Ma olen püüdnud seda unustada. *väriseb*",
+      "source": "real-spelling-punct",
+      "en_hash": "490a0004d169fd81"
+    },
+    "Kent#f8": {
+      "et": "See on sinust lahke. See meeldib perele kindlasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b72fe7debf232d1"
+    },
+    "Krobus#f0": {
+      "et": "See on hämmastav kingitus. Minu rahva jaoks on suur au midagi sellist saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfba3aee87bd85e1"
+    },
+    "Krobus#f2": {
+      "et": "Suur aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e41164cb68b90cf"
+    },
+    "Krobus#f4": {
+      "et": "Inimestel on… huvitav maitse.",
+      "source": "real-spelling-punct",
+      "en_hash": "5ce17233d15d110f"
+    },
+    "Krobus#f6": {
+      "et": "Oh… Ee. Eks ma võtan selle vastu.",
+      "source": "real-spelling-punct",
+      "en_hash": "09e76180faa54d01"
+    },
+    "Krobus#f8": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8569efc4ed5a6273"
+    },
+    "Leah#f0": {
+      "et": "Oh! See on täpselt see, mida ma tahtsin! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe5ff2284428a7de"
+    },
+    "Leah#f2": {
+      "et": "See on tõesti tore kingitus! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7f6b8a66057f41b"
+    },
+    "Leah#f4": {
+      "et": "Hmm… Eks kõigil ole erinev maitse.",
+      "source": "real-spelling-punct",
+      "en_hash": "8ca46ee06892e61f"
+    },
+    "Leah#f6": {
+      "et": "See on üsna kohutav kingitus, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "08c49d23e8e5959c"
+    },
+    "Leah#f8": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8569efc4ed5a6273"
+    },
+    "Leo#f0": {
+      "et": "See meeldib mulle väga. Ma panen selle oma pessa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29fd74a44448a6eb"
+    },
+    "Leo#f2": {
+      "et": "Kas sa oled kindel? See on nii ilus…",
+      "source": "real-spelling-punct",
+      "en_hash": "43d096215bb5b518"
+    },
+    "Leo#f4": {
+      "et": "Oh… Ma ei tea, kas ma suudan seda seedida…",
+      "source": "real-spelling-punct",
+      "en_hash": "f798fa513fb63e22"
+    },
+    "Leo#f6": {
+      "et": "*nuuh* *nuuh*… Miks sa mulle seda annad? Kas tahad, et ma selle sinu eest maha matan?",
+      "source": "real-spelling-punct",
+      "en_hash": "b72d5ed03b26c856"
+    },
+    "Leo#f8": {
+      "et": "Ma võtan su kingituse vastu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bea0ebebc42af78"
+    },
+    "Lewis#f0": {
+      "et": "Vau, see on mu lemmik! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "dadcf906ae9b13d3"
+    },
+    "Lewis#f2": {
+      "et": "Aitäh, see on suurepärane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfc4ebbfc602da75"
+    },
+    "Lewis#f4": {
+      "et": "Noh, eks tähtis ole ikka mõte…",
+      "source": "real-spelling-punct",
+      "en_hash": "f6b19d79be107877"
+    },
+    "Lewis#f6": {
+      "et": "Mul hakkab sellest halb. Milline õudne kingitus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3786e052dfbd31cd"
+    },
+    "Lewis#f8": {
+      "et": "See on sinust väga kena. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a3094dc058ee725"
+    },
+    "Linus#f0": {
+      "et": "See on imeline! Sa tegid mu päeva tõesti eriliseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74246de59ce71cb1"
+    },
+    "Linus#f2": {
+      "et": "See on suurepärane kingitus. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a38cec3327c0f2f"
+    },
+    "Linus#f4": {
+      "et": "Hmm… See mulle eriti ei meeldi.",
+      "source": "real-spelling-punct",
+      "en_hash": "306936dc3708d929"
+    },
+    "Linus#f6": {
+      "et": "Miks sa mulle seda annad? Kas sa arvad, et mulle meeldib rämps ainult sellepärast, et elan telgis? See on kohutav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad7105ad1fe18838"
+    },
+    "Linus#f8": {
+      "et": "Kingitus? Kui tore.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4547419811d74c5"
+    },
+    "Marnie#f0": {
+      "et": "See on uskumatu kingitus! Aitäh!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "20781bfb00871822"
+    },
+    "Marnie#f2": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3afdda2c098fc834"
+    },
+    "Marnie#f4": {
+      "et": "Oh. Eks ma võtan selle siis vastu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "91853c50cf0a143d"
+    },
+    "Marnie#f6": {
+      "et": "See on väärtusetu. Ma ei saa sinust aru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e51febe680dd9a0"
+    },
+    "Marnie#f8": {
+      "et": "Aitäh! See näeb kena välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1919fea20aef1106"
+    },
+    "Maru#f0": {
+      "et": "Kas see on…? Oh vau, @! See on suurepärane!",
+      "source": "real-spelling-punct",
+      "en_hash": "4801471fd57109bf"
+    },
+    "Maru#f2": {
+      "et": "See on super kingitus! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6325ccaffa001a75"
+    },
+    "Maru#f4": {
+      "et": "Oh… See on mulle? Ma panen selle siia…",
+      "source": "real-spelling-punct",
+      "en_hash": "48d8cfd5cdcf515e"
+    },
+    "Maru#f6": {
+      "et": "Äkk! Sa arvasid, et see meeldib mulle?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8de80919e6e71c7e"
+    },
+    "Maru#f8": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f51bead488e14b65"
+    },
+    "Pam#f0": {
+      "et": "Hei-hei! See alles on midagi! Tuhat tänu, lapsuke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60c400b3064a17bb"
+    },
+    "Pam#f2": {
+      "et": "Sellega läks sul hästi, lapsuke. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "89fc07123294afda"
+    },
+    "Pam#f4": {
+      "et": "See pole lihtsalt minu rida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "022ac3e88b6c0f90"
+    },
+    "Pam#f6": {
+      "et": "Nüüd on see küll täiesti alatu.$u#$e#(Kas see on mingi kuri nali?)",
+      "source": "claude-opus-5-5",
+      "en_hash": "6961dc66bd7935c1"
+    },
+    "Pam#f8": {
+      "et": "Aitäh, lapsuke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dcdb40963bcd60d"
+    },
+    "Penny#f0": {
+      "et": "Aitäh! See meeldib mulle väga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec9c06bb49034c31"
+    },
+    "Penny#f2": {
+      "et": "Aitäh! See näeb eriline välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f589a663ee0488fa"
+    },
+    "Penny#f4": {
+      "et": "Ee, see on mulle? …Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "1fc150f11ed98dfb"
+    },
+    "Penny#f6": {
+      "et": "Ähh… Vabandust, aga ma vihkan seda täiega.",
+      "source": "real-spelling-punct",
+      "en_hash": "87573e51f33d2fb7"
+    },
+    "Penny#f8": {
+      "et": "Aitäh, see näeb kena välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "62a9575ff4d33253"
+    },
+    "Pierre#f0": {
+      "et": "See on mu kõigi aegade lemmik! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a51b74887e61bbea"
+    },
+    "Pierre#f2": {
+      "et": "See on sinust väga lahke. See meeldib mulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d346b42177e5a7d"
+    },
+    "Pierre#f4": {
+      "et": "See pole just päris minu lemmik…",
+      "source": "real-spelling-punct",
+      "en_hash": "0c64c7d61f4f7da0"
+    },
+    "Pierre#f6": {
+      "et": "Palun ära too mulle seda enam kunagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a7aa85929faa165"
+    },
+    "Pierre#f8": {
+      "et": "Kingitus? Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6600d08a83a3851a"
+    },
+    "Robin#f0": {
+      "et": "See on mulle? Vau, see meeldib mulle kohutavalt!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea634b656a4435f4"
+    },
+    "Robin#f2": {
+      "et": "Aitäh! See on tõesti tore!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e52d5fe8e507d04d"
+    },
+    "Robin#f4": {
+      "et": "Ee… miks?",
+      "source": "real-spelling-punct",
+      "en_hash": "d59d1f2fb22d88df"
+    },
+    "Robin#f6": {
+      "et": "Mis asi…? See on kohutav!",
+      "source": "real-spelling-punct",
+      "en_hash": "ee064ddc25cf32bc"
+    },
+    "Robin#f8": {
+      "et": "Aitäh. See võib kasuks tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0acd803a9c63b142"
+    },
+    "Sam#f0": {
+      "et": "Oo jaa! See on mu absoluutne lemmik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "207511754a8463ce"
+    },
+    "Sam#f2": {
+      "et": "Aitäh! See meeldib mulle väga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6742da69ff9ac44"
+    },
+    "Sam#f4": {
+      "et": "Hmm.. see on… huvitav.",
+      "source": "real-spelling-punct",
+      "en_hash": "c9084efc68d82d99"
+    },
+    "Sam#f6": {
+      "et": "Sa tõesti ei saa aru, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb72bfd8aa787026"
+    },
+    "Sam#f8": {
+      "et": "Sa said selle mulle? Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "207fe4f011c70a64"
+    },
+    "Sandy#f0": {
+      "et": "Ooo! Mulle meeldib nii väga orust kingitusi saada. Ma olen nii õnnelik!~",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8281b6f798b77d8"
+    },
+    "Sandy#f2": {
+      "et": "See näeb imeline välja. Suur aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0bca6627c8b038e3"
+    },
+    "Sandy#f4": {
+      "et": "Oh… Ee. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "7aa75ad03c73a0c0"
+    },
+    "Sandy#f6": {
+      "et": "*nuuh* …mis see on?",
+      "source": "real-spelling-punct",
+      "en_hash": "8a0ef5db6c252455"
+    },
+    "Sandy#f8": {
+      "et": "See on mulle? Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1495e1eb257098ac"
+    },
+    "Sebastian#f0": {
+      "et": "See meeldib mulle väga. Kust sa teadsid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfe46ce10cfb90c8"
+    },
+    "Sebastian#f2": {
+      "et": "Aitäh, see meeldib mulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df054f858041ab6e"
+    },
+    "Sebastian#f6": {
+      "et": "…Ma vihkan seda.",
+      "source": "real-spelling-punct",
+      "en_hash": "53c0bf1808737d39"
+    },
+    "Sebastian#f8": {
+      "et": "…aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "4c6ae37aa5869df9"
+    },
+    "Shane#f0": {
+      "et": "Oh vau, @! Kust sa teadsid, et see on mu lemmik?",
+      "source": "claude-opus-5-5",
+      "en_hash": "879275a6401153c0"
+    },
+    "Shane#f2": {
+      "et": "See on suurepärane! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "39040ca83cc6c1b9"
+    },
+    "Shane#f4": {
+      "et": "See ei meeldi mulle eriti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c96af235354704de"
+    },
+    "Shane#f6": {
+      "et": "Miks sa mulle oma prügi annad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "58830daecd1caca7"
+    },
+    "Shane#f8": {
+      "et": "Oh, sa tõid mulle midagi? Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8d7936c58c639d3"
+    },
+    "Vincent#f0": {
+      "et": "Vau, suur aitäh! See on super!",
+      "source": "claude-opus-5-5",
+      "en_hash": "08a3583b3b045e27"
+    },
+    "Vincent#f2": {
+      "et": "Mulle? Vau, aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "04c0e6887ea3ccb8"
+    },
+    "Vincent#f4": {
+      "et": "See pole eriti lõbus…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e29ce8c3910a2892"
+    },
+    "Vincent#f6": {
+      "et": "Äkk, mis see on?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed306221b8e8c560"
+    },
+    "Vincent#f8": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa7b1c1d5fb1fd6"
+    },
+    "Willy#f0": {
+      "et": "See on suurepärane! Kui ainult mu vana isa siin oleks. Ta oleks sellest hullusti vaimustuses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "03cfaa9b78ab750b"
+    },
+    "Willy#f2": {
+      "et": "See näeb suurepärane välja. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ab9c3e72772b7f1"
+    },
+    "Willy#f4": {
+      "et": "Hmmm… Sulle meeldivad sellised asjad? Vaat kus.",
+      "source": "real-spelling-punct",
+      "en_hash": "d3f06f253d49adf4"
+    },
+    "Willy#f6": {
+      "et": "… *nuuh*… Noh, eks ma viskan selle söödaämbrisse.",
+      "source": "real-spelling-punct",
+      "en_hash": "2b76f469726b895b"
+    },
+    "Willy#f8": {
+      "et": "Kingitus! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d99893e0d0369cd2"
+    },
+    "Wizard#f0": {
+      "et": "Ahh, see on täis võimsat salapärast energiat. See on minu uurimistööks väga kasulik. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "af039f0a0c466055"
+    },
+    "Wizard#f2": {
+      "et": "Suur tänu. Sellel esemel on väga huvitavad omadused.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a51f8065bcdad62"
+    },
+    "Wizard#f4": {
+      "et": "See?… Vist viskan selle leekidesse ja vaatan, mis juhtub.",
+      "source": "real-spelling-punct",
+      "en_hash": "d5cfa7bb9c0bc2e7"
+    },
+    "Wizard#f6": {
+      "et": "Ähh… Need on täiesti tavalised. Palun ära tüüta mind edaspidi sellistega.",
+      "source": "real-spelling-punct",
+      "en_hash": "5c092a462240313e"
+    },
+    "Wizard#f8": {
+      "et": "Aitäh. Ma arvan, et sellest on kasu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "44dc0b9c3159ea0c"
+    }
+  },
+  "untranslated": {}
+}

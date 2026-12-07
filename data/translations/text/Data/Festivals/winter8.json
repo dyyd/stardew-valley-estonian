@@ -1,0 +1,571 @@
+{
+  "asset": "Data/Festivals/winter8",
+  "rows": {
+    "Abigail": {
+      "et": "Mis sa mu lumekollist arvad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4c815747291785a"
+    },
+    "Abigail_spouse": {
+      "et": "Hei, kallis… vaata, see oled sina!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d6b03475cdc40bfc"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Kujuta ette, kui me elaksime koos iglus!$h#$e#See oleks lõbus, aga sinuga olen ma õnnelik ükskõik kus.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7986206ae372b49"
+    },
+    "Abigail_y2": {
+      "et": "Kas oled kunagi visanud peotäie kivikesi jäätunud järvele? See teeb väga ilusat häält.#$e#…Ära isale ütle, aga mul on selle mantli all Talvetähe kampsun.",
+      "source": "real-spelling-punct",
+      "en_hash": "b437c198b0edc117"
+    },
+    "Alex": {
+      "et": "Lumememmed on vist okei. Aga kõige rohkem ootan ma kevadet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3a985783947eb2c"
+    },
+    "Alex_spouse": {
+      "et": "Ma elan kalapüügivõistlusel sulle kaasa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eff2053e18b25784"
+    },
+    "Alex_spouse_y2": {
+      "et": "Hei! Sa võidad täna suure eduga, ma tean seda. Tee meile au!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4df2caeb1d0a404"
+    },
+    "Alex_y2": {
+      "et": "Kas arvad, et keegi pahandaks, kui ma pärast pidu jäätunud järves suplema läheksin?#$e#Kuulsin, et jäävannid on lihastele head.",
+      "source": "claude-opus-5-5",
+      "en_hash": "113ab7f089e81b31"
+    },
+    "Caroline": {
+      "et": "Kuidas su talv läheb, @?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "824249abc0ef49a5"
+    },
+    "Caroline_y2": {
+      "et": "Tere, @. Kas sa leiad sel talvel talutööde kõrvalt aega puhata?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "3334c3c0b41cbd33"
+    },
+    "Clint": {
+      "et": "Emily hakkas mind niisama aitama… kas see tähendab midagi? *neelatus*$4",
+      "source": "real-spelling-punct",
+      "en_hash": "1d6b01478e65d5ef"
+    },
+    "Clint_y2": {
+      "et": "Need lumetükid ei taha pallideks kokku jääda…$0#$e#Ma vist töötan kuumas paremini kui külmas.$2",
+      "source": "real-spelling-punct",
+      "en_hash": "b69822c1069d9955"
+    },
+    "Demetrius": {
+      "et": "Tead mis? Mul oleks vist pidanud jope seljas olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d95c46c8ef45b4b"
+    },
+    "Demetrius_y2": {
+      "et": "Jää… tõepoolest väga sügavmõtteline aine. See on eluks vajalik, nii et sobib hästi kujude jaoks, mis kujutavad elusolendeid.",
+      "source": "real-spelling-punct",
+      "en_hash": "6026499be3ed0bf2"
+    },
+    "DickWin#q0": {
+      "et": "Siin on sinu auhind, Willy. Naudi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "317740e14e73fb8b"
+    },
+    "DickWin#q1": {
+      "et": "Noh, see oli selle aasta Jääpidu. Aitäh kõigile tulemast!#$b#Nüüd laseme need vaesed kalad vabaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cc47ac9bdb7ac8a4"
+    },
+    "DickWin#q2": {
+      "et": "Ma ei võitnud võistlust, aga ikkagi oli lõbus! On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df3f565847f17db1"
+    },
+    "DickWin_y2#q0": {
+      "et": "Siin on sinu auhind, Willy. Naudi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "317740e14e73fb8b"
+    },
+    "DickWin_y2#q1": {
+      "et": "Noh, see oli selle aasta Jääpidu. Aitäh kõigile tulemast!#$b#Nüüd laseme need vaesed kalad vabaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cc47ac9bdb7ac8a4"
+    },
+    "DickWin_y2#q2": {
+      "et": "Ma ei võitnud võistlust, aga ikkagi oli lõbus! On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df3f565847f17db1"
+    },
+    "Elliott": {
+      "et": "Ma võtan täna jääpüügivõistlusest osa. Miks mitte?#$e#Willy kaotab küll väga harva.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cff8dc9b28449b8b"
+    },
+    "Elliott_spouse": {
+      "et": "Ma tean, et sa võidad mind kalapüügivõistlusel, aga see pole oluline. Ma olen siin lihtsalt lõbu pärast.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a46d6c4d7247d39"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Ma olen oma kalapüügitehnikat harjutanud. Ma ei hoia sinu vastu tagasi, mu kallis.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "b61c49341b24f19f"
+    },
+    "Elliott_y2": {
+      "et": "Vaata, see on mu salarelv… pudelike head kanget jooki, et enne vilet huuli niisutada…",
+      "source": "real-spelling-punct",
+      "en_hash": "fef1062ff9fea0ba"
+    },
+    "Emily": {
+      "et": "Vau, see lumememm vajab uut välimust. Kes selle tegi?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d9de1f8ec0da683"
+    },
+    "Emily_spouse_y2": {
+      "et": "Tadaa! See oled sina!#$e#Mis? Sa ei näe sarnasust? Minu meelest on see täiuslik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f70c1d200bca0538"
+    },
+    "Emily_y2": {
+      "et": "Lumememm peab ikka korralik välja nägema! Kas torukübar ja sall pole stiilsed?",
+      "source": "claude-opus-5-5",
+      "en_hash": "39e52a0dd0fa2120"
+    },
+    "Evelyn": {
+      "et": "Kas ma olen sulle kunagi rääkinud, kuidas George ja mina tutvusime? Ta viskas mind just sellel peol lumepalliga.#$e#Ta oli tol ajal härrasmees ja tuli vaatama, kas minuga on kõik korras.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "08b2a45a9e734463"
+    },
+    "Evelyn_y2": {
+      "et": "Kunagi ei tea… see võib olla viimane kord, kui ma Alexiga lumememme teen.#$e#Elu on lühike, kullake. Hinda iga hetke.",
+      "source": "real-spelling-punct",
+      "en_hash": "3fcbfe81250040a9"
+    },
+    "George": {
+      "et": "Hmhh… Naine vedas mind selle pärast külma kätte?",
+      "source": "real-spelling-punct",
+      "en_hash": "be7405cbf5461c48"
+    },
+    "George_y2": {
+      "et": "Kui oled sama vana ja kiilas nagu mina, on vaja head sooja mütsi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cb4fdcba9ba02a6"
+    },
+    "Gus": {
+      "et": "Vabandust, et süüa pole.#$e#Oota ainult Talvetähe peoni. Su kõht on mitu päeva täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d0ce2f02a9d8b26"
+    },
+    "Gus_y2": {
+      "et": "Olen liiga palju aega toas istunud ja ruudupalli vaadanud… hea on karge talveõhu kätte saada.",
+      "source": "real-spelling-punct",
+      "en_hash": "6410590c031e98d7"
+    },
+    "Haley": {
+      "et": "Talv polegi vist nii halb… lumes mängimine võib olla lõbus!",
+      "source": "real-spelling-punct",
+      "en_hash": "6d8f2aa4be562535"
+    },
+    "Haley_spouse": {
+      "et": "Brr… selle lumememme tegemisest on mu käed külmunud.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "504bb29c8a045736"
+    },
+    "Haley_spouse_y2": {
+      "et": "Tule siia, ma sean su juuksed korda… Ma teen sinust võistluse ajal hoogsa pildi!",
+      "source": "real-spelling-punct",
+      "en_hash": "524b3ff238d06280"
+    },
+    "Haley_y2": {
+      "et": "Hea, et mul kõrvaklapid peas on, siin on jäiselt külm!$0#$e#Sel aastal võtsin kaamera kaasa. Valgus on talviseks pildistamiseks täiuslik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "77c39c9abe0c32c1"
+    },
+    "Harvey": {
+      "et": "Väga külm või kuum ilm võib keha palju koormata, nii et pane end soojalt riidesse!#$e#Oh, ja naudi pidu!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "087a89ed15c52c7f"
+    },
+    "Harvey_spouse": {
+      "et": "Ma unistan meie soojast kaminatulest kodus…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "76ab8cb9a51fd527"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Tere, kallis. Edu tänasel jääpüügivõistlusel.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "245edc88eb4b66d3"
+    },
+    "Harvey_y2": {
+      "et": "Ma poleks pidanud täna hommikul vurrudele vaha panema, need on kõvaks külmunud! Oh sa poiss…$2#$e#Noh, kui sul jäänaela vaja on, tead, kust mind leida…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0fd2fa45758a0a3a"
+    },
+    "Jas": {
+      "et": "Ma tahan talle porgandnina panna!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc9b13a20ae70742"
+    },
+    "Jas_y2": {
+      "et": "Kas kaladel seal all külm ei hakka?$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "38037ba8f4573339"
+    },
+    "Jodi": {
+      "et": "Mets näeb talvel ilus välja, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0847f950cbf553c3"
+    },
+    "Jodi_y2": {
+      "et": "Sellised kokkutulekud on hea viis naabritega kogukonda luua.#$e#On tore, kuidas külm ilm inimesi kokku toob.",
+      "source": "claude-opus-5-5",
+      "en_hash": "16fcafbbb50097cc"
+    },
+    "Kent": {
+      "et": "Mulle meeldib talv. See on rahulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "acde32de58f2c3e6"
+    },
+    "Kent_y2": {
+      "et": "Kas oled võistluseks valmis? Me kõik arvame, et sa võidad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5f258b45bbab24a"
+    },
+    "Leah": {
+      "et": "Oh, jää. Ilus materjal skulptuuride jaoks, aga nii üürike.#$e#Aga võib-olla teeb just see kunsti veel paremaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cca7833dba1d874d"
+    },
+    "Leah_spouse_y2": {
+      "et": "Kunagi peaksin ma sulle õpetama, kuidas jääst kujusid teha! See oleks lõbus!$h#$e#Mul oleks väga huvitav näha, mida sa välja mõtled.",
+      "source": "claude-opus-5-5",
+      "en_hash": "813cdd0c2969fc05"
+    },
+    "Leah_y2": {
+      "et": "Jääd tuleb enne lõikamist veidi soojendada, muidu ei saa sellele kuju anda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fef8d6283e67e156"
+    },
+    "Leo": {
+      "et": "Iglu oleks kaks korda soojem, kui seintesse sulgi toppida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d922d849e8e3837e"
+    },
+    "Leo_y2": {
+      "et": "*krõnks* *krõnks* Lumi teeb naljakat häält, kui sellele astud!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6de838b629c415b"
+    },
+    "Lewis": {
+      "et": "Tere tulemast Jääpeole!#$e#Tänase peo tipphetk on jääpüügivõistlus. Me tegime selle \"jäätunud järve\" ja täitsime selle kaladega.#$b#Anna lihtsalt teada, kui oled võistlemiseks valmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7db217be602e6f12"
+    },
+    "Lewis_y2": {
+      "et": "Tere, @. Jälle on käes aasta see aeg, kui toimub jääpüügipidu.#$b#Räägi minuga, kui oled võistluse alustamiseks valmis!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "9836954b89374db6"
+    },
+    "Linus": {
+      "et": "Iglu ehitamise kunsti õppisin ma tundraelanikelt, kes elavad jäätunud mere taga.#$e#See oli palju aastaid tagasi.$h#$e#Iglu on tore kodu, aga lihtsam on aasta läbi oma telgis elada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a9780ff6f061758"
+    },
+    "Linus_y2": {
+      "et": "Ahh… Mets on jäänud oma pikka talveunne…$1",
+      "source": "real-spelling-punct",
+      "en_hash": "5a87c9874ce73659"
+    },
+    "Marlon": {
+      "et": "Hei, tere päevast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1115317c5529d22"
+    },
+    "Marlon_y2": {
+      "et": "See aastaaeg polegi nii halb. Talvel pole putukaid…#$e#Kas arvad, et suudad sel aastal Willyt võita? Ta on kõva vastane…",
+      "source": "real-spelling-punct",
+      "en_hash": "d8c5908f3a7f4d60"
+    },
+    "Marnie": {
+      "et": "Mul on kahju kõigist vaestest külmetavatest loomadest seal väljas.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "a849bacf496a6596"
+    },
+    "Marnie_y2": {
+      "et": "Ohh… See põrsas näeb nii soojalt riides armas välja!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "4346a55efc503a7c"
+    },
+    "Maru": {
+      "et": "Lumememmede tegemisel ei ole ma eriti loominguline.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "efc04317922ec4e4"
+    },
+    "Maru_spouse_y2": {
+      "et": "Sa saad seal suurepäraselt hakkama, kallis! Püsi lihtsalt rahulik ja keskendunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78cc0cc356859d7e"
+    },
+    "Maru_y2": {
+      "et": "Hästi tehtud lumememme saladus algab tasasest alusest ja sellest, et ülemine osa poleks liiga raske.$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "481281830b1a75bf"
+    },
+    "OtherPlayerWin#q0": {
+      "et": "Ma ei võitnud võistlust, aga ikkagi oli lõbus! On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df3f565847f17db1"
+    },
+    "Pam": {
+      "et": "Ma kavatsen jääpüügivõistluse võita!#$e#Willyt on küll raske võita… Ta teeb selliseid asju päeval ja öösel.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "37f3092db517beb4"
+    },
+    "Pam_y2": {
+      "et": "$y 'Eelmisel aastal kaotasin, sest valisin halva koha. Mul on hea tunne, et seekord läheb teisiti._Ma ei usu, et koht on oluline._Hah. Seda ütled sina! Ma tõestan, et sa eksid._Ma võidan sind ikkagi._...$4_Noh, edu sulle._Sulle ka, lapsuke.'",
+      "source": "claude-opus-5-5",
+      "en_hash": "90617c63e4314a38"
+    },
+    "Penny": {
+      "et": "$y 'Hmm... Millise lumememme me teeme?_Klassikalise. Porgandnina, kõrge kübar, sall._Vist ongi kõige parem klassika juurde jääda, eks?$h_Midagi lahedat. Jääpurikatest tundlad, männikäbidest silmad._Olgu! See kõlab lõbusalt.$h_Lumememmed on igavad. Mõtle julgelt!_Ee, olgu... Ma vist jään millegi tavalisema juurde.'",
+      "source": "claude-opus-5-5",
+      "en_hash": "91880aa8be104c26"
+    },
+    "Penny_spouse": {
+      "et": "Kas sa võtad sel aastal kalapüügivõistlusest osa, @? Mu ema tahab väga tõsiselt võita.",
+      "source": "claude-opus-5-5",
+      "en_hash": "96f9e538dc7a7cd0"
+    },
+    "Penny_spouse_y2": {
+      "et": "Kui koju jõuame, teeme tule üles ja joome kuuma kakaod.$0#$e#…vahukommidega?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9a34510700c9d411"
+    },
+    "Penny_y2": {
+      "et": "Ma olen liiga närvis, et jäätunud järvel kõndida…#$e#Kord lugesin raamatut, kus üks tüdruk kukkus läbi jää.#$b#Temaga oli kõik korras! Aga… sellest ajast peale olen ma ettevaatlik.",
+      "source": "real-spelling-punct",
+      "en_hash": "20fa7aefe09bfae3"
+    },
+    "Pierre": {
+      "et": "See lumi on nii külm, et ma ei tunne enam oma sõrmi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "97bd51737f9aafc3"
+    },
+    "Pierre_y2": {
+      "et": "Meie perel on ühesugused Talvetähe kampsunid.#$e#Kui ainult Abigail ka oma selga paneks…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "090ba0913bfff3ee"
+    },
+    "Robin": {
+      "et": "Vabandust, aga jäämüüride voolimine nõuab kogu mu tähelepanu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "87766937b5a9b1b7"
+    },
+    "Robin_y2": {
+      "et": "Jääst kujude tegemine on minu jaoks tore väljakutse. See on eriline materjal, millega ma pole harjunud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7b138b4da754f78"
+    },
+    "Sam": {
+      "et": "Hei, @. Kas sa võtad jääpüügivõistlusest osa?#$e#Oh, mina mitte. Ma ei oska kala püüda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "22837f7ec0d8c899"
+    },
+    "Sam_spouse": {
+      "et": "Kas sul külm ei ole? Kas oled kindel, et sa mu jopet ei taha?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c696338db10b4cc"
+    },
+    "Sam_spouse_y2": {
+      "et": "Sa peaksid mulle kunagi õpetama, kuidas õnge kasutada. Ma arvan, et mul tuleks see hästi välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d89a023e9562f558"
+    },
+    "Sam_y2": {
+      "et": "Hei, miks sa naerad? Ta pole veel valmiski!#$e#Oota ainult… kui me valmis saame, on ta üks uhke lumememm.",
+      "source": "real-spelling-punct",
+      "en_hash": "836dc95ab14ee5f9"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Külm? Ei, mul ei hakka kunagi külm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0964ce61273bd392"
+    },
+    "Sebastian_spouse": {
+      "et": "Ära minu pärast muretse, mul ei hakka kunagi külm…",
+      "source": "real-spelling-punct",
+      "en_hash": "7d909e0cff6e45a0"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Hei, sa pead täna tingimata võistluse võitma.$0#$e#Ee… noh, ma vist tegin Marloniga väikese kihlveo…$1",
+      "source": "real-spelling-punct",
+      "en_hash": "9af4aaa5091e535f"
+    },
+    "Sebastian_y2": {
+      "et": "Kas oled kunagi märganud, kui vaikne on lumes?",
+      "source": "claude-opus-5-5",
+      "en_hash": "09308685453c6cb6"
+    },
+    "Shane": {
+      "et": "Kui see minu teha oleks, peaksime selle asemel ilmselt kõrtsis pitsapidu…",
+      "source": "owner-feedback",
+      "en_hash": "5a6db8a430e15a91"
+    },
+    "Shane_spouse_y2": {
+      "et": "Mäletad, kuidas me istusime vana tiigi ääres ja jagasime õlut? See oli kuskil siin lähedal.#$e#Noh, parem on minevikus mitte kinni olla… isegi head mälestused teevad mulle haiget.",
+      "source": "real-spelling-punct",
+      "en_hash": "6799d9de8ce5d1df"
+    },
+    "Shane_y2": {
+      "et": "Talv võib loomadele väga raske olla. Kas sa panid oma kanaladesse ja lautadesse soojendid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec67046bb1604c4c"
+    },
+    "Vincent": {
+      "et": "Ma nägin seal all suurt kala!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d302e4d76f0b18c6"
+    },
+    "Vincent_y2": {
+      "et": "Mu suur vend aitab mul lumememme ehitada!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "cae24932cc506047"
+    },
+    "Willy": {
+      "et": "$y 'Hei, @. Kas oled jääpüügiks valmis?_Jah. Ma annan endast parima!_Nii see peab olema!$h_Jah, ja ma võidan sind!_Eks näis.$h_Ausalt öeldes ei. Ma olen kalapüügis kehv._Noh, siis võta seda kui head harjutust!$h'",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb14ecd03a9d6e44"
+    },
+    "Willy_y2": {
+      "et": "Jah, terve linn vaatab täna meie väikest võistlust. Teeme neile kõigile korraliku etenduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "abca2b5b1a4a8839"
+    },
+    "Wizard": {
+      "et": "Hiilid minema, et mu imelikku torni külastada? Tavalise inimese kohta oled sa küll veider.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94ca0872cf93a59e"
+    },
+    "Wizard_y2": {
+      "et": "Hmm? Kuidas sa siia said?#$e#Ära minust välja tee. Ma lihtsalt vaatlen…",
+      "source": "real-spelling-punct",
+      "en_hash": "ea285e287692609e"
+    },
+    "afterIceFishing#q0": {
+      "et": "Vau, see on küll palju kalu!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "af1aa8f3ae3a3992"
+    },
+    "afterIceFishing#q1": {
+      "et": "*öögib*… see hais…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a762a212f6a94b3f"
+    },
+    "afterIceFishing#q2": {
+      "et": "Ja nüüd selle aasta jääpüügivõistluse võitja…",
+      "source": "real-spelling-punct",
+      "en_hash": "90c09aad671c9bb6"
+    },
+    "afterIceFishing#q3": {
+      "et": "Siin on sinu auhind! Naudi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "badf0efa1ede743e"
+    },
+    "afterIceFishing#q4": {
+      "et": "Noh, see oli selle aasta Jääpidu. Aitäh kõigile tulemast!#$b#Nüüd laseme need vaesed kalad vabaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f728a2cdf3230ab6"
+    },
+    "afterIceFishing#q5": {
+      "et": "Ma ei suuda uskuda, et võitsin! Noh, on aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5ceeefb2e48bd55"
+    },
+    "afterIceFishing_y2#q0": {
+      "et": "Muljetavaldav, küll on palju kalu püütud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "66595d1802f2b98a"
+    },
+    "afterIceFishing_y2#q1": {
+      "et": "*öögib*… Sellise haisuga ei harju ma iial…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "025db17b5a3de4ec"
+    },
+    "afterIceFishing_y2#q2": {
+      "et": "Ja nüüd selle aasta jääpüügivõistluse võitja…",
+      "source": "real-spelling-punct",
+      "en_hash": "90c09aad671c9bb6"
+    },
+    "afterIceFishing_y2#q3": {
+      "et": "Siin on sinu auhind! Naudi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "badf0efa1ede743e"
+    },
+    "afterIceFishing_y2#q4": {
+      "et": "Noh, see oli selle aasta Jääpidu. Aitäh kõigile tulemast!#$b#Nüüd laseme need vaesed kalad vabaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cc47ac9bdb7ac8a4"
+    },
+    "afterIceFishing_y2#q5": {
+      "et": "Ma ei suuda uskuda, et võitsin! Noh, on aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5ceeefb2e48bd55"
+    },
+    "mainEvent#q0": {
+      "et": "Olgu, kõik. Alustame selle aasta jääpüügivõistlust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b1c40c815f5f6ea"
+    },
+    "mainEvent#q1": {
+      "et": "Võistlejad, eesmärk on kahe minutiga antud õngedega nii palju kalu püüda kui võimalik.#$b#Kalad tuleb püüda siit, nendest jääaukudest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5fe1981e3829d495"
+    },
+    "mainEvent#q2": {
+      "et": "Noh, kas kõik on valmis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e1c3792b6e2e7ad"
+    },
+    "mainEvent#q3": {
+      "et": "Alustage!",
+      "source": "claude-opus-5-5",
+      "en_hash": "21af5ebabc924685"
+    },
+    "mainEvent_y2#q0": {
+      "et": "Olgu, kõik. Alustame selle aasta jääpüügivõistlust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b1c40c815f5f6ea"
+    },
+    "mainEvent_y2#q1": {
+      "et": "Võistlejad, antud õngedega tuleb nendest jääaukudest püüda nii palju kalu kui võimalik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3aa8521500cbc1c0"
+    },
+    "mainEvent_y2#q2": {
+      "et": "Kas kõik on valmis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "96123adc56a4db72"
+    },
+    "mainEvent_y2#q3": {
+      "et": "Alustage!",
+      "source": "claude-opus-5-5",
+      "en_hash": "21af5ebabc924685"
+    },
+    "name": {
+      "et": "Jääpidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a2130899af0f9f9"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,76 @@
+{
+  "asset": "Strings/WorldMap",
+  "rows": {
+    "GingerIsland_East_JungleHut": {
+      "et": "Džunglionn",
+      "source": "owner-feedback",
+      "en_hash": "81698b845273af10"
+    },
+    "GingerIsland_North_DigSite": {
+      "et": "Väljakaevamised",
+      "source": "claude-opus-5-5",
+      "en_hash": "5111c6ae88314490"
+    },
+    "GingerIsland_North_FieldOffice": {
+      "et": "Välibüroo",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cc9f408fc9b3f7a"
+    },
+    "GingerIsland_North_Trader": {
+      "et": "Saare kaupmees",
+      "source": "claude-opus-5-5",
+      "en_hash": "549366e01c842322"
+    },
+    "GingerIsland_North_Volcano": {
+      "et": "Vulkaan",
+      "source": "claude-opus-5-5",
+      "en_hash": "e36bc30435af8559"
+    },
+    "GingerIsland_SouthEast_PirateCove": {
+      "et": "Piraadikoobas",
+      "source": "claude-opus-5-5",
+      "en_hash": "24cd4f5a9cf1768e"
+    },
+    "GingerIsland_South_Dock": {
+      "et": "Willy paat",
+      "source": "claude-opus-5-5",
+      "en_hash": "20cdad282432ed45"
+    },
+    "GingerIsland_South_Resort": {
+      "et": "Kuurort",
+      "source": "claude-opus-5-5",
+      "en_hash": "9361c21da75eddcd"
+    },
+    "GingerIsland_West_BirdieShack": {
+      "et": "Birdie hurtsik",
+      "source": "claude-opus-5-5",
+      "en_hash": "748e0acec0dc5fe0"
+    },
+    "GingerIsland_West_GourmandCave": {
+      "et": "Gurmaanist konn",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dd7099adcba858d"
+    },
+    "GingerIsland_West_House": {
+      "et": "Saare talumaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "951141c557c8aa6f"
+    },
+    "GingerIsland_West_QiWalnutRoom": {
+      "et": "Qi pähklituba",
+      "source": "claude-opus-5-5",
+      "en_hash": "99cbfd4adbbc176b"
+    },
+    "GingerIsland_West_Shipwreck": {
+      "et": "Laevavrakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed615dadd5af9cbb"
+    },
+    "GingerIsland_West_TigerSlimeGrove": {
+      "et": "Tiigerlimukate salu",
+      "source": "owner-feedback",
+      "en_hash": "d7070ed65829e9d7"
+    }
+  },
+  "untranslated": {}
+}

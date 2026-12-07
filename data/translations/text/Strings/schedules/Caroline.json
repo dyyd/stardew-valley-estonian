@@ -1,0 +1,51 @@
+{
+  "asset": "Strings/schedules/Caroline",
+  "rows": {
+    "Fri.000": {
+      "et": "Lõpuks ometi… Natuke aega iseendale.",
+      "source": "real-spelling-punct",
+      "en_hash": "3ee0493226f5f202"
+    },
+    "Sun.000": {
+      "et": "Altariruumi ehitasid eelmised omanikud. Me pole usklikud, aga laseme teistel linlastel seda kasutada, kui nad tahavad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52ee49ce2536d55e"
+    },
+    "Tue.000": {
+      "et": "Hmm… Kas peaksin täna aeroobikatrenni jaoks midagi erilist selga panema?",
+      "source": "real-spelling-punct",
+      "en_hash": "0230a450deb0c0b0"
+    },
+    "Tue.001": {
+      "et": "Sa näed väga heas vormis välja, Jodi! Need hantlid teevad imesid, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1bcdadfa478ef248"
+    },
+    "Tue.002": {
+      "et": "Mmff… Vist olen täna küpsised ära teeninud. *krõmps*.",
+      "source": "real-spelling-punct",
+      "en_hash": "2f6ed83a97ba1c3e"
+    },
+    "fall_25.000": {
+      "et": "Mul on täna iga-aastane kontroll. Vähemalt ei pea ma kaugele kõndima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f53471ee8d066a35"
+    },
+    "fall_25.001": {
+      "et": "Sa tulid ka arsti juurde? Mis juhtus?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3684fdfc4e674a1c"
+    },
+    "fall_25.002": {
+      "et": "Vabandust, mul on doktor Harveyle vaja mõned asjad omavahel öelda…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "e3094cf38b49c71d"
+    },
+    "winter_16.000": {
+      "et": "Teen täna õhtul kõik pühadeostud ära! Anna teada, kui näed Pierre'it tulemas…",
+      "source": "real-spelling-punct",
+      "en_hash": "bb571e5f3eba86e8"
+    }
+  },
+  "untranslated": {}
+}

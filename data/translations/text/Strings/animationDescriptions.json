@@ -1,0 +1,111 @@
+{
+  "asset": "Strings/animationDescriptions",
+  "rows": {
+    "abigail_videogames": {
+      "et": "Õäh… Ma surin jälle! See mäng on nii raske…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "57321b0d4959a683"
+    },
+    "alex_lift_weights": {
+      "et": "Mmhh… Ei saa rääkida.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "b6520e9985ea91f7"
+    },
+    "caroline_exercise": {
+      "et": "Ära vaata! Ma olen üleni punane ja higine.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d2145dfc26c4713"
+    },
+    "demetrius_dance": {
+      "et": "%Demetrius on hõivatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b77138a81411d25"
+    },
+    "demetrius_read": {
+      "et": "Siin Stardew Valleys oleme muust maailmast eraldatud. Võib-olla on see hea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a638c21a7375d5b"
+    },
+    "emily_exercise": {
+      "et": "Treenimine võib olla lõbus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f3d57fc6e649383"
+    },
+    "haley_photo": {
+      "et": "%Haley on oma kaamerasse nii süvenenud, et ei märka sind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a8a1ed6776f8228"
+    },
+    "harvey_examine_left": {
+      "et": "Hoia nüüd paigal… Hinga minu jaoks sügavalt sisse.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "28c44b5dfbb1b7a0"
+    },
+    "harvey_radio": {
+      "et": "%Harvey paistab praegu hõivatud olevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "692b614e5a6e81ed"
+    },
+    "jodi_exercise": {
+      "et": "Mmhh… Sisse hingata… Mmhh… Välja hingata.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "d280609a949b98a2"
+    },
+    "marnie_exercise": {
+      "et": "%Marnie naeratab sulle läbi higiloori.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4173e0c50b590a1"
+    },
+    "penny_wave_left": {
+      "et": "See linn on turvaline, aga ma saadan lapsed ikkagi alati koju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c3a0381369b4b44"
+    },
+    "robin_dance": {
+      "et": "%Robin on hõivatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "08f15ec938423719"
+    },
+    "robin_exercise": {
+      "et": "Mu käed on tugevad… *ähh*… aga jalgadega on veel tööd… *ahh*",
+      "source": "real-spelling-punct",
+      "en_hash": "10f45ca2a59f113f"
+    },
+    "sam_gameboy": {
+      "et": "Üks hetk… Pean selle taseme läbi tegema.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "158ec978867bd116"
+    },
+    "sam_guitar": {
+      "et": "%Sam harjutab usinalt kitarri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "397724d3afcde96e"
+    },
+    "sam_pool": {
+      "et": "$c .5#Hmm… Kui annan valgele pallile natuke pealtvindi, siis ehk saaksin…$7#$e#*Ohh*… Ma pole eriti hea.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "395b661db7ac0224"
+    },
+    "sam_skateboarding": {
+      "et": "%Sam üritab kickflippi teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "210ecd8fccd8f199"
+    },
+    "sam_work": {
+      "et": "%Sam on tööl… parem ära tee talle pahandust.",
+      "source": "real-spelling-punct",
+      "en_hash": "b8561689a6b1ca91"
+    },
+    "shane_work": {
+      "et": "%Shane on süvenenud töösse. Ta ei paista olevat jutuhimuline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5835fe572f23ee81"
+    },
+    "vincent_read_right": {
+      "et": "Preili Penny ütleb, et pean selle raamatu enne läbi lugema, kui mängima lähen.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "c10a2c1d08e0bc91"
+    }
+  },
+  "untranslated": {}
+}

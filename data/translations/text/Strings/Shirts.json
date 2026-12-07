@@ -1,0 +1,1996 @@
+{
+  "asset": "Strings/Shirts",
+  "rows": {
+    "80sShirt_Description": {
+      "et": "Lahe õlalt maha vajuv T-särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "609be237373a8450"
+    },
+    "80sShirt_Name_Female": {
+      "et": "80ndate särk (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a1c2191494d387a"
+    },
+    "80sShirt_Name_Male": {
+      "et": "80ndate särk (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e2ccba39744ca6c"
+    },
+    "AntiquityShirt_Description": {
+      "et": "Iidse mustriga särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa3d270d1132efdd"
+    },
+    "AntiquityShirt_Name": {
+      "et": "Antiikne särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbaec01a079743ed"
+    },
+    "AquamarineShirt_Description": {
+      "et": "Akvamariinsinine särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eec9c1ff40ef4979"
+    },
+    "AquamarineShirt_Name": {
+      "et": "Akvamariinsinine särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "af85f4f5cd45ff4e"
+    },
+    "ArcaneShirt_Description": {
+      "et": "Sellest rõivast õhkub mingit väge.",
+      "source": "claude-opus-5-5",
+      "en_hash": "879535e0a9f60436"
+    },
+    "ArcaneShirt_Name": {
+      "et": "Salapärane särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "8378a8d42aa87399"
+    },
+    "BackpackShirt_Description": {
+      "et": "Lihtne särk ja lõuendist seljakott.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7477aa86b97d205"
+    },
+    "BackpackShirt_Name": {
+      "et": "Seljakotiga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a9841fd550f928f"
+    },
+    "BananaShirt_Description": {
+      "et": "Kui sulle juhtumisi banaanid meeldivad, kaalu seda särki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7b95afff6f6be66"
+    },
+    "BananaShirt_Name": {
+      "et": "Banaanisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6cdaec1e053920e"
+    },
+    "BandanaShirt_1195_Description": {
+      "et": "Bandaanaga särk, mis hoiab su kaela väga puhtana.",
+      "source": "claude-opus-5-5",
+      "en_hash": "62440504edfdcd52"
+    },
+    "BandanaShirt_1195_Name": {
+      "et": "Bandaanaga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "108c98a28c18e9cf"
+    },
+    "BandanaShirt_1203_Description": {
+      "et": "Bandaanaga särk, mis kaitseb su kaela.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0bb6e061d9e169e"
+    },
+    "BandanaShirt_1203_Name": {
+      "et": "Bandaanaga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "108c98a28c18e9cf"
+    },
+    "BandanaShirt_Description": {
+      "et": "Bandaanaga särk, mis hoiab su kaela pehmena.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d18951750a3e672"
+    },
+    "BandanaShirt_Name": {
+      "et": "Bandaanaga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "108c98a28c18e9cf"
+    },
+    "BasicPullover_Description": {
+      "et": "See on lihtne pullover.",
+      "source": "claude-opus-5-5",
+      "en_hash": "010bc77d2393d19c"
+    },
+    "BasicPullover_Name_Female": {
+      "et": "Lihtne pullover (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8d79403d1beb364"
+    },
+    "BasicPullover_Name_Male": {
+      "et": "Lihtne pullover (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f4baeb7aa2ecaf8"
+    },
+    "BeltedCoat_Description": {
+      "et": "Sametine must mantel silmatorkava vööga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d1e3855b7d1a974"
+    },
+    "BeltedCoat_Name": {
+      "et": "Vööga mantel",
+      "source": "claude-opus-5-5",
+      "en_hash": "50eeb34220c89b0f"
+    },
+    "BikiniTop_Description": {
+      "et": "Suve põhivara.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27dc1a2845a26118"
+    },
+    "BikiniTop_Name": {
+      "et": "Bikiinipluus",
+      "source": "claude-opus-5-5",
+      "en_hash": "fafadf43ad914f10"
+    },
+    "BlackLeatherJacket_Description": {
+      "et": "Lahe jakk sügavmustast nahast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "13b19c7890a266a6"
+    },
+    "BlackLeatherJacket_Name": {
+      "et": "Must nahktagi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6407112b4800d7e"
+    },
+    "BlacksmithApron_Description": {
+      "et": "Antud edasi põlvest põlve.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe7de400dc7c3afd"
+    },
+    "BlacksmithApron_Name": {
+      "et": "Sepapõll",
+      "source": "claude-opus-5-5",
+      "en_hash": "26fa2197a4604a5a"
+    },
+    "BlueButtonedVest_Description": {
+      "et": "Sinine särk värvitavate varrukatega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "86b65f659db87fab"
+    },
+    "BlueButtonedVest_Name": {
+      "et": "Sinine nööpidega vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef935daa94aef3f4"
+    },
+    "BlueHoodie_Description": {
+      "et": "Sportlik sinine kapuutsiga pusa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2f09187de793f4f"
+    },
+    "BlueHoodie_Name": {
+      "et": "Sinine kapuutsiga pusa",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce88ea1ad84f774d"
+    },
+    "BlueLongVest_Description": {
+      "et": "Pikk sinine vest halli särgi peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "54d11014b92c7428"
+    },
+    "BlueLongVest_Name": {
+      "et": "Sinine pikk vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7cdf80ea2b8f566"
+    },
+    "BoboShirt_Description": {
+      "et": "Roosa särk, millel on kummalise välimusega tüüp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e930550a0cceee18"
+    },
+    "BoboShirt_Name": {
+      "et": "Bobo särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f22ea40114b4109"
+    },
+    "BomberJacket_Description": {
+      "et": "Paks ja vastupidav jope, mida kandsid kunagi hävituslendurid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dffe77f96be62d97"
+    },
+    "BomberJacket_Name": {
+      "et": "Lendurijope",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0b46f680ad255fc"
+    },
+    "BridalShirt_Description": {
+      "et": "Ilus valge topp, ideaalne pruudile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab53beb39bc406c2"
+    },
+    "BridalShirt_Name": {
+      "et": "Pruudisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "45537ca61408ff68"
+    },
+    "BrownJacket_Description": {
+      "et": "Kena vastupidav jakk pruunist riidest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0f90ccd6142a1fd"
+    },
+    "BrownJacket_Name": {
+      "et": "Pruun jakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "9260551a5cb17a32"
+    },
+    "BrownOveralls_Description": {
+      "et": "Neil on mustuseplekke raske märgata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c81d13e7c5cc8a9"
+    },
+    "BrownOveralls_Name": {
+      "et": "Pruunid tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5e363b0826756be"
+    },
+    "BrownSuit_Description": {
+      "et": "Tavaline pruun äriülikond.",
+      "source": "claude-opus-5-5",
+      "en_hash": "22c4476e24910e8b"
+    },
+    "BrownSuit_Name": {
+      "et": "Pruun ülikond",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e787b9c22eec26b"
+    },
+    "BurgerShirt_Description": {
+      "et": "Kanna seda, mida sööd!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ab30211cecd45d3"
+    },
+    "BurgerShirt_Name": {
+      "et": "Burgerisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2461b00c64538035"
+    },
+    "ButtonDownShirt_Description": {
+      "et": "Lihtne puhas särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "673f5e9c948ddf88"
+    },
+    "ButtonDownShirt_Name": {
+      "et": "Nööbitav särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "c51efad9a9e61c5b"
+    },
+    "CamoShirt_Description": {
+      "et": "Aitab sul ümbrusega sulanduda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de03251f9a4dacb4"
+    },
+    "CamoShirt_Name": {
+      "et": "Maskeeringusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "47d17c43e3d07b30"
+    },
+    "CanvasJacket_Description": {
+      "et": "Pruun fliisvoodriga jakk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdd111b45bb47538"
+    },
+    "CanvasJacket_Name": {
+      "et": "Lõuendjakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "7740ac11d04911f3"
+    },
+    "CaptainsUniform_Description": {
+      "et": "Laevakapteni klassikaline vorm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba831bb2f36c919d"
+    },
+    "CaptainsUniform_Name": {
+      "et": "Kaptenivorm",
+      "source": "claude-opus-5-5",
+      "en_hash": "03ccc84e5f7d1f00"
+    },
+    "Cardigan_Description": {
+      "et": "Pehme nööpidega kardigan.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5379aab54ccb18db"
+    },
+    "Cardigan_Name": {
+      "et": "Kardigan",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c25ea3e749db218"
+    },
+    "CarpShirt_Description": {
+      "et": "Esikülge kaunistab suur karpkala pea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73f709dbff95451d"
+    },
+    "CarpShirt_Name": {
+      "et": "Karpkalasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fca6810c58d9630"
+    },
+    "CavemanShirt_Description": {
+      "et": "Kiviaja klassika!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d96abc11c48275f6"
+    },
+    "CavemanShirt_Name": {
+      "et": "Koopainimese särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "b03af5b9bd8585e2"
+    },
+    "ChefCoat_Description": {
+      "et": "Köögimeistri traditsiooniline vorm.",
+      "source": "owner-feedback",
+      "en_hash": "3a27090b599a57d9"
+    },
+    "ChefCoat_Name": {
+      "et": "Köögimeistri kuub",
+      "source": "owner-feedback",
+      "en_hash": "6352c68310e08f2c"
+    },
+    "CircuitboardShirt_Description": {
+      "et": "See särk näeb välja nagu elektroonika trükkplaat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "72dba1319049fd4d"
+    },
+    "CircuitboardShirt_Name": {
+      "et": "Trükkplaadisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "90311ed8691788ce"
+    },
+    "ClassicOveralls_Description": {
+      "et": "Talupidamise klassika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "13c1ee05b121c628"
+    },
+    "ClassicOveralls_Name": {
+      "et": "Klassikalised tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "40d0be99703c6f86"
+    },
+    "ClassyTop_Description": {
+      "et": "Tundub nagu kõige pehmem samet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2699486a70fd3308"
+    },
+    "ClassyTop_Name_Female": {
+      "et": "Elegantne topp (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "77d1f24d0eb0e9df"
+    },
+    "ClassyTop_Name_Male": {
+      "et": "Elegantne topp (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "b24547141e8e4fa8"
+    },
+    "CollaredShirt_Description": {
+      "et": "Tärgeldatud valge kraega särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "114b2787a0652ee5"
+    },
+    "CollaredShirt_Name": {
+      "et": "Kraega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecc66468a6827b00"
+    },
+    "CopperBreastplate_Description": {
+      "et": "Dekoratiivne vasest soomus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "63beb3f97426fd82"
+    },
+    "CopperBreastplate_Name": {
+      "et": "Vasest rinnaturvis",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa76c74dddf0b698"
+    },
+    "CowboyPoncho_Description": {
+      "et": "Legendaarne rõivas Metsikust Läänest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27084bb5f08f1d39"
+    },
+    "CowboyPoncho_Name": {
+      "et": "Kauboi pontšo",
+      "source": "owner-feedback",
+      "en_hash": "a233fa8d73681e3b"
+    },
+    "CrabCakeShirt_Description": {
+      "et": "Sinu rõõmuks juba aioliga määritud. Head isu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e57e348abfd2558f"
+    },
+    "CrabCakeShirt_Name": {
+      "et": "Krabikotletisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "aad261f9820bf748"
+    },
+    "CropTankTop_Description": {
+      "et": "Varrukateta särk, mis on alt eriti lühikeseks lõigatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "adb651d39a4675c5"
+    },
+    "CropTankTop_Name_Female": {
+      "et": "Lühike maika (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "6909117f5467f617"
+    },
+    "CropTankTop_Name_Male": {
+      "et": "Lühike maika (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "6de4b4912c00d573"
+    },
+    "CropTopShirt_Description": {
+      "et": "Särk, mis on alt eriti lühikeseks lõigatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7454dd3ba9b034ff"
+    },
+    "CropTopShirt_Name": {
+      "et": "Lühike särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f8276c469085aed"
+    },
+    "DarkBandanaShirt_Description": {
+      "et": "Tume särk värvilise bandaanaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c954d723df9100e2"
+    },
+    "DarkBandanaShirt_Name": {
+      "et": "Tume bandaanaga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "e488263de326cd2f"
+    },
+    "DarkHighlightShirt_Description": {
+      "et": "Tume särk erksate heledate toonidega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e977e508524a4dda"
+    },
+    "DarkHighlightShirt_Name": {
+      "et": "Tume heledate toonidega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "27a78e1e50eecba4"
+    },
+    "DarkJacket_Description": {
+      "et": "Tume teksajakk fliisvoodriga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f00466131e7217c"
+    },
+    "DarkJacket_Name": {
+      "et": "Tume jakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "016ab2486403fd54"
+    },
+    "DarkShirt_Description": {
+      "et": "Tumedat värvi särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d944f49c2c2e94e"
+    },
+    "DarkShirt_Name": {
+      "et": "Tume särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "493d6b4bc201e305"
+    },
+    "DarkStripedShirt_Description": {
+      "et": "Tume särk värviliste triipudega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8080a2e7bc6989d"
+    },
+    "DarkStripedShirt_Name": {
+      "et": "Tume triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "13cb34beecd3bf44"
+    },
+    "DarknessSuit_Description": {
+      "et": "Must ülikonnapintsak pleekinud punase taskurätikuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f989feaab632f8b6"
+    },
+    "DarknessSuit_Name": {
+      "et": "Pimeduse ülikond",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc57b154d1ad7459"
+    },
+    "DenimJacket_Description": {
+      "et": "Vastupidav teksariidest jakk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04eae3ea247598d7"
+    },
+    "DenimJacket_Name": {
+      "et": "Teksajakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0ca9fcc2e211a4d"
+    },
+    "DirtShirt_Description": {
+      "et": "Talus sobid kohe teiste sekka!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3e54c4eea465c76"
+    },
+    "DirtShirt_Name": {
+      "et": "Mullasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd7e5dbaeb926dd7"
+    },
+    "DollShirt_Description": {
+      "et": "Särk kummalise iidse nuku näoga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c05f5fdb99613ef"
+    },
+    "DollShirt_Name": {
+      "et": "Nukusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c6b46fd190347bb"
+    },
+    "EmilysMagicShirt_Description": {
+      "et": "Emily tehtud armastusega. Värvitud täiesti looduslike värvidega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "73c1a7598ef163a7"
+    },
+    "EmilysMagicShirt_Name": {
+      "et": "Emily võlusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "afc4a0ccc0fc19ce"
+    },
+    "ExcavatorShirt_Description": {
+      "et": "Näe kivistisi kaevates terane välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e97839470797b84"
+    },
+    "ExcavatorShirt_Name": {
+      "et": "Kaevajasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba484c3cb7dd2816"
+    },
+    "FadedDenimShirt_Description": {
+      "et": "Tolmuse ja pleekinud välimusega teksasärk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "89b00ed2ce82d6ae"
+    },
+    "FadedDenimShirt_Name": {
+      "et": "Pleekinud teksasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "33bb72af5e1c5fb0"
+    },
+    "FakeMusclesShirt_Description": {
+      "et": "Võiksid ju jõusaali minna, aga võid ka lihtsalt selle selga panna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "15a77e527af36384"
+    },
+    "FakeMusclesShirt_Name": {
+      "et": "Võltslihastega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ac2e51c36fd270c"
+    },
+    "FancyRedBlouse_Description": {
+      "et": "Erkpunane pluus läikivate kollaste nööpidega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae41cd43ebbd2f75"
+    },
+    "FancyRedBlouse_Name": {
+      "et": "Uhke punane pluus",
+      "source": "claude-opus-5-5",
+      "en_hash": "89ce0a0785e7fa55"
+    },
+    "FishShirt_Description": {
+      "et": "Kalalogoga särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c59a52ae4c5c843d"
+    },
+    "FishShirt_Name": {
+      "et": "Kalasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ac49fb2b1a61748"
+    },
+    "FishingVest_Description": {
+      "et": "Palju taskuid sinu kalastustarvete jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "068b12209921056b"
+    },
+    "FishingVest_Name": {
+      "et": "Kalamehevest",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbcfbb434551b51a"
+    },
+    "FlamesShirt_Description": {
+      "et": "Kuumad leegid, lahe välimus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd2a54c1580a7e37"
+    },
+    "FlamesShirt_Name": {
+      "et": "Leegisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a93fac766ac7d71d"
+    },
+    "FlannelShirt_Description": {
+      "et": "Mõnus paks nööbitav ruuduline särk. Ideaalne külmadeks talvedeks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "44051dd94bfee0d4"
+    },
+    "FlannelShirt_Name": {
+      "et": "Flanellsärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d75a82e05d3687f9"
+    },
+    "FluffyShirt_Description": {
+      "et": "See on kohev.",
+      "source": "claude-opus-5-5",
+      "en_hash": "026ab5db75dbe450"
+    },
+    "FluffyShirt_Name": {
+      "et": "Kohev särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d22b1e0193aa9dc1"
+    },
+    "FriedEggShirt_Description": {
+      "et": "Ärka üles, on munade aeg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cac0cd54a0809fb"
+    },
+    "FriedEggShirt_Name": {
+      "et": "Praemunasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2157cb8f168a02a"
+    },
+    "FringedVest_Description": {
+      "et": "Narmastega pruun vest varrukateta särgi peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef131365989227d4"
+    },
+    "FringedVest_Name": {
+      "et": "Narmastega vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "65a6130d1b2fc409"
+    },
+    "GaudyShirt_Description": {
+      "et": "See on teraapiline sinine…",
+      "source": "real-spelling-punct",
+      "en_hash": "4f31b76e01a52471"
+    },
+    "GaudyShirt_Name": {
+      "et": "Kirju särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "65d89013640c2928"
+    },
+    "GingerOveralls_Description": {
+      "et": "Värvid on inspireeritud ingverilimonaadist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1959da302a545ff2"
+    },
+    "GingerOveralls_Name": {
+      "et": "Ingveritunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "af8e4b3f53790ca1"
+    },
+    "GlobbyShirt_Description": {
+      "et": "Sellel on mingi segane mullimuster.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06ba7fa8ef1e444c"
+    },
+    "GlobbyShirt_Name": {
+      "et": "Mullimustriga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca76512f9ddbb2b5"
+    },
+    "GoldBreastplate_Description": {
+      "et": "Dekoratiivne puhtast kullast soomus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1f8fb7bf12fb69f"
+    },
+    "GoldBreastplate_Name": {
+      "et": "Kullast rinnaturvis",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0c20a0829d39037"
+    },
+    "GoldTrimmedShirt_Description": {
+      "et": "Kuldse äärisega särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8f65815059563a6"
+    },
+    "GoldTrimmedShirt_Name": {
+      "et": "Kullaservaga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "51371615a33400cd"
+    },
+    "GoldenShirt_Description": {
+      "et": "Läikiv kuldne särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff81c598214144e1"
+    },
+    "GoldenShirt_Name": {
+      "et": "Kuldne särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9c619c42212245c"
+    },
+    "GoodGriefShirt_Description": {
+      "et": "Vana hea särk…",
+      "source": "real-spelling-punct",
+      "en_hash": "8e168f121028a6d8"
+    },
+    "GoodGriefShirt_Name": {
+      "et": "\"Issand jumal\" särk",
+      "source": "owner-feedback",
+      "en_hash": "c09c23432b1c7771"
+    },
+    "GoodnightShirt_Description": {
+      "et": "Suur lohvakas öösärk detailse kuupildiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fe1fa66ac5b2294"
+    },
+    "GoodnightShirt_Name": {
+      "et": "Head ööd särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f42ce5edd84f029"
+    },
+    "GrayHoodie_Description": {
+      "et": "Sportlik hall kapuutsiga pusa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23e589c0f35fca42"
+    },
+    "GrayHoodie_Name": {
+      "et": "Hall kapuutsiga pusa",
+      "source": "claude-opus-5-5",
+      "en_hash": "40a845033d455ded"
+    },
+    "GraySuit_Description": {
+      "et": "Rätsepa õmmeldud hall ülikond.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d7f863ac8e23546"
+    },
+    "GraySuit_Name": {
+      "et": "Hall ülikond",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f51ca618351f421"
+    },
+    "GrayVest_Description": {
+      "et": "Hall vest valge särgi peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "253950cb93764611"
+    },
+    "GrayVest_Name": {
+      "et": "Hall vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa342fe2bd79a5c1"
+    },
+    "GreenBeltedShirt_1011_Description": {
+      "et": "Roheline vööga särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "241ea41ac8bf54d9"
+    },
+    "GreenBeltedShirt_1011_Name": {
+      "et": "Roheline vööga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "71635f9d1f8abda5"
+    },
+    "GreenBeltedShirt_1189_Description": {
+      "et": "Roheline särk vööga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "55f0fde070a316af"
+    },
+    "GreenBeltedShirt_1189_Name": {
+      "et": "Roheline vööga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "71635f9d1f8abda5"
+    },
+    "GreenButtonedVest_Description": {
+      "et": "Roheline särk värvitavate varrukatega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d81224717c40d7fe"
+    },
+    "GreenButtonedVest_Name": {
+      "et": "Roheline nööpidega vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "3168536fa5e67580"
+    },
+    "GreenFlannelShirt_Description": {
+      "et": "Rohelise-pruuni mustriga flanellsärk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b9c8a3e28ccde13c"
+    },
+    "GreenFlannelShirt_Name": {
+      "et": "Roheline flanellsärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a04820649d65eff6"
+    },
+    "GreenJacketShirt_Description": {
+      "et": "Inspireeritud sinikaelpardi sulestikust. Särki saab värvida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3afc3f6b46eb821"
+    },
+    "GreenJacketShirt_Name": {
+      "et": "Rohelise jakiga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f773274307de6ee9"
+    },
+    "GreenOveralls_Description": {
+      "et": "Pisut vähem populaarne talupidamise klassika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c027d0f91a1a84f"
+    },
+    "GreenOveralls_Name": {
+      "et": "Rohelised tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "20a474ba7729ce29"
+    },
+    "GreenThumbShirt_Description": {
+      "et": "Potimuld on juba sisse hõõrutud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd4844a0b70f391f"
+    },
+    "GreenThumbShirt_Name": {
+      "et": "Rohenäpu särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ebc5f7eed949651"
+    },
+    "GreenTunic_Description": {
+      "et": "Seiklejale sobiv särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19c660af59546928"
+    },
+    "GreenTunic_Name": {
+      "et": "Roheline tuunika",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b610a848afaff14"
+    },
+    "GreenVest_Description": {
+      "et": "Kena roheline vest särgi peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "340018200bc22c9e"
+    },
+    "GreenVest_Name": {
+      "et": "Roheline vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c71741a88ed2a3b"
+    },
+    "HappyShirt_Description": {
+      "et": "See on kõige rõõmsam särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "188c1e4cc3d7be40"
+    },
+    "HappyShirt_Name": {
+      "et": "Rõõmus särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcee27f53b437b2c"
+    },
+    "HeartShirt_Description": {
+      "et": "Kanna oma südant rinnas avalikult selles eriti pehmes rõivas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e14963f665fa5b8"
+    },
+    "HeartShirt_Name": {
+      "et": "Südamesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "87d02e9a9d81d50b"
+    },
+    "HighHeatShirt_Description": {
+      "et": "See särk näeb välja peaaegu nagu põleks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "94dff727d3745345"
+    },
+    "HighHeatShirt_Name": {
+      "et": "Tulikuum särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "3956038da70e11e6"
+    },
+    "HighWaistedShirt_DyeableBottom_Description": {
+      "et": "Kõrge vööga pükste stiil, alumist osa saab värvida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa7f0be909021d93"
+    },
+    "HighWaistedShirt_DyeableBottom_Name": {
+      "et": "Kõrge vööga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "8cfbd8073689bd0c"
+    },
+    "HighWaistedShirt_DyeableTop_Description": {
+      "et": "Kõrge vööga teksade stiil, ülemist osa saab värvida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f75736d89dc6b2e"
+    },
+    "HighWaistedShirt_DyeableTop_Name": {
+      "et": "Kõrge vööga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "8cfbd8073689bd0c"
+    },
+    "HolidayShirt_Description": {
+      "et": "Tähista Talvetähe pidu.",
+      "source": "import-todo",
+      "en_hash": "0cd28359a15d511c"
+    },
+    "HolidayShirt_Name": {
+      "et": "Pühadesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "c33ee7bc5fd7bbd6"
+    },
+    "HotPinkShirt_Description": {
+      "et": "Siidine troopiliselt roosa särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f15b74d862158dcf"
+    },
+    "HotPinkShirt_Name": {
+      "et": "Erkroosa särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "508ad52f842f4504"
+    },
+    "IridiumBreastplate_Description": {
+      "et": "Dekoratiivne puhtast iriidiumist soomus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c64296c82a224a2"
+    },
+    "IridiumBreastplate_Name": {
+      "et": "Iriidiumist rinnaturvis",
+      "source": "claude-opus-5-5",
+      "en_hash": "c641c8659c6ccd86"
+    },
+    "IridiumEnergyShirt_Description": {
+      "et": "Näita kõigile oma iriidiumienergiat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "334cfa6e9289128b"
+    },
+    "IridiumEnergyShirt_Name": {
+      "et": "Iriidiumienergia särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "e225efaf15978275"
+    },
+    "IslandBikini_Description": {
+      "et": "Sõnajalasaarte klassika.",
+      "source": "owner-feedback",
+      "en_hash": "ac98366556756c7f"
+    },
+    "IslandBikini_Name": {
+      "et": "Saarebikiinid",
+      "source": "claude-opus-5-5",
+      "en_hash": "20ef812971d5c579"
+    },
+    "JesterShirt_Description": {
+      "et": "Näita kõigile oma sisemist klouni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9aec6d41f776fcf4"
+    },
+    "JesterShirt_Name": {
+      "et": "Narrisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "20fa4c0cd70c7175"
+    },
+    "JewelryShirt_Description": {
+      "et": "Lihtsa kuldketiga särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a410036d1f3b6c70"
+    },
+    "JewelryShirt_Name": {
+      "et": "Ehtesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1d3edbd7c9d4734"
+    },
+    "KelpShirt_Description": {
+      "et": "Paistab, nagu oleksid just randa uhutud. Lõhnab ka nii.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6df1aa8abec7b08"
+    },
+    "KelpShirt_Name": {
+      "et": "Vetikasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbdee99ea894571a"
+    },
+    "LeafyTop_Description": {
+      "et": "Seda rõivast kaunistavad päris lehed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4120bce06872832"
+    },
+    "LeafyTop_Name": {
+      "et": "Lehtedest topp",
+      "source": "claude-opus-5-5",
+      "en_hash": "4518c76b73f23ff6"
+    },
+    "LettermanJacket_Description": {
+      "et": "Jakk, millest lausa nõrgub meeskonnavaimu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f46378f05d614251"
+    },
+    "LettermanJacket_Name": {
+      "et": "Kooli spordijakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "007d4f45730783ba"
+    },
+    "LightBlueShirt_Description": {
+      "et": "Helesinine särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3db56b67949de56a"
+    },
+    "LightBlueShirt_Name": {
+      "et": "Helesinine särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "be8d272d85c8647f"
+    },
+    "LightBlueStripedShirt_Description": {
+      "et": "Helesinine särk valge triibuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c29c81b3904f6526"
+    },
+    "LightBlueStripedShirt_Name": {
+      "et": "Helesinine triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd56ff50f51d425b"
+    },
+    "LimeGreenStripedShirt_Description": {
+      "et": "Laimiroheline särk valgete triipudega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f82d93c591aa2656"
+    },
+    "LimeGreenStripedShirt_Name": {
+      "et": "Laimiroheline triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc4e63f5a82c8c32"
+    },
+    "LimeGreenTunic_Description": {
+      "et": "Erkroheline vööga tuunika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06659f72b2e2fd2e"
+    },
+    "LimeGreenTunic_Name": {
+      "et": "Laimiroheline tuunika",
+      "source": "claude-opus-5-5",
+      "en_hash": "c129b021d1ac4e01"
+    },
+    "MagentaShirt_Description": {
+      "et": "Sellist tooni leidub ainult magmakübaral.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0bed25fd030b7ba"
+    },
+    "MagentaShirt_Name": {
+      "et": "Magentasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f4f8cf3522e6526"
+    },
+    "MagicSprinkleShirt_Description": {
+      "et": "Prismapuistega särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e84117c6d14f1dd5"
+    },
+    "MagicSprinkleShirt_Name": {
+      "et": "Võlupuistesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "c003fd58c86fa5b9"
+    },
+    "MayoralSuspenders_Description": {
+      "et": "Traksid, mis tunduvad kahtlaselt tuttavad…",
+      "source": "real-spelling-punct",
+      "en_hash": "6faea3988a311f85"
+    },
+    "MayoralSuspenders_Name": {
+      "et": "Linnapea traksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "79d7cd95a70296c0"
+    },
+    "MidnightDogJacket_Description": {
+      "et": "Kalmaaritindiga sügavaks öösiniseks värvitud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60f01c64c66a229b"
+    },
+    "MidnightDogJacket_Name": {
+      "et": "Keskööjakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "05780afd75aad04f"
+    },
+    "MineralDogJacket_Description": {
+      "et": "Sellesse on imbunud ookeani mineraale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c7ab36ba79fbad0"
+    },
+    "MineralDogJacket_Name": {
+      "et": "Mineraalikoera jakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "86a637ca86628ebe"
+    },
+    "MintBlouse_Description": {
+      "et": "Armas heleroheline pluus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29e1cd0f19177093"
+    },
+    "MintBlouse_Name": {
+      "et": "Mündiroheline pluus",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c5d6ebbacaf01d7"
+    },
+    "MorelShirt_Description": {
+      "et": "Sellel särgil on kuulus kevadine seen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b77c1a9dea6eb910"
+    },
+    "MorelShirt_Name": {
+      "et": "Mürklisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc77a04e9d11f6ac"
+    },
+    "MysteryShirt_Description": {
+      "et": "Tehtud saladuskasti jääkidest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3209f53b771e4f8"
+    },
+    "MysteryShirt_Name": {
+      "et": "Müsteeriumisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "45bb06ef81c26b6e"
+    },
+    "NavyTuxedo_Description": {
+      "et": "Elegantne pealisrõivas pidulikeks sündmusteks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c44d016eeacf768e"
+    },
+    "NavyTuxedo_Name": {
+      "et": "Tumesinine smoking",
+      "source": "claude-opus-5-5",
+      "en_hash": "0682e817c629f161"
+    },
+    "NeatBowShirt_Description": {
+      "et": "Korralik nööbitav särk silmatorkava kikilipsuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4172f9d65c82a89c"
+    },
+    "NeatBowShirt_Name": {
+      "et": "Viisakas kikilipsuga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "7072e3a73a4f23fb"
+    },
+    "NecklaceShirt_Description": {
+      "et": "Kuldse kaelakeega särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e32b2efb021eec7f"
+    },
+    "NecklaceShirt_Name": {
+      "et": "Kaelakeega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "adcc949cb555db69"
+    },
+    "NightSkyShirt_Description": {
+      "et": "Särk, mis meenutab sulle öötaevast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "abe65063de7ee4d1"
+    },
+    "NightSkyShirt_Name": {
+      "et": "Öötaevasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d2b6f463bb068e4"
+    },
+    "OasisGown_Description": {
+      "et": "Kõrbe kalliskivi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34bb9777bab64aed"
+    },
+    "OasisGown_Name": {
+      "et": "Oaasikleit",
+      "source": "claude-opus-5-5",
+      "en_hash": "c40aa186a534639d"
+    },
+    "OceanShirt_Description": {
+      "et": "See särk meenutab veealust virvendust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7368ad6433075f99"
+    },
+    "OceanShirt_Name": {
+      "et": "Ookeanisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "02e154f77ec66634"
+    },
+    "OfficerUniform_Description": {
+      "et": "Korravalvuri klassikaline vorm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b1bd0dfffeefc29"
+    },
+    "OfficerUniform_Name": {
+      "et": "Politseivorm",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a73361130970610"
+    },
+    "OilStainedShirt_Description": {
+      "et": "Juba õliga määritud, et saaksid selle rasvase välimuse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db204d51c08725b6"
+    },
+    "OilStainedShirt_Name": {
+      "et": "Õliplekiline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2e3c10b15e19051"
+    },
+    "OmniShirt_Description": {
+      "et": "See on täis vikerkaarevärvilisi täppe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ee6caad76582324"
+    },
+    "OmniShirt_Name": {
+      "et": "Omnisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ea151ee106501b2"
+    },
+    "OrangeBowShirt_Description": {
+      "et": "Triibuline oranž särk suure valge lehviga.",
+      "source": "owner-feedback",
+      "en_hash": "63079f746225040f"
+    },
+    "OrangeBowShirt_Name": {
+      "et": "Oranži lehviga särk",
+      "source": "owner-feedback",
+      "en_hash": "cabdb06f737c5113"
+    },
+    "OrangeGi_Description": {
+      "et": "Avar rõivas, mida kannavad tavaliselt võitluskunstnikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ecbcb4bf360f2d5"
+    },
+    "OrangeGi_Name": {
+      "et": "Oranž kimono",
+      "source": "owner-feedback",
+      "en_hash": "d331185a31fe6c1c"
+    },
+    "OrangeShirt_Description": {
+      "et": "Oranž särk.",
+      "source": "owner-feedback",
+      "en_hash": "43d84306470e2824"
+    },
+    "OrangeShirt_Name": {
+      "et": "Oranž särk",
+      "source": "owner-feedback",
+      "en_hash": "850e2b3445f737cf"
+    },
+    "PendantShirt_Description": {
+      "et": "Suure ripatsiga särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce42468405ee3372"
+    },
+    "PendantShirt_Name": {
+      "et": "Ripatsiga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e175f1d490b632e"
+    },
+    "PinkStripedShirt_Description": {
+      "et": "Roosa triibuline särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9c71ed6d12f1818"
+    },
+    "PinkStripedShirt_Name": {
+      "et": "Roosa triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f34d94e90440a861"
+    },
+    "PlainOveralls_Description": {
+      "et": "Klassikalised tunked värvitava särgiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04bde91a1c2d1205"
+    },
+    "PlainOveralls_Name": {
+      "et": "Lihtsad tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "453199c20a0ee60c"
+    },
+    "PlainShirt_Description": {
+      "et": "Lihtne särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c46e98f46e16a0f"
+    },
+    "PlainShirt_Name_Female": {
+      "et": "Lihtne särk (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "cea8b80b5e9e7049"
+    },
+    "PlainShirt_Name_Male": {
+      "et": "Lihtne särk (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfd026b1e564c1c2"
+    },
+    "PolkaDotShirt_Description": {
+      "et": "Tume särk värvitavate täppidega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f5a8d4b703d518e"
+    },
+    "PolkaDotShirt_Name": {
+      "et": "Täpiline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "017befb7f245f986"
+    },
+    "PourOverShirt_Description": {
+      "et": "Seda särki kaunistab tuttav siksakmuster. Ahhh… see lõhn.",
+      "source": "real-spelling-punct",
+      "en_hash": "0d31d6253c9a1fec"
+    },
+    "PourOverShirt_Name": {
+      "et": "Kohvifiltri särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e3a5da62e84dcd5"
+    },
+    "PrismaticShirt_DarkSleeves_Description": {
+      "et": "See helgib prismaenergiast. Tumedate varrukatega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2270e34b29f9ce72"
+    },
+    "PrismaticShirt_DarkSleeves_Name": {
+      "et": "Prismasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f8b5e3afda88c51"
+    },
+    "PrismaticShirt_Description": {
+      "et": "See helgib prismaenergiast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c3ab65eacaba8c9"
+    },
+    "PrismaticShirt_LightSleeves_Description": {
+      "et": "See helgib prismaenergiast. Valgete varrukatega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9cc35bf98762229"
+    },
+    "PrismaticShirt_LightSleeves_Name": {
+      "et": "Prismasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f8b5e3afda88c51"
+    },
+    "PrismaticShirt_Name": {
+      "et": "Prismasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f8b5e3afda88c51"
+    },
+    "PurpleBlouse_Description": {
+      "et": "Vapustav lilla pluus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "962d0d20f1b76099"
+    },
+    "PurpleBlouse_Name": {
+      "et": "Lilla pluus",
+      "source": "claude-opus-5-5",
+      "en_hash": "91bc594a05299997"
+    },
+    "RainCoat_Description": {
+      "et": "Klassikaline kollane vihmamantel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ee91f4590369101"
+    },
+    "RainCoat_Name": {
+      "et": "Vihmamantel",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f9e0a949ea2ac4c"
+    },
+    "RangerUniform_Description": {
+      "et": "Pargivahi klassikaline vorm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ad35777c1dcc33e"
+    },
+    "RangerUniform_Name": {
+      "et": "Metsavahi vorm",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d1acf7290dfd97e"
+    },
+    "RedButtonedVest_Description": {
+      "et": "Punane särk värvitavate varrukatega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e659c694ed404be"
+    },
+    "RedButtonedVest_Name": {
+      "et": "Punane nööpidega vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "c92ea50c91ffc181"
+    },
+    "RedFlannelShirt_Description": {
+      "et": "Punase-sinise mustriga flanellsärk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "442c002fdc97e5c1"
+    },
+    "RedFlannelShirt_Name": {
+      "et": "Punane flanellsärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a6216d8457cea87"
+    },
+    "RedHoodie_Description": {
+      "et": "Sportlik punane kapuutsiga pusa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3da3f05ca786d1e3"
+    },
+    "RedHoodie_Name": {
+      "et": "Punane kapuutsiga pusa",
+      "source": "claude-opus-5-5",
+      "en_hash": "596ae7b2a1872be0"
+    },
+    "RedStripedShirt_Description": {
+      "et": "Punane särk valgete triipudega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b2ed8d267ddf5d8"
+    },
+    "RedStripedShirt_Name": {
+      "et": "Punane triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4717f55c4fef1524"
+    },
+    "RedTuxedo_Description": {
+      "et": "Elegantne pealisrõivas pidulikeks sündmusteks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c44d016eeacf768e"
+    },
+    "RedTuxedo_Name": {
+      "et": "Punane smoking",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb5eb3a2af9a2180"
+    },
+    "RegalMantle_Description": {
+      "et": "Kuninglik lilla rõivas",
+      "source": "claude-opus-5-5",
+      "en_hash": "231f5eb1e638e8fd"
+    },
+    "RegalMantle_Name": {
+      "et": "Kuninglik keep",
+      "source": "claude-opus-5-5",
+      "en_hash": "904d36bd1239be06"
+    },
+    "RelicShirt_Description": {
+      "et": "Leidsin kuldse säilmeplaadi ja mul on särk, mis seda tõestab!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fd415b8929ca6c1"
+    },
+    "RelicShirt_Name": {
+      "et": "Reliikviasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "984f5de23d8b0eee"
+    },
+    "RetroRainbowShirt_Description": {
+      "et": "Lihtne särk luitunud vikerkaaremustriga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b5e0417df665a42"
+    },
+    "RetroRainbowShirt_Name": {
+      "et": "Retro vikerkaaresärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8b3ec5461d5dfee"
+    },
+    "RustyShirt_Description": {
+      "et": "Särk on tehtud nägema välja, nagu oleks see roostet täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b1c3a088460c3b8"
+    },
+    "RustyShirt_Name": {
+      "et": "Roostes särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd9e6b1481615852"
+    },
+    "SailorShirt_1261_Description": {
+      "et": "Erinevalt enamikust madrusesärkidest saab selle särgi põhiosa värvida ja krae on valge.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a2414cdbda92387"
+    },
+    "SailorShirt_1261_Name": {
+      "et": "Madrusesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb96c70b8b17130f"
+    },
+    "SailorShirt_Description": {
+      "et": "Meenutab sulle avamerd.",
+      "source": "claude-opus-5-5",
+      "en_hash": "81ad9ca59820db3e"
+    },
+    "SailorShirt_Name": {
+      "et": "Madrusesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb96c70b8b17130f"
+    },
+    "SauceStainedShirt_Description": {
+      "et": "See on juba spagetikastmega koos, nii et pole vaja end süüdi tunda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f6d29ac901a4de2"
+    },
+    "SauceStainedShirt_Name": {
+      "et": "Kastmeplekiline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "b728bfd98b0b6a77"
+    },
+    "ShirtAndBelt_Description": {
+      "et": "Lihtne särk pruuni vööga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d290b618ed4b9949"
+    },
+    "ShirtAndBelt_Name": {
+      "et": "Särk ja vöö",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a7cedeec5bb243b"
+    },
+    "ShirtAndTie_Description": {
+      "et": "Valge triiksärk ja lips.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6beccad5481dafa"
+    },
+    "ShirtAndTie_Name": {
+      "et": "Särk ja lips",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c2b73d07b9da017"
+    },
+    "ShirtOTheSea_Description": {
+      "et": "See lõhnab nagu soolane merevesi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d122b44e0771555"
+    },
+    "ShirtOTheSea_Name": {
+      "et": "Merekaru särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c1fd266e77f6624"
+    },
+    "Shirt_Description": {
+      "et": "Selgapandav särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "72a057a9af818190"
+    },
+    "Shirt_Name": {
+      "et": "Särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e84b8359beaed1f"
+    },
+    "ShirtwithBow_Description": {
+      "et": "Selle särgi kaelas on väike lehv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94726383872718bc"
+    },
+    "ShirtwithBow_Name": {
+      "et": "Lehvikuga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "b244bfef8b53f84f"
+    },
+    "ShortJacket_Description": {
+      "et": "Lühike värvitav jakk särgi peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "21bb7327f6997038"
+    },
+    "ShortJacket_Name": {
+      "et": "Lühike jakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "37d48d71bb0e21fb"
+    },
+    "ShrimpEnthusiastShirt_Description": {
+      "et": "Neile, kelle isu nõuab pidevat krevetivaru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2ba23f03768130e"
+    },
+    "ShrimpEnthusiastShirt_Name": {
+      "et": "Krevetisõbra särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9f8dfc3535d25ee"
+    },
+    "SilkyShirt_Description": {
+      "et": "See on tehtud siledast siidisest materjalist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d69a0bbd2ea177a2"
+    },
+    "SilkyShirt_Name": {
+      "et": "Siidine särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2021b5f3807663ae"
+    },
+    "SkeletonShirt_Description": {
+      "et": "Särk, millele on trükitud luukere rinnakorv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e555b9d8e035bcdf"
+    },
+    "SkeletonShirt_Name": {
+      "et": "Luukeresärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b71453a64a431a1"
+    },
+    "SkullShirt_Description": {
+      "et": "Särk, millele on trükitud ähvardav pealuu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb81e9ca59cdbd13"
+    },
+    "SkullShirt_Name": {
+      "et": "Pealuusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "75d3ea7f8b7205d0"
+    },
+    "SleevelessOveralls_Description": {
+      "et": "Klassikalised tunked värvitava varrukateta särgiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fe4d82d642165fb"
+    },
+    "SleevelessOveralls_Name": {
+      "et": "Varrukateta tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "197ffd58af8c7232"
+    },
+    "SlimeShirt_Description": {
+      "et": "Särk, mis näeb välja nagu suur limukas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c753497242ada30b"
+    },
+    "SlimeShirt_Name": {
+      "et": "Limukasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e597d841de47857"
+    },
+    "SoftArrowShirt_Description": {
+      "et": "Pastelset värvi särk ülespoole suunatud noolte mustriga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1b14eae88e813cc"
+    },
+    "SoftArrowShirt_Name": {
+      "et": "Pehme noolemustriga särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "b765423247e2814c"
+    },
+    "SportsShirt_Description": {
+      "et": "Selle klassikalise stiiliga lööd kõik pikali.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ab9f096242a5012"
+    },
+    "SportsShirt_Name": {
+      "et": "Spordisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "0df983b3570df36d"
+    },
+    "SpringShirt_Description": {
+      "et": "Kerge ja värske, kevadistes värvides.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6365066eda640859"
+    },
+    "SpringShirt_Name": {
+      "et": "Kevadsärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "83fa1bb1b15ec1b6"
+    },
+    "StarShirt_Description": {
+      "et": "Täht peaks pimedas helendama, aga ei helenda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e88df2bc0085b72"
+    },
+    "StarShirt_Name": {
+      "et": "Tähesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1522f8c47f0b92a"
+    },
+    "SteelBreastplate_Description": {
+      "et": "Dekoratiivne terasest soomus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3877c9ab62af5de1"
+    },
+    "SteelBreastplate_Name": {
+      "et": "Terasest rinnaturvis",
+      "source": "claude-opus-5-5",
+      "en_hash": "c196aa5de84052ab"
+    },
+    "StoreOwnersJacket_Description": {
+      "et": "Jakk, mida võiks kanda mõni väikelinna kaupmees.",
+      "source": "claude-opus-5-5",
+      "en_hash": "63aa33c10ed9f1ec"
+    },
+    "StoreOwnersJacket_Name": {
+      "et": "Poepidaja jakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbcaf1105ff3e31b"
+    },
+    "StrappedTop_Description": {
+      "et": "Peenikese õlapaelaga topp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "013c9b3cde63aa8d"
+    },
+    "StrappedTop_Name": {
+      "et": "Peenikeste õlapaeltega topp",
+      "source": "claude-opus-5-5",
+      "en_hash": "42983cca27997e84"
+    },
+    "StripedShirt_Description": {
+      "et": "Särk vaevumärgatavate triipudega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdb44d2652c2f577"
+    },
+    "StripedShirt_Name": {
+      "et": "Triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e4b96912ee5d5d4"
+    },
+    "StuddedVest_Description": {
+      "et": "Must vest metallogadega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f97f20b23782a058"
+    },
+    "StuddedVest_Name": {
+      "et": "Neetidega vest",
+      "source": "claude-opus-5-5",
+      "en_hash": "071bf48a48151dde"
+    },
+    "SugarShirt_Description": {
+      "et": "See pakatab \"magusast energiast\".",
+      "source": "owner-feedback",
+      "en_hash": "1d30a6043cb5c9c0"
+    },
+    "SugarShirt_Name": {
+      "et": "Suhkrusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8e1a3ef222e77ae"
+    },
+    "SuitTop_Description": {
+      "et": "Pidulik pealisrõivas uhketeks üritusteks ja tähtpäevadeks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be0776d631836ec4"
+    },
+    "SuitTop_Name": {
+      "et": "Ülikonnapintsak",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1d98578acc7d9c4"
+    },
+    "SunsetShirt_Description": {
+      "et": "Särk, mille inspiratsiooniks on päeva kõige meeleolukam aeg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7712092a9bb7863"
+    },
+    "SunsetShirt_Name": {
+      "et": "Päikeseloojangusärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1d5b9faed5da05f"
+    },
+    "TanStripedShirt_Description": {
+      "et": "Helepruun särk, mille keskelt jookseb läbi valge triip.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5718861208acb2ca"
+    },
+    "TanStripedShirt_Name": {
+      "et": "Helepruun triibuline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "88ee4d8c69d4a7d8"
+    },
+    "TankTop_Description": {
+      "et": "Varrukateta särk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb56a6a38fc136e9"
+    },
+    "TankTop_Name_Female": {
+      "et": "Maika (N)",
+      "source": "claude-opus-5-5",
+      "en_hash": "ceb2686cd70b6a33"
+    },
+    "TankTop_Name_Male": {
+      "et": "Maika (M)",
+      "source": "claude-opus-5-5",
+      "en_hash": "81c089e0e4b8e51c"
+    },
+    "TeaShirt_Description": {
+      "et": "Särk, mille inspiratsiooniks on populaarne jook.",
+      "source": "claude-opus-5-5",
+      "en_hash": "77a8f2830baa8ca6"
+    },
+    "TeaShirt_Name": {
+      "et": "Teesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "9afc8adc733aea9d"
+    },
+    "TieDyeShirt_Description": {
+      "et": "Särk, mis seoti kokku ja kasteti siis mitmesse eri värvi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60638ad7c8c57671"
+    },
+    "TieDyeShirt_Name": {
+      "et": "Batikasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a350a615bcb8e40"
+    },
+    "ToastedShirt_Description": {
+      "et": "See näeb kergelt röstitud välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74fce2cc1084e038"
+    },
+    "ToastedShirt_Name": {
+      "et": "Röstitud särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "15a8f42a76d96b5a"
+    },
+    "TogaShirt_Description": {
+      "et": "Vanaaegne disain, aga tuul käib mõnusalt läbi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd1fd9db234a0651"
+    },
+    "TogaShirt_Name": {
+      "et": "Toogasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "15482373bdfdbfaf"
+    },
+    "TomatoShirt_Description": {
+      "et": "Särk, mis vastab suurele küsimusele: \"Tomatid on...\" (aga ülejäänu on ära määrdunud).",
+      "source": "owner-feedback",
+      "en_hash": "a7db2c216fe95909"
+    },
+    "TomatoShirt_Name": {
+      "et": "Tomatisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "20dacd4005efa877"
+    },
+    "TortillaShirt_Description": {
+      "et": "Särk, mis näeb välja nagu tortilja pind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfd86d80c1d2bbff"
+    },
+    "TortillaShirt_Name": {
+      "et": "Tortiljasärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d44b84c9b7005409"
+    },
+    "TrackJacket_Description": {
+      "et": "Kerge jakk elastsest materjalist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d906aa769122f14"
+    },
+    "TrackJacket_Name": {
+      "et": "Dressipluus",
+      "source": "claude-opus-5-5",
+      "en_hash": "41d120437d65f01c"
+    },
+    "TrashCanShirt_Description": {
+      "et": "Sul on seljas prügikast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04f6f232095a9505"
+    },
+    "TrashCanShirt_Name": {
+      "et": "Prügikastisärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4d65af795070583"
+    },
+    "TrinketShirt_Description": {
+      "et": "Särk, mille külge on kinnitatud suured värvilised klaaskuulid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "581ba105ea87ece7"
+    },
+    "TrinketShirt_Name": {
+      "et": "Iluasjadega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "791e0c3cd17ac38a"
+    },
+    "TropicalSunriseShirt_Description": {
+      "et": "See särk lõhnab kookose järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6c41f26537d6b04"
+    },
+    "TropicalSunriseShirt_Name": {
+      "et": "Troopilise päikesetõusu särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac9d1f6941fa5477"
+    },
+    "TubeTop_Description": {
+      "et": "Õlapaelteta topp, mis liibub ümber keha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e36f4c93701fe0a"
+    },
+    "TubeTop_Name": {
+      "et": "Õlapaelteta topp",
+      "source": "claude-opus-5-5",
+      "en_hash": "624aad15ab9eeb53"
+    },
+    "TunnelersJersey_Description": {
+      "et": "See on Zuzulinna Kaevurite meeskonnasärk.",
+      "source": "owner-review",
+      "en_hash": "5bc21db61e2f51da"
+    },
+    "TunnelersJersey_Name": {
+      "et": "Tunnelersi särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "482c06ddb8bb74a1"
+    },
+    "TurtleneckSweater_Description": {
+      "et": "Hoiab su kaela kenasti soojas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d40b2109fc801abc"
+    },
+    "TurtleneckSweater_Name": {
+      "et": "Rullkaelusega kampsun",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cad25a6f95a0a0f"
+    },
+    "VacationShirt_Description": {
+      "et": "Turistisärk Sõnajalasaartelt.",
+      "source": "owner-feedback",
+      "en_hash": "06d8cafac6e5d2ed"
+    },
+    "VacationShirt_Name": {
+      "et": "Puhkusesärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "44f368a7dd5e32d8"
+    },
+    "VintagePolo_Description": {
+      "et": "Vanusest luitunud ja lõhnab nagu vana riidekapp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10c0e33604af5b25"
+    },
+    "VintagePolo_Name": {
+      "et": "Vanaaegne polosärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "db2c9cbfb0d02b37"
+    },
+    "WarmFlannelShirt_Description": {
+      "et": "Soojades pruunides ja roosades toonides flanellsärk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b562ed86d8d2590"
+    },
+    "WarmFlannelShirt_Name": {
+      "et": "Soe flanellsärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "da4f1099664b7ca1"
+    },
+    "WhiteDotShirt_Description": {
+      "et": "Värvitav särk valgete täppidega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19fe7fa1926dc836"
+    },
+    "WhiteDotShirt_Name": {
+      "et": "Valgete täppidega särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "034fabacc43bd6a0"
+    },
+    "WhiteGi_Description": {
+      "et": "Avar rõivas, mida kannavad tavaliselt võitluskunstnikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ecbcb4bf360f2d5"
+    },
+    "WhiteGi_Name": {
+      "et": "Valge kimono",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0d4c25f26c66d08"
+    },
+    "WhiteOverallsShirt_Description": {
+      "et": "Klassikalised tunked valge särgi ja vööga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "688d749e28db20bb"
+    },
+    "WhiteOverallsShirt_Name": {
+      "et": "Tunked valge särgiga",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd34dd2ce3f8c86e"
+    },
+    "WhiteOveralls_Description": {
+      "et": "Kena puhas variant klassikalisest talunikustiilist.",
+      "source": "owner-feedback",
+      "en_hash": "70ae0bfbb8f38820"
+    },
+    "WhiteOveralls_Name": {
+      "et": "Valged tunked",
+      "source": "claude-opus-5-5",
+      "en_hash": "849511d171f82e38"
+    },
+    "WorkShirt_Description": {
+      "et": "Pikkadeks päevadeks põllul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fd3d86bca641648"
+    },
+    "WorkShirt_Name": {
+      "et": "Töösärk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2bb279131a574cf"
+    },
+    "WumbusShirt_Description": {
+      "et": "Särk, millel on kummaline roheline tegelane.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1cc7cded062ff08"
+    },
+    "WumbusShirt_Name": {
+      "et": "Wumbuse särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "833e205496136a04"
+    },
+    "YellowSuit_Description": {
+      "et": "Selle ülikonna kandmine on julge avaldus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4da6a9caa82489c0"
+    },
+    "YellowSuit_Name": {
+      "et": "Kollane ülikond",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e825150ce9ca8a0"
+    },
+    "YellowandGreenShirt_Description": {
+      "et": "Kollane särk rohelise triibuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "330a033d81533265"
+    },
+    "YellowandGreenShirt_Name": {
+      "et": "Kollane-roheline särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "64953c1af1e9cb24"
+    },
+    "YobaShirt_Description": {
+      "et": "Särk, millel on silmatorkav \"anuma märk\".",
+      "source": "owner-feedback",
+      "en_hash": "b1e47d8f54d34ab3"
+    },
+    "YobaShirt_Name": {
+      "et": "Yoba särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa5857420b45e3c1"
+    }
+  },
+  "untranslated": {}
+}

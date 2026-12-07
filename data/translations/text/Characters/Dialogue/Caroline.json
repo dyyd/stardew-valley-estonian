@@ -1,0 +1,266 @@
+{
+  "asset": "Characters/Dialogue/Caroline",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Oh… kas see on… sünnipäevakink? Ah nii… noh, aitäh, et läbi tulid.$a",
+      "source": "real-spelling-punct",
+      "en_hash": "4662e9a348a1638a"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Aitäh, kullake. Väga armas, et sa mu sünnipäeva meeles pidasid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4efbd26b76d21b5"
+    },
+    "AcceptGift_(O)16": {
+      "et": "Oh, sa oled korilusel käinud! Aitäh!#$b#Teen sellest vürtsika kastme. Sellest saab Pierre ka mehise jõu.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "39ec152245c89fe2"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Ooo… see on tore. Hoian selle mõne vaikse päeva jaoks talveaias.",
+      "source": "real-spelling-punct",
+      "en_hash": "e236345565eb17c8"
+    },
+    "Fri": {
+      "et": "Ilus päev on.#$e#Sellistel päevadel mulle meeldib Evelyni ühisaedades aidata.#$e#Ta on oma vanuse kohta tugev, aga ma arvan, et ta on iga abi eest tänulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cba50d6986711a97"
+    },
+    "GreenRain": {
+      "et": "Ma pole kunagi varem rohelist vihma näinud… Vist pole see väga ohtlik, kui sa siia jõudsid!",
+      "source": "real-spelling-punct",
+      "en_hash": "f2730aecb9ca9bd3"
+    },
+    "GreenRain_2": {
+      "et": "Aa, see eriline vihm on tagasi! Sel aastal kavatsen sellest kõik võtta!#$e#Selle puhul tuleb juua tass rohelist teed!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "53080a03e1049ede"
+    },
+    "Introduction": {
+      "et": "Tere! Sina pead olema @, uus talunik. Mina olen Caroline.#$e#Mu mees peab siin poodi. Ja kas sa oled mu tütart Abigaili kohanud? See kahvatu lillade juustega tüdruk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "68b4615a85172ca0"
+    },
+    "Mon8": {
+      "et": "#$1 Caroline23#Kui me esimest korda Pelikanilinna kolisime, käisin salaja Võluri torni juures jalutamas. Ära Pierrele räägi, ta on armukade.#$e#Abigail sündis umbes aasta pärast seda, kui Pelikanilinna kolisime. Huvitav, kas ta saab kunagi oru taga elu kogeda?",
+      "source": "owner-feedback",
+      "en_hash": "d461a25845673ee7"
+    },
+    "Mon": {
+      "et": "Tahaks, et Abby ei veedaks nii palju aega oma toas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d30b2e511e237bcc"
+    },
+    "Mon_inlaw_Abigail": {
+      "et": "Tere, @. Kas sulle meeldib abielu-elu? Loodan küll!",
+      "source": "claude-opus-5-5",
+      "en_hash": "19cec9518e09229b"
+    },
+    "Resort": {
+      "et": "Tere, @. Kas oled siin puhkamas või tööd tegemas?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a926fd7c35a3de8"
+    },
+    "Resort_Bar": {
+      "et": "Ütlesin Gusile, et ta mind üllataks, ja ta tegi jääga rohelise tee mangokoorega. Kui tore!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1544507fb73e17b"
+    },
+    "Resort_Chair": {
+      "et": "%Caroline püüab tukastada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "798c93aa5960491c"
+    },
+    "Resort_Entering": {
+      "et": "Willy andis meile kõigile tüki oma kuivatatud kala. Ma mälun seda ikka veel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fefd856c15eec761"
+    },
+    "Resort_Leaving": {
+      "et": "Ma magan täna öösel hästi!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0380dfd8dcda1ac8"
+    },
+    "Resort_Shore": {
+      "et": "Vesi on siin oruga võrreldes nii soe. Väga mõnus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2759ca5b8fb9828"
+    },
+    "Sat2": {
+      "et": "Abbyt on alati kummaliselt huvitanud müstika ja salaõpetused. Ma pole kindel, kellelt ta selle sai…",
+      "source": "real-spelling-punct",
+      "en_hash": "42781b128ad78f56"
+    },
+    "Sat4": {
+      "et": "Abbyt on alati kummaliselt huvitanud müstika ja salaõpetused. Olen kindel, et see on lihtsalt üks järk…",
+      "source": "real-spelling-punct",
+      "en_hash": "ae52788991db7216"
+    },
+    "Sat6": {
+      "et": "#$1 Caroline12#Kui me siia kolisime, võttis mul paikseks jäämine aega… Ma polnud koduseks eluks valmis.#$e#Pierre on natuke vanamoodne… aga ta on hea mees. Ta on auahne, aga pere on tal alati esikohal.",
+      "source": "real-spelling-punct",
+      "en_hash": "6ee564283a33fbbd"
+    },
+    "Sat": {
+      "et": "Kas see on ainult minu meelest või huvitab Abigaili kõik sünge ja kurb natuke liiga palju?#$e#Võib-olla olen lihtsalt liiga vana, et aru saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4cbeb8864c64885"
+    },
+    "Sat_inlaw_Abigail": {
+      "et": "Õhtusöök on palju vaiksem, kui Abigail välja kolis…#$e#Ei, mitte sellepärast, et ta varem suu lahti mälus!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f89869e6fa4c5cfe"
+    },
+    "Sun": {
+      "et": "Täna ma lihtsalt puhkan ja mõtlen positiivselt.#$e#Kas sina võtad vahel vaba päeva?",
+      "source": "claude-opus-5-5",
+      "en_hash": "08fdf5c425d88464"
+    },
+    "Thu": {
+      "et": "#$1 Caroline1#Hmmm… Huvitav, kas ma saan Pierre'i täna õhtul süüa tegema.#$e#Hmmm… mida ma täna õhtuks teen?#$e#Võib-olla võtan lihtsalt kõrtsist kaasa.",
+      "source": "owner-feedback",
+      "en_hash": "343641cfea6db5b5"
+    },
+    "Tue": {
+      "et": "Olen metsas metsikut mädarõigast näinud.#$e#Korilus võib olla tore viis natuke raha teenida. Või võid leitut kingituseks või toiduks kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b77cdc6b5347503c"
+    },
+    "Wed6": {
+      "et": "Stardew Valley on tore, aga tahaks rohkem inimesi tunda.#$e#Mul on hea meel, et meist said sõbrad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4e5d5f29e1f6354"
+    },
+    "Wed": {
+      "et": "Tere. Kas sul on talu jaoks kõik vajalik olemas?#$e#Kui ei, võime ehk aidata.#$e#Meil on palju kasulikke asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "187991d90469ce28"
+    },
+    "achievement_15": {
+      "et": "Nende maitsvate lõhnade järgi, mis sinu poolt tulevad, võin öelda, et oled köögis tegus olnud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a26e88658ed65fe"
+    },
+    "cropMatured_815": {
+      "et": "Märkasin, et kasvatad oma talus teed. Too mulle kindlasti üks tass!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a6cfa0e98e62395"
+    },
+    "dating_Abigail_memory_oneday": {
+      "et": "Abby rääkis, et sina ja tema käite kohtamas. See on nii armas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "de4d6e015054ed50"
+    },
+    "eventSeen_719926": {
+      "et": "Kas sa tunned end lõdvestunult? Usun küll…",
+      "source": "real-spelling-punct",
+      "en_hash": "86b046953332423d"
+    },
+    "fall_Mon": {
+      "et": "Sügis on Abby lemmikaastaaeg, nii et loodan, et ta tuleb oma toast tihemini välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a4e9afd83d6d581"
+    },
+    "fall_Mon_inlaw_Abigail": {
+      "et": "Abby tegi siin veebikursusi, aga ma ei usu, et ta süda päriselt selle juures oli…#$e#Ta on vaba hing, nagu mina enne Pierrega kohtumist. Ta naudib su talus ilmselt oma elu parimat aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "63dab73fb54ad86e"
+    },
+    "fall_Sat": {
+      "et": "Kas see on ainult minu meelest või mängib Abigail liiga palju videomänge?#$e#Võib-olla olen natuke vanamoodne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "490e3c2d2522661c"
+    },
+    "fall_Tue": {
+      "et": "Olen metsas söödavaid seeni näinud.#$e#Korilus võib olla tore viis natuke raha teenida. Või võid leitut kingituseks või toiduks kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d3c31e7198dece0"
+    },
+    "fall_Wed6": {
+      "et": "Tead, ma tahtsin kunagi ise talunikuks saada. Noh, pigem karjakasvatajaks.#$e#Tüdrukuna armastasin alati filme metsikust läänest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cac6a6babd3db8e"
+    },
+    "houseUpgrade_1": {
+      "et": "$y 'Kuulsin, et said uue köögi! Kas sa hakkad palju süüa tegema?_Kavatsen küll!_See on hea oskus. Ja kõigi nende värskete toiduainetega oma talust on sul hea elu!_Ei, see on lihtsalt ilu pärast_Ah nii. Noh, ära unusta korralikult süüa... toitumine on tähtis.'",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f9add33f93e611b"
+    },
+    "married_Abigail": {
+      "et": "Ma olen teie kahe üle nii õnnelik! Tere tulemast perre!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "de53ffd17b815726"
+    },
+    "married_memory_oneweek": {
+      "et": "Aa, värske abielupaar. Noh, kuidas mesinädalad olid?#$e#Ah nii. Noh, vist kuivaks talu ära, kui sa natukeseks eemale läheksid…",
+      "source": "real-spelling-punct",
+      "en_hash": "5c01559cbfc43b08"
+    },
+    "movieTheater_memory_oneweek": {
+      "et": "Tore, et linnas on kino. Ma tahan minna mõnda vesterni vaatama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ecc54ea0eb3cf24"
+    },
+    "summer_Mon": {
+      "et": "Kolmapäeviti on pood kinni.#$e#Pea seda meeles, kui sul midagi vaja läheb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c14f8841ea9ae9f6"
+    },
+    "summer_Sat": {
+      "et": "Kas see on ainult minu meelest või näeb Abigail natuke kahvatu välja?#$e#Võib-olla muretsen lihtsalt liiga palju tema pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7aa1b8d01314e106"
+    },
+    "summer_Sat_inlaw_Abigail": {
+      "et": "Kuidas Abigaili tervis on? Ta on alati nii kahvatu tüdruk olnud. Loodetavasti toob talu-elu tema põskedele natuke värvi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cf0ae7d8e173ec6"
+    },
+    "summer_Sun": {
+      "et": "Täna ma lihtsalt puhkan ja mõtlen positiivselt.#$e#Kas sina võtad vahel vaba päeva?",
+      "source": "claude-opus-5-5",
+      "en_hash": "08fdf5c425d88464"
+    },
+    "summer_Tue": {
+      "et": "Olen viimasel ajal metsas metsikuid puuvilju näinud.#$e#Korilus võib olla tore viis natuke raha teenida. Või võid leitut kingituseks või toiduks kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "59a0ac340c702e91"
+    },
+    "summer_Wed6": {
+      "et": "Mida vanemaks saad, seda kiiremini aeg justkui möödub…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7f1c2c92801134f3"
+    },
+    "summer_Wed": {
+      "et": "Tere. Kas sul on talu jaoks kõik vajalik olemas?#$e#Kui ei, võime ehk aidata.#$e#Meil on palju kasulikke asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "187991d90469ce28"
+    },
+    "winter_Fri": {
+      "et": "Kuigi on külm, käin ikka aeg-ajalt ühisaia peenraid vaatamas.#$e#Tahan lihtsalt kindel olla, et need enne kevadet liiga palju kannatada ei saa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb97e4ae1762e7aa"
+    },
+    "winter_Sat": {
+      "et": "Kas sa ei arva, et Abbyle sobiks paremini tema loomulik juuksevärv?#$e#Tal olid varem helepruunid kastanivärvi juuksed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9ffcdaf14b29087"
+    },
+    "winter_Tue": {
+      "et": "Talv on karm, aga kui veab, saad mõne juurika välja kaevata.#$e#Korilus võib olla tore viis natuke raha teenida. Või võid leitut kingituseks või toiduks kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "08afcb9282cf7ce8"
+    },
+    "winter_Wed6": {
+      "et": "Kas sa ootad uut aastat?#$e#Ma ennustan, et sul läheb talus väga hästi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2105c8ca3c0c2cff"
+    },
+    "wonGrange": {
+      "et": "Pierre püüab rahulik paista, aga ta keeb vihast, et kaotas sulle Stardew Valley laadal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7929fe1431d0bec4"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Leah",
+  "rows": {
+    "marriage_Mon.000": {
+      "et": "Tere, @. Naudin lihtsalt natuke värsket õhku. Kodus hakkasid seinad juba peale tulema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "98938a4040a93cc4"
+    },
+    "spring_16.000": {
+      "et": "Tere. Tulid arsti juurde?",
+      "source": "claude-opus-5-5",
+      "en_hash": "909462e25620a7f6"
+    },
+    "spring_16.001": {
+      "et": "Kas ma näen terve välja, doktor Harvey?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2aec2f51b80541cc"
+    },
+    "winter_15.000": {
+      "et": "Hmmm… Lupini originaal? Pole paha…",
+      "source": "real-spelling-punct",
+      "en_hash": "252c3e8a791d3f3c"
+    }
+  },
+  "untranslated": {}
+}

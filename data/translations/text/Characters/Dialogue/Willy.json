@@ -1,0 +1,216 @@
+{
+  "asset": "Characters/Dialogue/Willy",
+  "rows": {
+    "AcceptGift_(O)336": {
+      "et": "*hammustab*… Jah, see on ikka päris kuld. Heh! Milline kingitus!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c38130edbcd3368c"
+    },
+    "AcceptGift_(O)682": {
+      "et": "Õudne! …Mis koletis see on?",
+      "source": "real-spelling-punct",
+      "en_hash": "3e6004af7af4ccc8"
+    },
+    "AcceptGift_(O)Book_Crabbing": {
+      "et": "Jah… Aegumatu klassika. Iga kord, kui loen, tuleb pisar silma. Kaluril ei saa kunagi liiga palju eksemplare olla! Tänan sind.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5e05fdbb26729e96"
+    },
+    "AcceptGift_(O)Book_Roe": {
+      "et": "Tänan sind! See on täiuslik talvine lugemine. Ah, ja see lõhnab isegi mere järele…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "124458447db782f6"
+    },
+    "AcceptGift_(O)SkillBook_1": {
+      "et": "Ah, „Sööt ja ujuk“… Igal kalastajal peaks see tellitud olema, aga see maksab kõvasti. Olen sellest aastate jooksul palju häid kalastusnippe õppinud. Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "cea422c4f98569b8"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Mu piibu nimel… tass tähepiisa teed! Ja mina arvasin, et seda on ainult merineitsite legendides. Suur tänu.",
+      "source": "real-spelling-punct",
+      "en_hash": "9eb677a004f2d248"
+    },
+    "AcceptGift_Positive_coffee_item": {
+      "et": "Ah, see soojendab vanu luid. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "591dd95a8e99f661"
+    },
+    "Fair_Judged": {
+      "et": "Vau, ma sain madala hinde. Linnapea Lewis ei ole vist eriti kalasõber. Noh, mis seal ikka…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cbc950ecc9a8e544"
+    },
+    "Fair_Judging": {
+      "et": "Mul pole suurt lootust võita… kalad näevad kenad välja, aga nad ei lõhna just eriti hästi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c9576407cb64db56"
+    },
+    "Fri4": {
+      "et": "Ma olen lihtne mees… kui mu piip on täis, olen õnnelik. Kui mu piip on tühi… noh, siis lihtsalt täidan selle uuesti.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "817cb3475dc93083"
+    },
+    "Fri": {
+      "et": "Kui tahad, et kalad tõesti võtaksid, pane kindlasti konksu otsa sööta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dea1092408b7320a"
+    },
+    "FullCrabPond": {
+      "et": "*nuuh*… Ah… See vana tuttav lõhn. Sa oled krabisid kasvatanud, eks?#$b#Sa oled täpselt minu meelt ${mees^naine}$, @. Hah!$h#$b#Võta, see on sulle. Leidsin selle rannast… Hoidsin seda erilise juhuse jaoks. Igal päeval ei leia ma teist krabihuvilist! [797]",
+      "source": "real-spelling-punct",
+      "en_hash": "7105e4b68c8e4bba"
+    },
+    "GreenRain": {
+      "et": "Jah… Loodan, et need imelikud vihmad kalu ei sega… See võiks mu elu ära rikkuda!",
+      "source": "real-spelling-punct",
+      "en_hash": "9446ea7807ffd635"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, kalad paistavad sama terved kui alati. Ausalt öeldes võtavad nad lausa eriti innukalt!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdf5e6af2621a2da"
+    },
+    "GreenRain_2": {
+      "et": "Kui kaladele need vihmad meeldivad, siis meeldivad need ka mulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "064b7ca55911537e"
+    },
+    "Introduction": {
+      "et": "Ahoi! Tore näha, et noored inimesed orgu kolivad. Tänapäeval juhtub seda harva.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74c1bb9242e5b1a8"
+    },
+    "Mon4": {
+      "et": "Kas sul on kohalikes vetes õnne olnud? Sa näed välja nagu tubli kalastaja, kui sa ainult pühenduksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3158b9df900bf01a"
+    },
+    "Mon": {
+      "et": "Ahoi, poiss.^Ahoi, plika.#$b#Paistab päris hea kalailm, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a809facdca0bf02a"
+    },
+    "MovieInvitation": {
+      "et": "Ah… kino. See on sinust lahke, poiss.^Ah… kino. See on sinust lahke, preili.#$b#Suitsetan ainult piibu lõpuni ja tulen.",
+      "source": "real-spelling-punct",
+      "en_hash": "97bcb1598f18ae2b"
+    },
+    "Sat8": {
+      "et": "Kuidas kaluri elu sul läheb?#$e#Püüan võimalikult tihti kalal käia, aga see pole kerge, kui on vaja poodi pidada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "30f85af18e97aae0"
+    },
+    "Sat": {
+      "et": "Kui kohalik kalapüük natuke elavamaks läheks, võiksin poe kaubavalikut suurendada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f029c8ffdbad20cc"
+    },
+    "Sun10": {
+      "et": "Hei, see on ju mu kipper, @!$h#$e#Annaksin sulle söödalt allahindlust, kui mul oleks selleks raha.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5539dcea9acdcaa"
+    },
+    "Sun": {
+      "et": "Kui ostad korraliku õngeritva, saad õngenöörile sööta ja õngetarvikuid panna.#$b#Sööda tõttu võtavad kalad kiiremini. Õngetarvikud teevad kala väljatõmbamise palju lihtsamaks.#$e#Õngetarvikuid on igasuguseid ja kõigil on omad eelised. Tavaliselt on need natuke nõrgad, nii et ära imesta, kui su õngetarvikud mõne aja pärast katki lähevad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dd3aadb6f675eaa"
+    },
+    "Thu2": {
+      "et": "Räägitakse, et siinkandis on mõned väga haruldased kalad… aga ainult kogenud kalastajal on nende vastu mingit lootust.#$e#Kui tahad, et haruldane kala võtaks, on sul vaja parimat sööta, mida saada võid.",
+      "source": "real-spelling-punct",
+      "en_hash": "416906d64c163b06"
+    },
+    "Thu": {
+      "et": "*pomin* *pomin* …Ah? Räägiksin sulle oma mõtetest, aga see on kaluri saladus.",
+      "source": "real-spelling-punct",
+      "en_hash": "c70989397ef9d523"
+    },
+    "Tue6": {
+      "et": "Mu isa oli kalur, tead. Kasvasin üles sõnajalasaarte vahel seilates, ühest saagist teiseni elades.#$e#Kaluri elu on raske, aga selles on midagi, mis paneb sind edasi minema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f24cc20b59cc9fc"
+    },
+    "Tue": {
+      "et": "Tõeline kalastaja austab vett… ära seda unusta.",
+      "source": "real-spelling-punct",
+      "en_hash": "c688ccd89b34aecd"
+    },
+    "Wed6": {
+      "et": "Olen kuulnud kuulujuttu, et koskede vahel olevatest lompidest võib leida üht erilist kala…#$b#Kui sa sinna oma õngega ulatud, see tähendab…",
+      "source": "real-spelling-punct",
+      "en_hash": "5c0c3edfaf35e04c"
+    },
+    "Wed": {
+      "et": "Mõned kalad tulevad ja lähevad koos aastaaegadega. Teised tulevad välja ainult öösel või vihmaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "322d5b049b137152"
+    },
+    "accept_869": {
+      "et": "Ah… See on täiuslik sööt ühele sägale, keda olen püüda proovinud!#$b#Võta, annan sulle selle vastu selle. Ma ei tea täpselt, mis see on, aga meri uhtus selle hiljuti randa.#$b#Miski ütleb mulle, et sul võib sellest kasu olla, poiss.^Miski ütleb mulle, et sul võib sellest kasu olla, preili.",
+      "source": "real-spelling-punct",
+      "en_hash": "9a96b8bd1a2fba16"
+    },
+    "fishCaught_159": {
+      "et": "Sa said lõpuks purpurkalast jagu! See kala on mind aastaid narrinud. Ta näksis peaaegu läbi puidu mu maja all!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f201f2b050fc20e"
+    },
+    "fishCaught_160": {
+      "et": "Ah, sa püüdsid merikuradi, mis? See on hea „esimene samm“ haruldaste kalade maailma.",
+      "source": "real-spelling-punct",
+      "en_hash": "8c3bdbe4cce59d14"
+    },
+    "fishCaught_163": {
+      "et": "Mu piibu nimel… Sa püüdsid tõesti „Legendi“. Ei arvanud, et seda päeva näen…$h#$b#Noh, poiss, sa said hakkama… Sa oled parim kalur, keda see org on pikka aega näinud…$h^Noh, preili, sa said hakkama… Sa oled parim kalastaja, keda see org on pikka aega näinud…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9c5604af1548b813"
+    },
+    "fishCaught_682": {
+      "et": "*nuuh* *nuuh*… Miski ütleb mulle, et sa oled kanalisatsioonis kalal käinud, poiss.^*nuuh* *nuuh*… Miski ütleb mulle, et sa oled kanalisatsioonis kalal käinud, preili.#$b#See on kindlasti ebatavaline viis. Räägitakse legendi hiiglaslikest karpkaladest, keda mürgine muda on koletisteks väänanud…",
+      "source": "real-spelling-punct",
+      "en_hash": "69b98a3e8a536b03"
+    },
+    "fishCaught_775": {
+      "et": "Ah, nii et sa said lõpuks liustikukala kätte… See on üks libedamaid kalu, keda ma kunagi kohanud olen!#$e#Mitu katset sul selleks kulus?",
+      "source": "real-spelling-punct",
+      "en_hash": "5c8e72292cb1f276"
+    },
+    "married": {
+      "et": "Jätad ${poissmehe^vallalise}$ elu maha, mis?#$b#Ära ainult unusta kalapüügiks aega leida…",
+      "source": "real-spelling-punct",
+      "en_hash": "c8b8be38842e40f2"
+    },
+    "summer_19": {
+      "et": "Homme on iga-aastane Forellivõistlus… Jah, see on mageveekalastaja unistus!#$e#Kalastajad üle kogu maailma tulevad siia meie ilusaid vikerforelle püüdma…#$e#Loodan sind seal näha, poiss!$h^Loodan sind seal näha!$h#$e#Järgmised kaks päeva on pood lahti ainult üks tund, alates kella 9st hommikul. Kui sul on tõesti midagi vaja, tule siis.",
+      "source": "real-spelling-punct",
+      "en_hash": "1d7cf04abe3e4be9"
+    },
+    "summer_20": {
+      "et": "Suur päev on käes! Kogu mu varustus on forelli püüdmiseks valmis…#$e#Edu sulle!",
+      "source": "real-spelling-punct",
+      "en_hash": "43fe0525c3b7b0bd"
+    },
+    "summer_21": {
+      "et": "Kuidas Forellivõistlus sul siiani läinud on?#$b#Mina olen leidnud hulga kuldseid märke… aga see pole veel läbi!",
+      "source": "real-spelling-punct",
+      "en_hash": "2d58a1e4d9750bcf"
+    },
+    "winter_11": {
+      "et": "Homme algab rannas üks väike kokkutulek… nimega „Kalmaaripidu“.#$e#Jah… kalmaar on raske saak. Aga usun, et oled selleks ajaks juba osavaks saanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "13fb86ad254b7bb0"
+    },
+    "winter_12": {
+      "et": "Ära veel alla anna! Neis vetes on veel kalmaare…",
+      "source": "real-spelling-punct",
+      "en_hash": "7ca88389ce4e9f14"
+    },
+    "winter_13": {
+      "et": "See soojendab mu vana talvist südant, kui näen kõiki neid kalastajaid siia kogunemas, kõik kalapüügi armastusest…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "111ed753694a3b67"
+    }
+  },
+  "untranslated": {}
+}

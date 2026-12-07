@@ -1,0 +1,361 @@
+{
+  "asset": "Characters/Dialogue/Shane",
+  "rows": {
+    "AcceptBirthdayGift_Liked": {
+      "et": "Oh, kas mul on sünnipäev? Õige jah… Ma peaaegu unustasin. Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "148f9cef9ba451e9"
+    },
+    "AcceptBirthdayGift_Loved": {
+      "et": "Oh, kas mul on sünnipäev? Lootsin, et unustan selle ära.#$b#Aga see on tegelikult väga tore. Aitäh.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b2f1b283471522f"
+    },
+    "AcceptGift_(O)203": {
+      "et": "Oh, sa tegid selle ise? *lirts*… Ee… *matsutab*… Ma jään vist ikka külmutatud pitsa juurde. Aga aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "9b42a14f8a9fd8fe"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Heh… aitäh. Maitseb täpselt nagu õlu.",
+      "source": "real-spelling-punct",
+      "en_hash": "b860643f642ea428"
+    },
+    "FlowerDance_Accept": {
+      "et": "Ee… olgu.#$e#Parem lõpetan söömise…",
+      "source": "real-spelling-punct",
+      "en_hash": "b4994804f297ec7e"
+    },
+    "FlowerDance_Accept_Spouse": {
+      "et": "Tantsida? Oh sa poiss. Olgu… las ma kummutan enne veel paar neist…",
+      "source": "real-spelling-punct",
+      "en_hash": "8c69034fd64f62bb"
+    },
+    "FlowerDance_Decline": {
+      "et": "…Ei.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5e6a72195e643595"
+    },
+    "Fri4": {
+      "et": "$d Joja#Mis mõte on elul, kui sa ainult tööd teed?|Ma pole saanud üüri maksta, aga Marnie laseb mul ikka siin elada. Mul on vedanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da6252439fcd34ba"
+    },
+    "Fri6": {
+      "et": "Lähen täna õhtul kindlasti kõrtsi. Mida muud siin teha on?",
+      "source": "owner-feedback",
+      "en_hash": "85e32917dbda49ca"
+    },
+    "Fri8": {
+      "et": "Pöh… Kas sa kujutad ette, kui vastik mu maks välja näeb?$s#$e#Mu keha tundub kakskümmend aastat vanem, kui peaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e5e1db1e58f78d81"
+    },
+    "Fri10": {
+      "et": "Mu keha valutab palju vähem, sellest ajast kui jõin vähem.#$e#Aga ikka tundub, et kõigun kogu aeg serva peal…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1f863d6e792fc93f"
+    },
+    "Fri": {
+      "et": "Kas sul tööd ei ole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a6caebee80d2e2d"
+    },
+    "GreenRain": {
+      "et": "Ma ei pea täna tööle minema, nii et ma ei kurda…",
+      "source": "real-spelling-punct",
+      "en_hash": "a5402ca1ee81367a"
+    },
+    "GreenRain_2": {
+      "et": "Oh, täna on mingi imelik ilm? Ma ei pannud tähele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "267e2ef83e673755"
+    },
+    "JojaMart": {
+      "et": "%Shane töötab kõvasti. Ta ei paista jutuajamisest huvitatud olevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5835fe572f23ee81"
+    },
+    "Mon2": {
+      "et": "Ma vaevu tunnen sind. Miks sa minuga räägid?||Mis mõtet on minuga rääkida? Ma ei taha sõpru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b9ba195b804049e0"
+    },
+    "Mon4": {
+      "et": "Hei. Vabandust, kui olin esimesel kohtumisel ebaviisakas.#$e#Mul läheb võõrastega soojenemiseks aega.||Kellegagi sõber olla on suur vaev. Lihtsam on üksi olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe08c118c6461f08"
+    },
+    "Mon6": {
+      "et": "Ausalt öeldes ei saa ma ikka veel aru, miks sa minuga sõber olla tahad.||Elu pole õiglane ja ma ei saa sinna midagi parata, et olen selle pärast kibestunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df9e8e9a2dff524a"
+    },
+    "Mon10": {
+      "et": "Kas sulle tundub vahel, et terve maailm uurib sind nagu mingit vastikut putukat?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc0cb69666347f43"
+    },
+    "Mon": {
+      "et": "Ma ei tunne sind. Miks sa minuga räägid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd28b3e6f9bd36af"
+    },
+    "Resort": {
+      "et": "Olgu, see liiv on tuline. Kahetsen, et kingi jalga ei pannud.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6937d94f9b181146"
+    },
+    "Resort_Bar": {
+      "et": "Puuh… hea on üht külma jooki võtta…#$e#Või paari…",
+      "source": "real-spelling-punct",
+      "en_hash": "b5cea3401f2c1e5a"
+    },
+    "Resort_Chair": {
+      "et": "Hoo… Hea on neid kintse puhata.#$b#Kui keegi mind vajab, istun lihtsalt siin ja marineerun.",
+      "source": "real-spelling-punct",
+      "en_hash": "02b95416d7bc3f9f"
+    },
+    "Resort_Entering": {
+      "et": "Pöh… loodan, et baar on lahti.",
+      "source": "real-spelling-punct",
+      "en_hash": "30a5f678f492bcb0"
+    },
+    "Resort_Leaving": {
+      "et": "Nojah… sain oma aasta D-vitamiini kätte. Nüüd võin ülejäänud aasta kardinad ees videomänge mängida.",
+      "source": "real-spelling-punct",
+      "en_hash": "4ee8846c5a6c8762"
+    },
+    "Resort_Shore": {
+      "et": "Just nii… mul pole kingi ega sokke jalas.#$b#Mõned ütlevad, et see on ohtlik rahva tervisele.#$b#Aga krabidele paistab see meeldivat.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "283df6c53f175415"
+    },
+    "Sat2": {
+      "et": "#$1 ShaneJOSH#Olen üllatunud, et sa ikka veel üritad minuga sõbraks saada. Kas ma pole sinu vastu juba piisavalt ebaviisakas olnud?#$e#*ohh*…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e36d4b6a70facd9a"
+    },
+    "Sat4": {
+      "et": "$d Joja#Üürin Marnielt tuba väga hea hinnaga. See on väike, aga kurta ei saa.|Kui saaksin oma elu otsast alustada, teeksin ehk kanatalu. Muidugi ainult vabalt ringi jooksvate kanade munad.",
+      "source": "owner-feedback",
+      "en_hash": "8574930be7f034ce"
+    },
+    "Sat8": {
+      "et": "Olen Marnie kanadega väga kiindunud.$h||Kana ei vea sind kunagi alt. Inimesed seevastu…",
+      "source": "real-spelling-punct",
+      "en_hash": "aa428d090510c446"
+    },
+    "Sat10": {
+      "et": "Sinu talu tundub kanade kasvatamiseks suurepärane koht.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "75fb85b70ffff012"
+    },
+    "Sat": {
+      "et": "Miks sa mind tülitad? Ma tahan üksi olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56f283dd087182cd"
+    },
+    "Sun2": {
+      "et": "Jälle sina? Mitu korda pean ütlema, et jäta mind rahule?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "0713f0629935a326"
+    },
+    "Sun4": {
+      "et": "Hmm… kell on %time. Kas panna külmutatud pitsa mikrolaineahju või oodata?$u||Kui Tunnelers võidab, kummutan tähistamiseks ühe külma.#$e#Kui kaotab? Siis võtan ühe külma, et muret uputada.",
+      "source": "real-spelling-punct",
+      "en_hash": "c4f77d03b51fdbb9"
+    },
+    "Sun6": {
+      "et": "…Ma vist võtan kaalus juurde.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "80c61d9a6cd1ee42"
+    },
+    "Sun8": {
+      "et": "Kui ma rohkem telekat vaatan, saan ehk elu unustada. See oleks lõõgastav.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "788b6bb7eaaf98e7"
+    },
+    "Sun10": {
+      "et": "Tere, @. Mul on tegelikult siiani päris hea päev olnud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c48af942cdc84e74"
+    },
+    "Sun": {
+      "et": "Mul on kiire, kas sa ei näe?||…Mul pole tuju kellegagi rääkida.",
+      "source": "real-spelling-punct",
+      "en_hash": "4e4cd2eb028cd4a6"
+    },
+    "Thu4": {
+      "et": "Sa oled ikka järjekindel. Vist olen lihtsalt üllatunud, et keegi tahab minuga rääkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1a5150a330ccd30"
+    },
+    "Thu6": {
+      "et": "Pöh… Kus Joja Cola on?||Milleks pingutada? Elu on nagu täringuvise.#$e#Kui minu täringuid visati, kukkusid need laualt maha.",
+      "source": "real-spelling-punct",
+      "en_hash": "a38c666fd309f2bb"
+    },
+    "Thu8": {
+      "et": "Sulle meeldib minuga rääkida? Vist ma usun sind… võib-olla oled sa sama veider kui mina.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6e810d42fce8aa4c"
+    },
+    "Thu": {
+      "et": "Mida sa tahad? Jäta mind rahule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a92415670a8bb78"
+    },
+    "Tue2": {
+      "et": "Mida sa minust tahad? Raha? Annaksin sulle poti kulda, et sa mind rahule jätaksid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ee79172fc3b036f"
+    },
+    "Tue4": {
+      "et": "Iga kord, kui proovin midagi uut, läheb kõik kohutavalt untsu. Õpid lihtsalt oma kesta jääma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a69feb44db84e9f"
+    },
+    "Tue6": {
+      "et": "Elu pole nii hull… vähemalt on mul külmutatud pitsa ja munad.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "e8c99b788c000d67"
+    },
+    "Tue8": {
+      "et": "Peaksime kunagi koos Tunnelersi mängule minema. Kui üksi lähen, joon tavaliselt liiga palju õlut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7fa9a8e4f5e27c08"
+    },
+    "Tue10": {
+      "et": "Pean Jasi pärast end kokku võtma. Ma ei taha talle halb eeskuju olla.||Olen Jasile omamoodi nagu isa eest. Loodan vaid, et ma pole teda liiga palju alt vedanud.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "61b51ff6079220ca"
+    },
+    "Tue": {
+      "et": "Mis on? Mida sa tahad? Mine minema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2825803d59a65ed"
+    },
+    "Wed4": {
+      "et": "$d Joja#*ohh* …Iga päev on samasugune. Laon neid jubedaid riiuleid täis, lähen kõrtsi, vähkren terve öö.$s|Vihkasin oma tööd JojaMartis, aga nüüd, kui olen töötu, on tunne veel hullem.$s",
+      "source": "owner-feedback",
+      "en_hash": "e4fe73b51cfe79b0"
+    },
+    "Wed8": {
+      "et": "Olen vist Marniega ja Jasiga kiindunud. Oleme kirju seltskond, aga see on nagu imelik perekond.#$e#Lapsena polnud mul õieti perekonda.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c43cb566891316f"
+    },
+    "Wed": {
+      "et": "Ei, mul pole aega sinuga lobiseda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b7f3f971c56a65b"
+    },
+    "breakUp": {
+      "et": "*neelatab* Oh… Jah, olgu… Oleksin vist pidanud seda ette nägema.$s#$b#Ma… ee… näeme vist kõrtsis.",
+      "source": "owner-feedback",
+      "en_hash": "1b16b30c425f6ce7"
+    },
+    "dating_Shane": {
+      "et": "Ma… ei oodanud seda tegelikult, pärast kõike, mida ma sulle olen läbi elada lasknud…",
+      "source": "real-spelling-punct",
+      "en_hash": "8e290f6d8c434cc7"
+    },
+    "dating_Shane_memory_oneday": {
+      "et": "Ma vist olen maailma kõige õnnelikum mees… $h",
+      "source": "real-spelling-punct",
+      "en_hash": "729ddacd339e8a0a"
+    },
+    "divorced": {
+      "et": "…$a#$e#…Jäta mind rahule.$a",
+      "source": "real-spelling-punct",
+      "en_hash": "ffef93f2da7d0fb6"
+    },
+    "dumped_Guys": {
+      "et": "%Shane vaatab klaasistunud pilguga. Ta ei räägi sinuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2300b39c780e9b84"
+    },
+    "eventSeen_611944_memory_oneweek": {
+      "et": "Kas oled uut Joja Bubbleritot proovinud? Sõin eile korraga kaks, see oli viga…",
+      "source": "real-spelling-punct",
+      "en_hash": "d2efdfdc1fa32393"
+    },
+    "eventSeen_3910975_memory_oneweek": {
+      "et": "Püüan joomist vähendada… see ei tule kerge.",
+      "source": "real-spelling-punct",
+      "en_hash": "b8f8bb0fd9959578"
+    },
+    "eventSeen_3910975": {
+      "et": "Vabandust, et pidid mind sellisena nägema, @...$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6daaf66439350d3"
+    },
+    "event_apologize1": {
+      "et": "…Jah, mina ka.",
+      "source": "real-spelling-punct",
+      "en_hash": "3dc9309950b04b75"
+    },
+    "event_apologize2": {
+      "et": "Ma tean… sellepärast ma tulingi, et sulle sellest rääkida.",
+      "source": "real-spelling-punct",
+      "en_hash": "2f9a8b55c1f529db"
+    },
+    "event_apologize3": {
+      "et": "Vau, nii hull oli, mis? Ma ei mäleta peaaegu midagi…",
+      "source": "real-spelling-punct",
+      "en_hash": "7f5ed558786d0ddf"
+    },
+    "event_noLoan1": {
+      "et": "Ma ei teadnud, et sa nii ihne oled…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2f63f04f6b79dcda"
+    },
+    "event_noLoan2": {
+      "et": "Olgu, issi…$s^Olgu, emme…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b891ff122febc3b7"
+    },
+    "event_noLoan3": {
+      "et": "Oh, vau…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "28c30e2c400695c0"
+    },
+    "event_room1": {
+      "et": "Olgu… selleks on vaja head stsenaariumi. Võib-olla küsin Elliottilt nõu, kui teda järgmine kord kõrtsis näen.$s",
+      "source": "owner-feedback",
+      "en_hash": "0d1f709aa5488761"
+    },
+    "event_room2": {
+      "et": "Kõlab hästi. Pean tegema hulga eriefekte, et see lahe välja näeks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d508d95822e0c47"
+    },
+    "event_stadium1": {
+      "et": "Ah nii? See on vist mõistetav.$6#$b#Mina? Mul hakkab Pelikanilinnas vahel igav.#$b#Aga… mulle meeldib, et sa oled teistsugune. Me tasakaalustame teineteist.$l",
+      "source": "owner-feedback",
+      "en_hash": "5f56976a3ebbd8cd"
+    },
+    "event_stadium2": {
+      "et": "Tõesti? Olen üllatunud… Kas sa ei kolinud Stardew Valleysse just suurlinna lärmi eest ära?$6#$b#Ma mõtlen… Ära saa valesti aru, ma saan täiesti aru. Minu elu Pelikanilinnas on üsna igav, tead.",
+      "source": "owner-feedback",
+      "en_hash": "13eb3141b2b13554"
+    },
+    "pamHouseUpgrade": {
+      "et": "Kuulsin, et ehitasid Pamile maja… See on väga helde…#$b#Tead, mulle kuluks ka sada tuhat kulda ära…#$e#*köhatab* …ah …Teen nalja. …Heh.",
+      "source": "real-spelling-punct",
+      "en_hash": "4dda00beba8762db"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Kuulsin, et keegi ostis Pamile maja… *ohh*… Mida Pam küll tegi, et sellist heldust ära teenida??",
+      "source": "real-spelling-punct",
+      "en_hash": "38787f36aeee50ef"
+    },
+    "secondChance_Guys": {
+      "et": "Ma ei saa sinust aru… *ohh*…",
+      "source": "real-spelling-punct",
+      "en_hash": "c0947231e96686fb"
+    }
+  },
+  "untranslated": {}
+}

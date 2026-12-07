@@ -1,0 +1,56 @@
+{
+  "asset": "Strings/schedules/Willy",
+  "rows": {
+    "Fri.000": {
+      "et": "Terve päev soolase kalaga tegelemine teeb kõvasti janu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eda1a992a7cb7b56"
+    },
+    "Sat.000": {
+      "et": "Ah… Pole midagi paremat kui pärast mõnusat kalapäeva ühe külmaga jalad seinale visata.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1487d99f174d60a9"
+    },
+    "spring_9.000": {
+      "et": "Mul on täna arsti juures aeg, nii et kui sul on midagi osta vaja, siis kiirusta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fc5eb68616199e2"
+    },
+    "spring_9.001": {
+      "et": "Eh, mul jäi kalakonks pöidla sisse… doktor lõikab selle välja.",
+      "source": "real-spelling-punct",
+      "en_hash": "a973486209279684"
+    },
+    "spring_9.002": {
+      "et": "Auh! See tegi haiget, doktor!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "4458df82b08e809d"
+    },
+    "spring_9.003": {
+      "et": "Mul on vaja natuke sooja sisse, et olla valmis veel üheks külmaks ööks merel.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e5c72b310df4a22"
+    },
+    "winter.000": {
+      "et": "Mul on vaja natuke sooja sisse, et olla valmis veel üheks külmaks ööks merel.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e5c72b310df4a22"
+    },
+    "winter_15.000": {
+      "et": "Selle ööturu käraga ei saa ma korralikult magada… eh, aga pole hullu. Ma olen paindlik.",
+      "source": "real-spelling-punct",
+      "en_hash": "c403a3ef1d66b0d8"
+    },
+    "winter_16.000": {
+      "et": "Kas oled süvamere allveelaevaga sõitnud? Kapten on mu vana sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7862b68298e663aa"
+    },
+    "winter_17.000": {
+      "et": "Ah, pärast külma ja pimedat päeva pole midagi paremat kui kuum jook…",
+      "source": "real-spelling-punct",
+      "en_hash": "6d5c2a18dce89953"
+    }
+  },
+  "untranslated": {}
+}

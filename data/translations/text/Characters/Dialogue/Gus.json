@@ -1,0 +1,196 @@
+{
+  "asset": "Characters/Dialogue/Gus",
+  "rows": {
+    "AcceptGift_(O)StardropTea": {
+      "et": "Oh vau, aitäh! Tahaks selle kõik ära juua, aga hoian natuke kõrtsi jaoks. Kihla vean, et saaksin sellest huvitava kokteili teha!",
+      "source": "owner-feedback",
+      "en_hash": "1dbd666e18610a5c"
+    },
+    "AcceptGift_Positive_category_cooking": {
+      "et": "*nuuh*… Aa. Suurepärane roog. Sa tead, mis mulle meeldib, @.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "ab534b59bfbc7268"
+    },
+    "Fri4": {
+      "et": "Ma ise tegelikult eriti ei joo. Teen seda peamiselt elatise teenimiseks.#$e#Kuigi aeg-ajalt maitsen hea meelega Stardew Valley veini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e5bef76c4ccfe7c"
+    },
+    "Fri": {
+      "et": "Tere, @. Kui sul kunagi janu on, on kõrts õige koht.",
+      "source": "owner-feedback",
+      "en_hash": "7343ee1db45bc2b6"
+    },
+    "GreenRain": {
+      "et": "Nägin eile õhtul ilmateadet. See ehmatas mind tõesti!$s#$e#Kas seal väljas on koletisi? Mis toimub?",
+      "source": "claude-opus-5-5",
+      "en_hash": "71d5858d6ec8c3cc"
+    },
+    "GreenRainFinished": {
+      "et": "Hea, et see läbi on. Kõrtsipidamisega on niigi piisavalt muret, mul pole oma ellu eksootilist ilma vaja!",
+      "source": "owner-feedback",
+      "en_hash": "008a2182424fb6e7"
+    },
+    "GreenRain_2": {
+      "et": "*nuuh*… Neil vihmadel on eriline lõhn. Kas oled märganud? Peaaegu nagu värskelt hakitud maitsetaimed…",
+      "source": "real-spelling-punct",
+      "en_hash": "1b9f11fd752c291c"
+    },
+    "Introduction": {
+      "et": "Noh, tere! Mina olen Gus, Tähepiisa kõrtsi kokk ja omanik.#$e#Astu läbi, kui vajad kosutust. Mul on alati kuum kohv ja külm õlu valmis.$h",
+      "source": "owner-feedback",
+      "en_hash": "6584f8276ca27ceb"
+    },
+    "IslandSouth_14_21": {
+      "et": "Hei, tahad juua? Mul on erilisi jooke, mis on tehtud selle saare kohalikest toorainetest.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "cccf933badbdf1a9"
+    },
+    "Mon": {
+      "et": "Jah, ma tean siinsetest inimestest palju.#$e#See on üks baarmeheks olemise hüvesid.$h#$e#Vahel kuulen liiga palju…",
+      "source": "real-spelling-punct",
+      "en_hash": "26f78c5f88f309b3"
+    },
+    "Resort": {
+      "et": "Tule leti juurde, kui tahad midagi juua.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ffccfcc259a6be09"
+    },
+    "Resort_Entering": {
+      "et": "Hei, @! Hea, et sa siin oled. Pakun leti tagant häid asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "370af4cf26de35eb"
+    },
+    "Resort_Leaving": {
+      "et": "Näeme kodus, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b27052d1c809c19"
+    },
+    "Saloon4": {
+      "et": "Tere, @. Tunne end nagu kodus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "67f5a0a25c3412cc"
+    },
+    "Saloon8": {
+      "et": "Tere, @. Mul on hea meel sind näha! Sa oled siin alati oodatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7bf1f965cd3162c"
+    },
+    "Saloon": {
+      "et": "Tere tulemast Tähepiisa kõrtsi! Kas saan sulle midagi pakkuda?",
+      "source": "owner-feedback",
+      "en_hash": "c1b28834cf8e44ae"
+    },
+    "Saloon_Fri": {
+      "et": "Täna õhtul on äri väga hästi läinud. Olen rahul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05a50744ef6d6764"
+    },
+    "Saloon_Thu": {
+      "et": "Hei, paistab, et sulle kuluks üks jook ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "41a164d12d0c1714"
+    },
+    "Saloon_Tue": {
+      "et": "Tere! Puhka ja naudi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2236fdffd7bf8557"
+    },
+    "Sat": {
+      "et": "Kas sa oled hea kokk, @?#$e#Kui sul on köök ja mõned retseptid, saad valmistada kasulikke roogi.#$e#Kodus tehtud toit on ka suurepärane kink.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e181769eece5642"
+    },
+    "SeedShop_Entry": {
+      "et": "Tere, Pierre!/Noh, mida mul vaja on…/Aa, see näeb hea välja!/Teen täna õhtul oma erilist kastet!/Pierre! Mis värsket on?/Pierre! Mis sul mulle pakkuda on?",
+      "source": "real-spelling-punct",
+      "en_hash": "d2bb90ff70e51a31"
+    },
+    "Sun": {
+      "et": "Tänu püsiklientidele on äri päris ühtlaselt läinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "15a32a0acc88215a"
+    },
+    "Thu6": {
+      "et": "Clint tuleb kõrtsi peaaegu igal õhtul ja istub üksi samas lauas.#$e#Vahel vaatab ta närvilise pilguga Emily poole. Hmmm.#$e#Võib-olla sellepärast ta nii tihti käibki. Noh, mis seal ikka, minule tähendab see rohkem äri.",
+      "source": "owner-feedback",
+      "en_hash": "642f814010c1c3f8"
+    },
+    "Thu8": {
+      "et": "Pam tuleb kõrtsi peaaegu igal õhtul ja joob liiga palju õlut.#$e#Noh, ma ei peaks oma kliente hukka mõistma.",
+      "source": "owner-feedback",
+      "en_hash": "a92f36b9419d775c"
+    },
+    "Thu": {
+      "et": "Pam ja Clint käivad kõrtsis peaaegu igal õhtul.#$e#Kui nad enam ei käiks, läheks mu äri ilmselt pankrotti.$h#$e#Nii et vaata, et sa neid minema ei peleta!",
+      "source": "owner-feedback",
+      "en_hash": "be91ff2e895dbbdd"
+    },
+    "Tue": {
+      "et": "Müün iga nädal erinevaid roogi, nii et käi kindlasti aeg-ajalt vaatamas!#$e#Võid maitsta midagi suurepärast.$h#$e#Anna lihtsalt teada, kui sul on mõni allergia.$s#$e#Olgu, näeme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec17707891a9c8cc"
+    },
+    "Wed": {
+      "et": "Emily on siin juba tükk aega töötanud. Ma ei tea, mida ma ilma temata teeksin!#$e#Mulle ei meeldiks kõiki neid potte üksi pesta.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "67896383b29a5761"
+    },
+    "accept_865": {
+      "et": "*nuuh* nuuh* … see terav lõhn!#$b#*lürps* *lürps* … see vürtsikas maitse! See teraline tunne!#$b#See saab olla ainult gurmeetomatisool! Vahetan selle sinuga.",
+      "source": "real-spelling-punct",
+      "en_hash": "2df87eafa7ea2d21"
+    },
+    "cropMatured_256": {
+      "et": "Lewis ütles mulle, et su tomatid on valmis. See on suurepärane uudis!#$b#…Kujuta vaid ette, milline oleks kokamaailm ilma tomatiteta…",
+      "source": "real-spelling-punct",
+      "en_hash": "cfbddd123edcd0a5"
+    },
+    "dating_Emily_memory_oneweek": {
+      "et": "Emily on viimasel ajal eriti hoogne… Huvitav, miks? *pilgutab silma*",
+      "source": "real-spelling-punct",
+      "en_hash": "bda6b16350d29556"
+    },
+    "divorced_once": {
+      "et": "Hei, mul on kahju kuulda teie lahkuminekust…$s#$e#Kui vajad seltskonda, oled kõrtsis alati oodatud.",
+      "source": "owner-feedback",
+      "en_hash": "6ab93fbb7315e14e"
+    },
+    "divorced_twice": {
+      "et": "Jälle üks luhtunud abielu? Noh, juhtub. Vist näen sind nüüd kõrtsis tihemini…$s",
+      "source": "owner-feedback",
+      "en_hash": "9c969f9e305005de"
+    },
+    "eventSeen_502969": {
+      "et": "Mulle on tähtis, et inimesed saaksid süüa tervislikku ja maitsvat toitu. Kahjuks pole see tänapäeva maailmas kõigile nii lihtne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6e1726bbecedf60"
+    },
+    "eventSeen_3206194": {
+      "et": "Hei, sa tulid nende munadega tõesti appi. Omlett tuli tänu sulle suurepärane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e06885f235d6f80"
+    },
+    "married": {
+      "et": "Hei, @, tahan lihtsalt öelda, et mul on hea meel, et sina ja %spouse abiellusite.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73facf73b142e619"
+    },
+    "pamHouseUpgrade": {
+      "et": "Hei. Kuulsin, mida sa Pami heaks tegid. See oli sinust tõesti väga armas!$h#$e#Kahjuks ei usu ma, et ta selle pärast „jookidega“ tagasi tõmbab…",
+      "source": "real-spelling-punct",
+      "en_hash": "2fbf0f74e1513d35"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Nägin täna Pami… ta naeratas kõrvust kõrvuni! Ta ütles, et keegi ostis talle uue maja!#$e#Kes iganes see oli, väärib tõesti parimat!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9229363c5650e5db"
+    },
+    "willyCrabs": {
+      "et": "Need võivad olla parimad krabikoogid, mis ma kunagi teinud olen…",
+      "source": "real-spelling-punct",
+      "en_hash": "9803cee986a9351e"
+    }
+  },
+  "untranslated": {}
+}

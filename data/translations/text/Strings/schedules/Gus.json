@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Gus",
+  "rows": {
+    "Mon.000": {
+      "et": "Ostan kõrtsile varusid. Pierre'i juures on head kaupa.$h",
+      "source": "owner-feedback",
+      "en_hash": "5fd1898f40266249"
+    },
+    "Sun.000": {
+      "et": "Hei, @. Vabandust… baar on suletud, kuni mäng läbi saab.",
+      "source": "real-spelling-punct",
+      "en_hash": "54d888c6a0246ff3"
+    },
+    "fall_4.000": {
+      "et": "Arsti juures käimine teeb mind närviliseks… Mis siis, kui mul on jäänud vaid mõni aasta? Ma pole veel maailmaga rahu teinud!",
+      "source": "real-spelling-punct",
+      "en_hash": "e66ceae536a20aa0"
+    },
+    "fall_4.001": {
+      "et": "See on mu maks, eks, doktor? Ma näen seda su näost. *Ohh*… Pean tõesti seda magusat, maitsvat Stardew Valley veini vähem jooma.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "729ed8496943f869"
+    }
+  },
+  "untranslated": {}
+}

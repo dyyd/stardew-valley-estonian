@@ -1,0 +1,131 @@
+{
+  "asset": "Data/Events/ElliottHouse",
+  "rows": {
+    "39\\/f Elliott 500\\/p Elliott#q0": {
+      "et": "@! Tule sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbe5110a5d729a23"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q1": {
+      "et": "Tere tulemast minu tagasihoidlikku… noh, onni.",
+      "source": "real-spelling-punct",
+      "en_hash": "067177bb7096fcf7"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q2": {
+      "et": "See on mu kirjutuslaud. Siin veedan suurema osa ajast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f58b41b71e86f23"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q3": {
+      "et": "Nii kaua kui mäletan, olen tahtnud kirjanikuks saada. Kas ma olen sulle rääkinud?#$b#Sellepärast elangi siin üksi. Mõtlesin, et üksildane elu mere ääres aitab mul oma kirjanikuunistustele keskenduda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c5db8401322d72f7"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q4": {
+      "et": "Kõik kodus ütlesid, et olen hull… et minust ei saa kunagi kirjanikku.#$b#Kujutad ette? Nad ütlesid: 'Iga eduka kirjaniku kohta on 1000, kes kukuvad läbi.' Selline pessimism… sellest hakkab paha.",
+      "source": "real-spelling-punct",
+      "en_hash": "d45f82e087c5b739"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q5": {
+      "et": "Ma näen seda su silmist… sa usud minusse, @. Sinus on see säde.#$b#See on alles innustav! Just seda ma otsingi…",
+      "source": "real-spelling-punct",
+      "en_hash": "55e19724add7990f"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q6": {
+      "et": "$q 958699 null#Üks küsimus… Milliseid raamatuid sulle meeldib lugeda, @?#$r 958699 30 event_idea1#Krimkasid#$r 958700 30 event_idea2#Armastusromaane#$r 958701 30 event_idea3#Ulmet",
+      "source": "real-spelling-punct",
+      "en_hash": "f7ded3ea5d0a4615"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q7": {
+      "et": "Noh! Aitab minust rääkimisest!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b126b2f1dca8f034"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q8": {
+      "et": "Hmm… sa tead taimedest vist palju, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "cdc82fbe79c02564"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q9": {
+      "et": "Kas sa vaataksid seda roosi siin? Ma kardan, et tal ei lähe eriti hästi.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "f40ded90d6f1e14e"
+    },
+    "39\\/f Elliott 500\\/p Elliott#q10": {
+      "et": "Aitäh, et minuga rääkisid… Ma mõtlen su sõnade üle järele.",
+      "source": "real-spelling-punct",
+      "en_hash": "a02ef9e45b425935"
+    },
+    "423502\\/f Elliott 1500\\/p Elliott#q0": {
+      "et": "Ah… Mulle tundus, et keegi on siin.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "d28781d9f1653b25"
+    },
+    "423502\\/f Elliott 1500\\/p Elliott#q1": {
+      "et": "#See oli imeline.#Kui kaua sa oled mänginud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "54fbafa7e1e5a6b6"
+    },
+    "423502\\/f Elliott 1500\\/p Elliott#q2": {
+      "et": "Aitäh. Ma pole eriti osav, aga mängida on lõbus.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c353fbd8af1f691"
+    },
+    "elliottPianoJoin#q0": {
+      "et": "Olen päeval ja ööl vaeva näinud, et oma raamat valmis saada… See ajab mind hulluks, @.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "955c9c0ac3c6c60c"
+    },
+    "elliottPianoJoin#q1": {
+      "et": "Vahetevahel üks lugu on ainus puhkus, mida ma endale luban.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "74074d66a9cdb6b2"
+    },
+    "elliottPianoJoin#q2": {
+      "et": "Tööd on lihtsalt liiga palju! Ja mu pangakonto hakkab tühjaks jääma.$7#$b#Vahel tahaksin kõik sinna jätta ja saada sinusuguseks talunikuks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5f4a792e185f4c6"
+    },
+    "elliottPianoJoin#q3": {
+      "et": "#Talunikuks olla on täpselt sama raske, tead.#Tule elama tallu, mulle kuluks abi ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe0c96e826b9230e"
+    },
+    "elliottPianoJoin#q4": {
+      "et": "Sul on õigus… see oli minust hoolimatult öeldud.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "6fc284fb604aaae4"
+    },
+    "elliottPianoJoin#q5": {
+      "et": "Ma mõtlesin, et tahaksin siit pimedast ja kopitanud vanglast pääseda ja natuke päris elu kogeda… muud midagi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0241ceeb8f33b190"
+    },
+    "elliottPianoJoin#q6": {
+      "et": "*ohe*… vabandust, et ma niimoodi kurdan. Mul on lihtsalt aeg-ajalt kedagi vaja, kellega rääkida.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "9470710c7b6d715c"
+    },
+    "extraHelp#q0": {
+      "et": "Tõesti?$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0bc7949aa5c55bf"
+    },
+    "extraHelp#q1": {
+      "et": "See kõlab imeliselt… aga ma ei saa oma romaanist loobuda. See on juba poolenisti valmis.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "0e74d3ab468ae108"
+    },
+    "extraHelp#q2": {
+      "et": "*ohe*… vabandust, et ma niimoodi kurdan. Mul on lihtsalt aeg-ajalt kedagi vaja, kellega rääkida.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "9470710c7b6d715c"
+    },
+    "howLong#q0": {
+      "et": "Oh, ma ei teagi… Olen klaverit natuke tinistanud lapsest saati.$7#$b#Ma pole eriti osav, aga see on lõbus.",
+      "source": "real-spelling-punct",
+      "en_hash": "0d17a75663c6bbdd"
+    }
+  },
+  "untranslated": {}
+}

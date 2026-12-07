@@ -1,0 +1,106 @@
+{
+  "asset": "Strings/Lexicon",
+  "rows": {
+    "ChildTerm_Female": {
+      "et": "tüdruk",
+      "source": "claude-opus-5-5",
+      "en_hash": "431ba1c6936744f6"
+    },
+    "ChildTerm_Male": {
+      "et": "poiss",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc6a778404ea557d"
+    },
+    "GenericPlayerTerm": {
+      "et": "talunik",
+      "source": "claude-opus-5-5",
+      "en_hash": "51bf5502a7102c96"
+    },
+    "Possessive_Pronoun_Female": {
+      "et": "tema",
+      "source": "claude-opus-5-5",
+      "en_hash": "354cbfc814262a7a"
+    },
+    "Possessive_Pronoun_Male": {
+      "et": "tema",
+      "source": "claude-opus-5-5",
+      "en_hash": "73c9c98668a34c54"
+    },
+    "Pronoun_Female": {
+      "et": "teda",
+      "source": "claude-opus-5-5",
+      "en_hash": "354cbfc814262a7a"
+    },
+    "Pronoun_Male": {
+      "et": "teda",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a7cf4ac138054a8"
+    },
+    "QuestionDialogue_No": {
+      "et": "Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ea442a134b2a184"
+    },
+    "QuestionDialogue_Yes": {
+      "et": "Jah",
+      "source": "claude-opus-5-5",
+      "en_hash": "85a39ab345d672ff"
+    },
+    "RandomDeliciousAdjective": {
+      "et": "maitsev#hõrk#imeline#rahuldav#toitev#suussulav#isuäratav#võrratu",
+      "source": "claude-opus-5-5",
+      "en_hash": "5716de8ed2c4a4d4"
+    },
+    "RandomDeliciousAdjective_Child": {
+      "et": "nämma",
+      "source": "claude-opus-5-5",
+      "en_hash": "10f902fa9a78b5a8"
+    },
+    "RandomNegativeFoodAdjective": {
+      "et": "vastik#jäle#tülgastav#põlastusväärne#vastumeelne#iiveldama ajav#kohutav#eemaletõukav#oksele ajav#rõve#õudne#mädane",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c2467be8de7d423"
+    },
+    "RandomNegativeFoodAdjective_Child": {
+      "et": "jäle",
+      "source": "claude-opus-5-5",
+      "en_hash": "6914401398f629ac"
+    },
+    "RandomNegativeFoodAdjective_Polite": {
+      "et": "…huvitav#…ebatavaline#…teistsugune#…omapärane",
+      "source": "real-spelling-punct",
+      "en_hash": "5778c30051d605d6"
+    },
+    "RandomNegativeItemNoun": {
+      "et": "prügi#rämps#kola#löga#sitt",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c727cc1bf733cf4"
+    },
+    "RandomPositiveAdjective_AdultFemale": {
+      "et": "imeline#hämmastav#südantsoojendav#maagiline#uskumatu#armas#vaimustav#võrratu",
+      "source": "claude-opus-5-5",
+      "en_hash": "e096434cd5564e94"
+    },
+    "RandomPositiveAdjective_AdultMale": {
+      "et": "huvitav#põnev#tore#lõbus#suurepärane#vapustav",
+      "source": "claude-opus-5-5",
+      "en_hash": "df0969940a3a87a4"
+    },
+    "RandomPositiveAdjective_Child": {
+      "et": "lahe#lõbus#äge#tore#vahva#super#vinge",
+      "source": "claude-opus-5-5",
+      "en_hash": "61ac23164d792ecc"
+    },
+    "RandomPositiveAdjective_PlaceOrEvent": {
+      "et": "imeline#hämmastav#südantsoojendav#maagiline#uskumatu#armas#vaimustav#võrratu",
+      "source": "claude-opus-5-5",
+      "en_hash": "e096434cd5564e94"
+    },
+    "RandomSlightlyPositiveFoodAdjective": {
+      "et": "korralik#hea#söödav",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad465f9e840360a0"
+    }
+  },
+  "untranslated": {}
+}

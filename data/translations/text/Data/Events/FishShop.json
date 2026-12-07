@@ -1,0 +1,86 @@
+{
+  "asset": "Data/Events/FishShop",
+  "rows": {
+    "16253595\\/j 29\\/X#q0": {
+      "et": "Ahoi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "41fad04ef5fb5ec4"
+    },
+    "16253595\\/j 29\\/X#q1": {
+      "et": "Tule sisse… tunne end nagu kodus…",
+      "source": "real-spelling-punct",
+      "en_hash": "f42d131c53a0e449"
+    },
+    "16253595\\/j 29\\/X#q2": {
+      "et": "Jah… see seal on hea kraam. Kalad lähevad sellest hulluks.#$b#Ainult… ee… pese kindlasti käed korralikult puhtaks, kui oled need sellesse leemesse pistnud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0c7c1a23e9987ac0"
+    },
+    "16253595\\/j 29\\/X#q3": {
+      "et": "See lõhn võib püsida kuni seitse nädalat, ${poiss^preili}$...",
+      "source": "claude-opus-5-5",
+      "en_hash": "87434b84925c64a1"
+    },
+    "16253595\\/j 29\\/X#q4": {
+      "et": "Noh… kas oled palju kala püüdnud?",
+      "source": "real-spelling-punct",
+      "en_hash": "8c26a055f9601eff"
+    },
+    "16253595\\/j 29\\/X#q5": {
+      "et": "#Jah#Ei#See on liiga raske…",
+      "source": "real-spelling-punct",
+      "en_hash": "86dff967398272a0"
+    },
+    "16253595\\/j 29\\/X#q6": {
+      "et": "Ahaa! Täpselt minu moodi ${mees^naine}$...$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed71e86dceb62c31"
+    },
+    "16253595\\/j 29\\/X#q7": {
+      "et": "${Kaluri peale võib alati kindel olla^Kalastava naise peale võib alati kindel olla}$...",
+      "source": "claude-opus-5-5",
+      "en_hash": "b644f8612148d21e"
+    },
+    "16253595\\/j 29\\/X#q8": {
+      "et": "Nii ütles mu vana isa vähemalt. Haha!$h#$b#Noh, jätka samas vaimus… kui suudad püüda kõik kalad nendes vetes, ootab sind minu käest eriline auhind…",
+      "source": "real-spelling-punct",
+      "en_hash": "2dbdd8b0c769f5e9"
+    },
+    "16253595\\/j 29\\/X#q9": {
+      "et": "Pole kalamehe tüüp, mis? Kahju küll…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e8da551a835139a8"
+    },
+    "16253595\\/j 29\\/X#q10": {
+      "et": "Jah, see on raske ala… eriti algajale.#$b#Kas oled harjutusõnge proovinud? Ma müün neid siinsamas, väga odavalt.#$b#Kasuta harjutusõnge, kuni sul on natuke rohkem kogemusi.",
+      "source": "real-spelling-punct",
+      "en_hash": "06ce1515e0f7fa85"
+    },
+    "16253595\\/j 29\\/X#q11": {
+      "et": "#Mis viga?#Kas kõik on korras?",
+      "source": "claude-opus-5-5",
+      "en_hash": "76f4b99ce83109a3"
+    },
+    "16253595\\/j 29\\/X#q12": {
+      "et": "Jah… noh, viimasel ajal on äri raskelt läinud.$s#$b#See kõik algas umbes samal ajal, kui vana kogukonnakeskus lagunema hakkas… mu kalad lihtsalt ei müü enam nii nagu vanasti…#$b#Pean topelt tööd tegema, et ots otsaga kokku tulla!",
+      "source": "real-spelling-punct",
+      "en_hash": "ee44d1b2bf959fd0"
+    },
+    "16253595\\/j 29\\/X#q13": {
+      "et": "Pole aega oma projektide jaoks…$s#$b#Aga kui asjad siin jälle paremaks läheksid, oleks mul ehk aega sulle midagi näidata…",
+      "source": "real-spelling-punct",
+      "en_hash": "a8eef7ea9e7f2631"
+    },
+    "16253595\\/j 29\\/X#q14": {
+      "et": "Heh heh… jah. Ta on seal taga… üks 'vana sõber', kes on paremaid päevi näinud…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "df6752bb9038f4e2"
+    },
+    "16253595\\/j 29\\/X#q15": {
+      "et": "Ühel päeval, ${poiss^preili}$... saad aru, mida ma mõtlen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c171c2d2a7a15283"
+    }
+  },
+  "untranslated": {}
+}

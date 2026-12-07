@@ -1,0 +1,146 @@
+{
+  "asset": "Characters/Dialogue/Krobus",
+  "rows": {
+    "4_*": {
+      "et": "…Kas sa oled kaevanduses kohanud teisi minusuguseid? Mul on kahju, kui nad olid sinu vastu vaenulikud. Näed, me oleme õppinud inimesi kartma… on olnud liiga palju… ebameeldivaid kohtumisi.#$e#Sa ju pole… ühtegi mu sõpra tapnud, ega?",
+      "source": "real-spelling-punct",
+      "en_hash": "a63881ff060123ca"
+    },
+    "8_*": {
+      "et": "Hiljuti lõppes minu rahva ja kääbuste vahel 1000-aastane sõda. Mõlemal poolel on veel palju viha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53ea7bbc298a39fa"
+    },
+    "15_*": {
+      "et": "Palun hoia mu asukoht saladuses. Kui kääbused minust teaksid, saadaksid nad kindlasti palgamõrvari.",
+      "source": "claude-opus-5-5",
+      "en_hash": "923c3d612e22e84d"
+    },
+    "18_*": {
+      "et": "Püüan siin all mitte liiga palju lärmi teha. Kujuta ette, kui linlased kuuleksid kanalisatsioonist mu imelikke hääli…",
+      "source": "real-spelling-punct",
+      "en_hash": "0e7553ed2f2dd2d7"
+    },
+    "AcceptBirthdayGift_Negative": {
+      "et": "Oh… kas see on see, mida te nimetate „sünnipäevakingiks“? Ma ei saa inimestest aru…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e1e5b8918811c92b"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Oh, kingitus päeva mälestuseks, mil ma munast koorusin! Aitäh!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dca5e51915878b5"
+    },
+    "AcceptGift_(O)308": {
+      "et": "See lõhnab maitsvalt! Söön poole ära ja teise poolega määrin oma keha niisutuseks…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5559a109e13f5016"
+    },
+    "AcceptGift_(O)879": {
+      "et": "Kingiks armas parfüüm? Oh, @... Ma punastan, aga sa ilmselt ei märka…$4",
+      "source": "real-spelling-punct",
+      "en_hash": "0ddf5556d302d951"
+    },
+    "AcceptGift_(O)Book_Void": {
+      "et": "Hei, vaata! Kõik mu sõbrad on siin sees!$h#$b#Oota hetk, kas see olen mina…?$7",
+      "source": "real-spelling-punct",
+      "en_hash": "d450ba232eddc68f"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Kas see on tähepiisa tee? Aitäh! Üks tilk teeb mu toa terveks päevaks hea lõhnaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "302bec7a58abe0d6"
+    },
+    "GreenRain": {
+      "et": "Vesi on täna ebatavaliselt tugevalt voolanud… mis seal üleval toimub?",
+      "source": "real-spelling-punct",
+      "en_hash": "9912b87dea44cb13"
+    },
+    "Mon2": {
+      "et": "Jälle tagasi? Küllap sobib see minu teooriaga inimeste käitumisest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "35dcdbf7256a28f1"
+    },
+    "Mon6": {
+      "et": "„Krobus“ tähendab meie keeles „silla ületaja“.",
+      "source": "real-spelling-punct",
+      "en_hash": "6946fb303e1c8d4f"
+    },
+    "Mon": {
+      "et": "Palun ära karda. Ma olen teistest erinev.#$e#Olen palju aega inimesi jälginud. Ma tean, et teile meeldib poodlemine. Kas tahaksid mu kaupa vaadata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef166f48905dea29"
+    },
+    "Sat4": {
+      "et": "Tahaksin rohkem välismaailma näha, aga see poleks mulle ohutu.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd56dd1dbd5bd05e"
+    },
+    "Sat8": {
+      "et": "Ma ei saa kunagi teada, mis tunne on olla inimene… aga sinuga rääkides tundub, et saan sellest natuke aru.",
+      "source": "real-spelling-punct",
+      "en_hash": "c1741a3a23fd989f"
+    },
+    "Sat": {
+      "et": "Reedeti olen vait, et näidata oma pühendumust Yobale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52732653090c8e6a"
+    },
+    "SpouseStardrop": {
+      "et": "Tahtsin sulle selle anda tänuks, et lubad mul siin sinuga koos elada.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a440604e0cf9642"
+    },
+    "Sun4": {
+      "et": "Sa pole nagu teised inimesed, ega?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb972cf5cf89f1b1"
+    },
+    "Sun8": {
+      "et": "Sa oled mu silmad inimeste maailmale avanud. Olen selle eest tänulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ea2b28b5d9e5867"
+    },
+    "Sun": {
+      "et": "…Vabandust, ma olen inimeste suhtes ikka veel natuke ettevaatlik. Aga mu pood on sinu jaoks ikka avatud.",
+      "source": "real-spelling-punct",
+      "en_hash": "25cb1aae8a93d1e1"
+    },
+    "Thu6": {
+      "et": "Palun ära räägi minust kellelegi.#$b#Enamik inimesi kardab meid, varjurahvast… võib-olla põhjusega.$s#$b#Aga igal juhul, kui linlased minust teaksid, ei pruugiks ma siin enam turvaliselt olla.",
+      "source": "real-spelling-punct",
+      "en_hash": "9a9b12f4301f4e14"
+    },
+    "Thu": {
+      "et": "Palun ära räägi minust kellelegi.#$b#Inimesed kipuvad hävitama asju, millest nad aru ei saa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "62c24e225d942558"
+    },
+    "Tue": {
+      "et": "Olen päikesevalguse suhtes liiga tundlik, et enamikul päevadel õue minna.#$b#Siin on tingimused täiuslikud.#$e#Kas tahaksid midagi osta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc7fbb8edf7d0694"
+    },
+    "Wed6": {
+      "et": "Kui paned kõrva õige toru vastu, kuuled siit alt igasse majja.#$b#Aga ma ei kuulaks pealt!$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "847b890a44526761"
+    },
+    "Wed": {
+      "et": "Ma leian siit asju ja müün neid. Kas tahaksid midagi osta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ca9f4c50693073b"
+    },
+    "eventSeen_691039": {
+      "et": "…Mul on paar sinikat, aga minuga on kõik korras.",
+      "source": "real-spelling-punct",
+      "en_hash": "88d6a45265ba07ed"
+    },
+    "reject_868": {
+      "et": "Oh, see on arktiline kild! See on väga haruldane võluese.#$b#Ma viiksin selle sinu asemel Võlurile!",
+      "source": "claude-opus-5-5",
+      "en_hash": "93c1e5437e51ee99"
+    }
+  },
+  "untranslated": {}
+}

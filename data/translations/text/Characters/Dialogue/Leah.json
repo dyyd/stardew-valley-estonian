@@ -1,0 +1,486 @@
+{
+  "asset": "Characters/Dialogue/Leah",
+  "rows": {
+    "AcceptBirthdayGift_Positive": {
+      "et": "Hei, suur aitäh, @! Nüüd tundub mu sünnipäev eriline.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f7c00105998b613"
+    },
+    "AcceptGift_(O)169": {
+      "et": "Oh! Aitäh! Sellel on huvitav kuju…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "8d21e6c1f05e1aff"
+    },
+    "AcceptGift_(O)196": {
+      "et": "$c 0.8#See näeb maitsev välja… Aitäh! Pole midagi paremat kui värske metsasalat.$h#Oh, vau, @! Just seda ma isutasin! Kust sa teadsid?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "8ba6795addecf01c"
+    },
+    "AcceptGift_(O)200": {
+      "et": "Mmm… Linnas ei maitsenud köögiviljad kunagi nii värskelt. Mulle meeldib!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bcb20038dbc8e99f"
+    },
+    "AcceptGift_(O)430": {
+      "et": "Hei, kust sa selle leidsid? *nuuh*… Mmm… See sobib suurepäraselt värske pasta peale riivituna. Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a1df6ca9f0143130"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Oh, vau… Ma maitsesin seda lapsena ühe lonksu ja pole maitset kunagi unustanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "701c9dc154758771"
+    },
+    "Beach": {
+      "et": "Tulin ookeani kohinat kuulama. Ilus, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4b2a88821667626"
+    },
+    "FlowerDance_Accept": {
+      "et": "Sa tahad minuga tantsida? Jah!$h#$e#Mõtlesin juba, kas sa küsid minult…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4cb7805bea2576c8"
+    },
+    "FlowerDance_Accept_Spouse": {
+      "et": "Lõpuks ometi! Hakkasin juba kartma, et tahad kellegi teisega tantsida!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcfbbfaeeb955695"
+    },
+    "FlowerDance_Decline": {
+      "et": "Ütlen ausalt. Ma ei taha sinuga tantsida.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "94aea167440548b3"
+    },
+    "Fri2": {
+      "et": "Me ei suudaks ilma looduseta ellu jääda. Seda on hea meeles pidada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f5cbe897b31ee98"
+    },
+    "Fri4": {
+      "et": "Tere, @. Ilus päev, eks?#$e#Astu mu majakesest läbi, kui sul on kunagi vaja kellegagi rääkida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c037dc0bb5aef9aa"
+    },
+    "Fri6": {
+      "et": "Vahel tuleb mulle peale kummaline tunne. Mu pea läheb täiesti tühjaks… ja ma tunnen täielikku rahu, isegi õndsust.#$e#Hei, nüüd! Sellel pole veini joomisega mingit pistmist!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d6e7b8c59e2b786b"
+    },
+    "Fri8": {
+      "et": "Kas sa mõtled vahel, mis tunne oleks olla keegi teine?#$e#Kas meie mõtted tekivad sarnaselt või hoopis teistmoodi?#$e#Ära minust välja tee, ma mõtlen vahel imelikke asju…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "72f618020e8d7b18"
+    },
+    "Fri": {
+      "et": "Puudega on lihtsam sõber olla. Neil pole eriti palju öelda.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3676a52f8294c710"
+    },
+    "GreenRain": {
+      "et": "Kust kõik need taimed tulid? See on üllatus, aga ma ei kurda…",
+      "source": "real-spelling-punct",
+      "en_hash": "1e22b80383fade5a"
+    },
+    "GreenRainFinished": {
+      "et": "Vist kartsid kõik linnas seda imelikku vihma? Mul polnud aimugi… Mulle tundus see lihtsalt uskumatu!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "abc0732c288d843e"
+    },
+    "GreenRain_2": {
+      "et": "Kujuta ette, kui see vihm kestaks terve suve… Taimed võtaksid kogu oru üle!",
+      "source": "real-spelling-punct",
+      "en_hash": "81b706abc28f34f0"
+    },
+    "Introduction": {
+      "et": "Tere, väga meeldiv tutvuda. $h#$e#Sa valisid siia kolimiseks hea aja… Kevad on imeline.",
+      "source": "real-spelling-punct",
+      "en_hash": "77c5735a7d51efd7"
+    },
+    "Mon": {
+      "et": "Puud näevad täna ilusad välja, eks?#$q 21/22/211132 Mon_old#Miks sa üldse talunikuks hakkasid?#$r 21 -5 Mon_21#Ma tahan hunniku raha teenida.#$r 22 5 Mon_22#See on „ehtsam“ kui linnas elamine.#$r 211132 5 Mon_211132#Et käia vanaisa jälgedes.#$r 22 5 Mon_22#Ma tahtsin oma vanast elust põgeneda.",
+      "source": "real-spelling-punct",
+      "en_hash": "ea72207d3d55251b"
+    },
+    "Mon_21": {
+      "et": "Hmm. See tundub natuke pinnapealne, kas pole?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "f44e3de976551c44"
+    },
+    "Mon_22": {
+      "et": "Hei… See on peaaegu sama põhjus, miks mina siia tulin!$h#$b#Ma tahtsin loodusega rohkem ühenduses olla…",
+      "source": "real-spelling-punct",
+      "en_hash": "4532dec9b014d6e2"
+    },
+    "Mon_211132": {
+      "et": "Väga armas, et austad niimoodi oma vanaisa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11f27b9c0d2d023b"
+    },
+    "Mon_old": {
+      "et": "$p 21#Noh, kas sa teenid nii palju raha, kui lootsid?|Looduses aja veetmine annab nii palju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "222dcdc726b8829a"
+    },
+    "Resort": {
+      "et": "Mulle meeldib Stardew Valley ilm, aga vahel teistsuguse kliima nägemine aitab asju teise nurga alt vaadata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5c320f6bdc20158"
+    },
+    "Resort_Bar": {
+      "et": "Kas sa oled piña coladat proovinud? Mul on juba teine… hehe.",
+      "source": "real-spelling-punct",
+      "en_hash": "85f05789d0b6f288"
+    },
+    "Resort_Chair": {
+      "et": "Mulle meeldib palavus, kui ma ainult täiesti paigal püsin.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a7741502c9d923c"
+    },
+    "Resort_Entering": {
+      "et": "Ära kellelegi ütle, aga Willy lasi mul paar minutit paati juhtida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3b134f2c0238a31"
+    },
+    "Resort_Leaving": {
+      "et": "Noh, see oli sügavalt lõõgastav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e369fbf2d7d9858"
+    },
+    "Resort_Shore": {
+      "et": "Lainete kuju on siin aukartust äratav.#$e#Huvitav, kas suudaksin kunagi sellist vormitust skulptuuris tabada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9c824a727c66ad3"
+    },
+    "Resort_Wander": {
+      "et": "Mmm, siinsed puud oleksid kindlasti huvitav materjal, millega töötada.#$e#Kuigi Willy poleks ilmselt rõõmus, kui ma hunniku palke tema laevale lohistaksin!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e34f03a6acab602"
+    },
+    "Resort_Wander_2": {
+      "et": "Huvitav, mida siit korjata võiks.#$e#Ma vist nägin lähedal põõsal kasvamas maitsva välimusega kreeka pähkleid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "86250cc27a92d5c8"
+    },
+    "Sat8": {
+      "et": "$query PLAYER_NPC_RELATIONSHIP current any married roommate#Olen mõelnud, et võiksin midagi kasvatada, aga mul oleks halb tunne, kui peaksin kõik metsikud taimed ruumi tegemiseks välja juurima.|Talupidamine tundub nii lõbus. Ma tahan seda kunagi proovida.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "b27896cb2c203267"
+    },
+    "Sat": {
+      "et": "Mulle meeldib eri aastaaegadeks kaunistusi teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "074c671656c87551"
+    },
+    "Sun8": {
+      "et": "Kui sa kunagi leiad huvitava välimusega triivpuitu, kuluks see mulle ära.#$e#Oleks eriline, kui sina selle mulle annaksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc55fef35a451ab5"
+    },
+    "Sun": {
+      "et": "Kui kuuled mu onnist kolinat, olen see ilmselt mina, kes mõne skulptuuri kallal töötab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5178c6f09853e846"
+    },
+    "Thu6": {
+      "et": "Korilus on minu tugev külg. Kunagi teen sulle värske salati.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fc006fdbb4ff827"
+    },
+    "Thu": {
+      "et": "Siinkandis on tegelikult palju metsikut toitu, kui tead, kust otsida.#$e#Olen peaaegu iga päev värsket salatit söönud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c43ea42835ecae6"
+    },
+    "Tue4": {
+      "et": "Tere. Oh, sa tahad rääkida?#$e#Siinne maastik annab mulle palju ideid. Maapind on peaaegu nagu skulptuur ise.#$e#Ma ei tee kunsti raha pärast. See on lihtsalt tung, mis mul on.#$e#Talupidamine tundub väga rahuldust pakkuv amet. Saad kõigile maitsvat toitu luua!$h#$e#Sul on ilmselt kiire. Vabandust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8684f72411bb5b0"
+    },
+    "Tue": {
+      "et": "Tere, naaber.#$e#Me mõlemad elame linnast väljas. Kas see tähendab midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4c046bdfae14a67"
+    },
+    "Wed6": {
+      "et": "Mulle meeldib loomade seltsis olla. Nad on nii süütud.#$e#Ka taluloomad on imelised.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "36e5d8b5bc77cd9d"
+    },
+    "Wed8": {
+      "et": "$query PLAYER_NPC_RELATIONSHIP current any married roommate#Küllap on rahuldust pakkuv terve põllutäis saaki koristada, mis? Sa ju sisuliselt lood toitu tühjast kohast!$h|Tere, @! Mõtlesin just sinu ja su talu peale.#$e#Kujutlesin, kui hea tunne peab olema suurt saaki koristada.$h#$e#Aga kas poleks tore, kui sul oleks abiline?$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e8e9dbb07397592"
+    },
+    "Wed": {
+      "et": "#$1 LeahBug#Täna hommikul astusin kogemata putukale peale.$s#$e#Vahel arvan, et on võimatu elada ilma loodust mingil moel hävitamata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee2b5d0cf8d1c3d7"
+    },
+    "breakUp": {
+      "et": "Ohh… Selge. Hah… Mul ei vea selliste asjadega tõesti üldse…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4d36fa7210064836"
+    },
+    "dating_Leah": {
+      "et": "Mul oli tunne, et sa küsid minult…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "48ea3246008465ad"
+    },
+    "dating_Leah_memory_oneday": {
+      "et": "Palun ära arva, et pead nüüd, kui me käime, kogu oma aja minuga veetma… Ma tean, et sul on palju tegemist!",
+      "source": "real-spelling-punct",
+      "en_hash": "16c6340a4c3e31ca"
+    },
+    "divorced": {
+      "et": "Sain aru, et olen üksi õnnelikum. Nii et jäta mind lihtsalt rahule.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "e64663129f5d3732"
+    },
+    "dumped_Girls": {
+      "et": "Ma ei taha sind mõnda aega näha…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "46763239894a8e1f"
+    },
+    "eventSeen_53_memory_oneday": {
+      "et": "Müüsin sellel näitusel nii palju kunsti, et saan veel aasta hakkama… rohkem polnudki vaja!",
+      "source": "real-spelling-punct",
+      "en_hash": "7ffca6062f592864"
+    },
+    "eventSeen_54_memory_oneday": {
+      "et": "Ma olen selle pikniku pärast ikka veel vihane… milline veidrik!$a#$b#Ärme räägi… sellest inimesest… enam mitte kunagi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b6c8bac3a2603130"
+    },
+    "eventSeen_584059_memory_oneday": {
+      "et": "Kui mu kunst müüb internetis edasi samamoodi, saan igavesti kunsti teha. See on alati olnud mu unistus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6e98c5772497038"
+    },
+    "event_parents1": {
+      "et": "Sul on õigus… Ma lihtsalt poleks seal õnnelik olnud.$u#$b#Meile mõlemale oli parem… lõpetada suhe, millel polnud tulevikku, kuni olime veel noored ja paindlikud.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "31fc7ecb61996151"
+    },
+    "event_parents2": {
+      "et": "See on natuke karm… aga jah. Meil olid erinevad prioriteedid.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "3478eb4483501434"
+    },
+    "event_parents3": {
+      "et": "Ah nii? Noh, võib-olla ma siis lähengi lihtsalt ära!%fork$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "06fd0c8024f433e8"
+    },
+    "event_parents4": {
+      "et": "*ohe*…$s#$b#Vist on sul õigus… see oli natuke isekas. Aga kas sa tõesti saad mind süüdistada, et tahtsin õnnelik olla? Õhh… Ma ei tea…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e5e30f3fdb97d842"
+    },
+    "event_parents5": {
+      "et": "*ohe*…$s#$b#Võib-olla on sul õigus… Inimesed on isekad olendid. Ma ei tea. $s#$b#Ilmselt ei peaks ma sellel liiga kaua peatuma. Me kõik peame aeg-ajalt raskeid valikuid tegema.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5c85c30129f7ef88"
+    },
+    "event_sculpt1": {
+      "et": "…Mis?$7#$b#Oh! Jah, see on täiesti õige!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "22a1a92913000b25"
+    },
+    "event_sculpt2": {
+      "et": "Selles pole midagi halba… Ma arvan, et toores, puutumata looduses on palju ilu!#$b#Aga inimesena huvitab mind ka see, kuidas me ümbritsevat maailma kujundame ja tõlgendame… Tahan vist öelda, et mind huvitab „kunst“.",
+      "source": "real-spelling-punct",
+      "en_hash": "41ee04c11a2069dc"
+    },
+    "event_sculpt3": {
+      "et": "Sa siga!%fork$a^Oh! Sa oled…? Mina ka.$6#$b#Kao välja!$a^Hea teada.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "b2b3ceded40c7fad"
+    },
+    "fall_1": {
+      "et": "Kui kiiresti aastaajad vahetuvad!#$e#Lausa ehmatav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2395a2c19f871c8"
+    },
+    "fall_Fri6": {
+      "et": "Astu mu majakesest läbi, kui sul on kunagi vaja kellegagi rääkida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0067f8d9f567a130"
+    },
+    "fall_Fri": {
+      "et": "Kas sul on majas köök?#$e#Kui sul on köök, saad teha igasuguseid maitsvaid roogi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "554493f5452f73b3"
+    },
+    "fall_Mon": {
+      "et": "#$c .5#Leidsin nädalavahetusel metsikuid seeni!#$e#Sõin täna hommikuks suure taldrikutäie metsaseeni ja mune… Olen ikka veel täis.#$e#Hoia nina maas, siis leiad ise ka seeni… Olen selles kindel.",
+      "source": "real-spelling-punct",
+      "en_hash": "65627364beb81d1c"
+    },
+    "fall_Sat": {
+      "et": "Kaunistused rõhutavad aastaaja tunnet. Ma arvan, et see on väärt traditsioon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a2e496e57323e32"
+    },
+    "fall_Sun4": {
+      "et": "Üks asi, mis mulle selle koha juures meeldib, on ilusad kosed.#$e#Kas sa vahel vaatad neid? See on rahustav…",
+      "source": "real-spelling-punct",
+      "en_hash": "838c42e129d277f4"
+    },
+    "fall_Sun": {
+      "et": "Siin ümbruses on palju häid kohti jalutamiseks.#$e#On hea tunne jalgu sirutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6385dcc0cc2f465f"
+    },
+    "fall_Thu6": {
+      "et": "Ühel päeval pean sulle metsaseente pannirooga tegema.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0512bc903ee1b04"
+    },
+    "fall_Tue4": {
+      "et": "Igaühel on ainulaadne ja huvitav vaatenurk, uskugu ta seda või mitte. Kas sa ei arva?#$e#Kuigi mõne inimese arvamusi ma lihtsalt ei suuda austada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b08133978ec9273"
+    },
+    "fall_Tue": {
+      "et": "Huvitav, kas ma saaksin kuivanud lehtedest kollaaži teha?#$e#Need on nii värvilised… Ma ei saa jätta mõtlemata, mis kunstiprojekte neist teha võiks.$h",
+      "source": "owner-feedback",
+      "en_hash": "b4717ddd36d11e3c"
+    },
+    "fall_Wed": {
+      "et": "Nii tore on jõe ääres elada.#$e#Jään igal õhtul vee rahustava kohina saatel magama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf44501dce06a779"
+    },
+    "married_Elliott": {
+      "et": "Elliott on tõeline romantik… Olen kindel, et teie päevad on luulet täis!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "28b8246c9cc6b208"
+    },
+    "married_Shane": {
+      "et": "Mul on hea meel, et Shane'il nii hästi läheb. Ma pole teda kunagi nii palju naeratamas näinud!#$e#Kanaarmastusega sobib ta kindlasti hästi %farm tallu!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "78ec9ffbf687b95c"
+    },
+    "secondChance_Girls": {
+      "et": "Sa tegid oma teoga palju haiget… aga ma olen valmis mineviku seljataha jätma.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7c0998edc530ad81"
+    },
+    "summer_1": {
+      "et": "Suve tunned ära õhus hõljuvast magusast õienektari lõhnast!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e68c0973c786a85"
+    },
+    "summer_Fri2": {
+      "et": "Mul on kahju nii otse öelda, aga kui me loodust ei austa, on meie lapselastel väga raske.#$e#Kas sa ei arva?",
+      "source": "claude-opus-5-5",
+      "en_hash": "551d08755599b3b3"
+    },
+    "summer_Fri4": {
+      "et": "Kas sa vahel lähed metsa… Peatud… Ja lihtsalt naudid looduse ilu?#$e#Kerge on unustada, kui uskumatu see maailm tegelikult on…",
+      "source": "real-spelling-punct",
+      "en_hash": "c44eac7f25e35205"
+    },
+    "summer_Fri6": {
+      "et": "Tere, @. Kas sul hakkab selles suures talus vahel üksildane?#$e#Astu mu majakesest läbi, kui sul on kunagi vaja kellegagi rääkida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "22dde68755f49082"
+    },
+    "summer_Fri": {
+      "et": "Mahlakraaniga saad puudest otse siirupit ja muid kasulikke vedelikke koguda.#$e#See on aeglane, aga tulemus võib olla päris väärtuslik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7aacd85cdc90a715"
+    },
+    "summer_Mon": {
+      "et": "Leidsin täna hommikul metsikuid puuvilju!#$e#Vabandust, mul pole enam ühtegi järel.$s#$e#Otsi edasi, küll sa midagi leiad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b00067d0d841b19c"
+    },
+    "summer_Sat4": {
+      "et": "Ühel suvel oli öösel nii palav, et tõusin voodist üles ja hüppasin jõkke!#$e#Loodan, et keegi mind ei näinud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8dbbec3e5fc7e48"
+    },
+    "summer_Sat": {
+      "et": "Voolav vesi hoiab mu maja suvel natuke jahedamana.#$e#Ma ei talu palavust eriti hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d05e262b99b36338"
+    },
+    "summer_Sun": {
+      "et": "Mida sellisel soojal laisal päeval teha? *ohe*#$e#Mõni mõte?",
+      "source": "claude-opus-5-5",
+      "en_hash": "089a924c74120780"
+    },
+    "summer_Thu6": {
+      "et": "Mul on metsikute puuviljade jaoks hea silm. Kunagi teen sulle maitsva puuviljasalati.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcbe5d26219a94f5"
+    },
+    "summer_Tue4": {
+      "et": "Elu lihtsad asjad on parimad: pehme suvine tuuleõhk, majesteetlikud pilved ja pokaal Stardew Valley punast veini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed442c19bb9ab2b4"
+    },
+    "summer_Tue": {
+      "et": "Taluloomade hääled on toredad, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "248fe02e845ae77a"
+    },
+    "winter_Fri6": {
+      "et": "Kas sul hakkab oma talumajas vahel külm?#$e#Astu mu majakesest läbi, kui tahad mõne mu teki alla pugeda ja õunamahla juua.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f649c276efd360b"
+    },
+    "winter_Fri": {
+      "et": "Siin näib aeg aeglasemalt liikuvat.#$e#Kui ma linnas elasin, läks aasta nii kiiresti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ee387e5487b0018"
+    },
+    "winter_Mon": {
+      "et": "Mulle meeldib, kuidas kõik välja näeb, kui on värske lumi maas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00050ba24de04ac8"
+    },
+    "winter_Sat2": {
+      "et": "Tere, @. Kas sa tahtsid millestki rääkida?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2a756a8261de1b7"
+    },
+    "winter_Sat": {
+      "et": "Tere. Kas sa tahad midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "be6990fa84419e0b"
+    },
+    "winter_Sun4": {
+      "et": "Sa peaksid aeg-ajalt terve päeva vabaks võtma.#$b#See pole ainult hingele hea, vaid pikas plaanis oled tegelikult isegi tublim!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fc88d686fa5acfd"
+    },
+    "winter_Sun": {
+      "et": "Kas sa võtad vahel terve päeva vabaks?#$e#See on värskendav puhkus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5272fe2f03af49e6"
+    },
+    "winter_Thu6": {
+      "et": "*ohe*… Talvel on raske värsket toitu saada.#$e#Kihla vean, et su talus on toitu päris palju varuks, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "6f78f0073953d669"
+    },
+    "winter_Thu": {
+      "et": "Mul on raske värsket toitu leida.#$e#Olen palju saia söönud.$s",
+      "source": "owner-feedback",
+      "en_hash": "f82bd87ffc3575b6"
+    },
+    "winter_Tue": {
+      "et": "Mu väikeses majakeses läheb päris külmaks.$s#$e#Poen lihtsalt suure teki alla ja siis on kõik hästi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f720fc9749e41f12"
+    },
+    "winter_Wed": {
+      "et": "Nägin täna varahommikul lumejänest! Need on haruldased, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "98094d9f04c7381d"
+    }
+  },
+  "untranslated": {}
+}

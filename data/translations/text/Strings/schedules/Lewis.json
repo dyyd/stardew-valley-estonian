@@ -1,0 +1,46 @@
+{
+  "asset": "Strings/schedules/Lewis",
+  "rows": {
+    "1.000": {
+      "et": "Noh, kala lõhnab sel hooajal küll värskelt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae7ad9a4a0c44160"
+    },
+    "3.000": {
+      "et": "Tulin lihtsalt vaatama, et Marniel oleks äri jaoks kõik vajalik olemas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78c76dbfe255cba2"
+    },
+    "6.000": {
+      "et": "Tulin Clintilt ettevõtlusmaksu koguma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd536ca1ceb86088"
+    },
+    "6.001": {
+      "et": "Raamatukogu on üks Pelikanilinna parimaid asju. Seda rahastatakse kohalikelt ettevõtetelt kogutud maksudest.",
+      "source": "owner-feedback",
+      "en_hash": "be105f3596ddf991"
+    },
+    "15.000": {
+      "et": "Mulle meeldib kohalikes ettevõtetes läbi käia ja vaadata, kuidas neil läheb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "46db1ce78943aad6"
+    },
+    "Tue.000": {
+      "et": "Ostan kõik oma toiduained siit.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4186f9871fd0a5c0"
+    },
+    "fall_9.000": {
+      "et": "Ee… Doktor Harvey? See on ju täiesti konfidentsiaalne, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "a5cd410944f4f722"
+    },
+    "winter_16.000": {
+      "et": "Tead, olen siit turult ostnud mõned oma lemmikasjad…",
+      "source": "real-spelling-punct",
+      "en_hash": "7f9c63358264716a"
+    }
+  },
+  "untranslated": {}
+}

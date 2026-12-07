@@ -1,0 +1,141 @@
+{
+  "asset": "Characters/Dialogue/Vincent",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Sünnipäevakink? Oh… see pole üldse lõbus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d10ae6036d7b5b8e"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Kas see on sünnipäevakink? Kas ma võin selle kohe lahti teha?#$b#Oh, vau! Just seda ma tahtsingi! Jeejeejee!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6792b9bdea8c9652"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau! See on nii magus! Mmmmm....",
+      "source": "claude-opus-5-5",
+      "en_hash": "b351c845d9c0eee4"
+    },
+    "AcceptGift_(TR)FrogEgg": {
+      "et": "*Lirts* *lirts* … Iuu! Kas ma võin selle endale saada? Kas võin? Jeee!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bedd8c22b81bd217"
+    },
+    "AcceptGift_Negative_alcohol_item": {
+      "et": "*nuuh*… mis see on? See haiseb jubedalt… Emmeee!!!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "bf48be63094fcf77"
+    },
+    "Fri": {
+      "et": "#$c .3#Iuu, täna on jälle keedetud peedi õhtu…$s#$e#Oh ei… Emme teeb täna läätsesuppi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c38cd63a5286b0bc"
+    },
+    "GreenRain": {
+      "et": "Emme! Ma tahan õue mängima minna!%noturn",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2da04e4539e9943"
+    },
+    "GreenRain_2": {
+      "et": "%Vincent on üleni samblaga kaetud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e77156717f9e2f9"
+    },
+    "Introduction": {
+      "et": "Oh, võõras! Minu nimi on Vincent.#$b#Emme ütleb, et võõrastega ei tohi rääkida… Aga sina tundud okei.",
+      "source": "real-spelling-punct",
+      "en_hash": "fe40406c94e0bd1b"
+    },
+    "Mon4": {
+      "et": "$d kent#Mul on hea meel, et issi on tagasi… aga ta on teistsugune, kui ma mäletan…$s|Issit pole eriti kodus… Ma igatsen temaga mängimist.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1850e72cf577fea3"
+    },
+    "Mon": {
+      "et": "Kui ma suureks saan, tahan olla täpselt nagu mu suur vend!$h#$e#Olgu! Nägemist!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c34feb7be1c6d16"
+    },
+    "Resort": {
+      "et": "Kui hoolega vaatad, näed, kuidas väikesed putukad liivast välja hüppavad.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e8acdfdedfc7f18"
+    },
+    "Resort_Entering": {
+      "et": "See oli lõbus! Ma tahan kunagi laevakapteniks saada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "05975e34c3187687"
+    },
+    "Resort_Leaving": {
+      "et": "Ma tahan varsti tagasi tulla!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3420d81b9cdd29d0"
+    },
+    "Resort_Shore": {
+      "et": "Ma tahan haid näha!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3642cb97f141fa5"
+    },
+    "Sat8": {
+      "et": "$d kent#Issi on pärast tagasitulekut imelik. Huvitav, mis temaga juhtus?$s#$b#Ta ei mängi enam minuga.$s|Huvitav, kas issi tuleb kunagi koju…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "88585824cb1d3f78"
+    },
+    "Sat": {
+      "et": "Penny preili paneb mind igal nädalal uut raamatut lugema.$s#$b#Vähemalt laseb ta mul vahel ise valida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "22a5db55503155cc"
+    },
+    "Sat_1": {
+      "et": "Issi tuleb varsti tagasi!#$b#Loodan, et ta toob mulle mänguasju.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "7159bf15f0dade16"
+    },
+    "Sun10": {
+      "et": "Tere, onu @!^Tere, tädi @!#$e#Ära emmele ütle… aga sa oled mu lemmik suur inimene.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "665a967b065a6063"
+    },
+    "Sun": {
+      "et": "Tere, onu!^Tere, tädi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e8e2094a8f59599"
+    },
+    "Thu2": {
+      "et": "Sa pole nii igav nagu enamik suuri inimesi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "32a76df9eea0f5e9"
+    },
+    "Thu": {
+      "et": "Mul on kõht tühi… kus emme on?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ea80d9ee491e3238"
+    },
+    "Tue6": {
+      "et": "Kas sa oskad saladust hoida, onu?^Kas sa oskad saladust hoida, tädi?$u#$b#Kui ma suureks saan, tahan Penny preiliga abielluda.#$e#Ära ainult talle ütle, eks?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f25a5aca7e04f29"
+    },
+    "Tue": {
+      "et": "*ohh*… Emme ei luba mul täna rohkem kummikommi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6e4038f6c7c9cf81"
+    },
+    "Wed": {
+      "et": "Ma tahan putukaid otsida, aga emme saab pahaseks, kui ma porine olen.$u#$b#Raske valik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c39fb7b47a41e8d"
+    },
+    "married_Sam": {
+      "et": "Ära võta mu Sammyt ära!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "aca4ee94e00293f1"
+    },
+    "reject_869": {
+      "et": "Ooo! Tubli leid!#$b#Aga emme ei lubaks mul teda endale jätta…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b9b364a35d473a73"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,16 @@
+{
+  "asset": "Characters/Dialogue/Gil",
+  "rows": {
+    "ComeBackLater": {
+      "et": "…Tule tagasi, kui sul on midagi näidata, poiss.",
+      "source": "real-spelling-punct",
+      "en_hash": "65d915803dff3915"
+    },
+    "Snoring": {
+      "et": "…*norin*…",
+      "source": "real-spelling-punct",
+      "en_hash": "98cfc1f274f1233f"
+    }
+  },
+  "untranslated": {}
+}

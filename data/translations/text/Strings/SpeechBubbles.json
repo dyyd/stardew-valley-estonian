@@ -1,0 +1,356 @@
+{
+  "asset": "Strings/SpeechBubbles",
+  "rows": {
+    "AdventureGuild_Marlon_Greeting1": {
+      "et": "Uut mõõka vaja?",
+      "source": "claude-opus-5-5",
+      "en_hash": "694c4d6d60460e28"
+    },
+    "AdventureGuild_Marlon_Greeting2": {
+      "et": "Tervitus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5eb3ac8f810effbb"
+    },
+    "AdventureGuild_Marlon_Greeting3": {
+      "et": "Gil, ärka üles! Meil on külaline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "690c18a4a7683e13"
+    },
+    "AdventureGuild_Marlon_Greeting4": {
+      "et": "Tere õhtust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da545bd154e7c630"
+    },
+    "AdventureGuild_Marlon_Greeting_Female": {
+      "et": "Tema on tagasi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2555d37856fb7efb"
+    },
+    "AdventureGuild_Marlon_Greeting_Male": {
+      "et": "Tema on tagasi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6859a1ebd1a03f03"
+    },
+    "AnimalShop_Marnie_CloseFriends": {
+      "et": "Tere, {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb550bb6b4609ca4"
+    },
+    "AnimalShop_Marnie_Greeting1": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "334d016f755cd6dc"
+    },
+    "AnimalShop_Marnie_Greeting2": {
+      "et": "Tervist!",
+      "source": "claude-opus-5-5",
+      "en_hash": "067a27c06ead6823"
+    },
+    "AnimalShop_Marnie_Greeting3": {
+      "et": "Hei! Kuidas {1} talul läheb?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3d6185d19077246"
+    },
+    "AnimalShop_Marnie_NotCloseFriends": {
+      "et": "Otsid tarvikuid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f44502f273a4384"
+    },
+    "AnimalShop_Marnie_NotRaining": {
+      "et": "Hei! Kuidas ilm on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4b8a9cd53b3a90c"
+    },
+    "AnimalShop_Marnie_Raining": {
+      "et": "Pühi jalad puhtaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "353afe9b732d0b7d"
+    },
+    "AnimalShop_Marnie_RareGreeting": {
+      "et": "Lew…? Ah…",
+      "source": "real-spelling-punct",
+      "en_hash": "9f58e0b9d2abd4bd"
+    },
+    "ArchaeologyHouse_Gunther_Greeting1": {
+      "et": "Leidsid midagi uut?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc2894702dbe291a"
+    },
+    "ArchaeologyHouse_Gunther_Greeting2": {
+      "et": "Kaevasid midagi välja?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3bd1d67f281bf315"
+    },
+    "ArchaeologyHouse_Gunther_Greeting3": {
+      "et": "Vajad minu asjatundlikkust?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb09d6a4ef19e74e"
+    },
+    "ArchaeologyHouse_Gunther_Greeting4": {
+      "et": "Tere-tere.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23ea498e82f4435b"
+    },
+    "ArchaeologyHouse_Gunther_Greeting5": {
+      "et": "Tõid mulle midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee36729366f1be61"
+    },
+    "ArchaeologyHouse_Gunther_RareGreeting": {
+      "et": "Sa lõhnad mulla järele… tore!",
+      "source": "real-spelling-punct",
+      "en_hash": "6e64a1a36660e8ba"
+    },
+    "ElliottHouse_Elliott_Greeting1": {
+      "et": "Kena, et läbi astusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f59d291e8b5b046"
+    },
+    "ElliottHouse_Elliott_Greeting2": {
+      "et": "Tere.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d8bd7d9bb5f85ba"
+    },
+    "ElliottHouse_Elliott_Greeting3": {
+      "et": "Tere, {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "95a83b14643f6182"
+    },
+    "Hospital_Maru_Greeting1": {
+      "et": "Kas sul on aeg kinni pandud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "703d608793e89982"
+    },
+    "Hospital_Maru_Greeting2": {
+      "et": "Kas saan sind aidata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f24795de945138f"
+    },
+    "Hospital_Maru_Greeting3": {
+      "et": "Meil on ravimeid müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bc0edf1890975cc"
+    },
+    "Hospital_Maru_Greeting4": {
+      "et": "Kas on midagi kiiret?",
+      "source": "claude-opus-5-5",
+      "en_hash": "863a9e1b946123c4"
+    },
+    "Hospital_Maru_Greeting5": {
+      "et": "Tulid arsti juurde?",
+      "source": "claude-opus-5-5",
+      "en_hash": "51e1175981f4d687"
+    },
+    "Hospital_Maru_Spouse": {
+      "et": "Tere, kullake <",
+      "source": "claude-opus-5-5",
+      "en_hash": "d48c2dc189213163"
+    },
+    "JojaMart_Morris_Greeting": {
+      "et": "Tere tulemast JojaMarti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b9ecfa9f9a18b283"
+    },
+    "LeahHouse_Leah_Greeting1": {
+      "et": "Oi, tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b5103b21a078902"
+    },
+    "LeahHouse_Leah_Greeting2": {
+      "et": "Tere.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d8bd7d9bb5f85ba"
+    },
+    "LeahHouse_Leah_Greeting3": {
+      "et": "Tere, {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb550bb6b4609ca4"
+    },
+    "ManorHouse_Lewis_Afternoon": {
+      "et": "Tere päevast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2a872e9f53a0e3a"
+    },
+    "ManorHouse_Lewis_Evening": {
+      "et": "Tere õhtust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da545bd154e7c630"
+    },
+    "ManorHouse_Lewis_Morning": {
+      "et": "Tere hommikust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9ebfb6f4b8e8809"
+    },
+    "Saloon_Gus_Greeting": {
+      "et": "Tule sisse, tule sisse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b2aea4e4209a8e6"
+    },
+    "Saloon_Gus_NotRaining": {
+      "et": "Midagi juua?",
+      "source": "claude-opus-5-5",
+      "en_hash": "984242ee6dad816b"
+    },
+    "Saloon_Gus_NotSnowing1": {
+      "et": "Sooja sööki?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b64f46373a2ec46a"
+    },
+    "Saloon_Gus_NotSnowing2": {
+      "et": "Tere tulemast!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc8fd9eb7f959b13"
+    },
+    "Saloon_Gus_NotSummer": {
+      "et": "Mida sulle pakkuda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b52d43d7497224e"
+    },
+    "Saloon_Gus_Raining": {
+      "et": "Kuuma jooki?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9c31416de177a39"
+    },
+    "Saloon_Gus_RareGreeting": {
+      "et": "Paistab, et sul oleks üht jooki vaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dd837e9cf9b4f59"
+    },
+    "Saloon_Gus_Snowing1": {
+      "et": "Väljas on külm, aga kohv on kuum!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3ac65a91d0af1cc"
+    },
+    "Saloon_Gus_Snowing2": {
+      "et": "Tule külma käest sisse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b49e118729572fdc"
+    },
+    "Saloon_Gus_Summer": {
+      "et": "Külma jooki?",
+      "source": "claude-opus-5-5",
+      "en_hash": "516aa85febc282b8"
+    },
+    "SandyHouse_Sandy_Greeting1": {
+      "et": "Sa vaeseke, täitsa ära kõrbenud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "16b45bf8fe3f85d0"
+    },
+    "SandyHouse_Sandy_Greeting2": {
+      "et": "Oh, külaline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab4dfa86e865b804"
+    },
+    "SandyHouse_Sandy_Greeting3": {
+      "et": "Sa näed janune välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f30a5306cc0bc391"
+    },
+    "SandyHouse_Sandy_Greeting4": {
+      "et": "Müügil haruldased seemned!",
+      "source": "claude-opus-5-5",
+      "en_hash": "37c15676434ff115"
+    },
+    "SandyHouse_Sandy_Greeting5": {
+      "et": "Kullake, kas sa midagi ei ostagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c882e331c92603e"
+    },
+    "ScienceHouse_Robin_CloseFriends": {
+      "et": "Tere, {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4128ea0bf4ae7aa"
+    },
+    "ScienceHouse_Robin_Greeting": {
+      "et": "Tere tulemast!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc8fd9eb7f959b13"
+    },
+    "ScienceHouse_Robin_NotCloseFriends": {
+      "et": "Tahad midagi ehitada lasta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6530d080f1e418b4"
+    },
+    "ScienceHouse_Robin_NotRaining1": {
+      "et": "Hei, kas jalutuskäik oli tore?",
+      "source": "claude-opus-5-5",
+      "en_hash": "42d58a656960a943"
+    },
+    "ScienceHouse_Robin_NotRaining2": {
+      "et": "Hei!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b57c370a0fcc7045"
+    },
+    "ScienceHouse_Robin_NotSnowing": {
+      "et": "Tere-tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d451d2a79e0a1f87"
+    },
+    "ScienceHouse_Robin_Raining1": {
+      "et": "Küll on ilm, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d8a395990fcadfc"
+    },
+    "ScienceHouse_Robin_Raining2": {
+      "et": "Oi ei, sa oled läbimärg!",
+      "source": "claude-opus-5-5",
+      "en_hash": "068a4ad8be0762ad"
+    },
+    "ScienceHouse_Robin_RareGreeting": {
+      "et": "Lew…? Ah…",
+      "source": "real-spelling-punct",
+      "en_hash": "9f58e0b9d2abd4bd"
+    },
+    "ScienceHouse_Robin_Snowing": {
+      "et": "Siin on mõnus ja soe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "62115951255022ef"
+    },
+    "SeedShop_Pierre_Greeting1": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "334d016f755cd6dc"
+    },
+    "SeedShop_Pierre_Greeting2": {
+      "et": "Oh, talunik {0}!",
+      "source": "owner-feedback",
+      "en_hash": "90a79474949bf735"
+    },
+    "SeedShop_Pierre_NotRaining": {
+      "et": "Tere tulemast!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc8fd9eb7f959b13"
+    },
+    "SeedShop_Pierre_NotSummer": {
+      "et": "Seemned müügil!",
+      "source": "claude-opus-5-5",
+      "en_hash": "034bc6d1ff7a6173"
+    },
+    "SeedShop_Pierre_NotWinter": {
+      "et": "Tere tulemast Pierre'i poodi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba0f1b8ada279b53"
+    },
+    "SeedShop_Pierre_Raining": {
+      "et": "Hea päev poodlemiseks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "11bfc1c38c03df5e"
+    },
+    "SeedShop_Pierre_RareGreeting": {
+      "et": "Kas rahakott on ikka kaasas?",
+      "source": "claude-opus-5-5",
+      "en_hash": "724b07a5cd1f141e"
+    },
+    "SeedShop_Pierre_Summer": {
+      "et": "Suveseemned saadaval!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f78b3ef0a1bd659"
+    },
+    "SeedShop_Pierre_Winter": {
+      "et": "Tere tulemast Pierre'i sooja poodi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "81de06cf03ea6a04"
+    }
+  },
+  "untranslated": {}
+}

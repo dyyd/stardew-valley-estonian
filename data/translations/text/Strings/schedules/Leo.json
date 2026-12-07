@@ -1,0 +1,31 @@
+{
+  "asset": "Strings/schedules/Leo",
+  "rows": {
+    "dinner": {
+      "et": "Oh, kas sul on kõht tühi? Ma sõin juba kogu toidu ära…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "056eacc6e160787d"
+    },
+    "school": {
+      "et": "Ma ei saa praegu rääkida, @. Pean väga keskenduma…",
+      "source": "real-spelling-punct",
+      "en_hash": "b2cb6763577fb68d"
+    },
+    "tent": {
+      "et": "Meid vihm eriti ei sega, aga vahel on tore siin kuivaks saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c9ca64d666ba7d5"
+    },
+    "winter.000": {
+      "et": "Selleks kulub aega, aga püüan raamatukogust kõik raamatud läbi lugeda.#$b#Mul on palju järele jõuda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6f203e7f80de051f"
+    },
+    "winter_15.000": {
+      "et": "Mulle meeldib lihtsalt tulesid vaadata.#$b#Need tuletavad mulle midagi meelde, ammu-ammu aega tagasi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1e2470c225609a74"
+    }
+  },
+  "untranslated": {}
+}

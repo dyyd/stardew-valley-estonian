@@ -1,0 +1,66 @@
+{
+  "asset": "Characters/Dialogue/Leo",
+  "rows": {
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, maitseb täpselt nagu kuldsed kreeka pähklid! See on suurepärane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bf2f8c967810bc3"
+    },
+    "AcceptGift_(TR)ParrotEgg": {
+      "et": "See on kallis muna… Beebi! Mul on hea meel, et sa selle mulle tõid, ma hoian seda hästi.",
+      "source": "real-spelling-punct",
+      "en_hash": "326850ee06ae71ef"
+    },
+    "Fri4": {
+      "et": "Huvitav, kas vulkaani tipust oleks su kodu näha?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f83c655d81ee9d5"
+    },
+    "Fri": {
+      "et": "Kord… olin öösel vulkaani tipus ja nägin kaugel-kaugel tulesid.#$b#Huvitav, kas seal on teisi linnuperesid?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "a49b7c81a6626923"
+    },
+    "Mon4": {
+      "et": "Olen oma papagoiperelt palju õppinud…#$b#Aga olen kindel, et maailmas on veel palju, mida ma ei tea.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "52ae89024294a5d4"
+    },
+    "Mon": {
+      "et": "Tere… Kas kõik on korras?",
+      "source": "real-spelling-punct",
+      "en_hash": "83ab1da2ec24e5c2"
+    },
+    "Sat": {
+      "et": "…Ma olen täna kurb.$s#$e#Mine sina… lõbutse. Las ma olen kurb.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b2c8dad903b4dc10"
+    },
+    "Sun": {
+      "et": "Kui sajab, tulevad külla imelikud linnud.#$b#Ma püüan nendega rääkida… aga nad lendavad ära.$s#$b#Vist ei taha nad sõbrad olla…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c08901fb2ca61c9e"
+    },
+    "Thu": {
+      "et": "Kas sa oled teisi omasuguseid kohanud?#$b#Ma ei räägi nendega eriti. Oma liigiga koos tunnen end turvalisemalt…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "efd21bc823a55c8d"
+    },
+    "Tue": {
+      "et": "Kui Päike on vihane, on džunglis mõnus.#$e#Päike ei leia meid lehtede alt üles. Me petame teda! Haha…$h",
+      "source": "owner-feedback",
+      "en_hash": "86e3b120a85a2109"
+    },
+    "Wed2": {
+      "et": "Ole vulkaanis ettevaatlik… vaimudele ei meeldi võõrad.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a5ce3e0d7931eb6"
+    },
+    "Wed": {
+      "et": "…Vabandust… Ma olen täna häbelik.$3",
+      "source": "real-spelling-punct",
+      "en_hash": "488e352e661e7af5"
+    }
+  },
+  "untranslated": {}
+}

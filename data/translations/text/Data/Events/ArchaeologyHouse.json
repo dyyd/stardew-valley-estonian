@@ -1,0 +1,146 @@
+{
+  "asset": "Data/Events/ArchaeologyHouse",
+  "rows": {
+    "0\\/n somethingToDonate\\/l somethingWasDonated#q0": {
+      "et": "Kohutav…#$b#Kogu kollektsioonis pole ainsatki eset.",
+      "source": "real-spelling-punct",
+      "en_hash": "92a644818b73eea0"
+    },
+    "0\\/n somethingToDonate\\/l somethingWasDonated#q1": {
+      "et": "Mis see on? Sa leidsid midagi? Näita mulle!",
+      "source": "claude-opus-5-5",
+      "en_hash": "56acd04c261a0856"
+    },
+    "0\\/n somethingToDonate\\/l somethingWasDonated#q2": {
+      "et": "Imeline!#$b#See on väga vana.#$b#Uuriksin seda hea meelega lähemalt… Aga see on sinu oma.",
+      "source": "real-spelling-punct",
+      "en_hash": "6e29ed7223f3c553"
+    },
+    "0\\/n somethingToDonate\\/l somethingWasDonated#q3": {
+      "et": "Hmmm…#$b#Mul on sulle üks palve.#$b#Kas sa võiksid annetada muuseumile uusi muinasesemeid või mineraale, mida leiad?#$b#Me võiksime koos teha suure avastuse!#$b#Oh, ja kes teab… Kui sa annetamist jätkad, võib mul leiduda mõni huvitav asi, mille sulle saata.",
+      "source": "real-spelling-punct",
+      "en_hash": "29e51e43fe8434e2"
+    },
+    "0\\/n somethingToDonate\\/l somethingWasDonated#q4": {
+      "et": "Mõtle selle peale, eks?#$b#Kui otsustad annetada, too esemed lihtsalt vastuvõtuletti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c927ba82dea89e9"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q0": {
+      "et": "@, sa tulid!$h#$b#Mul on nii kergendatud tunne, et raamat on valmis… nagu oleks elevant mu õlgadelt maha tõstetud.",
+      "source": "real-spelling-punct",
+      "en_hash": "b8658b26f59eb40e"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q1": {
+      "et": "Noh, parem hakkan lugema… Soovi mulle edu.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "e83682880cc5c385"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q2": {
+      "et": "Tere päevast kõigile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc434049452e3194"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q3": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca51ce1fb15acc6d"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q4": {
+      "et": "Juba väikese poisina unistasin kirjanikuks saamisest.#$b#Kui tuli aeg kodust lahkuda ja oma elu alustada, kolisin siia. Mind tõmbas oru rahulik ilu ja lootsin, et vaiksed mõtisklemise päevad selles idüllilises paigas puhuvad mu kirjanikuleegi lõkkele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "24c3c8a893509f0d"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q5": {
+      "et": "Pärast lugematuid tunde kirjutuslaua taga esitlen teile oma esimest romaani: 'Planeet Yazzo tõus ja langus'… See on ulmeeepos, mis kestab tuhandeid aastaid ühes eksootilises planeedisüsteemis.",
+      "source": "real-spelling-punct",
+      "en_hash": "8d1798a792fc85e1"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q6": {
+      "et": "Esimene peatükk.#$b#Komandör Yutkin astus läbi kuldse kaare ja õhulüüs paukus tema selja taga kinni. See oli tema esimene päev planeedil Yazzo ning kõik 14 liidu saadikut olid kutsutud Suurde Torni…",
+      "source": "real-spelling-punct",
+      "en_hash": "823e80f38c27fa69"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q7": {
+      "et": "…Ja kui seitsmes kuu silmapiiri taha vajus, algas planeet Yazzo kurjakuulutav muutumine… sündmus, milleks komandör Yutkin polnud üldse valmis.",
+      "source": "real-spelling-punct",
+      "en_hash": "f37c1f10b012eb68"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q8": {
+      "et": "Noh, sellega on mu ettelugemine lõppenud. Müün raamatu allkirjastatud eksemplare vastuvõtuleti juures. Aitäh kuulamast!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b74633fa2af26c8"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q9": {
+      "et": "Noh, kuidas oli?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f23a0d141d1fbfef"
+    },
+    "1848481\\/f Elliott 2000\\/t 1300 1900\\/n elliottReading#q10": {
+      "et": "Aitäh. $h#$b#Tead, idee ulmeraamatu kirjutamiseks sain ma sinult. Kas mäletad?#$b#Sellepärast pühendasingi selle raamatu sulle…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "4e85b2093d387810"
+    },
+    "mysteryBook#q0": {
+      "et": "Pärast lugematuid tunde kirjutuslaua taga esitlen teile oma esimest raamatut: 'Sinine torn'… See on kriminaalromaan, mis toimub veidras ja süngetes tulevikus.",
+      "source": "real-spelling-punct",
+      "en_hash": "5474878755399def"
+    },
+    "mysteryBook#q1": {
+      "et": "Esimene peatükk.#$b#Varjudest ilmus mees, kellest õhkus salapärast kõiketeadmist. \"Tere õhtust, härra Lu,\" ütles ta suunurgad värisemas. Lu näis hämmastunud. \"Kust te mu nime teate?\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef1ae8efed23d49d"
+    },
+    "mysteryBook#q2": {
+      "et": "Lu otsis läbi Jenu taskud, tõusis siis püsti ja läks magamistuppa. Ta leidis kiiresti väikese kuldse võtme, mida otsis, ja libistas selle mantlitaskusse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "38a069c0d21460a0"
+    },
+    "mysteryBook#q3": {
+      "et": "Noh, sellega on mu ettelugemine lõppenud. Müün raamatu allkirjastatud eksemplare vastuvõtuleti juures. Aitäh kuulamast!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b74633fa2af26c8"
+    },
+    "mysteryBook#q4": {
+      "et": "Noh, kuidas oli?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f23a0d141d1fbfef"
+    },
+    "mysteryBook#q5": {
+      "et": "Aitäh. $h#$b#Tead, idee kriminaalromaani kirjutamiseks sain ma sinult. Kas mäletad?#$b#Sellepärast pühendasingi selle raamatu sulle…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "aef512138d168aee"
+    },
+    "romanceBook#q0": {
+      "et": "Pärast lugematuid tunde kirjutuslaua taga esitlen teile oma esimest romaani: 'Kameeliajaam'… See on armastusromaan rongisaatjast, kes armub ühte rändavasse arhitekti…",
+      "source": "real-spelling-punct",
+      "en_hash": "2c34bef635b5cfa7"
+    },
+    "romanceBook#q1": {
+      "et": "Esimene peatükk.#$b#\"Teie pilet, härra?\" Piletikontrolör Gozman sirutas kindas käe noore sõitja poole. \"Ah, jah. See on mul siinsamas,\" vastas too ja pistis käe mantlitaskusse. Ta avastas ehmatusega, et piletit polnud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d134f374c533577d"
+    },
+    "romanceBook#q2": {
+      "et": "…'Clara, ma pean sulle midagi ütlema,' pahvatas ta, kui naine minekule pööras. Clara keeras end aeglaselt ümber ja nägi Horatio silmis meeleheidet. Samal hetkel tormas Gozman punase näoga kupeesse.",
+      "source": "real-spelling-punct",
+      "en_hash": "f21c9eddd06da526"
+    },
+    "romanceBook#q3": {
+      "et": "Noh, sellega on mu ettelugemine lõppenud. Müün raamatu allkirjastatud eksemplare vastuvõtuleti juures. Aitäh kuulamast!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b74633fa2af26c8"
+    },
+    "romanceBook#q4": {
+      "et": "Noh, kuidas oli?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f23a0d141d1fbfef"
+    },
+    "romanceBook#q5": {
+      "et": "Aitäh. $h#$b#Tead, idee armastusromaani kirjutamiseks sain ma sinult. Kas mäletad?#$b#Sellepärast pühendasingi selle raamatu sulle…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "7d2d501ce7f062d7"
+    }
+  },
+  "untranslated": {}
+}

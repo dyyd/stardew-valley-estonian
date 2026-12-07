@@ -1,0 +1,41 @@
+{
+  "asset": "Strings/schedules/Haley",
+  "rows": {
+    "marriage_Mon.000": {
+      "et": "Tere, kullake! Tulin peamiselt Emilyt vaatama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b58b4cde53a7b947"
+    },
+    "rain.000": {
+      "et": "Ilm on liiga jube, et voodist välja tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "957369d377858b8e"
+    },
+    "winter.000": {
+      "et": "Liiga külm, et voodist välja tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e72f8b5283da7639"
+    },
+    "winter_9.000": {
+      "et": "Midagi tõsist pole… Olen siin lihtsalt iga-aastasel kontrollil.",
+      "source": "real-spelling-punct",
+      "en_hash": "d42b8cc273c9dec1"
+    },
+    "winter_9.001": {
+      "et": "Noh… mu nina on natuke tilkunud, doktor. Aga muidu on mul kõik hästi!",
+      "source": "real-spelling-punct",
+      "en_hash": "cbc2ab8019c265a9"
+    },
+    "winter_16.000": {
+      "et": "Liiga külm, et voodist välja tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e72f8b5283da7639"
+    },
+    "winter_16.001": {
+      "et": "Külm õhk pole nii hull, kui end soojalt riidesse paned!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6655ec207e7b7c60"
+    }
+  },
+  "untranslated": {}
+}

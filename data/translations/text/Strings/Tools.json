@@ -1,0 +1,276 @@
+{
+  "asset": "Strings/Tools",
+  "rows": {
+    "Axe_Copper_Name": {
+      "et": "Vaskkirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "282096b86a2828a4"
+    },
+    "Axe_Description": {
+      "et": "Puude raiumiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ed1d82b435a268c"
+    },
+    "Axe_Gold_Name": {
+      "et": "Kuldkirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b4bed92cf668e61"
+    },
+    "Axe_Iridium_Name": {
+      "et": "Iriidiumkirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf04db77b6f42c68"
+    },
+    "Axe_Name": {
+      "et": "Kirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e28648fe9d1916c"
+    },
+    "Axe_Steel_Name": {
+      "et": "Teraskirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "002918761497dfab"
+    },
+    "FishingRod_AdvancedIridium_Description": {
+      "et": "Kasuta vees kalade püüdmiseks. Korraga saab külge panna kuni kaks ujukit.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19b0949c0d4c82f4"
+    },
+    "FishingRod_AdvancedIridium_Name": {
+      "et": "Täiustatud iriidiumõng",
+      "source": "claude-opus-5-5",
+      "en_hash": "e55d0887fced7395"
+    },
+    "FishingRod_Bamboo_Name": {
+      "et": "Bambusõng",
+      "source": "claude-opus-5-5",
+      "en_hash": "53eef5dc26e000e2"
+    },
+    "FishingRod_Description": {
+      "et": "Kasuta vees kalade püüdmiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e1924f16cfd53bc"
+    },
+    "FishingRod_Fiberglass_Name": {
+      "et": "Klaaskiudõng",
+      "source": "claude-opus-5-5",
+      "en_hash": "b36a6fdfe8efc02a"
+    },
+    "FishingRod_Iridium_Name": {
+      "et": "Iriidiumõng",
+      "source": "claude-opus-5-5",
+      "en_hash": "87bb2f51d2ea2cb1"
+    },
+    "FishingRod_Training_Description": {
+      "et": "Seda on palju lihtsam kasutada kui teisi õngesid, aga sellega saab püüda ainult tavalisi kalu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7abc45134dca89e3"
+    },
+    "FishingRod_Training_Name": {
+      "et": "Harjutusõng",
+      "source": "claude-opus-5-5",
+      "en_hash": "14a39c7342230c6b"
+    },
+    "Hoe_Copper_Name": {
+      "et": "Vaskkõblas",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a37e373ef673e33"
+    },
+    "Hoe_Description": {
+      "et": "Mulla kaevamiseks ja kobestamiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c69dc93c3a80fb3"
+    },
+    "Hoe_Gold_Name": {
+      "et": "Kuldkõblas",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b69523f75492769"
+    },
+    "Hoe_Iridium_Name": {
+      "et": "Iriidiumkõblas",
+      "source": "claude-opus-5-5",
+      "en_hash": "5988b4034f3869c0"
+    },
+    "Hoe_Name": {
+      "et": "Kõblas",
+      "source": "claude-opus-5-5",
+      "en_hash": "f472cddcaecf5311"
+    },
+    "Hoe_Steel_Name": {
+      "et": "Teraskõblas",
+      "source": "claude-opus-5-5",
+      "en_hash": "f50e19a53bc4dc31"
+    },
+    "Lantern_Description": {
+      "et": "Valgustab pimedaid kohti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8abc4779ec1d3ef0"
+    },
+    "Lantern_Name": {
+      "et": "Latern",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee4b4532f4c4fc36"
+    },
+    "MilkPail_Description": {
+      "et": "Lüpsa oma loomi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "98b8c50e6a2b6aca"
+    },
+    "MilkPail_Name": {
+      "et": "Lüpsiämber",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4a4e7e635fb909b"
+    },
+    "Pan_Copper_Name": {
+      "et": "Vaskpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c09ec3a56bc27d0"
+    },
+    "Pan_Description": {
+      "et": "Kasuta ojadest maagi välja uhtmiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b357f68e536a7761"
+    },
+    "Pan_Gold_Description": {
+      "et": "Kasuta ojadest maagi välja uhtmiseks. Annab rohkem ja paremat saaki kui teraspann. Lisaks võib sellega kohe tekkida uus uhtmiskoht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1631556a1e07b392"
+    },
+    "Pan_Gold_Name": {
+      "et": "Kuldpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "7de92701da75e5fd"
+    },
+    "Pan_Iridium_Description": {
+      "et": "Kasuta ojadest maagi välja uhtmiseks. Annab kõigist pannidest parimat saaki. Lisaks võib sellega kohe tekkida uus uhtmiskoht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3ef285c37bf806e"
+    },
+    "Pan_Iridium_Name": {
+      "et": "Iriidiumpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e7cfdf4b6bb5d39"
+    },
+    "Pan_Steel_Description": {
+      "et": "Kasuta ojadest maagi välja uhtmiseks. Annab rohkem ja paremat saaki kui vaskpann. Lisaks võib sellega kohe tekkida uus uhtmiskoht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df9c72f6e45db935"
+    },
+    "Pan_Steel_Name": {
+      "et": "Teraspann",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b3c7328ba13dbff"
+    },
+    "Pickaxe_Copper_Name": {
+      "et": "Vaskkirka",
+      "source": "claude-opus-5-5",
+      "en_hash": "9fcc314be6e5cb82"
+    },
+    "Pickaxe_Description": {
+      "et": "Kivide lõhkumiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6261dbb76d2e09f"
+    },
+    "Pickaxe_Gold_Name": {
+      "et": "Kuldkirka",
+      "source": "claude-opus-5-5",
+      "en_hash": "598a8a3897c52f40"
+    },
+    "Pickaxe_Iridium_Name": {
+      "et": "Iriidiumkirka",
+      "source": "claude-opus-5-5",
+      "en_hash": "94408b465432eb43"
+    },
+    "Pickaxe_Name": {
+      "et": "Kirka",
+      "source": "claude-opus-5-5",
+      "en_hash": "8700509f665c8b17"
+    },
+    "Pickaxe_Steel_Name": {
+      "et": "Teraskirka",
+      "source": "claude-opus-5-5",
+      "en_hash": "268defe0adec48aa"
+    },
+    "ReturnScepter_Description": {
+      "et": "Kuldne käepide väriseb toorest väest. Tõsta skepter taeva poole ja naase koju, millal iganes soovid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cda1f2600fd07a73"
+    },
+    "ReturnScepter_Name": {
+      "et": "Naasmisskepter",
+      "source": "claude-opus-5-5",
+      "en_hash": "b906d8f418d98642"
+    },
+    "Shears_Description": {
+      "et": "Kasuta lammastelt villa pügamiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfc4814f5ba18e14"
+    },
+    "Shears_Name": {
+      "et": "Lambakäärid",
+      "source": "claude-opus-5-5",
+      "en_hash": "36edf34b4b072bd5"
+    },
+    "TrashCan_Copper_Name": {
+      "et": "Vaskprügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e311003126a1c01"
+    },
+    "TrashCan_Description": {
+      "et": "Eset ära visates saad tagasi {0}% selle väärtusest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3550b5f64a2669a9"
+    },
+    "TrashCan_Gold_Name": {
+      "et": "Kuldprügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "520e1331cd569c22"
+    },
+    "TrashCan_Iridium_Name": {
+      "et": "Iriidiumprügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "ffe9ad5f66a0b353"
+    },
+    "TrashCan_Name": {
+      "et": "Prügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "092d3a3a4df79df5"
+    },
+    "TrashCan_Steel_Name": {
+      "et": "Terasprügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cf219f160ef8656"
+    },
+    "WateringCan_Copper_Name": {
+      "et": "Vaskkastekann",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ac7670fbd41b0e8"
+    },
+    "WateringCan_Description": {
+      "et": "Taimede kastmiseks. Seda saab täita iga veekogu juures.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d0b05ed4f7858fe"
+    },
+    "WateringCan_Gold_Name": {
+      "et": "Kuldkastekann",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c35f8bea1294162"
+    },
+    "WateringCan_Iridium_Name": {
+      "et": "Iriidiumkastekann",
+      "source": "claude-opus-5-5",
+      "en_hash": "37202592c986289b"
+    },
+    "WateringCan_Name": {
+      "et": "Kastekann",
+      "source": "claude-opus-5-5",
+      "en_hash": "310d664f4cb950ef"
+    },
+    "WateringCan_Steel_Name": {
+      "et": "Teraskastekann",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5fc408768a47d75"
+    }
+  },
+  "untranslated": {}
+}

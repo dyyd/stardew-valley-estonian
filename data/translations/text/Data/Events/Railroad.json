@@ -1,0 +1,199 @@
+{
+  "asset": "Data/Events/Railroad",
+  "rows": {
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q0": {
+      "et": "Seal sa oled… täpselt õigel ajal!$l",
+      "source": "real-spelling-punct",
+      "en_hash": "09595bee994fff9e"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q1": {
+      "et": "Vaata, seal see tuleb!$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7bf67381a354a5c"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q2": {
+      "et": "Marcello õhupallide rent teie teenistuses!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d1d1518508d8328"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q3": {
+      "et": "Marcello: Kaks tundi on see teie päralt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b99da1d29fad98cb"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q4": {
+      "et": "Marcello: Ja nüüd… Mulle öeldi, et kuskil siin lähedal on kõrts?",
+      "source": "real-spelling-punct",
+      "en_hash": "beb12d045bb9b913"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q5": {
+      "et": "Nägin ajalehes kuulutust nende õhupallisõitude kohta ja teadsin, et pean sind sellega üllatama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad7abea99a42cd09"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q6": {
+      "et": "#See näeb lõbus välja! Lähme sõitma!#…Aga kas sa ei karda kõrgust?",
+      "source": "real-spelling-punct",
+      "en_hash": "b98c53aa0d2ed168"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q7": {
+      "et": "Okei… sina enne.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "8a8eb1896ef663db"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q8": {
+      "et": "Me… Me oleme nii kõrgel… *neelatus*$8",
+      "source": "real-spelling-punct",
+      "en_hash": "9d0d1bf571ab56cc"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q9": {
+      "et": "Ma tahtsin sulle sellega muljet avaldada… aga vaata mind. Ma värisen nagu argpüks.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "4a23d123f175ca5a"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q10": {
+      "et": "Noh, sul on julgust meie mõlema eest, @... see on… see on üks põhjus, miks sa mulle meeldid.$11",
+      "source": "real-spelling-punct",
+      "en_hash": "a8ecaf3e61296cd7"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q11": {
+      "et": "Okei, ma teen silmad lahti ja vaatan alla… ära lase mu käest lahti.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "a87524f93e08b2ce"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q12": {
+      "et": "Ma… Ma vist suudan nüüd.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "b55d3880b20b9815"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q13": {
+      "et": "Hei, see on uskumatu! Ma vist näen linnaväljakul linnapea Lewist seismas!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "23a71e76736995b3"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q14": {
+      "et": "Oh sa poiss… meie aeg on peaaegu läbi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "aed146844037fe24"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q15": {
+      "et": "Ee… @? Me oleme nüüd juba tükk aega tuttavad ja… ma… ee…$11",
+      "source": "real-spelling-punct",
+      "en_hash": "276321771048812a"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q17": {
+      "et": "Ups… Meie aeg sai läbi juba pool tundi tagasi. Parem laskume alla.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "6535ab7fbdc0885e"
+    },
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q18": {
+      "et": "Mul pole nii imelist päeva olnud nii kaua, kui mäletan.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3dfb3cd1beb4462"
+    },
+    "529952\\/C#q0": {
+      "et": "Ah… @. Ma olen sind oodanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "ebe458257ec6a91b"
+    },
+    "529952\\/C#q1": {
+      "et": "Kas ma olen sulle kunagi rääkinud, et olin kunagi abielus?",
+      "source": "claude-opus-5-5",
+      "en_hash": "995e491d5ebfd530"
+    },
+    "529952\\/C#q2": {
+      "et": "Imelik, ma tean… minusuguse mehe kohta. Aga see on tõsi.",
+      "source": "real-spelling-punct",
+      "en_hash": "d68c030e207cfd7e"
+    },
+    "529952\\/C#q3": {
+      "et": "Mu naine ja mina olime koos palju aastaid, kuni… kuni ma tegin vea, mis ta minema ajas.",
+      "source": "real-spelling-punct",
+      "en_hash": "48486fc8b2b6e65b"
+    },
+    "529952\\/C#q4": {
+      "et": "Tema viha ja kadedus olid nii tugevad, et ta läks roheliseks ja hakkas mööda maid ringi lendama ning kõike oma teel needma…",
+      "source": "real-spelling-punct",
+      "en_hash": "b2cb73501dec114d"
+    },
+    "529952\\/C#q5": {
+      "et": "Kui ma sellest teada sain, sulgesin selle käigu tema koju… kartes, et mõni süütu külaelanik võib tema musta maagia ohvriks langeda.",
+      "source": "real-spelling-punct",
+      "en_hash": "6718c994db1bc6a2"
+    },
+    "529952\\/C#q6": {
+      "et": "Aga nüüd tuleb see avada… sest kui me lahku läksime, võttis ta kaasa mu võlutindi!#$b#Mul on seda võlutinti tagasi vaja!$h#$b#Ma teeksin seda ise, aga ma… ma ei suuda teda uuesti näha. Sellepärast vajan sinu abi.",
+      "source": "real-spelling-punct",
+      "en_hash": "fdcd57c47887dd60"
+    },
+    "529952\\/C#q7": {
+      "et": "Selle käigu avamiseks on sul vaja tumedat talismani. Räägi Krobusega kanalisatsioonis… tema peaks teadma, kust seda leida.",
+      "source": "real-spelling-punct",
+      "en_hash": "5219d1b8e36f0094"
+    },
+    "529952\\/C#q8": {
+      "et": "Ma loodan sinu peale… kui suudad mu võlutindi tagasi tuua, luban, et see tasub end ära… Mine nüüd!",
+      "source": "real-spelling-punct",
+      "en_hash": "6207ca8530d5631f"
+    },
+    "afraid#q0": {
+      "et": "Kardan küll… jah.$s#$b#Aga ma ei lase sel end takistada tegemast seda, mida tahan… ja seda koos sinuga kogemast.$l#$b#Ma püüan mitte karta.",
+      "source": "real-spelling-punct",
+      "en_hash": "30fae6243dccee2c"
+    },
+    "afraid#q1": {
+      "et": "Me… Me oleme nii kõrgel… *neelatus*$8",
+      "source": "real-spelling-punct",
+      "en_hash": "9d0d1bf571ab56cc"
+    },
+    "afraid#q2": {
+      "et": "Ma tahtsin sulle sellega muljet avaldada… aga vaata mind. Ma värisen nagu argpüks.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "4a23d123f175ca5a"
+    },
+    "afraid#q3": {
+      "et": "Noh, sul on julgust meie mõlema eest, @... see on… see on üks põhjus, miks sa mulle meeldid.$11",
+      "source": "real-spelling-punct",
+      "en_hash": "a8ecaf3e61296cd7"
+    },
+    "afraid#q4": {
+      "et": "Okei, ma teen silmad lahti ja vaatan alla… ära lase mu käest lahti.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "a87524f93e08b2ce"
+    },
+    "afraid#q5": {
+      "et": "Ma… Ma vist suudan nüüd.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "b55d3880b20b9815"
+    },
+    "afraid#q6": {
+      "et": "Hei, see on uskumatu! Ma vist näen linnaväljakul linnapea Lewist seismas!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "23a71e76736995b3"
+    },
+    "afraid#q7": {
+      "et": "Oh sa poiss… meie aeg on peaaegu läbi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "aed146844037fe24"
+    },
+    "afraid#q8": {
+      "et": "Ee… @? Me oleme nüüd juba tükk aega tuttavad ja… ma… ee…$11",
+      "source": "real-spelling-punct",
+      "en_hash": "276321771048812a"
+    },
+    "afraid#q10": {
+      "et": "Ups… Meie aeg sai läbi juba pool tundi tagasi. Parem laskume alla.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "6535ab7fbdc0885e"
+    },
+    "afraid#q11": {
+      "et": "Mul pole nii imelist päeva olnud nii kaua, kui mäletan.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3dfb3cd1beb4462"
+    }
+  },
+  "untranslated": {
+    "528052\\/f Harvey 2500\\/t 900 1700\\/n harveyBalloon#q16": "300d702a2130edac",
+    "afraid#q9": "300d702a2130edac"
+  }
+}

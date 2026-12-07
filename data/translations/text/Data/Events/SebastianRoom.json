@@ -1,0 +1,439 @@
+{
+  "asset": "Data/Events/SebastianRoom",
+  "rows": {
+    "27\\/f Sebastian 1500\\/p Sebastian#q0": {
+      "et": "Hei, @. $7",
+      "source": "claude-opus-5-5",
+      "en_hash": "28ec5d46c3fbd347"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q1": {
+      "et": "Me Samiga hakkasime just mängima 'Solarioni kroonikad: mäng'… Kas tuled ka?  Kolmekesi on niikuinii parem.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "b9effb58a82011e9"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q2": {
+      "et": "Olgu, hakkame pihta… Ma tõmban stsenaariumikaardi.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "b405c4b1828cce1d"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q3": {
+      "et": "Hmm… Paistab, et tänane ülesanne viib meid Surnuvõluri torni… et kiskuda Solarioni sau Õuduslord Xarthi küünist tagasi.",
+      "source": "real-spelling-punct",
+      "en_hash": "d8dc8e98e2528dc2"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q4": {
+      "et": "Lahe… @, kas oled valmis tegelast valima?",
+      "source": "real-spelling-punct",
+      "en_hash": "e9adfab94f8d11d4"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q5": {
+      "et": "Vali oma tegelane:#Sõdalane. Mulle meeldib otse peale minna.#Ravitseja. Ma aitan meelsasti teisi.#Võlur. Terav mõistus on kõige võimsam mõõk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1362be8fa7dd9c25"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q6": {
+      "et": "Hei! Seda ma tahtsin ise võtta!$h#$b#Olgu, siis olen mina ravitseja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f48b462d71cfe35"
+    },
+    "27\\/f Sebastian 1500\\/p Sebastian#q7": {
+      "et": "Lahe. Sõdalane on niikuinii mu lemmik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de4e3016e0274b3e"
+    },
+    "2794460\\/f Sebastian 500\\/p Sebastian#q0": {
+      "et": "Oh, hei. Oota hetk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b9ebf921b5d62bb"
+    },
+    "2794460\\/f Sebastian 500\\/p Sebastian#q1": {
+      "et": "#Ta on hõivatud… Ma peaksin minema.#Jää paigale.",
+      "source": "real-spelling-punct",
+      "en_hash": "b37d24f1050b3e29"
+    },
+    "2794460\\/f Sebastian 500\\/p Sebastian#q2": {
+      "et": "Kuhu sa lähed?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "b45895b4151c684d"
+    },
+    "2794460\\/f Sebastian 500\\/p Sebastian#q3": {
+      "et": "Vabandust… Pidin selle rea lõpetama, enne kui mõttelõnga kaotan.",
+      "source": "real-spelling-punct",
+      "en_hash": "bc0aa465c4a7a540"
+    },
+    "Necromancer#q0": {
+      "et": "Xarth: Sissetungijad? Kes julgeb minu kambritesse tungida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1544f6fceaf15dd0"
+    },
+    "Necromancer#q1": {
+      "et": "Ahaa, tulite siis Solarioni sau järele…",
+      "source": "real-spelling-punct",
+      "en_hash": "52fa99cc5b2e92dd"
+    },
+    "Necromancer#q2": {
+      "et": "Hehehe… lollid. Minu skelettide armee saab teist toreda täienduse!",
+      "source": "real-spelling-punct",
+      "en_hash": "62d58c60703c26e6"
+    },
+    "Necromancer#q3": {
+      "et": "Õuduslord Xarth heidab varjukiire!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f366478e1ec822e"
+    },
+    "Necromancer#q4": {
+      "et": "Sa suutsid loitsu eest kõrvale põigata, aga su kaaslased on raskelt haavatud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a94889611fd9acff"
+    },
+    "Necromancer#q5": {
+      "et": "Mida sa teed?#Ravid sõdalast (Sam).#Ravid võlurit (Sebastian).",
+      "source": "claude-opus-5-5",
+      "en_hash": "67060ea9dbc17bb7"
+    },
+    "Necromancer#q6": {
+      "et": "Aitäh, @.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b6804edd559034d"
+    },
+    "Necromancer#q8": {
+      "et": "Sebastian heidab loitsu 'Puhas välk'… Valge valguse kiir tabab Xarthi otse näkku. Õuduslord kriiskab ja variseb tolmuks.",
+      "source": "real-spelling-punct",
+      "en_hash": "694a426c1eef58e9"
+    },
+    "Necromancer#q9": {
+      "et": "Sa võtad Solarioni sau ja tõstad selle kõrgele. Maailmas on taas kord majas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b6f505baea5e01d"
+    },
+    "backEntrance#q0": {
+      "et": "Torni jalamit uurides leiad sa võsast peidetud luugi. Selle all on redel ja su seltskond ronib mööda seda alla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "467b89f18ce23f80"
+    },
+    "castBeam#q0": {
+      "et": "Enne kui sa jõuad loitsu heita, saadab Xarth su kaaslaste pihta varjukiire!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b3912ac4ca381b0"
+    },
+    "castBeam#q1": {
+      "et": "Sam ja Sebastian on söeks kõrbenud…",
+      "source": "real-spelling-punct",
+      "en_hash": "1888a010f8c9e13c"
+    },
+    "castBeam#q2": {
+      "et": "Su loits tabab Xarthi otse näkku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a06464efaad06e3"
+    },
+    "castBeam#q3": {
+      "et": "Ta kriiskab ja variseb tolmuks. Sa võtad Solarioni sau ja tõstad selle kõrgele. Maailmas on taas rahu ja kord.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c45058257d1ce731"
+    },
+    "chargeAhead#q0": {
+      "et": "Sa tormad ette, aga Xarth libiseb sinust mööda ja saadab su kaaslaste pihta varjukiire!",
+      "source": "claude-opus-5-5",
+      "en_hash": "992c22a1fed6204e"
+    },
+    "chargeAhead#q1": {
+      "et": "Sebastian ja Sam on söeks kõrbenud…",
+      "source": "real-spelling-punct",
+      "en_hash": "766e0dc79a39ae82"
+    },
+    "chargeAhead#q2": {
+      "et": "Sa vehid uuesti mõõgaga ja tabad kõvasti. Xarth kriiskab ja variseb tolmuks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3d215a3797c2d5d"
+    },
+    "chargeAhead#q3": {
+      "et": "Sa võtad Solarioni sau ja tõstad selle kõrgele. Maailmas on taas rahu ja kord.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94b4b669a34d7f45"
+    },
+    "decor#q0": {
+      "et": "Kaunistused?… Oh, jah… aitäh. Ma olen aastaid seinale plakateid kleepinud, vist on natuke liiga täis.",
+      "source": "real-spelling-punct",
+      "en_hash": "86b732a7ec32b566"
+    },
+    "didntLeave#q0": {
+      "et": "Okei. Vabandust, mul oli vaja lihtsalt see töö lõpetada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6d9ee89fa996c07"
+    },
+    "end#q0": {
+      "et": "Hei, polnud paha!$7#$b#Mul kulus oma esimese stsenaariumi võitmiseks umbes kolm-neli katset.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "39e1919fc45f9d25"
+    },
+    "end#q1": {
+      "et": "Aitäh, et läbi astusid… Näeme hiljem.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "c8f769bb82d177b4"
+    },
+    "enterRobin#q0": {
+      "et": "See oli Sami kiirsõnum… Ta tahab vist koos aega veeta…#$b#Uhh, ma ei viitsi täna eriti välja minna.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "4b8694358bbd98d4"
+    },
+    "enterRobin#q1": {
+      "et": "Oh, tere, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd5ada62c1e33414"
+    },
+    "enterRobin#q2": {
+      "et": "Sebby, ma tean, et sulle ei meeldi, kui ma siia tulen… aga ma kohtasin poes Abigaili ja ta ütles, et otsib sind.",
+      "source": "real-spelling-punct",
+      "en_hash": "4897cf07e36f8cdc"
+    },
+    "enterRobin#q3": {
+      "et": "Kas sa ütlesid talle, et ma töötan?",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f0cb0b63ba55fbc"
+    },
+    "enterRobin#q4": {
+      "et": "Ütlesin… aga ta ütles, et astub ilmselt ikkagi läbi.",
+      "source": "real-spelling-punct",
+      "en_hash": "0c01ac8510e060ba"
+    },
+    "enterRobin#q5": {
+      "et": "*ohe*… Keegi ei võta mu tööd tõsiselt.$u#$b#Keegi ei sega kunagi Marut, kui ta kliinikus töötab… kas kõik arvavad, et ma lihtsalt surfan terve päeva internetis?",
+      "source": "real-spelling-punct",
+      "en_hash": "80900814b003bc42"
+    },
+    "enterRobin#q6": {
+      "et": "#Küsi tema tööalaste eesmärkide kohta.#Küsi, miks ta ei taha oma sõpru näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27bff8918b1b64ee"
+    },
+    "enterRobin#q7": {
+      "et": "Noh, ma püüan raha koguda, et siit ära kolida. Ilmselt linna või kuhugi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f398fc4aa3f3f6ff"
+    },
+    "enterRobin#q8": {
+      "et": "Tead, kui ma oleks ülikooli läinud, teeniks ma praegu ilmselt suurt palka… aga ma lihtsalt ei taha selles kontorite rotijooksus osaleda, saad aru?#$b#Noh, ja vist tunnen ma end arvuti taga peidus mugavamalt kui inimestega silmast silma suheldes.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f9a2ea60bf74185d"
+    },
+    "enterRobin#q9": {
+      "et": "Noh, ma peaks tööle tagasi minema… See moodul peab homseks valmis olema.",
+      "source": "real-spelling-punct",
+      "en_hash": "cd3708e028b28fd4"
+    },
+    "finalBossWarrior#q0": {
+      "et": "Õuduslord Xarth pomiseb loitsu…",
+      "source": "real-spelling-punct",
+      "en_hash": "9a3b9767dd5048a0"
+    },
+    "finalBossWarrior#q1": {
+      "et": "Mida sa teed?#Tormad mõõgaga vehkides ette.#Kaitsed kilbiga oma sõpru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0598143e2c2b792e"
+    },
+    "finalBossWarrior#q2": {
+      "et": "Xarth heidab Sebastiani pihta 'Varjuvälgu'… aga sa tõstad kilbi täpselt õigel ajal ja tõrjud rünnaku!",
+      "source": "real-spelling-punct",
+      "en_hash": "80a9a1b83416b64b"
+    },
+    "finalBossWarrior#q3": {
+      "et": "Kui Xarth uut loitsu valmistab, tormad sa ette ja lööd ta mõõgaga maha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8bac2c75db687fc"
+    },
+    "finalBossWarrior#q4": {
+      "et": "Solarioni sau helendab rahulikult, kui sa seda kõrgel hoiad. Maailmas on taas kord majas!",
+      "source": "grok-review-auto",
+      "en_hash": "b25fc9d53727f8ca"
+    },
+    "finalBossWizard#q0": {
+      "et": "Õuduslord Xarth pomiseb loitsu…",
+      "source": "real-spelling-punct",
+      "en_hash": "9a3b9767dd5048a0"
+    },
+    "finalBossWizard#q1": {
+      "et": "Mida sa teed?#Heidad Xarthi pihta \"Puhta kiire\".#Paned sõpradele \"Kilbiloitsu\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "e55eb0bd3a35f712"
+    },
+    "finalBossWizard#q2": {
+      "et": "Sa paned Samile ja Sebastianile \"Kilbiloitsu\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "122d9041dc387e1a"
+    },
+    "finalBossWizard#q3": {
+      "et": "Xarth paiskab välja puhta tumeda energia välke. Üks neist tabab Sebastiani, aga su \"Kilbiloits\" peegeldab selle tagasi Xarthile näkku!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed4f44a79ad9ddfa"
+    },
+    "finalBossWizard#q4": {
+      "et": "Xarth on võidetud ja Solarioni sau helendab rahulikult. Maailmas on taas kord majas.",
+      "source": "grok-review-auto",
+      "en_hash": "c530c6b44ebd5425"
+    },
+    "healedSam#q0": {
+      "et": "Aitäh, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2179cd7bfbcc2897"
+    },
+    "healedSam#q2": {
+      "et": "Sam tormab ette ja lööb Xarthi maha, vabastab Solarioni sau tema küünist ning toob maailma tagasi rahu ja korra.",
+      "source": "claude-opus-5-5",
+      "en_hash": "026d8495b7743311"
+    },
+    "healer#q0": {
+      "et": "Ravitseja, jah? See on väga tähtis roll.$7#$b#Siis võtan mina võluri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2c00eb063fe2aa3"
+    },
+    "healer#q1": {
+      "et": "Lahe. Sõdalane on niikuinii mu lemmik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de4e3016e0274b3e"
+    },
+    "leave#q0": {
+      "et": "Sa püüad vangide õudse vaatepildi peast välja saada ja ronid koos kaaslastega kiiresti redelist üles.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbf322706ef18767"
+    },
+    "noFriends#q0": {
+      "et": "*ohe*… Mulle meeldib, et mul on sõbrad, aga pärast suhtlemist on mul vaja palju aega üksi olla.$s#$b#Sam on täpselt vastupidi… ta läheb hulluks, kui on liiga kaua üksi.#$b#Võib-olla seepärast mulle arvutid nii meeldivadki… Need on huvitavad, otsekohesed ja omakasupüüdmatud. Täpselt vastupidi paljudele inimestele, keda ma tean.",
+      "source": "real-spelling-punct",
+      "en_hash": "e63d52c8e4a63110"
+    },
+    "noFriends#q1": {
+      "et": "Noh, ma peaks tööle tagasi minema… See moodul peab homseks valmis olema.",
+      "source": "real-spelling-punct",
+      "en_hash": "cd3708e028b28fd4"
+    },
+    "opening#q0": {
+      "et": "Alustame…",
+      "source": "real-spelling-punct",
+      "en_hash": "e4bc02cb6e236ffb"
+    },
+    "opening#q1": {
+      "et": "Kuningas on usaldanud sulle ja su kaaslastele Solarioni sau tagasitoomise… ülesande, mis õnnestumise korral tagab sulle koha legendide saalis ja suure varanduse kulda ja hõbedat.",
+      "source": "real-spelling-punct",
+      "en_hash": "e7ecb81edde34b79"
+    },
+    "opening#q2": {
+      "et": "Pärast pikka kuud rännakut läbi karmide maade astud sa järsakule ja näed kaugusel oma sihtkohta kõrgumas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5882c76f941dfa6"
+    },
+    "opening#q3": {
+      "et": "Seal, kuuvalgel tasandiku taga, seisab Surnuvõluri torn… kus Õuduslord Xarth kasutab varastatud Solarioni sau väge oma kurjadeks plaanideks.",
+      "source": "real-spelling-punct",
+      "en_hash": "d1adcf67f7109126"
+    },
+    "opening#q4": {
+      "et": "Torn on sinu ees.#Lähme eest sisse. Julgetel veab.#Otsime tagaust. Püsime peidus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1390f6cade825fb"
+    },
+    "opening#q5": {
+      "et": "Su ees olevat koridori valvab skelett. See paistab ohtlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5612529663ddf46e"
+    },
+    "opening#q6": {
+      "et": "Mida sa teed?#Võitled skeletiga.#Jooksed minema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b0b9734fe316089"
+    },
+    "opening#q7": {
+      "et": "Skelett sööstab kallale!#Vehi relvadega.#Tõsta kilbid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "021eda1f1c051668"
+    },
+    "opening#q8": {
+      "et": "Sa tõrjud rünnaku edukalt. Skelett komistab tagasi ja sul on piisavalt aega, et see vastik olend maha lüüa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "75bd440d85a6aae7"
+    },
+    "opening#q9": {
+      "et": "Sa jätkad mööda koridori ja püüad mitte astuda skeleti jäänustele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "38a8a64b616942eb"
+    },
+    "podRoom#q0": {
+      "et": "Sa oled ühes ruumis. Vasakul on redel. Paremal hõljuvad kolm vangi imelikes helendavates kapslites. Paistab, et nad on kuidagi muutumas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "581815d250e636e2"
+    },
+    "podRoom#q1": {
+      "et": "Kas see võib olla mõni Õuduslordi õudne katse?",
+      "source": "claude-opus-5-5",
+      "en_hash": "093ca30d97df49c6"
+    },
+    "podRoom#q2": {
+      "et": "Mida sa teed?#Lähed nii kiiresti kui võimalik minema.#Purustad kapslid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ea96eaac24c9e1d"
+    },
+    "podRoom#q3": {
+      "et": "Kui need vaesed hinged on rahu leidnud, ronid sa koos kaaslastega redelist üles.",
+      "source": "claude-opus-5-5",
+      "en_hash": "214ddb9bcab0a773"
+    },
+    "ranAway#q0": {
+      "et": "Sa pöörad ringi ja jooksed mööda hämarat koridori. Külm kivikäik keerleb allapoole nagu igavesti. Lõpuks jõuad sa uude kohta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "683f8a9da0eca8fe"
+    },
+    "sebastianRoom#q0": {
+      "et": "#Küsi, mille kallal ta töötab.#Kiida tema toa kaunistusi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "936e0dcf8a7f0560"
+    },
+    "sebastianRoom#q1": {
+      "et": "Ma teen vabakutselise programmeerijana tööd.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d73be850d320669"
+    },
+    "sewer#q0": {
+      "et": "Sa leiad end kanalisatsiooni moodi koridorist. Vasakul helendab käik imeliku rohelise valgusega. Paremal viib trepp üles pimedusse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "368fdab735809854"
+    },
+    "sewer#q1": {
+      "et": "Mida sa teed?#Lähed vasakule käiku.#Ronid paremale trepist üles.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d983a066773cbf4"
+    },
+    "swungWeapons#q0": {
+      "et": "Skelett on liiga kiire ja lööb su seltskonda enne, kui keegi jõuab rünnata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae85d410f5e14a71"
+    },
+    "swungWeapons#q1": {
+      "et": "Löögi jõud paiskab su seltskonna tahapoole. Keegi ei suuda õigel ajal peatuda, kõik veerevad järsust nõlvast alla ja maanduvad plartsti millegi märja sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdb62956bd99ed31"
+    },
+    "warrior#q0": {
+      "et": "Hea valik. Sõdalane on algajale vist kõige lihtsam.$7#$b#Siis võtan mina võluri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dff7db9c7607f4e8"
+    },
+    "warrior#q1": {
+      "et": "Mulle jääb siis vist ravitseja.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "daf46181c5ce8725"
+    },
+    "wizardDoor#q0": {
+      "et": "Sa jõuad koridori lõpus ukseni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3681140769064b42"
+    },
+    "wizardDoor#q1": {
+      "et": "On aeg Õuduslord Xarthile vastu astuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "932e9b88981b8ccf"
+    }
+  },
+  "untranslated": {
+    "Necromancer#q7": "e14cf7a83234152b",
+    "healedSam#q1": "e14cf7a83234152b"
+  }
+}

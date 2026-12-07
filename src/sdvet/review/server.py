@@ -15,7 +15,8 @@ API (all JSON; the page in ``review.html`` is the only client):
 - ``GET /api/meta``: groups, characters, score signals, font-check source.
 - ``GET /api/tree``: reviewed/total per group, asset and character.
 - ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value
-  &inconsistent=1&grok_auto=1&grouped=1``: a page of rows (game order, or worst first for ``queue``). ``grok_auto``:
+  &inconsistent=1&grok_auto=1&stale=1&grouped=1``: a page of rows (game order, or worst first for ``queue``).
+  ``stale``: imported translations whose English changed (``sdvet.translations``). ``grok_auto``:
   rows whose shipped text is an automatic Grok edit (each row has ``grok_auto``). ``inconsistent``: rows the
   consistency check (``sdvet.consistency``) reports. ``grouped``: rows with the same masked English (identical
   lines, issue #30) are listed once, with ``copies`` (how many) and ``differ`` (their shipped Estonian differs);
@@ -56,7 +57,8 @@ from sdvet.build import GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 
-FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent", "grok_auto")
+FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent", "grok_auto",
+           "stale")
 
 
 def make_handler(review: Review):

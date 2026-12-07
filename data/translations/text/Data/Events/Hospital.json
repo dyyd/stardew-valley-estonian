@@ -1,0 +1,199 @@
+{
+  "asset": "Data/Events/Hospital",
+  "rows": {
+    "7\\/f Maru 1000\\/p Maru#q0": {
+      "et": "*ohe*… Mul on nende proovide ettevalmistamisest kõrini…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5825c72a3845b2a7"
+    },
+    "7\\/f Maru 1000\\/p Maru#q1": {
+      "et": "Ahh! Oh ei!… $4",
+      "source": "real-spelling-punct",
+      "en_hash": "37850cc2e4d0b16c"
+    },
+    "7\\/f Maru 1000\\/p Maru#q2": {
+      "et": "Kogu proov on rikutud… Harvey tapab mu ära…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dbaae08b994091e6"
+    },
+    "7\\/f Maru 1000\\/p Maru#q3": {
+      "et": "$q 38 null#@, mida ma tegema peaksin?#$r 38 -50 Event_Hospital_1#Kraabi see lihtsalt põrandalt üles. Ta ei saa arugi.#$r 39 -20 Event_Hospital_2#Ütle Harveyle, et see oli minu süü.#$r 38 50 Event_Hospital_3#Ütle Harveyle, et see oli õnnetus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "096bf6fdc01c7dbb"
+    },
+    "7\\/f Maru 1000\\/p Maru#q4": {
+      "et": "Mis juhtus? Kuulsin, et midagi läks katki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "821bbb0a58ce283f"
+    },
+    "7\\/f Maru 1000\\/p Maru#q5": {
+      "et": "$p 38#Pillasin kogemata ühe proovi maha… Mul on väga kahju.$s|@ tuli sisse ja lõi ukse nii kõvasti kinni, et ma pillasin selle proovi maha.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "0291ba7c99ec0f34"
+    },
+    "7\\/f Maru 1000\\/p Maru#q6": {
+      "et": "Sa ei tohiks oma vigades teisi süüdistada, Maru.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "f151a8946a75bfe6"
+    },
+    "7\\/f Maru 1000\\/p Maru#q7": {
+      "et": "*ohe*… Pean patsiendi tagasi kutsuma, et uus proov võtta.$s#$b#Selle pärast oleme ilmselt veel kuu aega miinuses…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2f886f61846fc3eb"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q0": {
+      "et": "Ah, @! Ma tahtsin sulle just kirja kirjutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5911ac12188d8b1b"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q1": {
+      "et": "Näed, minu andmetel on sinu iga-aastase tervisekontrolli aeg käes!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0bc707389c84120"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q2": {
+      "et": "No-no… Pole põhjust muretseda. See on kiire ja valutu. Palun tule minuga.",
+      "source": "real-spelling-punct",
+      "en_hash": "bcf4301453f84a2a"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q3": {
+      "et": "Hmm… Okei. Palun püsi paigal.",
+      "source": "real-spelling-punct",
+      "en_hash": "d23ce411aacb61ef"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q4": {
+      "et": "Ütle 'aaa…'",
+      "source": "real-spelling-punct",
+      "en_hash": "b9ee6a1086c3758f"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q5": {
+      "et": "Okei, võid lõpetada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "13c63fbf61e871eb"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q6": {
+      "et": "Pean ainult su elutähtsad näitajad üle vaatama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e12d5e4260a7d65"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q7": {
+      "et": "$q 86 null#Hmm… Su pulss on kiire.$u#$r 86 20 event_heart1#Ma olen natuke närvis…#$r 86 20 event_heart2#Olen talutööst hingetu.#$r 86 -50 event_heart3#Kas sa oled ikka päris arst? Mu pulss on korras!",
+      "source": "real-spelling-punct",
+      "en_hash": "70b31b517ff65457"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q8": {
+      "et": "Noh, nii! Sa paistad väga terve olevat, @.#$b#Vaata ainult, et sa end selles talus üle ei töötaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "83c553fcd1e65fff"
+    },
+    "57\\/f Harvey 1000\\/p Harvey#q9": {
+      "et": "Aitäh, et läbi astusid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ba742c8465291ce"
+    },
+    "571102\\/f Harvey 2000#q0": {
+      "et": "Halloo? Halloo? Kas keegi kuuleb?$9",
+      "source": "claude-opus-5-5",
+      "en_hash": "51c0e80ebe994f1f"
+    },
+    "571102\\/f Harvey 2000#q1": {
+      "et": "Siin doktor H… 52 põhja, 43,5 ida… Ootan vastust õhust… Kas keegi kuuleb?$9",
+      "source": "owner-feedback",
+      "en_hash": "953b90bddcbc7b3f"
+    },
+    "571102\\/f Harvey 2000#q2": {
+      "et": "Kuulen… doktor H maa peal… siin Blackbird Viis Viis Zuzu. On midagi teatada?",
+      "source": "owner-feedback",
+      "en_hash": "8f6a9d08112345f0"
+    },
+    "571102\\/f Harvey 2000#q3": {
+      "et": "Keegi on seal!?$10#$b#Ee… Ma mõtlen!… Tavaline maateade: tuul 3 klikki, 36 kraadi läänest põhja poole. Maapinna temperatuur 42 kraggi. Õhuniiskus 53%. Doktor H lõpetas!$10",
+      "source": "owner-feedback",
+      "en_hash": "2e78436493408c0e"
+    },
+    "571102\\/f Harvey 2000#q4": {
+      "et": "Oi, mu pulss on taevas…$7",
+      "source": "real-spelling-punct",
+      "en_hash": "3c5a885d45379713"
+    },
+    "571102\\/f Harvey 2000#q6": {
+      "et": "#Küsi Harveylt, miks ta nii ärevil on.#Tee näo, nagu kõik oleks normaalne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2f04c808c81bf3a"
+    },
+    "571102\\/f Harvey 2000#q7": {
+      "et": "Ah, noh… Näed, ma olin just siin oma raadio juures… ja sain ühendust päris lenduriga!",
+      "source": "real-spelling-punct",
+      "en_hash": "40f1faa856991602"
+    },
+    "571102\\/f Harvey 2000#q8": {
+      "et": "Tegelikult võime teda ilmselt praegu meie kohal lendamas näha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f2b2955ce2ff269"
+    },
+    "571102\\/f Harvey 2000#q9": {
+      "et": "Ruttu, tule siia!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c863ce6bd8c44e4"
+    },
+    "571102\\/f Harvey 2000#q10": {
+      "et": "Vaata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b2e6386fdfb8327"
+    },
+    "571102\\/f Harvey 2000#q11": {
+      "et": "Lapsena unistasin alati lenduriks saamisest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3dd0b5a4f515b27"
+    },
+    "571102\\/f Harvey 2000#q12": {
+      "et": "…Aga halva nägemise ja kohutava kõrgusekartuse tõttu hakkas see unistus kaduma.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e7138600e8c6891d"
+    },
+    "571102\\/f Harvey 2000#q13": {
+      "et": "Pole hullu… ära ole kurb.#$b#Olen oma kohaga elus leppinud. Mitte kõik ei saa oma unistusi täita… selline see maailm lihtsalt on.",
+      "source": "real-spelling-punct",
+      "en_hash": "7f72aed75b1e9873"
+    },
+    "571102\\/f Harvey 2000#q14": {
+      "et": "Kuule, las ma näitan sulle oma lennukimudeleid. Sain just valmis uue TR-Tähelinnu luksuskomplekti.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9515ff7dc24be1dc"
+    },
+    "PlayerKilled#q1": {
+      "et": "Rahulikult nüüd… võta aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "fbbb6ca807f0d85d"
+    },
+    "PlayerKilled#q2": {
+      "et": "Keegi leidis su teadvuseta ja vigastatuna… Ma pidin sulle erakorralise operatsiooni tegema!#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3a0294aeeabe7a96"
+    },
+    "toldTruth#q0": {
+      "et": "Aitäh, et rääkisid mulle tõtt, Maru.#$b#Ära selle proovi pärast muretse, võtame lihtsalt uue.",
+      "source": "grok-review-auto",
+      "en_hash": "c22fccb784436bd2"
+    },
+    "toldTruth#q1": {
+      "et": "Aitäh, et oled minuga nii kannatlik, doktor Harvey.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2cd2d4c2f9c0c07"
+    },
+    "toldTruth#q2": {
+      "et": "Muidugi… sa oled siin suureks abiks. Ma ei tea, mida ma ilma sinuta teeksin!",
+      "source": "real-spelling-punct",
+      "en_hash": "b8ba0d76828ddff9"
+    },
+    "toldTruth#q3": {
+      "et": "@? Sa näed natuke kahvatu välja… kas sa tunned end hästi?",
+      "source": "real-spelling-punct",
+      "en_hash": "f37a0b7f8006174c"
+    }
+  },
+  "untranslated": {
+    "571102\\/f Harvey 2000#q5": "0e332dc6d6c545d9",
+    "PlayerKilled#q0": "8eea9f830732e2a4"
+  }
+}

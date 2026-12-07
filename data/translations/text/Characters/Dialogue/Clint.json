@@ -1,0 +1,231 @@
+{
+  "asset": "Characters/Dialogue/Clint",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Kas see on sünnipäevakink? See on, ee… huvitav valik. Noh, igatahes aitäh, et mind meeles pidasid.",
+      "source": "real-spelling-punct",
+      "en_hash": "23216fbca01922b7"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Ma ei saa tavaliselt sünnipäevakinke. See on mulle tõesti tähtis, @. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "889598de6e6702df"
+    },
+    "AcceptGift_(O)SkillBook_3": {
+      "et": "Oh, huvitav… Neid raamatuid on orus raske saada.#$b#Paistab, et siin on palju häid nõuandeid. Aitäh, @.",
+      "source": "real-spelling-punct",
+      "en_hash": "dc9805f05905f081"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Sa annad selle… mulle? Ma ei usu, et ma seda väärin, aga… aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "eeacda16d680f0ed"
+    },
+    "Fri8": {
+      "et": "Peaksin raha koguma ja arvuti ostma…#$e#Võib-olla leian „internetist“ tüdruksõbra…$s#$e#Mis on? Ära mõista mind hukka! Kõik pole ju lahedad, ilusad ja suhtlemisosavad talunikud!$u#$e#Mida selline tüüp nagu mina siis tegema peaks? *oigab*$s",
+      "source": "real-spelling-punct",
+      "en_hash": "41e047712562f394"
+    },
+    "Fri": {
+      "et": "Ilm pole minu jaoks eriti tähtis. Olen tavaliselt aasta läbi oma töökoja juures.#$e#Masendav, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "34f449023d8a344b"
+    },
+    "GreenRain": {
+      "et": "Just sellistes olukordades pannakse inimese tõeline iseloom proovile.#$e#Ma kaitsen Em… ma mõtlen, ma kaitsen kõiki mürgise vihma eest!",
+      "source": "real-spelling-punct",
+      "en_hash": "f401ad3326ab6928"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, sellest ei tulnud midagi välja. Ja ma juba arvasin, et lõpuks on mul võimalus kangelaseks saada. Mis teha… Tagasi töö juurde.",
+      "source": "real-spelling-punct",
+      "en_hash": "9fb632d49a7b0e59"
+    },
+    "GreenRain_2": {
+      "et": "Mul on piinlik seda tunnistada, aga vahel tahaks, et juhtuks päris õnnetus, mitte lihtsalt mingi loll roheline vihm.#$b#Midagi, mis kõik segi raputaks, saad aru?#$b#Mitte et ma tahaks, et keegi viga saaks…#$b#Ma tahan lihtsalt tunda, et elan… Tunda, et mul on mingi eesmärk…",
+      "source": "real-spelling-punct",
+      "en_hash": "c30596c27f83ce0f"
+    },
+    "Introduction": {
+      "et": "Ee… tere. Mina olen Clint.#$e#Olen linna sepp. Kui sul on kunagi vaja oma tööriistu täiustada, tule minu juurde.",
+      "source": "real-spelling-punct",
+      "en_hash": "caa16a82b8c17598"
+    },
+    "Mon4": {
+      "et": "Ole rõõmus, et oled talunik, @. Õues on parem töötada kui terve päev kuuma sulatusahju juures.#$e#Olen sepp ainult sellepärast, et isa mind sinna suunas.",
+      "source": "owner-feedback",
+      "en_hash": "fd46ffc9ae0d10fa"
+    },
+    "Mon8": {
+      "et": "Mul on kahju seda öelda, aga vahel on mul hea meel, et isa sundis mind sepaks hakkama. Vähemalt on mul amet.#$e#Kui mul poleks tööd teha, istuksin ilmselt terve päeva niisama ja haletseksin ennast.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b6ff03c41ed31f7"
+    },
+    "Mon": {
+      "et": "Jah. Ma olen sepp.#$e#Mu isa oli ka sepp.#$e#Mu vanaisa oli samuti sepp.$u#$q 9/9 Mon_old#Kihla vean, et sa ei arva ära, kes mu vanavanaisa oli…#$r 9 30 Mon_9#Sepp.#$r 9 50 Mon_clown#Naljakas kloun.#$r 9 -50 Mon_rude#Pilkav tõbras.",
+      "source": "real-spelling-punct",
+      "en_hash": "85402d88d0566138"
+    },
+    "Mon_9": {
+      "et": "Kust sa teadsid?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "e766f6c7f2128532"
+    },
+    "Mon_clown": {
+      "et": "Hahahaha. Hea nali.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9de8a3afbf166412"
+    },
+    "Mon_old": {
+      "et": "Ja jah, mu vanavanaisa oli ka sepp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef21dff6d864c992"
+    },
+    "Mon_rude": {
+      "et": "Vau. See oli ebaviisakas. Ma tegin lihtsalt nalja ja sina viisid selle hoopis teisele tasemele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a7488ee3bdd0860"
+    },
+    "Resort": {
+      "et": "*ohe*… Me oleme kõik rannas, aga ma tunnen end ikka nii üksi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fc69f2d2040010a2"
+    },
+    "Resort_Bar": {
+      "et": "Mul on kõht tühi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ffa01eca03495f2a"
+    },
+    "Resort_Chair": {
+      "et": "Ai… terve mu ülakeha on päikesest krõbedaks põlenud.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7ea5305123309a7c"
+    },
+    "Resort_Entering": {
+      "et": "Panen selga oma erilised punased ujumispüksid. Need peaksid väga silma paistma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d6d8663204a48e0"
+    },
+    "Resort_Leaving": {
+      "et": "Noh, see ei läinud päris nii, nagu ma ette kujutasin…",
+      "source": "real-spelling-punct",
+      "en_hash": "a3cea5dfa2d3a69a"
+    },
+    "Resort_Shore": {
+      "et": "Oh ei… Unustasin varbaküüned ära lõigata.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8d52f13b9991cd7b"
+    },
+    "Resort_Shore_2": {
+      "et": "Arvasin, et sulatusahju juures töötamine valmistab mind selleks palavuseks ette, aga ma higistan kohtades, millest ma ei teadnudki.$s#$e#Loodan, et keegi ei märganud…#$e#%Clint läigib higist…",
+      "source": "real-spelling-punct",
+      "en_hash": "e212d17aab48532b"
+    },
+    "Sat6": {
+      "et": "Pagan, ma olen liiga vana, et enam midagi põnevat teha. Ees ootavad ainult aastad ja aastad higist ja palavat tööd sulatusahju juures.",
+      "source": "owner-feedback",
+      "en_hash": "164a2b3fbd893cc7"
+    },
+    "Sat10": {
+      "et": "Kuidas su tööriistad vastu peavad?#$b#Kui neid on kunagi vaja parandada, tule lihtsalt mu töökotta. Annan neile eluaegse garantii!",
+      "source": "claude-opus-5-5",
+      "en_hash": "784ab391a4765d6e"
+    },
+    "Sat": {
+      "et": "Vahel mõtlen, kuidas ma küll sellesse linna sattusin.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "33444c7e96d880a2"
+    },
+    "Sun4": {
+      "et": "Noh, kuidas su tööriistad vastu peavad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d10edcd8de64bc85"
+    },
+    "Sun8": {
+      "et": "Ma ei tea, kas inimesed seda märkavad või sellest hoolivad, aga ma olen oma töö üle väga uhke.#$e#Ma mõtlen… Poisina ma ei unistanud eriti sepaks saamisest. Aga seda ma olen. Ja ma tahan olla parim sepp, kes ma olla saan.",
+      "source": "real-spelling-punct",
+      "en_hash": "3d28ddbf47d537e2"
+    },
+    "Sun": {
+      "et": "Kas sul pole tööd teha?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a6caebee80d2e2d"
+    },
+    "Thu8": {
+      "et": "Kuulsin, et Emilyl on sõbranna, kes elab kõrbes. Kas sa tead temast midagi?#$e#Huvitav, kas ta on vallaline…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "705ea673a2ef7a7c"
+    },
+    "Thu": {
+      "et": "Äri on viimasel ajal vaikne olnud.#$e#Sa peaksid oma tööriistu täiustama. Mul kuluks raha ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43393b870f8595b7"
+    },
+    "Tue": {
+      "et": "Kui tahad, et ma su tööriistu täiustaksin, pead mulle õiget maaki tooma.#$e#Ja muidugi pead mulle tasu maksma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e9bfef77338dfc9"
+    },
+    "Wed6": {
+      "et": "Oh, tere, @. Vabandust, kui ma natuke räpane välja näen. Olen terve hommiku sulatusahju juures töötanud.$h#$e#Noh, kas sul oli midagi vaja või tulid lihtsalt külla?",
+      "source": "owner-feedback",
+      "en_hash": "d91bf225577c5d45"
+    },
+    "Wed": {
+      "et": "Hei. Mida sul vaja on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1ccccf31fc863fa"
+    },
+    "cc_Minecart": {
+      "et": "Kuidagi hakkas vana linna kaevanduskärude süsteem jälle tööle. Sellega on väga mugav kaevandusse ja tagasi sõita.#$b#Aga ära liiga mugavaks muutu… kui see nii äkki käima läks, võib see sama hästi ka seisma jääda…",
+      "source": "real-spelling-punct",
+      "en_hash": "5a6309bb2294b439"
+    },
+    "dating_Emily": {
+      "et": "Ma… ee… kuulsin, et sina ja Emily olete koos. Palju õnne.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4638c14573ea8d4f"
+    },
+    "divorced_Emily": {
+      "et": "Mul on viimasel ajal kummaliselt lootusrikas tunne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1814c9d580a7d6bf"
+    },
+    "eventSeen_101_memory_oneweek": {
+      "et": "Kas Emily ütles midagi meie kohtingu kohta?#$b#Oota, ära ütle… Parem, kui ma ei tea. Võib-olla saan veel oma au päästa.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4469a21ea898d26e"
+    },
+    "event_advice1": {
+      "et": "Olgu… Pean seda meeles.",
+      "source": "real-spelling-punct",
+      "en_hash": "b7d48027c2092459"
+    },
+    "event_advice2": {
+      "et": "Selles see häda ongi… ma käitungi loomulikult… aga mul ei vea kunagi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5f4ee10a9a829548"
+    },
+    "married_Emily": {
+      "et": "%Clint vaatab maha ega ütle sulle midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "284623d02a221467"
+    },
+    "mineArea_40": {
+      "et": "Aa, su kirka kriimustustest näen, et oled kaevanduses sügavamale jõudnud.#$e#Kui kive hakkab raske lõhkuda olema, tasub kirkat täiustada. Ma saan aidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5561b7280740450"
+    },
+    "mineArea_121": {
+      "et": "Huvitav. Su kirka peal on pisikesed iriidiumihelbed… sa oled kõrbe koobastes käinud, mis?#$e#Olen alati tahtnud iriidiumi sulatada. Seda pole kerge saada.",
+      "source": "real-spelling-punct",
+      "en_hash": "b5ea70635ae5b7df"
+    },
+    "reject_868": {
+      "et": "Hmm… Huvitav kivi, ma pole midagi sellist varem näinud.#$b#Aga ma ei teaks, mida sellega teha. Ma tegelen tavaliste asjadega, mitte võluasjadega…",
+      "source": "real-spelling-punct",
+      "en_hash": "6f935403dee18d0e"
+    }
+  },
+  "untranslated": {}
+}

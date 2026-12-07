@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/Evelyn",
+  "rows": {
+    "2.000": {
+      "et": "Kui jõuad minu vanusesse, pead tihemini arsti juures käima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "67a5d233c932af8e"
+    },
+    "2.001": {
+      "et": "Oh issand, kas on midagi hädaohtlikku? Miks sa siin oled?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "36e0c3226fc3a829"
+    },
+    "23.000": {
+      "et": "No-no, kallis… On tähtis, et doktor Harvey sind korralikult üle vaataks. Ta on kena noormees! Käitu ilusti, oma vana naise pärast.",
+      "source": "real-spelling-punct",
+      "en_hash": "bab4f6621cbb09d9"
+    },
+    "23.001": {
+      "et": "Kas sa saaksid ta kopse kontrollida? Ta on viimasel ajal vilistanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d1f24704af3234c"
+    },
+    "Thu.000": {
+      "et": "See koht on minu jaoks mälestusi täis. Suur aitäh, et selle korda tegid.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "04158562c4b12e46"
+    },
+    "winter_17.000": {
+      "et": "See on üks Pelikanilinna uuemaid traditsioone… aga oleme sellega üsna kiiresti harjunud. Eks, George?",
+      "source": "owner-feedback",
+      "en_hash": "4a3add44a3645051"
+    }
+  },
+  "untranslated": {}
+}

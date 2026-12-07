@@ -1,0 +1,180 @@
+{
+  "asset": "Data/Events/AnimalShop",
+  "rows": {
+    "92\\/e 91\\/i 78\\/t 900 1700#q0": {
+      "et": "Oi! Sa tõid koopaporgandi! Suur aitäh, ${härra^proua}$ @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4ab0fdb94ba5a89"
+    },
+    "92\\/e 91\\/i 78\\/t 900 1700#q1": {
+      "et": "See näeb nii hea välja… Tahaks peaaegu ise ära süüa!$h#$b#…peaaegu.",
+      "source": "real-spelling-punct",
+      "en_hash": "1099c80ea46724ca"
+    },
+    "92\\/e 91\\/i 78\\/t 900 1700#q2": {
+      "et": "Loodan, et sellega polnud liiga palju vaeva… Olen sulle tõesti tänulik.",
+      "source": "real-spelling-punct",
+      "en_hash": "bca224e94ffc943c"
+    },
+    "92\\/e 91\\/i 78\\/t 900 1700#q3": {
+      "et": "Aitäh veel kord, et mind aitasid.$h#$e#…ja mu kitsed ütlevad ka 'aitäh'.",
+      "source": "real-spelling-punct",
+      "en_hash": "2b9819acf67aae2b"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q0": {
+      "et": "Onu Shane on kanalas. Ta ütles… ee… Ta ütles, et ma ütleksin sulle, et ta tahab sulle midagi näidata.",
+      "source": "real-spelling-punct",
+      "en_hash": "2517439b192f0d3e"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q1": {
+      "et": "Nii, see peaks sobima…$6",
+      "source": "real-spelling-punct",
+      "en_hash": "603ab15b88e82984"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q2": {
+      "et": "See on teile, kanad, täiuslik kodu…$8#$b#Meil on kogu oru parimad munad!$8#$b#Värsked ja tervislikud, rammusate kuldsete rebudega. Mitte nagu need kahvatud ja haiglased Joja munad…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "5047602fd3b1f1bf"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q3": {
+      "et": "…*ohe*…$9#$b#…Tead, Charlie… ma mõtlesin… $9#$b#Selline tüüp nagu mina kõigub alati meeleheite serval… saad aru, mida ma mõtlen?$9#$b#…Aga sina ja teised kanad hoiate mind nüüdsest püsti… ma tean seda.$9#$b#…$9#$b#Mis viga… liiga suur surve? *muhe*$8",
+      "source": "real-spelling-punct",
+      "en_hash": "b6dc13162237da8f"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q4": {
+      "et": "Hei, @... noh, mis sa arvad?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "748184edd34b519a"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q5": {
+      "et": "Minu erilised sinised kanad… Olen neid viimased paar kuud salaja kasvatanud.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "d0c20433b8be3be5"
+    },
+    "3900074\\/f Shane 2000\\/e 2118991\\/p Shane#q6": {
+      "et": "Ma… Noh, ma ei ela siin igavesti ja tahtsin Jasile midagi edasi anda. Olen talle õpetanud, kuidas nende eest hoolitseda.$6#$b#…Ma ei taha tunda, et olen maailmale ainult tüütu parasiit. Tahan kuidagi kaasa aidata, kas või sellisel väikesel moel.",
+      "source": "real-spelling-punct",
+      "en_hash": "a6431cab734a6574"
+    },
+    "3910674\\/f Shane 1000#q1": {
+      "et": "Oh sa heldeke…",
+      "source": "real-spelling-punct",
+      "en_hash": "b167489737a40bb0"
+    },
+    "3910674\\/f Shane 1000#q2": {
+      "et": "@... Kas sa saad midagi teha? Ta on täiesti oimetu.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1892494853c044e5"
+    },
+    "3910674\\/f Shane 1000#q3": {
+      "et": "mõhhh…$7",
+      "source": "real-spelling-punct",
+      "en_hash": "b17f67d6857b4af3"
+    },
+    "3910674\\/f Shane 1000#q4": {
+      "et": "Mida..?!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb36b194e3a38e12"
+    },
+    "3910674\\/f Shane 1000#q5": {
+      "et": "Shane! Mis sinuga lahti on? Sa ainult tönnid oma toas ja jood õlut!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dac223e9cf38059"
+    },
+    "3910674\\/f Shane 1000#q7": {
+      "et": "Sa ei saaks nagunii aru…",
+      "source": "real-spelling-punct",
+      "en_hash": "ce35c1a05114c12f"
+    },
+    "3910674\\/f Shane 1000#q8": {
+      "et": "Ma muretsen sinu pärast…",
+      "source": "real-spelling-punct",
+      "en_hash": "192560c3a9157df4"
+    },
+    "3910674\\/f Shane 1000#q9": {
+      "et": "Mis su plaan on? Kas sa ei mõtlegi kunagi tulevikule?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bae6f0193404ad84"
+    },
+    "3910674\\/f Shane 1000#q10": {
+      "et": "Plaan?",
+      "source": "claude-opus-5-5",
+      "en_hash": "74f433a464b84302"
+    },
+    "3910674\\/f Shane 1000#q11": {
+      "et": "Loodetavasti ma ei ela nii kaua, et mul 'plaani' vaja läheks…",
+      "source": "real-spelling-punct",
+      "en_hash": "bfd7d874b955972e"
+    },
+    "3910674\\/f Shane 1000#q12": {
+      "et": "…*nuuks*…",
+      "source": "real-spelling-punct",
+      "en_hash": "b28ca128439ce75e"
+    },
+    "3910674\\/f Shane 1000#q14": {
+      "et": "Anna andeks…",
+      "source": "real-spelling-punct",
+      "en_hash": "2c96f76bbc601ef9"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q0": {
+      "et": "Tere, Shane… sa näed täna erakordselt rõõmus välja.",
+      "source": "real-spelling-punct",
+      "en_hash": "387635abb7005cd2"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q1": {
+      "et": "Sul on õigus… Ma pole end nii kergelt tundnud lapsest saati.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "feaedbb4133e08eb"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q2": {
+      "et": "Las ma arvan… Gusil oli purgiõlle väljamüük?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f34b7a90abdfd38f"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q3": {
+      "et": "Väga naljakas…",
+      "source": "real-spelling-punct",
+      "en_hash": "d1befe110902259b"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q4": {
+      "et": "Ei, tegelikult mitte. Olen õlle asemel mullivett joonud… ja tunnen end suurepäraselt!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5e0c27bf6dfced94"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q5": {
+      "et": "Tead, vahel ma unustan, et mul on päriselt sõbrad, inimesed, kes minust hoolivad.#$b#Ja pole midagi halba, kui ma neile toetun… see ei tee mind nõrgaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "5c22d7ed8662238c"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q6": {
+      "et": "Ta näeb uhke välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2dff5f8dcd30f72"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q7": {
+      "et": "Tere, Jas. Mul on sulle midagi.$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fee3597826193aa"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q8": {
+      "et": "Pä… Päris jäneseehtedega sussid!!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2b38c7cb93c640c1"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q9": {
+      "et": "A… Aga need on ju nii kallid!$3#$b#Kust sa raha said?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "b30c456fcd4ff532"
+    },
+    "3910974\\/f Shane 1700\\/e 3910975\\/p Shane#q10": {
+      "et": "Jätsin maha ühe kalli harjumuse. Nüüd jääb mul palju rohkem raha üle!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "506c1c6d478d7ff5"
+    }
+  },
+  "untranslated": {
+    "3910674\\/f Shane 1000#q0": "62983826db291c6e",
+    "3910674\\/f Shane 1000#q6": "ab5df625bc76dbd4",
+    "3910674\\/f Shane 1000#q13": "0ebe6de08489baba"
+  }
+}

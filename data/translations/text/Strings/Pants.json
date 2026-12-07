@@ -1,0 +1,196 @@
+{
+  "asset": "Strings/Pants",
+  "rows": {
+    "BaggyPants_Description": {
+      "et": "Lohvakad püksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c0c5362eab34518"
+    },
+    "BaggyPants_Name": {
+      "et": "Avarad püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3b4b6e8ac628408"
+    },
+    "DinosaurPants_Description": {
+      "et": "Arvati, et need püksid surid juba ammu välja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4033a1e685fa8f9a"
+    },
+    "DinosaurPants_Name": {
+      "et": "Dinosauruse püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fc241f8bdb46cbe"
+    },
+    "Dress_Description": {
+      "et": "Pikk voogav kleit.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b021ec6afc5fbe5"
+    },
+    "Dress_Name": {
+      "et": "Pikk kleit",
+      "source": "claude-opus-5-5",
+      "en_hash": "2330fb36535a79b1"
+    },
+    "FarmerPants_Description": {
+      "et": "Mugavad ja vastupidavad pikkadeks tundideks põllul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfc9d90630318096"
+    },
+    "FarmerPants_Name": {
+      "et": "Talunikupüksid",
+      "source": "owner-feedback",
+      "en_hash": "dab12190a683cdd8"
+    },
+    "GeniePants_Description": {
+      "et": "Püksid, mis lähevad allääres kotitavalt laiaks. Su soov on täidetud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "14414f86a87ae509"
+    },
+    "GeniePants_Name": {
+      "et": "Džinnipüksid",
+      "source": "owner-feedback",
+      "en_hash": "5fdc9aebf44f0775"
+    },
+    "GrassSkirt_Description": {
+      "et": "Kuivatatud rohust seelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b9cd7729a04b4bf"
+    },
+    "GrassSkirt_Name": {
+      "et": "Rohuseelik",
+      "source": "claude-opus-5-5",
+      "en_hash": "39f58d1882c4ef8d"
+    },
+    "LuauSkirt_Description": {
+      "et": "Seelik, mis teeb sinust rannapeo staari!",
+      "source": "import-todo",
+      "en_hash": "5313abed75e281c2"
+    },
+    "LuauSkirt_Name": {
+      "et": "Rannapeo seelik",
+      "source": "import-todo",
+      "en_hash": "b4c1ec2490207f37"
+    },
+    "Pants_Description": {
+      "et": "Paar selgapandavaid pükse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6afb3b6329a4c0ef"
+    },
+    "Pants_Name": {
+      "et": "Püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4633585e7bba115"
+    },
+    "PleatedSkirt_Description": {
+      "et": "Armas plisseeseelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "faf1e0f9cd7e9112"
+    },
+    "PleatedSkirt_Name": {
+      "et": "Plisseeseelik",
+      "source": "claude-opus-5-5",
+      "en_hash": "401a95352c0321ce"
+    },
+    "PolkaDotShorts_Description": {
+      "et": "Oih!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a983320b886b5fc9"
+    },
+    "PolkaDotShorts_Name": {
+      "et": "Täpilised šortsid",
+      "source": "owner-feedback",
+      "en_hash": "8fd5717a54f6bf35"
+    },
+    "PrismaticGeniePants_Description": {
+      "et": "Püksid, mis helklevad prismaenergiast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6b2d879612ebd80"
+    },
+    "PrismaticGeniePants_Name": {
+      "et": "Prisma-džinnipüksid",
+      "source": "owner-feedback",
+      "en_hash": "8b26ae1b1be361e1"
+    },
+    "PrismaticPants_Description": {
+      "et": "Püksid, mis helklevad prismaenergiast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6b2d879612ebd80"
+    },
+    "PrismaticPants_Name": {
+      "et": "Prismapüksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "0915ef3b6093e160"
+    },
+    "RelaxedFitPants_Description": {
+      "et": "Neis pükstes on jalgadel natuke rohkem ruumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "338675d8204871fb"
+    },
+    "RelaxedFitPants_Name": {
+      "et": "Vabad püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "73a39d4e4ec736e6"
+    },
+    "RelaxedFitShorts_Description": {
+      "et": "Neis šortsides on jalgadel natuke rohkem ruumi.",
+      "source": "owner-feedback",
+      "en_hash": "fb794d393519acd9"
+    },
+    "RelaxedFitShorts_Name": {
+      "et": "Vabad šortsid",
+      "source": "owner-feedback",
+      "en_hash": "610520d70134f4e3"
+    },
+    "Shorts_Description": {
+      "et": "Ideaalsed kuumaks suvepäevaks… su jalad on sulle tänulikud.",
+      "source": "real-spelling-punct",
+      "en_hash": "e1ecb2bacce0073f"
+    },
+    "Shorts_Name": {
+      "et": "Šortsid",
+      "source": "owner-feedback",
+      "en_hash": "3c784a16cf27568e"
+    },
+    "SimpleDress_Description": {
+      "et": "Pehme ja sile keskmise pikkusega kleit.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4900ea86edd45795"
+    },
+    "SimpleDress_Name": {
+      "et": "Lihtne kleit",
+      "source": "claude-opus-5-5",
+      "en_hash": "d436b6549313beeb"
+    },
+    "Skirt_Description": {
+      "et": "Armas seelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8561dfc90eb93f5"
+    },
+    "Skirt_Name": {
+      "et": "Seelik",
+      "source": "claude-opus-5-5",
+      "en_hash": "956bec766aaa6f23"
+    },
+    "TightPants_Description": {
+      "et": "Väga liibuvad püksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "716f42da7aa03416"
+    },
+    "TightPants_Name": {
+      "et": "Liibuvad püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e725a682aeaa2a3"
+    },
+    "TrimmedLuckyPurpleShorts_Description": {
+      "et": "Lillad siidšortsid uhke kuldse äärisega...",
+      "source": "owner-feedback",
+      "en_hash": "dbd684ba06092242"
+    },
+    "TrimmedLuckyPurpleShorts_Name": {
+      "et": "Kullaservaga lillad õnnešortsid",
+      "source": "owner-feedback",
+      "en_hash": "10020e3839e2edf7"
+    }
+  },
+  "untranslated": {}
+}

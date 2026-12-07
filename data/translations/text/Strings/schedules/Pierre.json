@@ -1,0 +1,11 @@
+{
+  "asset": "Strings/schedules/Pierre",
+  "rows": {
+    "Fri.000": {
+      "et": "Olen terve nädala kõvasti tööd teinud. Reede õhtul olen natuke puhkust ära teeninud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "97a379cb916315e0"
+    }
+  },
+  "untranslated": {}
+}

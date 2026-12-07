@@ -1,0 +1,186 @@
+{
+  "asset": "Data/Boots",
+  "rows": {
+    "504#f1": {
+      "et": "Natuke õhukesed… aga moekad!",
+      "source": "real-spelling-punct",
+      "en_hash": "6f97c8726dc089be"
+    },
+    "504#f6": {
+      "et": "Tossud",
+      "source": "claude-opus-5-5",
+      "en_hash": "b986fef0b65b51c9"
+    },
+    "505#f1": {
+      "et": "Kaitse ilmastiku eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1af0ff99819a64bf"
+    },
+    "505#f6": {
+      "et": "Kummisaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "f48ee2ba75594f28"
+    },
+    "506#f1": {
+      "et": "Nahk on väga nõtke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbffe2e0a4adbcbc"
+    },
+    "506#f6": {
+      "et": "Nahksaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8e3c289cecfe95e"
+    },
+    "507#f1": {
+      "et": "Terasninaga lisakaitseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "131a3d770e83755f"
+    },
+    "507#f6": {
+      "et": "Töösaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "90cb370024d1bf00"
+    },
+    "508#f1": {
+      "et": "Tugevdatud raudvõrguga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "012c0028d709428e"
+    },
+    "508#f6": {
+      "et": "Lahingusaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "5adea1dc09a42c36"
+    },
+    "509#f1": {
+      "et": "Kohev vooder hoiab su pahkluud mõnusalt soojas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "331642cf113f41cb"
+    },
+    "509#f6": {
+      "et": "Tundrasaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "fffae12985253f10"
+    },
+    "510#f1": {
+      "et": "Valmistatud äärmuslikke ilmaolusid silmas pidades.",
+      "source": "claude-opus-5-5",
+      "en_hash": "864413f7fd8c7003"
+    },
+    "510#f6": {
+      "et": "Termosaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "d63ebb37606cfaae"
+    },
+    "511#f1": {
+      "et": "Valmistatud paksust mustast nahast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d66dfcbc0b516862"
+    },
+    "511#f6": {
+      "et": "Tumedad saapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff4c7791d9b70dbe"
+    },
+    "512#f1": {
+      "et": "Räägitakse, et need peavad vastu isegi kõige kuumemale magmale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "101efac2f1f82b59"
+    },
+    "512#f6": {
+      "et": "Tulekõndija saapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d5900fc8b1f51e6"
+    },
+    "513#f1": {
+      "et": "Kangast läbib kummaline energia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a158d64569a398cc"
+    },
+    "513#f6": {
+      "et": "Džinnikingad",
+      "source": "owner-feedback",
+      "en_hash": "98740c1a163d7cc9"
+    },
+    "514#f1": {
+      "et": "Iriidiumkiud annab neile lilla läike.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f380d9245a3dfe23"
+    },
+    "514#f6": {
+      "et": "Kosmosesaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5eddadc80d1c15e"
+    },
+    "515#f1": {
+      "et": "See on maamoe tipp.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cfbbc0f9a95379f"
+    },
+    "515#f6": {
+      "et": "Kauboisaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b91a9ed5db84e36"
+    },
+    "804#f1": {
+      "et": "Emily tegi need armastusega. 100% kompostitavad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9a280ae52c5c53e"
+    },
+    "804#f6": {
+      "et": "Emily võlusaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "23e9efe3e90547c1"
+    },
+    "806#f1": {
+      "et": "Pannal on puhtast kullast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe92366af97f6f06"
+    },
+    "806#f6": {
+      "et": "Leprekonikingad",
+      "source": "claude-opus-5-5",
+      "en_hash": "3aee334642236323"
+    },
+    "853#f1": {
+      "et": "Need võlukingad kuulusid kunagi kuulsale kääbuste narrile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e2af3fba50e4032"
+    },
+    "853#f6": {
+      "et": "Tuhaklouni kingad",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e636cdbc08e84b9"
+    },
+    "854#f1": {
+      "et": "Merineitsisoomused annavad neile saabastele kaitsva aura.",
+      "source": "claude-opus-5-5",
+      "en_hash": "997b8715c56f53f6"
+    },
+    "854#f6": {
+      "et": "Merineitsisaapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "9089caefd99aa94c"
+    },
+    "855#f1": {
+      "et": "Need helkivad saapad on ülimalt vastupidavad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8443bf3759198ab8"
+    },
+    "855#f6": {
+      "et": "Draakonisoomuse saapad",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e9327c9ffee1132"
+    },
+    "878#f1": {
+      "et": "Need sädelevad kingad hoiavad su jalad hästi kaitstud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9139db1cfc977d7a"
+    },
+    "878#f6": {
+      "et": "Kristallkingad",
+      "source": "claude-opus-5-5",
+      "en_hash": "74072e9640f1f2c9"
+    }
+  },
+  "untranslated": {}
+}

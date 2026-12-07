@@ -1,0 +1,41 @@
+{
+  "asset": "Strings/schedules/Harvey",
+  "rows": {
+    "Fri.000": {
+      "et": "Seda kraami saab kindlasti tervislikku toitumisse lisada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "923c1770afbf3ba0"
+    },
+    "Fri.001": {
+      "et": "Panen lihtsalt need toiduained ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3473dfdd48b6e95c"
+    },
+    "Sat.000": {
+      "et": "Panen lihtsalt need toiduained ära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3473dfdd48b6e95c"
+    },
+    "marriageJob.000": {
+      "et": "Tere, kullake. Mida sa kliinikus teed?#$e#Ah, sa tulid lihtsalt mind vaatama. See on armas.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c28afb552de8fff"
+    },
+    "marriage_Mon.000": {
+      "et": "Tere! Ostan lihtsalt kõige vajalikumat, et saaksin meile edasi tervislikku toitu teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "354a54caeac95d7b"
+    },
+    "marriage_Mon.001": {
+      "et": "Voolava vee hääl mõjub mulle rahustavalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f088c58ec00e5a9"
+    },
+    "winter_15.000": {
+      "et": "Talv võib olla sünge aastaaeg, aga sellised sündmused teevad selle natuke rõõmsamaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "83ea84ef4e410ccd"
+    }
+  },
+  "untranslated": {}
+}

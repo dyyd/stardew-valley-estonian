@@ -1,0 +1,26 @@
+{
+  "asset": "Strings/schedules/Clint",
+  "rows": {
+    "winter_15.000": {
+      "et": "Mul on homme arsti juures aeg… Võib-olla rahustab merineitsite etendus mu närve? Aga mis siis, kui nad arvavad, et ma vahin… *neelatab*",
+      "source": "real-spelling-punct",
+      "en_hash": "35d78512ad6b7d53"
+    },
+    "winter_16.000": {
+      "et": "Mul on täna arsti juures aeg, nii et kui sul on midagi osta vaja, siis kiirusta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fc5eb68616199e2"
+    },
+    "winter_16.001": {
+      "et": "Käin arsti juures oma kopsude pärast… kogu selle söetolmu sissehingamine ei saa hea olla.",
+      "source": "real-spelling-punct",
+      "en_hash": "7d5edbac4756616d"
+    },
+    "winter_16.002": {
+      "et": "Kuidas mu kopsud kõlavad, doktor? Vahel kõlisevad nad välja hingates.",
+      "source": "claude-opus-5-5",
+      "en_hash": "69ee56f6be798e13"
+    }
+  },
+  "untranslated": {}
+}

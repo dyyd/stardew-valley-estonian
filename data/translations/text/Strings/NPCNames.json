@@ -1,0 +1,96 @@
+{
+  "asset": "Strings/NPCNames",
+  "rows": {
+    "Bear": {
+      "et": "Karu",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c578ed3e9d5fec6"
+    },
+    "Bouncer": {
+      "et": "Uksevalvur",
+      "source": "claude-opus-5-5",
+      "en_hash": "39e88b1351e5f1e0"
+    },
+    "Dwarf": {
+      "et": "Kääbus",
+      "source": "owner-feedback",
+      "en_hash": "b528f9d1a283287e"
+    },
+    "Governor": {
+      "et": "Kuberner",
+      "source": "claude-opus-5-5",
+      "en_hash": "061a401b2dc95108"
+    },
+    "Grandpa": {
+      "et": "Vanaisa",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4dbedab3839b18e"
+    },
+    "Henchman": {
+      "et": "Käsilane",
+      "source": "claude-opus-5-5",
+      "en_hash": "b413324ebc313481"
+    },
+    "MisterQi": {
+      "et": "Härra Qi",
+      "source": "owner-review",
+      "en_hash": "f92aa3b8ce7a8278"
+    },
+    "OldMariner": {
+      "et": "Vana meremees",
+      "source": "claude-opus-5-5",
+      "en_hash": "1eb782af39ee15ce"
+    },
+    "ProfessorSnail": {
+      "et": "Professor Tigu",
+      "source": "owner-feedback",
+      "en_hash": "af1b958e07de2d4a"
+    },
+    "Wizard": {
+      "et": "Võlur",
+      "source": "owner-feedback",
+      "en_hash": "8816c52bc5877a2b"
+    }
+  },
+  "untranslated": {
+    "Abigail": "f5ea3614e396c1bf",
+    "Alex": "db74c940d447e877",
+    "Birdie": "4ba002d03f987af2",
+    "Caroline": "739061d73d65dcde",
+    "Clint": "8fa639a143739b05",
+    "Demetrius": "0ba80a9c8c5cf18a",
+    "Elliott": "a33ef009be4ad4c0",
+    "Emily": "048a2730d09826f3",
+    "Evelyn": "907814bbbc15ea0d",
+    "Fizz": "c7af6941a9df501d",
+    "George": "3d28271ec52e3d07",
+    "Gil": "1c41c2a178aa300d",
+    "Gunther": "46ce62945f542942",
+    "Gus": "62128be42907c086",
+    "Haley": "90ae2c20ea5e3a2f",
+    "Harvey": "2db7a0c30b879e15",
+    "Jas": "92fb5f5d87e94938",
+    "Jodi": "397ab1ee6820f458",
+    "Kent": "d96d14f5564eeb35",
+    "Krobus": "1d5f9d3052d8afc0",
+    "Leah": "1373cf56c2484091",
+    "Leo": "5bc426e8d81e2f41",
+    "Lewis": "c625ca57418821d8",
+    "Linus": "7d01e00548378a5e",
+    "Marlon": "bae051027d1e8fdd",
+    "Marnie": "dbdf911c5989aa15",
+    "Maru": "a84918e7d4bb62d3",
+    "Morris": "7f2cc2d8db905052",
+    "Pam": "e133dae6f897c3b8",
+    "Penny": "529c3146271d02cb",
+    "Pierre": "fd9c6c387debc9fe",
+    "Robin": "b4eb71306c2267a1",
+    "Sam": "4ecde249d747d51d",
+    "Sandy": "e42e5767aa6ad0fc",
+    "Sebastian": "db0284fc80b4881f",
+    "Shane": "3d7562b7b1e0cd6f",
+    "Vincent": "f44c4b0766fc9f08",
+    "Welwick": "fcded1b3d3360cde",
+    "Willy": "e5f37c96f55bac52"
+  }
+}

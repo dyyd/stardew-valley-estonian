@@ -1,0 +1,68 @@
+{
+  "asset": "Data/Events/Backwoods",
+  "rows": {
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q0": {
+      "et": "*ahh*…!$7",
+      "source": "real-spelling-punct",
+      "en_hash": "ea16af7c31913e91"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q2": {
+      "et": "@... kas sinuga on kõik korras?$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "352b4e0035660fd2"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q3": {
+      "et": "Paistab, et said ainult paar kriimustust… sa ajasid mul hirmu nahka!",
+      "source": "real-spelling-punct",
+      "en_hash": "dab0ce10d6257298"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q4": {
+      "et": "Ma… Ma pole kunagi varem kedagi tapnud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "58b3cddf0ccc4a7e"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q5": {
+      "et": "#Kurb küll, aga muud võimalust polnud.#Koletised ei vääri meie kaastunnet!#Maailm on karm, noor sõber.#Kas sa pidid ta tapma?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1dd740afd0c03ee"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q6": {
+      "et": "Jah… Tegin, mis pidin.$s#$b#Maailm on vist üsna karm koht. Kas sina või tema, eks?$6",
+      "source": "real-spelling-punct",
+      "en_hash": "ca6608515e06903f"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q7": {
+      "et": "…Kas nad ei püüa lihtsalt ellu jääda, nagu meiegi?$s#$b#Nad võivad olla meie vaenlased, aga minu arust väärivad nad ikkagi kaastunnet.$6#$b#Ikkagi… ma tegin, mis tuli teha.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "9dfafcb4b7bf68cc"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q8": {
+      "et": "Mis? Päris naljakas kuulda seda kelleltki, kes just päästeti…$h#$b#Aga… jah… Vahel sunnib elu meid tegema asju, mida me ei tahaks… Ma vist õpin seda kõige raskemal moel.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "dbe41614e20c1662"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q9": {
+      "et": "Hei! Ma päästsin su elu, eks? Võib-olla mõtleksid parem sellele, selle asemel et mulle süümepiinu tekitada.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba0458fdb667cbb9"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q10": {
+      "et": "Kuule… Sa pead nüüdsest ettevaatlikum olema. Ma ei taha sind kaotada.",
+      "source": "real-spelling-punct",
+      "en_hash": "ed424bced007b015"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q11": {
+      "et": "Matame ta kuskile siia lähedale… eks?$6",
+      "source": "real-spelling-punct",
+      "en_hash": "a54fe38ff6fd579b"
+    },
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q12": {
+      "et": "Hea, et ma täna mõõga kaasa võtsin!$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f248b5e1368701e"
+    }
+  },
+  "untranslated": {
+    "6963327\\/f Abigail 3500\\/O Abigail\\/t 610 1700#q1": "3343e13066ba546a"
+  }
+}

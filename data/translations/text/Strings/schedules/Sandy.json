@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/Sandy",
+  "rows": {
+    "Sandy_Birthday_Bones": {
+      "et": "Imelik, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "119acf7fcfe0755c"
+    },
+    "Sandy_Birthday_Bye": {
+      "et": "Mul oli väga tore.$h#$b#Aitäh, et oled mu sõber.$h#$e#Tule millal iganes tagasi!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b4eb5cd4907dfc7"
+    },
+    "Sandy_Birthday_Camel": {
+      "et": "Ma arvan, et ta müüb haruldasi asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1b348bd8941e8fd"
+    },
+    "Sandy_Birthday_Greeting": {
+      "et": "Oh, Emily! Lootsin, et sa tuled!$h#$b#Tegelikult tundsin end täna hommikul natuke üksikuna.#$e#Aga mul on hea meel, et sa siin oled!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce5090d3e1216f7b"
+    },
+    "Sandy_Birthday_Hangout": {
+      "et": "Milline ilm praegu Stardew Valleys on?#$e#Lilled lõhnavad seal imeliselt.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb6583190660f6cd"
+    },
+    "Sandy_Birthday_Lake": {
+      "et": "Järve ääres tundub alati natuke jahedam olevat.#$e#Hea on vahel majast välja saada!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "44f516eba66fbd58"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,306 @@
+{
+  "asset": "Characters/Dialogue/Demetrius",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Kingitus!… täpselt õigel ajal. Täna on mu sünni aastapäev.$h#$b#Vaatame, mis see on… $h#$b#…Oh.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c46e6036b6ce98d7"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Kingitus!… täpselt õigel ajal. Täna on mu sünni aastapäev. Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bb193ecc608adc0d"
+    },
+    "AcceptGift_(O)107": {
+      "et": "Vau, terve dinosauruse muna! See on äärmiselt haruldane eksemplar. Kui seda vaid saaks haududa…",
+      "source": "real-spelling-punct",
+      "en_hash": "b6764f66ee4935b4"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, see on haruldane aine. Pean selle laborisse viima… ee… edasiseks analüüsiks.",
+      "source": "real-spelling-punct",
+      "en_hash": "53007889303b411d"
+    },
+    "Event_Lab_Rat": {
+      "et": "*ohe*… %fork$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6a9afcfb87560bc3"
+    },
+    "Event_Lab_Silence": {
+      "et": "Noh, parem tiitrime selle lahuse enne, kui see meil kristalliks muutub.",
+      "source": "claude-opus-5-5",
+      "en_hash": "61b80eecaed11260"
+    },
+    "Event_tomato1": {
+      "et": "Tõesti? Arvasin, et talunik teab õiget vastust…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2a14e72d044ae436"
+    },
+    "Event_tomato2": {
+      "et": "Näed? @ on minuga nõus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c09434cd6bc19f6"
+    },
+    "Fri4": {
+      "et": "Robin on kiire vihaga. Parem olla temaga heades suhetes.#$e#…kui ma vaid saaksin tema tujusid mõõta, võiksin ehk nende kõikumisi siinuskõveraga kirjeldada…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "b45ad9e221db5479"
+    },
+    "Fri": {
+      "et": "Robin on kiire vihaga. Parem olla temaga heades suhetes.#$e#Ära talle ütle, et ma seda ütlesin.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d840bd5b75800392"
+    },
+    "GreenRain": {
+      "et": "Ära minust välja tee, @. Ma lihtsalt kogun proove. See võib olla kord elus võimalus!$7#$e#Ee… Kui sa mu naist näed, kas ütleksid talle, et minuga on kõik korras?$7",
+      "source": "real-spelling-punct",
+      "en_hash": "18635134a115b5ab"
+    },
+    "GreenRain_2": {
+      "et": "Vihm paistab olevat ohutu, nii et olen sel aastal vähem ettevaatlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f9b8948f42dc20d"
+    },
+    "Introduction": {
+      "et": "Tervitus! Mina olen Demetrius, kohalik teadlane ja isa. Aitäh, et end tutvustasid!#$e#Uurin oma kodulaboris kohalikke taimi ja loomi.#$b#Kas sa oled mu tütart Marut kohanud? Ta tahaks sinuga tutvuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d5d661111fca74a"
+    },
+    "Mon": {
+      "et": "Maru aitab mind vahel laboris… Ta on tubli laps.",
+      "source": "real-spelling-punct",
+      "en_hash": "d18045acaade26da"
+    },
+    "Mon_inlaw_Maru": {
+      "et": "Ilma Maru abita on raske head teadust teha…#$b#Aga tema õnn on palju tähtsam kui mu katse!",
+      "source": "real-spelling-punct",
+      "en_hash": "e25fc9567cd93100"
+    },
+    "Resort": {
+      "et": "Kas sa usud seda kohta? See kubiseb eksootilisest elust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "771a53e46abe3ec9"
+    },
+    "Resort_Bar": {
+      "et": "Ma tavaliselt ei joo… aga tavaliselt ma ka troopilisel saarel ei ole. Hahaha.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "43a41268f53afa18"
+    },
+    "Resort_Chair": {
+      "et": "Kas sul on lõbus, @? Pea meeles, et pead ka vahel puhkama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a04bdf44c3385a6"
+    },
+    "Resort_Entering": {
+      "et": "Märkasin juba ühe haruldase krabi. See koht on suurepärane.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "019423b3c167c022"
+    },
+    "Resort_Leaving": {
+      "et": "Ma analüüsin neid andmeid kuude kaupa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f5e6f879292c726"
+    },
+    "Resort_Shore": {
+      "et": "*krõks*… oih, seal läks üks ohustatud krabiliik…$s#$b#…#$b#Oh, pole hullu. See oli ainult tühi kest! Saan täna öösel magada.",
+      "source": "real-spelling-punct",
+      "en_hash": "d639d7fbeee31d5f"
+    },
+    "Sat": {
+      "et": "Vaatame… Kui juurestiku ümbruse ühendites on piisavalt süsinik-13, siis…$u#$b#Oh! Vabandust. Mõtisklesin mõnede andmete üle ega märganud sind.#$e#Kas sul on midagi vaja?",
+      "source": "real-spelling-punct",
+      "en_hash": "f01e14c07cb30d31"
+    },
+    "Sun": {
+      "et": "Vahel on hea töö juurest pausi teha.#$e#Talus elades on see vist küll üsna raske.#$e#Hei, vähemalt talvel ei pea sa saagi pärast muretsema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa41395d8c3f8f3"
+    },
+    "Thu": {
+      "et": "Kuidas taluäri läheb? Praegu on ju pastinaagi hooaeg?#$e#Võin ette kujutada, et terve päev õues taimedega töötada on päris rahulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80f554b19b6bf1b6"
+    },
+    "Tue": {
+      "et": "Selles orus on väga elav ja mitmekesine ökosüsteem. See on üks põhjus, miks ma siia kolida tahtsin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "18e645e673305a22"
+    },
+    "Wed6": {
+      "et": "Tere, @! Kuidas sul täna läheb?#$e#Tahaks, et saaksin su talutööd kuidagi kergemaks teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4068efba8445551"
+    },
+    "Wed": {
+      "et": "Sa kasvatad oma talus ilmselt palju huvitavaid taimi, mis?#$e#Võib-olla astun kunagi läbi ja vaatan ise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b57fe12f77eb3464"
+    },
+    "dating_Maru": {
+      "et": "Jah, Maru rääkis mulle uudisest. Ei saa öelda, et ma vaimustuses oleksin, aga võib-olla tõestad, et ma eksin.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1b1f53acf65e1b2"
+    },
+    "eventSeen_65_memory_oneweek": {
+      "et": "$y 'Kuidas see koopakatse edeneb? Kas sealt on juba midagi kasulikku tulnud?_Jah_Aa! See tähendab, et tingimused on paremad, kui ma algul oletasin... hmm..._Ei_Noh, käi seda aeg-ajalt vaatamas. Olen kindel, et need pisikesed tegelased annavad lõpuks midagi.'",
+      "source": "claude-opus-5-5",
+      "en_hash": "d08c724254feaf56"
+    },
+    "eventSeen_65_memory_twoweeks": {
+      "et": "Ära unusta talu koopas käia! Seal peaks nüüdseks kindlasti midagi kasulikku olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ecaf4ef51172e19"
+    },
+    "fall_Fri": {
+      "et": "Maru veedab küll palju aega oma vidinate kallal.#$e#Mul on hea meel, et ta on nii pühendunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e869ac98f08cdc49"
+    },
+    "fall_Fri_inlaw_Maru": {
+      "et": "Olen Maru salajase roboti pärast ikka veel täiesti jahmunud… kas see oli kõik unenägu?",
+      "source": "real-spelling-punct",
+      "en_hash": "75135bd0303453fc"
+    },
+    "fall_Mon": {
+      "et": "Sel aastaajal pööran oma tähelepanu seentele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c1dd99087b7aa69"
+    },
+    "fall_Sat": {
+      "et": "Vaatame… võib-olla mõjutavad lämmastiku sidumist ümarusside eritised…$u#$b#Oh! Vabandust. Mõtisklesin mõnede andmete üle ega märganud sind.#$e#Kas sul on midagi vaja?",
+      "source": "real-spelling-punct",
+      "en_hash": "c37a6d060ba24c27"
+    },
+    "fall_Thu": {
+      "et": "Kuidas taluäri läheb? Praegu on ju maisi hooaeg?#$e#Võin ette kujutada, et terve päev õues taimedega töötada on päris rahulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "904bf88386dbaf7a"
+    },
+    "fall_Tue": {
+      "et": "Tänu teadusele teame loodusest palju.#$e#Aga alati on veel palju õppida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "79ab65e96ad9d9bf"
+    },
+    "fall_Wed6": {
+      "et": "Tere, @. Mul on alati hea meel, kui sa külla tuled.#$e#Pärast kogu seda üksildast labori tööd on tore seltskonda saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4651ff6103cdd40e"
+    },
+    "firstVisit_Desert": {
+      "et": "Kuulsin, et käisid hiljuti Kirjukõrbes. Kui põnev! Olen kindel, et nägid oma reisil palju ainulaadseid eluvorme.",
+      "source": "owner-feedback",
+      "en_hash": "7de298ccbbe737ba"
+    },
+    "married_Maru": {
+      "et": "*ohe*… @, olen leppinud sellega, et mu „väike tüdruk“ on suureks saanud. Sul on minu õnnistus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7e917321d65dd924"
+    },
+    "married_Sebastian": {
+      "et": "Palju õnne abiellumise puhul. Robin on pulmadest saadik nutnud. „Rõõmupisarad“, nagu ta neid nimetab! Väga kummaline nähtus…#$e#Hmm, nüüd kui kelder on tühi, võiksin vist laborit laiendada…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "5b5ff300a5e14172"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Robin ei ütle isegi *mulle*, kes Pami uue maja eest maksis!#$e#Teen näo, et olen tema peale pahane, aga salaja on mul hea meel, et ta oma sõna nii kindlalt peab…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0a9e9fcdce8ac054"
+    },
+    "purchasedAnimal_Dinosaur": {
+      "et": "Ütle seda veel kord!? Sa suutsid dinosauruse muna välja haududa? Sellist asja pole varem juhtunud!$5#$e#Võta, siin on mu kohv, ma olen nüüd nii elevil… Ma ei saa enam juua. [253]",
+      "source": "real-spelling-punct",
+      "en_hash": "91f016e0ac3db48f"
+    },
+    "questComplete_104_memory_oneday": {
+      "et": "Tuled melonikatse kohta küsima? Jah, ma… ee… „analüüsisin“ seda ja selle toitainete koostis on kindlasti suurepärane…",
+      "source": "real-spelling-punct",
+      "en_hash": "a6dc32966cf081e8"
+    },
+    "reject_865": {
+      "et": "Puuvili ja sool? Kui kummaline kombinatsioon…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a1eaeae437966caf"
+    },
+    "reject_869": {
+      "et": "See on hea eksemplar, aga väga tavaline liik. Võid selle endale jätta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "214234af521703cb"
+    },
+    "summer_Fri": {
+      "et": "$p 40#Kuulsin, et Maru lasi sul tagaaias selle teleskoobiga vaadata.|Kui sinust ja Marust saavad sõbrad, näitab ta sulle kindlasti, kuidas tagaaias olevat teleskoopi kasutada.#$e#Päris põnev, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "699fb9422ae97021"
+    },
+    "summer_Fri_inlaw_Maru": {
+      "et": "Loodan, et mu tütar jätkab matemaatika ja loodusteadustega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "35e11eef86024eb0"
+    },
+    "summer_Mon6": {
+      "et": "Hakkasin teadlaseks, sest tahtsin aidata meie liigil edasi areneda.#$e#Muidugi poleks miski sellest võimalik ilma sinusuguste taluniketa.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "606d34ad1cfd1973"
+    },
+    "summer_Mon": {
+      "et": "#$e#%Demetrius on sügavalt mõttes.#$e#Vabandust, mul on väga kiire.#$e#Praegu on nii palju taimi, mida uurida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "89d71e19245b6a74"
+    },
+    "summer_Sat": {
+      "et": "Hmm… Kui strigolaktooni taset saaks tõsta, kas see mõjutaks seenjuurte kasvu võrdeliselt?$u#$b#Oh! Vabandust. Mõtisklesin mõnede andmete üle ega märganud sind.#$e#Kas sul on midagi vaja?",
+      "source": "real-spelling-punct",
+      "en_hash": "c17eb560de40865f"
+    },
+    "summer_Thu": {
+      "et": "Kuidas taluäri läheb? Praegu on ju tomatite hooaeg?#$e#Võin ette kujutada, et terve päev õues taimedega töötada on päris rahulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "323e4aa15a28a9fb"
+    },
+    "summer_Tue": {
+      "et": "Kasta kindlasti oma taimi iga päev.#$e#Aga kui kasutad vett hoidvat mulda, ei pea nii tihti kastmise pärast muretsema.#$e#See on päris mugav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2345f6cb974d427"
+    },
+    "winter_Fri4": {
+      "et": "Aitäh, et läbi tulid. Pean korraks mõtlema millelegi muule kui kaunviljad.#$e#Noh, mida sa viimasel ajal teinud oled?#$e#Kõlab huvitavalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da5e1e4943eb5f45"
+    },
+    "winter_Fri": {
+      "et": "Tere.#$e#%Demetrius paistab olevat mõtetesse vajunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9bd84f19da1ff27"
+    },
+    "winter_Mon": {
+      "et": "Teen praegu oma uurimistööst pausi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b09dc13624574b0c"
+    },
+    "winter_Sat": {
+      "et": "Vaatame… kui hooajalist lämmastiku taset saaks kirjeldada tükati määratud funktsiooniga…$u#$b#Oh! Vabandust. Analüüsisin andmeid ega märganud sind.#$e#Kas sul on midagi vaja?",
+      "source": "real-spelling-punct",
+      "en_hash": "2b3e2d3db6a0764a"
+    },
+    "winter_Sun": {
+      "et": "Võta siit nii palju saematerjali ja kivi, kui tahad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4724aa3f7ec28b51"
+    },
+    "winter_Thu": {
+      "et": "Kas sul on talus loomi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5f7c5b13cd31434"
+    },
+    "winter_Tue": {
+      "et": "Kui tahad oma maja suuremaks teha, räägi mu naisega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ced6f78622a34ea2"
+    },
+    "winter_Wed": {
+      "et": "Kas sul on majas juba köök?#$e#Süüa teha on natuke nagu labori tööd teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "38ed026eee7c01c8"
+    }
+  },
+  "untranslated": {}
+}
