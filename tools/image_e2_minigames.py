@@ -17,7 +17,7 @@ from statistics import median
 
 import image_clean
 import image_text as it
-from image_e2 import Alphabet, Cols, Option, Recipe, recoloured
+from image_e2 import Alphabet, Cols, Option, Recipe, Review, recoloured
 from image_text import Letter, Src, TextArea, part, union
 from make_textures import Glyph, TextureError, segment
 from PIL import Image
@@ -51,7 +51,7 @@ def note_src(lang: str, word: str, base: int) -> Src:
 
 
 def _l(g) -> Letter:
-    return part(g("d"), cols=(2, 3))
+    return union((part(g("d"), cols=(2, 3)), -2, 0))  # d's stem, moved to column 0
 
 
 NOTE_LETTERS = Alphabet([
@@ -63,23 +63,55 @@ NOTE_LETTERS = Alphabet([
     Cols("d", note_src("en", "Terminated", 758), 548, 551),
     Cols("v", note_src("fr-FR", "viré", 758), 522, 526),
     Cols("s", note_src("es-ES", "despedido", 758), 525, 528),
+    Cols("p", note_src("es-ES", "despedido", 758), 529, 532),
+    Cols("o", note_src("pt-BR", "Terminado", 756), 549, 552),
 ], build={
     "l": ("l: the stem of en's d", _l),
     "u": ("u: en's n turned upside down", lambda g: flipped(g("n"))),
     "h": ("h: d's stem (as l) with the arch of en's n", lambda g: union((_l(g), 0, 0), (part(g("n"), cols=(1, 3)), 0, 0))),
     "ä": ("ä: en's a with two dots of en's i over its bowl",
           lambda g: union((g("a"), 0, 0), (part(g("i"), rows=(-6, -5)), 0, 0), (part(g("i"), rows=(-6, -5)), 2, 0))),
+    "k": ("k: d's stem (as l) with two one-pixel strokes of the scrawl meeting it", lambda g: _k(g)),
+    "õ": ("õ: pt Terminado's o with a four-pixel zigzag of the scrawl over it", lambda g: _o_tilde(g)),
 }, derive=False, swap={FR_INK: INK})
+
+
+def _px(g, pts) -> Letter:
+    return Letter(Glyph({p: INK for p in pts}), g("d").src)
+
+
+def _k(g) -> Letter:
+    return union((_l(g), 0, 0), (_px(g, [(0, -2), (1, -2), (2, -3), (3, -4), (2, -1), (3, 0)]), 0, 0))
+
+
+def _o_tilde(g) -> Letter:
+    o = g("o")
+    top = o.glyph.top
+    return union((o, 0, 0), (_px(g, [(0, top - 2), (1, top - 3), (2, top - 2), (3, top - 3)]), 0, 0))
+
 
 NOTE_ROOM = ((514, 750, 552, 761),)
 TERMINATED = Recipe(
     "Minigames/jojacorps@509,743,82,25",
-    TextArea("e2-terminated", JOJA, (514, 750, 552, 761), 759, "vallandatud", NOTE_LETTERS, spacing=1,
+    TextArea("e2-terminated", JOJA, (514, 750, 552, 761), 759, "lõpetatud", NOTE_LETTERS, spacing=1,
              centre=533, context=(503, 741, 594, 770)),
-    [Option("vallandatud", note="the owner's VALLANDATUD in the sticker's lowercase (no variant draws its capitals)"),
-     Option("vallas"), Option("lahti"), Option("välja", note="no variant draws a j: red box")],
+    [Option("lõpetatud", note="ended, as a contract or an account: the cold, final ring of the English"),
+     Option("koondatud", note="the owner's suggestion: made redundant, the corporate euphemism"),
+     Option("lahkunud", note="left: the company, or this world (the scene's dark joke)"),
+     Option("otsas", note="used up, done for: ru-RU's burnt out"),
+     Option("vallandatud", note="the first proposal: fired")],
     room=NOTE_ROOM,
-    note="Scrawled lowercase: letters from en Terminated, fr viré (v), es despedido (s); l, u, h, ä built.")
+    review=Review(
+        revised="new options after researching the scene: lõpetatud, koondatud, lahkunud, otsas",
+        ask="Which word for the sticker on the empty desk? The scene: the game's opening, the player's Joja "
+            "cubicle; the desk next to it is empty, its worker gone, the sticker says what became of them. The "
+            "variants: fired (fr viré, es despedido, ja), ended/ceased (pt terminado, hu megszűnt), burnt out "
+            "(ru), removed (ko), left vacant (zh). The English is cold and system-like and hints at something "
+            "darker than a firing.",
+        recommend="lõpetatud: like the English it is what a system says when it ends a contract or an account, "
+                  "with the same chill; koondatud is a good second (Joja's euphemism)."),
+    note="Scrawled lowercase: letters from en Terminated, fr viré (v), es despedido (s, p), pt Terminado (o); "
+         "l, u, h, ä, k, õ built from them.")
 
 
 # --- the wall panel's lamp labels "work" (white, green lamp) / "rest" (dark grey, red lamp) -----------------------
@@ -128,10 +160,10 @@ def labels(right: str, centre: float) -> Option:
 
 LAMP_LABELS = Recipe(
     "Minigames/jojacorps@182,38,87,70",
-    TextArea("e2-lamp-labels", JOJA, (203, 83, 269, 93), 91, "töö / puhkus", LABEL_LETTERS, spacing=1, space=3,
-             lines=((91, 213), (90, 257)), context=(180, 78, 272, 96)),
-    [labels("puhkus", 257), labels("puhka", 257), labels("paus", 256)],
-    room=LABELS_ROOM,
+    TextArea("e2-lamp-labels", JOJA, (203, 83, 269, 93), 91, "töö / paus", LABEL_LETTERS, spacing=1, space=3,
+             lines=((91, 213), (90, 256)), context=(180, 78, 272, 96)),
+    [labels("paus", 256)],
+    room=LABELS_ROOM, review=Review(revised="owner chose paus"),
     note="The lamp labels of the wall panel (its slogan is the next row): work -> töö (white), rest -> puhkus "
          "(dark). The dark label has 24 px between the red lamp and the panel's edge.")
 
@@ -155,25 +187,47 @@ TMP_LETTERS = Alphabet([TMP_SRC], build={
     "U": ("U: the open row of P's bowl three times over T's top bar",
           lambda g: union((part(g("P"), rows=(-2, -1)), 0, -1), (part(g("P"), rows=(-2, -1)), 0, 0),
                           (part(g("P"), rows=(-2, -1)), 0, 1), (part(g("T"), rows=(-3, -2)), 0, 3))),
+    # J: U with the top of its left stem cut off (the owner's hint)
+    "J": ("J: the built U without the top two pixels of its left stem", lambda g: _j(g)),
 }, derive=False)
+
+
+def _j(g) -> Letter:
+    u = g("U")
+    top = u.glyph.top
+    return Letter(Glyph({p: c for p, c in u.glyph.px.items() if not (p[0] == 0 and p[1] < top + 2)}), u.src)
 TMP = Recipe(
     "Minigames/jojacorps@238,256,16,5",
     TextArea("e2-tmp", JOJA, (236, 255, 256, 261), 259, "AJUT", TMP_LETTERS, spacing=1, centre=245,
              context=(230, 250, 262, 264)),
-    [Option("AJUT", note="no variant draws a J: red box"), Option("keep TMP")],
+    [Option("AJUT", note="short for ajutine (temporary)"), Option("keep TMP")],
     room=((236, 255, 256, 261),),
+    review=Review(revised="J built by cutting the built U, as the owner said: AJUT now fits"),
     note="A 3x4 pixel font with only T, M and P in the art (ru-RU's label is a taller font); A and U are put "
          "together from rows of T and P.")
 
 NOTE_TAB_INK = (104, 104, 104, 255)
-NOTE_TAB_LETTERS = Alphabet([Src(JOJA, "en", (119, 266, 140, 270), "NOTE", 269, plain=True, inks=(NOTE_TAB_INK,))],
+def _tab_m(g) -> Letter:
+    m = g("M")  # TMP's 4-row M: its top three rows make a 3-row M
+    return Letter(Glyph({(x, y + 1): NOTE_TAB_INK for (x, y) in m.glyph.px if y < 0}), m.src)
+
+
+NOTE_TAB_LETTERS = Alphabet([Src(JOJA, "en", (119, 266, 140, 270), "NOTE", 269, plain=True, inks=(NOTE_TAB_INK,)),
+                             Cols("M", TMP_SRC, 243, 248)],
+                            build={"M": ("M: the top three rows of the TMP folder label's M, in the tab's grey",
+                                         _tab_m)},
                             derive=True)
 NOTE_TAB = Recipe(
     "Minigames/jojacorps@121,266,30,5",
     TextArea("e2-note-tab", JOJA, (119, 266, 140, 270), 269, "MÄRGE", NOTE_TAB_LETTERS, spacing=1, left=120,
              context=(112, 262, 156, 274)),
-    [Option("MÄRGE", note="M, Ä, R and G are drawn by no variant of this 3-row font: red boxes"),
+    [Option("MEMO", note="memo: a short note (M from the TMP label's M, its top three rows)"),
+     Option("MÄRGE", note="Ä, R and G are drawn by no variant of this 3-row font: red boxes"),
      Option("keep NOTE")],
+    review=Review(revised="MEMO: a word this tab can set (M from the TMP label)",
+                  ask="NOTE tab: MEMO (fits), or keep NOTE? The owner's hint (J from U, A built) gives AJUT for TMP; "
+                      "for NOTE no Estonian word for a note uses only N O T E A J U, and MÄRGE needs R and G.",
+                  recommend="MEMO"),
     room=((120, 266, 140, 270),),
     note="A 3-row pixel font: the art has N, O, T, E only (ru-RU's Блокнот adds Cyrillic letters, none of M Ä R G).")
 

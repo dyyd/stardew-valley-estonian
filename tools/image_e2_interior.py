@@ -3,7 +3,9 @@ springobjects."""
 
 from __future__ import annotations
 
-from image_e2 import Alphabet, Cols, Option, Recipe, without
+from dataclasses import replace
+
+from image_e2 import Alphabet, Cols, Option, Recipe, Review, without
 from make_textures import Glyph
 from image_text import Letter
 from image_text import Src, TextArea, mirror, part, union
@@ -259,10 +261,34 @@ SLOGAN = Alphabet(
 ARCADE_JA = Src(TOWN_INTERIOR, "ja-JP", (40, 689, 76, 701), "GAME", 700, plain=True, bg_at=(40, 692))
 
 
+ARC_TUBE, ARC_LIT = (203, 199, 136, 255), (227, 254, 213, 255)  # ja's tube and its bright LED dots
+ARC_HALO, ARC_HALO_LIT = (107, 84, 149, 255), (112, 95, 164, 255)  # the lilac halo, lighter beside a bright dot
+
+
+def _led(strokes, src) -> Letter:
+    """A neon letter from its tube pixels (cols 1.., rows -10..0) as ja paints GAME: tube colour with a bright dot
+    every third pixel, a one-pixel halo round it (lighter beside a bright dot)."""
+    px = {(x, y): ARC_LIT if (x + y) % 3 == 0 else ARC_TUBE for x, y in strokes}
+    for (x, y), c in list(px.items()):
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                q = (x + dx, y + dy)
+                if q not in px and -11 <= q[1] <= 0:
+                    px[q] = ARC_HALO
+    for (x, y), c in list(px.items()):
+        if c == ARC_LIT:
+            for q in ((x - 1, y), (x + 1, y), (x, y - 1), (x, y + 1)):
+                if px.get(q) == ARC_HALO:
+                    px[q] = ARC_HALO_LIT
+    return Letter(Glyph(px), src)
+
+
 def _arcade_n(g):
-    m = g("M")  # two stems (cols 0-2, 4-6), its inner strokes meeting in the middle
-    diag = part(m, cols=(2, 4), rows=(-9, -5))  # the left inner stroke, from the top of the left stem inwards
-    return union((part(m, cols=(0, 3)), 0, 0), (part(m, cols=(4, 7)), 0, 0), (diag, 0, 0), (diag, 1, 3))
+    # two tubes 4 px apart (as ja M's) and a diagonal stepping down from the top of the left one to the foot of the
+    # right one, a third of the height per column
+    stems = {(x, y) for x in (1, 5) for y in range(-10, 1)}
+    diag = {(2, y) for y in range(-9, -6)} | {(3, y) for y in range(-6, -3)} | {(4, y) for y in range(-3, 0)}
+    return _led(stems | diag, g("M").src)
 
 
 def _arcade_u(g):
@@ -272,9 +298,11 @@ def _arcade_u(g):
 
 
 def _arcade_d(g):
-    e, a = g("E"), g("A")
-    return union((part(e, cols=(0, 6), rows=(-10, -9)), 0, 0), (part(e, cols=(0, 6), rows=(0, 1)), 0, 0),
-                 (part(e, cols=(0, 3)), 0, 0), (part(a, cols=(4, 7), rows=(-8, 0)), 0, 0))
+    # ja's tube width (5 px as M), a straight stem, bars at top and foot and the right side rounded off by one
+    # diagonal pixel at each corner, as ja's G and en's D are
+    tube = ({(1, y) for y in range(-10, 1)} | {(x, y) for x in (2, 3) for y in (-10, 0)}
+            | {(4, -9), (4, -1)} | {(5, y) for y in range(-8, -1)})
+    return _led(tube, g("E").src)
 
 
 def _arcade_a_dots(g):
@@ -286,9 +314,10 @@ def _arcade_a_dots(g):
 
 ARCADE = Alphabet(
     [Cols(ch, ARCADE_JA, a, b) for ch, (a, b) in {"G": (43, 50), "A": (50, 57), "M": (57, 64), "E": (64, 71)}.items()],
-    build={"N": ("ja M's stems with its left inner stroke carried on down to the right stem", _arcade_n),
+    build={"N": ("tubes as ja M's (5 px apart), a diagonal from top left to foot right, painted as ja's tubes",
+                 _arcade_n),
            "U": ("ja A without its bar, upside down", _arcade_u),
-           "D": ("ja E's stem and bars with ja A's right stem", _arcade_d)})
+           "D": ("ja's tube shape: stem, bars and a right side rounded at the corners as ja G's", _arcade_d)})
 ARCADE_SHORT_Ä = Alphabet(ARCADE.words, build={**ARCADE.build, "Ä": (
     "ja A one LED cell shorter, two of its stem cells as dots", _arcade_a_dots)})
 
@@ -338,12 +367,36 @@ TICKET = Alphabet([TICKET_EN], build={"P": ("en T's bar three times and its stem
 
 # --- the clinic's FLU poster: no clean base, the phase E candidate (image_areas_e) clears its own letters ------
 FLU = next(c for c in image_areas_e.CANDIDATES if c.region == "Maps/townInterior@145,434,12,6")
+FLU_EN = Src(TOWN_INTERIOR, "en", (145, 435, 157, 440), "FLU", image_areas_e.FLU_BASE, plain=True, inks=(FLU_INK,))
+
+
+def _flu_n(g):
+    m = g("M")  # fr MAL's M (5 wide): its left half, the middle stroke carried down to the foot, 3 px as the hand
+    return union((part(m, cols=(0, 3)), 0, 0), (part(m, cols=(2, 3), rows=(-2, -1)), 0, 1))
+
+
+class _FluAlphabet(Alphabet):
+    """The poster's mixed hand (en FLU, es TOS, ru НОС, fr MAL), as image_areas_e.flu_letter cuts it."""
+
+    def _make(self, cut, ch, stack):
+        if ch in "HOM":
+            try:
+                return image_areas_e.flu_letter(cut, ch), {"H": "ru-RU НОС", "O": "es-ES TOS", "M": "fr-FR MAL"}[ch]
+            except Exception:  # noqa: BLE001
+                return None
+        return super()._make(cut, ch, stack)
+
+
+NOHU = _FluAlphabet([FLU_EN], build={"N": ("fr M's left half, its middle stroke carried down to the foot",
+                                           _flu_n)}, derive=False)
 
 
 RECIPES = RECIPES_BOARDS + [
-    Recipe(FLU.region, FLU.area, [Option(t, over) for t, over in FLU.texts if t == "KÖHA"], room=(FLU.area.box,),
-           note=FLU.note + " Letters: " + FLU.area.note + ". GRIPP and HAIGE are left out: no variant draws "
-                "G, R, I or P in this hand.", decided="KÖHA", clean=False),
+    Recipe(FLU.region, replace(FLU.area, word="NOHU", letters=NOHU),
+           [Option("NOHU"), Option("NOHU", {"spacing": 1})], room=(FLU.area.box,),
+           note="The poster's hand mixes letter heights as en FLU does: U is en's, O es's, H ru's; N is built "
+                "from fr's M.", decided="NOHU", clean=False,
+           review=Review(revised="owner changed KÖHA to NOHU")),
     Recipe("Maps/springobjects@294,121,5,5",
            TextArea("e2-pot", SPRING, (294, 121, 299, 125), 124, "P", POT, centre=296.5,
                     context=(288, 112, 304, 128)),
@@ -401,5 +454,7 @@ RECIPES = RECIPES_BOARDS + [
             Option("keep ARCADE")],
            room=tuple((x0, 689, x0 + 41, 701) for x0 in (36, 84, 132)),
            note="three identical neon signs. Letters are ja-JP's GAME (the sign unlit, as the clean base); "
-                "they fill the 12 rows inside the frame, so Ä's dots have no room"),
+                "they fill the 12 rows inside the frame, so Ä's dots have no room",
+           review=Review(revised="N and D redrawn as ja's neon tubes: N with a stepped diagonal, D with rounded "
+                                 "corners (the owner found both wrong)")),
 ]
