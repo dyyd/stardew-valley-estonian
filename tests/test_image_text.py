@@ -313,3 +313,48 @@ def test_leader_row_is_the_only_frame_a_box_may_clear(form):
     cut = it.Cutter(it.Content(form))
     with pytest.raises(mt.TextureError, match="frame pixels"):
         it.render(cut, form_area("D", leader=None))
+
+
+# --- phase C: engraved plates, flat signs, seasonal colours -------------------------------------------------------
+
+
+def test_segment_by_ink_gives_the_bevel_to_the_letter_on_its_right():
+    I, H = INK, SHADE
+    # two 1-px stems at x 1 and x 3, a bevel pixel at x 0 and one at x 2 (as near to both stems: a tie)
+    px = {(1, 0): I, (1, 1): I, (3, 0): I, (3, 1): I, (0, 1): H, (2, 0): H}
+    gs = it.segment_by_ink(px)
+    assert len(gs) == 2
+    assert sorted(gs[0].px) == [(0, 1), (1, 0), (1, 1)]
+    assert sorted(gs[1].px) == [(0, 0), (1, 0), (1, 1)]  # x 2, 3 moved to 0, 1
+
+
+def test_plain_source_keeps_strokes_every_variant_shares(content):
+    cut = it.Cutter(it.Content(content))
+    # en and de draw the same "A" pixels at x 20..22 vs 14..16: with plain=True nothing is compared
+    s = it.Src("Sprites/Sign", "en", (18, 4, 30, 11), "AB", BASE, plain=True)
+    assert [g.w for g in cut.glyphs(s)] == [3, 3]
+
+
+def test_plate_clear_ignores_shared_pixels_and_remap_swaps_colours(content):
+    cut = it.Cutter(it.Content(content))
+    out = it.render(cut, area(word="A", clear="plate", remap=((INK, RED),), bg_at=(8, 6)))
+    b = pixels(out)
+    x0, y0, x1, y1 = BOX
+    inside = {b[(x, y)] for y in range(y0, y1) for x in range(x0, x1)}
+    assert inside == {BG, RED, SHADE}
+
+
+def test_opaque_drawn_area_paints_over_the_sheet(content):
+    c = it.Content(content)
+    d = it.DrawnArea("t", "Sprites/Sign", (20, 5, 23, 7), (20, 5), ("ab.", "ba."), {"a": (3, 1), "b": (0, 0)},
+                     opaque=True)
+    out = d.paint(c.image("Sprites/Sign"))
+    assert out.getpixel((22, 5)) == c.image("Sprites/Sign").getpixel((22, 5))  # "." keeps the sheet
+    assert out.getpixel((20, 5)) == FRAME and out.getpixel((21, 5)) == BG
+
+
+def test_challenge_rows_are_ten_letters_one_pixel_apart():
+    import image_areas_c as c
+    rows = c.challenge_rows()
+    assert len(rows) == 11 and {len(r) for r in rows} == {39}
+    assert rows[0][4:7] == "b.b" and rows[1] == "." * 39  # Ä's dots, an empty row

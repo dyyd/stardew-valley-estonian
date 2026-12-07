@@ -77,3 +77,26 @@
   line from every variant with a transcription, plus same-font lines of the asset; accents borrowed; missing
   letters as red boxes; no render when over 40 % is missing) into `~/sdvet/images/previews/<phase>/index.html`,
   next to before/after of the shipped areas. Never shipped.
+
+## Phase C: map signs (2026-12-07)
+- `tools/image_areas_c.py`. Seasonal tilesheets get one area per season, and each season's letters come from that
+  season's variants.
+- TICKETS -> PILETID: en's T, I, E, and fr's L. No variant has a P or a D, so P is fr's B bowl on a bare stem,
+  and D is fr's B with its straight rows repeated over the waist. The sign is mostly letter fill, so the background
+  is set by a pixel (`bg_at`). Winter's fr variant draws the outline lighter than en, so `remap` swaps the colour.
+- MOVIES -> KINO: ru's К (the same serif face, one row higher), hu's I and O, it's N, centred like ru's КИНО.
+  `clear="plate"` sets the whole box to the plate colour, because variants share stroke pixels at the same places.
+- SEWER -> RENTSEL (no text in winter): engraved letters touch through their bevel. `Src.by_ink` cuts at the
+  ink's empty columns, and `Src.plain` reads the plate directly. R, E, S come from en, N from it (plus W's bevel
+  column), T from pt, L from tr. The word is 29 px, the whole inside of the plate, like hu's CSATORNA.
+- RR -> RT: only the right R changes. The T is drawn in the R's own colours (opaque `DrawnArea`); no variant
+  has one.
+- CHALLENGE -> VÄLJAKUTSE: en draws only C H A L E N G. The other letters are drawn as 3 px strokes in en's
+  two colours, with A, L and E copied as en draws them. The word is 39 px, one column wider than CHALLENGE on
+  each side.
+- These are owner-decided but do not fit, so they go back to the owner with samples (`NOT_FITTING`):
+  - Trout Derby FORELLI- / VÕISTLUS needs about 60 px of bold letters on a 45 px board.
+  - FLU -> KÖHA needs 15 px where the poster has 12.
+- Automatic candidates do poorly on map signs. Many signs need letters that no variant draws, and some sheets
+  have no Latin variants. Rows the renderer cannot draw show every official variant instead, so the owner sees
+  the font and the room.
