@@ -6,7 +6,7 @@ letters come from the English poster and its Russian title (Cyrillic letters sha
 
 from __future__ import annotations
 
-from image_e2 import Alphabet, Option, Recipe, accent, without  # noqa: F401
+from image_e2 import Alphabet, Option, Recipe, Review, accent, without  # noqa: F401
 from image_text import Letter, Src, TextArea, part, union  # noqa: F401
 from make_textures import Glyph
 
@@ -386,7 +386,7 @@ def wonders() -> Recipe:
                     lines=((781, 42), (795, 78)), context=(12, 766, 110, 802))
     return Recipe("LooseSprites/Movies@19,773,85,25", area, [
         Option("Looduse / imed", note="each word centred in the free part of its line"),
-    ], room=((18, 771, 74, 785), (50, 785, 106, 799)),
+    ], room=((18, 771, 74, 785), (50, 785, 106, 799)), review=Review(revised="owner approved Looduse / imed"),
         note="Looduseimed is split into its two words (Looduse imed, the same meaning); the swirls stay")
 
 
@@ -447,6 +447,15 @@ def _ex_k(g):
     return union((part(g("l"), rows=(-6, -3)), 0, 0), (part(zh, cols=(2, 5), rows=(-3, 1)), -2, 0))
 
 
+def _ex_j(g):
+    # j: en i (dot and stem) with en g's descender under it: the stem one row on, then a hook pixel to the left (as en g's
+    # descender, Exploring)
+    i = g("i")
+    ink = i.glyph.px[max(i.glyph.px, key=lambda p: p[1])]
+    tail = Letter(Glyph({(1, 1): ink, (0, 2): ink}), i.src)  # one column of hook: it tucks under the r
+    return union((tail, 0, 0), (i, 1, 0))
+
+
 EXPLORE = MovieAlphabet([], derive=False, swap={RU_BLACK: EXPLORE_DARK}, given={
     "E": ("en Exploring", _ex(EXPLORE_L1, 36, 41)),
     "l": ("en Exploring", _ex(EXPLORE_L1, 50, 51)),
@@ -466,6 +475,7 @@ EXPLORE = MovieAlphabet([], derive=False, swap={RU_BLACK: EXPLORE_DARK}, given={
     "e": ("e: en o with three pixels of E's middle bar", _ex_e),
     "m": ("m: en n with its right stem repeated", _ex_m),
     "k": ("k: en l's stem on ru ж's right half", _ex_k),
+    "j": ("j: en i with en g's descender hook", _ex_j),
 })
 
 
@@ -475,14 +485,17 @@ def exploring() -> Recipe:
                     spacing=1, space=4, lines=lines, clear="inks", inks=EXPLORE_INK, plain=True, bg_at=(40, 814),
                     centre=61.5, context=(26, 798, 98, 828))
     return Recipe("LooseSprites/Movies@34,805,55,18", area, [
+        Option("Avastame / kirjut maailma", note="owner's suggestion; j's descender takes the plate's last two rows"),
+        Option("Avastame / maailma"),
         Option("Avastame meie / elurikast maailma"),
         Option("Avastame meie / elurikast maailma", {"spacing": 0, "space": 3},
                note="letters close together, as tight as the plate allows"),
         Option("Avastame / elurikast maailma"),
         Option("Avastame / elurikast maailma", {"spacing": 0, "space": 3}, note="letters close together"),
-        Option("Avastame / maailma"),
         Option("Elurikas / maailm"),
-    ], clean=False, decided="Avastame meie elurikast maailma",
+    ], clean=False, decided="Avastame kirjut maailma", room=((33, 804, 90, 824),),
+        review=Review(revised="first option now the owner's Avastame / kirjut maailma (j built from en i and g's "
+                              "descender)"),
         note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
 
 
@@ -663,11 +676,11 @@ def rain() -> Recipe:
     area = TextArea("e2-rain", MOVIES, (16, 893, 106, 958), 898, "SEE ULUB / VIHMA KÄES", RAIN, spacing=-1,
                     space=5, lines=lines, kern=RAIN_KERN, context=(10, 888, 112, 960))
     return Recipe("LooseSprites/Movies@16,896,90,50", area, [
-        Option("SEE ULUB / VIHMA KÄES"),
         Option("SEE ULUB / VIHMAS"),
         Option("ULUB / VIHMAS"),
-        Option("VIHMA / ULG"),
-    ], room=((16, 893, 106, 958),), decided="SEE ULUB VIHMA KÄES",
+        Option("SEE ULUB / VIHMA KÄES", note="the earlier text: line 2 is too wide"),
+    ], room=((16, 893, 106, 958),), decided="SEE ULUB VIHMAS",
+        review=Review(revised="owner decided SEE ULUB / VIHMAS (was SEE ULUB / VIHMA KÄES, which does not fit)"),
         note="letters keep their own heights and hang from a level top line, as in the poster")
 
 

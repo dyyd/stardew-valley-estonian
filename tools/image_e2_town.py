@@ -11,7 +11,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 
-from image_e2 import Alphabet, Cols, Option, Recipe, accent, without  # noqa: F401
+from image_e2 import Alphabet, Cols, Option, Recipe, Review, accent, without  # noqa: F401
 from image_text import Letter, Src, TextArea, part, union  # noqa: F401
 from make_textures import Glyph
 
@@ -145,11 +145,18 @@ def dog_recipe(season: str) -> Recipe:
                     context=(236, 39, 260, 56))
     room = ((241, 45, 255, 51),)
     return Recipe(DOG_REGIONS[season], area, [
-        Option("KOER", note="14 px: the whole width of the paper"),
+        Option("KOER", note="the pack's text. 14 px: the whole width of the paper"),
         Option("KOER", base="without the dots and drips", note="the same, on the base without the dots and drips"),
-        Option("PENI", note="a dog (colloquial): fits"),
+        Option("PENI", note="the easter egg (not shipped): fits"),
         Option("PENI", base="without the dots and drips"),
-    ], room=room, note="the red dots above and the paint running down stay on the main base")
+    ], room=room, note="the red dots above and the paint running down stay on the main base",
+        review=Review(
+            revised="both built: KOER is the pack's text, PENI an optional easter egg (not enabled)",
+            ask="PENI easter egg: enable it, and under which condition?",
+            recommend="a separate EditImage of the PENI note on the same area, gated on Language et and a rainy "
+                      "day ('Weather': 'Rain': a wet dog is a 'peni'), off until the owner says so; a config "
+                      "switch (default off) or a 1-in-20 random day are the alternatives "
+                      "(notes/easter-egg-peni.md)"))
 
 
 # --- Stardrop Saloon (Maps/<season>_town): two lit signs -----------------------------------------------------------
@@ -207,16 +214,69 @@ def saloon_recipes(season: str) -> list[Recipe]:
     low = TextArea(f"e2-saloon-low-{season}", asset, (289, 293, 312, 310), 299, "SÖÖK / JOOK",
                    Seasonal(lower, build={"J": ("J: it's U without the top of its left stem", j)}),
                    spacing=1, lines=((299, 300.5), (309, 300.5)), context=(281, 252, 322, 314))
+    def small_words(content):
+        return [Cols(ch, s(content, "pt-BR", (286, 265, 312, 274), "FRUTA", 273), a, b)
+                for ch, (a, b) in {"R": (295, 298), "U": (299, 302), "T": (303, 306), "A": (307, 310)}.items()] \
+            + upper(content)
+
+    def short(ch):  # en's/hu's 10-row letter without one row of each straight stretch, as pt draws FRUTA
+        return lambda g: _drop_rows(g(ch), (-7, -1))
+
+    def small_p(g):
+        R = g("R")  # pt's 8-row R: its bowl (top four rows) on a plain stem
+        return union((part(R, rows=(-7, -3)), 0, 0), (part(R, cols=(0, 1), rows=(-3, 1)), 0, 0))
+
+    def small_k(g):
+        R = g("R")  # pt's R with its top-right corner on the leg's side: stem, arm and leg, 3 px as R
+        c = R.glyph.px[(1, -7)]
+        return union((without(R, [(1, -7)]), 0, 0), (Letter(Glyph({(0, -7): c}), R.src), 2, 0))
+
+    def small_h(g):
+        U = g("U")  # pt's U: its stems open at the foot, its bottom bar as the cross bar
+        return union((part(U, rows=(-7, 0)), 0, 0), (part(U, cols=(0, 1), rows=(-1, 0)), 0, 1),
+                     (part(U, cols=(2, 3), rows=(-1, 0)), 0, 1), (part(U, rows=(0, 1)), 0, -4))
+
+    def small_i(g):
+        stem = part(g("T"), cols=(1, 2))
+        return Letter(Glyph(stem.glyph.px), stem.src)  # Glyph() starts it at column 0
+
+    small = Seasonal(small_words, build={
+        **{ch: (f"en/hu {ch} two rows shorter (one off each straight stretch), as pt draws its 8-row FRUTA",
+                short(ch)) for ch in "SDOEL"},
+        "P": ("pt R's bowl on its plain stem", small_p),
+        "H": ("pt U's stems, its bottom bar as the cross bar", small_h),
+        "K": ("pt R with its top-right corner moved to the leg side", small_k),
+        "I": ("pt T's stem", small_i)})
+    up_small = TextArea(f"e2-saloon-up8-{season}", asset, (286, 257, 318, 286), 273, "TÄHEPIISA / KÕRTS", small,
+                        spacing=1, lines=((273, 302), (285, 300)), context=(281, 252, 322, 314))
     region = SALOON_REGIONS[season]
     return [
-        Recipe(region, up, [
-            Option("TÄHE- / PIISA / KÕRTS", over={"lines": ((262, 302.5), (273, 302.5), (285, 302.5))},
-                   note="three 10-row lines need 32 rows; the sign has 29 under the flourishes"),
-            Option("TÄHE- / PIISA", note="the name on the two big lines; the small slot between the flourishes "
-                                         "stays empty"),
-        ], room=UPPER_ROOM, note="upper sign (the lower sign is the next card)"),
+        Recipe(region, up_small, [
+            Option("TÄHEPIISA / KÕRTS",
+                   note="8-row capitals (pt-BR's FRUTA line), as the variants set a long name; the English's "
+                        "two big lines are 10 rows"),
+            Option("TÄHE- / PIISA / KÕRTS", over={"lines": ((265, 302), (275, 302), (285, 300))},
+                   note="three 8-row lines: 3 x 8 rows and the accents need more than the sign's 29 rows"),
+            Option("TÄHE- / PIISA", over={"lines": ((272, 303), (283, 302))}, note="the 8-row letters, two lines"),
+            Option("TÄHE- / PIISA", over={"letters": up.letters, "lines": up.lines, "kern": up.kern},
+                   note="the earlier render: 10-row letters as the English's big lines"),
+        ], room=UPPER_ROOM, note="upper sign (the lower sign is the next card)",
+            review=Review(revised="smaller letters: 8-row capitals (the size the variants use for a long name) "
+                                  "instead of the English's 10-row ones; the whole name now fits as "
+                                  "TÄHEPIISA / KÕRTS")),
         Recipe(region, low, [Option("SÖÖK / JOOK")], room=LOWER_ROOM, note="lower sign"),
     ]
+
+
+def _drop_rows(letter: Letter, rows) -> Letter:
+    """The letter without the given rows (rows above each one move down a row): a shorter letter of the same
+    stroke, made from a straight stretch, never scaled."""
+    px = {}
+    for (x, y), c in letter.glyph.px.items():
+        if y in rows:
+            continue
+        px[(x, y + sum(1 for r in rows if y < r))] = c
+    return Letter(Glyph(px), letter.src)
 
 
 # --- Pierre's shop sign (Maps/<season>_town) ------------------------------------------------------------------------
@@ -248,12 +308,12 @@ def pierre_recipe(season: str) -> Recipe:
     area = TextArea(f"e2-pierre-{season}", asset, (126, 277, 156, 287), 286, "Pierre", abc, spacing=1,
                     kern={("P", "i"): -1, ("e", "r"): -1}, centre=141, context=(121, 271, 161, 292))
     return Recipe(PIERRE_REGIONS[season], area, [
-        Option("Pierre"),
         Option("Pierre'i", over={"left": 126},
-               note="Pierre's (shop), as the English: same length, set where the English starts (centred, the P's "
-                    "bowl would cover a confetti dot)"),
-        Option("Pierre'i pood", note="no variant draws p, o or d in this script"),
-    ], room=((126, 276, 133, 287), (133, 276, 134, 278), (133, 279, 134, 287), (134, 276, 156, 287)),
+               note="owner's choice. Pierre's (shop), as the English: same length, set where the English starts "
+                    "(centred, the P's bowl would cover a confetti dot)"),
+        Option("Pierre", note="the earlier first option"),
+    ], review=Review(revised="Pierre'i (owner's choice) is now the text; Pierre'i pood dropped (no p, o or d in "
+                             "this script)"), room=((126, 276, 133, 287), (133, 276, 134, 278), (133, 279, 134, 287), (134, 276, 156, 287)),
         note="the confetti dots above the letters stay (also the one right of the P's bowl)")
 
 

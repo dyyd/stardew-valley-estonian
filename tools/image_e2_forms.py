@@ -3,7 +3,7 @@ Pierre's seed poster on the calendar (Billboard)."""
 
 from __future__ import annotations
 
-from image_e2 import Alphabet, Option, Recipe, recoloured
+from image_e2 import Alphabet, Option, Recipe, Review, recoloured
 from image_text import Cutter, Letter, Src, TextArea, part, union
 from make_textures import Glyph
 
@@ -175,7 +175,9 @@ POSTER = Recipe(
      poster_option("PARIMAD / SEEMNED! / PIERRE'IS", (150, 165, 188))],
     room=((291, 136, 327, 189),),
     note="Owner's casing is sentence case; the poster letters in capitals, so the lines are in capitals. "
-         + POSTER_SOURCES)
+         + POSTER_SOURCES,
+    review=Review(deferred="needs style-matched lettering: cut and built capitals lose the poster's hand-lettered "
+                           "whimsy (owner, after review)"))
 
 
 RECIPES = FORM_RECIPES + [POSTER]

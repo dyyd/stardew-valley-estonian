@@ -4,7 +4,7 @@ mobile fishing board and the controller maps."""
 from __future__ import annotations
 
 from image_clean_cursors import HAT_INKS
-from image_e2 import Alphabet, Auto, Cols, Option, Recipe, accent, recoloured
+from image_e2 import Alphabet, Auto, Cols, Option, Recipe, Review, accent, recoloured, without
 from image_text import Letter, Src, TextArea, part, union
 from make_textures import Glyph
 
@@ -86,12 +86,19 @@ def cm_recipe(region: str, room, labels: list, shorter: dict, hole=None) -> Reci
         t2, l2 = option([shorter.get(i, lab) for i, lab in enumerate(labels)])
         opts.append(Option(t2, {"lines": l2}, note="shorter wording for the labels that don't fit: "
                                                    + ", ".join(r for i in shorter for r, _, _ in shorter[i])))
+    ask = recommend = ""
+    if shorter:
+        ask = "the shorter labels " + ", ".join(r for i in shorter for r, _, _ in shorter[i]) + " (the full ones don't fit)"
+        recommend = "take them: Loobu/Menüü, Kasuta and Kursor say the same as the long labels"
     return Recipe(region, area, opts, room=without_box(room, hole) if hole else (room,),
-                  note="labels set in SmallFont, each placed by hand at its English label")
+                  note="labels set in SmallFont, each placed by hand at its English label",
+                  review=Review(revised="owner approved Meisterda (now in the first option)", ask=ask,
+                                recommend=recommend))
 
 
 SWAP, SHIFT, JOURNAL, MENU = "Vaheta tööriista", "Keri tööriistariba", "Päevik", "Menüü"
-CRAFT, CANCEL, MOVE, USE, CHECK = "Meisterdamine", "Tühista/Menüü", "Liigu", "Kasuta tööriista", "Vaata"
+# owner approved "Meisterda" (Meisterdamine is too wide)
+CRAFT, CANCEL, MOVE, USE, CHECK = "Meisterda", "Tühista/Menüü", "Liigu", "Kasuta tööriista", "Vaata"
 EMOTE, CURSOR, SCROLL = "Emotsioonid", "Liiguta kursorit", "Keri menüüd"
 
 CONTROLLER = [
@@ -104,7 +111,7 @@ CONTROLLER = [
         C(["Liiguta", "kursorit", "menüüs"], [126, 140, 154], 63), L(["Kasuta", "tööriista"], [154, 168], 424),
         L([CHECK], [191], 425), C([EMOTE], [219], 298), C([MOVE], [238], 208), C([CURSOR], [239], 300),
         C(["Keri", "menüüd"], [260, 274], 300),
-    ], {6: L(["Meisterda"], [90], 422)}),
+    ], {}),
     # PlayStation controller
     cm_recipe("LooseSprites/ControllerMaps@21,298,479,269", (26, 302, 490, 567), [
         C(["Vaheta", "tööriista"], [317, 331], 68.5), L(["Vaheta", "tööriista"], [317, 331], 411),
@@ -114,7 +121,7 @@ CONTROLLER = [
         L(["Kasuta", "tööriista"], [454, 468], 427), L([CHECK], [491], 428), C([EMOTE], [507], 301),
         C([CURSOR], [526], 298), C([MOVE], [527], 197), C(["Keri", "menüüd"], [547, 561], 304),
         C(["Liiguta kursorit", "menüüs"], [548, 562], 200),
-    ], {6: L(["Meisterda"], [392], 423)}, hole=(349, 514, 380, 530)),  # the right grip beside the middle labels
+    ], {}, hole=(349, 514, 380, 530)),  # the right grip beside the middle labels
     # Switch: left Joy-Con
     cm_recipe("LooseSprites/ControllerMaps@13,583,233,249", (20, 586, 246, 832), [
         C([SWAP], [597], 139.5), C([JOURNAL], [611], 207.5), C(["Keri", "tööriistariba"], [607, 621], 68),
@@ -125,7 +132,7 @@ CONTROLLER = [
         C([MENU], [611], 278.5), C([SWAP], [597], 344.5), L(["Keri", "tööriistariba"], [621, 635], 391),
         L([CRAFT], [658], 407), L([CHECK], [678], 393), L([CANCEL], [703], 404), L([USE], [719], 405),
         L([CURSOR], [744], 401), L([SCROLL], [765], 406), L([EMOTE], [785], 404),
-    ], {3: L(["Meisterda"], [658], 407), 5: L(["Loobu/Menüü"], [703], 404), 6: L(["Kasuta"], [719], 405),
+    ], {5: L(["Loobu/Menüü"], [703], 404), 6: L(["Kasuta"], [719], 405),
         7: L(["Kursor"], [744], 401)}),
     # Xbox controller, second style
     cm_recipe("LooseSprites/ControllerMaps@21,874,481,269", (26, 878, 501, 1143), [
@@ -136,7 +143,7 @@ CONTROLLER = [
         L(["Kasuta", "tööriista"], [1030, 1044], 427), L(["Tühista/", "Menüü"], [1066, 1080], 420),
         C([EMOTE], [1083], 299), C([CURSOR], [1102], 298), C([MOVE], [1103], 197),
         C(["Keri", "menüüd"], [1123, 1137], 304), C(["Liiguta kursorit", "menüüs"], [1124, 1138], 200),
-    ], {6: L(["Meisterda"], [968], 423)}, hole=(349, 1090, 380, 1106)),
+    ], {}, hole=(349, 1090, 380, 1106)),
 ]
 
 
@@ -232,7 +239,8 @@ class FishAlphabet(Alphabet):
         return super()._make(cut, ch, stack)
 
 
-def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts: list[str]) -> Recipe:
+def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts: list[str],
+                review: Review | None = None) -> Recipe:
     alpha = FishAlphabet(asset, dx, dy, first_en)
     bases = (1342, 1350, 1362, 1370, 1381, 1389)
     lines = tuple((b + dy, 668 + dx) for b in bases)
@@ -245,7 +253,8 @@ def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts:
         white = sum(1 for line in t.split(" / ")[:4] for ch in line if ch != " ")
         return Option(t, {"letters": Staged(alpha, t, white)})
     return Recipe(region, area, [opt(t) for t in texts],
-                  note="two rows per instruction as in English; the rules under them drawn back from the English art")
+                  note="two rows per instruction as in English; the rules under them drawn back from the English art",
+                  review=review)
 
 
 FISHING = [
@@ -253,28 +262,138 @@ FISHING = [
                 ["Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"]),
     fish_recipe("LooseSprites/MobileAtlas_manually_made@181,2,45,65", "LooseSprites/MobileAtlas_manually_made",
                 -465, -1330, "Press to",
-                ["Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga",
-                 "Puuduta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"]),
+                ["Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"],
+                Review(revised="owner: vajuta (Puuduta dropped)")),
 ]
 
 
 # --- fishing HIT! -----------------------------------------------------------------------------------------------
-# Big outlined capitals (dark brown outline, orange and yellow fill, pale highlight) on the transparent sheet. The
-# variants use four different faces: en, ja and it a tall italic, fr and tr a tall upright one, de an upright serif
-# and pt/ru a compact italic (for longer words). No face has N, K or B (nor, in tr's face, "!"), and the slanted
-# faces' letters share columns, so NÄKKAB! can't be cut. It is shown in tr's upright face (OLTADA: O, A, D cut where
-# they stand alone; Ä is A with dots drawn in its stroke) with red boxes for the rest: the owner has to choose a word
-# from what the faces give, or allow drawn N, K, B and "!".
+# Big outlined capitals (dark brown outline, orange fill, pale yellow highlight) on the transparent sheet. The
+# variants use four faces: en, ja, it and hu a tall italic, tr an upright one as tall as en's (30 rows), fr a smaller
+# upright one, de a serif, pt/ru/es a compact italic. No face has N, K, B, V, S, H or (tr's) "!", and the italic
+# faces' letters share columns, so the words are set in tr's upright face (OLTADA): O, L, T, A, D are cut from it;
+# every other letter is drawn (owner, 2026-12-07: missing letters may be generated) in that face's stroke: a 2 px
+# core (orange, the pale highlight on its right column and on the top row of bars) inside a 1 px brown outline, on
+# the face's 30 rows. Õ and Ä are O and A five straight rows shorter, with the tilde or dots in the same stroke.
 HIT = "LooseSprites/Cursors"
 HIT_SRC = Src(HIT, "tr-TR", (610, 1912, 690, 1944), "OLTADA", 1943, plain=True)
-HIT_LETTERS = Alphabet([Cols("O", HIT_SRC, 612, 627), Cols("D", HIT_SRC, 659, 673), Cols("A", HIT_SRC, 674, 686)])
+HIT_A, HIT_B, HIT_C, HIT_D = (136, 65, 0, 255), (220, 123, 5, 255), (255, 198, 0, 255), (255, 255, 140, 255)
+TOP, BOT = -29, -2  # core rows (the outline adds -30 and -1)
 
+
+def _stem(x, y0=TOP, y1=BOT):
+    return {(x + i, y) for i in (0, 1) for y in range(y0, y1 + 1)}
+
+
+def _bar(x0, x1, y):
+    return {(x, y + j) for j in (0, 1) for x in range(x0, x1 + 1)}
+
+
+def _diag(x0, y0, x1, y1):
+    """A 2 px wide stroke from (x0, y0) to (x1, y1), one row at a time, no gaps between rows."""
+    out, prev = set(), None
+    for y in range(min(y0, y1), max(y0, y1) + 1):
+        t = (y - y0) / (y1 - y0)
+        x = round(x0 + (x1 - x0) * t)
+        out |= {(x, y), (x + 1, y)}
+        if prev is not None and abs(x - prev) > 1:  # keep the stroke joined
+            step = 1 if x > prev else -1
+            out |= {(xx, y) for xx in range(prev, x, step)}
+        prev = x
+    return out
+
+
+def _painted(core: set) -> Letter:
+    """The face's stroke round a core: brown outline (8 neighbours), pale highlight on the core's right edge and on
+    the top row of its bars, orange elsewhere."""
+    px = {}
+    for x, y in core:
+        right_edge = (x + 1, y) not in core and (x - 1, y) in core
+        bar_top = (x, y - 1) not in core and (x, y + 1) in core and (x - 1, y) in core and (x + 1, y) in core
+        px[(x, y)] = HIT_D if right_edge or bar_top else HIT_C
+    for x, y in core:
+        for dx in (-1, 0, 1):
+            for dy in (-1, 0, 1):
+                q = (x + dx, y + dy)
+                if q not in core:
+                    px[q] = HIT_A
+    return Letter(Glyph(px), None)
+
+
+def _shorter(letter: Letter, rows=(-20, -16), by=5) -> Letter:
+    """The letter without the straight rows ``rows`` (its top moved down to close the gap): room for an accent."""
+    px = {}
+    for (x, y), c in letter.glyph.px.items():
+        if rows[0] <= y < rows[0] + by:
+            continue
+        px[(x, y + by if y < rows[0] else y)] = c
+    return Letter(Glyph(px), letter.src)
+
+
+def _with(letter: Letter, mark: set) -> Letter:
+    return union((letter, 0, 0), (_painted(mark), 0, 0))
+
+
+HIT_DRAWN = {  # cores, x from 1 (the outline is column 0)
+    "I": _stem(1),
+    "H": _stem(1) | _stem(9) | _bar(1, 10, -15),
+    "N": _stem(1) | _stem(9) | _diag(2, TOP, 8, BOT),
+    "K": _stem(1) | _diag(3, -15, 9, TOP) | _diag(3, -15, 9, BOT),
+    "V": _diag(1, TOP, 5, BOT) | _diag(9, TOP, 5, BOT),
+    "B": (_stem(1) | _bar(1, 7, TOP) | _bar(1, 7, -16) | _bar(1, 7, BOT - 1) | _stem(8, -27, -18)
+          | _stem(9, -14, -4)),
+    "S": (_bar(3, 9, TOP) | _stem(9, -27, -25) | _stem(1, -27, -18) | {(2, -28), (2, -17)} | _bar(3, 8, -16)
+          | _stem(9, -14, -5) | {(8, -14), (8, -4)} | _bar(2, 8, BOT - 1) | _stem(1, -6, -4)),
+    "R": (_stem(1) | _bar(1, 7, TOP) | _bar(1, 7, -16) | _stem(8, -27, -18) | _diag(4, -14, 9, BOT)),
+    "!": _stem(1, TOP, -9) | _bar(1, 2, -4) | {(1, -2), (2, -2)},
+}
+
+
+def _hit_cut(g, ch, drop):
+    return without(g(ch), drop)
+
+
+HIT_LETTERS = Alphabet(
+    [Cols("O", HIT_SRC, 612, 626), Cols("l", HIT_SRC, 627, 637), Cols("t", HIT_SRC, 634, 646),
+     Cols("D", HIT_SRC, 659, 673), Cols("A", HIT_SRC, 674, 686)],
+    build={
+        # L's foot reaches under T's bar: cut each by its own rows
+        "L": ("tr L (without T's bar end)", lambda g: Letter(Glyph({p: c for p, c in g("l").glyph.px.items()
+                                                                   if p[0] < 7 or p[1] > -27}), g("l").src)),
+        "T": ("tr T (without L's foot)", lambda g: Letter(Glyph({(x, y): c for (x, y), c in g("t").glyph.px.items()
+                                                                  if not (x < 3 and y > -27) and not (x > 8 and y > -27)}), g("t").src)),
+        **{ch: (f"drawn in tr's stroke ({ch})", (lambda core: lambda g: _painted(core))(core))
+           for ch, core in HIT_DRAWN.items()},
+        "U": ("tr O's lower half, its sides carried up", lambda g: union(
+            (_painted(_stem(1, TOP, TOP) | _stem(11, TOP, TOP)), 0, 0),  # the stems' top ends, under the stems
+            (part(g("O"), rows=(-23, 0)), 0, 0),
+            *[(part(g("O"), rows=(-22, -21)), 0, dy) for dy in range(-7, 0)])),
+        "Õ": ("tr O five rows shorter, a tilde drawn in its stroke", lambda g: _with(
+            _shorter(g("O")), {(3, -28), (4, -29), (5, -29), (6, -28), (7, -28), (8, -29), (9, -29), (10, -28),
+                               (3, -27), (6, -27), (7, -27), (10, -27)})),
+        "Ä": ("tr A five rows shorter, two dots drawn in its stroke", lambda g: _with(
+            _shorter(g("A"), rows=(-12, -8)), {(2, -29), (3, -29), (2, -28), (3, -28),
+                                               (8, -29), (9, -29), (8, -28), (9, -28)})),
+    }, derive=False)
+
+HIT_WORDS = {  # word -> its drawn letters (the rest are cut from tr-TR)
+    "VÕTAB!": "V, B, ! and Õ's tilde drawn", "NOKIB": "N, K, I, B drawn", "HAARAB": "H, R, B drawn",
+    "NÄKSIB": "N, K, S, I, B and Ä's dots drawn", "OTSAS": "S drawn", "KONKSUL": "K, N, S drawn, U from O",
+}
 HIT_RECIPE = Recipe("LooseSprites/Cursors@610,1912,76,32",
-                    TextArea("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "NÄKKAB!", HIT_LETTERS, spacing=1,
-                             centre=648, context=(604, 1906, 692, 1948)),
-                    [Option("NÄKKAB!", note="N, K, B and ! are in no variant's face (owner: drawn letters, or "
-                                            "another word?)")],
-                    note="tr-TR's upright face; no face has N, K, B")
+                    TextArea("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "VÕTAB!", HIT_LETTERS, spacing=1,
+                             centre=648, context=(600, 1906, 696, 1948)),
+                    [Option(w, note=n) for w, n in HIT_WORDS.items()]
+                    + [Option(w, {"spacing": 0}, note="letters' outlines touching (tr sets them 1 px apart)")
+                       for w in ("HAARAB", "KONKSUL")],
+                    note="tr-TR's upright face (as tall as en's italic); O L T A D cut, the rest drawn in its stroke",
+                    review=Review(revised="owner's word ideas set in tr's upright face (as tall as the English), "
+                                          "missing letters drawn in its stroke: VÕTAB!, NOKIB, NÄKSIB, OTSAS fit; "
+                                          "HAARAB only with outlines touching; KONKSUL doesn't (85 px for 76)",
+                                  ask="which word? (and are the drawn N, K, B, V, S, H, R, I, ! and the Õ tilde / "
+                                      "Ä dots good enough?)",
+                                  recommend="VÕTAB!: it says what happens (the fish takes the bait) and keeps "
+                                            "the English exclamation; NOKIB as the calmer second"))
 
 # --- hat shop banner HATS -------------------------------------------------------------------------------------
 # Tiny 3 px wide capitals (red, pale red stroke ends) on a curved paper banner: each letter stands straight, the
@@ -350,14 +469,11 @@ HATS_RECIPE = Recipe(
     "LooseSprites/Cursors@600,1960,46,22",
     TextArea("e2-hats", HAT, (600, 1960, 646, 1982), 1978, "KÜBARAD", HAT_LETTERS, spacing=1,
              context=(596, 1956, 650, 1986)),
-    [hat_option("KÜBARAD", "", "the main banner: too short"),
-     hat_option("KÜBARAD", "tr-TR banner, from x 600", "on tr-TR's long banner"),
-     hat_option("KÜBARAD", "fr-FR banner, from x 600"),
-     hat_option("KÜBARAD", "it-IT banner, from x 602"),
-     hat_option("KÜBARAD", "ru-RU banner, from x 602"),
-     hat_option("KÜBAR", "", "singular (\"hat\"): fits the main banner")],
+    [hat_option("KÜBARAD", "tr-TR banner, from x 600", "on tr-TR's long banner (owner's choice)"),
+     hat_option("KÜBARAD", "", "the main banner: too short")],
     room=(HAT_BANNERS[""][3],),
-    note="letters ride the banner's curve one by one; KÜBARAD needs the tr-TR banner")
+    note="letters ride the banner's curve one by one; KÜBARAD needs the tr-TR banner",
+    review=Review(revised="owner: KÜBARAD on the wider tr-TR banner (first option); the other banners dropped"))
 
 
 RECIPES = [

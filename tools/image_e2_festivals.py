@@ -3,7 +3,7 @@ festival sheets and MovieTheaterJoja (clean bases: tools/image_clean_festivals.p
 
 from __future__ import annotations
 
-from image_e2 import Alphabet, Cols, Option, Recipe, accent, without  # noqa: F401
+from image_e2 import Alphabet, Cols, Option, Recipe, Review, accent, without  # noqa: F401
 from image_text import Letter, Src, TextArea, mirror, part, union  # noqa: F401
 from make_textures import Glyph
 
@@ -126,7 +126,8 @@ RECIPES.append(Recipe(
     "Maps/Festivals@369,97,46,14",
     TextArea("e2-pierre", FESTIVALS, (374, 101, 409, 107), 106, "PIERRE", PIERRE, spacing=1,
              context=(365, 93, 419, 112)),
-    [Option("PIERRE"), Option("PIERRE'I POOD")], room=((374, 101, 409, 107),)))
+    [Option("PIERRE'I"), Option("PIERRE"), Option("PIERRE'I POOD")], room=((374, 101, 409, 107),),
+    review=Review(revised="owner chose Pierre'i (over Pierre): PIERRE'I first")))
 
 
 # --- Strength game STRENGTH -> JÕUD (Festivals): hand-lettered red capitals 7 rows tall on the flat brown plate -----
@@ -207,8 +208,9 @@ SMALL_SHOP = Alphabet([src(FESTIVALS, "en", (481, 247, 511, 253), "SHOP", 252, S
 RECIPES.append(Recipe(
     "Maps/Festivals@481,245,29,8",
     TextArea("e2-small-shop", FESTIVALS, (482, 247, 510, 253), 252, "POOD", SMALL_SHOP, spacing=0,
-             context=(476, 241, 515, 256)),
-    [Option("POOD")]))
+             centre=495.5, context=(476, 241, 515, 256)),
+    [Option("POOD")],
+    review=Review(revised="centred on the board (x 481-510), as SHOP is")))
 
 
 # --- Fair banner Stardew Valley Fair -> Stardew Valley laat (Festivals): peach script with a pink edge on the purple
@@ -286,14 +288,15 @@ RECIPES.append(Recipe(
     "Maps/FishingDerbyTiles@69,134,54,33",
     TextArea("e2-derby", DERBY, (71, 133, 120, 166), 164, "FORELLI- / VÕISTLUS", derby_alphabet(), spacing=2,
              space=4, lines=DERBY_LINES, context=(64, 128, 126, 168)),
-    [Option("FORELLI- / VÕISTLUS"),
-     Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
-     Option("FORELLI / PÜÜK", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
+    [Option("FORELLI / PÜÜK", {"spacing": 1}, note="owner: OK at 1 column apart, as ru-RU sets its letters"),
      Option("FORELLI / PÜÜK"),
+     Option("FORELLI- / VÕISTLUS"),
+     Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
      Option("FORELLI / VÕISTLUS", {"spacing": 1}),
      Option("KALA / VÕISTLUS", {"spacing": 1})],
     room=((71, 133, 120, 166),),
-    note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)"))
+    note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)",
+    review=Review(revised="owner: FORELLI / PÜÜK at 1 column tighter spacing is OK: now the first option")))
 
 
 # --- Squid / Fest posters (FishingDerbyTiles): thin lilac script on the paper. Letters cut at their columns (the
@@ -328,9 +331,21 @@ RECIPES.append(Recipe(
     TextArea("e2-squid", DERBY, (4, 131, 26, 147), 143, "Kalmaari", POSTER, spacing=1,
              context=(0, 127, 30, 152)),
     [Option("Kalmaari"), Option("Kal- / maari", {"lines": ((138, None), (144, None))},
-                                note="two lines, as fr-FR sets its poster")],
+                                note="two lines, as fr-FR sets its poster"),
+     Option("Kalmaar", note="the animal's name, without the genitive"),
+     Option("Kal- / maar", {"lines": ((138, None), (144, None)), "left": 4},
+            note="two lines, as fr-FR, from the paper's left edge"),
+     Option("Kala", {"left": 4}, note="'fish': the poster pair reads Kala / pidu; from the paper's left edge"),
+     Option("Kalmaar", {"spacing": 0}, note="letters touching")],
     room=((4, 134, 25, 147), (4, 131, 12, 134), (17, 131, 25, 134)),
-    note="K from ru-RU, a l m r - from fr-FR (Calamar), i from en; the ring ornament and the tentacle stay"))
+    note="K from ru-RU, a l m r - from fr-FR (Calamar), i from en; the ring ornament and the tentacle stay",
+    review=Review(
+        revised="alternatives for Kalmaari: Kalmaar, Kal- / maar, Kala (Kal- / maar and Kala fit)",
+        ask="the squid word: Kalmaari (genitive, as in Kalmaari / pidu) needs 36 px of 21, Kalmaar 34. Only Kal- / "
+            "maar (two lines, as fr-FR) and Kala ('fish') fit. The clean paper keeps speckles just above the a's, "
+            "which read like Ä dots on these renders",
+        recommend="Kal- / maar (the animal's name, hyphenated as fr-FR does); drop the paper speckles in the text "
+                  "rows of the clean base")))
 
 
 # --- Joja poster slogan Join us. Thrive. -> Liitu! Õitse! (MovieTheaterJoja_TileSheet): thin one-colour letters,
