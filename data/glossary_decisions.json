@@ -206,7 +206,8 @@
       "Metsaannid",
       "Korjatud metsaannid"
     ],
-    "reason": "Owner rule. Foraged/forageable items -> korilusesemed (already used for 'Forage Items')."
+    "reason": "Owner rule. Foraged/forageable items -> korilusesemed (already used for 'Forage Items').",
+    "residual": "verb 'to forage' is korjama (mida siit korjata, korjata leidub toitu)"
   },
   {
     "en": "Foraging",
@@ -232,7 +233,8 @@
     "en": "Barn",
     "et": "Laut",
     "rejected": [],
-    "reason": "Owner rule; already consistent."
+    "reason": "Owner rule; already consistent.",
+    "residual": "Jas's 'Uncle Shane's in the barn' says kanalas: Shane's event is set in the coop with his hens"
   },
   {
     "en": "Deluxe Barn",
@@ -288,7 +290,8 @@
     "en": "Chest",
     "et": "Kirst",
     "rejected": [],
-    "reason": "Owner rule; already consistent."
+    "reason": "Owner rule; already consistent.",
+    "residual": "body sense: 'hair on his chest', 'get it off your chest' (rinnus, südamelt ära rääkima)"
   },
   {
     "en": "Bobber",
@@ -401,7 +404,8 @@
     "rejected": [
       "Leib"
     ],
-    "reason": "Item name row (a white wheat loaf); 3 description rows said leib."
+    "reason": "Item name row (a white wheat loaf); 3 description rows said leib.",
+    "residual": "Rye bread and Oat bread are dark loaves, leib on purpose (Rukkileib, Kaeraleib); the Bread item is Sai"
   },
   {
     "en": "Calico Egg",
@@ -500,7 +504,8 @@
     "rejected": [
       "Ahi"
     ],
-    "reason": "Item name row."
+    "reason": "Item name row.",
+    "residual": "in dialogue Clint's forge and a house's heating furnace are ahi (ahju juures, ahjutöö, ahju kütma); the item and building texts keep Sulatusahi"
   },
   {
     "en": "Golden Mask",
@@ -550,11 +555,12 @@
   },
   {
     "en": "It Howls In The Rain",
-    "et": "See ulgub vihma käes",
+    "et": "See ulub vihma käes",
     "rejected": [
-      "Vihmas kostab ulg"
+      "Vihmas kostab ulg",
+      "See ulgub vihma käes"
     ],
-    "reason": "Movie title and opening scene (2 rows) vs poster (1 row): majority."
+    "reason": "Movie title and opening scene (2 rows) vs poster (1 row): majority. Spelling 2026-12-07: ulguma inflects ta ulub (owner's edits of the title and opening scene), not ulgub."
   },
   {
     "en": "Jasper",
@@ -1111,7 +1117,8 @@
     "rejected": [
       "lisavarustus"
     ],
-    "reason": "Fishing tackle (the item category of Spinner, Trap Bobber ...)."
+    "reason": "Fishing tackle (the item category of Spinner, Trap Bobber ...).",
+    "residual": "verb 'to tackle' (a year, a problem): hakkama saama"
   },
   {
     "en": "Pickaxe",
@@ -1284,7 +1291,8 @@
       "kimp",
       "komplekt"
     ],
-    "reason": "Owner decision 2026-12-06 (notes #6, issue #2): a Community Center bundle is pakk everywhere (UI, completion lines, furniture), declined pakk / paki / pakki, plural pakid / pakkide / pakke; see also {0} Bundle. Kimp stays only for real bouquets (Bouquet = Lillekimp) and bunches."
+    "reason": "Owner decision 2026-12-06 (notes #6, issue #2): a Community Center bundle is pakk everywhere (UI, completion lines, furniture), declined pakk / paki / pakki, plural pakid / pakkide / pakke; see also {0} Bundle. Kimp stays only for real bouquets (Bouquet = Lillekimp) and bunches.",
+    "residual": "verb 'bundle up' (dress warmly): end soojalt riidesse panema"
   },
   {
     "en": "Pelican Town",
@@ -1414,7 +1422,8 @@
     "rejected": [
       "Bluemire Hills"
     ],
-    "reason": "Owner decision 2026-12-06 (#26)."
+    "reason": "Owner decision 2026-12-06 (#26).",
+    "residual": "inflection küngas/küngaste (g/k gradation): 'Sinisoo küngastest' does not share the stem of künkad"
   },
   {
     "en": "Willow Lane",

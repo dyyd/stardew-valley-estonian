@@ -13,7 +13,9 @@ Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every g
    right for another English word (päkapikk is rejected for Dwarf but is the word for Elf).
 2. **identical**: rows whose masked English is the same (``group_key``: placeholders numbered in order, runtime
    inserts equal; a different portrait code or speaker does not split a group) but whose shipped Estonian differs,
-   compared with the codes aligned to the English placeholder ids.
+   compared with the codes aligned to the English placeholder ids. Bundle names in ``Data/Bundles`` (field 6) are
+   genitive attributes ("{0} pakk": Sepa pakk), so they are grouped only with each other (``line_key``). A group the
+   owner accepted in ``data/consistency_accepted.json`` (its rows listed as ``asset:key``) counts as explained.
 3. **english**: such a row lacks the decided Estonian and still has the English name (an entry whose ``et``
    differs from its ``en``; an Estonian case ending may follow), e.g. "Pelican Town" after it became Pelikanilinn.
    Only rows whose English has the term: an English name can be an Estonian word too (Loom, loomad).
@@ -44,6 +46,7 @@ from sdvet.passes.claude_batches import align
 
 ROOT = Path(__file__).resolve().parents[2]
 DECISIONS = ROOT / "data" / "glossary_decisions.json"
+ACCEPTED = ROOT / "data" / "consistency_accepted.json"
 WORK = Path("~/sdvet/work").expanduser()
 ALL_GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
 KINDS = ("glossary", "rejected", "identical", "english", "confusable")
@@ -60,7 +63,8 @@ def word_stems(w: str) -> set[str]:
     (kuldne -> kuldse), -as nouns (kangas -> kanga), contracting -el/-er/-ur/-ar/-al (pähkel -> pähkli).
 
     ``pood`` drops its d in the genitive (``poe``, ``poes``, ``poest``, ``poele``). The short stem ``poo``
-    matches ``pood``/``poodi`` but not those, so the genitive stem is included too."""
+    matches ``pood``/``poodi`` but not those, so the genitive stem is included too. Likewise ``pidu`` (and compounds
+    such as ``jääpidu``) becomes ``peo`` (``Talvetähe peole``, ``Jääpeo``)."""
     out = {w[:5] if len(w) > 5 else w[:max(3, len(w) - 1)]}
     if len(w) >= 5 and w.endswith(("ne", "as")):
         out.add(w[:-2][:5])
@@ -68,6 +72,8 @@ def word_stems(w: str) -> set[str]:
         out.add((w[:-2] + w[-1])[:5])
     if w == "pood":
         out.add("poe")
+    if w.endswith("pidu"):
+        out.add((w[:-4] + "peo")[:5])
     return out
 
 
@@ -106,6 +112,16 @@ def group_key(en: str) -> str:
     (a portrait ``$h`` vs ``$s``); they are carried over by placeholder id (``transfer``)."""
     masked, tokens = mask(en)
     return masked + "\x00" + "\x00".join(t.text for t in tokens if t.kind == "insert")
+
+
+BUNDLE_NAME = ("Data/Bundles", "#f6")  # (asset, key suffix) of a bundle's display name: a genitive attribute
+
+
+def line_key(asset: str, key: str, en: str) -> str:
+    """``group_key`` of a row, with bundle display names (``Data/Bundles`` field 6) kept apart from other copies of
+    the same English: "{0} Bundle" frames them, so they are genitive (Krabimõrra pakk), not the item (Krabimõrd)."""
+    k = group_key(en)
+    return k + "\x00bundle" if asset == BUNDLE_NAME[0] and key.endswith(BUNDLE_NAME[1]) else k
 
 
 def transfer(text: str, from_en: str, to_en: str) -> str:
@@ -171,7 +187,7 @@ class Report:
         rows = len({i for f in self.problems() for i in f.ids})
         return (f"consistency: {sum(c.values())} findings in {rows} rows ("
                 + ", ".join(f"{k} {c[k]}" for k in KINDS)
-                + f"); {sum(x.values())} explained by glossary residual notes; "
+                + f"); {sum(x.values())} explained by residual notes or acceptances; "
                   f"{len(self.rows)} shipped rows, {self.terms} glossary terms")
 
     def write(self, out: Path) -> tuple[Path, Path]:
@@ -235,10 +251,16 @@ def _name_regex(names: list[str]) -> re.Pattern | None:
                       + r")(?:['’-]?[a-zäöüõšž]{1,3})?(?![^\W\d_])")
 
 
-def check(rows, decisions: list[dict], confusable=None) -> Report:
+def load_accepted(path: Path = ACCEPTED) -> list[dict]:
+    """The owner's accepted identical groups: ``[{"rows": ["asset:key", ...], "reason": ...}]``."""
+    return json.loads(Path(path).read_text(encoding="utf-8")) if Path(path).exists() else []
+
+
+def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | None = None) -> Report:
     """Run the checks over ``(row, text)`` pairs (row: a mapping with id, asset, key, en; text: the shipped
     Estonian), as ``sdvet.build.shipped_rows`` yields them. ``confusable``: a ``sdvet.confusables.Checker`` for the
-    look-alike check (skipped when None)."""
+    look-alike check (skipped when None). ``accepted``: identical groups the owner keeps (``load_accepted``); a group
+    is explained when one entry lists every one of its rows, so a new copy of the line is reported again."""
     rep = Report()
     for r, text in rows:
         rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text}
@@ -282,7 +304,8 @@ def check(rows, decisions: list[dict], confusable=None) -> Report:
     # 2. identical masked English, different shipped Estonian
     groups: dict[str, list[int]] = defaultdict(list)
     for i, r in rep.rows.items():
-        groups[group_key(r["en"])].append(i)
+        groups[line_key(r["asset"], r["key"], r["en"])].append(i)
+    ok_sets = [(set(a["rows"]), a.get("reason") or "accepted") for a in accepted or []]
     for ids in groups.values():
         if len(ids) < 2:
             continue
@@ -291,7 +314,9 @@ def check(rows, decisions: list[dict], confusable=None) -> Report:
             en = rep.rows[ids[0]]["en"]
             d = dec.get(norm(en).lower())
             shown = " | ".join(f"{unmasked(v)!r} ×{n}" for v, n in variants.most_common())
-            rep.findings.append(Finding("identical", en, shown, sorted(ids), "", d.get("residual") if d else None))
+            names = {f"{rep.rows[i]['asset']}:{rep.rows[i]['key']}" for i in ids}
+            ok = next((f"accepted in data/consistency_accepted.json: {why}" for s, why in ok_sets if names <= s), None)
+            rep.findings.append(Finding("identical", en, shown, sorted(ids), "", (d.get("residual") if d else None) or ok))
 
     # 4. words that read as rude ones in the line's font
     if confusable is not None:
@@ -312,16 +337,17 @@ def unmasked(v: str) -> str:
     return PH.sub("·", v)
 
 
-def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None, confusable=True) -> Report:
+def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None, confusable=True,
+                accepted: list[dict] | None = None) -> Report:
     """``confusable``: True loads the look-alike check from ``data/`` (``sdvet.confusables.Checker.load``), False
-    skips it, or a ``Checker``."""
+    skips it, or a ``Checker``. ``accepted``: None loads ``data/consistency_accepted.json``."""
     from sdvet.build import shipped_rows  # build imports this module lazily too
     from sdvet.confusables import Checker
 
     if confusable is True:
         confusable = Checker.load()
     return check(shipped_rows(store, set(groups)), load_decisions() if decisions is None else decisions,
-                 confusable or None)
+                 confusable or None, load_accepted() if accepted is None else accepted)
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -329,6 +355,7 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--db", type=Path, default=WORK / "strings.db")
     ap.add_argument("--groups", default=",".join(ALL_GROUPS))
     ap.add_argument("--decisions", type=Path, default=DECISIONS)
+    ap.add_argument("--accepted", type=Path, default=ACCEPTED, help="the owner's accepted identical groups")
     ap.add_argument("--out", type=Path, default=WORK, help="report directory (outside the repo: it quotes game text)")
     ap.add_argument("--strict", action="store_true", help="exit 1 when there are unexplained findings")
     a = ap.parse_args(argv)
@@ -337,7 +364,7 @@ def main(argv: list[str] | None = None) -> None:
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
     rep = check_store(Store(a.db.expanduser()), [g.strip() for g in a.groups.split(",") if g.strip()],
-                      load_decisions(a.decisions))
+                      load_decisions(a.decisions), accepted=load_accepted(a.accepted))
     out = a.out.expanduser().resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit(f"{out} is inside the repo; the report quotes game text")
