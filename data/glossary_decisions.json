@@ -1772,5 +1772,23 @@
     ],
     "reason": "Owner decision A 2026-12-06 (issue #45): the game fonts draw a and o nearly alike, so kok- in a title, item name or label reads as kak- (toilet words). Cookbook item names: Queen Of Sauce Cookbook = Retseptiraamat \"Kastmekuninganna\".",
     "residual": "the TV host's 'secret cookbook' in her spoken line keeps kokaraamat (accepted in dialogue/TV, !kokaraamatust)"
+  },
+  {
+    "en": "Livin' Off The Land",
+    "et": "Talutarkused",
+    "rejected": [
+      "Maast elades",
+      "Elu maast"
+    ],
+    "reason": "Owner decision 2026-12-07 (#28): TV tips show title. 'maast' reads as picking something up from the ground (võtsin maast), so the farm-tips name Talutarkused is used; in sentences it stays in quotes after saade (saate „Talutarkused“)."
+  },
+  {
+    "en": "Living Off The Land",
+    "et": "Talutarkused",
+    "rejected": [
+      "Maast elades",
+      "Elu maast"
+    ],
+    "reason": "Owner decision 2026-12-07 (#28): TV tips show title. 'maast' reads as picking something up from the ground (võtsin maast), so the farm-tips name Talutarkused is used; in sentences it stays in quotes after saade (saate „Talutarkused“)."
   }
 ]
