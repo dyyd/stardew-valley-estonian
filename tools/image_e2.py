@@ -212,6 +212,17 @@ class Option:
 
 
 @dataclass
+class Review:
+    """The owner's review of an area: ``revised``: what changed after it (the page lists and marks these);
+    ``ask``: a question still open, with ``recommend``ation (listed under "Needs owner"); ``deferred``: the area
+    waits for a later phase (why)."""
+    revised: str = ""
+    ask: str = ""
+    recommend: str = ""
+    deferred: str = ""
+
+
+@dataclass
 class Recipe:
     """The Estonian text for one clean region (``region``, the inventory id). ``clean=False``: the area has no
     clean base and clears its own English (TextArea.clear). ``decided``: the owner's text, shown on the page."""
@@ -222,6 +233,7 @@ class Recipe:
     note: str = ""
     decided: str = ""
     clean: bool = True
+    review: Review | None = None
 
     @property
     def asset(self) -> str:
@@ -235,6 +247,7 @@ class Auto:
     texts: list[str]
     note: str = ""
     decided: str = ""
+    review: Review | None = None
 
     @property
     def asset(self) -> str:
@@ -278,6 +291,7 @@ class Result:
     error: str = ""
     note: str = ""
     same_text: bool = False   # the option sets the first option's words (perhaps on more lines or another base)
+    bands: list = field(default_factory=list)  # height in px of every text line (rows with changed pixels)
 
 
 _BASES: dict = {}
@@ -363,10 +377,15 @@ def render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Re
     res.image, res.base = img, base
     moved = tuple((r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy) for r, dx, dy in area.moves)
     measure(res, room, moved)
+    res.bands = bands(img, base, _union(room))
     res.fits = res.fits and not missing
     res.missing = "".join(missing)
     res.sources = [(ch, _source(cut, real, ch)) for ch in dict.fromkeys(c for c in opt.text if c not in " /")]
     return res
+
+
+def _union(rects) -> Rect:
+    return (min(r[0] for r in rects), min(r[1] for r in rects), max(r[2] for r in rects), max(r[3] for r in rects))
 
 
 def measure(res: Result, room: Sequence[Rect], moved: Sequence[Rect] = (), pad: int = 40) -> None:
@@ -384,6 +403,23 @@ def measure(res: Result, room: Sequence[Rect], moved: Sequence[Rect] = (), pad: 
     if changed:
         res.width = max(x for x, _ in changed) - min(x for x, _ in changed) + 1
     res.room_w = x1 - x0
+
+
+def bands(img: Image.Image, base: Image.Image, box: Rect, pad: int = 12) -> list[int]:
+    """Heights of the runs of rows (near ``box``) where ``img`` differs from ``base``: the height of each text line,
+    accents included."""
+    a, b = img.load(), base.load()
+    x0, y0, x1, y1 = box
+    rows = [any(a[x, y] != b[x, y] for x in range(max(0, x0 - pad), min(img.width, x1 + pad)))
+            for y in range(max(0, y0 - pad), min(img.height, y1 + pad))]
+    out, run = [], 0
+    for r in rows + [False]:
+        if r:
+            run += 1
+        elif run:
+            out.append(run)
+            run = 0
+    return out
 
 
 def _blank(cut: it.Cutter, area: it.TextArea) -> Image.Image:
@@ -418,6 +454,7 @@ def render_auto(content: it.Content, recipe: Auto, entry: dict) -> list[Result]:
             # fit by the pixels the text changed: inside the region (the English may touch its edges too)
             x, y, w, h = rect
             measure(res, ((x, y, x + w, y + h),))
+            res.bands = bands(res.image, base, (x, y, x + w, y + h))
             res.fits = res.fits and not c.missing and not c.failed
             out.append(res)
     return out
@@ -445,8 +482,18 @@ def status(results: list[Result]) -> str:
 CSS = image_clean.CSS + """
 .st-fits{background:#2a7a2a;color:#fff} .st-shorter{background:#e0a000;color:#000} .st-owner{background:#b03000;color:#fff}
 .src{font-size:12px;color:var(--muted);max-width:420px}
+.st-deferred{background:#666;color:#fff} .st-revised{background:#2050c0;color:#fff}
+.area.revised{border-left:4px solid #2050c0;padding-left:8px}
+.review li{margin:2px 0}
 """
-STATUS_TEXT = {"fits": "fits", "shorter": "needs a shorter text", "owner": "needs owner text"}
+STATUS_TEXT = {"fits": "fits", "shorter": "needs a shorter text", "owner": "needs owner text",
+               "deferred": "deferred"}
+ORDER = ("fits", "shorter", "owner", "deferred")
+
+
+def _region_rect(recipe) -> Rect:
+    x, y, w, h = (int(v) for v in recipe.region.split("@")[1].split(","))
+    return (x, y, x + w, y + h)
 
 
 def view_box(recipe, results: list[Result], img: Image.Image, pad: int = 6) -> Rect:
@@ -468,7 +515,11 @@ def _fig(rel: str, cap: str) -> str:
     return f'<figure><img src="{html.escape(rel)}" alt=""><figcaption>{cap}</figcaption></figure>'
 
 
-def caption(r: Result) -> str:
+def size_text(hs: list[int]) -> str:
+    return "+".join(str(h) for h in hs) + " px" if hs else ""
+
+
+def caption(r: Result, en_bands: list[int] | None = None) -> str:
     if r.error:
         st = f"<span class=warn>error: {html.escape(r.error)}</span>"
     elif r.fits:
@@ -488,7 +539,14 @@ def caption(r: Result) -> str:
     if built:
         src += ("<br>" if src else "") + "built: " + html.escape("; ".join(built))
     note = f"<br>{html.escape(r.note)}" if r.note else ""
-    return f"<b>{html.escape(r.label)}</b> — {st}{note}<div class=src>{src}</div>"
+    size = ""
+    if r.bands and not kept(r.label):
+        size = f"<br>line heights {size_text(r.bands)}"
+        if en_bands:
+            size += f" (English {size_text(en_bands)})"
+            if max(r.bands) > max(en_bands) + 2:
+                size += " <span class=warn>taller than the English</span>"
+    return f"<b>{html.escape(r.label)}</b> — {st}{note}{size}<div class=src>{src}</div>"
 
 
 def entries(images: Path) -> tuple[dict, dict]:
@@ -525,7 +583,9 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     groups: dict[str, list] = {}
     for r in rs:
         groups.setdefault(r.asset, []).append(r)
-    counts = {"areas": 0, "fits": 0, "shorter": 0, "owner": 0, "built": 0, "no_recipe": len(missing)}
+    counts = {"areas": 0, "fits": 0, "shorter": 0, "owner": 0, "deferred": 0, "built": 0, "revised": 0,
+              "no_recipe": len(missing)}
+    revised_list, ask_list = [], []
     report = []
     body, nav = [], []
     worst: dict[str, str] = {}  # region -> its worst status (a region with two texts, e.g. sign and label, needs both)
@@ -541,51 +601,77 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             else:
                 first = r.options[0].text
                 results = [render_option(cut, r, o, first) for o in r.options]
-            st = status(results)
-            order = ("fits", "shorter", "owner")
-            worst[r.region] = max(worst.get(r.region, "fits"), st, key=order.index)
+            rv = r.review or Review()
+            st = "deferred" if rv.deferred else status(results)
+            worst[r.region] = max(worst.get(r.region, "fits"), st, key=ORDER.index)
             en = content.image(r.asset, "en")
             vb = view_box(r, results, en)
             stem = f"g{gi:02d}a{k:02d}"
             image_clean.magnify(en, vb, scale).save(d / f"{stem}.en.png")
-            figs = [_fig(f"{stem}.en.png", "English")]
             base0 = base_image(content, r.asset) if getattr(r, "clean", True) else (results[0].base if results else en)
+            en_bands = bands(en, base0, _region_rect(r))
+            figs = [_fig(f"{stem}.en.png", "English" + (f"<br>line heights {size_text(en_bands)}" if en_bands else ""))]
             image_clean.magnify(base0, vb, scale).save(d / f"{stem}.clean.png")
             figs.append(_fig(f"{stem}.clean.png", "clean base" if getattr(r, "clean", True) else "English cleared"))
             rep = []
             for j, res in enumerate(results):
                 image_clean.magnify(res.image, vb, scale).save(d / f"{stem}.c{j}.png")
-                figs.append(_fig(f"{stem}.c{j}.png", caption(res)))
+                figs.append(_fig(f"{stem}.c{j}.png", caption(res, en_bands)))
                 built.update((r.region, ch) for ch, how in res.sources if how.startswith("built"))
                 rep.append({"text": res.label, "fits": res.fits, "outside": res.outside, "width": res.width,
                             "room": res.room_w, "missing": res.missing, "error": res.error,
-                            "sources": res.sources})
+                            "sources": res.sources, "bands": res.bands})
             owner = r.decided or decided.get(r.region, "")
             dec = f"owner decided: {html.escape(owner)}" if owner else "proposed text (no owner decision yet)"
             note = f"<div class=muted>{html.escape(r.note)}</div>" if r.note else ""
             anchor = f"r-{r.region}" + (f"-{k}" if f"r-{r.region}" in anchors else "")
             anchors.add(anchor)
-            body.append(f"<div class=area id='{html.escape(anchor)}'><b>{html.escape(entry.get('en') or '')}</b> "
+            label = html.escape(entry.get("en") or r.region)
+            link = f"<a href='#{html.escape(anchor)}'>{label}</a> <span class=muted>{html.escape(r.region)}</span>"
+            extra = ""
+            if rv.revised:
+                revised_list.append(f"<li>{link}: {html.escape(rv.revised)}</li>")
+                extra += f"<div><span class='badge st-revised'>revised</span> {html.escape(rv.revised)}</div>"
+            if rv.deferred:
+                ask_list.append(f"<li>{link}: <b>deferred</b>: {html.escape(rv.deferred)}</li>")
+                extra += f"<div><span class='badge st-deferred'>deferred</span> {html.escape(rv.deferred)}</div>"
+            if rv.ask or (st == "owner" and not rv.deferred):
+                q = rv.ask or "no option fits: the owner has to give a text"
+                rec = f" <i>Recommendation: {html.escape(rv.recommend)}</i>" if rv.recommend else ""
+                ask_list.append(f"<li>{link}: {html.escape(q)}{rec}</li>")
+                extra += f"<div><b>Needs owner:</b> {html.escape(q)}{rec}</div>"
+            cls = "area revised" if rv.revised else "area"
+            body.append(f"<div class='{cls}' id='{html.escape(anchor)}'><b>{html.escape(entry.get('en') or '')}</b> "
                         f"<span class='badge st-{st}'>{STATUS_TEXT[st]}</span> <span class=muted>"
-                        f"{html.escape(r.region)} · {dec}</span>{note}<div class=row>{''.join(figs)}</div></div>")
-            report.append({"region": r.region, "status": st, "decided": owner, "options": rep})
+                        f"{html.escape(r.region)} · {dec}</span>{extra}{note}<div class=row>{''.join(figs)}</div></div>")
+            report.append({"region": r.region, "status": st, "decided": owner, "revised": rv.revised,
+                           "ask": rv.ask, "recommend": rv.recommend, "deferred": rv.deferred,
+                           "en_bands": en_bands, "options": rep})
     counts["areas"] = len(worst)
     for st in worst.values():
         counts[st] += 1
     counts["built"] = len(built)
+    counts["revised"] = len(revised_list)
+    review = ""
+    if revised_list:
+        review += f"<h2>Revised after owner review ({len(revised_list)})</h2><ul class=review>{''.join(revised_list)}</ul>"
+    if ask_list:
+        review += f"<h2>Needs owner ({len(ask_list)})</h2><ul class=review>{''.join(ask_list)}</ul>"
     head = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>Images E2 text</title>"
             f"<style>{CSS}</style><h1>Phase E step 2: Estonian text on the clean bases</h1>"
             f"<p class=muted>{counts['areas']} areas: <span class='badge st-fits'>{counts['fits']} fit</span> "
             f"<span class='badge st-shorter'>{counts['shorter']} need a shorter text</span> "
-            f"<span class='badge st-owner'>{counts['owner']} need owner text</span>"
+            f"<span class='badge st-owner'>{counts['owner']} need owner text</span> "
+            f"<span class='badge st-deferred'>{counts['deferred']} deferred</span>"
             + (f" · <span class=warn>{len(missing)} clean areas have no text recipe yet</span>" if missing else "")
             + f". Per area at {scale}× (nearest neighbour; magenta = transparent): the English original, the clean "
             "base, then each Estonian option: the owner's text (or the proposed one) first, then shorter texts, line "
             "breaks and wider bases. Letters are cut from the area's own art and its official variants at their true "
             "size; letters no variant draws are built from those letters (listed under each picture), never scaled. "
-            "An option fits when every letter pixel stays in the free room of the sign. Nothing here ships.</p>"
-            f"<nav>{''.join(nav)}</nav>")
+            "An option fits when every letter pixel stays in the free room of the sign. Line heights (accents "
+            "included) are given for the English and every option, to compare letter sizes. Nothing here ships.</p>"
+            f"<nav>{''.join(nav)}</nav>" + review)
     tail = ""
     if missing:
         tail = "<h2>No text recipe yet</h2><ul>" + "".join(f"<li>{html.escape(m)}</li>" for m in missing) + "</ul>"
