@@ -473,5 +473,6 @@ PENDING: dict[str, tuple] = {}
 # --- later phases (one module each; only owner-decided areas) ------------------------------------------------
 import image_areas_b  # noqa: E402
 import image_areas_c  # noqa: E402
+import image_areas_d  # noqa: E402
 
-AREAS += image_areas_b.AREAS + image_areas_c.AREAS
+AREAS += image_areas_b.AREAS + image_areas_c.AREAS + image_areas_d.AREAS

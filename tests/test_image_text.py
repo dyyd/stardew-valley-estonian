@@ -319,9 +319,9 @@ def test_leader_row_is_the_only_frame_a_box_may_clear(form):
 
 
 def test_segment_by_ink_gives_the_bevel_to_the_letter_on_its_right():
-    I, H = INK, SHADE
+    K, H = INK, SHADE
     # two 1-px stems at x 1 and x 3, a bevel pixel at x 0 and one at x 2 (as near to both stems: a tie)
-    px = {(1, 0): I, (1, 1): I, (3, 0): I, (3, 1): I, (0, 1): H, (2, 0): H}
+    px = {(1, 0): K, (1, 1): K, (3, 0): K, (3, 1): K, (0, 1): H, (2, 0): H}
     gs = it.segment_by_ink(px)
     assert len(gs) == 2
     assert sorted(gs[0].px) == [(0, 1), (1, 0), (1, 1)]
@@ -358,3 +358,51 @@ def test_challenge_rows_are_ten_letters_one_pixel_apart():
     rows = c.challenge_rows()
     assert len(rows) == 11 and {len(r) for r in rows} == {39}
     assert rows[0][4:7] == "b.b" and rows[1] == "." * 39  # Ä's dots, an empty row
+
+
+def test_lines_set_each_part_of_the_word_on_its_own_baseline(content):
+    cut = it.Cutter(it.Content(content))
+    box = (6, 2, 42, 13)
+    out = pixels(it.render(cut, area(box=box, word="A / B", clear="plate", bg_at=(8, 6),
+                                     lines=((6, 15.5), (12, 30.5)))))
+    ink = {p for p, c in out.items() if c == INK and box[1] <= p[1] < box[3] and box[0] <= p[0] < box[2]}
+    # A (3 px) centred on x 15.5: columns 14..16, rows 2..6; B on x 30.5: columns 29..31, rows 8..12
+    assert {x for x, y in ink if y <= 6} == {14, 15, 16} and {y for x, y in ink if x <= 16} == {2, 3, 4, 5, 6}
+    assert {x for x, y in ink if y >= 8} == {29, 30, 31} and max(y for x, y in ink) == 12
+
+
+def test_lines_refuse_a_word_with_another_number_of_lines(content):
+    cut = it.Cutter(it.Content(content))
+    with pytest.raises(mt.TextureError, match="2 lines for 1"):
+        it.render(cut, area(word="A / B", lines=((9, None),)))
+
+
+def test_plain_inks_clear_keeps_single_pixel_specks(tmp_path):
+    d = tmp_path / "Sprites"
+    d.mkdir()
+    img = draw("AB", 20)
+    img.putpixel((8, 5), INK)                                  # a star: no ink next to it
+    img.save(d / "Sign.png")
+    draw("CAB", 10).save(d / "Sign.de-DE.png")
+    cut = it.Cutter(it.Content(tmp_path))
+    out = pixels(it.render(cut, area(word="C", clear="inks", inks=(INK, SHADE), plain=True, keep_specks=True,
+                                     langs=("en",), centre=30.5, bg_at=(8, 6),
+                                     letters=lambda c, ch: c.letter(src("de-DE", "CAB"), ch))))
+    assert out[(8, 5)] == INK                                  # the star stays
+    assert all(out[(x, y)] == BG for x in range(20, 27) for y in range(5, 10))  # "AB" is gone
+    assert {x for (x, y), c in out.items() if c == INK and x > 8} == {29, 30, 31}  # C drawn at x 29..31
+
+
+def test_plain_source_with_inks_takes_only_those_colours(content):
+    cut = it.Cutter(it.Content(content))
+    s = it.Src("Sprites/Sign", "en", (18, 4, 30, 11), "AB", BASE, plain=True, inks=(INK,))
+    assert set(cut.pixels(s).values()) == {INK}
+
+
+def test_plate_clear_keep_frame_keeps_what_every_variant_shares(content):
+    cut = it.Cutter(it.Content(content))
+    box = (2, 4, 42, 11)                                       # takes in the frame column at x 3
+    out = it.render(cut, area(box=box, word="A", clear="plate", keep_frame=True, bg_at=(8, 6), centre=22.5))
+    assert all(out.getpixel((3, y)) == FRAME for y in range(4, 11))
+    out = it.render(cut, area(box=box, word="A", clear="plate", bg_at=(8, 6), centre=22.5))
+    assert out.getpixel((3, 6)) == BG
