@@ -314,16 +314,25 @@ POT = Alphabet([POT_EN], build={"P": ("en M's left stem with a bowl in its middl
                derive=False)
 
 TICKET_INK = (105, 0, 0, 255)
+TICKET_SHADE = (255, 180, 24, 255)  # en's orange under the T's bar ends and stem
 TICKET_EN = Src(SPRING, "en", (277, 532, 283, 540), "T", 539, plain=True, inks=(TICKET_INK,))
 
 
 def _ticket_p(g):
     t = g("T")  # a 6x2 bar over a 2 px stem in cols 2-3, 8 rows
     bar, stem = part(t, rows=(-7, -5)), part(t, cols=(2, 4), rows=(-5, 1))
-    return union((bar, 0, 0), (stem, -2, 0), (part(stem, rows=(-5, -3)), 2, 0), (bar, 0, 4))
+    p = union((bar, 0, 0), (stem, -2, 0), (part(stem, rows=(-5, -3)), 2, 0), (bar, 0, 4))
+    return _with_shade(p, TICKET_SHADE)
 
 
-TICKET = Alphabet([TICKET_EN], build={"P": ("en T's bar three times and its stem: a square bowl", _ticket_p)},
+def _with_shade(letter, shade):
+    """The letter with a one-pixel drop shade under every bottom edge, as en's T has (the clean base is plain)."""
+    px = letter.glyph.px
+    under = {(x, y + 1): shade for (x, y) in px if (x, y + 1) not in px}
+    return Letter(Glyph({**under, **px}), letter.src)
+
+
+TICKET = Alphabet([TICKET_EN], build={"P": ("en T's bar three times and its stem: a square bowl, en's orange shade under it", _ticket_p)},
                   derive=False)
 
 
@@ -342,9 +351,9 @@ RECIPES = RECIPES_BOARDS + [
     Recipe("Maps/springobjects@276,531,8,10",
            TextArea("e2-ticket", SPRING, (277, 532, 283, 540), 539, "P", TICKET, centre=280,
                     context=(272, 528, 288, 544)),
-           [Option("P"), Option("P", base="tr-TR ticket background"), Option("P", base="ru-RU ticket background")],
-           room=((277, 532, 283, 540),),
-           note="Movie Ticket: T(icket) -> P(ilet). The highlight around the letter traces each base's letter"),
+           [Option("P")], room=((277, 532, 283, 541),),
+           note="Movie Ticket: T(icket) -> P(ilet), on the ticket's plain yellow middle, with en's orange drop "
+                "shade drawn under its bottom edges"),
     Recipe("Maps/coopTiles@0,305,61,15", EGGS,
            [Option("VÄRSKED MUNAD", note="es/de/tr's 3 px letters: in en's 4 px letters it is 63 px for 53"),
             Option("MUNAD", {"letters": EGGS_WIDE}, note="en's 4 px letters"),
