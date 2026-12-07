@@ -55,15 +55,30 @@ def src_name(src: it.Src) -> str:
 Build = Callable[[Callable[[str], it.Letter]], it.Letter]
 
 
+@dataclass(frozen=True)
+class Cols:
+    """One letter cut from absolute columns ``x0..x1-1`` of a source (``src.word`` is a label, not checked): for
+    words whose letters touch or whose glyph count does not match."""
+    ch: str
+    src: it.Src
+    x0: int
+    x1: int
+
+    @property
+    def word(self) -> str:
+        return self.ch
+
+
 class Alphabet:
     """The letters of one lettering style. ``words``: sources cut into letters (the first word that has a letter
     gives it); ``build``: ch -> (how, fn) where ``fn(get)`` puts the letter together from others (``get(ch)``
-    gives any letter of this alphabet); ``derive``: let glyph_build make accented letters, L, F, I, P and the
+    gives any letter of this alphabet, ``get(ch)`` inside the rule for ``ch`` the cut one); a rule replaces a cut
+    letter of the same character; ``derive``: let glyph_build make accented letters, L, F, I, P and the
     hyphen from the cut letters; ``font``: a game font name (game_fonts) used for letters still missing, when its
     capitals are as tall as the cut ones. ``swap``: colour -> colour for every letter (letters cut from a sign
     lettered in another colour take this one's)."""
 
-    def __init__(self, words: Sequence[it.Src], build: dict[str, tuple[str, Build]] | None = None,
+    def __init__(self, words: Sequence[it.Src | Cols], build: dict[str, tuple[str, Build]] | None = None,
                  derive: bool = True, font: str | None = None, swap: dict | None = None):
         self.words = list(words)
         self.swap = dict(swap or {})
@@ -78,6 +93,10 @@ class Alphabet:
         if "\0cut" not in memo:
             got: dict[str, tuple[it.Letter, str]] = {}
             for src in self.words:
+                if isinstance(src, Cols):
+                    if src.ch not in got:
+                        got[src.ch] = (cut.columns(src.src, src.x0, src.x1), f"{src.src.lang} {src.src.word}")
+                    continue
                 for ch in dict.fromkeys(c for c in src.word if not c.isspace()):
                     if ch not in got:
                         got[ch] = (cut.letter(src, ch), src_name(src))
@@ -94,21 +113,26 @@ class Alphabet:
 
     def _make(self, cut: it.Cutter, ch: str, stack: tuple) -> tuple[it.Letter, str] | None:
         cutl = self._cut(cut)
-        if ch in cutl:
-            return cutl[ch]
-        if ch in self.build and ch not in stack:
+        if ch in self.build and ch not in stack:  # a rule wins over a cut letter (and may start from it)
             how, fn = self.build[ch]
 
             def g(c: str) -> it.Letter:
-                r = self.get(cut, c, stack + (ch,))
+                r = self._make(cut, c, stack + (ch,)) if c in stack + (ch,) else self.get(cut, c, stack + (ch,))
                 if r is None:
                     raise TextureError(f"{ch!r} needs {c!r}, which this alphabet has not")
                 return r[0]
             return fn(g), f"built: {how}"
+        if ch in cutl:
+            return cutl[ch]
         if not self.derive:
             return self._font(cut, ch)
         have = {c: lt.glyph.px for c, (lt, _) in cutl.items()}
         src_of = {c: lt.src for c, (lt, _) in cutl.items()}
+        base_ch = gb.ACCENT_BASE.get(ch)
+        if base_ch and (base_ch in self.build or base_ch not in have) and base_ch not in stack:
+            b = self.get(cut, base_ch, stack + (ch,))  # an accent goes on the base letter as this alphabet has it
+            if b is not None:
+                have[base_ch], src_of[base_ch] = b[0].glyph.px, b[0].src
         try:
             m, model = gb.Metrics.measure(have), gb.StyleModel.learn(list(have.values()))
         except ValueError:
