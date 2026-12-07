@@ -441,12 +441,16 @@ class Candidate:
     fonts: list = field(default_factory=list)   # game fonts the lines are set in
 
 
-def render_text(content: it.Content, asset: str, box: Rect, lines: list[Line], text: str) -> Candidate:
-    out = content.image(asset, "en").copy()
+def render_text(content: it.Content, asset: str, box: Rect, lines: list[Line], text: str,
+                base: Image.Image | None = None) -> Candidate:
+    """``base``: the clean base of the sheet (tools/image_clean.py), drawn on as it is instead of clearing the
+    English letters here."""
+    out = (base or content.image(asset, "en")).copy()
     en_text = text_pixels(content, asset, box, "en")
     kept = {p for ln in lines for p in ln.rest_px}
     row_bg = rows_bg(content.image(asset, "en"), box, en_text)
-    fill_text(out, {p: c for p, c in en_text.items() if p not in kept}, row_bg)
+    if base is None:
+        fill_text(out, {p: c for p, c in en_text.items() if p not in kept}, row_bg)
     words = split_lines(text)
     if len(words) > len(lines):
         pitch = (lines[1].base - lines[0].base) if len(lines) > 1 else 0
@@ -712,13 +716,13 @@ def label_pitch(labels: list[Label], font) -> int:
 
 
 def font_render(content: it.Content, asset: str, box: Rect, labels: list[Label], entry: dict,
-                text: str) -> Candidate:
+                text: str, base: Image.Image | None = None) -> Candidate:
     """The Estonian lines set in the game font where the English ones were: each English line cleared (its
     pixels and its shade), the Estonian line centred on it on the same baseline, wrapped onto as many rows as the
     English. A line that doesn't fit so (it leaves the area, covers art or another label) is wrapped onto one or
     two more rows at the art's own row pitch, the block centred on the English label, when that fits."""
     en = content.image(asset, "en")
-    out = en.copy()
+    out = (base or en).copy()
     found = [h for lb in labels for r in lb.rows for h in r]
     shade = gf.find_shade(found[0], en) if found else {}
     clear = {}
@@ -729,7 +733,8 @@ def font_render(content: it.Content, asset: str, box: Rect, labels: list[Label],
                 q = (p[0] + dx, p[1] + dy)
                 if q not in h.pixels and en.getpixel(q) == c:
                     clear[q] = c
-    fill_text(out, clear)
+    if base is None:
+        fill_text(out, clear)
     bg = Counter(out.getpixel(p) for p in clear).most_common(1)[0][0] if clear else None
     en_lines = split_lines(entry.get("en") or "")
     et_lines = split_lines(text)
@@ -813,7 +818,8 @@ def font_render(content: it.Content, asset: str, box: Rect, labels: list[Label],
     return Candidate(text, out, fits, "".join(sorted(set(missing))), made=made, fonts=[font.name] if font else [])
 
 
-def candidates(content: it.Content, asset: str, rect: Rect, entry: dict, pool: list[Line] = ()) -> list[Candidate]:
+def candidates(content: it.Content, asset: str, rect: Rect, entry: dict, pool: list[Line] = (),
+               base: Image.Image | None = None) -> list[Candidate]:
     """Renders of the area's candidate texts; ``rect`` is (x, y, w, h) as in the inventory; ``pool`` the
     asset's other lines (see asset_lines)."""
     box = (rect[0], rect[1], rect[0] + rect[2], rect[1] + rect[3])
@@ -833,7 +839,7 @@ def candidates(content: it.Content, asset: str, rect: Rect, entry: dict, pool: l
         if labels is None:
             labels = font_labels(content, asset, box, entry)
         if labels:
-            out.append(font_render(content, asset, box, labels, entry, text))
+            out.append(font_render(content, asset, box, labels, entry, text, base))
             continue
         if lines is None:
             lines = harvest(content, asset, box, entry)
@@ -846,7 +852,7 @@ def candidates(content: it.Content, asset: str, rect: Rect, entry: dict, pool: l
             out.append(Candidate(text, content.image(asset, "en"), False, "",
                                  "no automatic render: the English lines could not be matched to the text"))
             continue
-        out.append(render_text(content, asset, box, lines, text))
+        out.append(render_text(content, asset, box, lines, text, base))
     return out
 
 
@@ -994,12 +1000,12 @@ def e_rows(rows: list[dict], decisions: dict) -> list[dict]:
     return out
 
 
-def hand_candidates(cut: it.Cutter, cand) -> list[Candidate]:
+def hand_candidates(cut: it.Cutter, cand, on_clean: bool = False) -> list[Candidate]:
     """Renders of a hand recipe (image_areas_e.Candidate): each text with its overrides; it fits when the strict
     render (the one that would ship) succeeds."""
     out = []
     for text, over in cand.texts:
-        area = replace(cand.area, **over)
+        area = replace(cand.area, on_clean=on_clean, **over)
         if text.lower().startswith("keep"):
             out.append(Candidate(text, cut.content.image(area.asset, "en"), True))
             continue
@@ -1027,6 +1033,7 @@ def write_phase_e(content: it.Content, images: Path, out: Path, scale: int = 4) 
 
     import image_areas_c
     import image_areas_e as ae
+    import image_clean
     import image_sheet
 
     d = out / "E"
@@ -1039,6 +1046,7 @@ def write_phase_e(content: it.Content, images: Path, out: Path, scale: int = 4) 
     all_rows = image_sheet.build_rows(inv, tx)
     rows = e_rows(all_rows, decisions)
     hand = {c.region: c for c in ae.CANDIDATES}
+    clean_regions = set(image_clean.by_region())
     report: dict = {"rows": [], "changed": []}
     body = []
     # shipped changes: the RENTSEL L (owner feedback 2026-12-07)
@@ -1092,11 +1100,11 @@ def write_phase_e(content: it.Content, images: Path, out: Path, scale: int = 4) 
             counts["rows"] += 1
             counts["areas"] += len(row["regions"])
             e, region = row["entry"], row["regions"][0]
-            rect = tuple(region["rect"])
+            rect = ae.rect_of(region["id"], tuple(region["rect"]))
             en = content.image(asset, "en")
             stem = f"e{n:03d}"
             if region["id"] in hand:
-                cands = hand_candidates(cut, hand[region["id"]])
+                cands = hand_candidates(cut, hand[region["id"]], region["id"] in clean_regions)
                 vb = hand[region["id"]].area.context or view_box(rect, en)
                 note = hand[region["id"]].note
             else:
@@ -1108,7 +1116,9 @@ def write_phase_e(content: it.Content, images: Path, out: Path, scale: int = 4) 
                         pools[asset] = asset_lines(content, asset, [(tuple(g["rect"]), r["entry"]) for r in text_rows
                                                                     for g in r["regions"] if g["asset"] == asset])
                     return pools[asset]
-                cands = candidates(content, asset, rect, e, pool)
+                # areas with a clean base (tools/image_clean.py) are drawn on it, not cleared per render
+                base = image_clean.clean_sheet(content, asset) if region["id"] in clean_regions else None
+                cands = candidates(content, asset, rect, e, pool, base)
             magnify(en, vb, scale).save(d / f"{stem}.en.png")
             figs = [_fig(d, f"{stem}.en.png", "English")]
             texts = []
