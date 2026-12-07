@@ -91,6 +91,14 @@
   .copy.on .k { color:var(--accent); font-weight:600; }
   .copy .et.odd { color:var(--warn); }
   .help { color:var(--muted); font-size:12px; margin-top:16px; line-height:1.9; }
+  .rate { display:flex; gap:6px; flex-wrap:wrap; margin:6px 0 2px; }
+  .rate button { display:flex; flex-direction:column; align-items:center; min-width:86px; padding:4px 8px; }
+  .rate button small { font-size:11px; color:var(--muted); }
+  .rate button.on small { color:#fff; }
+  table.rep { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; margin:4px 0; }
+  table.rep th, table.rep td { padding:2px 8px; text-align:right; border-bottom:1px solid var(--line); }
+  table.rep th:first-child, table.rep td:first-child { text-align:left; }
+  table.rep th { color:var(--muted); font-weight:600; }
 </style>
 </head>
 <body>
@@ -101,7 +109,9 @@
   <div class="tabs">
     <button id="m-browse" class="on" onclick="setMode('browse')">Browse</button>
     <button id="m-queue" onclick="setMode('queue')">Worst first</button>
+    <button id="m-rate" onclick="setMode('rate')" title="rate the calibration sample (issue #12)">Rate</button>
   </div>
+  <div id="calib" class="small" hidden></div>
   <input id="q" type="search" placeholder="Search English, Estonian, id, key  (/)">
   <h2>Filters</h2>
   <label class="f">Group <select id="f-group"><option value="">all</option></select></label>
@@ -120,7 +130,8 @@
   <div class="help">
     <kbd>j</kbd>/<kbd>↓</kbd> next · <kbd>k</kbd>/<kbd>↑</kbd> previous<br>
     <kbd>a</kbd> approve · <kbd>e</kbd> edit · <kbd>f</kbd> flag · <kbd>g</kbd> use Grok's<br>
-    <kbd>Ctrl</kbd>+<kbd>Enter</kbd> save · <kbd>Esc</kbd> cancel · <kbd>/</kbd> search
+    <kbd>Ctrl</kbd>+<kbd>Enter</kbd> save · <kbd>Esc</kbd> cancel · <kbd>/</kbd> search<br>
+    Rate: <kbd>1</kbd>–<kbd>5</kbd> naturalness, then <kbd>a</kbd> or <kbd>e</kbd>
   </div>
 </aside>
 <section id="list"><div id="listhead"></div><div id="rows"></div><div id="more"></div></section>
@@ -128,7 +139,10 @@
 <div id="toast"></div>
 <script>
 "use strict";
-const S = { mode: "browse", asset: "", rows: [], total: 0, sel: -1, cur: null, editing: null, loading: false, gen: 0, meta: null };
+const S = { mode: "browse", asset: "", rows: [], total: 0, sel: -1, cur: null, editing: null, loading: false, gen: 0, meta: null,
+            nat: null };
+// Calibration (issue #12): naturalness 1-5, saved with approve (needed no edit) or edit (needed one).
+const NAT = {1: "wrong / not Estonian", 2: "awkward", 3: "understandable, translated", 4: "good", 5: "native"};
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const LANGS = {de: "DE", ru: "RU", fr: "FR"};
@@ -200,8 +214,40 @@ async function loadTree() {
 }
 
 function setMode(m) {
-  S.mode = m; $("m-browse").classList.toggle("on", m === "browse"); $("m-queue").classList.toggle("on", m === "queue");
+  S.mode = m;
+  for (const k of ["browse", "queue", "rate"]) $("m-" + k).classList.toggle("on", m === k);
+  $("calib").hidden = m !== "rate";
+  if (m === "rate") loadCalib();
   reload();
+}
+
+// Calibration sample (issue #12): progress in the sidebar, the report in the detail pane.
+async function loadCalib() {
+  const c = (await api("/api/calibration")).data;
+  if (c.error) { $("calib").textContent = c.error; return; }
+  $("calib").innerHTML = `<b>${c.rated} of ${c.size}</b> calibration lines rated${prog(c.rated, c.size)}
+    <div class="muted">${c.groups.map(g => `${esc(g.group)} ${g.rated}/${g.size}`).join(" · ")}</div>
+    <div class="acts"><button onclick="showReport()">Report</button></div>`;
+  return c;
+}
+const fmt = (v, d = 3) => v == null ? "–" : (+v).toFixed(d);
+async function showReport() {
+  const c = await loadCalib(); if (!c) return;
+  S.cur = null;
+  const sig = c.signals.map(s => `<div class="box"><h3>${esc(s.signal)} · ${s.n} rated lines</h3>
+    <div>AUC needed edit, lowest first <b>${fmt(s.auc_edit, 2)}</b> <span class="muted small">(0.5 chance, 1 perfect)</span>
+      · Spearman vs naturalness <b>${fmt(s.spearman, 2)}</b></div>
+    <table class="rep"><tr><th>mean signal</th>${[1, 2, 3, 4, 5].map(k => `<th>nat ${k}</th>`).join("")}<th>approved</th><th>edited</th></tr>
+      <tr><td></td>${[1, 2, 3, 4, 5].map(k => `<td title="${s.by_rating[k].n} lines">${fmt(s.by_rating[k].mean)}</td>`).join("")}
+        <td>${fmt(s.by_edit["0"])}</td><td>${fmt(s.by_edit["1"])}</td></tr></table>
+    <table class="rep"><tr><th>quartile (lowest first)</th><th>range</th><th>lines</th><th>edit rate</th><th>naturalness</th></tr>
+      ${s.quartiles.map((q, i) => `<tr><td>Q${i + 1}</td><td>${fmt(q.lo)}–${fmt(q.hi)}</td><td>${q.n}</td>
+        <td>${fmt(100 * q.edit_rate, 0)}%</td><td>${fmt(q.naturalness, 2)}</td></tr>`).join("")}</table></div>`).join("");
+  $("detail").innerHTML = `<h1>Calibration report</h1>
+    <p class="muted">${c.rated} of ${c.size} lines rated, ${c.edited} needed an edit; ${c.proofread_before} sample lines
+      had been proofread before the sample was drawn. Signal values are the ones stored when the sample was drawn.</p>
+    <div class="box"><h3>Ratings</h3>${[1, 2, 3, 4, 5].map(k => `<span class="pill">${k} ${esc(NAT[k])}: ${c.naturalness[k]}</span>`).join(" ")}</div>
+    ${sig}`;
 }
 
 async function reload(keepId) {
@@ -209,7 +255,11 @@ async function reload(keepId) {
   $("rows").innerHTML = "";
   $("assetf").innerHTML = S.asset ? `Asset: <b>${esc(S.asset)}</b> <button onclick="S.asset='';reload();loadTree()">×</button>` : "";
   await loadMore();
-  const i = keepId ? S.rows.findIndex(r => r.id === keepId) : 0;
+  let i = keepId ? S.rows.findIndex(r => r.id === keepId) : 0;
+  if (!keepId && S.mode === "rate") {  // continue at the first line not rated yet
+    for (let n = 0; n < 20 && S.rows.every(r => r.rating) && S.rows.length < S.total; n++) await loadMore();
+    i = Math.max(S.rows.findIndex(r => !r.rating), 0);
+  }
   if (S.rows.length) select(Math.max(i, 0));
   else $("detail").innerHTML = `<p class="muted">No lines match.</p>`;
 }
@@ -228,7 +278,8 @@ async function loadMore() {
   S.rows.push(...data.rows);
   $("rows").insertAdjacentHTML("beforeend", data.rows.map((r, j) => rowHtml(r, start + j)).join(""));
   for (const el of $("rows").querySelectorAll(".r:not([data-b])")) { el.dataset.b = 1; el.onclick = () => select(+el.dataset.i); }
-  $("listhead").textContent = `${S.total} ${$("f-grouped").checked ? "distinct lines" : "lines"} · ${S.mode === "queue" ? "worst first" : "game order"}`;
+  $("listhead").textContent = S.mode === "rate" ? `${S.total} calibration lines · rating order`
+    : `${S.total} ${$("f-grouped").checked ? "distinct lines" : "lines"} · ${S.mode === "queue" ? "worst first" : "game order"}`;
   $("more").textContent = S.rows.length >= S.total ? (S.total ? "End of list" : "") : "Scroll for more";
 }
 
@@ -237,7 +288,9 @@ function rowHtml(r, i) {
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
     <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
       ${r.copies > 1 ? `<span class="pill" title="identical English in ${r.copies} rows">×${r.copies}</span>` : ""}${r.differ ? '<span class="pill bad" title="the copies ship different Estonian">differs</span>' : ""}
-      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}</div>
+      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}
+      ${r.proofread_before ? '<span class="pill" title="a person had proofread this line before the sample was drawn">proofread before</span>' : ""}
+      ${r.rating ? `<span class="pill ok" title="naturalness ${r.rating.naturalness}, ${r.rating.needed_edit ? "edited" : "approved"}">${r.rating.naturalness}${r.rating.needed_edit ? " · edited" : ""}</span>` : ""}</div>
     <div class="en">${esc(r.en)}</div>
     <div class="et${r.et == null ? " none" : ""}">${r.et == null ? esc("not shipped: " + r.ship) : esc(r.et)}</div></div>`;
 }
@@ -245,13 +298,23 @@ function rowHtml(r, i) {
 async function select(i) {
   if (i < 0 || i >= S.rows.length) return;
   const old = $("r" + S.sel); if (old) old.classList.remove("on");
-  S.sel = i; S.editing = null;
+  S.sel = i; S.editing = null; S.nat = null;
   const el = $("r" + i); el.classList.add("on"); el.scrollIntoView({block: "nearest"});
   if (i >= S.rows.length - 5) loadMore();
   const id = S.rows[i].id;
   const {data} = await api("/api/row/" + id);
   if (S.rows[S.sel]?.id !== id) return;
-  S.cur = data; renderDetail();
+  S.cur = data; S.nat = data.rating?.naturalness ?? null; renderDetail();
+}
+
+function rateHtml(d) {
+  return `<div class="box"><h3>How natural is the Estonian? <kbd>1</kbd>–<kbd>5</kbd>, then approve (needed no edit) or edit
+      ${d.rating ? ` · rated ${d.rating.naturalness}${d.rating.needed_edit ? ", edited" : ", approved"} ${esc(d.rating.created)}` : ""}</h3>
+    <div class="rate">${[1, 2, 3, 4, 5].map(k => `<button class="${S.nat === k ? "on" : ""}" onclick="setNat(${k})">${k}<small>${esc(NAT[k])}</small></button>`).join("")}</div></div>`;
+}
+function setNat(k) {
+  S.nat = k;
+  for (const [j, b] of [...$("detail").querySelectorAll(".rate button")].entries()) b.classList.toggle("on", j + 1 === k);
 }
 
 function renderDetail(check) {
@@ -276,7 +339,8 @@ function renderDetail(check) {
       <div>${chipHtml(g.chips)}</div>${g.problems.length ? `<div class="errs small">${esc(g.problems.join(", "))}</div>` : ""}</div>`).join("")}
     ${d.consistency?.length ? `<div class="box"><h3>Consistency check</h3><ul class="warns">${d.consistency.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
     ${d.copies.length ? copiesHtml(d) : ""}
-    ${scores.length ? `<div class="box scores"><h3>Scores</h3>${scores.map(([k, v]) => `<span>${esc(k)} <b>${(+v).toFixed(3)}</b></span>`).join("")}</div>` : ""}
+    ${S.mode === "rate" ? rateHtml(d) : ""}
+    ${scores.length && S.mode !== "rate" ? `<div class="box scores"><h3>Scores</h3>${scores.map(([k, v]) => `<span>${esc(k)} <b>${(+v).toFixed(3)}</b></span>`).join("")}</div>` : ""}
     <div class="acts">
       <button class="primary" onclick="send('approve')" ${d.chosen == null ? "disabled" : ""}>Approve <kbd>a</kbd></button>
       <button onclick="startEdit()">Edit <kbd>e</kbd></button>
@@ -393,6 +457,10 @@ async function send(action, text) {
   if (action === "edit") body.text = text;
   if (action === "flag") body.note = $("note")?.value || "";
   if (action === "revert") Object.assign(body, text);
+  if (S.mode === "rate" && action !== "flag") {
+    if (S.nat == null) { toast("Pick naturalness 1–5 first"); return; }
+    body.naturalness = S.nat;
+  }
   const ids = copyIds(); if (ids && ids.length > 1) body.ids = ids;
   const {status, data} = await api("/api/review", body);
   if (status !== 200) {
@@ -410,7 +478,8 @@ async function send(action, text) {
   const fresh = (await api("/api/row/" + d.id)).data;
   if (i >= 0 && S.rows[i]?.id === d.id) {
     Object.assign(S.rows[i], {et: fresh.et, ship: fresh.ship, grok_auto: fresh.grok_auto, done: action !== "flag", flagged: action === "flag",
-                              differ: new Set(fresh.copies.map(c => c.norm)).size > 1});
+                              differ: new Set(fresh.copies.map(c => c.norm)).size > 1, rating: fresh.rating});
+    if (S.mode === "rate") loadCalib();
     $("r" + i).outerHTML = rowHtml(S.rows[i], i);
     $("r" + i).onclick = () => select(i); $("r" + i).dataset.b = 1;
     loadTree();
@@ -433,6 +502,7 @@ document.addEventListener("keydown", e => {
   else if (k === "f" && S.cur) { e.preventDefault(); startFlag(); }
   else if (k === "g" && S.cur?.grok.length) { e.preventDefault(); send("grok"); }
   else if (k === "/") { e.preventDefault(); $("q").focus(); }
+  else if (S.mode === "rate" && S.cur && /^[1-5]$/.test(k)) { e.preventDefault(); setNat(+k); }
 });
 
 init();

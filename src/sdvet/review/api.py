@@ -16,6 +16,11 @@ review row, oldest first, with who made it, what it did and when; the review who
 is marked. A save with action ``revert`` stores one of those versions again as a normal owner edit (same checks as
 an edit; nothing is deleted). Rows whose shipped text is an automatic Grok edit (``grok-review-auto`` decides) are
 marked ``grok_auto`` and can be listed with the ``grok_auto`` filter.
+
+Calibration (issue #12): mode ``rate`` lists the fixed calibration sample (``sdvet.review.calibration``) in rating
+order, each row with its newest rating. A save with ``naturalness`` (1-5, approve/edit/Grok/revert only) stores the
+rating on the row's owner review together with ``needed_edit`` (approve 0, any change 1); ``calibration()`` is the
+progress and the report comparing the ratings with each signal.
 """
 
 from __future__ import annotations
@@ -27,6 +32,7 @@ from collections import Counter, defaultdict
 from pathlib import Path
 
 from sdvet import consistency
+from sdvet.review import calibration
 from sdvet.build import ENGINE, choose, shipped_text, split_key
 from sdvet.db import DECISION_SQL, PEOPLE, PERSON_SQL, Store, is_person
 from sdvet.extract import GROUPS, group_of
@@ -310,8 +316,19 @@ class Review:
     def list(self, mode: str = "browse", offset: int = 0, limit: int = PAGE, grouped: bool = False, **f) -> dict:
         """One page of rows. browse/search: game order (group, asset, then extraction order = order in the file and
         in the event script). queue: the worst-first review queue (``Store.queue``) restricted to the filters.
+        rate: the calibration sample in rating order (never grouped: the sample has one copy of each line), each row
+        with ``pos``, ``proofread_before`` and its newest ``rating`` (or None).
         ``grouped``: identical lines (``copies``) shown once, at the first matching copy; ``total`` counts groups."""
         where, args = self._where(f)
+        if mode == "rate":
+            match = {r[0] for r in self.db.execute(f"SELECT s.id FROM strings s WHERE {where}", args)}
+            sample = [x for x in calibration.ensure(self.store) if x["string_id"] in match]
+            page = sample[offset:offset + limit]
+            ids = [x["string_id"] for x in page]
+            rated = calibration.ratings(self.store, ids)
+            extra = {x["string_id"]: {"pos": x["pos"], "proofread_before": x["proofread_before"],
+                                      "rating": rated.get(x["string_id"])} for x in page}
+            return {"total": len(sample), "offset": offset, "rows": self._brief(ids, extra)}
         if mode == "queue":
             match = {r[0] for r in self.db.execute(f"SELECT s.id FROM strings s WHERE {where}", args)}
             q = [r for r in self._queue() if r["id"] in match]
@@ -471,6 +488,7 @@ class Review:
                 "reviews": d["reviews"], "history": self.history(string_id),
                 "grok_auto": (self.store.decision(string_id) or {}).get("reviewer") == GROK_AUTO,
                 "context": self.context(d),
+                "rating": calibration.ratings(self.store, [string_id]).get(string_id),
                 "copies": self.group(string_id) if len(self.copies(string_id)) > 1 else [],
                 # findings of the last consistency run (made by the "inconsistent" filter), if any
                 "consistency": self._consistency_cache[2].get(string_id, []) if self._consistency_cache else None}
@@ -504,6 +522,12 @@ class Review:
                 return 422, {"error": f"not copies of row {sid}'s line: {strays}"}
             targets += [i for i in dict.fromkeys(wanted) if i != sid]
         action = data.get("action")
+        naturalness = data.get("naturalness")
+        if naturalness is not None:  # a calibration rating (issue #12), stored on row id's review only
+            if action == "flag":
+                return 400, {"error": "a flag cannot carry a naturalness rating"}
+            if isinstance(naturalness, bool) or not isinstance(naturalness, int) or not 1 <= naturalness <= 5:
+                return 400, {"error": "naturalness must be a whole number from 1 to 5"}
         if action == "flag":
             note = (data.get("note") or "").strip()
             for i in targets:
@@ -549,9 +573,14 @@ class Review:
         if errors:
             return 422, {"error": "check failed", "errors": errors, "warnings": warnings, **extra}
         for i, act, t in plan:
-            self.store.add_review(i, act, t, needed_edit=act != "accept", reviewer=REVIEWER)
+            self.store.add_review(i, act, t, needed_edit=act != "accept", reviewer=REVIEWER,
+                                  naturalness=naturalness if i == sid else None)
         return 200, {"ok": True, "warnings": warnings, **({"saved": targets} if len(targets) > 1 else {})}
 
+    # --- calibration (issue #12) ------------------------------------------------------------------------------
+    def calibration(self) -> dict:
+        """Progress through the calibration sample and the report (``calibration.report``)."""
+        return calibration.report(self.store)
 
     def _version(self, sid: int, data: dict) -> tuple[str | None, tuple[int, dict] | None]:
         """The text of one of the row's earlier versions (``review_id`` or ``candidate_id``), or an error answer."""
