@@ -544,7 +544,8 @@ def caption(r: Result, en_bands: list[int] | None = None) -> str:
         size = f"<br>line heights {size_text(r.bands)}"
         if en_bands:
             size += f" (English {size_text(en_bands)})"
-            if max(r.bands) > max(en_bands) + 2:
+            # line by line, only when both have as many lines (labels at other heights merge into one run)
+            if len(r.bands) == len(en_bands) and any(o > e + 2 for o, e in zip(r.bands, en_bands)):
                 size += " <span class=warn>taller than the English</span>"
     return f"<b>{html.escape(r.label)}</b> — {st}{note}{size}<div class=src>{src}</div>"
 
