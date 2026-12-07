@@ -29,16 +29,17 @@
     {"id": "fishing-tutorial", "asset": "LooseSprites/Cursors", "area": "645,1331,46,67", "what": "Fishing bar tutorial panel", "phase": "D", "status": "todo"},
     {"id": "fishing-hit", "asset": "LooseSprites/Cursors", "area": "610,1912,76,32", "what": "Fishing bite HIT! banner", "phase": "D", "status": "todo"},
     {"id": "fishing-max", "asset": "LooseSprites/Cursors", "area": "545,1921,53,19", "what": "Fishing MAX label (tr-TR already says MAKS.)", "phase": "D", "status": "todo"},
-    {"id": "success-banner", "asset": "LooseSprites/Cursors", "area": "27,1368,61,21", "what": "SUCCESS banner", "phase": "D", "status": "todo"},
+    {"id": "success-banner", "asset": "LooseSprites/Cursors", "area": "27,1368,61,21", "what": "SUCCESS banner -> TUBLI! (owner)", "phase": "D", "status": "done"},
     {"id": "hat-mouse", "asset": "LooseSprites/Cursors", "area": "600,1960,46,22", "what": "Hat Mouse shop sign HATS", "phase": "D", "status": "todo"},
-    {"id": "prairie-king", "asset": "LooseSprites/Cursors", "area": "129,1744,95,66", "what": "Journey of the Prairie King title, controls (353,1650,78,45), speech bubbles (608,1730 / 576,1793), THE END, coin letter", "phase": "D", "status": "todo"},
+    {"id": "prairie-king", "asset": "LooseSprites/Cursors", "area": "129,1744,95,66", "what": "Journey of the Prairie King title, controls (353,1650,78,45), speech bubbles (608,1730 / 576,1793), THE END, coin letter. Bubble 608,1730: owner decided SEE PUHAS SÜDA PÄÄSTAB MU!, does not fit (back to the owner)", "phase": "D", "status": "todo"},
     {"id": "controller-maps", "asset": "LooseSprites/ControllerMaps", "area": "17,10,477,269", "what": "Controller button map help cards (Xbox, PS x2, Switch Joy-Cons)", "phase": "D", "status": "todo"},
     {"id": "prairie-king-gamepad", "asset": "LooseSprites/ControllerMaps", "area": "680,156,161,97", "what": "Prairie King gamepad card L/R letters (4 copies)", "phase": "D", "status": "todo"},
     {"id": "crane-game", "asset": "LooseSprites/CraneGame", "area": "195,127,37,15", "what": "Crane game CREDITS/TIME labels (_international is wordless)", "phase": "D", "status": "todo"},
-    {"id": "movie-posters", "asset": "LooseSprites/Movies", "area": "18,4,87,57", "what": "Movie posters, sound effects and end card (ru-RU only variant)", "phase": "D", "status": "todo"},
+    {"id": "movie-posters", "asset": "LooseSprites/Movies", "area": "18,4,87,57", "what": "Movie posters, sound effects and end card (ru-RU only variant). Coldstar poster done (Ime Coldstari rantšos); Zuzu, Exploring and It Howls decided but do not fit or lack letters (back to the owner); the rest undecided", "phase": "D", "status": "todo"},
+    {"id": "poster-coldstar", "asset": "LooseSprites/Movies", "area": "17,640,88,50", "what": "Poster The Miracle at Coldstar Ranch -> Ime / Coldstari / rantšos (owner)", "phase": "D", "status": "done"},
     {"id": "item-letters", "asset": "Maps/springobjects", "area": "262,121,5,5", "what": "Letters on milk/goat milk jugs and the movie ticket item", "phase": "D", "status": "todo"},
     {"id": "xbox-profile", "asset": "Minigames/Xb1ProfileButton", "area": "0,187,74,116", "what": "Xbox 'Switch profile' button", "phase": "D", "status": "todo"},
-    {"id": "joja-intro", "asset": "Minigames/jojacorps", "area": "182,38,87,70", "what": "Joja office intro: wall signs, slogans, 'Terminated' sticker", "phase": "D", "status": "todo"},
+    {"id": "joja-intro", "asset": "Minigames/jojacorps", "area": "182,38,87,70", "what": "Joja office intro: wall signs, slogans, 'Terminated' sticker (owner: VALLANDATUD, does not fit: back to the owner)", "phase": "D", "status": "todo"},
     {"id": "mobile-atlas", "asset": "LooseSprites/MobileAtlas_manually_made", "area": "181,2,45,65", "what": "Mobile fishing tutorial and coin letters (probably unused on PC)", "phase": "D", "status": "todo"},
     {"id": "sign-cinema-tickets", "asset": "Maps/<season>_town", "area": "194,997,60,35", "what": "Cinema sign TICKETS -> PILETID (owner; all four seasons)", "phase": "C", "status": "done"},
     {"id": "sign-cinema-movies", "asset": "Maps/<season>_town", "area": "94,1055,85,17", "what": "Cinema sign MOVIES -> KINO (owner; all four seasons)", "phase": "C", "status": "done"},
@@ -66,6 +67,6 @@
     {"id": "sign-shop-interior", "asset": "Maps/townInterior", "area": "192,946,32,12", "what": "Shop tags FISH/MILK/MEAT, SALE, FRESH 'n CHEAP banner, FOR SALE, COAL, BULLETIN", "phase": "C", "status": "todo"},
     {"id": "sign-arcade", "asset": "Maps/townInterior", "area": "17,672,158,32", "what": "Saloon ARCADE sign", "phase": "C", "status": "todo"},
     {"id": "sign-clinic-flu", "asset": "Maps/townInterior", "area": "145,434,12,6", "what": "Clinic FLU poster (owner: KÖHA, does not fit in 12 px: back to the owner)", "phase": "C", "status": "todo"},
-    {"id": "billboard-seeds", "asset": "LooseSprites/Billboard", "area": "275,114,53,76", "what": "Calendar picture: Pierre's seed poster (this is the 'High quality seeds' sign; there is no separate map sign)", "phase": "D", "status": "todo"}
+    {"id": "billboard-seeds", "asset": "LooseSprites/Billboard", "area": "275,114,53,76", "what": "Calendar picture: Pierre's seed poster (this is the 'High quality seeds' sign; there is no separate map sign). Owner: Kvaliteetsed seemned! Ainult Pierre'is, does not fit: back to the owner", "phase": "D", "status": "todo"}
   ]
 }

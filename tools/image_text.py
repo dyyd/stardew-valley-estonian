@@ -131,11 +131,14 @@ class Src:
     # the stroke it belongs to)
     by_ink: bool = False
     # the box holds only the word on a flat plate: its text is every pixel not of the plate colour (the most
-    # common one), without comparing variants (they share stroke pixels at the same places)
+    # common one; with ``inks``: the pixels of those colours), without comparing variants (they share stroke
+    # pixels at the same places)
     plain: bool = False
     # the background is the colour of this pixel of the English image (a box mostly filled by letters would
     # vote for the letter fill)
     bg_at: tuple[int, int] | None = None
+    # only pixels of these exact colours are text (letters drawn over a busy background such as a horizon line)
+    inks: tuple[Colour, ...] = ()
 
 
 @dataclass
@@ -168,9 +171,11 @@ class Cutter:
             pix = img.load()
             x0, y0, x1, y1 = src.box
             return {(x, y): pix[x, y] for y in range(y0, y1) for x in range(x0, x1)
-                    if not near(pix[x, y], plate, src.tol)}
+                    if (pix[x, y] in src.inks if src.inks else not near(pix[x, y], plate, src.tol))}
         bg = self.bg(src)
         px = self.frame(src.asset, src.box, src.langs).text(img, bg, src.tol)
+        if src.inks:
+            px = {p: c for p, c in px.items() if c in src.inks}
         return ink_pixels(px) if src.ink_only else px
 
     def glyphs(self, src: Src) -> list[Glyph]:
@@ -347,6 +352,16 @@ class TextArea:
     # exact colour swaps for letters from a variant that draws them in another shade (winter signs): (from, to)
     remap: tuple[tuple[Colour, Colour], ...] = ()
     bg_at: tuple[int, int] | None = None  # as Src.bg_at
+    inks: tuple[Colour, ...] = ()          # with clear="inks": the colours of the English letters
+    # several lines: the word is split at " / ", one (baseline row, centre x or None) per line
+    lines: tuple[tuple[int, float | None], ...] = ()
+    # with clear="plate": keep what every variant (also ru-RU and zh-CN) draws the same, e.g. a bubble's border
+    keep_frame: bool = False
+    # with clear="inks": every pixel of the ink colours in the box is English text, without comparing variants
+    # (an asset with one variant that draws its letters over the same places)
+    plain: bool = False
+    # with clear="inks": single ink pixels with no ink neighbour (stars in a night sky) are not text and stay
+    keep_specks: bool = False
 
     @property
     def colour_box(self) -> Rect:
@@ -385,6 +400,8 @@ def target_colours(cut: Cutter, area: TextArea) -> tuple[list[Colour], list[Colo
     px = frame.text(img, bg)
     if area.clear == "ink":
         px = ink_pixels(px)
+    if area.clear == "inks":
+        px = {p: c for p, c in px.items() if c in area.inks}
     return bg, palette(px)
 
 
@@ -430,15 +447,9 @@ class DrawnArea:
         return out
 
 
-def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img: Image.Image | None = None,
-           strict: bool = True) -> Image.Image:
-    """The English image with ``word`` (default ``area.word``) drawn into the area and its copies. With
-    ``strict=False`` (previews of alternatives that don't fit) letters may spill out of the box."""
-    if isinstance(area, DrawnArea):
-        return area.paint(img or cut.content.image(area.asset, "en"))
-    word = area.word if word is None else word
-    out = (img or cut.content.image(area.asset, "en")).copy()
-    bg, ink = target_colours(cut, area)
+def _set_line(cut: Cutter, area: TextArea, word: str, base: int, centre: float | None, bg, ink):
+    """(pixels, width, left x) of one line of ``word`` on row ``base``, centred on ``centre`` (default: the
+    English text's centre) or starting at ``area.left``."""
     letters = [None if ch == " " else area.letters(cut, ch) for ch in word]
     # layout: glyph boxes ``spacing`` apart, a space adds ``space`` pixels
     xs, x = [], 0
@@ -454,17 +465,39 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
         x += letter.glyph.w
         prev = ch
     placed = [lt for lt in letters if lt is not None]
-    total = x
     if area.left is not None:
         left = area.left
     else:
-        centre = area.centre if area.centre is not None else english_centre(cut, area)
-        left = round(centre - total / 2)
+        c = centre if centre is not None else english_centre(cut, area)
+        left = round(c - x / 2)
     pixels: dict[tuple[int, int], Colour] = {}
     for letter, gx in zip(placed, xs):
         f = colour_fn(cut, area, letter, bg, ink)
         for (px_, py), c in letter.glyph.px.items():
-            pixels[(left + gx + px_, area.base + py)] = f(c, py)
+            pixels[(left + gx + px_, base + py)] = f(c, py)
+    return pixels, x, left
+
+
+def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img: Image.Image | None = None,
+           strict: bool = True) -> Image.Image:
+    """The English image with ``word`` (default ``area.word``) drawn into the area and its copies. With
+    ``strict=False`` (previews of alternatives that don't fit) letters may spill out of the box."""
+    if isinstance(area, DrawnArea):
+        return area.paint(img or cut.content.image(area.asset, "en"))
+    word = area.word if word is None else word
+    out = (img or cut.content.image(area.asset, "en")).copy()
+    bg, ink = target_colours(cut, area)
+    if area.lines:
+        parts = [w.strip() for w in word.split(" / ")]
+        if len(parts) != len(area.lines):
+            raise TextureError(f"{area.id}: {word!r} has {len(parts)} lines for {len(area.lines)}")
+        pixels, total, left = {}, 0, area.box[0]
+        for part_word, (base, centre) in zip(parts, area.lines):
+            px_, w, _ = _set_line(cut, area, part_word, base, centre, bg, ink)
+            pixels.update(px_)
+            total = max(total, w)
+    else:
+        pixels, total, left = _set_line(cut, area, word, area.base, area.centre, bg, ink)
     x0, y0, x1, y1 = area.box
     if area.leader is not None:
         row, step, last = area.leader
@@ -500,6 +533,8 @@ def english_centre(cut: Cutter, area: TextArea) -> float:
     px = frame.text(img, area_bg(cut, area))
     if area.clear == "ink":
         px = ink_pixels(px)
+    if area.clear == "inks":
+        px = {p: c for p, c in px.items() if c in area.inks}
     if not px:
         return (area.box[0] + area.box[2]) / 2
     xs = [x for x, _ in px]
@@ -547,9 +582,11 @@ def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 
     pix = img.load()
     if area.clear == "plate":  # a flat plate holding only the text: every pixel to the plate colour
         plate = row_bg(en, area.colour_box)[0]
+        keep = cut.frame(area.asset, area.box, SRC_LANGS).uni if area.keep_frame else {}
         for y in range(y0, y1):
             for x in range(x0, x1):
-                pix[x + dx, y + dy] = plate
+                if (x, y) not in keep:
+                    pix[x + dx, y + dy] = plate
         return
     if area.clear == "box":
         frame = cut.frame(area.asset, area.box, area.langs)
@@ -562,7 +599,16 @@ def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 
             for x in range(x0, x1):
                 pix[x + dx, y + dy] = bg[y - y0]
         return
-    text = cut.frame(area.asset, area.colour_box, area.langs).text(en, bg)
+    if area.plain:
+        epx = en.load()
+        text = {(x, y): epx[x, y] for y in range(y0, y1) for x in range(x0, x1)}
+    else:
+        text = cut.frame(area.asset, area.colour_box, area.langs).text(en, bg)
+    if area.clear == "inks":  # only the letters' own colours, to the row background (banded: the horizon line)
+        text = {p: c for p, c in text.items() if c in area.inks}
+        if area.keep_specks:
+            text = {(x, y): c for (x, y), c in text.items()
+                    if any((x + i, y + j) in text for i in (-1, 0, 1) for j in (-1, 0, 1) if i or j)}
     if area.clear == "ink":
         text = ink_pixels(text)
     for (x, y) in text:

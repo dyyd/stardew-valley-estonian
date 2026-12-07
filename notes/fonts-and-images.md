@@ -100,3 +100,24 @@
 - Automatic candidates do poorly on map signs. Many signs need letters that no variant draws, and some sheets
   have no Latin variants. Rows the renderer cannot draw show every official variant instead, so the owner sees
   the font and the room.
+
+## Phase D: banners, minigames, posters (2026-12-07)
+- `tools/image_areas_d.py`.
+- SUCCESS -> TUBLI!: the letters sit over the banner's horizon line, so only the two letter colours count as text
+  (`inks` with `clear="inks"`). Cleared pixels take their row's colour (`banded`), so the horizon closes up. The
+  letters are cut at the ink's empty columns (`by_ink`): T from es, U from en, B from tr, L from de, I from hu.
+  The "!" is hu's I with its stem cut above the last two rows.
+- The Miracle at Coldstar Ranch -> Ime / Coldstari / rantšos: Movies has only a ru-RU variant, so variants
+  can't be compared to find the text. Instead, every pixel of the three letter colours is text (`plain`), and
+  single-pixel stars stay (`keep_specks`). en's sparkle i-dot stays as a star (`moves` in place). Lines go on
+  `lines`. All letters come from en: I is T's stem with its foot serif on top, m is n with a second arch, i
+  gets a square dot, and š is s with a caron drawn in the face colour.
+- These are owner-decided but do not fit or cannot be built from the poster's own letters, so they go back to
+  the owner (`NOT_FITTING`, samples on the review page):
+  - Prairie King bubble: line 1 is 29 px in 28, and the umlaut rows need 27 rows in 26.
+  - VALLANDATUD: about 41 px on a 38 px sticker.
+  - Seed poster: KVALITEETSED is about 50 px on about 36 px.
+  - Zuzu City Express: LINNA EKSPRESS is 14 letters where ZUZU CITY's 9 fill the poster.
+  - Exploring Our Vibrant World: 16 letters where 13 fill the title.
+  - It Howls in the Rain: U, B, V, M and K are not in the title.
+- Kept unchanged by owner decision (no patch): MAX, the Movies sound effect (POP!), and the G coin letters.
