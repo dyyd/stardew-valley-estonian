@@ -1,0 +1,23 @@
+{
+  "format": 1,
+  "tables": {
+    "candidates": 108664,
+    "glossary": 2010,
+    "reviews": 5220,
+    "scores": 173906,
+    "strings": 15860
+  },
+  "stripped": {
+    "glossary.term_en": "the English term (the row's strings.en)",
+    "glossary.de": "the official German term (the row's strings.sources)",
+    "glossary.ru": "the official Russian term (the row's strings.sources)",
+    "strings.en": "the game's English line (copyrighted); en_hash is kept",
+    "strings.sources": "the official de/ru/fr translations of the line (copyrighted)",
+    "strings.speaker": "a character name read from the game files; sdvet.extract sets it again"
+  },
+  "referenced": {
+    "candidates": 2605,
+    "glossary": 389,
+    "reviews": 1
+  }
+}
