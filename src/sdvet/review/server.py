@@ -24,6 +24,12 @@ API (all JSON; the page in ``review.html`` is the only client):
   ``history`` (every version: engine drafts and review rows, oldest first, who/action/text/when, the shipped one
   marked), ``copies`` (every copy of an identical line, else empty) and ``consistency`` (the row's consistency findings from
   the last check run, or null before one).
+- ``GET /api/list?mode=rate``: the calibration sample (issue #12, ``sdvet.review.calibration``; drawn and stored in
+  ``calibration_sample`` on first use), in rating order, each row with ``pos``, ``proofread_before`` and ``rating``
+  (its newest naturalness/needed_edit, or null). The other filters apply too.
+- ``GET /api/calibration``: progress through the sample (``rated`` of ``size``, per group) and the report: per signal
+  the mean per naturalness rating and per approve/edit, Spearman against naturalness, ``auc_edit`` (how well sorting by
+  the signal lowest first puts needed edits first) and quartiles with edit rates.
 - ``GET /api/group/<id>``: every copy of the row's line (asset/key, speaker, shipped Estonian).
 - ``GET /api/consistency``: runs the consistency check (cached until the DB changes): summary and row count.
 - ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"revert"|"flag", "text"?, "note"?,
@@ -32,6 +38,8 @@ API (all JSON; the page in ``review.html`` is the only client):
   review or candidate id) again as an owner edit; history is never deleted.
   ``ids`` (copies of the row's line) or ``apply_to_group: true`` (all copies) saves the same review on each copy as
   its own review row, the text carried over by placeholder id and checked per copy (``copies`` in the answer).
+  ``naturalness`` (1-5, not with ``flag``) is a calibration rating, stored on row ``id``'s review with
+  ``needed_edit`` (approve 0, edit/Grok/revert 1).
 """
 
 from __future__ import annotations
@@ -87,6 +95,8 @@ def make_handler(review: Review):
                 elif path.startswith("/api/group/") and path[11:].isdigit():
                     rows = review.group(int(path[11:]))
                     self._json({"rows": rows} if rows else {"error": "not found"}, 200 if rows else 404)
+                elif path == "/api/calibration":
+                    self._json(review.calibration())
                 elif path == "/api/consistency":
                     summary, by_row = review.consistency()
                     self._json({"summary": summary, "rows": len(by_row)})
