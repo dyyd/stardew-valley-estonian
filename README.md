@@ -13,22 +13,22 @@ proofread by a person, worst lines first. Expect rough spots and please report t
 ## Progress
 
 <!-- progress:start -->
-| Layer | **Text** (15 809 lines) | **Images with text** (15) |
+| Layer | **Text** (15 870 lines) | **Images with text** (64) |
 |---|---|---|
 | **Translation** | | |
-| Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `███░░░░░░░` 27% |
-| Machine drafts (hints for the translator): TartuNLP + TranslateGemma (en/de/ru) | `█████░░░░░` 46% | n/a |
+| Translated: Claude Opus 5.5 (ships in the pack) | `██████████` 98% | `██░░░░░░░░` 25% |
+| Machine drafts (hints for the translator): TartuNLP + TranslateGemma (en/de/ru) | `██████████` 97% | n/a |
 | **Automatic checks** | | |
 | Hard checks: placeholders, glued case endings, font glyphs | `██████████` 98% | n/a |
-| Second-opinion review: Grok 4.7 | `██████████` 100% | n/a |
+| Second-opinion review: Grok 4.7 | `█░░░░░░░░░` 7% | n/a |
 | Meaning check: CometKiwi + back-translation (TartuNLP et→en) | `██████████` 98% | n/a |
 | Naturalness score: EstLLM-8B | `██████████` 98% | n/a |
 | **People** | | |
-| Proofread by a person | `░░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+| Proofread by a person | `█░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
 
 Each row is counted on its own: the layers are independent, and the translation works from the game's English, German, Russian and French lines, with the machine drafts as optional hints.
 
-<sub>Updated 2026-12-06 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
+<sub>Updated 2026-12-07 by `tools/progress.py`. A line counts as translated once the pack ships Estonian for it; proofread means a person read and approved it (in-game or in the review tool). Images are listed in [notes/images.json](notes/images.json).</sub>
 <!-- progress:end -->
 
 ## Installing
