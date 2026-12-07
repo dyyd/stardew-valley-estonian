@@ -4,7 +4,8 @@ Copyright (c) 2026 the stardew-valley-estonian authors. All rights reserved.
 
 "The translation" means the Estonian text and the Estonian images in the
 released language pack (`[CP] Eesti keel`) and the translation data in this
-repository (for example `data/glossary_decisions.json`).
+repository (for example `data/glossary_decisions.json`, `data/translations/` and the
+`db-backup` branch).
 
 You may:
 
