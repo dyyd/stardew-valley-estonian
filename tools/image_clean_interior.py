@@ -14,18 +14,13 @@ def plate(region: str, y: int, inks: tuple) -> Clean:
     return Clean(region, [Hole(box, colours=inks), Fill(box, PLATE, holes_only=True)])
 
 
-# The Movie Ticket item (springobjects@276,531): one dark red capital on a golden ticket whose highlight rings
-# (yellow, pale, orange) are redrawn around the letter in every language, so the background next to the letter
-# differs between en (T), tr-TR (B) and ru-RU (K). The main base is en's ticket, the alternatives tr-TR's and
-# ru-RU's, each copied from its variant: the letter's pixels (the ticket's dark red outline colour, inside the
-# outline) take the commonest colour of their neighbours, from the edge inwards.
+# The Movie Ticket item (springobjects@276,531): one dark red capital on a golden ticket. Inside the ticket's
+# yellow-and-orange ring, the letter and its pale highlight and orange shade fill the middle (x 277-282,
+# y 531-540), and every language redraws them around its own letter. The owner wants no trace of the letter, so
+# the whole middle becomes the ticket's plain yellow, the commonest colour of the ring and the middle (owner
+# review, 2026-12-07). The result is the same for every variant, so there are no alternatives.
 MOVIE_TICKET_BOX = (277, 531, 283, 541)
-MOVIE_TICKET_INK = (272, 532)  # the outline's dark red, which the letter shares
-
-
-def movie_ticket(lang: str) -> list:
-    return [*([Copy(MOVIE_TICKET_BOX, MOVIE_TICKET_BOX[:2], lang=lang)] if lang != "en" else []),
-            Hole(MOVIE_TICKET_BOX, (MOVIE_TICKET_INK,)), Inpaint(MOVIE_TICKET_BOX)]
+MOVIE_TICKET_YELLOW = (255, 244, 47, 255)
 
 
 RECIPES: list[Clean] = [
@@ -67,11 +62,7 @@ RECIPES: list[Clean] = [
     # Joja slogan panel: flat blue under the letters, the letter blue takes it
     Clean("Maps/townInterior@368,1042,48,13", [Hole((368, 1046, 416, 1052), colours=((104, 161, 226, 255),)),
                                                Fill((368, 1046, 416, 1052), (109, 116, 188, 255), holes_only=True)]),
-    Clean("Maps/springobjects@276,531,8,10", movie_ticket("en"),
-          uncertain="the highlight next to the letter is kept as the variant draws it, so it traces the letter",
-          revised="new: the letter removed, en's highlight around it rebuilt"),
-    *(Clean("Maps/springobjects@276,531,8,10", movie_ticket(lang), variant=f"{lang} ticket background",
-            uncertain="the highlight next to the letter traces that variant's letter",
-            revised="new: the background around the letter as an official variant draws it")
-      for lang in ("tr-TR", "ru-RU")),
+    Clean("Maps/springobjects@276,531,8,10", [Fill(MOVIE_TICKET_BOX, MOVIE_TICKET_YELLOW)],
+          revised="the whole middle (letter, highlight and shade) is the ticket's plain yellow; the tr-TR and "
+                  "ru-RU alternatives are gone (they would be the same)"),
 ]
