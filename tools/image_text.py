@@ -362,6 +362,9 @@ class TextArea:
     plain: bool = False
     # with clear="inks": single ink pixels with no ink neighbour (stars in a night sky) are not text and stay
     keep_specks: bool = False
+    # start from the clean base of the asset (tools/image_clean.py: the English text already removed and the art
+    # under it rebuilt) instead of clearing the English letters here; ``clear`` is then not used
+    on_clean: bool = False
 
     @property
     def colour_box(self) -> Rect:
@@ -485,6 +488,9 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
     if isinstance(area, DrawnArea):
         return area.paint(img or cut.content.image(area.asset, "en"))
     word = area.word if word is None else word
+    if area.on_clean and img is None:
+        import image_clean
+        img = image_clean.clean_sheet(cut.content, area.asset)
     out = (img or cut.content.image(area.asset, "en")).copy()
     bg, ink = target_colours(cut, area)
     if area.lines:
@@ -516,7 +522,8 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
     if stray:
         raise TextureError(f"{area.id}: moved decoration leaves the box {area.box} at {stray[0]}")
     for dx, dy in [(0, 0), *area.copies]:
-        clear(cut, area, out, dx, dy)
+        if not area.on_clean:
+            clear(cut, area, out, dx, dy)
         pix = out.load()
         for (px_, py), c in decor.items():
             pix[px_ + dx, py + dy] = c
