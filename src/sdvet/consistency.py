@@ -10,7 +10,10 @@ Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every g
    (word boundary, case-insensitive, longest term first, optional plural -s/-es) must contain the decided Estonian
    (stem-aware: ``has_form``); **rejected**: such a row lacks it and has one of the entry's ``rejected`` forms
    instead. A rejected form is only looked for in rows whose English has the term: the same Estonian word can be
-   right for another English word (päkapikk is rejected for Dwarf but is the word for Elf).
+   right for another English word (päkapikk is rejected for Dwarf but is the word for Elf). Both texts are checked
+   without their codes (``plain``): "%farm", "[farmer name]" and event commands ("/emote farmer 16/") are not words.
+   An entry's ``also`` lists other Estonian (plain prefixes, case-insensitive) that is right for another sense of the
+   term: "farmer girl" is talutüdruk, not talunik.
 2. **identical**: rows whose masked English is the same (``group_key``: placeholders numbered in order, runtime
    inserts equal; a different portrait code or speaker does not split a group) but whose shipped Estonian differs,
    compared with the codes aligned to the English placeholder ids. Bundle names in ``Data/Bundles`` (field 6) are
@@ -97,6 +100,16 @@ def has_form(et: str, form: str, word_start: bool = False) -> bool:
         words = WORD.findall(text)
         return all(any(w.startswith(s) for s in alts for w in words) for alts in st)
     return all(any(s in text for s in alts) for alts in st)
+
+
+# an event command pasted into a dialogue string ('$h"/emote farmer 16/pause 1000/speak Shane "'): from '"/' to the
+# next quote
+EVENT_CMD = re.compile(r'"/[^"]*"?')
+
+
+def plain(text: str) -> str:
+    """`text` without its codes (``mask``) and event commands: what the player reads, for looking up words."""
+    return PH.sub(" ", mask(EVENT_CMD.sub(" ", text))[0])
 
 
 def norm(et: str) -> str:
@@ -276,7 +289,7 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     occ: dict[str, list[int]] = defaultdict(list)
     if rx:
         for i, r in rep.rows.items():
-            for key in dict.fromkeys(m.group(1).lower() for m in rx.finditer(PH.sub(" ", r["en"]).lower())):
+            for key in dict.fromkeys(m.group(1).lower() for m in rx.finditer(plain(r["en"]).lower())):
                 occ[key].append(i)
     # decided names that keep a translated English word ("Stardrop Saloon" stays while Stardrop -> Tähepiisk) are
     # blanked out before looking for a left-in English name
@@ -288,9 +301,10 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
         d = dec[key]
         found: dict[tuple[str, str], list[int]] = defaultdict(list)
         rejected = [f for f in d.get("rejected") or [] if f and f.lower() != d["et"].lower()]
+        also = [a.lower() for a in d.get("also") or [] if a]
         for i in ids:
-            et = rep.rows[i]["et"]
-            if has_form(et, d["et"]):
+            et = plain(rep.rows[i]["et"])
+            if has_form(et, d["et"]) or any(a in et.lower() for a in also):
                 continue  # a rejected form next to the decided one is not reported (often a different word)
             if hit := next((f for f in rejected if has_form(et, f, True) and not has_form(d["et"], f)), None):
                 found["rejected", hit].append(i)

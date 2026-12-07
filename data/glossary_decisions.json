@@ -1799,5 +1799,27 @@
       "Elu maast"
     ],
     "reason": "Owner decision 2026-12-07 (#28): TV tips show title. 'maast' reads as picking something up from the ground (võtsin maast), so the farm-tips name Talutarkused is used; in sentences it stays in quotes after saade (saate „Talutarkused“)."
+  },
+  {
+    "en": "Farm",
+    "et": "talu",
+    "rejected": [
+      "farm",
+      "farmi"
+    ],
+    "reason": "Owner decision 2026-12-07: be consistent: the farm is always talu (talus, tallu, taluga, talud), never farm. Where the farm's name is pasted in a UI label it is Talu \"{0}\" (name in quotes, uninflected); dialogue keeps \"%farm talus\". Farm types: Tavaline talu, Metsatalu, Jõetalu, Mäetalu, Kõnnumaa talu, Nelja nurga talu, Rannatalu, Niidutalu, Kosetalu."
+  },
+  {
+    "en": "Farmer",
+    "et": "talunik",
+    "rejected": [
+      "farmer"
+    ],
+    "reason": "Owner decision 2026-12-07: the farmer (the person, the job) is always talunik (taluniku, talunikud; Talunikupüksid, talunikustiil), never farmer. Other senses keep their own word (also): Alex/Haley's 'farmer guy/girl' nickname talupoiss/talutüdruk, 'cactus farmer' kaktusekasvataja, the Fish Farmer's bundle Kalakasvataja.",
+    "also": [
+      "talupoi",
+      "talutüdruk",
+      "kasvataja"
+    ]
   }
 ]

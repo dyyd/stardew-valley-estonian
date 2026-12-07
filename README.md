@@ -153,8 +153,9 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
   Font Smasher's author expects it not to work with Font Settings.
 - **Runtime names can't be inflected.** The game pastes names and items into sentences (your name,
   your farm, a random item), and Estonian would normally add a case ending. Those sentences are
-  rephrased so the pasted word stays in its base form ("Mesi (X)", "sina ja X", "X talus"), which
-  can read a little stiff. The English "a/an" slots insert nothing.
+  rephrased so the pasted word stays in its base form ("Mesi (X)", "sina ja X", "X talus"; menus and
+  chat say *Talu "X"*), which can read a little stiff. The farm is always *talu* and the farmer
+  *talunik*. The English "a/an" slots insert nothing.
 - **Title-screen buttons** are built from letters cut out of the official translations' artwork.
   "Co-op" is **KOOS** because "Ühismäng" doesn't fit and the artwork has no H/M/G; the "Developed
   by" splash uses an upside-down *n* as the *u* in **Arendanud**.
