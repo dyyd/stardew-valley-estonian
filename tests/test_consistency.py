@@ -192,6 +192,24 @@ def test_real_glossary_enforces_loits_for_enchant():
     assert found == {("rejected", 1), ("rejected", 3), ("rejected", 6)}
 
 
+def test_real_glossary_enforces_talu_and_talunik():
+    """Owner decision 2026-12-07: the farm is always talu and the farmer always talunik. Codes that contain the
+    word (%farm, [farmer name], event commands) are not words, and the nicknames keep their own word (also)."""
+    rep = c.check(rows(
+        ("{0} Farm has earned 15,000g.", 'Farm "{0}" on teeninud 15 000g.'),  # 1 rejected
+        ("{0} Farm has earned 50,000g.", 'Talu "{0}" on teeninud 50 000g.'),  # 2 ok
+        ("Welcome to %farm Farm!", "Tere tulemast %farm talusse!"),  # 3 ok
+        ("I love %farm!", "Ma armastan %farm!"),  # 4 %farm is a code, not the term
+        ("It's farmer {0}!", "Oh, farmer {0}!"),  # 5 rejected
+        ("It's farmer {0}!", "Oh, talunik {0}!"),  # 6 ok
+        ("{0} [farmer name]: kicks.", "{0} [farmer name]: viskab välja."),  # 7 the insert is a code
+        ('Hi!$h"/emote farmer 16/speak Shane "Bye.', 'Tere!$h"/emote farmer 16/speak Shane "Head aega.'),  # 8 command
+        ("Hey, farmer girl.", "Hei, talutüdruk."),  # 9 another sense (also)
+    ), c.load_decisions())
+    found = {(f.kind, f.term, i) for f in rep.findings for i in f.ids if f.kind != "identical"}
+    assert found == {("rejected", "Farm", 1), ("rejected", "Farmer", 5)}
+
+
 def test_bundle_names_are_grouped_apart():
     """A bundle's display name (Data/Bundles field 6) is a genitive attribute ("{0} pakk"), not the item."""
     rows_ = [({"id": 1, "asset": "Data/Bundles", "key": "Fish Tank/11#f6", "en": "Crab Pot"}, "Krabimõrra"),

@@ -115,8 +115,9 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
   tavaliseks pruuniks. Font Smasheri autori sõnul ei tööta see koos modiga Font Settings.
 - **Mängu lisatud nimesid ei saa käänata.** Mäng paneb lausetesse nimesid ja esemeid (sinu nimi,
   sinu talu, juhuslik ese) ning eesti keeles tuleks neile tavaliselt lisada käändelõpp. Need laused
-  on ümber sõnastatud nii, et lisatud sõna jääb algvormi ("Mesi (X)", "sina ja X", "X talus"), mis
-  võib kõlada veidi kangelt. Inglise "a/an" kohale ei lisata midagi.
+  on ümber sõnastatud nii, et lisatud sõna jääb algvormi ("Mesi (X)", "sina ja X", "X talus";
+  menüüdes ja vestluses *Talu "X"*), mis võib kõlada veidi kangelt. Farm on alati *talu* ja farmer
+  *talunik*. Inglise "a/an" kohale ei lisata midagi.
 - **Avaekraani nupud** on kokku pandud tähtedest, mis on välja lõigatud ametlike tõlgete piltidelt.
   "Co-op" on **KOOS**, sest "Ühismäng" ei mahu ära ja piltidel pole tähti H, M ega G. Vaheekraanil
   "Developed by" on sõnas **Arendanud** *u* asemel tagurpidi *n*.
