@@ -90,10 +90,9 @@ DERBY = erase((69, 134, 120, 165), [(105, 91, 41, 255), (142, 110, 49, 255)], (1
 
 # --- Maps/MovieTheaterJoja_TileSheet ----------------------------------------------------------------------------
 
-# Joja poster: the logo word and slogan in light blue on flat blue; the sparkle mark right of the logo (not a
-# letter) is kept.
-JOJA = erase((27, 138, 117, 177), [(145, 154, 247, 255), (167, 190, 247, 255)], (104, 113, 213, 255),
-             keep=[(88, 145, 106, 161)])
+# Joja poster: the Joja wordmark (a brand, not translated) and the sparkle mark beside it stay; only the slogan
+# under them (rows 168-176), light blue on flat blue, goes.
+JOJA = erase((27, 168, 117, 177), [(145, 154, 247, 255), (167, 190, 247, 255)], (104, 113, 213, 255))
 
 # --- Maps/desert_festival_tilesheet(_text) ----------------------------------------------------------------------
 
@@ -117,7 +116,8 @@ RECIPES: list[Clean] = [
     Clean("Maps/FishingDerbyTiles@5,131,23,25", SQUID),
     Clean("Maps/FishingDerbyTiles@40,131,19,19", FEST),
     Clean("Maps/FishingDerbyTiles@69,134,54,33", DERBY),
-    Clean("Maps/MovieTheaterJoja_TileSheet@27,138,90,39", JOJA),
+    Clean("Maps/MovieTheaterJoja_TileSheet@27,138,90,39", JOJA,
+          revised="the Joja wordmark (a brand) stays; only the slogan is removed"),
     Clean("Maps/desert_festival_tilesheet@171,308,34,16", CRATE),
     # English letters drawn on transparency (the sign plate is elsewhere): nothing stays
     Clean("Maps/desert_festival_tilesheet_text@48,0,32,30", erase((48, 0, 80, 30), [(78, 128, 66, 255), (150, 150, 114, 255)], CLEAR)),

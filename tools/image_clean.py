@@ -365,12 +365,16 @@ def inpaint(w: Work, box: Rect | None = None, radius: int = 1, axis: str = "", g
 class Clean:
     """The recipe of one area (``region``: the inventory id ``asset@x,y,w,h``): operations applied in order.
     ``uncertain``: what had to be guessed (the review page flags it); ``impossible``: the art can't be rebuilt
-    (the clean base is a best effort)."""
+    (the clean base is a best effort). ``variant``: an alternative base of the same region (e.g. a wider plate
+    from an official variant) for the text step to choose from; the base without a variant is the one
+    ``clean_sheet`` uses. ``revised``: what changed after an owner review (highlighted on the page)."""
     region: str
     ops: list
     note: str = ""
     uncertain: str = ""
     impossible: str = ""
+    variant: str = ""
+    revised: str = ""
 
     @property
     def asset(self) -> str:
@@ -378,12 +382,18 @@ class Clean:
 
     @property
     def rect(self) -> Rect:
+        """The region's text box (image_areas_e.RECT_FIXES when the inventory rect misses part of the text)."""
+        import image_areas_e
         x, y, w, h = (int(v) for v in self.region.split("@")[1].split(","))
+        x, y, w, h = image_areas_e.rect_of(self.region, (x, y, w, h))
         return (x, y, x + w, y + h)
 
     @property
     def name(self) -> str:
-        return self.region.replace("/", "_")
+        stem = self.region.replace("/", "_")
+        if not self.variant:
+            return stem
+        return stem + "~" + "".join(c if c.isalnum() else "-" for c in self.variant.lower()).strip("-")
 
 
 def seasonal(regions: list[str], ops, **kw) -> list[Clean]:
@@ -424,7 +434,8 @@ def recipes() -> list[Clean]:
 
 
 def by_region() -> dict[str, Clean]:
-    return {r.region: r for r in recipes()}
+    """The main base of every region (alternatives left out)."""
+    return {r.region: r for r in recipes() if not r.variant}
 
 
 _SHEETS: dict = {}
@@ -436,14 +447,14 @@ def clean_sheet(content: Content, asset: str) -> Image.Image:
     if key not in _SHEETS:
         w = Work(content, asset)
         for r in recipes():
-            if r.asset == asset:
+            if r.asset == asset and not r.variant:
                 apply(w, r)
         _SHEETS[key] = w.img
     return _SHEETS[key].copy()
 
 
 def has_clean(region_or_asset: str) -> bool:
-    return any(r.region == region_or_asset or r.asset == region_or_asset for r in recipes())
+    return any(r.region == region_or_asset or r.asset == region_or_asset for r in recipes() if not r.variant)
 
 
 # --- review page ------------------------------------------------------------------------------------------------
@@ -489,6 +500,8 @@ img{image-rendering:pixelated;display:block;max-width:100%;height:auto}
 .warn{color:var(--warn)} .ok{color:var(--ok)} .muted{color:var(--muted);font-size:12px}
 nav{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:13px} nav a{color:inherit}
 .badge{font-size:12px;padding:1px 6px;border-radius:8px;border:1px solid var(--line)}
+.revised{border:3px solid #e0a000;box-shadow:0 0 0 3px rgba(224,160,0,.25)} .rev{background:#e0a000;color:#000}
+.alt{margin-left:28px;border-style:dashed}
 """
 
 
@@ -504,9 +517,10 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
     groups: dict[str, list[Clean]] = {}
     for r in rs:
         groups.setdefault(r.asset, []).append(r)
-    counts = {"areas": 0, "clean": 0, "uncertain": 0, "impossible": 0, "guessed_px": 0}
+    counts = {"areas": 0, "clean": 0, "uncertain": 0, "impossible": 0, "guessed_px": 0, "alternatives": 0,
+              "revised": 0}
     report = []
-    body, nav = [], []
+    body, nav, revised = [], [], []
     problem = {**{k: "unusable" for k in ae.UNUSABLE}, **{k: "nothing fits" for k in ae.NOTHING_FITS}}
     for gi, (asset, grs) in enumerate(sorted(groups.items())):
         nav.append(f'<a href="#g{gi}">{html.escape(asset)} ({len(grs)})</a>')
@@ -522,8 +536,11 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
             magnify(w.img, vb, scale).save(d / f"{r.name}.clean.png")
             diff_mask(w, vb, scale).save(d / f"{r.name}.diff.png")
             status = "impossible" if r.impossible else ("uncertain" if r.uncertain else "clean")
-            counts["areas"] += 1
-            counts[status] += 1
+            if r.variant:
+                counts["alternatives"] += 1
+            else:
+                counts["areas"] += 1
+                counts[status] += 1
             counts["guessed_px"] += len(w.guessed)
             flag = {"clean": "<span class=ok>clean</span>",
                     "uncertain": f"<span class=warn>uncertain: {html.escape(r.uncertain)}</span>",
@@ -532,23 +549,35 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
                            f"</figure>" for k, cap in (("en", "English"), ("clean", "clean base"),
                                                        ("diff", "changed (white), guessed (orange)")))
             why = problem.get(r.region)
-            body.append(f"<div class=area><b>{html.escape(r.region)}</b> "
-                        + (f"<span class=badge>{why}</span> " if why else "")
+            anchor = f"a-{r.name}".replace("@", "-").replace(",", "-").replace("~", "-")
+            rev = ""
+            if r.revised:
+                counts["revised"] += 1
+                revised.append(f'<li><a href="#{anchor}">{html.escape(r.region)}'
+                               + (f" ({html.escape(r.variant)})" if r.variant else "")
+                               + f"</a>: {html.escape(r.revised)}</li>")
+                rev = f"<span class='badge rev'>revised: {html.escape(r.revised)}</span> "
+            cls = "area" + (" revised" if r.revised else "") + (" alt" if r.variant else "")
+            alt = f"<span class=badge>alternative base: {html.escape(r.variant)}</span> " if r.variant else ""
+            body.append(f"<div class='{cls}' id='{anchor}'><b>{html.escape(r.region)}</b> " + alt + rev
+                        + (f"<span class=badge>{why}</span> " if why and not r.variant else "")
                         + f"{flag}<div class=muted>{len(w.changed)} px changed, {len(w.guessed)} guessed"
                         + (f"; {html.escape(r.note)}" if r.note else "") + f"</div><div class=row>{figs}</div></div>")
-            report.append({"region": r.region, "status": status, "uncertain": r.uncertain,
+            report.append({"region": r.region, "variant": r.variant, "revised": r.revised, "status": status, "uncertain": r.uncertain,
                            "impossible": r.impossible, "changed": len(w.changed), "guessed": len(w.guessed),
                            "box": list(box)})
     head = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>Clean image bases</title>"
             f"<style>{CSS}</style><h1>Clean bases: phase E areas without their English text</h1>"
             f"<p class=muted>{counts['areas']} areas: {counts['clean']} clean, {counts['uncertain']} uncertain, "
-            f"{counts['impossible']} impossible. Per area at {scale}× (nearest neighbour; magenta = transparent): "
+            f"{counts['impossible']} impossible; {counts['alternatives']} alternative bases (dashed). Per area at {scale}× (nearest neighbour; magenta = transparent): "
             "the English original, the clean base (no text: new text goes on it in a later step), and the pixels "
             "the recipe changed (white) or had to guess from their neighbours (orange). The art under the letters "
             "comes from the official variants where any of them shows it, otherwise it is drawn by hand from the "
             "surrounding pattern; every colour is one the image already has.</p>"
-            f"<nav>{''.join(nav)}</nav>")
+            f"<nav>{''.join(nav)}</nav>"
+            + (f"<h2>Revised after the owner's review ({counts['revised']}, framed in amber)</h2><ul>{''.join(revised)}"
+               "</ul>" if revised else ""))
     (d / "index.html").write_text(head + "\n".join(body), encoding="utf-8")
     (d / "report.json").write_text(json.dumps({"counts": counts, "areas": report}, indent=1), encoding="utf-8")
     return {"counts": counts, "areas": report}

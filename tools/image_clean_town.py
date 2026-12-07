@@ -59,21 +59,32 @@ class Glow:
 
 
 # The Stardrop Saloon's two lit signs. Upper sign: name in three lines with two scroll flourishes beside the
-# first line (removed with the letters: most variants have none), and an arrow ornament on the right edge (kept:
-# nearly every variant has it). Lower sign: two words with a wavy rule between them (removed with them).
+# first line, and an arrow ornament on the right edge. Lower sign: two words with a wavy rule between them. The
+# flourishes, the arrow and the wavy rule are the sign's decoration and stay (owner review, 2026-12-07); only the
+# letters (and their shade) go.
 SALOON_FRAME = frozenset({
     (285, 258), (286, 259), (317, 258), (316, 259),  # top corners
     (286, 285), (285, 286), (285, 287), (286, 287), (287, 287), (288, 287), (289, 287),  # bottom left corner
     (316, 285), (317, 286), (313, 287), (314, 287), (315, 287), (316, 287), (317, 287),  # bottom right corner
 })
 SALOON_ARROW = frozenset(pixels_of((313, 276, 318, 282)))
+SALOON_FLOURISHES = frozenset(pixels_of((285, 257, 296, 263))) | frozenset(pixels_of((307, 257, 317, 263)))
+# the wave between the two words (rows 300-302); the F's stem ends at (293, 300) and goes with the letters
+SALOON_RULE = frozenset(pixels_of((291, 300, 310, 303))) - {(293, 300)}
+# single dark dots, kept as decoration: the small ornament on the upper sign's bottom edge and the arrow's tail
+# (most variants draw them the same), and the dots either side of the first word and under the second
+SALOON_DOTS_UP = frozenset({(298, 287), (300, 287), (302, 287), (300, 286), (314, 282)})
+SALOON_DOTS_DOWN = frozenset({(290, 298), (308, 297), (295, 310)})
 
 
 def saloon(asset: str) -> list:
     return [Glow((285, 258, 318, 288), {"spring": 135, "summer": 135, "fall": 115, "winter": 135},
-                 SALOON_FRAME | SALOON_ARROW),
-            Glow((289, 294, 312, 311), {"spring": 135, "summer": 135, "fall": 115, "winter": 135})]
+                 SALOON_FRAME | SALOON_ARROW | SALOON_FLOURISHES | SALOON_DOTS_UP),
+            Glow((289, 294, 312, 311), {"spring": 135, "summer": 135, "fall": 115, "winter": 135},
+                 SALOON_RULE | SALOON_DOTS_DOWN)]
 
+
+DOG_NOTES = ["Maps/spring_town@226,30,30,24"] + [f"Maps/{s}_town@240,41,16,13" for s in ("summer", "fall", "winter")]
 
 RECIPES: list[Clean] = [
     # FISH on the beach shop's wooden oval plate: a flat fill inside its rim highlight; the variants redraw the
@@ -82,19 +93,27 @@ RECIPES: list[Clean] = [
     # BATH on the bathhouse sign's flat pale panel, right of the tub picture (the dashes below are small-print
     # decoration every variant keeps).
     *seasonal([f"Maps/{s}_outdoorsTileSheet@53,978,37,16" for s in SEASONS], [Fill((72, 979, 88, 986), (55, 979))]),
-    # DOG on the paper note by the trash can: red letters and red specks on the note; the note is white on its
-    # top row and off-white below, so each row takes its own commonest colour.
-    *seasonal(["Maps/spring_town@226,30,30,24"] + [f"Maps/{s}_town@240,41,16,13" for s in ("summer", "fall", "winter")],
-              [Hole((241, 43, 255, 53), ((249, 43), (242, 46))), Rows((241, 43, 255, 53))]),
+    # DOG on the paper note by the trash can: red letters (rows 45-50) on the note, with red paint dots above them
+    # (rows 43-44) and paint running down from the G and D (rows 51-52). The dots and drips are the note's
+    # decoration and stay; only the letter rows lose their red. The note is off-white there, so each row takes its
+    # own commonest colour. The alternative base also removes the dots and drips.
+    *seasonal(DOG_NOTES, [Hole((241, 45, 255, 51), ((249, 43), (242, 46))), Rows((241, 45, 255, 51))],
+              revised="the red dots above the letters and the paint running down from them stay (decoration)"),
+    *seasonal(DOG_NOTES, [Hole((241, 43, 255, 53), ((249, 43), (242, 46))), Rows((241, 43, 255, 53))],
+              variant="without the dots and drips", revised="alternative: dots and drips removed as well"),
     *seasonal(["Maps/fall_town@279,249,39,68", "Maps/spring_town@279,251,41,66", "Maps/summer_town@280,252,40,64",
                "Maps/winter_town@280,249,40,66"], saloon,
-              uncertain="glow under the letters interpolated from the glow around them (every variant has its own)"),
+              uncertain="glow under the letters interpolated from the glow around them (every variant has its own)",
+              revised="the scroll flourishes, the wavy rule between the two words and the single decoration dots stay"),
     # Pierre's: orange letters on the flat board, under a row of coloured confetti dots that every variant keeps
     # (the yellow dot at 142,278 has a letter colour, so it is kept by hand).
     *seasonal(["Maps/fall_town@124,274,33,16", "Maps/spring_town@124,274,35,16", "Maps/summer_town@124,274,36,16",
                "Maps/winter_town@124,274,35,16"],
+              # the confetti dots in letter colours stay: the yellow one at (142, 278) and the orange one at
+              # (152, 277) right of the apostrophe (ja-JP has it there too)
               [Hole((126, 277, 156, 287), ((125, 276), (127, 277), (128, 277))), Keep((142, 278, 143, 279)),
-               Fill((126, 277, 156, 287), (127, 276), holes_only=True)]),
+               Keep((152, 277, 153, 278)), Fill((126, 277, 156, 287), (127, 276), holes_only=True)],
+              revised="the orange confetti dot at (152, 277), in a letter colour, is restored"),
     # PELICAN TOWN on the board over the north gate, and on the long board by the south path: flat boards.
     *seasonal(["Maps/fall_town@319,715,58,19"] + [f"Maps/{s}_town@319,715,57,19" for s in ("spring", "summer", "winter")],
               letters((324, 721, 371, 728), (327, 721), (325, 721))),

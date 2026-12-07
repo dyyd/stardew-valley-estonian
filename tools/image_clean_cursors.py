@@ -9,6 +9,10 @@ from image_clean import Clean, Cols, Copy, Fill, Hole, Inpaint, Keep, Line, Pixe
 CLEAR = (0, 0, 0, 0)
 
 
+LEADER_NOTE = ("the dots after the word are a form leader whose length every variant sets to its word, so they "
+               "are removed up to the price and redrawn with the Estonian word")
+
+
 def recolour(box, inks, colour) -> list:
     """The pixels of the letter colours ``inks`` in ``box`` become ``colour`` (letters on a flat plate)."""
     return [Hole(box, tuple(inks)), Fill(box, colour, holes_only=True)]
@@ -105,6 +109,19 @@ HATS = [
     Fill((605, 1966, 627, 1982), (242, 238, 232, 255), holes_only=True),
 ]
 
+# The banner's length differs between languages: wider banners (it-IT and ru-RU from x 602, fr-FR from x 600,
+# tr-TR from x 600 and two rows taller) are offered as alternative bases, each copied from its variant (the box
+# where that variant differs from English) with its letters removed the same way, so the text step can pick the
+# narrowest that fits. es-ES draws a different (hanging) sign and is left out.
+HAT_INKS = ((201, 82, 82, 255), (255, 178, 178, 255))
+HAT_WIDER = (("it-IT", (602, 1963, 626, 1980)), ("ru-RU", (602, 1964, 626, 1980)),
+             ("fr-FR", (600, 1964, 627, 1982)), ("tr-TR", (600, 1962, 630, 1982)))
+
+
+def hats_from(lang: str, box) -> list:
+    return [Copy(box, box[:2], lang=lang), Hole(box, HAT_INKS), Inpaint(box)]
+
+
 RECIPES: list[Clean] = [
     # Pierre's poster on the billboard: the paper is flat with a darker right edge; letters (grey, the coloured
     # PIERRE'S, the tan anti-alias pixels) become paper, the right edge column is drawn back over the S.
@@ -119,9 +136,10 @@ RECIPES: list[Clean] = [
     Clean("LooseSprites/ControllerMaps@13,583,233,249", controller_map((13, 583, 246, 832))),
     Clean("LooseSprites/ControllerMaps@248,583,250,249", controller_map((248, 583, 498, 832))),
     Clean("LooseSprites/ControllerMaps@21,874,481,269", controller_map((21, 874, 502, 1143))),
-    # "Bundle Complete!": letters on the transparent sheet.
+    # "Bundle Complete!": letters on the transparent sheet; the p's descender ends in a single darker shadow pixel.
     Clean("LooseSprites/Cursors@128,1367,127,14",
-          recolour((128, 1367, 255, 1381), [(0, 96, 160, 255), (0, 255, 225, 255)], CLEAR)),
+          recolour((128, 1367, 255, 1381), [(0, 96, 160, 255), (0, 255, 225, 255), (20, 0, 127, 255)], CLEAR),
+          revised="the shadow pixel under the p's descender is removed too"),
     Clean("LooseSprites/Cursors@441,385,66,52", CALICO),
     Clean("LooseSprites/Cursors@645,1331,46,67", FISHING_BOARD,
           note="the separator lines under the instructions go with the letters (they move in every variant)"),
@@ -143,11 +161,22 @@ RECIPES: list[Clean] = [
     ]),
     # Fishing "HIT!": letters on the transparent sheet.
     Clean("LooseSprites/Cursors@610,1912,76,32", [Fill((610, 1912, 686, 1944), CLEAR)]),
-    Clean("LooseSprites/Cursors@600,1960,46,22", HATS),
+    Clean("LooseSprites/Cursors@600,1960,46,22", HATS,
+          revised="wider banners from the official variants are offered as alternative bases"),
+    *(Clean("LooseSprites/Cursors@600,1960,46,22", hats_from(lang, box),
+            variant=f"{lang} banner, from x {box[0]}", revised="alternative: a wider banner")
+      for lang, box in HAT_WIDER),
     # Joja form: the rows' dark blue letters (and dot leaders) on white paper.
-    Clean("LooseSprites/JojaCDForm@23,56,54,16", recolour((23, 56, 77, 72), [(93, 90, 158, 255)], (255, 255, 255, 255))),
+    # The dot leader from the word to the price is set to the word's length in every variant (a longer word, a
+    # shorter leader), so it goes with the word up to the price; the text step redraws it (TextArea.leader).
+    Clean("LooseSprites/JojaCDForm@23,56,54,16",
+          recolour((23, 56, 77, 72), [(93, 90, 158, 255)], (255, 255, 255, 255))
+          + recolour((77, 68, 101, 69), [(93, 90, 158, 255)], (255, 255, 255, 255)),
+          note=LEADER_NOTE, revised="the dot leader is removed up to the price"),
     Clean("LooseSprites/JojaCDForm@172,87,80,15",
-          recolour((172, 87, 252, 102), [(93, 90, 158, 255)], (255, 255, 255, 255))),
+          recolour((172, 87, 252, 102), [(93, 90, 158, 255)], (255, 255, 255, 255))
+          + recolour((252, 98, 270, 99), [(93, 90, 158, 255)], (255, 255, 255, 255)),
+          note=LEADER_NOTE, revised="the dot leader is removed up to the price"),
     Clean("LooseSprites/JojaCDForm@24,89,122,13",
           recolour((24, 89, 146, 102), [(93, 90, 158, 255)], (255, 255, 255, 255))),
     Clean("LooseSprites/JojaCDForm@23,116,122,24",

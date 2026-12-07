@@ -311,7 +311,7 @@ NOTHING_FITS = {
     "LooseSprites/JojaCDForm@23,116,122,24": "Panning",
     "LooseSprites/Movies@18,166,85,22": "Mysterium",
     "LooseSprites/Movies@21,334,23,9": "RUMBLE",
-    "LooseSprites/Movies@428,393,14,6": "SQW",
+    "LooseSprites/Movies@428,393,14,6": "SQWAAA",
     "LooseSprites/Movies@19,773,85,25": "Natural Wonders",
     "Maps/fall_outdoorsTileSheet@53,978,37,16": "BATH",
     "Maps/fall_town@319,715,58,19": "PELICAN TOWN",
@@ -319,3 +319,14 @@ NOTHING_FITS = {
     "Maps/springobjects@294,121,5,5": "M",
     "Minigames/jojacorps@121,266,30,5": "NOTE",
 }
+
+# Regions whose inventory rect (found by comparing variants) misses part of the English text: region id -> the
+# real text rect (x, y, w, h). The bird's cry is SQWAAA; ru-RU draws the same AAA, so only SQW differed.
+RECT_FIXES = {
+    "LooseSprites/Movies@428,393,14,6": (428, 393, 26, 7),
+}
+
+
+def rect_of(region_id: str, rect: tuple) -> tuple:
+    """The text rect of an inventory region, with ``RECT_FIXES`` applied."""
+    return tuple(RECT_FIXES.get(region_id, rect))

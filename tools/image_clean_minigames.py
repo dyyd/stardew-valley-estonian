@@ -90,20 +90,19 @@ RECIPES: list[Clean] = [
         # the vignette at the plate's corners and right edge is in the letter-edge colour in every variant: art
         Keep((7, 195, 66, 224)), Keep((7, 253, 66, 282)),
     ]),
-    # the wall panel under the lamps: the "Joja" wordmark (its edge blended into the lamp glow), the slogan, and the
-    # labels beside the green and red lamps. The glow and wall are pure grey: the Russian sheet (its own wordmark)
-    # shows much of the glow under the English one, the rest is interpolated along the gradient; the sparkle mark
-    # and both lamps stay.
+    # the wall panel under the lamps: the "Joja" wordmark (rows 38-67) is a brand, not translated, and stays with
+    # the sparkle mark; the slogan under it (rows 68-76, tinted letters on the grey glow) and the labels beside the
+    # green and red lamps go. The slogan's glow comes from the variants (grey where they have no letter), the rest
+    # is interpolated along the gradient; both lamps stay.
     Clean("Minigames/jojacorps@182,38,87,70", [
-        GreyVote((191, 37, 239, 69)),
-        GreyVote((182, 67, 262, 78)),
+        GreyVote((182, 68, 262, 78)),
         # the "w" dips into the green lamp's halo: mirror the halo's left side over it
         Copy((189, 86, 193, 92), (202, 86), flip=True),
         Hole((205, 84, 222, 93), colours=((216, 216, 216, 255),)),
         Hole((245, 84, 262, 93), colours=((84, 84, 84, 255),)),
         Fill((205, 84, 262, 93), (119, 119, 119, 255), holes_only=True),
-        GreyFill((182, 37, 262, 78)),
-    ], uncertain="the lamp glow under the top of the wordmark is interpolated"),
+        GreyFill((182, 68, 262, 78)),
+    ], revised="the Joja wordmark (a brand) stays; only the slogan and the lamp labels are removed"),
     # the folder label on the flat teal desktop
     Clean("Minigames/jojacorps@238,256,16,5", [
         Hole((238, 256, 254, 261), colours=((77, 112, 109, 255),)),

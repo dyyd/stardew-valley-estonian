@@ -34,7 +34,8 @@ def test_every_problem_area_has_a_recipe():
 
 def test_recipes_are_unique_and_well_formed():
     rs = ic.recipes()
-    assert len({r.region for r in rs}) == len(rs)
+    assert len({(r.region, r.variant) for r in rs}) == len(rs)
+    assert len({r.name for r in rs}) == len(rs)
     for r in rs:
         x0, y0, x1, y1 = r.rect
         assert x0 < x1 and y0 < y1, r.region
@@ -133,3 +134,30 @@ def test_on_clean_area_skips_clearing(monkeypatch, content):
     area = it.TextArea("x", "Maps/t", (0, 0, 12, 4), 3, "", lambda cut, ch: None, on_clean=True)
     out = it.render(it.Cutter(content), area)
     assert out.getpixel((2, 2)) == BG and out.getpixel((4, 4)) == BG  # the base as it is, nothing cleared
+
+
+def test_alternative_bases_have_a_main_base():
+    main = ic.by_region()
+    alts = [r for r in ic.recipes() if r.variant]
+    assert alts
+    for r in alts:
+        assert r.region in main and main[r.region] is not r
+        assert "~" in r.name
+
+
+def test_rect_fixes_grow_the_region():
+    r = ic.by_region()["LooseSprites/Movies@428,393,14,6"]
+    assert r.rect == (428, 393, 454, 400)
+    assert ae.rect_of("Maps/x@1,2,3,4", (1, 2, 3, 4)) == (1, 2, 3, 4)
+
+
+def test_clean_sheet_uses_only_main_bases(monkeypatch, content):
+    seen = []
+    main = ic.Clean("Maps/t@0,0,2,2", [ic.Fill((0, 0, 1, 1), ART)])
+    alt = ic.Clean("Maps/t@0,0,2,2", [ic.Fill((1, 1, 2, 2), ART)], variant="wide")
+    monkeypatch.setattr(ic, "recipes", lambda: [main, alt])
+    monkeypatch.setattr(ic, "_SHEETS", {})
+    img = ic.clean_sheet(content, "Maps/t")
+    seen.append(img.getpixel((0, 0)))
+    assert img.getpixel((0, 0)) == ART and img.getpixel((1, 1)) == BG
+    assert ic.by_region() == {"Maps/t@0,0,2,2": main}

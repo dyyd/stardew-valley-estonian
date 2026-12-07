@@ -1100,7 +1100,7 @@ def write_phase_e(content: it.Content, images: Path, out: Path, scale: int = 4) 
             counts["rows"] += 1
             counts["areas"] += len(row["regions"])
             e, region = row["entry"], row["regions"][0]
-            rect = tuple(region["rect"])
+            rect = ae.rect_of(region["id"], tuple(region["rect"]))
             en = content.image(asset, "en")
             stem = f"e{n:03d}"
             if region["id"] in hand:

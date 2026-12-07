@@ -98,11 +98,12 @@ RECIPES: list[Clean] = [
     Clean("LooseSprites/Movies@404,335,82,28", [
         Fill((429, 335, 466, 363), PRAIRIE_RED),
     ]),
-    # SQW (of the bird's SQWAAA, the AAA stays): black letters on the green meadow.
+    # The bird's cry SQWAAA (the inventory rect held only SQW: image_areas_e.RECT_FIXES): black letters on the
+    # green meadow; the speech tick marks under it stay.
     Clean("LooseSprites/Movies@428,393,14,6", [
-        Hole((428, 393, 442, 399), ((0, 0, 0, 255),)),
-        Fill((428, 393, 442, 399), MEADOW, holes_only=True),
-    ]),
+        Hole((428, 393, 454, 400), ((0, 0, 0, 255),)),
+        Fill((428, 393, 454, 400), MEADOW, holes_only=True),
+    ], revised="the whole cry SQWAAA is removed (the area held only SQW; its rect is fixed in image_areas_e)"),
     # Natural Wonders: black letters with a khaki shade on the pale paper band; the wind swirls stay.
     Clean("LooseSprites/Movies@19,773,85,25", [
         Hole((19, 773, 104, 798), WONDER_INK),
