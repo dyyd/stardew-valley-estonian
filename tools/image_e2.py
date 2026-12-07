@@ -308,6 +308,16 @@ def inside(p, rects) -> bool:
     return any(r[0] <= p[0] < r[2] and r[1] <= p[1] < r[3] for r in rects)
 
 
+def draw(cut: it.Cutter, area: it.TextArea, word: str | None = None, img: Image.Image | None = None,
+         strict: bool = True) -> Image.Image:
+    """``image_text.render``, or the area's own ``draw(cut, word, img, strict)`` when it has one (letters that are
+    not painted, e.g. lamp light brightening a wall)."""
+    own = getattr(area, "draw", None)
+    if callable(own):
+        return own(cut, word, img, strict)
+    return it.render(cut, area, word, img, strict)
+
+
 def placeholder(cut: it.Cutter, area: it.TextArea) -> it.Letter:
     """A red box as tall as the area's capitals (or 5 rows), 3 wide: the length shows, no made-up letter."""
     h = 5
@@ -322,6 +332,10 @@ def placeholder(cut: it.Cutter, area: it.TextArea) -> it.Letter:
 
 
 def render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Result:
+    if kept(opt.text):  # leave the English art as it is
+        en = cut.content.image(recipe.asset, "en")
+        base = base_image(cut.content, recipe.asset, opt.base) if recipe.clean else en
+        return Result(opt.text, en, base, True, note=opt.note or "no patch: the English stays")
     area = replace(recipe.area, on_clean=recipe.clean, **opt.over)
     room = opt.room or recipe.room or (area.box,)
     missing: list[str] = []
@@ -338,35 +352,43 @@ def render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Re
     base = base_image(cut.content, recipe.asset, opt.base) if recipe.clean else None
     res = Result(opt.text, base, base, False, note=opt.note, same_text=words_of(opt.text) == words_of(first))
     try:
-        img = it.render(cut, area, opt.text, img=base.copy() if base is not None else None, strict=False)
+        img = draw(cut, area, opt.text, img=base.copy() if base is not None else None, strict=False)
     except TextureError as e:
         res.error = str(e)
         if base is None:
             res.image = res.base = cut.content.image(recipe.asset, "en")
         return res
     if base is None:  # the area clears its own English: the base is the render with no letters
-        base = it.render(cut, area, "", strict=False) if not area.lines else _blank(cut, area)
+        base = draw(cut, area, "", strict=False) if not area.lines else _blank(cut, area)
     res.image, res.base = img, base
-    a, b = img.load(), base.load()
-    x0, y0, x1, y1 = (min(r[0] for r in room), min(r[1] for r in room), max(r[2] for r in room),
-                      max(r[3] for r in room))
-    pad = 40
-    changed = [(x, y) for y in range(max(0, y0 - pad), min(img.height, y1 + pad))
-               for x in range(max(0, x0 - pad), min(img.width, x1 + pad)) if a[x, y] != b[x, y]]
-    out = [p for p in changed if not inside(p, room)]
-    res.outside = len(out)
-    res.fits = not out and not missing
+    moved = tuple((r[0] + dx, r[1] + dy, r[2] + dx, r[3] + dy) for r, dx, dy in area.moves)
+    measure(res, room, moved)
+    res.fits = res.fits and not missing
     res.missing = "".join(missing)
-    if changed:
-        res.width = max(x for x, _ in changed) - min(x for x, _ in changed) + 1
-    res.room_w = x1 - x0
     res.sources = [(ch, _source(cut, real, ch)) for ch in dict.fromkeys(c for c in opt.text if c not in " /")]
     return res
 
 
+def measure(res: Result, room: Sequence[Rect], moved: Sequence[Rect] = (), pad: int = 40) -> None:
+    """Set ``fits``, ``outside``, ``width`` and ``room_w`` from the pixels the render changed near the room
+    (decorations put back or moved, ``moved``, are not letters)."""
+    img, base = res.image, res.base
+    a, b = img.load(), base.load()
+    x0, y0, x1, y1 = (min(r[0] for r in room), min(r[1] for r in room), max(r[2] for r in room),
+                      max(r[3] for r in room))
+    changed = [(x, y) for y in range(max(0, y0 - pad), min(img.height, y1 + pad))
+               for x in range(max(0, x0 - pad), min(img.width, x1 + pad))
+               if a[x, y] != b[x, y] and not inside((x, y), moved)]
+    out = [p for p in changed if not inside(p, room)]
+    res.outside, res.fits = len(out), not out
+    if changed:
+        res.width = max(x for x, _ in changed) - min(x for x, _ in changed) + 1
+    res.room_w = x1 - x0
+
+
 def _blank(cut: it.Cutter, area: it.TextArea) -> Image.Image:
     n = len(area.lines)
-    return it.render(cut, area, " / ".join([" "] * n), strict=False)
+    return draw(cut, area, " / ".join([" "] * n), strict=False)
 
 
 def _source(cut: it.Cutter, letters, ch: str) -> str:
@@ -390,16 +412,26 @@ def render_auto(content: it.Content, recipe: Auto, entry: dict) -> list[Result]:
         e = dict(entry, et=text, alternatives=None)
         cands = ic.candidates(content, asset, rect, e, (), base)
         for c in cands:
-            out.append(Result(c.label, c.image, base, c.fits and not c.missing and not c.failed,
-                              missing=c.missing, error=c.failed,
-                              sources=[("all", "game font " + ", ".join(c.fonts))] + [("", m) for m in c.made],
-                              same_text=words_of(text) == words_of(first)))
+            res = Result(c.label, c.image, base, False, missing=c.missing, error=c.failed,
+                         sources=[("all", "game font " + ", ".join(c.fonts))] + [("", m) for m in c.made],
+                         same_text=words_of(text) == words_of(first))
+            # fit by the pixels the text changed: inside the region (the English may touch its edges too)
+            x, y, w, h = rect
+            measure(res, ((x, y, x + w, y + h),))
+            res.fits = res.fits and not c.missing and not c.failed
+            out.append(res)
     return out
+
+
+def kept(text: str) -> bool:
+    """An option that leaves the English art as it is ("keep ARCADE")."""
+    return text.lower().startswith("keep")
 
 
 def status(results: list[Result]) -> str:
     """fits: the first text fits (as it is, on more lines or on another base); shorter: only a shorter text fits;
-    owner: nothing fits, the owner has to give a text."""
+    owner: nothing fits, the owner has to give a text. Keeping the English is the owner's call, not a fit."""
+    results = [r for r in results if not kept(r.label)]
     if any(r.fits and r.same_text for r in results):
         return "fits"
     if any(r.fits for r in results):
@@ -496,6 +528,9 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     counts = {"areas": 0, "fits": 0, "shorter": 0, "owner": 0, "built": 0, "no_recipe": len(missing)}
     report = []
     body, nav = [], []
+    worst: dict[str, str] = {}  # region -> its worst status (a region with two texts, e.g. sign and label, needs both)
+    built: set = set()
+    anchors: set = set()
     for gi, (asset, grs) in enumerate(sorted(groups.items())):
         nav.append(f'<a href="#g{gi}">{html.escape(asset)} ({len(grs)})</a>')
         body.append(f"<h2 id=g{gi}>{html.escape(asset)}</h2>")
@@ -507,8 +542,8 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                 first = r.options[0].text
                 results = [render_option(cut, r, o, first) for o in r.options]
             st = status(results)
-            counts["areas"] += 1
-            counts[st] += 1
+            order = ("fits", "shorter", "owner")
+            worst[r.region] = max(worst.get(r.region, "fits"), st, key=order.index)
             en = content.image(r.asset, "en")
             vb = view_box(r, results, en)
             stem = f"g{gi:02d}a{k:02d}"
@@ -521,17 +556,23 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             for j, res in enumerate(results):
                 image_clean.magnify(res.image, vb, scale).save(d / f"{stem}.c{j}.png")
                 figs.append(_fig(f"{stem}.c{j}.png", caption(res)))
-                counts["built"] += sum(1 for _, how in res.sources if how.startswith("built"))
+                built.update((r.region, ch) for ch, how in res.sources if how.startswith("built"))
                 rep.append({"text": res.label, "fits": res.fits, "outside": res.outside, "width": res.width,
                             "room": res.room_w, "missing": res.missing, "error": res.error,
                             "sources": res.sources})
             owner = r.decided or decided.get(r.region, "")
             dec = f"owner decided: {html.escape(owner)}" if owner else "proposed text (no owner decision yet)"
             note = f"<div class=muted>{html.escape(r.note)}</div>" if r.note else ""
-            body.append(f"<div class=area id='r-{html.escape(r.region)}'><b>{html.escape(entry.get('en') or '')}</b> "
+            anchor = f"r-{r.region}" + (f"-{k}" if f"r-{r.region}" in anchors else "")
+            anchors.add(anchor)
+            body.append(f"<div class=area id='{html.escape(anchor)}'><b>{html.escape(entry.get('en') or '')}</b> "
                         f"<span class='badge st-{st}'>{STATUS_TEXT[st]}</span> <span class=muted>"
                         f"{html.escape(r.region)} · {dec}</span>{note}<div class=row>{''.join(figs)}</div></div>")
             report.append({"region": r.region, "status": st, "decided": owner, "options": rep})
+    counts["areas"] = len(worst)
+    for st in worst.values():
+        counts[st] += 1
+    counts["built"] = len(built)
     head = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>Images E2 text</title>"
             f"<style>{CSS}</style><h1>Phase E step 2: Estonian text on the clean bases</h1>"

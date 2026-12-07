@@ -4,7 +4,10 @@ springobjects."""
 from __future__ import annotations
 
 from image_e2 import Alphabet, Cols, Option, Recipe, without
+from make_textures import Glyph
+from image_text import Letter
 from image_text import Src, TextArea, mirror, part, union
+import image_areas_e
 
 TOWN_INTERIOR = "Maps/townInterior"
 
@@ -155,10 +158,193 @@ BULLETIN = Alphabet(
     build={"D": ("en B without its middle bar and right corners", _d_from_b)})
 
 
+# --- FRESH 'n CHEAP banner: teal 2 px strokes, 9 rows, the letters bobbing a row up or down ---------------------
+CHEAP_INK = (0, 157, 160, 255)
+
+
+CHEAP_WORDS = {"en": "FRESH 'n CHEAP", "hu-HU": "FRISS ÉS OLCSÓ", "tr-TR": "TAZE & UCUZ"}
+
+
+def cheap(lang: str, x0: int, x1: int) -> Src:
+    return Src(TOWN_INTERIOR, lang, (x0, 1009, x1, 1021), CHEAP_WORDS[lang], 1019, plain=True, inks=(CHEAP_INK,))
+
+
+def _shifted(letter: Letter, moves: dict) -> Letter:
+    """Rows of a letter moved sideways: row -> dx (other rows stay)."""
+    return Letter(Glyph({(x + moves.get(y, 0), y): c for (x, y), c in letter.glyph.px.items()}), letter.src)
+
+
+def _v(g):
+    u = g("U")  # tr U: ##...## stems, a ####### foot and a .#####. bottom row
+    stems = part(u, rows=(-7, -2))
+    left, right = part(stems, cols=(0, 2)), part(stems, cols=(5, 7))
+    return union((left, 0, 0), (right, 0, 0), (part(left, rows=(-3, -2)), 1, 1), (part(right, rows=(-3, -2)), -1, 1),
+                 (part(left, rows=(-3, -2)), 2, 2), (part(right, rows=(-3, -2)), -2, 2))
+
+
+def _k(g):
+    r = g("R")  # en R, italic: its stem and leg; the leg's 2 px stroke stepped up and right is the upper arm
+    stem = part(r, cols=(0, 3))
+    leg = part(r, cols=(3, 6), rows=(-3, 1))
+    step = part(r, cols=(3, 5), rows=(-2, -1))
+    arm = [(step, 0, -2), (step, 1, -3), (step, 1, -4), (step, 2, -5), (step, 2, -6)]
+    return union((stem, 0, 0), (leg, 0, 0), *arm)
+
+
+def _a_dots(g):
+    a = g("A")
+    dot = Letter(Glyph({(0, -10): CHEAP_INK, (1, -10): CHEAP_INK}), a.src)  # as wide as the strokes
+    return union((a, 0, 0), (dot, 0, 0), (dot, a.glyph.w - 2, 0))
+
+
+CHEAP = Alphabet(
+    [Cols("F", cheap("en", 19, 24), 19, 24), Cols("R", cheap("en", 25, 31), 25, 31), Cols("E", cheap("en", 33, 38), 33, 38),
+     Cols("S", cheap("en", 38, 44), 38, 44), Cols("H", cheap("en", 45, 52), 45, 52), Cols("C", cheap("en", 61, 67), 61, 67),
+     Cols("A", cheap("en", 82, 87), 82, 87), Cols("P", cheap("en", 89, 94), 89, 94),
+     Cols("O", cheap("hu-HU", 61, 68), 61, 68), Cols("L", cheap("hu-HU", 70, 74), 70, 74),
+     Cols("Ó", cheap("hu-HU", 90, 95), 90, 95),
+     Cols("T", cheap("tr-TR", 19, 25), 19, 25), Cols("Z", cheap("tr-TR", 33, 38), 33, 38),
+     Cols("&", cheap("tr-TR", 51, 58), 51, 58), Cols("U", cheap("tr-TR", 62, 69), 62, 69)],
+    build={
+        "V": ("tr U's stems drawn together to a point instead of its foot", _v),
+        "K": ("en R's stem and leg, the leg's stroke stepped up to the right as the upper arm", _k),
+        "D": ("en E's stem with hu O's right side", lambda g: union((part(g("O"), cols=(2, 7)), 0, 0),
+                                                                   (part(g("E"), cols=(0, 2)), 0, 0))),
+        "J": ("hu L mirrored", lambda g: mirror(g("L"))),
+        "Ä": ("en A with two dots of the strokes' 2 px, a row above it as hu Ó's accent", _a_dots),
+    }, derive=False)
+
+
+# --- Joja slogan panel: a tiny light-blue hand, x-height 4, capitals 6, 1 px apart ------------------------------
+SLOGAN_INK = (104, 161, 226, 255)
+SLOGAN_EN = Src(TOWN_INTERIOR, "en", (366, 1045, 418, 1053), "Join us. Thrive.", 1051, plain=True, inks=(SLOGAN_INK,))
+SLOGAN_COLS = {"J": (368, 373), "o": (373, 377), "i": (377, 378), "n": (379, 382), "u": (384, 387), "s": (388, 390),
+               ".": (391, 392), "T": (394, 397), "h": (398, 401), "r": (402, 404), "v": (407, 410), "e": (411, 414)}
+
+
+def _flip(letter: Letter, axis: int) -> Letter:
+    """Upside down around row ``axis`` (y -> axis - y)."""
+    return Letter(Glyph({(x, axis - y): c for (x, y), c in letter.glyph.px.items()}), letter.src)
+
+
+def _slogan_a(g):
+    return union((part(g("o"), rows=(-3, -2)), 0, 0), (part(g("u"), rows=(-2, 1)), 0, 0))
+
+
+def _slogan_o_cap(g):
+    hook = part(g("J"), cols=(0, 4), rows=(-2, 1))  # 1..1 / 1..1 / .11.
+    return union((hook, 0, 0), (_flip(hook, -5), 0, 0))
+
+
+SLOGAN = Alphabet(
+    [Cols(ch, SLOGAN_EN, a, b) for ch, (a, b) in SLOGAN_COLS.items()],
+    build={
+        "L": ("T's stem with a pixel of its bar as the foot", lambda g: union(
+            (part(g("T"), cols=(1, 2)), -1, 0), (part(g("T"), cols=(2, 3), rows=(-5, -4)), -1, 5))),
+        "t": ("h's stem crossed by a pixel of T's bar", lambda g: union(
+            (part(g("h"), cols=(0, 1)), 0, 0), (part(g("T"), cols=(2, 3), rows=(-5, -4)), -1, 2))),
+        "m": ("n with a second n arch", lambda g: union((g("n"), 0, 0), (part(g("n"), cols=(1, 3)), 2, 0))),
+        "a": ("o's top row on u's lower rows", _slogan_a),
+        "g": ("a (as above) with J's hook as the descender", lambda g: union(
+            (_slogan_a(g), 0, 0), (part(g("J"), cols=(1, 4), rows=(-1, 1)), -1, 2))),
+        "!": ("i upside down", lambda g: _flip(g("i"), -4)),
+        "Õ": ("a capital O from J's hook and that hook upside down, with a tilde of four 1 px dots", lambda g: union(
+            (_slogan_o_cap(g), 0, 0),
+            (Letter(Glyph({(1, -8): SLOGAN_INK, (3, -8): SLOGAN_INK, (0, -7): SLOGAN_INK, (2, -7): SLOGAN_INK}),
+                    g("J").src), 0, 0))),
+    }, derive=False)
+
+
+# --- ARCADE neon signs (three): ja-JP draws the unlit sign (the clean base) with lit tubes and their lilac halo -----
+ARCADE_JA = Src(TOWN_INTERIOR, "ja-JP", (40, 689, 76, 701), "GAME", 700, plain=True, bg_at=(40, 692))
+
+
+def _arcade_n(g):
+    m = g("M")  # two stems (cols 0-2, 4-6), its inner strokes meeting in the middle
+    diag = part(m, cols=(2, 4), rows=(-9, -5))  # the left inner stroke, from the top of the left stem inwards
+    return union((part(m, cols=(0, 3)), 0, 0), (part(m, cols=(4, 7)), 0, 0), (diag, 0, 0), (diag, 1, 3))
+
+
+def _arcade_u(g):
+    a = g("A")  # round top, two stems, its bar on row -6: without the bar, upside down
+    legs = union((part(a, rows=(-10, -6)), 0, 0), (part(a, rows=(-5, -4)), 0, -1), (part(a, rows=(-5, 1)), 0, 0))
+    return _flip(legs, -10)
+
+
+def _arcade_d(g):
+    e, a = g("E"), g("A")
+    return union((part(e, cols=(0, 6), rows=(-10, -9)), 0, 0), (part(e, cols=(0, 6), rows=(0, 1)), 0, 0),
+                 (part(e, cols=(0, 3)), 0, 0), (part(a, cols=(4, 7), rows=(-8, 0)), 0, 0))
+
+
+def _arcade_a_dots(g):
+    a = g("A")  # LED cells of 3 rows: drop one stem cell so two cells of dots fit inside the sign's 12 rows
+    cell = part(a, cols=(0, 3), rows=(-3, 0))
+    return union((part(a, rows=(-11, -5)), 0, 3), (part(a, rows=(-2, 1)), 0, 0),
+                 (cell, 0, -8), (cell, 4, -8))
+
+
+ARCADE = Alphabet(
+    [Cols(ch, ARCADE_JA, a, b) for ch, (a, b) in {"G": (43, 50), "A": (50, 57), "M": (57, 64), "E": (64, 71)}.items()],
+    build={"N": ("ja M's stems with its left inner stroke carried on down to the right stem", _arcade_n),
+           "U": ("ja A without its bar, upside down", _arcade_u),
+           "D": ("ja E's stem and bars with ja A's right stem", _arcade_d)})
+ARCADE_SHORT_Ä = Alphabet(ARCADE.words, build={**ARCADE.build, "Ä": (
+    "ja A one LED cell shorter, two of its stem cells as dots", _arcade_a_dots)})
+
+
 EGGS = TextArea("e2-eggs", COOP, (4, 307, 58, 317), 315, "VÄRSKED MUNAD", EGGS_NARROW, spacing=1, space=3,
                 context=(0, 302, 62, 321))
 
+# --- springobjects: the Large Milk pot's size letter (M for Milk -> P for piim) and the Movie Ticket's letter
+# (T for Ticket -> P for pilet). Both P are pieces of the item's own letter, in its own per-column shading.
+SPRING = "Maps/springobjects"
+POT_INKS = ((152, 70, 0, 255), (169, 56, 56, 255), (211, 59, 59, 255), (158, 118, 50, 255))
+POT_EN = Src(SPRING, "en", (294, 121, 299, 125), "M", 124, plain=True, inks=POT_INKS)
+
+
+def _pot_p(g):
+    m = g("M").glyph.px  # stems in cols 0 and 4, peaks in 1 and 3; dark red left, red middle, bright red right
+    stem, mid = m[(0, -2)], m[(2, -2)]
+    return Letter(Glyph({(0, -3): stem, (1, -3): m[(1, -3)], (2, -3): mid, (0, -2): stem, (3, -2): mid,
+                         (0, -1): stem, (1, -1): mid, (2, -1): mid, (0, 0): stem}), g("M").src)
+
+
+POT = Alphabet([POT_EN], build={"P": ("en M's left stem with a bowl in its middle and peak reds", _pot_p)},
+               derive=False)
+
+TICKET_INK = (105, 0, 0, 255)
+TICKET_EN = Src(SPRING, "en", (277, 532, 283, 540), "T", 539, plain=True, inks=(TICKET_INK,))
+
+
+def _ticket_p(g):
+    t = g("T")  # a 6x2 bar over a 2 px stem in cols 2-3, 8 rows
+    bar, stem = part(t, rows=(-7, -5)), part(t, cols=(2, 4), rows=(-5, 1))
+    return union((bar, 0, 0), (stem, -2, 0), (part(stem, rows=(-5, -3)), 2, 0), (bar, 0, 4))
+
+
+TICKET = Alphabet([TICKET_EN], build={"P": ("en T's bar three times and its stem: a square bowl", _ticket_p)},
+                  derive=False)
+
+
+# --- the clinic's FLU poster: no clean base, the phase E candidate (image_areas_e) clears its own letters ------
+FLU = next(c for c in image_areas_e.CANDIDATES if c.region == "Maps/townInterior@145,434,12,6")
+
+
 RECIPES = RECIPES_BOARDS + [
+    Recipe(FLU.region, FLU.area, [Option(t, over) for t, over in FLU.texts if t == "KÖHA"], room=(FLU.area.box,),
+           note=FLU.note + " Letters: " + FLU.area.note + ". GRIPP and HAIGE are left out: no variant draws "
+                "G, R, I or P in this hand.", decided="KÖHA", clean=False),
+    Recipe("Maps/springobjects@294,121,5,5",
+           TextArea("e2-pot", SPRING, (294, 121, 299, 125), 124, "P", POT, centre=296.5,
+                    context=(288, 112, 304, 128)),
+           [Option("P")], room=((294, 121, 299, 125),), note="Large Milk: M(ilk) -> P(iim)"),
+    Recipe("Maps/springobjects@276,531,8,10",
+           TextArea("e2-ticket", SPRING, (277, 532, 283, 540), 539, "P", TICKET, centre=280,
+                    context=(272, 528, 288, 544)),
+           [Option("P"), Option("P", base="tr-TR ticket background"), Option("P", base="ru-RU ticket background")],
+           room=((277, 532, 283, 540),),
+           note="Movie Ticket: T(icket) -> P(ilet). The highlight around the letter traces each base's letter"),
     Recipe("Maps/coopTiles@0,305,61,15", EGGS,
            [Option("VÄRSKED MUNAD", note="es/de/tr's 3 px letters: in en's 4 px letters it is 63 px for 53"),
             Option("MUNAD", {"letters": EGGS_WIDE}, note="en's 4 px letters"),
@@ -184,4 +370,27 @@ RECIPES = RECIPES_BOARDS + [
            TextArea("e2-bulletin", TOWN_INTERIOR, (105, 865, 139, 870), 869, "TEATED", BULLETIN, spacing=1,
                     context=(92, 859, 152, 878)),
            [Option("TEATED")]),
+    Recipe("Maps/townInterior@10,1010,86,23",
+           TextArea("e2-cheap", TOWN_INTERIOR, (8, 1006, 98, 1034), 1019, "VÄRSKE JA ODAV", CHEAP, spacing=2, space=5,
+                    centre=56, moves=(((10, 1023, 96, 1033), 0, 0),), context=(4, 1002, 100, 1036)),
+           [Option("VÄRSKE JA ODAV"), Option("VÄRSKE & ODAV"), Option("ODAV JA HEA"), Option("ODAV")],
+           room=((14, 1008, 95, 1021),),
+           note="The aisle letters on the six tags below are put back as en draws them (they name the aisles)."),
+    Recipe("Maps/townInterior@368,1042,48,13",
+           TextArea("e2-slogan", TOWN_INTERIOR, (367, 1042, 417, 1055), 1051, "Liitu meiega. / Õitse.", SLOGAN,
+                    spacing=1, space=3, lines=((1047, None), (1053, None)), context=(362, 1036, 422, 1060)),
+           [Option("Liitu meiega. / Õitse."), Option("Liitu! Õitse!", {"lines": ()}),
+            Option("Liitu meiega. Õitse.", {"lines": ()}, note="one line, as en")],
+           room=((367, 1042, 417, 1055),),
+           note="en's letters only (no variant draws this hand at en's size); two lines as fr, it, tr and pt set it"),
+    Recipe("Maps/townInterior@17,672,158,32",
+           TextArea("e2-arcade", TOWN_INTERIOR, (36, 689, 77, 701), 700, "MÄNGUD", ARCADE, spacing=0,
+                    copies=((48, 0), (96, 0)), context=(17, 672, 175, 704)),
+           [Option("MÄNGUD"), Option("MÄNGUD", {"spacing": -1}, note="halos of neighbouring letters merged"),
+            Option("MÄNGUD", {"spacing": -1, "letters": ARCADE_SHORT_Ä},
+                   note="Ä one LED cell shorter so its dots stay inside the sign"),
+            Option("keep ARCADE")],
+           room=tuple((x0, 689, x0 + 41, 701) for x0 in (36, 84, 132)),
+           note="three identical neon signs. Letters are ja-JP's GAME (the sign unlit, as the clean base); "
+                "they fill the 12 rows inside the frame, so Ä's dots have no room"),
 ]

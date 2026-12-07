@@ -1,0 +1,401 @@
+"""Phase E step 2 text recipes (tools/image_e2.py) for the Minigames sheets: the Joja office (jojacorps) and the
+Xbox profile button.
+
+The office's wall slogans are not painted in a colour: their letters brighten the lamp-lit wall under them (the
+English letters are the wall plus about 22 grey levels, the slogan on the panel the wall plus (4, 23, 54)), and the
+wall is a smooth gradient. Their letters are cut as masks (pixels clearly brighter than their neighbourhood) and
+drawn back the same way, brightening the clean wall where they land (``LitArea``). The blue Joja wordmark in the
+slogans is a brand and stays as drawn: the clean base of these two areas took it out, so it is put back from the
+English art, as the letter-like token ``Ｊ`` (the wordmark with its full stop) or ``ｊ`` (without it, for a case
+ending after it, "Jojaga").
+"""
+
+from __future__ import annotations
+
+from dataclasses import dataclass, fields, replace
+from statistics import median
+
+import image_clean
+import image_text as it
+from image_e2 import Alphabet, Cols, Option, Recipe, recoloured
+from image_text import Letter, Src, TextArea, part, union
+from make_textures import Glyph, TextureError, segment
+from PIL import Image
+
+JOJA = "Minigames/jojacorps"
+XB1 = "Minigames/Xb1ProfileButton"
+
+
+def flipped(letter: Letter) -> Letter:
+    """The letter turned upside down about its own rows."""
+    g = letter.glyph
+    top, bottom = g.top, g.bottom
+    return Letter(Glyph({(x, top + bottom - y): c for (x, y), c in g.px.items()}), letter.src)
+
+
+def shifted(letter: Letter, dx: int = 0, dy: int = 0) -> tuple[Letter, int, int]:
+    return (letter, dx, dy)
+
+
+# --- the fired worker's sticker "Terminated" (pink note, hand-scrawled black lowercase) ---------------------------
+# One-pixel scrawl, x-height 5, ascenders 7; the letters drift upwards along the word, so every letter is cut with
+# its own baseline and set on one. Only the T is a capital: the variants give lowercase only (no capital V, A or D),
+# so the owner's VALLANDATUD is set in the sticker's lowercase.
+
+INK = (0, 0, 0, 255)
+FR_INK = (0, 12, 22, 255)  # fr-FR's viré is drawn in a near-black
+
+
+def note_src(lang: str, word: str, base: int) -> Src:
+    return Src(JOJA, lang, (505, 746, 560, 764), word, base, plain=True, inks=(INK, FR_INK))
+
+
+def _l(g) -> Letter:
+    return part(g("d"), cols=(2, 3))
+
+
+NOTE_LETTERS = Alphabet([
+    Cols("a", note_src("en", "Terminated", 759), 537, 541),
+    Cols("n", note_src("en", "Terminated", 759), 533, 536),
+    Cols("i", note_src("en", "Terminated", 759), 531, 532),
+    Cols("t", note_src("en", "Terminated", 758), 541, 544),
+    Cols("e", note_src("en", "Terminated", 758), 544, 547),
+    Cols("d", note_src("en", "Terminated", 758), 548, 551),
+    Cols("v", note_src("fr-FR", "viré", 758), 522, 526),
+    Cols("s", note_src("es-ES", "despedido", 758), 525, 528),
+], build={
+    "l": ("l: the stem of en's d", _l),
+    "u": ("u: en's n turned upside down", lambda g: flipped(g("n"))),
+    "h": ("h: d's stem (as l) with the arch of en's n", lambda g: union((_l(g), 0, 0), (part(g("n"), cols=(1, 3)), 0, 0))),
+    "ä": ("ä: en's a with two dots of en's i over its bowl",
+          lambda g: union((g("a"), 0, 0), (part(g("i"), rows=(-6, -5)), 0, 0), (part(g("i"), rows=(-6, -5)), 2, 0))),
+}, derive=False, swap={FR_INK: INK})
+
+NOTE_ROOM = ((514, 750, 552, 761),)
+TERMINATED = Recipe(
+    "Minigames/jojacorps@509,743,82,25",
+    TextArea("e2-terminated", JOJA, (514, 750, 552, 761), 759, "vallandatud", NOTE_LETTERS, spacing=1,
+             centre=533, context=(503, 741, 594, 770)),
+    [Option("vallandatud", note="the owner's VALLANDATUD in the sticker's lowercase (no variant draws its capitals)"),
+     Option("vallas"), Option("lahti"), Option("välja", note="no variant draws a j: red box")],
+    room=NOTE_ROOM,
+    note="Scrawled lowercase: letters from en Terminated, fr viré (v), es despedido (s); l, u, h, ä built.")
+
+
+# --- the wall panel's lamp labels "work" (white, green lamp) / "rest" (dark grey, red lamp) -----------------------
+# A small pixel font, x-height 5. Every letter takes its label's colour: the white ones are recoloured where a
+# letter only exists in the other label's colour.
+
+WHITE_L, DARK_L = (216, 216, 216, 255), (84, 84, 84, 255)
+TO_DARK, TO_WHITE = {WHITE_L: DARK_L}, {DARK_L: WHITE_L}
+
+
+def label_src(lang: str, word: str, base: int) -> Src:
+    return Src(JOJA, lang, (200, 82, 269, 95), word, base, plain=True, inks=(WHITE_L, DARK_L))
+
+
+def _dot(g) -> Letter:
+    return part(g("j"), rows=(-5, -4))
+
+
+LABEL_LETTERS = Alphabet([
+    Cols("o", label_src("en", "work", 91), 208, 212),
+    Cols("k", label_src("en", "work", 91), 217, 221),
+    Cols("t", label_src("en", "rest", 90), 257, 260),
+    Cols("s", label_src("en", "rest", 90), 253, 256),
+    Cols("p", label_src("fr-FR", "repos", 91), 255, 259),
+    Cols("u", label_src("hu-HU", "munka", 91), 212, 218),
+    Cols("h", label_src("pt-BR", "Trabalho", 91), 226, 229),
+    Cols("a", label_src("pt-BR", "Trabalho", 91), 212, 215),
+    Cols("j", label_src("es-ES", "Trabajo", 91), 224, 226),
+], build={
+    # the green lamp's word is white, the red lamp's dark
+    "t": ("t: en rest's t in the white of the green lamp's label", lambda g: recoloured(g("t"), TO_WHITE)),
+    "ö": ("ö: en work's o with two dots like es Trabajo's j dot",
+          lambda g: union((g("o"), 0, 0), (_dot(g), 0, -1), (_dot(g), 3, -1))),
+    "u": ("u: hu munka's u in the dark label colour", lambda g: recoloured(g("u"), TO_DARK)),
+    "h": ("h: pt Trabalho's h in the dark label colour", lambda g: recoloured(g("h"), TO_DARK)),
+    "k": ("k: en work's k in the dark label colour", lambda g: recoloured(g("k"), TO_DARK)),
+    "a": ("a: pt Trabalho's a in the dark label colour", lambda g: recoloured(g("a"), TO_DARK)),
+}, derive=False)
+
+LABELS_ROOM = ((203, 83, 233, 94), (245, 83, 269, 94))
+
+
+def labels(right: str, centre: float) -> Option:
+    return Option(f"töö / {right}", over={"lines": ((91, 213), (90, centre))})
+
+
+LAMP_LABELS = Recipe(
+    "Minigames/jojacorps@182,38,87,70",
+    TextArea("e2-lamp-labels", JOJA, (203, 83, 269, 93), 91, "töö / puhkus", LABEL_LETTERS, spacing=1, space=3,
+             lines=((91, 213), (90, 257)), context=(180, 78, 272, 96)),
+    [labels("puhkus", 257), labels("puhka", 257), labels("paus", 256)],
+    room=LABELS_ROOM,
+    note="The lamp labels of the wall panel (its slogan is the next row): work -> töö (white), rest -> puhkus "
+         "(dark). The dark label has 24 px between the red lamp and the panel's edge.")
+
+# the green lamp on and off, with the first letter of "work" cut off by the plate's edge: now töö's t
+LAMP_TILES = Recipe(
+    "Minigames/jojacorps@426,582,32,14",
+    TextArea("e2-lamp-tiles", JOJA, (437, 584, 440, 593), 591, "t", LABEL_LETTERS, left=437, copies=((18, 0),),
+             context=(424, 580, 462, 597)),
+    [Option("t", note="the first letter of töö, as the wall label (the plate cuts the rest off)")],
+    room=((437, 584, 440, 593), (455, 584, 458, 593)))
+
+
+# --- the desktop: folder label TMP and the taskbar tab NOTE (tiny pixel capitals) -------------------------------
+TMP_INK = (77, 112, 109, 255)
+TMP_SRC = Src(JOJA, "en", (236, 255, 254, 261), "TMP", 259, plain=True, inks=(TMP_INK,))
+TMP_LETTERS = Alphabet([TMP_SRC], build={
+    # A: T's bar over the sides of P's bowl, twice; U: the sides of P's bowl over T's bar
+    "A": ("A: T's top bar and the open row of P's bowl, stacked",
+          lambda g: union((part(g("T"), rows=(-3, -2)), 0, 0), (part(g("P"), rows=(-2, -1)), 0, 0),
+                          (part(g("T"), rows=(-3, -2)), 0, 2), (part(g("P"), rows=(-2, -1)), 0, 2))),
+    "U": ("U: the open row of P's bowl three times over T's top bar",
+          lambda g: union((part(g("P"), rows=(-2, -1)), 0, -1), (part(g("P"), rows=(-2, -1)), 0, 0),
+                          (part(g("P"), rows=(-2, -1)), 0, 1), (part(g("T"), rows=(-3, -2)), 0, 3))),
+}, derive=False)
+TMP = Recipe(
+    "Minigames/jojacorps@238,256,16,5",
+    TextArea("e2-tmp", JOJA, (236, 255, 256, 261), 259, "AJUT", TMP_LETTERS, spacing=1, centre=245,
+             context=(230, 250, 262, 264)),
+    [Option("AJUT", note="no variant draws a J: red box"), Option("keep TMP")],
+    room=((236, 255, 256, 261),),
+    note="A 3x4 pixel font with only T, M and P in the art (ru-RU's label is a taller font); A and U are put "
+         "together from rows of T and P.")
+
+NOTE_TAB_INK = (104, 104, 104, 255)
+NOTE_TAB_LETTERS = Alphabet([Src(JOJA, "en", (119, 266, 140, 270), "NOTE", 269, plain=True, inks=(NOTE_TAB_INK,))],
+                            derive=True)
+NOTE_TAB = Recipe(
+    "Minigames/jojacorps@121,266,30,5",
+    TextArea("e2-note-tab", JOJA, (119, 266, 140, 270), 269, "MÄRGE", NOTE_TAB_LETTERS, spacing=1, left=120,
+             context=(112, 262, 156, 274)),
+    [Option("MÄRGE", note="M, Ä, R and G are drawn by no variant of this 3-row font: red boxes"),
+     Option("keep NOTE")],
+    room=((120, 266, 140, 270),),
+    note="A 3-row pixel font: the art has N, O, T, E only (ru-RU's Блокнот adds Cyrillic letters, none of M Ä R G).")
+
+
+# --- Xbox profile button: SWITCH PROFILE on the wooden sign, normal and (58 rows lower) hover ---------------------
+PROFILE = ((206, 82, 82, 255), (219, 128, 83, 255))
+PROFILE_HOVER = ((239, 115, 115, 255), (255, 168, 123, 255))
+TO_HOVER = dict(zip(PROFILE, PROFILE_HOVER))
+
+
+def xb(lang: str, word: str, rows: tuple[int, int], base: int) -> Src:
+    return Src(XB1, lang, (8, rows[0], 64, rows[1]), word, base, plain=True, inks=PROFILE)
+
+
+XB_L1, XB_L2 = (196, 210), (211, 225)
+XB_COLS = [
+    Cols("S", xb("en", "SWITCH", XB_L1, 208), 8, 17), Cols("W", xb("en", "SWITCH", XB_L1, 208), 18, 29),
+    Cols("I", xb("en", "SWITCH", XB_L1, 208), 32, 34), Cols("T", xb("en", "SWITCH", XB_L1, 208), 36, 42),
+    Cols("C", xb("en", "SWITCH", XB_L1, 208), 44, 52), Cols("H", xb("en", "SWITCH", XB_L1, 208), 54, 63),
+    Cols("P", xb("en", "PROFILE", XB_L2, 223), 9, 15), Cols("R", xb("en", "PROFILE", XB_L2, 223), 17, 25),
+    Cols("O", xb("en", "PROFILE", XB_L2, 223), 27, 35), Cols("F", xb("en", "PROFILE", XB_L2, 223), 37, 44),
+    Cols("L", xb("en", "PROFILE", XB_L2, 223), 50, 56), Cols("E", xb("en", "PROFILE", XB_L2, 223), 57, 63),
+    Cols("V", xb("hu-HU", "VÁLTÁSA", (211, 227), 225), 8, 17),
+    Cols("A", xb("fr-FR", "CHANGER", XB_L1, 208), 24, 31),
+]
+# the hover sign: the same letters in its lighter colours, written in lowercase in the option texts
+XB_LETTERS = Alphabet(XB_COLS, build={
+    c.lower(): (f"{c.lower()}: {c} in the hover colours", lambda g, c=c: recoloured(g(c), TO_HOVER))
+    for c in "VAHETPROFIL"}, derive=False)
+XB_ROOM = ((8, 196, 65, 225), (8, 254, 65, 283))
+
+
+def xb_lines(c1: float = 35.5, c2: float = 35.5):
+    return ((208, c1), (223, c2), (266, c1), (281, c2))
+
+
+XB = Recipe(
+    "Minigames/Xb1ProfileButton@0,187,74,116",
+    TextArea("e2-xb1", XB1, (8, 196, 65, 283), 208, "", XB_LETTERS, spacing=2, space=5, lines=xb_lines(),
+             context=(0, 187, 74, 290)),
+    [Option("VAHETA / PROFIILI / vaheta / profiili",
+            note="lower case = the same letters on the hover sign below, in its lighter colours")],
+    room=XB_ROOM,
+    note="Letters from en SWITCH PROFILE, V from hu VÁLTÁSA, A from fr CHANGER.")
+
+
+# --- the lit wall slogans -----------------------------------------------------------------------------------------
+WALL_MARK = (255, 255, 255, 255)   # a letter pixel that brightens the wall (LitArea.lit)
+
+
+@dataclass(frozen=True)
+class Lit:
+    """A word in a lit slogan: its letters are the pixels of ``box`` (in variant ``lang``) at least ``thr`` brighter
+    (channel ``ch``) than the median of their 7x7 neighbourhood; ``skip_blue``: not the bluish wordmark;
+    ``splits``: extra absolute x where touching letters are cut apart."""
+    lang: str
+    box: tuple
+    word: str
+    base: int
+    ch: int = 0
+    thr: int = 8
+    skip_blue: bool = True
+    splits: tuple = ()
+    max0: int = 999  # at most this much brighter in red (the panel's wordmark is brighter than its slogan)
+    asset: str = JOJA
+
+
+def lit_pixels(content: it.Content, w: Lit) -> set:
+    im = content.image(w.asset, w.lang).load()
+    x0, y0, x1, y1 = w.box
+    out = set()
+    for y in range(y0, y1):
+        for x in range(x0, x1):
+            win = [im[a, b] for a in range(x - 3, x + 4) for b in range(y - 3, y + 4)]
+            m = [median(p[i] for p in win) for i in range(3)]
+            d = [im[x, y][i] - m[i] for i in range(3)]
+            if d[w.ch] >= w.thr and d[0] <= w.max0 and not (w.skip_blue and d[2] - d[0] > 4):
+                out.add((x, y))
+    return out
+
+
+@dataclass(frozen=True)
+class Mark:
+    """The wordmark as drawn in English: the pixels of ``box`` that the clean base changed, kept as their exact
+    brightening (alpha 254), up to column ``last`` (to leave its full stop out)."""
+    token: str
+    box: tuple
+    base: int
+    last: int
+
+
+class LitAlphabet(Alphabet):
+    """Letters of the lit slogans: ``Lit`` words cut into masks (WALL_MARK pixels) and ``Mark`` wordmark tokens."""
+
+    def __init__(self, words, marks=(), build=None):
+        super().__init__([], build, derive=True)
+        self.lit_words, self.marks = list(words), list(marks)
+
+    def _cut(self, cut: it.Cutter):
+        memo = self._cache.setdefault(id(cut), {})
+        if "\0cut" in memo:
+            return memo["\0cut"]
+        got: dict = {}
+        for w in self.lit_words:
+            px = {(x - w.box[0], y - w.base): WALL_MARK for x, y in lit_pixels(cut.content, w)}
+            gs = segment(px, tuple(s - w.box[0] for s in w.splits))
+            want = [c for c in w.word if not c.isspace()]
+            if len(gs) != len(want):
+                raise TextureError(f"{w.lang} {w.word!r}: {len(gs)} glyphs {[g.w for g in gs]} for {len(want)}")
+            for ch, g in zip(want, gs):
+                got.setdefault(ch, (Letter(g, None), f"{w.lang} {w.word}"))
+        en = cut.content.image(JOJA, "en").load()
+        cl = image_clean.clean_sheet(cut.content, JOJA).load()
+        for m in self.marks:
+            x0, y0, x1, y1 = m.box
+            px = {(x - x0, y - m.base): tuple(en[x, y][i] - cl[x, y][i] for i in range(3)) + (254,)
+                  for y in range(y0, y1) for x in range(x0, min(x1, m.last + 1)) if en[x, y] != cl[x, y]}
+            got[m.token] = (Letter(Glyph(px), None), "the Joja wordmark as drawn (a brand: kept)")
+        memo["\0cut"] = got
+        return got
+
+
+@dataclass
+class LitArea(TextArea):
+    """A TextArea whose WALL_MARK pixels brighten the wall: by ``lit`` (an RGB tuple), or with "wall" by the
+    English slogans' own amount (22-24 grey levels, a little less where the wall is lighter); pixels with alpha 254
+    add their own RGB; other pixels are painted as they are."""
+    lit: object = "wall"
+
+
+def _lit(bg: tuple, lit) -> tuple:
+    if lit == "wall":
+        d = max(20, min(25, round(24 - (bg[0] - 72) / 8)))
+        return (d, d, d)
+    return lit
+
+
+def _draw_lit(area: "LitArea", cut, word=None, img=None, strict=True):
+    """image_text.render, with the letters brightening the wall instead of being painted (image_e2.draw)."""
+    base = (img if img is not None else image_clean.clean_sheet(cut.content, area.asset)).copy()
+    plain = TextArea(**{f.name: getattr(area, f.name) for f in fields(TextArea)})
+    canvas = Image.new("RGBA", base.size, (0, 0, 0, 0))
+    drawn = it.render(cut, replace(plain, on_clean=True), word, canvas, strict)
+    d, b = drawn.load(), base.load()
+    x0, y0, x1, y1 = area.box
+    for y in range(max(0, y0 - 20), min(base.height, y1 + 20)):
+        for x in range(max(0, x0 - 60), min(base.width, x1 + 60)):
+            c = d[x, y]
+            if c[3] == 0:
+                continue
+            bg = b[x, y]
+            if c == WALL_MARK or c[3] == 254:
+                add = _lit(bg, area.lit) if c == WALL_MARK else c[:3]
+                b[x, y] = tuple(max(0, min(255, bg[i] + add[i])) for i in range(3)) + (bg[3],)
+            else:
+                b[x, y] = c
+    return base
+
+
+LitArea.draw = _draw_lit
+
+# The big slogans on the office wall: one pixel font (caps 9 rows, x-height 7).
+WALL_WORDS = [
+    Lit("en", (270, 609, 312, 621), "Smile.", 619),
+    Lit("en", (300, 626, 372, 640), "You're with", 637, splits=(311,)),
+    Lit("en", (800, 616, 904, 631), "Life's better with", 628, splits=(820, 853, 858)),
+    Lit("es-ES", (775, 615, 965, 633), "La vida es mejor con", 628, splits=(867,)),
+    Lit("pt-BR", (775, 615, 965, 633), "A vida é melhor com", 628),
+    Lit("hu-HU", (262, 608, 400, 625), "Mosolyogj.", 619),
+    Lit("ru-RU", (775, 615, 965, 633), "Живи ярче с", 628),
+]
+WALL_MARKS = [Mark("Ｊ", (370, 626, 412, 646), 637, 411), Mark("ｊ", (370, 626, 412, 646), 637, 400)]
+
+
+def _O(g) -> Letter:
+    return g("o")
+
+
+def _n(g) -> Letter:
+    # hu's M: stems in columns 0 and 8, its left diagonal runs from the top of column 1 to the foot of column 4
+    m = g("M")
+    return union((part(m, cols=(0, 5)), 0, 0), (part(m, cols=(8, 9)), -3, 0))
+
+
+WALL_LETTERS = LitAlphabet(WALL_WORDS, WALL_MARKS, build={
+    "p": ("p: ru ярче's р (the same shape as a Latin p)", lambda g: g("р")),
+    "N": ("N: hu Mosolyogj's M, its left stem and diagonal with its right stem moved in", _n),
+})
+
+SMILE = Recipe(
+    "Minigames/jojacorps@267,609,191,36",
+    LitArea("e2-smile", JOJA, (267, 609, 458, 645), 637, "", WALL_LETTERS, spacing=1, space=4,
+            lines=((619, 291), (637, 356)), context=(262, 604, 462, 648)),
+    [Option("Naerata. / Sa oled ｊga.", note="ｊ = the blue Joja wordmark without its full stop, then -ga."),
+     Option("Naerata. / Sinuga on Ｊ", note="'Joja is with you': the wordmark (Ｊ) stays whole, full stop and all")],
+    room=((267, 606, 458, 646),),
+    note="Letters brighten the lit wall as the English ones do; the Joja wordmark is the English one, kept.")
+
+LIFE = Recipe(
+    "Minigames/jojacorps@779,617,187,18",
+    LitArea("e2-life", JOJA, (779, 617, 966, 635), 628, "", WALL_LETTERS, spacing=1, space=4, centre=870,
+            context=(775, 612, 970, 638)),
+    [Option("ｊga on elu parem.", note="ｊ = the Joja wordmark without its full stop")],
+    room=((779, 612, 966, 640),),
+    note="Letters brighten the lit wall as the English ones do; the Joja wordmark is the English one, kept.")
+
+# the panel's slogan under the wordmark (smaller x-height, tinted (4, 23, 54) brighter)
+PANEL_WORDS = [
+    Lit("en", (182, 68, 264, 78), "Join us. Thrive.", 76, ch=2, thr=20, skip_blue=False, max0=15, splits=(189, 218)),
+]
+PANEL_LETTERS = LitAlphabet(PANEL_WORDS, build={})
+PANEL = Recipe(
+    "Minigames/jojacorps@182,38,87,70",
+    LitArea("e2-panel", JOJA, (182, 67, 269, 79), 76, "", PANEL_LETTERS, spacing=1, space=4, lit=(4, 23, 54),
+            context=(178, 34, 272, 96)),
+    [Option("Liitu meiega. Õitse.", note="the panel's own lettering has only en's letters: red boxes"),
+     Option("Liitu! Õitse!"),
+     Option("Liitu meiega. Õitse.", over={"letters": WALL_LETTERS},
+            note="in the lettering of the big wall slogans (same capitals, x-height 2 rows taller); no capital O"),
+     Option("Liitu meiega.", over={"letters": WALL_LETTERS},
+            note="in the lettering of the big wall slogans (same capitals, x-height 2 rows taller)")],
+    room=((182, 67, 269, 81),),
+    note="The slogan under the Joja wordmark (which stays); the lamp labels are the previous row.")
+
+RECIPES = [PANEL, LAMP_LABELS, TMP, NOTE_TAB, LAMP_TILES, SMILE, LIFE, TERMINATED, XB]
