@@ -68,9 +68,6 @@ NOT_FITTING = {
         "KVALITEETSED SEEMNED! AINULT PIERRE'IS (all caps as the poster): KVALITEETSED is 12 hand-drawn capitals, "
         "about 50 px, on a paper about 36 px wide (QUALITY's 7 letters fill a line; hu, tr and it split shorter "
         "words)."),
-    "LooseSprites/Movies@17,514,88,54": (
-        "ZUZU / LINNA EKSPRESS: ZUZU CITY's 9 letters (about 8 px each) already span the poster; LINNA EKSPRESS "
-        "is 14, and the poster has no L, N, A or K (its only variant, ru-RU, is Cyrillic)."),
     "LooseSprites/Movies@34,805,55,18": (
         "Avastame meie / elurikast maailma: the second line is 16 letters where Vibrant World's 13 fill the 55 px "
         "title, and A, s, m, e and k are not in the title's hand."),
