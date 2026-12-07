@@ -194,10 +194,11 @@ class Cutter:
             self._words[src] = gs
         return self._words[src]
 
-    def columns(self, src: Src, x0: int, x1: int, y0: int = -999, y1: int = 999) -> Letter:
+    def columns(self, src: Src, x0: int, x1: int, y0: int | None = None, y1: int | None = None) -> Letter:
         """The text pixels of the source in absolute columns x0..x1-1 and rows y0..y1-1: for joined scripts,
         where letters share no empty column. ``src.word`` is not checked."""
-        px = {(x - x0, y - src.base): c for (x, y), c in self.pixels(src).items() if x0 <= x < x1 and y0 <= y < y1}
+        px = {(x - x0, y - src.base): c for (x, y), c in self.pixels(src).items()
+              if x0 <= x < x1 and (y0 is None or y0 <= y) and (y1 is None or y < y1)}
         if not px:
             raise TextureError(f"{src.asset}.{src.lang}: no text in columns {x0}..{x1}")
         return Letter(Glyph(px), src)

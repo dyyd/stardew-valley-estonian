@@ -321,6 +321,7 @@ uv run python tools/image_inventory.py                          # text areas in 
 uv run python tools/image_sheet.py                               # owner's comparison sheet (needs transcriptions.json) -> ~/sdvet/work/export/images
 uv run python tools/image_review.py                             # generated image text: en / et / in-sheet review -> ~/sdvet/work/export/images/phase-a.html
 uv run python tools/image_clean.py                              # phase E problem areas without their English text -> ~/sdvet/images/clean + previews/clean
+uv run python tools/image_e2.py                                 # Estonian text on those clean bases, for review -> ~/sdvet/images/previews/E2
 uv run python -m sdvet.build --groups ui,items,dialogue,events,mail,maps,other --out ~/sdvet/work/pack/"[CP] Eesti keel"
                                                                  # [--glyphs DIR] [--require-glyphs]
 uv run python -m sdvet.confusables fonts [--write] [--render DIR]  # look-alike letters per font -> data/confusable_pairs.json
