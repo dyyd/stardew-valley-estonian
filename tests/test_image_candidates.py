@@ -97,15 +97,50 @@ def test_missing_letters_are_red_boxes_and_accents_are_borrowed(content):
     # the caron is the circumflex of Ê turned upside down: "#.#" above ".#."
     xs = [x for x in range(SIZE[0]) if px[x, 5] == INK]
     assert xs and all(px[x, 6] != INK for x in xs)
-    c = ic.render_text(content, "S/Sign", BOX, lines, "AKA")
-    assert c.missing == "K"
+    c = ic.render_text(content, "S/Sign", BOX, lines, "A«A")
+    assert c.missing == "«"
     assert any(px == ic.MISSING for px in c.image.getdata())
 
 
-def test_too_many_missing_letters_give_no_render(content):
+def test_letters_no_variant_has_are_built_in_the_line_style(content):
     lines = ic.harvest(content, "S/Sign", BOX, ENTRY)
-    c = ic.render_text(content, "S/Sign", BOX, lines, "KKKA")
-    assert c.failed and c.image is content.image("S/Sign")
+    c = ic.render_text(content, "S/Sign", BOX, lines, "KÕKA")
+    assert not c.failed and c.missing == ""
+    assert "K drawn" in c.made and any("Õ" in m for m in c.made)
+    px = c.image.load()
+    drawn = {(x, y) for x in range(SIZE[0]) for y in range(SIZE[1]) if px[x, y] == INK}
+    assert drawn and max(y for _, y in drawn) == BASE  # on the line's baseline
+    assert min(y for _, y in drawn if y >= BASE - 4) == BASE - 4  # K as tall as the capitals
+    assert not any(px[x, y] == ic.MISSING for x in range(SIZE[0]) for y in range(SIZE[1]))
+
+
+def test_unpaired_english_lines_still_render(tmp_path):
+    d = tmp_path / "S"
+    d.mkdir()
+    draw("CAB").save(d / "Sign.png")
+    draw("BUS", 30).save(d / "Sign.de-DE.png")
+    content = it.Content(tmp_path)
+    # the wording has two lines but the art one: lines are not paired, letters are drawn in the art's style
+    lines = ic.harvest(content, "S/Sign", BOX, {"en": "CA / XB", "de": "BUS"})
+    assert len(lines) == 1 and lines[0].raw
+    c = ic.render_text(content, "S/Sign", BOX, lines, "OK")
+    assert not c.failed and c.made
+
+
+def test_font_labels_find_the_english_and_reset_it(tmp_path, monkeypatch):
+    import game_fonts as gf
+    font = gf.GameFont("Test", {ch: {(x, y - 4): INK for y, row in enumerate(rows) for x, v in enumerate(row)
+                                     if v == "#"} for ch, rows in FONT.items() if len(rows) == 5}, space=3)
+    monkeypatch.setattr(gf, "load_cached", lambda root: [font])
+    d = tmp_path / "S"
+    d.mkdir()
+    draw("CAB SAC").save(d / "Sign.png")
+    content = it.Content(tmp_path)
+    labels = ic.font_labels(content, "S/Sign", BOX, {"en": "CAB SAC"})
+    assert [lb.text for lb in labels] == ["CAB SAC"]
+    c = ic.font_render(content, "S/Sign", BOX, labels, {"en": "CAB SAC"}, "BUS")
+    assert c.fonts == ["Test"] and c.fits
+    assert c.image.tobytes() == draw("BUS", 18).tobytes()  # CAB SAC spans 10..35, BUS (11 px) centred
 
 
 def test_outlined_letters_are_cut_by_their_ink(tmp_path):
@@ -134,6 +169,27 @@ def test_form_leader_is_kept_and_follows_the_word(tmp_path):
 
 def test_candidate_texts_drop_notes_and_keep_options():
     e = {"et": "PILETID", "alternatives": ["PILETID", "PILETIKASSA (smaller letters)", "keep TICKETS", "KASSA"]}
-    assert ic.candidate_texts(e) == ["PILETID", "PILETIKASSA", "keep TICKETS"]
+    assert ic.candidate_texts(e) == ["PILETID", "PILETIKASSA", "keep TICKETS", "KASSA"]
     assert ic.candidate_texts({"et": "(use the wordless international art)", "alternatives": None}) == [
         "use the wordless international art"]
+
+
+def test_phase_e_rows_are_undecided_rows_and_decided_ones_that_do_not_fit():
+    def row(rid, phase, en, kind="text"):
+        return {"entry": {"kind": kind, "en": en, "what": en, "alternatives": ["X"]}, "phase": phase,
+                "regions": [{"id": rid, "asset": rid.split("@")[0], "rect": [0, 0, 1, 1]}]}
+    rows = [row("A@1", "A", "weekday"), row("B@1", "B", "Bus"), row("C@1", "C", "SHOP", kind="brand"),
+            row("Maps/townInterior@145,434,12,6", "C", "FLU"), row("D@9", "D", "TUBLI")]
+    decisions = {"Maps/townInterior@145,434,12,6": {"text": "KÖHA"}, "D@9": {"text": "TUBLI!"}}
+    got = ic.e_rows(rows, decisions)
+    assert [r["entry"]["en"] for r in got] == ["Bus", "FLU"]
+    flu = got[1]
+    assert flu["old_phase"] == "C" and flu["decided"] == "KÖHA" and flu["entry"]["et"] == "KÖHA"
+    assert flu["entry"]["alternatives"][-1] == "X" and "GRIPP" in flu["entry"]["alternatives"]
+
+
+def test_wrap_balances_rows_by_width():
+    assert ic._wrap("Liiguta kursorit menüüs", 3) == ["Liiguta", "kursorit", "menüüs"]
+    assert ic._wrap("Kasuta tööriista", 2) == ["Kasuta", "tööriista"]
+    assert ic._wrap("Liiguta kursorit menüüs", 2) == ["Liiguta", "kursorit menüüs"]  # 15 < 16 letters
+    assert ic._wrap("Päevik", 3) == ["Päevik"]

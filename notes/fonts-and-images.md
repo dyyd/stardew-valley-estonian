@@ -117,7 +117,48 @@
   - Prairie King bubble: line 1 is 29 px in 28, and the umlaut rows need 27 rows in 26.
   - VALLANDATUD: about 41 px on a 38 px sticker.
   - Seed poster: KVALITEETSED is about 50 px on about 36 px.
-  - Zuzu City Express: LINNA EKSPRESS is 14 letters where ZUZU CITY's 9 fill the poster.
+  - Zuzu City Express: LINNA EKSPRESS is 14 letters where ZUZU CITY's 9 fill the poster (shipped in phase E as
+    three lines, see below).
   - Exploring Our Vibrant World: 16 letters where 13 fill the title.
   - It Howls in the Rain: U, B, V, M and K are not in the title.
 - Kept unchanged by owner decision (no patch): MAX, the Movies sound effect (POP!), and the G coin letters.
+
+## Phase E: everything not shipped yet (2026-12-07)
+- Owner request: one phase for every area that is not shipped, instead of leftovers in B, C and D. In
+  `notes/images.json` every `todo` entry is phase E with `old_phase`; shipped areas keep A-D. Transcriptions keep
+  their old phase; `image_candidates.e_rows` picks the E rows: all undecided text rows of B-D plus the decided
+  ones that don't fit (`image_areas_e.DECIDED_NOT_FITTING`, the owner's text first, then
+  `EXTRA_ALTERNATIVES` and the transcription's alternatives).
+- Review page: `uv run python tools/image_candidates.py E` -> `~/sdvet/images/previews/E/index.html` (+
+  `report.json`), grouped by image, every candidate marked fits / does not fit and with how its letters were made.
+  Its first section shows the shipped changes of the phase (before/after).
+- Letters, in order: cut from the area's variants (as before); a game font when the area is lettered in one;
+  derived from the area's own letters; drawn new in the area's style. No more "no automatic render".
+- Game fonts (`tools/game_fonts.py`, owner idea): SmallFont and SpriteFont1 are 2x / 3x pixel art in their atlas
+  and are scaled to 1x; SpriteText (font_bold) is 1x. š ž come from `make_glyphs` (the Font Smasher shapes),
+  ä ö ü õ are the fonts' own. An area is in a font when the English words are found in it exactly (every pixel
+  of the word in one colour, the rest of its box not): `find_word`. Its labels are then cleared and the Estonian
+  set in the font at the same place, wrapped onto as many rows (ControllerMaps wraps "Move Cursor / In Menu").
+  A word whose letters are kerned differently is not found; a row holding at least half of the line is still
+  used and the missing word cleared by its width. tinyFont is smooth art and is not used.
+- Built letters (`tools/glyph_build.py`): accents borrowed from a letter that has one, else dots / tilde / caron
+  drawn in the letters' stroke one stroke above; F, L, the hyphen from E, I from T's stem, P from R or B. The
+  rest is a 5x7 skeleton scaled to the line's capital height, x-height and letter width, stroked as thick as its
+  vertical and horizontal strokes, with the outline the line has; `StyleModel` colours each pixel by how far it is
+  from the letter's edge in the four directions (outline, shade, highlight, fill), learnt from the line's letters.
+  Drawn lowercase looks heavier than the art at small sizes: candidates only.
+- Hand recipes (`tools/image_areas_e.py`, rendered instead of the automatic candidates):
+  - PURCHASE -> OSTA (owner tip): O from it-IT (COMPRA), S and A from en, T from tr-TR (SATIN AL), cut at the
+    ink's empty columns and set without a gap like en.
+  - FLU -> KÖHA: H is ru's Н, O es's, A fr's; K is ru's Н without the right half of its bar, Ö is es's O with its
+    own corner pixels moved up a row as the dots. Four 3 px letters fit the 12 px paper only with no gaps.
+  - Zuzu poster ZUZU / LINNA / EKSPRESS (owner's three lines, 2026-12-07) fits and SHIPS (`image_areas_e.AREAS`):
+    letters read off the poster (`plain`, the face, outline and shade colours), each cut 2 columns either side of
+    its face and set 2 columns into the one before. Z U I E S P R from en, K and A from ru-RU; L is en's E stem and
+    serif above its bottom bar; N is en's H with its bar replaced by a 1 px diagonal (like Z's). ZUZU (42 px) fits
+    between the flowers, which stay in place (`moves`).
+- Honest state of the automatic candidates: checked by eye, 54 of the 93 rows give an unusable render
+  (`image_areas_e.UNUSABLE`): where variants redraw the background (posters, signs, the fishing panels) the clear
+  takes art for text, and big hand-lettered titles come out as blobs. The page marks those and shows the official
+  variants; they need hand recipes. The usable ones are mostly the game-font areas (ControllerMaps, the Joja form
+  lines in SmallFont), small single letters and simple labels.

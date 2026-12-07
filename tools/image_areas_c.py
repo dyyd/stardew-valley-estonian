@@ -78,7 +78,7 @@ def kino_letter(asset: str):
 # Engraved plate: dark strokes with a light bevel left of the stems and under the letters; the letters touch
 # through the bevel, so they are cut at the ink's empty columns (Src.by_ink) and read straight off the plate
 # (Src.plain). R, E, S from en, N from it (FOGNE; given the bevel column left of its stem that en's W has),
-# T from pt (ESGOTO), L from tr (LAĞIM). 29 px: the whole inside of the plate.
+# T from pt (ESGOTO); L is en's E without its top and middle bars. 29 px: the whole inside of the plate.
 
 SEWER_BOX, SEWER_BASE = (258, 10, 287, 20), 18
 
@@ -89,6 +89,7 @@ def sewer_letter(asset: str):
             return Src(asset, lang, (258, top, 287, 20), word, SEWER_BASE, by_ink=True, plain=True)
         en = s("en", "SEWER")
         W = cut.letter(en, "W")
+        E = cut.letter(en, "E", 1)
         bevel = part(W, cols=(0, 1), rows=(-6, 0))            # W's bevel column left of its stem
         table = {
             "R": lambda: cut.letter(en, "R"),
@@ -96,7 +97,9 @@ def sewer_letter(asset: str):
             "S": lambda: cut.letter(en, "S"),
             "N": lambda: union((bevel, 0, 0), (cut.letter(s("it-IT", "FOGNE"), "N"), 1, 0)),
             "T": lambda: cut.letter(s("pt-BR", "ESGOTO"), "T"),
-            "L": lambda: cut.letter(s("tr-TR", "LAĞIM", 9), "L"),
+            # L: en E's stem (with its bevel) and bottom bar, so it is as tall as the other letters (tr's L from
+            # LAĞIM is a row shorter: owner, 2026-12-07)
+            "L": lambda: union((part(E, cols=(0, 2)), 0, 0), (part(E, rows=(0, 2)), 0, 0)),
         }
         return need(table, ch)()
     return f
