@@ -1,0 +1,461 @@
+{
+  "asset": "Data/Festivals/fall16",
+  "rows": {
+    "Abigail": {
+      "et": "Ma olen juba kõik mängud ära võitnud… mis nüüd?",
+      "source": "real-spelling-punct",
+      "en_hash": "b882c6abde031569"
+    },
+    "Abigail_spouse": {
+      "et": "Ma võitsin eelmisel aastal kõik need mängud ära!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "17b1cb33b527c0d0"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Kas need relvad pole lahedad? Võib-olla pean täna ühe neist koju kaasa võtma.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "22cd50df9253650f"
+    },
+    "Abigail_y2": {
+      "et": "See tera on nii elegantne. Võib-olla on mul ühel päeval piisavalt raha, et selline osta!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b4676ec558fc56a"
+    },
+    "Alex": {
+      "et": "Ma mängisin \"Jõu\" mängu liiga palju kordi ja nüüd on mu käed nagu kumm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1cbe85b3550071b"
+    },
+    "Alex_spouse": {
+      "et": "Ajan siin vanade sõpradega juttu… mine sina aga lõbutse.",
+      "source": "real-spelling-punct",
+      "en_hash": "d9a4c2590dc8570f"
+    },
+    "Alex_spouse_y2": {
+      "et": "Kas sa juba sõid? Siin on peaaegu liiga palju süüa!$0#$e#Ma sõin juba kolm võileiba… Mmm… see kaste…",
+      "source": "real-spelling-punct",
+      "en_hash": "5339ce1b2fc248d5"
+    },
+    "Alex_y2": {
+      "et": "Iga saja jõumängus võidetud ringi järel söön ma veel ühe grillvõileiva.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "7492cf2d5d9a2cec"
+    },
+    "Caroline": {
+      "et": "Pierre võtab oma laadaväljapanekut väga tõsiselt. Ta on nädalaid kõige ilusamaid saadusi kõrvale pannud.#$e#Hei, kui sa ka osaled, siis palju edu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d7ce08688023c3c"
+    },
+    "Caroline_y2": {
+      "et": "Osa meie laadaväljapaneku saadustest tuli minu väikesest kasvuhoonest. Me oleme neid terve aasta hoolega kasvatanud!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8b263c37072bde9"
+    },
+    "Clint": {
+      "et": "Ma kurdan vahel oma töö üle, aga tegelikult olen ma oma töö üle uhke.#$b#Need on mõned mu parimad tööd. Loodan, et need meeldivad sulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94a507e773227a80"
+    },
+    "Clint_y2": {
+      "et": "Tore on näha, et teised mu töö vastu huvi tunnevad. Siis tunnen, et teen maailmas midagi head.#$e#Mõned neist töödest valmisid alles eelmisel nädalal. Vaata neid lähemalt, ma vastutan oma töö eest!",
+      "source": "claude-opus-5-5",
+      "en_hash": "483247f01b16603e"
+    },
+    "Demetrius": {
+      "et": "Robin näeb oma puutöödega tõesti palju vaeva… ta väärib vahel natuke tunnustust.",
+      "source": "real-spelling-punct",
+      "en_hash": "caa3fc72c24c94af"
+    },
+    "Demetrius_y2": {
+      "et": "Lammastel on tähelepanuväärne mälu… nad mäletavad nii teisi lambaid kui ka inimesi…$0#$e#Nad loovad isegi sõprussuhteid, täpselt nagu meie, inimesed, omavahel lähedasi sidemeid hoiame!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "7042ea1d78b428e9"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Dwarf_y2": {
+      "et": "Mul oli selle inimeste kogunemise vastu huvi… $0#$e#Palun ära räägi kellelegi. Loodan siin peidus püsida…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "c678cf3068ee1383"
+    },
+    "Elliott": {
+      "et": "Ma üritan Gusilt tema kastmeretsepti välja meelitada, aga ta ei anna järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "58a6204199374761"
+    },
+    "Elliott_spouse": {
+      "et": "Suitsune aroom meelitas mu siia, ent alles vürtsikas kaste pitseeris tõeliselt mu saatuse… *kõht koriseb*$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2ba76083b291ba87"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Võit! Sain viie püütud kalaga \"216\" punkti… uus isiklik rekord!$1#$e#Nüüd pean nende tähežetoonide eest sulle sobiva auhinna valima…$0",
+      "source": "owner-feedback",
+      "en_hash": "b6d393673c4e8b92"
+    },
+    "Elliott_y2": {
+      "et": "Ah, ära lõhnast välja tee… Tulin just kalapüügiputkast korraliku saagiga!$1#$e#Nüüd pean otsustama, mida kõigi nende tähežetoonidega teha…$0",
+      "source": "owner-feedback",
+      "en_hash": "4a00ec004fb69096"
+    },
+    "Emily": {
+      "et": "Tead, minust oleks saanud päris hea kloun. Vist jäi mu tõeline kutsumus kasutamata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6308fffe8c88d90"
+    },
+    "Emily_spouse_y2": {
+      "et": "Sandy sõitis täna siia kogu tee Kirjukõrbest.#$b#Ma ei näe teda just tihti!",
+      "source": "owner-feedback",
+      "en_hash": "babb8ee8154caaac"
+    },
+    "Emily_y2": {
+      "et": "Kui Sandy ja mina olime lapsed, tegime nalja, et põgeneme kõige eest ja läheme tsirkusesse.$0#$e#Ma ei usu, et me seda päriselt oleksime teinud, aga seda on lõbus ette kujutada.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "603f5073bfcd67c0"
+    },
+    "Evelyn": {
+      "et": "Ma soovin, et Gus pakuks ka taimetoitu. Näiteks suvikõrvitsavardaid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c93577d5f392898"
+    },
+    "Evelyn_y2": {
+      "et": "Hi-hii… Võib-olla peaksin hakkama klounikujukesi koguma…",
+      "source": "real-spelling-punct",
+      "en_hash": "39d7a7e8341205b1"
+    },
+    "George": {
+      "et": "Hmm… suitsutatud kalkunikoib? Eks see pidu polegi siis täitsa halb.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2bc5f91f0ef293d5"
+    },
+    "George_y2": {
+      "et": "%George on peaaegu magama jäämas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b3458661e59f181"
+    },
+    "Gus": {
+      "et": "Söö nii palju kui tahad! Täna on kõik tasuta… linnapea Lewise kulul.$h#$e#Oh! Tilguta kindlasti peale ka natuke minu salakastet.",
+      "source": "real-spelling-punct",
+      "en_hash": "4521b81d7203b8cd"
+    },
+    "Gus_y2": {
+      "et": "Nelja grilli korraga hoida on raske töö! Täna on vaja toita suurt ja näljast rahvahulka.$0#$e#Ma panin igasse kotletti tilgakese oma vürtsikat kastet. *pilgutab silma*",
+      "source": "claude-opus-5-5",
+      "en_hash": "50cadba77288c870"
+    },
+    "Haley": {
+      "et": "Kas sa oled ennustaja juures käinud? Ta pani oma leti surnuaiale püsti.#$e#Ma juba käisin tema juures… ta ütles mulle midagi… huvitavat. *itsitab*$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4c10a3a740a36e46"
+    },
+    "Haley_spouse": {
+      "et": "Kas sa ei unustanud meie laadaväljapaneku jaoks häid asju kaasa võtta? Loodan, et sel aastal võidame.",
+      "source": "claude-opus-5-5",
+      "en_hash": "931c04bac45febe3"
+    },
+    "Haley_spouse_y2": {
+      "et": "On natuke naljakas vaadata, kuidas Alex endale toitu sisse ajab. Tal paistab hästi minevat.#$e#Loodan, et me võidame sel aastal laadaväljapanekute võistluse!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "47dc15bee51772d6"
+    },
+    "Haley_y2": {
+      "et": "Ma püüan sel sügisel dieeti pidada… aga ma ei suuda nendele mahlastele burgeritele vastu panna!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5de0058ceaa07dfd"
+    },
+    "Harvey": {
+      "et": "Ja vaid mõne sammu kaugusel grillib Gus hulga searibisid… Oi-oi.$s#$e#Mul on vaja natuke enda sisse vaadata…$11",
+      "source": "real-spelling-punct",
+      "en_hash": "e871e608c8c0376d"
+    },
+    "Harvey_spouse": {
+      "et": "Ma ootan siin, kuni oled valmis koju minema…",
+      "source": "real-spelling-punct",
+      "en_hash": "4aaee3740665db97"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Tere, kullake. Palju edu tänasel võistlusel. Ma lihtsalt tean, et sa särad!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cf0c423526dc668"
+    },
+    "Harvey_y2": {
+      "et": "Mind hämmastab, kui osavalt tehtud asju siin näha on. Mõned inimesed on nii andekad!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3171972fe1a3e99"
+    },
+    "Jas": {
+      "et": "Ai! Kana nokkis mu väikest sõrme!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8733591129161d7"
+    },
+    "Jas_y2": {
+      "et": "Muu! Muuuuu!$1#$e#Ma püüan vasikatega rääkida.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6de7c67fb3cb1ab"
+    },
+    "Jodi": {
+      "et": "Ta ei paista eriti rõõmus… Linnapea Lewis pidi vist sel aastal odava klouniga raha kokku hoidma.",
+      "source": "real-spelling-punct",
+      "en_hash": "240747524b75846c"
+    },
+    "Jodi_y2": {
+      "et": "Oh ei. Kes siia prahti on loopinud?$2#$e#Igal aastal tuleb mõni turist, kes meie linna ei austa…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "37af8a7ef8186b34"
+    },
+    "Kent": {
+      "et": "Ma ootan, et see kloun midagi naljakat tegema hakkaks.#$e#Päris kehv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a97964d23ebd1a8a"
+    },
+    "Kent_y2": {
+      "et": "*muigab* Mu pojal on täpsuse jaoks annet. Huvitav, kas ta sai selle minult.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "4172174750a0f7d8"
+    },
+    "Leah": {
+      "et": "Ma imetlen väga Robini puusepaoskusi. Ma kasutan oma töös paljusid samu võtteid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f6f063dbb58a1c4"
+    },
+    "Leah_spouse": {
+      "et": "Ma õppisin eelmisel aastal kõik Robini võtted selgeks, aga ta on mulle ikka sammu võrra ees!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b92310a1e7bf4e7b"
+    },
+    "Leah_spouse_y2": {
+      "et": "Hei, Robin õpetab mulle sel aastal uuenduslikke võtteid.#$e#Ma näitan sulle hiljem…$1",
+      "source": "real-spelling-punct",
+      "en_hash": "15fce6f36d683bf0"
+    },
+    "Leah_y2": {
+      "et": "Ma arvan, et Robin ja mina oleme päris hea meeskond, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "803a18337542dfa0"
+    },
+    "Leo": {
+      "et": "Haha! Ma pole kunagi midagi sellist näinud…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bb062695bc057fbc"
+    },
+    "Leo_y2": {
+      "et": "Ma saan nende lindudega sõbraks!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9999639b719298c"
+    },
+    "Lewis": {
+      "et": "Noh, @, nüüd on suur päev… Meie aasta tähtsaim pidu, \"Stardew Valley laat\".#$b#Kui tahad osaleda ja laadaväljapaneku teha, jätsin sulle ühe tühja leti. Anna mulle teada, kui oled kõik valmis seadnud, siis saame hindamisega alustada.",
+      "source": "real-spelling-punct",
+      "en_hash": "fa8dfb36852fe17f"
+    },
+    "Lewis_y2": {
+      "et": "Tervitus, @! \"Stardew Valley laat\" on lõpuks käes ja rahvast tuleb iga minutiga juurde.#$b#Nagu eelmisel aastalgi, panin sulle valmis tühja laadaväljapaneku leti. Räägi minuga, kui oled hindamise alustamiseks valmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "57160f0a2abf6279"
+    },
+    "Linus": {
+      "et": "Need loomad ei hinda kunagi kedagi välimuse järgi. Inimeste kohta seda öelda ei saa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d34ca9408723ba11"
+    },
+    "Linus_y2": {
+      "et": "Loomad on natuke nagu väikesed inimesed… neil on ka tunded.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "e3d892487714db23"
+    },
+    "Marlon": {
+      "et": "Clinti terad lähevad iga aastaga teravamaks.#$e#Ja hinnad ka…",
+      "source": "real-spelling-punct",
+      "en_hash": "80561cedbd353442"
+    },
+    "Marlon_y2": {
+      "et": "Ma otsin uut relva. Huvitav, kas saaksin Clintiga mingi vahetuskaubaga kokku leppida…",
+      "source": "real-spelling-punct",
+      "en_hash": "269809307668b7b0"
+    },
+    "Marnie": {
+      "et": "Ma andsin endast parima, aga mu väljapanek on Pierre'i omaga võrreldes üsna kesine.$s#$e#Noh, võib-olla annavad kohtunikud mulle selle hiiglasliku juusturatta eest lisapunkte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d4b4887ce7a5a79"
+    },
+    "Marnie_y2": {
+      "et": "Mu loomadel oli edukas aasta! Loodan, et kvaliteetsed saadused avaldavad kohtunikele muljet.$1#$e#Kuidas su laadaväljapanekuga läheb, @? Nüüd on su hetk näidata oma töö vilju.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b5e7dd4f2277f25"
+    },
+    "Maru": {
+      "et": "*lürp* mmm… see grillikaste on imeline.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "b9d1fa14bf858ccb"
+    },
+    "Maru_spouse": {
+      "et": "nämm… See on mu ainus võimalus grillvõileibu täis süüa.",
+      "source": "real-spelling-punct",
+      "en_hash": "2bd12a9088194ba7"
+    },
+    "Maru_spouse_y2": {
+      "et": "Loodan, et me võidame laadaväljapanekute võistluse! Sa nägid sel aastal tõesti palju vaeva.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa2025b3333470b4"
+    },
+    "Maru_y2": {
+      "et": "Siin on nii palju teha! Ma ei tea, kust alustada.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2a4dcb3f308000e"
+    },
+    "Pam": {
+      "et": "Parem kiirusta, kullake… Enne kui vana Pam siin viimase kui suure kala telgist välja püüab! Hehe.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "847a2b2bb5302ee5"
+    },
+    "Pam_y2": {
+      "et": "Elu ei lähe palju paremaks kui see, kullake!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bc5664f86e3e206"
+    },
+    "Penny": {
+      "et": "Ma võitsin õnnerattal kümme korda järjest ja nüüd ei lase see mees mul enam mängida…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3a5c9693d537be3a"
+    },
+    "Penny_spouse": {
+      "et": "Ma loodan, et me võidame laadaväljapanekute võistluse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa27595ebed28835"
+    },
+    "Penny_spouse_y2": {
+      "et": "Tule siia, istu natuke! Pingil on ruumi meile mõlemale.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d2405bfb28bd8f6"
+    },
+    "Penny_y2": {
+      "et": "*uhh* Pärast terve päeva jalgadel olemist on tore lõpuks hetkeks puhata.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "35122f90325a6ce2"
+    },
+    "Pierre": {
+      "et": "Minu poes on kogu oru kõige kvaliteetsemad tooted. Palun vaata mu laadaväljapanekut lähemalt ja veendu ise!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f36879846e0ff8f"
+    },
+    "Pierre_y2": {
+      "et": "Olen kindel, et tulen tänavusel laadaväljapanekute võistlusel võitjaks!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "65848ab258a01187"
+    },
+    "Robin": {
+      "et": "Puutöö on iidne traditsioon ja ma olen väga uhke, et olen selle osa.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "74f41647aa0b82c1"
+    },
+    "Robin_y2": {
+      "et": "Kui tahad puiduga meisterlikult hakkama saada, pead mõtlema nagu puu…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "e13a4ed7a612655b"
+    },
+    "Sam": {
+      "et": "Hei, @. On sul lõbus?#$e#Kadatelk on päris lõbus ja kui oled osav, saad korralikult tähežetoone kokku korjata.",
+      "source": "owner-feedback",
+      "en_hash": "beef42a1916026bc"
+    },
+    "Sam_spouse": {
+      "et": "Sebastian on ikka samasugune. Kas sul on laadal lõbus?",
+      "source": "grok-review-auto",
+      "en_hash": "7786d3b91e440e94"
+    },
+    "Sam_spouse_y2": {
+      "et": "Hei, kas sul on laadal tore? Ma hoian meie laadaväljapanekule pöialt!$0#$e#Psst… Kui paned oma mündid õnnerattale… pane rohelise peale!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "1c74f02e04c1ad9b"
+    },
+    "Sam_y2": {
+      "et": "Ahh… Ma panin kõik mängu ja kaotasin õnnerattale…$2#$e#Oleksin pidanud rohelise peale panema.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "7f8eaa06522db59a"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sandy_y2": {
+      "et": "Stardew Valley kogukond on tõesti ainulaadne…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "43704285d49135a3"
+    },
+    "Sebastian": {
+      "et": "Täna on päris kiire… ma olen siin natuke aega omaette.",
+      "source": "real-spelling-punct",
+      "en_hash": "e1b4fd7ec13036b9"
+    },
+    "Sebastian_spouse": {
+      "et": "Hei, @. Ajan siin Samiga juttu. Mine aga lõbutse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78c799cfd7d04e3f"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "See naine surnuaial ennustas meie tulevikku…$0#$b#Paistab, et meile on määratud koos õnnelik elu.$1",
+      "source": "real-spelling-punct",
+      "en_hash": "2a23f4abf7e4d1d0"
+    },
+    "Sebastian_y2": {
+      "et": "See naine ennustas mu tulevikku. Ma ei tea, mida sellest arvata…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "202a487436652c71"
+    },
+    "Shane": {
+      "et": "Kõik need loomad on sõbralikud ja armastavad, kui neid masseeritakse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "92807dafb0d039ea"
+    },
+    "Shane_spouse_y2": {
+      "et": "Ma võin sind varsti paluda loomadel silma peal hoida, et saaksin süüa haarata.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1f6478ac9cafb74"
+    },
+    "Shane_y2": {
+      "et": "Loomad said oma lemmiktoitu, nii et nad on rõõmsad.$h#$e#Võid neid paitada, nad ei hammusta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cd85cbab444be76"
+    },
+    "Vincent": {
+      "et": "Muuuu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6631c918101660ee"
+    },
+    "Vincent_y2": {
+      "et": "Kas ma võin veel kadamängu mängida, issi!? Palun?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "57389316ef112f5e"
+    },
+    "Willy": {
+      "et": "Kas sa teed laadaväljapanekut, @? See on su võimalus näidata kõiki häid saadusi talust nimega %farm!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d3fd4dde6aaabf2"
+    },
+    "Willy_y2": {
+      "et": "Mul õnnestus püüda mitu iriidiumkvaliteediga iludust, just õigeks ajaks tänavuseks laadaks!$1#$e#Kui meie laadaväljapanekud on hinnatud, pean kalapüügitelgis õnne proovima.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfa21060ca9eaf7e"
+    },
+    "Wizard": {
+      "et": "Welwick ja mina tunneme teineteist ammusest ajast… ta on tähelepanuväärne ennustaja ja hea sõber.#$e#…#$e#See kloun… ma tean teda kusagilt.#$e#Kas illusioonide koolist? Või ehk Saladuste karnevalilt? Hmm…",
+      "source": "real-spelling-punct",
+      "en_hash": "96f30ffafce25704"
+    },
+    "Wizard_y2": {
+      "et": "Kui tahad homse udu sisse piiluda, räägi mu kolleegi Welwickiga.$0#$b#Tal on haruldane anne…#$e#See noormees puu juures paistis oma ennustusest huvitatud, aga isegi minu võimetega ei saa ma südame sisimaid saladusi uurida…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "e4d8f16d616c2fae"
+    },
+    "name": {
+      "et": "Stardew Valley laat",
+      "source": "claude-opus-5-5",
+      "en_hash": "74308771fc7b7f6d"
+    }
+  },
+  "untranslated": {}
+}

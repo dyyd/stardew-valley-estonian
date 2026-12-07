@@ -1,0 +1,166 @@
+{
+  "asset": "Data/TV/CookingChannel",
+  "rows": {
+    "1#f1": {
+      "et": "Wokiroog! See on suurepärane viis saada taldrikule tervislikku rohelist. Prae rohelist veidi seesamiõlis ja lisa kindlasti palju värsket ingverit ja küüslauku. Nüüd hinga sügavalt sisse… Oh, see on hea.",
+      "source": "real-spelling-punct",
+      "en_hash": "ef9fc1b035550496"
+    },
+    "2#f1": {
+      "et": "Kapsasalat! Kas näed vaimusilmas igavaid hunnikuid lõtva kapsast? Sa pole ainus. Aga hea kapsasalat võib olla palju enamat. Selle jaoks on sul vaja mahlast värsket kapsast. Sega natukese äädika ja majoneesiga ja ongi valmis. Ahh, kui krõmpsuv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6756872613982914"
+    },
+    "3#f1": {
+      "et": "Redisesalat! Pole midagi paremat kui värske, terav redis. See meenutab mulle hiliskevadet… ema lõikas meie värsked redised viiludeks ja pani need natukese soola ja pipraga teralisele saiale. Ahh, need olid ajad… aga ma kaldun teemast kõrvale. Nüüd vaata hoolega…",
+      "source": "owner-feedback",
+      "en_hash": "03c2b7f8ae383132"
+    },
+    "4#f1": {
+      "et": "Omlett! See on nii lihtne roog, aga nii tihti tehakse seda valesti! Täiuslik omlett on imeilus. See on puhas kuldne ingel säravast munast ja ma näitan sulle oma salajast viisi… ",
+      "source": "real-spelling-punct",
+      "en_hash": "9f5803b36121a065"
+    },
+    "5#f1": {
+      "et": "Küpsetatud kala! Kui ma seda kodus teen, lähevad mu kaks kassi täitsa hulluks. Mul on vaja teist kokka, et nad ampsu saamiseks letile ei hüppaks! Vaata ainult, et kala oleks värske, kõige parem oma õngega püütud! Nüüd vaata, kuidas ma panen kala kevadise rohelise peale…",
+      "source": "real-spelling-punct",
+      "en_hash": "2a386dea7bd82e95"
+    },
+    "6#f1": {
+      "et": "Pannkoogid! Mõnikord lähen uhkete ja keeruliste roogadega liiale… aga lihtsas pannkoogis on midagi lohutavat. Nende soojade virnade peale on sul vaja palju võid ja vahtrasiirupit… mmmm…",
+      "source": "real-spelling-punct",
+      "en_hash": "e324f3541664e36a"
+    },
+    "7#f1": {
+      "et": "Makirull! Ookeani õrn maitse, pakitud pehmesse riisipilve. Julgematele võib-olla natuke vasabit. Mul hakkab juba suu vett jooksma. Oh, kuidas ma armastan sušit…",
+      "source": "owner-feedback",
+      "en_hash": "289357d0fa901fa0"
+    },
+    "8#f1": {
+      "et": "Sai! Saiategemine võib olla väga keeruline kunst, aga ma teen selle sulle lihtsaks. Kõige tähtsam koostisosa on muidugi jahu. Aga enne taina tegemist peame pärmi ärkama panema. Pärmile meeldib soe vesi ja natuke toitu. Mina kasutan tavalist suhkrut, aga ka mesi või vahtrasiirup sobivad! ",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6498fe0b4eca196"
+    },
+    "9#f1": {
+      "et": "Tortiljad! Kui paljud teist närivad seda saadet vaadates mikrolaineahjus soojendatud valmisburritot? Häbi! Võiksid oma oad sama hästi vanasse nõudelappi mässida. Nüüd kuula hoolega. Kui oled proovinud minu värskeid maalähedasi maisitortiljasid, ei taha sa enam kunagi muud…",
+      "source": "real-spelling-punct",
+      "en_hash": "9caf21d78cb36a52"
+    },
+    "10#f1": {
+      "et": "Forellisupp! Värskelt püütud forellis on midagi, mis mind elevile ajab. Võib-olla on see jõe peen maitse. Igal juhul on mul täna jagada imeline forellisupi retsept…",
+      "source": "real-spelling-punct",
+      "en_hash": "03b9379c2406ce25"
+    },
+    "11#f1": {
+      "et": "Glasuuritud jamss! Praegu on jamsi aeg ja kuidas veel neid toredaid mugulaid nautida, kui mitte magusa kleepuva glasuuriga kattes? Sul on vaja ühte head küpset jamssi ja hästi palju suhkrut. Nüüd vaata, kuidas seda teha... ",
+      "source": "owner-feedback",
+      "en_hash": "65dfd2e0a9a39b32"
+    },
+    "12#f1": {
+      "et": "Artišokidipp! See on tore viis süüa rohkem artišokke. Mina isiklikult ei kasta sinna midagi. Ma lihtsalt joon kastme ära nagu piimakokteili. Maitsev.",
+      "source": "owner-feedback",
+      "en_hash": "3dfcceccb796998d"
+    },
+    "13#f1": {
+      "et": "Ploomipuding! Väike Jaak ei jõua seda pehmet ja kleepuvat maiust ära oodata. Ja kes saaks teda süüdistada? Ploomid on lillelised ja magusad ning just paraja hapukusega, et äratada kõik su innukad maitsemeeled. Pead lihtsalt ise proovima…",
+      "source": "real-spelling-punct",
+      "en_hash": "3fc98b6c64d0b4af"
+    },
+    "14#f1": {
+      "et": "Šokolaadikook! Kuidas veel külmi talveõhtuid veeta, kui mitte süües end läbi rikkalikust šokolaadimäest? Minu abiga teed sa peagi kõige parema koogi, mida kunagi näinud oled. Sul on vaja palju suhkrut…",
+      "source": "owner-feedback",
+      "en_hash": "4f94de775cb7310e"
+    },
+    "15#f1": {
+      "et": "Kõrvitsapirukas! Minu kodus on Talvetähe peo ajal traditsioon süüa kõrvitsapirukat. Aastaaeg pole täielik ilma selle imelise maitseta, mida saab ainult parimatest talust toodud värsketest kõrvitsatest. Natuke muskaatpähklit, kaneeli ja nelki viivad su punase ja kuldse maale…",
+      "source": "real-spelling-punct",
+      "en_hash": "8b3e55ae8a00b411"
+    },
+    "16#f1": {
+      "et": "Jõhvikakomm! See on lõbus maius uue aasta tähistamiseks. Jõhvikad on üksi päris kibedad, aga pane need suhkruookeani ja need maitsevad nagu ingli pisarad. Vaata, kuidas seda teha…",
+      "source": "real-spelling-punct",
+      "en_hash": "a3a5469266edaaa7"
+    },
+    "17#f1": {
+      "et": "Pitsa! Pitsa on igavene klassika ja mitte asjata. Sul on kuldpruun käsitööpõhi, hapukas küüslaugune marinara-kaste ja kõige peal suussulav kolme juustu segu. Ja see on alles algus! Paneme peale veel värsket paprikat ja tomatit. Oh, oh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "16d4002843ee759f"
+    },
+    "18#f1": {
+      "et": "Kartuliröstid! See on lihtne, aga see on hea! Pead lihtsalt kartulid riivima, lisama korralikult soola ja praadima täiuslikuks oma lemmikõlis, mis talub kõrget kuumust. Kõlab lihtsalt, eks? Noh, mul on mõned nõuanded, mis teevad su töö palju lihtsamaks… ",
+      "source": "real-spelling-punct",
+      "en_hash": "329f513e409a8b4a"
+    },
+    "19#f1": {
+      "et": "Täielik hommikusöök! Eelmisel nädalal õpetasin sulle kartuliröstide tegemist. Sel nädalal näitan, kuidas need teiste koostisosadega kokku panna, et saada toitev täielik hommikusöök. See söök teeb kõhu korralikult täis ja annab energiat raskeks tööpäevaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e14b278c8a74fef"
+    },
+    "20#f1": {
+      "et": "Õnnelõuna! Vana legendi järgi ei suuda õnne- ja heaoluvaimud sellele toidule vastu panna. Pärast söömist meelitad tõenäoliselt hea vaimu oma kõhtu ja see toob sulle õnne, kuni toit on seeditud! Kõlab imelikult, mis? Ma ei saa öelda, et usun seda, aga toit on igatahes maitsev! ",
+      "source": "claude-opus-5-5",
+      "en_hash": "03b4a0446724c85f"
+    },
+    "21#f1": {
+      "et": "Kuule, kas sul on kunagi olnud hunnik karpkalu ja polnud aimugi, mida nendega teha? Jah, mul ka. Noh, ma mõtlesin sellele liiga tavalisele murele välja suurepärase lahenduse. Ma kutsun seda… karpkalaüllatuseks. Seda on üsna lihtne teha, aga karpkalu on vaja palju… ",
+      "source": "real-spelling-punct",
+      "en_hash": "d6d62b3a0cf03e16"
+    },
+    "22#f1": {
+      "et": "Vahtrasõõrikud! Kas oled märganud, et vahtrasõõrikud kaovad sõõrikukarbist alati esimesena? Kummaline, sest tavaline vahtrasõõrik maitseb nagu magus hokilitter. Nõus? Noh, oota, kuni proovid minu retsepti. Nendes sõõrikutes on tõesti metsa maitset tunda. Olgu, sul on vaja päris head vahtrasiirupit…",
+      "source": "real-spelling-punct",
+      "en_hash": "ad582c2ddb7f92a0"
+    },
+    "23#f1": {
+      "et": "Üks vaataja Pelikanilinnast kirjutas mulle hiljuti… vaatame… Tema nimi on Haley. Ta kirjutas: „Proovisin teie roosat torti, kui olin viimati Zuzulinnas, ja armusin sellesse. Kas võiksite järgmises saates retsepti jagada?“ Noh, miks mitte? See on imeline tort. Ja sa ei arva iialgi, mis on salajane koostisosa… melon!",
+      "source": "owner-feedback",
+      "en_hash": "6a7a04aaaca92c9c"
+    },
+    "24#f1": {
+      "et": "Röstitud sarapuupähklid! Mu maja taga kasvab tore vana sarapuu ja igal aastal kutsun pere pähklite röstimise peole! Kui röstimisega alustame, tulevad naabrid kindlasti ka. Sellele mõnusale pähklilõhnale ei suuda keegi vastu panna. Nüüd, siin on pere retsept… ",
+      "source": "real-spelling-punct",
+      "en_hash": "faac5b4b25ba15ae"
+    },
+    "25#f1": {
+      "et": "Puuviljasalat! Siin on tervislik ja maitsev maius, mis teeb su päeva rõõmsamaks. Kõige tähtsam on meeles pidada, et puuviljad peavad olema küpsed. Unusta see maitsetu kraam, mida supermarketis müüakse… ma räägin värskelt korjatud, mahlastest, maitsest pakatavatest puuviljadest. Olgu, nüüd vaata hoolega…",
+      "source": "real-spelling-punct",
+      "en_hash": "5295cb9d446e356f"
+    },
+    "26#f1": {
+      "et": "Põldmarjakook! See meenutab mulle alati Stardew Valleyt. Sügisel on mõned päevad, kui org on täis kõige maitsvamaid põldmarju, mida ma kunagi söönud olen. Kui saad neid kätte, soovitan neid väga selle lihtsa koogi jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb2d6776db1f07bc"
+    },
+    "27#f1": {
+      "et": "Krabikoogid! Krabiliha on üksi väga pude, aga riivsaia ja munaga segades saab see kuju. Seepärast on need koogid minu lemmikviis krabi süüa! Aga enne kui hakkad koori murdma, jää vaatama, et näha mu tähtsat maitseainesegu…",
+      "source": "real-spelling-punct",
+      "en_hash": "07ca868d28588566"
+    },
+    "28#f1": {
+      "et": "Sõnajalarisoto! Noored sõnajalavõrsed on ilusad, aga üksi üsna maitsetud. Seepärast pead hoolega jälgima, milliseid vürtse lisad. Ausalt öeldes pole head sõnajalarisotot väga lihtne teha. Aga minu abiga on sul selleks parim võimalus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "484db1f040cf5d5f"
+    },
+    "29#f1": {
+      "et": "Mooniseemnemuffin! Moonid on ilusad ilulilled… aga miks mitte kasutada kogu taime nende toredate muffinite jaoks? Ma olen mooniseemnete suur fänn. Need on tagasihoidlikud, aga annavad saiastele magustoitudele mõnusa maitse ja hea tekstuuri. Ja need on tervislikud!",
+      "source": "real-spelling-punct",
+      "en_hash": "b91c245a67aee344"
+    },
+    "30#f1": {
+      "et": "Homaarisupp! Seda võiksid pakkuda kas või kubernerile endale. See on rikkalik, kreemine ja maitsev, just paraja merelise maitsega. Kõige raskem on homaari leidmine, aga ma olen kindel, et sa saad hakkama. Kui tunned end osavana, võid ise krabimõrraga ühe püüda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "378414d2d8f08b77"
+    },
+    "31#f1": {
+      "et": "Bruschetta! See on imeliselt lihtne eelroog, mis näitab koostisosade head kvaliteeti. Sul on vaja saia, tomatit ja õli. Kõigepealt grilli sai. Lõika tomat viiludeks ja pane grillitud saiale. Siis nirista peale õli ja serveeri. Ma ju ütlesin, et see on lihtne!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dc29a1b302d0e2d"
+    },
+    "32#f1": {
+      "et": "Krevetikokteil! Siin on veel üks hea eelroog sulle ja su õhtusöögikülalistele. Mu kokteilikaste on eriti vürtsikas ja ma olen kindel, et see meeldib sulle. Nüüd, esimene samm… ",
+      "source": "real-spelling-punct",
+      "en_hash": "d5e031f5fc4aea9c"
+    }
+  },
+  "untranslated": {}
+}

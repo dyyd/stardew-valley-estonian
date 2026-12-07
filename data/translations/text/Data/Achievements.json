@@ -1,0 +1,396 @@
+{
+  "asset": "Data/Achievements",
+  "rows": {
+    "0#f0": {
+      "et": "Algaja (15 000)",
+      "source": "claude-opus-5-5",
+      "en_hash": "906fcb62ee84ac7d"
+    },
+    "0#f1": {
+      "et": "Teeni 15 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "39ae76da0ca0a3d7"
+    },
+    "1#f0": {
+      "et": "Karjapoiss (50 000)",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf4817c3f6b8bcb4"
+    },
+    "1#f1": {
+      "et": "Teeni 50 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "46561fdabadacc89"
+    },
+    "2#f0": {
+      "et": "Talupidaja (250 000)",
+      "source": "claude-opus-5-5",
+      "en_hash": "1279cefc36712a29"
+    },
+    "2#f1": {
+      "et": "Teeni 250 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "6adaedf3cb513233"
+    },
+    "3#f0": {
+      "et": "Miljonär (1 milj.)",
+      "source": "claude-opus-5-5",
+      "en_hash": "124ff73019b18a6e"
+    },
+    "3#f1": {
+      "et": "Teeni 1 000 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "77ffbd73f6a6a9b6"
+    },
+    "4#f0": {
+      "et": "Legend (10 milj.)",
+      "source": "claude-opus-5-5",
+      "en_hash": "52690d5a30d56048"
+    },
+    "4#f1": {
+      "et": "Teeni 10 000 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "4295103ed0e960ff"
+    },
+    "5#f0": {
+      "et": "Täielik kollektsioon",
+      "source": "claude-opus-5-5",
+      "en_hash": "43577efbce972708"
+    },
+    "5#f1": {
+      "et": "Täida muuseumi kollektsioon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6709d4e1543ff59c"
+    },
+    "6#f0": {
+      "et": "Uus sõber",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f3f1e26868825d2"
+    },
+    "6#f1": {
+      "et": "Jõua kellegagi 5-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc9613f7d81bcdd6"
+    },
+    "7#f0": {
+      "et": "Parimad sõbrad",
+      "source": "claude-opus-5-5",
+      "en_hash": "be131658df293df9"
+    },
+    "7#f1": {
+      "et": "Jõua kellegagi 10-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5dc3276e86d6572d"
+    },
+    "9#f0": {
+      "et": "Armastatud talunik",
+      "source": "claude-opus-5-5",
+      "en_hash": "b17d0173183708e9"
+    },
+    "9#f1": {
+      "et": "Jõua 8 inimesega 10-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "540783777df7ed48"
+    },
+    "11#f0": {
+      "et": "Sõpruskonnad",
+      "source": "claude-opus-5-5",
+      "en_hash": "55eca53668f5cf2a"
+    },
+    "11#f1": {
+      "et": "Jõua 4 inimesega 5-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "77181ba05b381145"
+    },
+    "12#f0": {
+      "et": "Suhtlusvõrgustik",
+      "source": "claude-opus-5-5",
+      "en_hash": "204de4b6d5a34560"
+    },
+    "12#f1": {
+      "et": "Jõua 10 inimesega 5-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d335e731a79d347e"
+    },
+    "13#f0": {
+      "et": "Populaarne",
+      "source": "claude-opus-5-5",
+      "en_hash": "76327dec9ae3a06a"
+    },
+    "13#f1": {
+      "et": "Jõua 20 inimesega 5-südamelise sõprustasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "33ebf0df60fcba60"
+    },
+    "15#f0": {
+      "et": "Köögisell",
+      "source": "owner-review",
+      "en_hash": "7f4a1e5bff2d56e5"
+    },
+    "15#f1": {
+      "et": "Valmista 10 erinevat retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0298095f7658429a"
+    },
+    "16#f0": {
+      "et": "Köögimeistri abi",
+      "source": "owner-review",
+      "en_hash": "a98ea5e4966c3f55"
+    },
+    "16#f1": {
+      "et": "Valmista 25 erinevat retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "72f4df7f361150bf"
+    },
+    "17#f0": {
+      "et": "Gurmeeköögimeister",
+      "source": "owner-review",
+      "en_hash": "b8ce05136ea01f0c"
+    },
+    "17#f1": {
+      "et": "Valmista kõik retseptid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4055ee74c162ed8"
+    },
+    "18#f0": {
+      "et": "Tõus ülespoole",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf610b166fc0074d"
+    },
+    "18#f1": {
+      "et": "Laienda oma maja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ec2358bdb8b4495"
+    },
+    "19#f0": {
+      "et": "Suurelt elamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6bdce731deab5d7"
+    },
+    "19#f1": {
+      "et": "Laienda oma maja suurimaks võimalikuks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80f4b579a28af7b2"
+    },
+    "20#f0": {
+      "et": "Tee ise",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb8d8d9cf8e067b2"
+    },
+    "20#f1": {
+      "et": "Meisterda 15 erinevat eset.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1850ad3f697aecb"
+    },
+    "21#f0": {
+      "et": "Käsitööline",
+      "source": "claude-opus-5-5",
+      "en_hash": "91117818f38f25e7"
+    },
+    "21#f1": {
+      "et": "Meisterda 30 erinevat eset.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c5ecefcbf00a050"
+    },
+    "22#f0": {
+      "et": "Meisterdamise meister",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6ab64142d0fdfb0"
+    },
+    "22#f1": {
+      "et": "Meisterda kõik esemed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "104cf6f8b4f8fca4"
+    },
+    "24#f0": {
+      "et": "Kalur",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cddd455af60b007"
+    },
+    "24#f1": {
+      "et": "Püüa 10 erinevat kala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45deaeee5eb18020"
+    },
+    "25#f0": {
+      "et": "Vana meremees",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aaa57580682191b"
+    },
+    "25#f1": {
+      "et": "Püüa 24 erinevat kala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3e84cca2e87b98f"
+    },
+    "26#f0": {
+      "et": "Meisterkalastaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff56ec00e445f65b"
+    },
+    "26#f1": {
+      "et": "Püüa kõik kalad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6a3c4183ec77e0f"
+    },
+    "27#f0": {
+      "et": "Hiigelsaak",
+      "source": "claude-opus-5-5",
+      "en_hash": "947c87575a45fe40"
+    },
+    "27#f1": {
+      "et": "Püüa 100 kala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c881ca0f7e530a35"
+    },
+    "28#f0": {
+      "et": "Aardelaegas",
+      "source": "claude-opus-5-5",
+      "en_hash": "42b87e27f1b0c57a"
+    },
+    "28#f1": {
+      "et": "Anneta muuseumile 40 erinevat eset.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2352c9af3f2bda59"
+    },
+    "29#f0": {
+      "et": "Käskjalg",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e78770aed25a1bf"
+    },
+    "29#f1": {
+      "et": "Täida 10 \"Abi vaja\" palvet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f49b2db7d1bc5002"
+    },
+    "30#f0": {
+      "et": "Suur abiline",
+      "source": "claude-opus-5-5",
+      "en_hash": "383e03a7066d45a5"
+    },
+    "30#f1": {
+      "et": "Täida 40 \"Abi vaja\" palvet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e7bd3278e40fb75"
+    },
+    "31#f0": {
+      "et": "Mitmekesine põld",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfca7fe158849d91"
+    },
+    "31#f1": {
+      "et": "Müü igat põllukultuuri 15 tükki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff841df2efc59166"
+    },
+    "32#f0": {
+      "et": "Ühe vilja põld",
+      "source": "claude-opus-5-5",
+      "en_hash": "caa9af8538e2c26d"
+    },
+    "32#f1": {
+      "et": "Müü ühte põllukultuuri 300 tükki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b4fb92bbf97a153"
+    },
+    "34#f0": {
+      "et": "Täislast",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecfd909baad153ec"
+    },
+    "34#f1": {
+      "et": "Müü igat eset.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c164d156b23e9fe"
+    },
+    "35#f0": {
+      "et": "Paljulugenud",
+      "source": "grok-review-auto",
+      "en_hash": "db9fb8aa9221465a"
+    },
+    "35#f1": {
+      "et": "Loe läbi kõik raamatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3eda035758c01212"
+    },
+    "36#f0": {
+      "et": "Kaks pöialt püsti",
+      "source": "claude-opus-5-5",
+      "en_hash": "f272a568b945888c"
+    },
+    "36#f1": {
+      "et": "Vaata filmi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6838311f4cbbdfc9"
+    },
+    "37#f0": {
+      "et": "Sinine lint",
+      "source": "claude-opus-5-5",
+      "en_hash": "88d31ee0a0b34eb0"
+    },
+    "37#f1": {
+      "et": "Saa Stardew Valley laada võistlusel 1. koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff200ed4c1ca2ded"
+    },
+    "38#f0": {
+      "et": "Unustamatu supp",
+      "source": "claude-opus-5-5",
+      "en_hash": "dabce72f88bcaa0b"
+    },
+    "38#f1": {
+      "et": "Tee kubernerile rõõmu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d0a05dc0536239f"
+    },
+    "39#f0": {
+      "et": "Head naabrid",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e5e0bf8ca664761"
+    },
+    "39#f1": {
+      "et": "Aita oma metsanaabritel pere suuremaks kasvatada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "380087a6368774ae"
+    },
+    "40#f0": {
+      "et": "Kauge kallas",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f2f4121d4b006e2"
+    },
+    "40#f1": {
+      "et": "Jõua Ingverisaarele.",
+      "source": "owner-feedback",
+      "en_hash": "97d139df7dafe83f"
+    },
+    "41#f0": {
+      "et": "Oht sügavuses",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cb447c252dc1494"
+    },
+    "41#f1": {
+      "et": "Jõua \"ohtlike\" kaevanduste põhja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d441c9c88a5010e1"
+    },
+    "42#f0": {
+      "et": "Lõputu vägi",
+      "source": "claude-opus-5-5",
+      "en_hash": "2166ad322ad8e8f7"
+    },
+    "42#f1": {
+      "et": "Hangi kõige võimsam relv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5be429b47ce4db82"
+    },
+    "44#f0": {
+      "et": "Täiuslikkus",
+      "source": "claude-opus-5-5",
+      "en_hash": "81b1bf6e9f52881c"
+    },
+    "44#f1": {
+      "et": "Jõua tippu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f4ba8f584c7d901"
+    }
+  },
+  "untranslated": {}
+}

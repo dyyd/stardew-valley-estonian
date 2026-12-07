@@ -1,0 +1,676 @@
+{
+  "asset": "Strings/Weapons",
+  "rows": {
+    "AbbysPlanchette_Description": {
+      "et": "See on tehtud peenest marmorpuust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b25a2cb9323b68a9"
+    },
+    "AbbysPlanchette_Name": {
+      "et": "Abby planšett",
+      "source": "owner-feedback",
+      "en_hash": "3e02274f933fe121"
+    },
+    "AlexsBat_Description": {
+      "et": "Löögikohas on mõlk Alexi kuulsast kodujooksust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d987d539d203612c"
+    },
+    "AlexsBat_Name": {
+      "et": "Alexi kurikas",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb51552f3b21085a"
+    },
+    "BoneSword_Description": {
+      "et": "Väga kerge teritatud luutükk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74732d93879ad905"
+    },
+    "BoneSword_Name": {
+      "et": "Luumõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a99aff713c8e9db"
+    },
+    "BrokenTrident_Description": {
+      "et": "See tuli merest, aga on endiselt terav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec9b99f137ba894a"
+    },
+    "BrokenTrident_Name": {
+      "et": "Murdunud kolmhark",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5d0f9bedcba7cef"
+    },
+    "BurglarsShank_Description": {
+      "et": "Kiirete ja vaikivate lemmikrelv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c8409f1dda60a1a"
+    },
+    "BurglarsShank_Name": {
+      "et": "Murdvarga pussnuga",
+      "source": "claude-opus-5-5",
+      "en_hash": "aac252b01a92b71f"
+    },
+    "CarvingKnife_Description": {
+      "et": "Väike kerge tera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a8f3a4159f306a1"
+    },
+    "CarvingKnife_Name": {
+      "et": "Nikerdusnuga",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbcc3898db95f9b1"
+    },
+    "Claymore_Description": {
+      "et": "See on ikka väga raske.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae233d3be46ae910"
+    },
+    "Claymore_Name": {
+      "et": "Klaimoor",
+      "source": "claude-opus-5-5",
+      "en_hash": "7606edf0523745f5"
+    },
+    "CrystalDagger_Description": {
+      "et": "Tera on tehtud puhastatud kvartsist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0f8dbe15ca8dda3"
+    },
+    "CrystalDagger_Name": {
+      "et": "Kristallpistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4c6cddb7be4e6e0"
+    },
+    "Cutlass_Description": {
+      "et": "Peenelt valmistatud tera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5ddd9d06255cbc0"
+    },
+    "Cutlass_Name": {
+      "et": "Piraadimõõk",
+      "source": "owner-feedback",
+      "en_hash": "92df7fecbb348bc0"
+    },
+    "DarkSword_Description": {
+      "et": "See helendab vampiiriväest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7c590abb9c3b88c"
+    },
+    "DarkSword_Name": {
+      "et": "Tume mõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd885a8d8c54e6f2"
+    },
+    "DragontoothClub_Description": {
+      "et": "See nui on valmistatud maagilisest hambast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6c61e8e7436085e"
+    },
+    "DragontoothClub_Name": {
+      "et": "Draakonihambanui",
+      "source": "claude-opus-5-5",
+      "en_hash": "1de7c748feeaa185"
+    },
+    "DragontoothCutlass_Description": {
+      "et": "Tera on sepistatud maagilisest hambast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "928b60656cef709a"
+    },
+    "DragontoothCutlass_Name": {
+      "et": "Draakonihamba-piraadimõõk",
+      "source": "owner-feedback",
+      "en_hash": "4190a1437e8fb7fa"
+    },
+    "DragontoothShiv_Description": {
+      "et": "Tera on sepistatud maagilisest hambast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "928b60656cef709a"
+    },
+    "DragontoothShiv_Name": {
+      "et": "Draakonihamba pussnuga",
+      "source": "claude-opus-5-5",
+      "en_hash": "38b4083f821cd4b0"
+    },
+    "DwarfDagger_Description": {
+      "et": "See on iidne, aga tera ei nürine kunagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94886f2fa9e92161"
+    },
+    "DwarfDagger_Name": {
+      "et": "Kääbuste pistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b0b40e854f84d28"
+    },
+    "DwarfHammer_Description": {
+      "et": "Sellest kostab väga vaikne surin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e532f09360b2ca9f"
+    },
+    "DwarfHammer_Name": {
+      "et": "Kääbuste vasar",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1ba12e593a9be0f"
+    },
+    "DwarfSword_Description": {
+      "et": "See on iidne, aga tera ei nürine kunagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94886f2fa9e92161"
+    },
+    "DwarfSword_Name": {
+      "et": "Kääbuste mõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "abd97f895a4d6b71"
+    },
+    "ElfBlade_Description": {
+      "et": "Seda sai valmistada vaid haldja osav käsi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f83cc85f3d020d98"
+    },
+    "ElfBlade_Name": {
+      "et": "Haldjatera",
+      "source": "claude-opus-5-5",
+      "en_hash": "d311803f3d434ae6"
+    },
+    "ElliottsPencil_Description": {
+      "et": "Elliott kirjutas sellega oma raamatu. See on terav!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3de2aecfbec80492"
+    },
+    "ElliottsPencil_Name": {
+      "et": "Elliotti pliiats",
+      "source": "claude-opus-5-5",
+      "en_hash": "82cbeb905b2614a0"
+    },
+    "Femur_Description": {
+      "et": "Vana raske luu, millele on sajandite jooksul mustust kogunenud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c26e48b6377de8fa"
+    },
+    "Femur_Name": {
+      "et": "Reieluu",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd5cd5d70e8108cb"
+    },
+    "ForestSword_Description": {
+      "et": "Metsamaagia on selle võimsaks teinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b79b3c8a2eacd03"
+    },
+    "ForestSword_Name": {
+      "et": "Metsamõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "6967ff3c34a5e0fe"
+    },
+    "GalaxyDagger_Description": {
+      "et": "Sa pole kunagi midagi sarnast näinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3c5629febf62293"
+    },
+    "GalaxyDagger_Name": {
+      "et": "Galaktika pistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "0954e5c3d6236484"
+    },
+    "GalaxyHammer_Description": {
+      "et": "See on tehtud ülikergest materjalist, mida sa pole kunagi varem näinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1bed92baa89827f"
+    },
+    "GalaxyHammer_Name": {
+      "et": "Galaktika vasar",
+      "source": "claude-opus-5-5",
+      "en_hash": "26ff6ff6736361ce"
+    },
+    "GalaxySlingshot_Description": {
+      "et": "See paistab tõesti võimas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c56f573bdb532ce"
+    },
+    "GalaxySlingshot_Name": {
+      "et": "Galaktika kada",
+      "source": "claude-opus-5-5",
+      "en_hash": "162cd098c6e27344"
+    },
+    "GalaxySword_Description": {
+      "et": "Sa pole kunagi midagi sarnast näinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "264ca7a16694512e"
+    },
+    "GalaxySword_Name": {
+      "et": "Galaktika mõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "b39bf3789c0f313a"
+    },
+    "GoldenScythe_Description": {
+      "et": "See on võimsam kui tavaline vikat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "315e81a6a1523b2f"
+    },
+    "GoldenScythe_Name": {
+      "et": "Kuldne vikat",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7604dc83ce4306b"
+    },
+    "HaleysIron_Description": {
+      "et": "See on tulikuum ja lõhnab nagu Haley juuksed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aaec58d0645d46e3"
+    },
+    "HaleysIron_Name": {
+      "et": "Haley lokitangid",
+      "source": "claude-opus-5-5",
+      "en_hash": "e511889cb15f452a"
+    },
+    "HarveysMallet_Description": {
+      "et": "See tuletab meelde Harvey kliinikut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e3a5f4732d84e95"
+    },
+    "HarveysMallet_Name": {
+      "et": "Harvey haamer",
+      "source": "claude-opus-5-5",
+      "en_hash": "4406f7172fcd9495"
+    },
+    "HolyBlade_Description": {
+      "et": "Seda käes hoides tekib lootus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db5c98144be7f9df"
+    },
+    "HolyBlade_Name": {
+      "et": "Püha tera",
+      "source": "claude-opus-5-5",
+      "en_hash": "aabac59317529a5e"
+    },
+    "InfinityBlade_Description": {
+      "et": "Galaktika mõõga tõeline kuju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4be1060a2c65a720"
+    },
+    "InfinityBlade_Name": {
+      "et": "Lõpmatuse tera",
+      "source": "claude-opus-5-5",
+      "en_hash": "907b2cf01f15d670"
+    },
+    "InfinityDagger_Description": {
+      "et": "Galaktika pistoda tõeline kuju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "025a8e871df5e201"
+    },
+    "InfinityDagger_Name": {
+      "et": "Lõpmatuse pistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c23247e30e043d6"
+    },
+    "InfinityGavel_Description": {
+      "et": "Galaktika vasara tõeline kuju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "812ffc7e6741e3b1"
+    },
+    "InfinityGavel_Name": {
+      "et": "Lõpmatuse nui",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbd4a015690b0943"
+    },
+    "InsectHead_Description": {
+      "et": "Seda pole just meeldiv käes hoida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1012b4cabd6c0007"
+    },
+    "InsectHead_Name": {
+      "et": "Putukapea",
+      "source": "claude-opus-5-5",
+      "en_hash": "72037aeb17d3b650"
+    },
+    "IridiumNeedle_Description": {
+      "et": "Selle teravik on uskumatult terav, lausa aatomi tasemeni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8503940ef4b1cf44"
+    },
+    "IridiumNeedle_Name": {
+      "et": "Iriidiumnõel",
+      "source": "claude-opus-5-5",
+      "en_hash": "018e6260f898f03b"
+    },
+    "IridiumScythe_Description": {
+      "et": "Sellega saab koristada kõiki kultuure. Sobib suurepäraselt ka heina kogumiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "733182ac35fe7891"
+    },
+    "IridiumScythe_Name": {
+      "et": "Iriidiumvikat",
+      "source": "claude-opus-5-5",
+      "en_hash": "58108ef4c2b03860"
+    },
+    "IronDirk_Description": {
+      "et": "Tavaline pistoda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bae578162a03bfee"
+    },
+    "IronDirk_Name": {
+      "et": "Raudpistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "976fc07e508d1c3f"
+    },
+    "IronEdge_Description": {
+      "et": "Raske laiamõõk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fdce7cace58b337"
+    },
+    "IronEdge_Name": {
+      "et": "Raudtera",
+      "source": "claude-opus-5-5",
+      "en_hash": "18a450d4752a3964"
+    },
+    "Kudgel_Description": {
+      "et": "Jõmmi kaaslane.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f050223d600dc4eb"
+    },
+    "Kudgel_Name": {
+      "et": "Kaigas",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f33cee4a101ea44"
+    },
+    "LavaKatana_Description": {
+      "et": "Võimas tera, mis on sepistatud keeva laava sees.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5d92624ae4d20db"
+    },
+    "LavaKatana_Name": {
+      "et": "Laavakatana",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1c0328f1903e346"
+    },
+    "LeadRod_Description": {
+      "et": "See on uskumatult raske.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3684d052f8d5ff07"
+    },
+    "LeadRod_Name": {
+      "et": "Pliikang",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e53383dd125aa83"
+    },
+    "LeahsWhittler_Description": {
+      "et": "Leah lemmiktööriist triivpuidu vormimiseks.",
+      "source": "owner-feedback",
+      "en_hash": "177dca7714222a4a"
+    },
+    "LeahsWhittler_Name": {
+      "et": "Leah nikerdusnuga",
+      "source": "owner-feedback",
+      "en_hash": "eaf0126d9355e206"
+    },
+    "MarusWrench_Description": {
+      "et": "Suur metallist mutrivõti. See lõhnab nagu Maru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7d05b9c92814301"
+    },
+    "MarusWrench_Name": {
+      "et": "Maru mutrivõti",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a495f45befe8912"
+    },
+    "MasterSlingshot_Description": {
+      "et": "Laskemoonaks on vaja kive.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d2d918de0dd9229"
+    },
+    "MasterSlingshot_Name": {
+      "et": "Meistri kada",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a928b7c60795185"
+    },
+    "Meowmere_Description": {
+      "et": "Ebatavaline relv kaugelt maalt…",
+      "source": "real-spelling-punct",
+      "en_hash": "b25c929b51a290dd"
+    },
+    "Meowmere_Name": {
+      "et": "Mjäumõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "dad37f2baaf493d0"
+    },
+    "NeptunesGlaive_Description": {
+      "et": "Pärandvara kaugelt Kalliskivimere tagant.",
+      "source": "owner-feedback",
+      "en_hash": "c4c8c28cc7764efe"
+    },
+    "NeptunesGlaive_Name": {
+      "et": "Neptuni glefe",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5c69c695baa23bb"
+    },
+    "ObsidianEdge_Description": {
+      "et": "See on uskumatult terav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "92ed396b5f6b3f10"
+    },
+    "ObsidianEdge_Name": {
+      "et": "Obsidiaantera",
+      "source": "claude-opus-5-5",
+      "en_hash": "0608d0b635b9c2b1"
+    },
+    "OssifiedBlade_Description": {
+      "et": "Suur terav tera, mis on vormitud luust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "965539ae00d84238"
+    },
+    "OssifiedBlade_Name": {
+      "et": "Luustunud tera",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a1f9c9d1d5384df"
+    },
+    "PennysFryer_Description": {
+      "et": "Penny lemmik praepann. Selle põhja on kinni jäänud mingit kummist mögilat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6fcb5e8531e619a"
+    },
+    "PennysFryer_Name": {
+      "et": "Penny praepann",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2a6efa8a8cf84b3"
+    },
+    "PiratesSword_Description": {
+      "et": "Paistab, et see kuulus kunagi piraadile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "295632facd26e0cc"
+    },
+    "PiratesSword_Name": {
+      "et": "Piraadimõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ee31754a52edf53"
+    },
+    "Rapier_Description": {
+      "et": "Elegantne tera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c298d644b0dcbcbc"
+    },
+    "Rapier_Name": {
+      "et": "Rapiir",
+      "source": "claude-opus-5-5",
+      "en_hash": "827d1a2235804db2"
+    },
+    "RustySword_Description": {
+      "et": "Roostes, nüri vana mõõk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab260923fc8dfe50"
+    },
+    "RustySword_Name": {
+      "et": "Roostes mõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2e6c31f997cde54"
+    },
+    "SamsOldGuitar_Description": {
+      "et": "See on näinud paremaid päevi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f83b711630ee92f3"
+    },
+    "SamsOldGuitar_Name": {
+      "et": "Sami vana kitarr",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cb06fa906c5b428"
+    },
+    "Scythe_Description": {
+      "et": "Sellega saab rohtu heinaks niita, kui oled silo ehitanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bfba7883c76b1eb"
+    },
+    "Scythe_Name": {
+      "et": "Vikat",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a45cdfbff0ce4a0"
+    },
+    "SebsLostMace_Description": {
+      "et": "Üks Sebastiani keskaegsetest koopiatest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e80ebade81c917e"
+    },
+    "SebsLostMace_Name": {
+      "et": "Sebi kadunud nui",
+      "source": "claude-opus-5-5",
+      "en_hash": "41718ed9f25814f3"
+    },
+    "ShadowDagger_Description": {
+      "et": "Kui hoiad tera kõrva ääres, kuuled 1000 hinge kriiskamas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c9fb947fcd68543"
+    },
+    "ShadowDagger_Name": {
+      "et": "Varjupistoda",
+      "source": "claude-opus-5-5",
+      "en_hash": "2334743b71a62164"
+    },
+    "SilverSaber_Description": {
+      "et": "Hõbetatud, et see ei roostetaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "37dbfa4e8700eaad"
+    },
+    "SilverSaber_Name": {
+      "et": "Hõbesaabel",
+      "source": "claude-opus-5-5",
+      "en_hash": "2037f25b0892ab7a"
+    },
+    "Slingshot_Description": {
+      "et": "Laskemoonaks on vaja kive.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d2d918de0dd9229"
+    },
+    "Slingshot_Name": {
+      "et": "Kada",
+      "source": "claude-opus-5-5",
+      "en_hash": "226f915e0ecadc2e"
+    },
+    "SteelFalchion_Description": {
+      "et": "Kerge ja võimas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d82771060b59f15"
+    },
+    "SteelFalchion_Name": {
+      "et": "Teraskõvermõõk",
+      "source": "owner-feedback",
+      "en_hash": "8e600299729cd24c"
+    },
+    "SteelSmallsword_Description": {
+      "et": "Tavaline metallist tera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "96193adb0cab1164"
+    },
+    "SteelSmallsword_Name": {
+      "et": "Teraslühimõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f771a83d65fd30e3"
+    },
+    "TemperedBroadsword_Description": {
+      "et": "Paistab, et see peab kõigele vastu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4be75dcaf19a9bb8"
+    },
+    "TemperedBroadsword_Name": {
+      "et": "Karastatud laiamõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c7c9fda967559b3"
+    },
+    "TemplarsBlade_Description": {
+      "et": "See kuulus kunagi auväärsele rüütlile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bb9b4469e6da5dc"
+    },
+    "TemplarsBlade_Name": {
+      "et": "Templiitide tera",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cbacd00d0baa141"
+    },
+    "TheSlammer_Description": {
+      "et": "Ülimalt raske haamer, mis paiskab vaenlased lendu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5331258cb0b698f"
+    },
+    "TheSlammer_Name": {
+      "et": "Prõmmija",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca0aa5878a1c222b"
+    },
+    "WickedKris_Description": {
+      "et": "Tera on tehtud iriidiumisulamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7887aaa51a704efb"
+    },
+    "WickedKris_Name": {
+      "et": "Kuri kriss",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ef2ddb6d39f48a3"
+    },
+    "WindSpire_Description": {
+      "et": "Kiire väike tera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "604a8fae47af8331"
+    },
+    "WindSpire_Name": {
+      "et": "Tuuleteravik",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a3f46981fb08b1e"
+    },
+    "WoodClub_Description": {
+      "et": "Tugev puutükk, mis on jämedalt nuiakujuliseks tahutud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfb3e90c19003068"
+    },
+    "WoodClub_Name": {
+      "et": "Puunui",
+      "source": "claude-opus-5-5",
+      "en_hash": "52838f8e23a3034e"
+    },
+    "WoodMallet_Description": {
+      "et": "Tugev pea annab korraliku hoobi. Nuia kohta üsna kerge.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b77c948bae35722a"
+    },
+    "WoodMallet_Name": {
+      "et": "Puuhaamer",
+      "source": "claude-opus-5-5",
+      "en_hash": "10b7a7feb0487d00"
+    },
+    "WoodenBlade_Description": {
+      "et": "Pole paha ühe nikerdatud puutüki kohta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70bf28d99f2e19b3"
+    },
+    "WoodenBlade_Name": {
+      "et": "Puust tera",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcf57a9835fe7c9a"
+    },
+    "YetiTooth_Description": {
+      "et": "See on katsudes jääkülm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ff5ab924513cc7a"
+    },
+    "YetiTooth_Name": {
+      "et": "Jeti hammas",
+      "source": "claude-opus-5-5",
+      "en_hash": "df946fbb84dd0fcc"
+    }
+  },
+  "untranslated": {}
+}

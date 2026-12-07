@@ -1,0 +1,56 @@
+{
+  "asset": "Data/Events/BoatTunnel",
+  "rows": {
+    "9348571\\/Hl willyBoatFixed#q0": {
+      "et": "Jah… kurb vaatepilt, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "a1013aa69b10e193"
+    },
+    "9348571\\/Hl willyBoatFixed#q1": {
+      "et": "See oli mu isa paat… Teenis teda hästi üle 50 aasta.#$b#Aga nüüd püsib ta vaevu vee peal.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "24b7e93de0afc1ac"
+    },
+    "9348571\\/Hl willyBoatFixed#q2": {
+      "et": "Parandaksin ta ise, aga mul pole õigeid materjale, ${poiss^preili}$.",
+      "source": "claude-opus-5-5",
+      "en_hash": "42414609339cfd0d"
+    },
+    "9348571\\/Hl willyBoatFixed#q3": {
+      "et": "Jah… 200 tükki kõvapuitu põhja lappimiseks oleks hea algus.#$b#Aga me peame ka piletiautomaadi jälle käima saama ja iriidiumankru ära parandama.",
+      "source": "real-spelling-punct",
+      "en_hash": "13405db53ce334ec"
+    },
+    "9348571\\/Hl willyBoatFixed#q4": {
+      "et": "Kui ma saaksin kätte õiged materjalid ja vana tüdruku korda teha… noh, siis saaksin sind Sõnajalasaartele viia.",
+      "source": "owner-feedback",
+      "en_hash": "6e3a3a199e6b6381"
+    },
+    "9348571\\/Hl willyBoatFixed#q5": {
+      "et": "Vulkaanilised saared, täis imelikke papagoisid, nii räägitakse…",
+      "source": "real-spelling-punct",
+      "en_hash": "019c39ee7c0218f6"
+    },
+    "9348571\\/Hl willyBoatFixed#q6": {
+      "et": "#Ma tahaksin aidata#Ei, ma loobun…",
+      "source": "real-spelling-punct",
+      "en_hash": "5b76e0707800a542"
+    },
+    "9348571\\/Hl willyBoatFixed#q7": {
+      "et": "Jah… Arvasin, et sa tahad, ${poiss^preili}$.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "407d387870ce4948"
+    },
+    "9348571\\/Hl willyBoatFixed#q8": {
+      "et": "Jätan selle ukse sulle lukust lahti… võid materjale tuua, millal iganes tahad.",
+      "source": "real-spelling-punct",
+      "en_hash": "4fea111d814456f3"
+    },
+    "9348571\\/Hl willyBoatFixed#q9": {
+      "et": "Hea küll, sinu asi…$s#$b#Kui meelt muudad, võid alati tagasi tulla ja aidata. Jätan selle ukse igatahes lukust lahti.",
+      "source": "real-spelling-punct",
+      "en_hash": "ba8d8897011b96c7"
+    }
+  },
+  "untranslated": {}
+}

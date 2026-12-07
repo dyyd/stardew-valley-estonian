@@ -1,0 +1,551 @@
+{
+  "asset": "Data/Events/Mountain",
+  "rows": {
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q0": {
+      "et": "$q 32 null#@! Miks sa siin vihma käes oled?$7#$r 32 0 Event_Rain_1#Teen lihtsalt tööd#$r 32 50 Event_Rain_2#Naudin ilma#$r 32 10 Event_Rain_3#Sama võiksin ma sinult küsida",
+      "source": "claude-opus-5-5",
+      "en_hash": "4070da9456355090"
+    },
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q1": {
+      "et": "…Tulin siia, et natuke omaette olla.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "822b6c1854e67c79"
+    },
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q2": {
+      "et": "Aga sinu seltskond mind ei sega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7176c60c5478f0b"
+    },
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q3": {
+      "et": "Sa saad läbimärjaks… tule seisa puu alla.",
+      "source": "real-spelling-punct",
+      "en_hash": "b692988b0f79d99e"
+    },
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q4": {
+      "et": "Seda tunnet on võimatu kirjeldada… kui vaatad, kuidas vihmakardinad vaikse järve kohal sosistavad.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "aa568f5f9456905f"
+    },
+    "2\\/f Abigail 1000\\/w rainy\\/t 1200 1900\\/z winter#q5": {
+      "et": "Hei! Miniharf!$h#$b#Sa oled täis üllatusi, @. Olen vaimustuses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f4f28a29108b617"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q0": {
+      "et": "@! Ma ei oodanud sind nii hilja siin näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73e49ee780f9eb99"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q1": {
+      "et": "Öötaevas on praegu imeline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e147005efd695a3f"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q2": {
+      "et": "Tule siia, ma tahan sulle midagi näidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d25ab60f10567773"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q3": {
+      "et": "Säh, piilu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "92978f44e7379b64"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q4": {
+      "et": "$q 40 null#Mida sa näed?#$r 40 30 Event_Space1#Ilusat planeeti.#$r 40 -30 Event_Space2#Külma ja pimedat tühjust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8a9b3af51d0a411"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q5": {
+      "et": "Selleks ajaks, kui keegi neist tähtedest ühelegi jõuab, oleme sina ja mina ammu läinud…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "e6fd75bd21a714b2"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q6": {
+      "et": "See on vist inimeseks olemise häda, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2bdd4cd1de8eebce"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q7": {
+      "et": "@, ee…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "dbf85da5a5bb57c9"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q8": {
+      "et": "Pole tähtis…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7c9765d9490ed1d4"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q9": {
+      "et": "Vaata, ma näitan sulle üht kaksiktähte…",
+      "source": "real-spelling-punct",
+      "en_hash": "4d87b1481e265166"
+    },
+    "8\\/f Maru 1500\\/w sunny\\/t 2100 2340#q10": {
+      "et": "Milline ilus öö! Maru näitas mulle midagi uut…",
+      "source": "real-spelling-punct",
+      "en_hash": "b7084c6e480518ae"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q0": {
+      "et": "@! Tule seisa lõkke juurde. See on mõnus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d2cf5c7105f9f68"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q1": {
+      "et": "Ma lootsin, et sa kunagi läbi astud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f26123bb30d58cb"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q2": {
+      "et": "Tahtsin vabandada, et ma sind alguses ei usaldanud.$s#$b#Enamik inimesi ei kohtle mind hästi, nii et olen õppinud ettevaatlik olema.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "26ad6a91678a5a9c"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q3": {
+      "et": "Aga sina oled olnud minu vastu harukordselt kena. Sa oled eriline inimene.$h#$b#…Ja ma pean sind heaks sõbraks.",
+      "source": "real-spelling-punct",
+      "en_hash": "4d9080b7b256e0cd"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q4": {
+      "et": "Kuule, ma tahan sulle midagi näidata. Tule sisse.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d98e0172ccb3b533"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q5": {
+      "et": "Ah… nii. Näed seda? See on eriline kalasööt, mida ma ise teen.#$b#See on tippkvaliteediga kraam… ma sööksin seda isegi ise!#$b#Säh, ma tahan, et sa saaksid selle retsepti.",
+      "source": "real-spelling-punct",
+      "en_hash": "1fb2d6f21417a091"
+    },
+    "26\\/f Linus 1000\\/w sunny\\/t 2000 2400#q6": {
+      "et": "Õppisid valmistama: Metsik sööt",
+      "source": "claude-opus-5-5",
+      "en_hash": "72457e725db9abec"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q0": {
+      "et": "Iih!",
+      "source": "claude-opus-5-5",
+      "en_hash": "00221b8a2772003a"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q1": {
+      "et": "Oh… Sina oled Linus, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c3b6f49550359af0"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q2": {
+      "et": "Kas sul on kõht tühi? Võin sulle lõunat teha… Kuidas oleks eilse koopaporgandihautisega?",
+      "source": "real-spelling-punct",
+      "en_hash": "2ebcd0f00e402f44"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q3": {
+      "et": "See on väga kena sinust, aga ei, aitäh! Korilus on täna väga hästi läinud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b8db958a65771d3"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q4": {
+      "et": "Heh… okei.$5",
+      "source": "real-spelling-punct",
+      "en_hash": "76a25e2aec33b579"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q5": {
+      "et": "@? Paistab, et sul on midagi öelda…",
+      "source": "real-spelling-punct",
+      "en_hash": "d81138d616069f5c"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q6": {
+      "et": "#Mul on lihtsalt hea meel, et Linusel hästi läheb…#Ma tahaksin kutsuda Linuse enda juurde tallu elama…",
+      "source": "real-spelling-punct",
+      "en_hash": "a39a9f1ce47088f1"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q7": {
+      "et": "Vau!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a7d6d3e8888a86b"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q8": {
+      "et": "See on väga helde! Milline tore mõte! Ma võin sulle ehitada päris hubase maja, Linus.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "05f1e5ac0720ed80"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q9": {
+      "et": "Sul on lõpuks jooksev vesi, küte, katus pea kohal… täpselt nagu meil kõigil! Kas pole imeline, Linus?",
+      "source": "real-spelling-punct",
+      "en_hash": "fee133bff4d700b3"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q10": {
+      "et": "Ee…$s#$b#Ee… Ei, aitäh.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3741dc9b1ebe5550"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q11": {
+      "et": "Mida..?",
+      "source": "claude-opus-5-5",
+      "en_hash": "971b426888e505d2"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q12": {
+      "et": "Ma hindan su lahkust… tõesti…$s#$b#Aga… Ma olen sulle ju varem öelnud… ma valin ise niimoodi elada…",
+      "source": "real-spelling-punct",
+      "en_hash": "47575e9dfc5bc686"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q13": {
+      "et": "Mulle meeldib enamasti üksi olla… mulle meeldivad vaiksed hääled… elada looduse rütmis…#$b#See on eluviis, mis mulle sobib. Ma ei taha seda kunagi muuta.",
+      "source": "real-spelling-punct",
+      "en_hash": "2f9c4358c6ee45f5"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q14": {
+      "et": "Ma pole selle peale niimoodi vist kunagi mõelnud…$5",
+      "source": "real-spelling-punct",
+      "en_hash": "14df3128ca67710f"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q15": {
+      "et": "@... Ma hindan meie sõprust väga. Ja ma tean, et sina ka.$h#$b#Aga… Sa ei pea püüdma mind 'aidata'… Ma tean ise kõige paremini, kuidas oma elu elada… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "f68146659854fb13"
+    },
+    "371652\\/f Linus 2000\\/w sunny\\/t 600 1700\\/a 12 26#q16": {
+      "et": "…kas sa tunned seda lõhna? See on küpsete marjade magus aroom…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6114500e6c34fd90"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q0": {
+      "et": "Hei, @. Ma just tahtsin minema hakata.#$b#Hüppa peale… Ma tahan sulle midagi näidata.",
+      "source": "real-spelling-punct",
+      "en_hash": "e99a20ea4bdb3308"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q1": {
+      "et": "See seal kaugel on Zuzulinn…",
+      "source": "owner-feedback",
+      "en_hash": "3c8d45f8e7b375f3"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q2": {
+      "et": "Ma tulen siia, kui tahan kõigest eemale saada ja lihtsalt… mõelda.",
+      "source": "real-spelling-punct",
+      "en_hash": "fae0bd4758c31369"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q3": {
+      "et": "$q -1 null#Noh, mis sa arvad?#$r -1 0 event_city1#See on ilus.#$r -1 10 event_city2#See tekitab minus imeliku, kurva tunde.#$r -1 -10 event_city3#Üsna kole.#$r -1 0 event_city4#Sa peaksid suitsetamise maha jätma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "36174d8899791987"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q4": {
+      "et": "Vanasti tõmbas linn mind enda poole… aga nüüd tunnen, et olen kodus orus õnnelikum.",
+      "source": "real-spelling-punct",
+      "en_hash": "c3715590bc704bfa"
+    },
+    "384882\\/f Sebastian 2500\\/t 2000 2400#q5": {
+      "et": "@...?$s#$b#Ee… Ma pole kunagi… ühegi teise mehe vastu midagi sellist tundnud… Aga sina oled teistsugune.$l^Ma ei too tavaliselt tüdrukuid siia… Tegelikult oled sa ainus.$l#$b#Sa saad aru, mida ma öelda tahan, eks?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "e79f624fc5cf1cba"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q0": {
+      "et": "Oh, tere, @.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "06de84d494d950b5"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q1": {
+      "et": "Mis on, sa pole mu mootorratast varem näinud? Hmmm… Ma vist polegi sulle seda näidanud.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "f4a788b9c57af96b"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q2": {
+      "et": "Vahel, pärast päikeseloojangut, sõidan pika maa Stardew Valleyst välja…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "c84e5261b779ae29"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q3": {
+      "et": "Pole midagi sellist, kui kihutad mööda tühja teed linna nõrga kuma poole…$9",
+      "source": "real-spelling-punct",
+      "en_hash": "7b6513f6fc513798"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q4": {
+      "et": "Kui olen piisavalt raha kogunud, lähen omapäi minema… linna ja kaugemalegi. Ainult mina ja mu ratas.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "64b4bb70961db640"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q5": {
+      "et": "Nii, õli on vahetatud.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8a7899fbd501ed2"
+    },
+    "384883\\/f Sebastian 1000\\/t 1100 1700#q6": {
+      "et": "$q -1 null#Kuule… Võib-olla lasen sul kunagi sõita, kui tahad.$8^Kuule… võib-olla viin sind kunagi sõitma.$8#$r -1 10 event_garage1#See kõlab lõbusalt.#$r -1 -10 event_garage2#Ei, aitäh. See kõlab rumalalt.#$r -1 0 event_garage3#Ma kardan mootorrattaid.",
+      "source": "real-spelling-punct",
+      "en_hash": "c9fc5e1030aa3d21"
+    },
+    "404798\\/Hn ccFishTank#q0": {
+      "et": "Tere, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb0eddb3d2982ca4"
+    },
+    "404798\\/Hn ccFishTank#q1": {
+      "et": "Imelik… Ma ei tea, mis pani selle rahnu kaduma.",
+      "source": "real-spelling-punct",
+      "en_hash": "491568b1a6e7a81a"
+    },
+    "404798\\/Hn ccFishTank#q2": {
+      "et": "See oja voolab sügavalt mäe seest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e61e8bb651a679ff"
+    },
+    "404798\\/Hn ccFishTank#q3": {
+      "et": "Hei! Kas sa näed, kuidas vees midagi sätendab?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fdc2646667144ad"
+    },
+    "404798\\/Hn ccFishTank#q4": {
+      "et": "Jah… see on hea maak!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2daf3cdff9c23621"
+    },
+    "404798\\/Hn ccFishTank#q5": {
+      "et": "Vool kannab selle vist mäe seest välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a211ed155ceeac94"
+    },
+    "404798\\/Hn ccFishTank#q6": {
+      "et": "Sa tead, mida see tähendab, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "feef4ee844b025b2"
+    },
+    "404798\\/Hn ccFishTank#q7": {
+      "et": "See tähendab, et saame hakata maaki uhtma!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6b9ae7c14908c4e"
+    },
+    "404798\\/Hn ccFishTank#q8": {
+      "et": "Säh, mul on seljakotis üks lisapann… võta see endale.",
+      "source": "real-spelling-punct",
+      "en_hash": "1635f886871512e8"
+    },
+    "404798\\/Hn ccFishTank#q9": {
+      "et": "Kui näed kunagi vees maaki sätendamas, kasuta seda panni ja vaata, mida leiad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "42e609ecebabaca1"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q0": {
+      "et": "Hei, @. Sa jõudsid täpselt õigeks ajaks… Komeet ilmub kohe.",
+      "source": "real-spelling-punct",
+      "en_hash": "b98e0ee02dcc5307"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q1": {
+      "et": "Ilus öö, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "04d4e38e4a1ff59b"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q2": {
+      "et": "Mäletad, kui me esimest korda niimoodi tegime? See oli tükk aega tagasi…",
+      "source": "real-spelling-punct",
+      "en_hash": "e6a99fc8d83716bb"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q3": {
+      "et": "Ma peaaegu avaldasin tol ööl oma tõelised tunded… aga kartsin, et sa lükkad mu tagasi.",
+      "source": "real-spelling-punct",
+      "en_hash": "6e420c4945bcab9d"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q4": {
+      "et": "Kes oleks arvanud, et me nii varsti pärast seda abiellume!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6589c31e41920ed0"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q5": {
+      "et": "Oh! Nüüd see algab…",
+      "source": "real-spelling-punct",
+      "en_hash": "5ddc01bd9ed2100d"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q6": {
+      "et": "Vau!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a7d6d3e8888a86b"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q7": {
+      "et": "Vaata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "98188a49beefb24c"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q8": {
+      "et": "Kui komeeti näed, on kombeks midagi soovida…",
+      "source": "real-spelling-punct",
+      "en_hash": "eb8c621e8ad51bd2"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q9": {
+      "et": "Mida sa soovid?#Uut beebit#Et me koos vanaks saaksime#Rohkem raha",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ed069a855664346"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q10": {
+      "et": "Oh! Proovida me kindlasti võime…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "a0d79d3fbb406bc7"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q11": {
+      "et": "See on… nii armas!$l#$b#Mul on sama soov.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "413399344f05ee98"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q12": {
+      "et": "Raha? Oh…$s#$b#Noh, see oleks vist praktiline…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "ca5e636c26350419"
+    },
+    "5183338\\/e 3917666\\/O Maru\\/w sunny\\/t 2200 2500#q13": {
+      "et": "Minu soov on natuke romantilisem…",
+      "source": "real-spelling-punct",
+      "en_hash": "bff378d9a2fa0829"
+    },
+    "8357109\\/w sunny\\/t 600 1900\\/n linusTrashCleanup#q0": {
+      "et": "Ahhh… see on mõnus.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "c7bd47f31761fb9c"
+    },
+    "8357109\\/w sunny\\/t 600 1900\\/n linusTrashCleanup#q1": {
+      "et": "Vesi pole kunagi nii puhas olnud.$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "1105a95b1e34b651"
+    },
+    "8357109\\/w sunny\\/t 600 1900\\/n linusTrashCleanup#q2": {
+      "et": "…Ja sama kehtib minu kohta! Hehehe.$5",
+      "source": "real-spelling-punct",
+      "en_hash": "6f5de9d6d8b84244"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q0": {
+      "et": "Valmis!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e96c4e6735427184"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q1": {
+      "et": "Veel mitte…",
+      "source": "real-spelling-punct",
+      "en_hash": "c517687846719a7b"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q2": {
+      "et": "Hea vastus, Leo!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c48f91dd639ad3d"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q3": {
+      "et": "Sain ühe, poiss!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f6262f8d4ef0736"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q4": {
+      "et": "Haha! …See oli tore päev!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "21db9fcf7557d58c"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q5": {
+      "et": "Tead… Ma igatsen ikka veel oma peret seal saarel…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1138171194c1dd8d"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q6": {
+      "et": "Aga enamasti teevad mälestused mind rõõmsaks, mitte kurvaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0de3b6dd9f01c68"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q7": {
+      "et": "…ja ma tunnen tõesti, et kuulun siia!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "45d313d3e32c9022"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q8": {
+      "et": "See on ilus maailm, sõbrad…",
+      "source": "real-spelling-punct",
+      "en_hash": "5af615265dac7d3f"
+    },
+    "8959199\\/w sunny\\/t 600 1900\\/e 6497428\\/f Leo 2250\\/F#q9": {
+      "et": "…ja mul on hea meel, et olen osa sellest!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "669138001d885cf7"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q0": {
+      "et": "Hei, @... Hea, et sa tulid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe76353e8659795b"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q1": {
+      "et": "Selles põõsas on vigastatud konn… Ma pean ta päästma!",
+      "source": "real-spelling-punct",
+      "en_hash": "2752e378d440b11d"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q2": {
+      "et": "Mul on sinu abi vaja. Mine põõsa juurde ja proovi teda minu poole ajada. Ma ootan siin ja püüan ta kinni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dc515cae3d1f0fe"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q3": {
+      "et": "Okei… oled valmis?",
+      "source": "real-spelling-punct",
+      "en_hash": "26b94f2490286624"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q4": {
+      "et": "Nüüd!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae61bf1949b59852"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q5": {
+      "et": "Käes!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b73fe1f649cce699"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q6": {
+      "et": "Vaene pisike… ta jalg on päris puruks. $s",
+      "source": "real-spelling-punct",
+      "en_hash": "aa2aa0f3c4005083"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q7": {
+      "et": "#Mida me temaga teeme?#Ta on meie uus poeg…#Ma ei usu, et ta ellu jääb#Teeme ta jälle terveks!",
+      "source": "real-spelling-punct",
+      "en_hash": "b7dab3c131e836ec"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q8": {
+      "et": "Ma viin ta praegu koju ja teen talle mugava aseme.#$b#Uurin vist natuke, kuidas konnade eest hoolitseda. Võib-olla Marnie teab midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "781f1b5b1c89862a"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q9": {
+      "et": "Hah… Jah, vist küll.$h#$b#Tal on kindlasti sinu nina…$7",
+      "source": "real-spelling-punct",
+      "en_hash": "9fbac810158a773c"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q10": {
+      "et": "Noh, vabandust, aga ma ei usu sind niisama… Ma annan vaesele sellile võimaluse.",
+      "source": "real-spelling-punct",
+      "en_hash": "73e14c6d77a560d1"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q11": {
+      "et": "Me anname endast parima. Aga ära temasse veel liiga kiindu…",
+      "source": "real-spelling-punct",
+      "en_hash": "ac4ace8441c2958a"
+    },
+    "9333219\\/O Sebastian\\/f Sebastian 3500\\/w rainy\\/t 600 1900#q12": {
+      "et": "Viime ta koju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "caa0a1cd47411d73"
+    },
+    "BadAnswer#q0": {
+      "et": "$q 18982 null#Sul peab olema hea põhjus seda öelda…$a#$r 18982 50 event_robot_explain1#MarILDA on lihtsalt masin, mis on tehtud inimese moodi käituma.#$r 18982 50 event_robot_explain2#Ma tegin nalja. MarILDA väärib vabadust.#$r 18982 -50 event_robot_explain3#Ma oleksin pannud ta talus tööle.",
+      "source": "real-spelling-punct",
+      "en_hash": "b627bf8b1444ec7b"
+    },
+    "BadAnswer#q1": {
+      "et": "Noh, ma peaksin minema. Aitäh, et olid täna minuga, @.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5169fc4bdb644f6"
+    },
+    "linusWell#q0": {
+      "et": "Aitäh, @. Sa ajasid mul juba hirmu nahka… Arvasin, et kutsud mind enda juurde tallu elama! *pilgutab silma*#$b#Tead, ma pean sind oma kõige lähemaks sõbraks orus… sa pole kunagi püüdnud mind 'parandada'… sa austad mu eluviisi, isegi kui sa sellest aru ei saa.$h#$b#Ma hindan seda väga.",
+      "source": "real-spelling-punct",
+      "en_hash": "de3c9d7206450ffb"
+    },
+    "linusWell#q1": {
+      "et": "Ah… kas sa tunned seda lõhna? See on küpsete marjade magus aroom…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4ee83236468787d8"
+    },
+    "linusWell#q2": {
+      "et": "Ooo… Milline armas hing…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9f4f155eb7b349ba"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,245 @@
+{
+  "asset": "Data/Events/SamHouse",
+  "rows": {
+    "44\\/f Sam 500\\/p Sam#q0": {
+      "et": "Oh, tere, @! Sebastian ja mina just tegime natuke koos muusikat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cb69ecd2587ce5d"
+    },
+    "44\\/f Sam 500\\/p Sam#q1": {
+      "et": "Me tahame bändi luua, aga me ei tea ikka veel, millist muusikat teha. Võimalusi on liiga palju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae1d5cbf2a2ca7b1"
+    },
+    "44\\/f Sam 500\\/p Sam#q2": {
+      "et": "#$q 76 null#Kuule, @... mis muusika sulle meeldib?#$r 76 50 Event_band1#Rõõmus popmuusika.#$r 77 50 Event_band2#Katsetuslik mürarokk.#$r 78 50 Event_band3#Energiline tantsumuusika.#$r 79 50 Event_band4#Lustakas kantrimuusika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4e71a707507ddee"
+    },
+    "44\\/f Sam 500\\/p Sam#q3": {
+      "et": "Mis sa ütled, Sebastian? Kas teeme nii?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c2e2ded3f570fad"
+    },
+    "44\\/f Sam 500\\/p Sam#q4": {
+      "et": "…Okei.",
+      "source": "real-spelling-punct",
+      "en_hash": "016135fcc0220e27"
+    },
+    "44\\/f Sam 500\\/p Sam#q5": {
+      "et": "Aitäh abi eest, @. Minu kitarrioskuse ja Sebastiani süntesaatorivõlukunstiga saame kohutavalt edukaks. Ma olen selles kindel!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7bf96c3a2063ec3"
+    },
+    "44\\/f Sam 500\\/p Sam#q6": {
+      "et": "Nüüd on mul vaja leida veel keegi, kes trumme mängiks…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "cf6f0b903f5285f1"
+    },
+    "46\\/f Sam 1000\\/p Sam#q0": {
+      "et": "Oh, tere, @. Tahtsin just midagi näksida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "752633b9a0501af9"
+    },
+    "46\\/f Sam 1000\\/p Sam#q1": {
+      "et": "Oota, ma toon sullegi midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "999286356086135a"
+    },
+    "46\\/f Sam 1000\\/p Sam#q2": {
+      "et": "Oh ei… Milline segadus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f91e79e583ede622"
+    },
+    "46\\/f Sam 1000\\/p Sam#q3": {
+      "et": "Mis heli see oli?",
+      "source": "claude-opus-5-5",
+      "en_hash": "606f7320905e9f15"
+    },
+    "46\\/f Sam 1000\\/p Sam#q4": {
+      "et": "*ahhetus*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9dfacc98390948f"
+    },
+    "46\\/f Sam 1000\\/p Sam#q5": {
+      "et": "See on täiesti kohutav! Mis juhtus?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "8bc219307011ce5d"
+    },
+    "46\\/f Sam 1000\\/p Sam#q6": {
+      "et": "$q 80 null#…Ütle talle, @.$s#$r 80 -10 event_snack1#Sam pillas suupiste maha, kui ta seda mulle ulatas.#$r 80 50 event_snack2#Sam ulatas mulle suupiste ja siis pillasin mina selle maha.#$r 81 -50 event_snack3#Sam pillas selle meelega maha. Ta arvas, et see on naljakas.",
+      "source": "real-spelling-punct",
+      "en_hash": "be0696297226710a"
+    },
+    "46\\/f Sam 1000\\/p Sam#q7": {
+      "et": "$p 80#Aitäh, et rääkisid mulle tõtt, @. See pole nii hull.|Sa tegid MIDA, Sam?! Mis sinuga lahti on?!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "521398117b3637f2"
+    },
+    "46\\/f Sam 1000\\/p Sam#q8": {
+      "et": "Vabandust, ema. Ma koristan ära.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "e87c2ea72de3889d"
+    },
+    "46\\/f Sam 1000\\/p Sam#q9": {
+      "et": "Aitäh, kullake.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9bb944f533bbef"
+    },
+    "46\\/f Sam 1000\\/p Sam#q10": {
+      "et": "$p 81#Ma olen sinu peale vihane. Ma ei saa aru, miks sa niimoodi valetasid.$s|Vabandust selle pärast, mis enne juhtus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8dfbf3688be3f09a"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q0": {
+      "et": "Oh, tere, @! Tule sisse! Kas ma tunnen värske kala lõhna?",
+      "source": "claude-opus-5-5",
+      "en_hash": "54afaab7d317f0aa"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q1": {
+      "et": "Sam! Kas sa saaksid siia tulla ja õhtusöögiga aidata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "56485cfb62032a1b"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q2": {
+      "et": "…Jah, ema.$a",
+      "source": "real-spelling-punct",
+      "en_hash": "c389c4ed25c2f959"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q3": {
+      "et": "Vau, see paistab olevat väga hea forellahven, @. Suur aitäh, et selle tõid.$h",
+      "source": "grok-review-auto",
+      "en_hash": "7fcc543a92df6309"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q4": {
+      "et": "Mmm… see krõbe forellahven oli maitsev! Paneering oli lausa taevalik…",
+      "source": "real-spelling-punct",
+      "en_hash": "d8331dec310a5f6b"
+    },
+    "94\\/e 93\\/k 95\\/t 1800 1950\\/i 136\\/y 1#q5": {
+      "et": "Tunnen end nüüd peaaegu nagu pereliige.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00382c90d39e25f5"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q0": {
+      "et": "Tere, @. Palun, tule sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8bdb0746bc3388c8"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q1": {
+      "et": "Ah, mul on nii hea meel, et sa tulid, @! Ja sa tõid kala ka! Imeline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10912263d472728a"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q2": {
+      "et": "Sam! Kas sa saaksid siia tulla ja aidata seda kala puhastada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8ec89ff26a81c54"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q3": {
+      "et": "…Jah, ema.$a",
+      "source": "real-spelling-punct",
+      "en_hash": "c389c4ed25c2f959"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q4": {
+      "et": "Vau, see näeb imeline välja… ja lõhnab nii värskelt! Suur aitäh, et sa seda tegid, @.#$b#Kent püüdis ka ühe kala, aga ta sööb terve kala peaaegu üksi ära!$u",
+      "source": "real-spelling-punct",
+      "en_hash": "2b8bbccc1eabe794"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q5": {
+      "et": "Hehee.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "81cd86508cb801ae"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q6": {
+      "et": "Mmm… see krõbe forellahven oli maitsev! Paneering oli lihtsalt imeline…",
+      "source": "real-spelling-punct",
+      "en_hash": "a4b19ee6238595b2"
+    },
+    "95\\/e 93\\/k 94\\/t 1800 1950\\/i 136\\/y 2#q7": {
+      "et": "Tunnen end nüüd peaaegu nagu pereliige.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00382c90d39e25f5"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q0": {
+      "et": "Tere, @! Ma just teen natuke popkorni.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "cab4e0edbcb20632"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q2": {
+      "et": "See heli…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b2f75208a546327e"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q3": {
+      "et": "Sa oleksid pidanud teadma, et see heli tuletab mulle sõda meelde!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd510f5fcf3ca9b7"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q4": {
+      "et": "…Ma kaotasin nendes kohutavates kaevikutes palju häid sõpru.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "221a8ecf6a67c513"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q5": {
+      "et": "Aga kallis… enne sinu ärasõitu oli popkorn alati su lemmik.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1d3c61783ecbfb89"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q6": {
+      "et": "…Asjad on muutunud.",
+      "source": "real-spelling-punct",
+      "en_hash": "f2a7e1510223d6bd"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q7": {
+      "et": "*sosin* @... kas sa saaksid talle midagi öelda?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "66340e7c37d80d42"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q8": {
+      "et": "$q 215 null#(Ütle Kentile midagi)$s#$r 215 -25 event_popcorn1#Jodi on süüdi… ta oleks pidanud paremini teadma!#$r 215 50 event_popcorn2#Ma tean, et sul on valus… aga ära süüdista oma naist.#$r 215 -50 event_popcorn3#(Valeta) Süüdista mind… mina palusin popkorni",
+      "source": "real-spelling-punct",
+      "en_hash": "296b415461229ab5"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q9": {
+      "et": "…$s#$b#Vabandust, kullake. Sa ei võinud teada, et popkorni heli mind endast välja viib.",
+      "source": "real-spelling-punct",
+      "en_hash": "052024c5e96fa40b"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q10": {
+      "et": "Pole hullu, kallis.$s#$b#Viimane asi, mida ma tahan, on sind ärritada. Edaspidi annan endast parima, et sul oleks hea tuju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c311e01605bdbef"
+    },
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q11": {
+      "et": "Mul on hea meel, et sa oled meie pere sõber, @. Vabandust mu varasema käitumise pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d718521c3ad39afe"
+    },
+    "rejectSam#q0": {
+      "et": "Saan aru…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "05edbf1cbfab24dc"
+    },
+    "rejectSam#q1": {
+      "et": "Vabandust… ma sain valesti aru. Küll me näeme.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "165fda912cf97492"
+    },
+    "stayPut#q0": {
+      "et": "Ma teadsin alati, et meie vahel on midagi erilist…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "05006881e697aa5d"
+    },
+    "stayPut#q1": {
+      "et": "Ma mõtlen sellele õhtule veel kaua…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "d15c734baeeff325"
+    }
+  },
+  "untranslated": {
+    "100\\/f Kent 750\\/p Kent\\/p Jodi#q1": "27a3fe1c48ddb57c",
+    "rejectSam#q2": "e14cf7a83234152b",
+    "stayPut#q2": "b3068670b908361f"
+  }
+}

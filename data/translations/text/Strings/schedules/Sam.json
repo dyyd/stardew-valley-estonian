@@ -1,0 +1,51 @@
+{
+  "asset": "Strings/schedules/Sam",
+  "rows": {
+    "fall_11.000": {
+      "et": "Pean täna onu Doktori juurde minema… Super.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "ec35cbd056b9a1eb"
+    },
+    "fall_11.001": {
+      "et": "Ma olen terve poiss, doktor. Kas ma võin nüüd minna? See on igav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f20f95b0f16d21a"
+    },
+    "fall_11.002": {
+      "et": "Tulin just arsti juurest. Täiesti terve ja tugev, nagu arvasingi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a91843c7cd15421"
+    },
+    "marriage_Fri.000": {
+      "et": "Ära emale ütle… aga tegelikult tulin ainult tasuta lõuna pärast.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d41d64c6e44ebba4"
+    },
+    "marriage_Fri.001": {
+      "et": "Vabandust, kullake. Püüan siin keskenduda… $7",
+      "source": "real-spelling-punct",
+      "en_hash": "c2454ecf54335310"
+    },
+    "marriage_Mon.000": {
+      "et": "Ema paistab olevat okei. Võib-olla natuke ületöötanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa9fecafcc374583"
+    },
+    "marriage_Mon.001": {
+      "et": "Vincent paistab ilma minuta natuke üksik olevat. Ma mängisin temaga palju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "701b4316cae8ce2f"
+    },
+    "rain2.000": {
+      "et": "Pole midagi paremat kui jääkülm Joja Cola läbimärjal päeval, mis?#$e#Teen nalja. Hehehe.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "56c8bcf696eff7fc"
+    },
+    "winter_17.000": {
+      "et": "Kui kõik muu ebaõnnestub, hakkan ehk allveelaeva kapteniks. See võiks lahe olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b00d713a30f8c786"
+    }
+  },
+  "untranslated": {}
+}

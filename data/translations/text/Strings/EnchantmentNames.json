@@ -1,0 +1,96 @@
+{
+  "asset": "Strings/EnchantmentNames",
+  "rows": {
+    "Archaeologist": {
+      "et": "Arheoloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8bef0a83b99f64b"
+    },
+    "Artful": {
+      "et": "Osav",
+      "source": "claude-opus-5-5",
+      "en_hash": "a81d6e8b1bd57275"
+    },
+    "Auto-Hook": {
+      "et": "Automaatkonks",
+      "source": "claude-opus-5-5",
+      "en_hash": "5893cf03f263b06f"
+    },
+    "Bottomless": {
+      "et": "Põhjatu",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c10ced997b8a8f0"
+    },
+    "Bug Killer": {
+      "et": "Putukatapja",
+      "source": "claude-opus-5-5",
+      "en_hash": "c596cd2fc45bccd1"
+    },
+    "Crusader": {
+      "et": "Ristisõdija",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1d2cd1d08470ea5"
+    },
+    "Efficient": {
+      "et": "Tõhus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bd2448fa5cf6d62"
+    },
+    "Expansive": {
+      "et": "Ulatuslik",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b3ee81c656aed26"
+    },
+    "Fisher": {
+      "et": "Kalur",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea49f5ee27409740"
+    },
+    "Generous": {
+      "et": "Helde",
+      "source": "claude-opus-5-5",
+      "en_hash": "63049af49fbe3063"
+    },
+    "Haymaker": {
+      "et": "Heinategija",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2e24b5131100842"
+    },
+    "Master": {
+      "et": "Meister",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2bb34780af80cf9"
+    },
+    "Powerful": {
+      "et": "Võimas",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef338400bdd199a7"
+    },
+    "Preserving": {
+      "et": "Säilitav",
+      "source": "claude-opus-5-5",
+      "en_hash": "5473141812e17f98"
+    },
+    "Shaving": {
+      "et": "Laastav",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ca754f74adb9e4c"
+    },
+    "Starburst": {
+      "et": "Tähesähvatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b203816593d4d1c"
+    },
+    "Swift": {
+      "et": "Kiire",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae8ed2743925477e"
+    },
+    "Vampiric": {
+      "et": "Vampiirlik",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6c95f90dc3f1e0a"
+    }
+  },
+  "untranslated": {}
+}

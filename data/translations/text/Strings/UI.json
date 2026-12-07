@@ -1,0 +1,4350 @@
+{
+  "asset": "Strings/UI",
+  "rows": {
+    "AGO_CCB": {
+      "et": "Kogukonnakeskuse pakid:",
+      "source": "claude-opus-5-5",
+      "en_hash": "a02ffc9f71b61446"
+    },
+    "AGO_CCB_Normal": {
+      "et": "Tavalised",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7248eeb45eb1ce2"
+    },
+    "AGO_CCB_Remixed": {
+      "et": "Segatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "41c2f7a25ba55d5a"
+    },
+    "AGO_CCB_Tooltip": {
+      "et": "Muudab kogukonnakeskuses ilmuvaid pakke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e16117b2e23e3125"
+    },
+    "AGO_CabinLayout_Tooltip": {
+      "et": "Kas majakesed paigutatakse üksteisele lähemale või kaugemale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f97560f31277c03e"
+    },
+    "AGO_FarmMonsters": {
+      "et": "Koletised talus",
+      "source": "owner-feedback",
+      "en_hash": "7c84e25b9a1c420d"
+    },
+    "AGO_FarmMonsters_Tooltip": {
+      "et": "Laseb koletistel öösel tekkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfe5c0695e6cbb33"
+    },
+    "AGO_Label": {
+      "et": "Täpsemad mänguseaded:",
+      "source": "claude-opus-5-5",
+      "en_hash": "862812719af8f985"
+    },
+    "AGO_LegacyRandomization": {
+      "et": "Kasuta vana juhuslikkust",
+      "source": "owner-feedback",
+      "en_hash": "18a9caca3e9b54bd"
+    },
+    "AGO_LegacyRandomization_Tooltip": {
+      "et": "Juhuslikud valikud kordavad siis sageli samu mustreid. Enamasti tasub see välja lülitatuks jätta.",
+      "source": "owner-feedback",
+      "en_hash": "245f8bbd928a48ed"
+    },
+    "AGO_MPOptions_Label": {
+      "et": "Mitmikmängu seaded:",
+      "source": "claude-opus-5-5",
+      "en_hash": "7bb19b884f682eca"
+    },
+    "AGO_MineTreasureShuffle": {
+      "et": "Kaevanduse auhinnad:",
+      "source": "claude-opus-5-5",
+      "en_hash": "018d5895d8210a9c"
+    },
+    "AGO_MineTreasureShuffle_Tooltip": {
+      "et": "Muudab kaevandustes ilmuvaid auhindu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eec25b72af1802a0"
+    },
+    "AGO_OtherOptions_Label": {
+      "et": "Muud seaded:",
+      "source": "claude-opus-5-5",
+      "en_hash": "2766cd84df41dc83"
+    },
+    "AGO_ProfitMargin_Tooltip": {
+      "et": "Kordaja, millega korrutatakse müüdud esemete hinda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3a0d5989750c5e6"
+    },
+    "AGO_RandomSeed": {
+      "et": "Juhuseeme:",
+      "source": "owner-feedback",
+      "en_hash": "1fa50158044356ff"
+    },
+    "AGO_RandomSeed_Tooltip": {
+      "et": "Juhuseeme, mille põhjal mängumaailm juhuslikult luuakse.",
+      "source": "owner-feedback",
+      "en_hash": "6a2235e1f16242f8"
+    },
+    "AGO_StartingCabins_Tooltip": {
+      "et": "Majakeste arv alguses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c321b6a78bf12b7"
+    },
+    "AGO_Year1Completable": {
+      "et": "1. aasta on kindlasti läbitav",
+      "source": "owner-feedback",
+      "en_hash": "1d6027d8db04b742"
+    },
+    "AGO_Year1Completable_Tooltip": {
+      "et": "Tagab, et rändkaupmees müüb esimese aasta jooksul millalgi punakapsa seemet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d452f5a51401c41b"
+    },
+    "AcceptQuest": {
+      "et": "Võta ülesanne vastu",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f63391be04daa37"
+    },
+    "AlreadyDatingBouquet": {
+      "et": "Sul on juba suhe: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd79068465a6d41b"
+    },
+    "AnimalQuery_Age1": {
+      "et": "Vanus: 1 kuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "401d103d12d971d9"
+    },
+    "AnimalQuery_AgeBaby": {
+      "et": " (poeg)",
+      "source": "claude-opus-5-5",
+      "en_hash": "53f94a0c99646c2d"
+    },
+    "AnimalQuery_AgeN": {
+      "et": "Vanus: {0} kuud",
+      "source": "claude-opus-5-5",
+      "en_hash": "971f6ca83135ef2c"
+    },
+    "AnimalQuery_AllowReproduction": {
+      "et": "Luba tiinus",
+      "source": "claude-opus-5-5",
+      "en_hash": "e47125cb9a6bc45e"
+    },
+    "AnimalQuery_ChooseBuilding": {
+      "et": "Vali {0} loomale {1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d649cd4941a057a"
+    },
+    "AnimalQuery_ConfirmSell": {
+      "et": "Oled kindel?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0762c4f3bfcd695"
+    },
+    "AnimalQuery_Move": {
+      "et": "Vaheta kodu",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfce501830b7aaf0"
+    },
+    "AnimalQuery_Moving_AlreadyHome": {
+      "et": "See on minu kodu",
+      "source": "claude-opus-5-5",
+      "en_hash": "c65bc989df3326cd"
+    },
+    "AnimalQuery_Moving_BuildingFull": {
+      "et": "See hoone on täis",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e85222ad8765c33"
+    },
+    "AnimalQuery_Moving_CantLiveThere": {
+      "et": "{0} - siin elada ei saa.",
+      "source": "owner-feedback",
+      "en_hash": "d54d9ef40e16f1b9"
+    },
+    "AnimalQuery_Moving_HomeChanged": {
+      "et": "Kodu vahetatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "cad918f5b920a2a1"
+    },
+    "AnimalQuery_Parent": {
+      "et": "Vanem: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa45c8d549a71bc3"
+    },
+    "AnimalQuery_Sell": {
+      "et": "Müü: {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "d80efee206f33199"
+    },
+    "AskToDance_Female": {
+      "et": "Kas kutsud mängija {0} tantsima?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2eddbfe52510f2e9"
+    },
+    "AskToDance_Male": {
+      "et": "Kas kutsud mängija {0} tantsima?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2eddbfe52510f2e9"
+    },
+    "AskToMarry_Female": {
+      "et": "Kas teed mängijale {0} abieluettepaneku?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c70c46a374254e19"
+    },
+    "AskToMarry_Male": {
+      "et": "Kas teed mängijale {0} abieluettepaneku?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c70c46a374254e19"
+    },
+    "AskedToAdoptBaby_Accepted_Female": {
+      "et": "{0} nõustus sinuga last lapsendama! Kõik paberid on esitatud. Laps saabub 14 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f8e011b16d06474"
+    },
+    "AskedToAdoptBaby_Accepted_Male": {
+      "et": "{0} nõustus sinuga last lapsendama! Kõik paberid on esitatud. Laps saabub 14 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f8e011b16d06474"
+    },
+    "AskedToAdoptBaby_Female": {
+      "et": "{0} tahab sinuga koos last lapsendada! Kas tahad last?",
+      "source": "claude-opus-5-5",
+      "en_hash": "93b012ba5bd6bf24"
+    },
+    "AskedToAdoptBaby_Male": {
+      "et": "{0} tahab sinuga koos last lapsendada! Kas tahad last?",
+      "source": "claude-opus-5-5",
+      "en_hash": "af8bd9f25003855b"
+    },
+    "AskedToAdoptBaby_Rejected_Female": {
+      "et": "{0} otsustas, et ei taha praegu last lapsendada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b907ead0a11e52ac"
+    },
+    "AskedToAdoptBaby_Rejected_Male": {
+      "et": "{0} otsustas, et ei taha praegu last lapsendada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f72c679d6fc47464"
+    },
+    "AskedToDance_Accepted_Female": {
+      "et": "{0} nõustus sinuga tantsima!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a6816361740cd96"
+    },
+    "AskedToDance_Accepted_Male": {
+      "et": "{0} nõustus sinuga tantsima!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a6816361740cd96"
+    },
+    "AskedToDance_Female": {
+      "et": "{0} kutsub sind tantsima. Kas tantsid mängijaga {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c25c2153d0ba999"
+    },
+    "AskedToDance_Male": {
+      "et": "{0} kutsub sind tantsima. Kas tantsid mängijaga {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "58bfbe369eba945c"
+    },
+    "AskedToDance_Rejected_Female": {
+      "et": "{0} ei soostunud sinuga tantsima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cf7f40ca83d3a2c"
+    },
+    "AskedToDance_Rejected_Male": {
+      "et": "{0} ei soostunud sinuga tantsima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cf7f40ca83d3a2c"
+    },
+    "AskedToHaveBaby_Accepted_Female": {
+      "et": "{0} nõustus sinuga last saama! Laps sünnib 14 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be89d6e1244e0f7e"
+    },
+    "AskedToHaveBaby_Accepted_Male": {
+      "et": "{0} nõustus sinuga last saama! Laps sünnib 14 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "be89d6e1244e0f7e"
+    },
+    "AskedToHaveBaby_Female": {
+      "et": "{0} tahab sinuga last saada! Kas tahad last?",
+      "source": "claude-opus-5-5",
+      "en_hash": "17d8615a301d036e"
+    },
+    "AskedToHaveBaby_Male": {
+      "et": "{0} tahab sinuga last saada! Kas tahad last?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b367462703e327e8"
+    },
+    "AskedToHaveBaby_Rejected_Female": {
+      "et": "{0} otsustas, et ei taha praegu last saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ce875d2cfd3a673"
+    },
+    "AskedToHaveBaby_Rejected_Male": {
+      "et": "{0} otsustas, et ei taha praegu last saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d27d3585cf48a4f8"
+    },
+    "AskedToMarry_Accepted_Female": {
+      "et": "{0} võttis su abieluettepaneku vastu!^Pulmad toimuvad 3 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f1f7d31cef74c96"
+    },
+    "AskedToMarry_Accepted_Male": {
+      "et": "{0} võttis su abieluettepaneku vastu!^Pulmad toimuvad 3 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f1f7d31cef74c96"
+    },
+    "AskedToMarry_Female": {
+      "et": "{0} tegi sulle abieluettepaneku! Kas võtad selle vastu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8eee26175da4960"
+    },
+    "AskedToMarry_Male": {
+      "et": "{0} tegi sulle abieluettepaneku! Kas võtad selle vastu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ccc9a6fd96bb055"
+    },
+    "AskedToMarry_NotSingle_Female": {
+      "et": "{0} ei ole vallaline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cd9e3c880a4688b"
+    },
+    "AskedToMarry_NotSingle_Male": {
+      "et": "{0} ei ole vallaline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cd9e3c880a4688b"
+    },
+    "AskedToMarry_Rejected_Female": {
+      "et": "{0} lükkas su abieluettepaneku tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "000719e714996947"
+    },
+    "AskedToMarry_Rejected_Male": {
+      "et": "{0} lükkas su abieluettepaneku tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "000719e714996947"
+    },
+    "Bed_CantMoveOthersBeds": {
+      "et": "Teise mängija majas ei saa voodeid liigutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "58a214f9e22c1d9d"
+    },
+    "Bed_InUse": {
+      "et": "Kasutusel olevat voodit ei saa liigutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8c269550e94d7ed"
+    },
+    "Bed_NeedsUpgrade": {
+      "et": "Seda tüüpi voodit ei saa paigutada enne maja edasist laiendamist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ffb26a7046e905f"
+    },
+    "Billboard_Birthday": {
+      "et": "Sünnipäev: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b55cf06e7377a1c"
+    },
+    "Billboard_NightMarket": {
+      "et": "Ööturg",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba38b60917604dbf"
+    },
+    "Billboard_NothingPosted": {
+      "et": "Täna pole midagi välja pandud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c7fba299d5507c5"
+    },
+    "Billboard_SBirthday": {
+      "et": "Sünnipäev: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "0bce934b8edfacc4"
+    },
+    "Billboard_Year": {
+      "et": "Aasta {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8ebd81ef96d7af6"
+    },
+    "BobberBar_Perfect": {
+      "et": "Täiuslik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd57f3b934e2ccaa"
+    },
+    "Calendar_Wedding": {
+      "et": "Pulmad: {0} ja {1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ec2fe63120f4e23"
+    },
+    "Cancel": {
+      "et": "Tühista",
+      "source": "claude-opus-5-5",
+      "en_hash": "19766ed6ccb2f4a3"
+    },
+    "Carpenter_Build": {
+      "et": "Ehita",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdd254b65baac169"
+    },
+    "Carpenter_CannotPaint": {
+      "et": "Seda hoonet ei saa värvida",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa2858e04c0ffaaa"
+    },
+    "Carpenter_CannotPaint_Permission": {
+      "et": "Sul pole luba seda hoonet värvida",
+      "source": "claude-opus-5-5",
+      "en_hash": "e09fa4aa555b98d1"
+    },
+    "Carpenter_CantBuild": {
+      "et": "Sinna ei saa ehitada",
+      "source": "claude-opus-5-5",
+      "en_hash": "f71ea1099c9600d6"
+    },
+    "Carpenter_CantDemolish_AnimalsHere": {
+      "et": "Lammutada ei saa enne, kui loomad on ümber paigutatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d56213efbc08f82c"
+    },
+    "Carpenter_CantDemolish_DuringConstruction": {
+      "et": "Ehituse ajal ei saa lammutada",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ff0b764924ac394"
+    },
+    "Carpenter_CantDemolish_FarmhandOnline": {
+      "et": "Ei saa lammutada, kui selle majakese talunik on võrgus",
+      "source": "claude-opus-5-5",
+      "en_hash": "715bb7ef7872fdb2"
+    },
+    "Carpenter_CantDemolish_LockFailed": {
+      "et": "Seda ei saa praegu lammutada",
+      "source": "claude-opus-5-5",
+      "en_hash": "0edefbd417d650df"
+    },
+    "Carpenter_CantDemolish_PlayerHere": {
+      "et": "Ei saa lammutada, kui siin on mängija",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e2758a4d6b2ce33"
+    },
+    "Carpenter_CantUpgrade_BuildingType": {
+      "et": "Vale hoonetüüp",
+      "source": "claude-opus-5-5",
+      "en_hash": "a95f6bc5a3f81dbd"
+    },
+    "Carpenter_ChangeAppearance": {
+      "et": "Muuda välimust",
+      "source": "claude-opus-5-5",
+      "en_hash": "bed8196282f38e2f"
+    },
+    "Carpenter_ChooseLocation": {
+      "et": "Vali asukoht",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c96b1df63e4c265"
+    },
+    "Carpenter_Demolish": {
+      "et": "Lammuta hooneid",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc37969b1c296793"
+    },
+    "Carpenter_DemolishCabinConfirm": {
+      "et": "See eemaldab mängija {0} jäädavalt mängust. Kas tahad kindlasti selle majakese lammutada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "68b004a2eeb7b4ae"
+    },
+    "Carpenter_MoveBuildings": {
+      "et": "Liiguta hooneid",
+      "source": "claude-opus-5-5",
+      "en_hash": "796a9051f84d73c3"
+    },
+    "Carpenter_PaintBuildings": {
+      "et": "Värvi hooneid",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4846793ef90041a"
+    },
+    "Carpenter_SelectBuilding_Demolish": {
+      "et": "Vali lammutatav ehitis",
+      "source": "claude-opus-5-5",
+      "en_hash": "0fc1b766e69747a3"
+    },
+    "Carpenter_SelectBuilding_Move": {
+      "et": "Vali hoone, mida liigutada",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd9c62b7fc88bb4d"
+    },
+    "Carpenter_SelectBuilding_Paint": {
+      "et": "Vali hoone, mida värvida",
+      "source": "claude-opus-5-5",
+      "en_hash": "70cef33f234e13f0"
+    },
+    "Carpenter_SelectBuilding_Upgrade": {
+      "et": "Vali täiendatav hoone: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c0bbba3fe4fb9ba"
+    },
+    "Carpenter_Upgrade": {
+      "et": "Täiendatakse hoonest {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "89b2d70fa1a2430a"
+    },
+    "Character_Accessory": {
+      "et": "Aks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab5ac0ca226cd388"
+    },
+    "Character_Animal": {
+      "et": "Lemmik\nloom",
+      "source": "claude-opus-5-5",
+      "en_hash": "23cdb42849a72b22"
+    },
+    "Character_CabinLayout": {
+      "et": "Majakeste paigutus",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7d706f60e9598ee"
+    },
+    "Character_Close": {
+      "et": "Lähestikku",
+      "source": "claude-opus-5-5",
+      "en_hash": "a994cd47d47c8a03"
+    },
+    "Character_CoopHelp": {
+      "et": "Abi",
+      "source": "claude-opus-5-5",
+      "en_hash": "b79cac926e0b2e34"
+    },
+    "Character_CoopHelpString2": {
+      "et": "Raha jagamine: saad valida, kuidas raha teenitakse ja kulutatakse. Režiimis \"Ühine\" on kõigil mängijatel ühine rahakott. Režiimis \"Eraldi\" on igal mängijal oma raha. \"Ühine\" on klassikaline Stardew Valley kogemus. ",
+      "source": "owner-feedback",
+      "en_hash": "a5d778c4f33be94b"
+    },
+    "Character_CoopHelpString": {
+      "et": "Majakesed alguses: alusta 1-{0} valmis majakesega, et sõbrad saaksid kohe liituda. Võid ka valida \"Puudub\" ja ehitada majakesed hiljem ise (Robini kaudu).^^Majakeste paigutus: kui alustad talu valmis majakestega, saad valida kahe paigutuse vahel. \"Lähestikku\" paneb kõik majakesed talumaja lähedale ja soodustab ühist talupidamist. \"Eraldi\" paneb majakesed üksteisest kaugele ja jätab rohkem ruumi iseseisvuseks.^^Kasumimarginaal: muudab müüdavate kaupade kasumimarginaali (ehk kui palju raha teenid). \"Tavaline\" on algupärane Stardew Valley kogemus. Kogenumad ja/või suuremad grupid võivad marginaali vähendada.",
+      "source": "owner-feedback",
+      "en_hash": "2197ab32368a4314"
+    },
+    "Character_Difficulty": {
+      "et": "Kasumimarginaal",
+      "source": "claude-opus-5-5",
+      "en_hash": "30242b1819ad9867"
+    },
+    "Character_DyeColor": {
+      "et": "Värvitoon:",
+      "source": "claude-opus-5-5",
+      "en_hash": "590620d986719c3b"
+    },
+    "Character_EyeColor": {
+      "et": "Silmade värv:",
+      "source": "claude-opus-5-5",
+      "en_hash": "22572d347ab760ae"
+    },
+    "Character_EyeColor.mobile": {
+      "et": "Silmade \nvärv",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc18e0b27e108019"
+    },
+    "Character_Farm": {
+      "et": "Talu\nnimi",
+      "source": "owner-feedback",
+      "en_hash": "7ce551f381bb6885"
+    },
+    "Character_FarmBeach": {
+      "et": "Rannatalu_Hea korilus ja kalapüük ning palju vaba ruumi. Vahel uhub kaldale varustuskaste. Liivases pinnases aga vihmutid ei tööta.",
+      "source": "owner-feedback",
+      "en_hash": "548d23bf0c18e438"
+    },
+    "Character_FarmCombat": {
+      "et": "Kõnnumaa talu_Siin on palju head maad, aga ole ettevaatlik… öösel tulevad välja koletised.",
+      "source": "owner-feedback",
+      "en_hash": "3a0c1025beb3d7b8"
+    },
+    "Character_FarmFishing": {
+      "et": "Jõetalu_Su talu laiub mitmel saarel ja maalilistel jõekallastel. Kalu on siin tavalisest rohkem. Alustad kalasuitsuahjuga.",
+      "source": "owner-feedback",
+      "en_hash": "b22d815cb7cdbcf7"
+    },
+    "Character_FarmForaging": {
+      "et": "Metsatalu_Mets piirab põlluruumi. Samas on metsa annid peaaegu su ukse taga…",
+      "source": "owner-feedback",
+      "en_hash": "f5ffce1e7f3458d4"
+    },
+    "Character_FarmFourCorners": {
+      "et": "Nelja nurga talu_Maa on jagatud neljaks krundiks ja igal on oma eelis. Ideaalne grupile!",
+      "source": "owner-feedback",
+      "en_hash": "b39e81613bfc60c1"
+    },
+    "Character_FarmMining": {
+      "et": "Mäetalu_Kivine pinnas ja looklev jõgi teevad talu kujundamise keeruliseks. Samas pakub maardla võimalusi kaevamiseks.",
+      "source": "owner-feedback",
+      "en_hash": "114cdfa63e823a3c"
+    },
+    "Character_FarmNameSuffix": {
+      "et": "talu",
+      "source": "owner-review",
+      "en_hash": "3457b1617fe56912"
+    },
+    "Character_FarmStandard": {
+      "et": "Tavaline talu_Lihtne maatükk, kus on palju vaba ruumi oma talu kujundamiseks.",
+      "source": "owner-feedback",
+      "en_hash": "66016247a94d17cf"
+    },
+    "Character_FavoriteThing": {
+      "et": "Lemmik\nasi",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad92ffddf41eeaf8"
+    },
+    "Character_Hair": {
+      "et": "Juuksed",
+      "source": "claude-opus-5-5",
+      "en_hash": "ababed4823ab79d2"
+    },
+    "Character_HairColor": {
+      "et": "Juuste värv:",
+      "source": "claude-opus-5-5",
+      "en_hash": "82138a8ccbb9839e"
+    },
+    "Character_HairColor.mobile": {
+      "et": "Juuste\nvärv",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa7bc2f788207a00"
+    },
+    "Character_Name": {
+      "et": "Nimi",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcd1d5223f73b3a9"
+    },
+    "Character_Normal": {
+      "et": "Tavaline",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7248eeb45eb1ce2"
+    },
+    "Character_Pants": {
+      "et": "Püksid",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4633585e7bba115"
+    },
+    "Character_PantsColor": {
+      "et": "Pükste värv:",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac0de8a59921fb2a"
+    },
+    "Character_PantsColor.mobile": {
+      "et": "Pükste\nvärv",
+      "source": "claude-opus-5-5",
+      "en_hash": "b421632c73d22089"
+    },
+    "Character_Separate": {
+      "et": "Eraldi",
+      "source": "claude-opus-5-5",
+      "en_hash": "726c1269604d059f"
+    },
+    "Character_SeparateWallet": {
+      "et": "Eraldi",
+      "source": "claude-opus-5-5",
+      "en_hash": "726c1269604d059f"
+    },
+    "Character_SharedWallet": {
+      "et": "Ühine",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3c4b39d6d501347"
+    },
+    "Character_Shirt": {
+      "et": "Särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e84b8359beaed1f"
+    },
+    "Character_ShirtColor": {
+      "et": "Särgi värv:",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4ae19360d956c67"
+    },
+    "Character_ShirtColor.mobile": {
+      "et": "Särgi\nvärv",
+      "source": "claude-opus-5-5",
+      "en_hash": "58e54e75d078523d"
+    },
+    "Character_Skin": {
+      "et": "Nahk",
+      "source": "claude-opus-5-5",
+      "en_hash": "1fc91201eedbfcb7"
+    },
+    "Character_SkipIntro": {
+      "et": "Jäta sissejuhatus vahele",
+      "source": "claude-opus-5-5",
+      "en_hash": "32ba5101754adaaf"
+    },
+    "Character_StartingCabins": {
+      "et": "Majakesed alguses",
+      "source": "claude-opus-5-5",
+      "en_hash": "3563fb6bb28e5fd7"
+    },
+    "Character_Wallets": {
+      "et": "Raha jagamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6f6f58b7774a129"
+    },
+    "Character_combat": {
+      "et": "võitlus",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d988fa370985287"
+    },
+    "Character_fishing": {
+      "et": "kalapüük",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0120ab459558f30"
+    },
+    "Character_foraging": {
+      "et": "korilus",
+      "source": "claude-opus-5-5",
+      "en_hash": "510298e5b47801d0"
+    },
+    "Character_mining": {
+      "et": "kaevamine",
+      "source": "owner-feedback",
+      "en_hash": "2a6d20857db7731d"
+    },
+    "Character_none": {
+      "et": "Puudub",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc937b59892604f5"
+    },
+    "ChatCommands_Ban_Done": {
+      "et": "{0}: keelatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "776c5465224f2858"
+    },
+    "ChatCommands_Ban_Failed": {
+      "et": "Mängijale keelu panemine ebaõnnestus",
+      "source": "claude-opus-5-5",
+      "en_hash": "90713ded8631c556"
+    },
+    "ChatCommands_Ban_Help": {
+      "et": "{0} [farmer name/user id]: keelab mängijal selles talus mängida.",
+      "source": "owner-feedback",
+      "en_hash": "a331653f5fb2f2df"
+    },
+    "ChatCommands_Clear_Help": {
+      "et": "{0}: tühjenda vestluslogi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "afee0afbd18be7d7"
+    },
+    "ChatCommands_ColorList_Help": {
+      "et": "{0}: näitab saadaolevaid tekstivärve.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8c83fe2ac901cd2"
+    },
+    "ChatCommands_Color_Help": {
+      "et": "{0} [color]: määrab sinu vaikimisi tekstivärvi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4c492505405655d"
+    },
+    "ChatCommands_ConcernedApe_1": {
+      "et": "ConcernedApe: Tere. Loodan, et naudid siin oma uut elu. Hoia ennast! [126]",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee67f00c1401c5f7"
+    },
+    "ChatCommands_ConcernedApe_2": {
+      "et": "ConcernedApe teeb usinalt tööd…",
+      "source": "real-spelling-punct",
+      "en_hash": "f23918a22aa4cf7d"
+    },
+    "ChatCommands_Emote_Help": {
+      "et": "{0} [emote id]: tee emotsioon (jäta argument ära, et näha emotsioonide loendit).",
+      "source": "claude-opus-5-5",
+      "en_hash": "67ade3da6534808e"
+    },
+    "ChatCommands_Error_CheatsOnly": {
+      "et": "Seda käsku saab kasutada ainult siis, kui petukoodid on lubatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0541ddf82b7dcb6"
+    },
+    "ChatCommands_Error_HostOnly": {
+      "et": "Seda käsku saab kasutada ainult võõrustaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "17f1792537323b4a"
+    },
+    "ChatCommands_Error_MultiplayerOnly": {
+      "et": "Seda käsku saab kasutada ainult mitmikmängus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a8b02ac0ebb41e3"
+    },
+    "ChatCommands_Error_NiceTry": {
+      "et": "ConcernedApe: Tubli katse…",
+      "source": "real-spelling-punct",
+      "en_hash": "06a92da8ff487a02"
+    },
+    "ChatCommands_Error_NoSuchOnlinePlayer": {
+      "et": "Sellise nimega mängijat pole võrgus",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef2b3162927964b4"
+    },
+    "ChatCommands_Error_NoSuchPlayer": {
+      "et": "Sellise nimega mängijat pole",
+      "source": "claude-opus-5-5",
+      "en_hash": "aeef38a2c3280909"
+    },
+    "ChatCommands_Help_CommandList": {
+      "et": "Toetatud käsud: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b55bc66dc27f0df4"
+    },
+    "ChatCommands_Help_Intro": {
+      "et": "Sisesta '/help käsuNimi', et saada abi konkreetse käsu kohta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c65ace8fdb31b2f2"
+    },
+    "ChatCommands_Help_MultiplayerCommandList": {
+      "et": "Mitmikmängu käsud: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "08cc05de1a57d3de"
+    },
+    "ChatCommands_Help_NoSuchCommand": {
+      "et": "Käsku \"{0}\" ei leitud.",
+      "source": "owner-feedback",
+      "en_hash": "05e59bdd5334a695"
+    },
+    "ChatCommands_Kick_Help": {
+      "et": "{0} [farmer name/user id]: katkestab mängija ühenduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d7c4d9195dfcc72"
+    },
+    "ChatCommands_ListOnlinePlayers": {
+      "et": "Kohal on järgmised mängijad:",
+      "source": "claude-opus-5-5",
+      "en_hash": "348559d3103b0382"
+    },
+    "ChatCommands_List_Help": {
+      "et": "{0}: näita võrgus olevaid mängijaid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "653abf42ff20f3ff"
+    },
+    "ChatCommands_MapScreenshot_Help": {
+      "et": "{0}: salvesta praeguse asukoha täiskaardist kuvatõmmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "82e3255851c698f6"
+    },
+    "ChatCommands_Message_Help": {
+      "et": "{0} [farmer name]: saadab mängijale privaatsõnumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ecc26059f811b5d"
+    },
+    "ChatCommands_Pause_Help": {
+      "et": "{0}: peata mäng kõigi mängijate jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c57f2025827ae241"
+    },
+    "ChatCommands_Qi_1": {
+      "et": "Härra Qi: Hei, noor. Jah, ma olen siin. Mida sa ootasid?",
+      "source": "owner-feedback",
+      "en_hash": "8867a38045c33544"
+    },
+    "ChatCommands_Qi_2": {
+      "et": "Härra Qi: Hei… jätka samas vaimus ja ära kunagi lõpeta edu poole pürgimist!      Varsti näeme, noor…",
+      "source": "owner-feedback",
+      "en_hash": "ea50a2a2d8591099"
+    },
+    "ChatCommands_Qi_3": {
+      "et": "Härra Qi on eemal",
+      "source": "owner-feedback",
+      "en_hash": "64b3e2952bb558b7"
+    },
+    "ChatCommands_Reply_Failed": {
+      "et": "Vastust ei õnnestunud saata",
+      "source": "claude-opus-5-5",
+      "en_hash": "438a6453ca29868e"
+    },
+    "ChatCommands_Reply_Help": {
+      "et": "{0}: vasta privaatsõnumile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd0bdfcb736639f6"
+    },
+    "ChatCommands_Reply_NoMessageFound": {
+      "et": "Pole mängijat, kellele vastata",
+      "source": "claude-opus-5-5",
+      "en_hash": "d14c2bb7296ab202"
+    },
+    "ChatCommands_Resume_Help": {
+      "et": "{0}: jätka peatatud mängu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7324602c286d910"
+    },
+    "ChatCommands_SleepAnnounceMode_All": {
+      "et": "Kõik",
+      "source": "claude-opus-5-5",
+      "en_hash": "a52ace420f2175d0"
+    },
+    "ChatCommands_SleepAnnounceMode_First": {
+      "et": "Esimene",
+      "source": "claude-opus-5-5",
+      "en_hash": "a151ceb1711aad52"
+    },
+    "ChatCommands_SleepAnnounceMode_Off": {
+      "et": "Väljas",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca7981b46ecf2c17"
+    },
+    "ChatCommands_UnbanAll_Done": {
+      "et": "Kõigi mängijate keelud eemaldati",
+      "source": "claude-opus-5-5",
+      "en_hash": "c73cfb0111fdf6f7"
+    },
+    "ChatCommands_UnbanAll_Help": {
+      "et": "{0}: eemaldab kõigi mängijate keelud selles talus.",
+      "source": "owner-feedback",
+      "en_hash": "aa6cc4296309d36d"
+    },
+    "ChatCommands_Unban_Done": {
+      "et": "{0}: keeld eemaldatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d192e2544d2713f3"
+    },
+    "ChatCommands_Unban_Help": {
+      "et": "{0} [farmer name/user id]: eemaldab mängija keelu selles talus.",
+      "source": "owner-feedback",
+      "en_hash": "924b011acfc1309d"
+    },
+    "ChatCommands_Unban_NoPlayersBanned": {
+      "et": "Keelatud mängijaid pole",
+      "source": "claude-opus-5-5",
+      "en_hash": "39ffe57948712c55"
+    },
+    "ChatCommands_Unban_PlayerList": {
+      "et": "Keelatud mängijad:",
+      "source": "claude-opus-5-5",
+      "en_hash": "69f4ec13e7b0a715"
+    },
+    "ChatCommands_Unban_PlayerNotFound": {
+      "et": "Sellise nime või ID-ga keelatud mängijat ei leitud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5007d4c9fbf1ad2f"
+    },
+    "ChatCommands_UnlinkPlayer_Help": {
+      "et": "{0} [farmer name/user id]: luba igaühel ühendumisel see tegelane endale võtta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc7b9f79f87f3d96"
+    },
+    "Chat_AcceptedSpecialOrder": {
+      "et": "{0} võttis vastu eritellimuse \"{1}\"!",
+      "source": "owner-feedback",
+      "en_hash": "f842b7e24e85ac01"
+    },
+    "Chat_Achievement": {
+      "et": "{0} teenis saavutuse \"{1}\".",
+      "source": "owner-feedback",
+      "en_hash": "a51e333b68c47b84"
+    },
+    "Chat_Baby": {
+      "et": "{0} ja {1} said perre beebi! See on {2}. Nad panid {3} nimeks {4}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ea8f37eefe60ab6"
+    },
+    "Chat_BackpackDeluxe": {
+      "et": "{0} ostis luksusseljakoti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d6142cd085549e6"
+    },
+    "Chat_BackpackLarge": {
+      "et": "{0} ostis suure seljakoti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f113250b012a7bd"
+    },
+    "Chat_BreakUp": {
+      "et": "{0} ja {1} läksid lahku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9fd6a29e856e494d"
+    },
+    "Chat_BuildingBuild": {
+      "et": "{0} tellis ehituse: {1} {2}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "53f10237d9713754"
+    },
+    "Chat_BuildingMagicBuild": {
+      "et": "{0} kutsus esile: {1} {2}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb59621cc86f1f49"
+    },
+    "Chat_Bundle": {
+      "et": "Pakk valmis!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c13041716b81090f"
+    },
+    "Chat_BundleDonate": {
+      "et": "{0} annetas pakki eseme \"{1}\".",
+      "source": "owner-feedback",
+      "en_hash": "2b410f0519a76959"
+    },
+    "Chat_CalicoStatue_Activated": {
+      "et": "Kirjukuju: {0}",
+      "source": "owner-feedback",
+      "en_hash": "cacf04545b6407f5"
+    },
+    "Chat_CaughtLegendaryFish": {
+      "et": "{0} püüdis legendaarse kala: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "47a66cf9af03d3b5"
+    },
+    "Chat_Caught_Snooping": {
+      "et": "{0} jäi võõraste asjade nuhkimisega vahele! Omanik: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba967f24fe903d52"
+    },
+    "Chat_CommunityUpgrade": {
+      "et": "{0} tellis kogukonnale uuenduse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8980c3940707f57"
+    },
+    "Chat_CompletedSpecialOrder": {
+      "et": "Eritellimus \"{0}\" on täidetud!",
+      "source": "owner-feedback",
+      "en_hash": "f1bc47a4ede63633"
+    },
+    "Chat_DartsWin": {
+      "et": "{0} võitis noolemängu {1} viskega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f97c2a7ae011c780"
+    },
+    "Chat_DartsWinPerfect": {
+      "et": "{0} võitis noolemängu täiusliku mänguga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "235af22ac945cee6"
+    },
+    "Chat_Dating": {
+      "et": "{0} ja {1} käivad nüüd koos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f06b92f133227c9"
+    },
+    "Chat_DisablingServer": {
+      "et": "Sa ei võõrusta enam mitmikmängu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34a906bc6f956bd1"
+    },
+    "Chat_Divorce": {
+      "et": "{0} esitas lahutusavalduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "76fe58dcc3b17c9a"
+    },
+    "Chat_DivorceCancel": {
+      "et": "{0} tühistas lahutuse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0d359ab4efcf6a9"
+    },
+    "Chat_Earned1m": {
+      "et": "Talu \"{0}\" on teeninud 1 000 000g.",
+      "source": "owner-feedback",
+      "en_hash": "168ef7308ff88831"
+    },
+    "Chat_Earned10m": {
+      "et": "Talu \"{0}\" on teeninud 10 000 000g.",
+      "source": "owner-feedback",
+      "en_hash": "4a7373b1518f557b"
+    },
+    "Chat_Earned15k": {
+      "et": "Talu \"{0}\" on teeninud 15 000g.",
+      "source": "owner-feedback",
+      "en_hash": "ee8ad0c1438c9ad3"
+    },
+    "Chat_Earned50k": {
+      "et": "Talu \"{0}\" on teeninud 50 000g.",
+      "source": "owner-feedback",
+      "en_hash": "0594ecb041332774"
+    },
+    "Chat_Earned100m": {
+      "et": "Talu \"{0}\" on teeninud 100 000 000g.",
+      "source": "owner-feedback",
+      "en_hash": "08eb7e893d0aa02d"
+    },
+    "Chat_Earned250k": {
+      "et": "Talu \"{0}\" on teeninud 250 000g.",
+      "source": "owner-feedback",
+      "en_hash": "be4fc7f32b7f4da1"
+    },
+    "Chat_Engaged": {
+      "et": "{0} ja {1} kihlusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "094f376ef56a2686"
+    },
+    "Chat_ErrorMessageFormat": {
+      "et": "Viga: {0}",
+      "source": "claude-fix",
+      "en_hash": "15e478d6abfcb879"
+    },
+    "Chat_Eternal1": {
+      "et": "Tunned seda oma südames: kusagil, kuidagi… vanaisa särab uhkusest.",
+      "source": "real-spelling-punct",
+      "en_hash": "26d78e00c21bb499"
+    },
+    "Chat_Eternal2": {
+      "et": "Talu \"{0}\" pärand on igavene.",
+      "source": "owner-feedback",
+      "en_hash": "e1fed2667ac6927c"
+    },
+    "Chat_Eternal3": {
+      "et": "Kaugelt kostis kõminat…",
+      "source": "real-spelling-punct",
+      "en_hash": "0dae85ea8fe7b6f6"
+    },
+    "Chat_EvilShrine": {
+      "et": "{0} külastas kurja pühamut…",
+      "source": "real-spelling-punct",
+      "en_hash": "41c0ed979b019d0a"
+    },
+    "Chat_FieldOfficeCompleteSet": {
+      "et": "{0} sai saare välibüroos ühe kollektsiooni valmis!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ec3ef467b4b814f"
+    },
+    "Chat_FieldOfficeDonation": {
+      "et": "{0} annetas saare välibüroole: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfcf58ca7735ec70"
+    },
+    "Chat_FinishedSurvey": {
+      "et": "{0} tegi saare elustikust täpse ülevaate.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b609df01ed24d7a"
+    },
+    "Chat_GalaxySword": {
+      "et": "{0} leidis Galaktika mõõga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a71ed63200842e6"
+    },
+    "Chat_Gifted1k": {
+      "et": "{0} on kinkinud kokku üle 1000g.",
+      "source": "owner-feedback",
+      "en_hash": "60f817eea975c50e"
+    },
+    "Chat_Gifted1mil": {
+      "et": "{0} on kinkinud kokku üle 1 000 000g. See on väga helde!",
+      "source": "owner-feedback",
+      "en_hash": "4c1689a8424a33b1"
+    },
+    "Chat_Gifted10k": {
+      "et": "{0} on kinkinud kokku üle 10 000g.",
+      "source": "owner-feedback",
+      "en_hash": "aee7d43d5adff505"
+    },
+    "Chat_Gifted100k": {
+      "et": "{0} on kinkinud kokku üle 100 000g. Pole paha!",
+      "source": "owner-feedback",
+      "en_hash": "9fe85bf2824d625f"
+    },
+    "Chat_GoneToBed0": {
+      "et": "{0} läks magama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b07ff32bd6390ee6"
+    },
+    "Chat_GoneToBed1": {
+      "et": "{0} pugis teki alla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a996899c62f12c2"
+    },
+    "Chat_GoneToBed2": {
+      "et": "{0} läheb põhku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a78830f31108fafc"
+    },
+    "Chat_GoneToBedEarly0": {
+      "et": "{0} lõpetab täna varakult.",
+      "source": "claude-opus-5-5",
+      "en_hash": "39022fcd9e1172e0"
+    },
+    "Chat_GoneToBedEarly1": {
+      "et": "{0} läheb täna vara magama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f8c4f957d80515f"
+    },
+    "Chat_GoneToBedEarly2": {
+      "et": "{0} läheb täna varakult puhkama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "88a92f35ef904bb5"
+    },
+    "Chat_GoneToBedLate0": {
+      "et": "{0} jõudis voodisse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "504ec700dc684425"
+    },
+    "Chat_GoneToBedLate1": {
+      "et": "{0} jõudis voodisse, elus ja terve!",
+      "source": "claude-opus-5-5",
+      "en_hash": "25da9fa22307a652"
+    },
+    "Chat_GoneToBedLate2": {
+      "et": "Pühh! {0} jõudis voodisse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4809cbeb8210b5d2"
+    },
+    "Chat_GuessRacer_1": {
+      "et": "{0} arvab, et sõidu võidab {1}...",
+      "source": "claude-opus-5-5",
+      "en_hash": "e8748026554c64db"
+    },
+    "Chat_GuessRacer_2": {
+      "et": "{0} usub, et {1} jõuab esimesena finišisse!",
+      "source": "owner-feedback",
+      "en_hash": "16174b066ea9c36c"
+    },
+    "Chat_GuessRacer_3": {
+      "et": "{0} loodab, et esikoha saab {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2564f8c3f59604a"
+    },
+    "Chat_GuessRacer_4": {
+      "et": "{0} hoiab pöialt: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e01723928bdc17c5"
+    },
+    "Chat_GuessRacer_5": {
+      "et": "{0} kuulub tiimi {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e0dba68f21f289f"
+    },
+    "Chat_GuessRacer_6": {
+      "et": "{0} arvab, et {1} on kindel võitja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4b78ffba0a0229e"
+    },
+    "Chat_GuessRacer_7": {
+      "et": "{0} ergutab: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "56ff9e5a8e21f284"
+    },
+    "Chat_GuessRacer_8": {
+      "et": "{0} paneb kõik mängu: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "75e63e73a41029b6"
+    },
+    "Chat_GuessRacer_9": {
+      "et": "{0} teeb suure panuse: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cfc36937bc4cd36"
+    },
+    "Chat_GuessRacer_10": {
+      "et": "{0} on kindel, et {1} võidab!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e8af68157df8f11"
+    },
+    "Chat_HardModeMinesActivated": {
+      "et": "{0} eemaldas kaevandustest iidse maagilise kaitsepitseri. Täna öösel tõusevad sügavusest võimsad koletised…",
+      "source": "real-spelling-punct",
+      "en_hash": "2d6cfc6878c1d99e"
+    },
+    "Chat_HardModeMinesDeactivated": {
+      "et": "{0} taastas kaevandustes iidse maagilise kaitsepitseri. Homme on kaevandused jälle tavapärased…",
+      "source": "real-spelling-punct",
+      "en_hash": "801436863c183e18"
+    },
+    "Chat_HardModeSkullCaveActivated": {
+      "et": "{0} eemaldas Koljukoopast iidse maagilise kaitsepitseri. Täna öösel tõusevad sügavusest võimsad koletised…",
+      "source": "owner-feedback",
+      "en_hash": "60a81ed34bd51ec8"
+    },
+    "Chat_HardModeSkullCaveDeactivated": {
+      "et": "{0} taastas Koljukoopas iidse maagilise kaitsepitseri. Homme on seal jälle kõik tavapärane…",
+      "source": "owner-feedback",
+      "en_hash": "40ae34322e5b2369"
+    },
+    "Chat_HorseNamed": {
+      "et": "{0} pani hobusele nimeks {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10a6acaa5ee35f41"
+    },
+    "Chat_HouseUpgrade": {
+      "et": "{0} tellis ehitustööd: {1} kodu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3658b44caf79da25"
+    },
+    "Chat_InfinityWeapon": {
+      "et": "{0} sepistas relva: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ac7bded97d80765"
+    },
+    "Chat_IridiumToolUpgrade": {
+      "et": "{0} sai: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "006c9fd115fc56ab"
+    },
+    "Chat_Jackpot": {
+      "et": "{0} võitis mängus Calico Spin ülima jackpoti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e546af629e0d97a"
+    },
+    "Chat_JunimoKart": {
+      "et": "{0} läbis mängu Junimo Kart.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7658f7cd52a836c8"
+    },
+    "Chat_JunimoKartHighScore": {
+      "et": "{0} sai mängus Junimo Kart uue parima tulemuse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a7107e9ad6d86ad"
+    },
+    "Chat_LinusTrashCan": {
+      "et": "Linus oli vaimustuses!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1f1bdc351bbdb56"
+    },
+    "Chat_LobbyCreateFail": {
+      "et": "Uue mänguseansi loomine ebaõnnestus…",
+      "source": "real-spelling-punct",
+      "en_hash": "c3d5b1d800af8e3d"
+    },
+    "Chat_LobbyJoined": {
+      "et": "Ühendatud mänguseansiga. {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cb6f1c38eaddd40"
+    },
+    "Chat_LobbyJoined_InviteCode": {
+      "et": "(Kutsekood: {0})",
+      "source": "claude-opus-5-5",
+      "en_hash": "8826e0af28812ad4"
+    },
+    "Chat_LobbyLost": {
+      "et": "Ühendus mänguseansiga katkes. {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cf2945f3e740be4"
+    },
+    "Chat_LobbyLost_ConnectionLost": {
+      "et": "(Ühendus fuajeeserveriga katkes)",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3940ece03681147"
+    },
+    "Chat_LobbyLost_LobbyClosed": {
+      "et": "(Seanss lõppes)",
+      "source": "claude-opus-5-5",
+      "en_hash": "9334fea2ef5ccf92"
+    },
+    "Chat_LobbyLost_UserLeft": {
+      "et": "(Kasutaja lahkus seansist)",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f8c736ca9df6d2b"
+    },
+    "Chat_LobbyRecreated": {
+      "et": "Loodi uus mänguseanss. {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdc87ba8097b1992"
+    },
+    "Chat_LostBook": {
+      "et": "{0} leidis kadunud raamatu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfeb14e00e3fe651"
+    },
+    "Chat_LuauSoup": {
+      "et": "{0} pani ühissuppi: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4057da9140d39af6"
+    },
+    "Chat_Lupini": {
+      "et": "{0} ostis Lupini originaalmaali.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f1ffd165542eaa4"
+    },
+    "Chat_Makeover": {
+      "et": "{0} sai maagilise välimuse uuenduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6926d6499747eb3"
+    },
+    "Chat_Makeover_Pet": {
+      "et": "{0} ja {1} said maagilise välimuse uuenduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1e16d67d086f38d"
+    },
+    "Chat_MergeWallets": {
+      "et": "{0} tegi ettepaneku kõigi raha kokku panna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "646e6dc4e1fc3e9a"
+    },
+    "Chat_MergeWalletsCancel": {
+      "et": "{0} tühistas kõigi raha kokkupanemise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "85e2edb74e80566f"
+    },
+    "Chat_MergedWallets": {
+      "et": "{0} pani kõigi raha kokku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad1eb0d5436570c2"
+    },
+    "Chat_MonsterSlayer0": {
+      "et": "{0} alistas just koletise {1} ja täitis ühe koletiste hävitamise eesmärgi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b950bc400cdb589"
+    },
+    "Chat_MonsterSlayer1": {
+      "et": "{0} alistas just koletise {1} ja Marlon on väga rahul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8764db89a78dfb89"
+    },
+    "Chat_MonsterSlayer2": {
+      "et": "{0} hoidis oru turvalisena, alistades koletise {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "12d6429da5c0cd0b"
+    },
+    "Chat_MonsterSlayer3": {
+      "et": "{0} vähendas kohalike koletiste arvukust ({1}) ja kõik tunnevad end veidi turvalisemalt!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b874abdc17b31f0"
+    },
+    "Chat_MonstersActivated": {
+      "et": "{0} eemaldas talu iidse maagilise kaitsepitseri. Ettevaatust!",
+      "source": "owner-feedback",
+      "en_hash": "9ef94706339307cf"
+    },
+    "Chat_MonstersDeActivated": {
+      "et": "{0} taastas talu iidse maagilise kaitsepitseri.",
+      "source": "owner-feedback",
+      "en_hash": "f9669f7a56a13fae"
+    },
+    "Chat_MovieEnd": {
+      "et": "Filmi \"{0}\" seanss on lõppenud.",
+      "source": "owner-feedback",
+      "en_hash": "44e764018420af80"
+    },
+    "Chat_MovieInviteAccept": {
+      "et": "{0} kutsus kinno: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8af99079aab65c5b"
+    },
+    "Chat_MovieInviteReject": {
+      "et": "{1} ütles ära, kui {0} teda kinno kutsus…",
+      "source": "real-spelling-punct",
+      "en_hash": "d862e0758daca338"
+    },
+    "Chat_MovieStart": {
+      "et": "Filmi \"{0}\" järgmine seanss algab kohe!",
+      "source": "owner-feedback",
+      "en_hash": "9e378631b35c6607"
+    },
+    "Chat_Museum40": {
+      "et": "Talu \"{0}\" on annetanud muuseumile 40 eset.",
+      "source": "owner-feedback",
+      "en_hash": "8398355f278b55f1"
+    },
+    "Chat_MuseumComplete": {
+      "et": "Talu \"{0}\" on muuseumi kollektsiooni täis saanud.",
+      "source": "owner-feedback",
+      "en_hash": "693de83dccc841f7"
+    },
+    "Chat_PassedOut0": {
+      "et": "{0} minestas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c32f6e63f143da7"
+    },
+    "Chat_PassedOut1": {
+      "et": "{0} ei jõudnud voodisse…",
+      "source": "real-spelling-punct",
+      "en_hash": "ad2a148f6901d381"
+    },
+    "Chat_PassedOut2": {
+      "et": "{0} oli liiga kaua väljas…",
+      "source": "real-spelling-punct",
+      "en_hash": "d9754aee3223f205"
+    },
+    "Chat_PassedOut_Hospital": {
+      "et": "{0} veedab öö haiglas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca7cab709ac7e01b"
+    },
+    "Chat_PassedOut_Saloon": {
+      "et": "{0} jäi kõrtsis magama.",
+      "source": "owner-feedback",
+      "en_hash": "e5d63f44475ad7dd"
+    },
+    "Chat_PassedOut_Sewer": {
+      "et": "{0} tukkus kanalisatsioonis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "038d769932713cf2"
+    },
+    "Chat_PassedOut_Tent": {
+      "et": "{0} jäi Linuse telgis magama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7029999ee961f94d"
+    },
+    "Chat_PassedOut_VolcanoDungeon": {
+      "et": "{0} magab täna öösel vulkaanis…",
+      "source": "real-spelling-punct",
+      "en_hash": "5b7b3cac356d910b"
+    },
+    "Chat_Paused": {
+      "et": "Võõrustaja peatas mängu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3179f59e24a76073"
+    },
+    "Chat_PlayerDeath": {
+      "et": "{0} kaotas teadvuse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e923fd77fa76fbc7"
+    },
+    "Chat_PlayerJoined": {
+      "et": "{0} liitus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e8541ec08bc3e452"
+    },
+    "Chat_PlayerJoinedNewName": {
+      "et": "Nimetu talunik",
+      "source": "claude-opus-5-5",
+      "en_hash": "40bca915321e45ca"
+    },
+    "Chat_PlayerLeft": {
+      "et": "{0} lahkus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "795a884fe26edd15"
+    },
+    "Chat_PrairieKing": {
+      "et": "{0} läbis mängu \"Preeria kuninga teekond\".",
+      "source": "import-todo",
+      "en_hash": "034e79c07af24123"
+    },
+    "Chat_PrivateMessageFormat": {
+      "et": "{0} (privaatne): {1}",
+      "source": "claude-fix",
+      "en_hash": "b784f2ff8b277c22"
+    },
+    "Chat_RaceSabotage_1": {
+      "et": "Räägitakse, et järgmine sõit on kokku lepitud…",
+      "source": "real-spelling-punct",
+      "en_hash": "1899b2cfb232ea1e"
+    },
+    "Chat_RaceSabotage_2": {
+      "et": "Sandy oaasi taga kostis hullumeelset naeru…",
+      "source": "owner-feedback",
+      "en_hash": "e0a768cd90e42667"
+    },
+    "Chat_RaceSabotage_3": {
+      "et": "Kõik on ette ära otsustatud…",
+      "source": "real-spelling-punct",
+      "en_hash": "e5a5e28c21bea59f"
+    },
+    "Chat_RaceSabotage_4": {
+      "et": "Võidusõidurada paistab veidi libe…",
+      "source": "real-spelling-punct",
+      "en_hash": "bd6c55e3c433f49a"
+    },
+    "Chat_RaceSabotage_5": {
+      "et": "Pisikesed võidusõitjad paistavad järgmise sõidu pärast närvis olevat…",
+      "source": "real-spelling-punct",
+      "en_hash": "447c419eb73df6c2"
+    },
+    "Chat_RaceStarting": {
+      "et": "Järgmine sõit algab varsti…",
+      "source": "real-spelling-punct",
+      "en_hash": "742ba57a25ff5528"
+    },
+    "Chat_RaceWinners_Final": {
+      "et": "ja {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "96b1aa100aea9d73"
+    },
+    "Chat_RaceWinners_Many": {
+      "et": "{0} võitis sõidu! Palju õnne,",
+      "source": "claude-opus-5-5",
+      "en_hash": "e40681d7b0f3765e"
+    },
+    "Chat_RaceWinners_One": {
+      "et": "{0} võitis sõidu! Palju õnne, {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7486ffe7e2c127d3"
+    },
+    "Chat_RaceWinners_Two": {
+      "et": "{0} võitis sõidu! Palju õnne, {1} ja {2}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "215627b1eda8045a"
+    },
+    "Chat_RaceWinners_Zero": {
+      "et": "{0} võitis sõidu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "adda196797f4834b"
+    },
+    "Chat_RepairBoat": {
+      "et": "Willy paadi parandamise ettevalmistused on tehtud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bae5a9730a4e8a6"
+    },
+    "Chat_RepairBoatAnchor": {
+      "et": "{0} parandas Willy paadi ankru!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e8293a9ff6c87ca5"
+    },
+    "Chat_RepairBoatHull": {
+      "et": "{0} parandas Willy paadi kere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "77deccdf387ae9d7"
+    },
+    "Chat_RepairBoatMachine": {
+      "et": "{0} parandas Willy paadi juures oleva piletiautomaadi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e880a0ab0fcdeb54"
+    },
+    "Chat_Resumed": {
+      "et": "Võõrustaja jätkas mängu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df2b7e4441a31b09"
+    },
+    "Chat_SelfPlayerID": {
+      "et": "sina",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb0347a468d97e98"
+    },
+    "Chat_Sent1g": {
+      "et": "{0} saatis mängijale {1} 1g… Ära kõike korraga ära kuluta!",
+      "source": "owner-feedback",
+      "en_hash": "8b22f0fb0ca6bf5f"
+    },
+    "Chat_SentMoney": {
+      "et": "{0} saatis mängijale {1} {2}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef33c56eb70ddd55"
+    },
+    "Chat_SeparateWallets": {
+      "et": "{0} tegi ettepaneku kõigi raha laiali jagada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b50017198237167"
+    },
+    "Chat_SeparateWalletsCancel": {
+      "et": "{0} tühistas kõigi raha laiali jagamise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe7b7acb884d22ae"
+    },
+    "Chat_SeparatedWallets": {
+      "et": "{0} jagas talu raha laiali. Igaüks saab endale {1}g.",
+      "source": "owner-feedback",
+      "en_hash": "6a6191bcabe4c46f"
+    },
+    "Chat_SleepAnnounceModeSet": {
+      "et": "Magamaminekuteadete režiim: {0}.",
+      "source": "owner-feedback",
+      "en_hash": "3935879c615dbcd9"
+    },
+    "Chat_Slingshot_Hit": {
+      "et": "{0} pommitas sihtmärki {1} laskemoonaga {2}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "25b84600b446f0e6"
+    },
+    "Chat_SoloEarned1k_Female": {
+      "et": "{0} on omal käel teeninud 1000g.",
+      "source": "owner-feedback",
+      "en_hash": "dba142da2655f0b8"
+    },
+    "Chat_SoloEarned1k_Male": {
+      "et": "{0} on omal käel teeninud 1000g.",
+      "source": "owner-feedback",
+      "en_hash": "d6d23fa4ec6cf8cd"
+    },
+    "Chat_SoloEarned1mil_Female": {
+      "et": "{0} on omal käel teeninud 1 000 000g.",
+      "source": "owner-feedback",
+      "en_hash": "2deebb9ad79f82b8"
+    },
+    "Chat_SoloEarned1mil_Male": {
+      "et": "{0} on omal käel teeninud 1 000 000g.",
+      "source": "owner-feedback",
+      "en_hash": "2ddc9a69a8e8c41f"
+    },
+    "Chat_SoloEarned10k_Female": {
+      "et": "{0} on omal käel teeninud 10 000g.",
+      "source": "owner-feedback",
+      "en_hash": "57eec5cff1b108c0"
+    },
+    "Chat_SoloEarned10k_Male": {
+      "et": "{0} on omal käel teeninud 10 000g.",
+      "source": "owner-feedback",
+      "en_hash": "93b557419e2d6336"
+    },
+    "Chat_SoloEarned100k_Female": {
+      "et": "{0} on omal käel teeninud 100 000g.",
+      "source": "owner-feedback",
+      "en_hash": "c0e473ae6fa9a7a1"
+    },
+    "Chat_SoloEarned100k_Male": {
+      "et": "{0} on omal käel teeninud 100 000g.",
+      "source": "owner-feedback",
+      "en_hash": "631b507a2e36e984"
+    },
+    "Chat_Stardrop": {
+      "et": "{0} leidis tähepiisa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4bfe7f40a33cb60"
+    },
+    "Chat_StartingServer": {
+      "et": "Võõrustad nüüd mitmikmängu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "278bba5d9fbfbf76"
+    },
+    "Chat_StockList": {
+      "et": "Pierre müüb nüüd kõigi aastaaegade seemneid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45ab4efdfa05d611"
+    },
+    "Chat_TrashCan": {
+      "et": "{1} tabas, kuidas {0} prügikastis sobras…",
+      "source": "real-spelling-punct",
+      "en_hash": "7df6263ecdb32879"
+    },
+    "Chat_UpgradePerch_Bridge": {
+      "et": "{0} palus papagoidel telgi lähedal oleva silla korda teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "be15349107d009b5"
+    },
+    "Chat_UpgradePerch_House": {
+      "et": "{0} palus papagoidel saare talumaja taastada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "72005fd0f1f8aa70"
+    },
+    "Chat_UpgradePerch_House_Mailbox": {
+      "et": "{0} palus papagoidel hakata saarele posti tooma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f92fe46634471577"
+    },
+    "Chat_UpgradePerch_Hut": {
+      "et": "{0} söötis papagoile kreeka pähkli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5db5cd36694eb35"
+    },
+    "Chat_UpgradePerch_Obelisk": {
+      "et": "{0} palus papagoidel ehitada taluobeliski!",
+      "source": "owner-feedback",
+      "en_hash": "eed15f174a4b86db"
+    },
+    "Chat_UpgradePerch_ParrotPlatforms": {
+      "et": "{0} palus papagoidel Papagoiekspressi taas käima panna!",
+      "source": "claude-opus-5-5",
+      "en_hash": "51045a70af7a418c"
+    },
+    "Chat_UpgradePerch_Resort": {
+      "et": "{0} palus papagoidel saare kuurordi taastada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e613b05aa54a7ae"
+    },
+    "Chat_UpgradePerch_Trader": {
+      "et": "{0} palus papagoidel ehitada saarele kauplemisonni!",
+      "source": "claude-opus-5-5",
+      "en_hash": "96c80f33030957b2"
+    },
+    "Chat_UpgradePerch_Turtle": {
+      "et": "{0} palus papagoidel teha tee saare läänekülge vabaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0caca6c921542469"
+    },
+    "Chat_UpgradePerch_VolcanoBridge": {
+      "et": "{0} palus papagoidel vulkaani silla ehitada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "79c5cbdf9191d1d3"
+    },
+    "Chat_UpgradePerch_VolcanoShortcutOut": {
+      "et": "{0} palus papagoidel ehitada vulkaanist välja otsetee!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d56581a4abe33ad9"
+    },
+    "Chat_Walked1m": {
+      "et": "{0} on kõndinud 1 000 000 sammu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "14e411a2a973de44"
+    },
+    "Chat_Walked10k": {
+      "et": "{0} on kõndinud 10 000 sammu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "087ac7f4bc27a511"
+    },
+    "Chat_Walked10m": {
+      "et": "{0} on kõndinud 10 000 000 sammu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f291043156b8858a"
+    },
+    "Chat_Walked100k": {
+      "et": "{0} on kõndinud 100 000 sammu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c22a22daf1bb6ee"
+    },
+    "Chat_donation": {
+      "et": "{0} annetas muuseumile eseme \"{1}\".",
+      "source": "owner-feedback",
+      "en_hash": "23a3531f86fa81fc"
+    },
+    "ChooseOne": {
+      "et": "Vali üks:",
+      "source": "claude-opus-5-5",
+      "en_hash": "a40d41e40a8ed512"
+    },
+    "Client_RemotelyDisconnected": {
+      "et": "Server sulges ühenduse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac91f530db865637"
+    },
+    "Client_WaitForHostAvailability": {
+      "et": "Ootan, kuni võõrustaja sündmus lõpeb…",
+      "source": "real-spelling-punct",
+      "en_hash": "412eae0c6bd56b9c"
+    },
+    "Client_WaitForHostLoad": {
+      "et": "Ootan, kuni võõrustaja mängu valmis seab…",
+      "source": "real-spelling-punct",
+      "en_hash": "232641975d59048e"
+    },
+    "Clothes_Dyeable": {
+      "et": "Värvitav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "16f8e714e60ce4e4"
+    },
+    "Collections_Achievements": {
+      "et": "Saavutused",
+      "source": "claude-opus-5-5",
+      "en_hash": "74cf2bc63fe12220"
+    },
+    "Collections_Artifacts": {
+      "et": "Artefaktid",
+      "source": "claude-opus-5-5",
+      "en_hash": "314ae71b8c8dc9c9"
+    },
+    "Collections_Cooking": {
+      "et": "Toiduvalmistamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3bdb65e5d82d70d"
+    },
+    "Collections_Description_ArtifactsFound": {
+      "et": "Leitud kokku: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba3bd829e675944c"
+    },
+    "Collections_Description_BiggestCatch": {
+      "et": "Suurim saak: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "239c1295287f658d"
+    },
+    "Collections_Description_FishCaught": {
+      "et": "Püütud: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfa51a0ca6d5f777"
+    },
+    "Collections_Description_MineralsFound": {
+      "et": "Leitud: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "5abfe51b783dcf16"
+    },
+    "Collections_Description_NumberShipped": {
+      "et": "Saadetud: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcd6c5a654cb9ebe"
+    },
+    "Collections_Description_RecipesCooked": {
+      "et": "Valmistatud kordi: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0ac8d3e3a28a1d3"
+    },
+    "Collections_Fish": {
+      "et": "Kalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f3f8baad08c9ccc"
+    },
+    "Collections_Letters": {
+      "et": "Kirjad",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b438c8abb4dba92"
+    },
+    "Collections_Minerals": {
+      "et": "Mineraalid",
+      "source": "claude-opus-5-5",
+      "en_hash": "14c29f95db259c77"
+    },
+    "Collections_SecretNotes": {
+      "et": "Salajased märkmed",
+      "source": "claude-opus-5-5",
+      "en_hash": "69772ee941462de2"
+    },
+    "Collections_Shipped": {
+      "et": "Saadetud kaubad (talu ja korilus)",
+      "source": "owner-feedback",
+      "en_hash": "cfe94a0182ab970b"
+    },
+    "ControllerConnectMenu_PleaseReconnect": {
+      "et": "Mängu jätkamiseks ühenda kontroller uuesti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "095c8428332b989b"
+    },
+    "CoopMenu_Connecting": {
+      "et": "Ühendamine…",
+      "source": "real-spelling-punct",
+      "en_hash": "5f04ae9ed6a865bb"
+    },
+    "CoopMenu_ConnectingOnlineServices": {
+      "et": "Võrguteenustega ühendamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fb44531aca28e06"
+    },
+    "CoopMenu_EnterIP": {
+      "et": "Sisesta IP…",
+      "source": "real-spelling-punct",
+      "en_hash": "9e83e60081eeca48"
+    },
+    "CoopMenu_EnterInviteCode": {
+      "et": "Sisesta kutsekood…",
+      "source": "real-spelling-punct",
+      "en_hash": "85e2c36c70262499"
+    },
+    "CoopMenu_Failed": {
+      "et": "Ühendus ebaõnnestus",
+      "source": "claude-opus-5-5",
+      "en_hash": "596c52f1eb65c1c3"
+    },
+    "CoopMenu_FailedProtocolVersion": {
+      "et": "Ühendus ebaõnnestus (versioonid ei klapi)",
+      "source": "claude-opus-5-5",
+      "en_hash": "de283b8f10ccd972"
+    },
+    "CoopMenu_Host": {
+      "et": "Võõrusta",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a823118b9ba8baa"
+    },
+    "CoopMenu_HostFile": {
+      "et": "Võõrusta talu \"{1}\"",
+      "source": "owner-feedback",
+      "en_hash": "32436358db0f6bfe"
+    },
+    "CoopMenu_HostNewFarm": {
+      "et": "Võõrusta uut talu…",
+      "source": "owner-feedback",
+      "en_hash": "843f298af7a62052"
+    },
+    "CoopMenu_InternetCommunication": {
+      "et": "Võrgusuhtlus",
+      "source": "claude-opus-5-5",
+      "en_hash": "582a5b8e83775c83"
+    },
+    "CoopMenu_Join": {
+      "et": "Liitu",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd30fe681b4b2d9e"
+    },
+    "CoopMenu_JoinFriendFarm": {
+      "et": "Liitu taluga \"{0}\"",
+      "source": "owner-feedback",
+      "en_hash": "307342d675e93f63"
+    },
+    "CoopMenu_JoinLANGame": {
+      "et": "Liitu LAN-mänguga…",
+      "source": "real-spelling-punct",
+      "en_hash": "b5e8b128205dba0f"
+    },
+    "CoopMenu_LocalCommunication": {
+      "et": "Kohalik suhtlus",
+      "source": "claude-opus-5-5",
+      "en_hash": "77c9a3da852aa19d"
+    },
+    "CoopMenu_NewFarmhand": {
+      "et": "Uus talunik",
+      "source": "claude-opus-5-5",
+      "en_hash": "6106206ca3172cfe"
+    },
+    "CoopMenu_NoInvites": {
+      "et": "Kutseid pole",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f374c2b82ae5644"
+    },
+    "CoopMenu_NoSlots": {
+      "et": "Vabu majakesi pole",
+      "source": "claude-opus-5-5",
+      "en_hash": "84a367156d32ab1e"
+    },
+    "CoopMenu_Refresh": {
+      "et": "Värskenda",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e91610117029a62"
+    },
+    "CoopMenu_RevisitFriendFarm": {
+      "et": "Liitu uuesti taluga \"{0}\"",
+      "source": "owner-feedback",
+      "en_hash": "ec3a1597c8760d91"
+    },
+    "Crafting_NumberCrafted": {
+      "et": "Meisterdatud: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c2a23cf16975fa6"
+    },
+    "Darts_Bull": {
+      "et": "Keskele!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4447e1e4a40dbaa"
+    },
+    "Darts_Bullseye": {
+      "et": "Täpselt kümnesse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "77a0de32ea4b43a7"
+    },
+    "Darts_OffTheIsland": {
+      "et": "Saarest mööda…",
+      "source": "real-spelling-punct",
+      "en_hash": "6747473450cff145"
+    },
+    "Darts_PointToGo": {
+      "et": "Veel {0} punkt",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3d8830b507080ba"
+    },
+    "Darts_PointsToGo": {
+      "et": "Veel {0} punkti",
+      "source": "claude-opus-5-5",
+      "en_hash": "444c57191865bb8e"
+    },
+    "Darts_WinText": {
+      "et": "Võitsid {0} viskega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ae052c8c4248c66"
+    },
+    "Darts_WinTextPerfect": {
+      "et": "Täiuslik mäng!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0ea4667af7bae06"
+    },
+    "Default": {
+      "et": "Vaikimisi",
+      "source": "claude-opus-5-5",
+      "en_hash": "21b111cbfe6e8fca"
+    },
+    "DisplayAdjustmentButton": {
+      "et": "Kohanda ekraani suurust",
+      "source": "claude-opus-5-5",
+      "en_hash": "03d81cea98c8e7ec"
+    },
+    "DisplayAdjustmentText": {
+      "et": "Vajuta üles/alla, et sobitada pildi suurus oma ekraaniga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "87edc903438ad054"
+    },
+    "DropOutLocalMulti": {
+      "et": "Lahku mängust",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9a17d49e3007254"
+    },
+    "DyePot_CanDye": {
+      "et": "Riiete värvimiseks vajuta nuppu \"Värvi\"!",
+      "source": "owner-feedback",
+      "en_hash": "752c3de93c7882ea"
+    },
+    "DyePot_Help": {
+      "et": "Pane igasse värvipotti ühte värvi ese, et värvida seljas olevaid värvitavaid riideid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0464ac78863ceae0"
+    },
+    "DyePot_NoDyeable": {
+      "et": "Sul pole seljas ühtegi värvitavat riietuseset.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2290db64c98beb0"
+    },
+    "DyePot_WillDye": {
+      "et": "Värvitakse:",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dddfc25f8aa16ca"
+    },
+    "Emote_Angry": {
+      "et": "Vihane",
+      "source": "claude-opus-5-5",
+      "en_hash": "c553665085d3840a"
+    },
+    "Emote_Blush": {
+      "et": "Punastamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5c152f7e89062d2"
+    },
+    "Emote_Exclamation": {
+      "et": "Hüüatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "e73c3fedebc93c6e"
+    },
+    "Emote_Game": {
+      "et": "Mäng",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c412a262086b970"
+    },
+    "Emote_Happy": {
+      "et": "Rõõmus",
+      "source": "claude-opus-5-5",
+      "en_hash": "725accb5a8e46d19"
+    },
+    "Emote_Heart": {
+      "et": "Süda",
+      "source": "claude-opus-5-5",
+      "en_hash": "770af9d180375fa9"
+    },
+    "Emote_Hi": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca51ce1fb15acc6d"
+    },
+    "Emote_Jar": {
+      "et": "Purk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d4734235e43f13c"
+    },
+    "Emote_Laugh": {
+      "et": "Naer",
+      "source": "claude-opus-5-5",
+      "en_hash": "978b5b54cb15c11b"
+    },
+    "Emote_Music": {
+      "et": "Muusika",
+      "source": "claude-opus-5-5",
+      "en_hash": "6eb00b4b2614a144"
+    },
+    "Emote_No": {
+      "et": "Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ea442a134b2a184"
+    },
+    "Emote_Note": {
+      "et": "Noot",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8da2c49df39d91d"
+    },
+    "Emote_Pause": {
+      "et": "Paus",
+      "source": "claude-opus-5-5",
+      "en_hash": "858e4ba7a29fd38b"
+    },
+    "Emote_Question": {
+      "et": "Küsimus",
+      "source": "claude-opus-5-5",
+      "en_hash": "289aff12b04274cb"
+    },
+    "Emote_Sad": {
+      "et": "Kurb",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ba6f1aeede102d3"
+    },
+    "Emote_Sick": {
+      "et": "Haige",
+      "source": "claude-opus-5-5",
+      "en_hash": "40a33876f5522d84"
+    },
+    "Emote_Sleep": {
+      "et": "Uni",
+      "source": "claude-opus-5-5",
+      "en_hash": "d466bcf52eb6921b"
+    },
+    "Emote_Surprised": {
+      "et": "Üllatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b818fce8ac932f7"
+    },
+    "Emote_Taunt": {
+      "et": "Narrimine",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa1c342daeb99a7d"
+    },
+    "Emote_Uh": {
+      "et": "Ee",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ccd4bd53d4ea298"
+    },
+    "Emote_Yes": {
+      "et": "Jah",
+      "source": "claude-opus-5-5",
+      "en_hash": "85a39ab345d672ff"
+    },
+    "EndCredit_Animals": {
+      "et": "Loomad",
+      "source": "claude-opus-5-5",
+      "en_hash": "85c3f9fa6f300eea"
+    },
+    "EndCredit_Bats": {
+      "et": "Nahkhiired",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7aa07008b379970"
+    },
+    "EndCredit_Fish": {
+      "et": "Kalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f3f8baad08c9ccc"
+    },
+    "EndCredit_Monsters": {
+      "et": "Koletised",
+      "source": "claude-opus-5-5",
+      "en_hash": "31e590820f062bde"
+    },
+    "EndCredit_Neighbors": {
+      "et": "Naabrid",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecc05289ef072c24"
+    },
+    "EndCredit_ShadowPeople": {
+      "et": "Varjurahvas",
+      "source": "claude-opus-5-5",
+      "en_hash": "291513f0b39edc9d"
+    },
+    "EndCredit_Slimes": {
+      "et": "Limukad",
+      "source": "claude-opus-5-5",
+      "en_hash": "afb5807e3f728c25"
+    },
+    "ExitToDesktop": {
+      "et": "Välju töölauale",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c0f73bb250ddaf9"
+    },
+    "ExitToTitle": {
+      "et": "Välju peamenüüsse",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dec524bc9996898"
+    },
+    "FarmerFile_1": {
+      "et": "Toimik: {0}\nSamme astutud: {1}\nKingitusi tehtud: {2}\nPäevi Stardew Valleys: {3}\nMulda kõplatud: {4}\nEsemeid meisterdatud: {5}\nRoogi valmistatud: {6}\nPrügi taaskasutatud: {7}",
+      "source": "claude-opus-5-5",
+      "en_hash": "93f08e5133c9e370"
+    },
+    "FarmerFile_2": {
+      "et": "Koletisi tapetud: {0}\nKalu püütud: {1}\nÕnge visatud: {2}\nSeemneid külvatud: {3}\nKaupa saadetud: {4} ",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc30705e609aa51a"
+    },
+    "Farmhand_Locked": {
+      "et": "See tegelane kuulub teisele mängijale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6006e8e8d45d45ad"
+    },
+    "Forge_Unforge": {
+      "et": "Eemalda sepistus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d1feb4e232facbc"
+    },
+    "Forge_description1": {
+      "et": "Pane relv või tööriist vasakusse pesasse. Pane kalliskivi paremasse pesasse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04742c8fb0af44c7"
+    },
+    "Forge_description2": {
+      "et": "Võid ka kaks sõrmust kokku sepistada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "734512831cd6d1d2"
+    },
+    "Forge_enchanting": {
+      "et": "Loitsimine…",
+      "source": "owner-feedback",
+      "en_hash": "f51b7dc2a71c3619"
+    },
+    "Forge_forging": {
+      "et": "Sepistamine…",
+      "source": "real-spelling-punct",
+      "en_hash": "b3dfb2a50ab1dba5"
+    },
+    "Forge_noroom": {
+      "et": "Inventaris pole ruumi…",
+      "source": "real-spelling-punct",
+      "en_hash": "a3bf82dd7c1b95ab"
+    },
+    "Forge_notenoughshards": {
+      "et": "Tuhakilde pole piisavalt…",
+      "source": "real-spelling-punct",
+      "en_hash": "9d9020ba44908e2d"
+    },
+    "Forge_shards": {
+      "et": "Tuhakillud kuluvad sepistamisel automaatselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "81a8349aca529795"
+    },
+    "Forge_unforge_invalid": {
+      "et": "Sepistuse saab eemaldada ainult sepistatud esemetelt ja liitsõrmustelt…",
+      "source": "real-spelling-punct",
+      "en_hash": "8bd38156ecd9138c"
+    },
+    "Forge_unforge_right_slot": {
+      "et": "Sepistuse eemaldamiseks tühjenda parem pesa…",
+      "source": "real-spelling-punct",
+      "en_hash": "e7dc55f1da1bc6e7"
+    },
+    "Forge_valid": {
+      "et": "Sepistamise alustamiseks vajuta toitenuppu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8832b754242448b9"
+    },
+    "Forge_wrongorder": {
+      "et": "Vale järjekord",
+      "source": "claude-opus-5-5",
+      "en_hash": "15d75f191ad34b3f"
+    },
+    "FruitTree_PlacementWarning": {
+      "et": "Su {0} ei saa siin kasvada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb54b79837d98216"
+    },
+    "FruitTree_Warning": {
+      "et": "Su viljapuu ({0}) ei saanud eile öösel kasvada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "01b22b81e0e0c235"
+    },
+    "GameMenu_Collections": {
+      "et": "Kogud",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f9feade761d22f3"
+    },
+    "GameMenu_Crafting": {
+      "et": "Meisterdamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "000b821603b66426"
+    },
+    "GameMenu_Exit": {
+      "et": "Välju mängust",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd3943f36e0179ba"
+    },
+    "GameMenu_Inventory": {
+      "et": "Inventar",
+      "source": "claude-opus-5-5",
+      "en_hash": "758f487fe8e9fcc5"
+    },
+    "GameMenu_JunimoNote_Hover": {
+      "et": "Kogukonnakeskus",
+      "source": "claude-opus-5-5",
+      "en_hash": "39e03c8db4491efa"
+    },
+    "GameMenu_Map": {
+      "et": "Kaart",
+      "source": "claude-opus-5-5",
+      "en_hash": "be176b0015c424b7"
+    },
+    "GameMenu_MoveBuildingPermissions": {
+      "et": "Hoonete liigutamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ca1e76cdc908f5e"
+    },
+    "GameMenu_MoveBuildingPermissions_Off": {
+      "et": "Ainult võõrustaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "db09bd845aeb8a16"
+    },
+    "GameMenu_MoveBuildingPermissions_On": {
+      "et": "Kõik",
+      "source": "claude-opus-5-5",
+      "en_hash": "da2e5dc515b188dc"
+    },
+    "GameMenu_MoveBuildingPermissions_Owned": {
+      "et": "Ainult hoone omanik",
+      "source": "claude-opus-5-5",
+      "en_hash": "83c9bc924ba66bd3"
+    },
+    "GameMenu_Options": {
+      "et": "Seaded",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0db8b5e364b6989"
+    },
+    "GameMenu_ServerInvite": {
+      "et": "Kutsu sõber…",
+      "source": "real-spelling-punct",
+      "en_hash": "508c374a2364b014"
+    },
+    "GameMenu_ServerMode": {
+      "et": "Serverirežiim",
+      "source": "owner-feedback",
+      "en_hash": "cc5cc434d5c09c1a"
+    },
+    "GameMenu_ServerMode_FriendsOnly": {
+      "et": "Ainult sõbrad",
+      "source": "claude-opus-5-5",
+      "en_hash": "bff4d3f78be6ffd7"
+    },
+    "GameMenu_ServerMode_InviteOnly": {
+      "et": "Ainult kutsega",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea5b680da1950cc5"
+    },
+    "GameMenu_ServerMode_Offline": {
+      "et": "Võrguühenduseta",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1794783aab72d20"
+    },
+    "GameMenu_ServerMode_Online": {
+      "et": "Võrgus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d21bd52022ca7f7"
+    },
+    "GameMenu_Skills": {
+      "et": "Oskused",
+      "source": "claude-opus-5-5",
+      "en_hash": "66d0f523a379b2de"
+    },
+    "GameMenu_Social": {
+      "et": "Suhted",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1b7505afa5c9e2b"
+    },
+    "GeodeMenu_Description": {
+      "et": "Pane oma geoodid mu alasile ja ma löön need lahti.\n\nHind on 25g geoodi kohta.",
+      "source": "owner-feedback",
+      "en_hash": "dd7f5ef646699179"
+    },
+    "GeodeMenu_Description_NotEnoughMoney": {
+      "et": "Hind on 25g geoodi kohta…\n\nPaistab, et sul pole praegu selleks raha.",
+      "source": "owner-feedback",
+      "en_hash": "4a8623559a2264a2"
+    },
+    "GeodeMenu_InventoryFull": {
+      "et": "Sul pole inventaris piisavalt ruumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb4a6135268103b7"
+    },
+    "GiftPlayerItem_Female": {
+      "et": "Kas pakud mängijale {1} eset: {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "570f92327ac5ce19"
+    },
+    "GiftPlayerItem_Male": {
+      "et": "Kas pakud mängijale {1} eset: {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "570f92327ac5ce19"
+    },
+    "GiftPlayerItem_NoInventorySpace_Female": {
+      "et": "Mängijal {0} pole selle eseme jaoks ruumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b60537cccd744b36"
+    },
+    "GiftPlayerItem_NoInventorySpace_Male": {
+      "et": "Mängijal {0} pole selle eseme jaoks ruumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b60537cccd744b36"
+    },
+    "GivenGift_Female": {
+      "et": "{0} pakub sulle eset: {1}. Kas võtad selle vastu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c11bbc440e85f995"
+    },
+    "GivenGift_Male": {
+      "et": "{0} pakub sulle eset: {1}. Kas võtad selle vastu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a449259833448ba3"
+    },
+    "Input_EmoteButton": {
+      "et": "Emotsioonide menüü",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3d78e322570b187"
+    },
+    "Inventory_CurrentFunds": {
+      "et": "Raha praegu: {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a453e53c7943d32"
+    },
+    "Inventory_CurrentFunds_Separate": {
+      "et": "Sinu raha: {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3d68fea523aaef4"
+    },
+    "Inventory_FarmName": {
+      "et": "Talu \"{0}\"",
+      "source": "owner-feedback",
+      "en_hash": "2fc11db3c7d86654"
+    },
+    "Inventory_PortraitHover_Level": {
+      "et": "Tase {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "06ed7c0b2bb7a3af"
+    },
+    "Inventory_TotalEarnings": {
+      "et": "Teenitud kokku: {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "45d8ee4f3409f632"
+    },
+    "Inventory_TotalEarnings_Separate": {
+      "et": "Talu tulu: {0}g",
+      "source": "owner-feedback",
+      "en_hash": "5ae20bb5b61b9058"
+    },
+    "ItemGrab_FillStacks": {
+      "et": "Lisa olemasolevatesse virnadesse",
+      "source": "claude-opus-5-5",
+      "en_hash": "a826733bd69a1bc1"
+    },
+    "ItemGrab_Organize": {
+      "et": "Sorteeri",
+      "source": "claude-opus-5-5",
+      "en_hash": "29cc2fca75ebda5f"
+    },
+    "ItemHover_Buff0": {
+      "et": "{0} põllundus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b0cf46aea130cee"
+    },
+    "ItemHover_Buff1": {
+      "et": "{0} kalapüük",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea8f5dd4b0f678ac"
+    },
+    "ItemHover_Buff2": {
+      "et": "{0} kaevamine",
+      "source": "owner-feedback",
+      "en_hash": "09fb3e7e0c63e7bc"
+    },
+    "ItemHover_Buff3": {
+      "et": "{0} võitlus",
+      "source": "claude-opus-5-5",
+      "en_hash": "17bfba3502b74a2b"
+    },
+    "ItemHover_Buff4": {
+      "et": "{0} õnn",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aeca76801ac6917"
+    },
+    "ItemHover_Buff5": {
+      "et": "{0} korilus",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ee9efe5e70114e7"
+    },
+    "ItemHover_Buff6": {
+      "et": "{0} max energia",
+      "source": "claude-opus-5-5",
+      "en_hash": "109a64ea93de7669"
+    },
+    "ItemHover_Buff7": {
+      "et": "{0} max energia",
+      "source": "claude-opus-5-5",
+      "en_hash": "109a64ea93de7669"
+    },
+    "ItemHover_Buff8": {
+      "et": "{0} magnetism",
+      "source": "claude-opus-5-5",
+      "en_hash": "15ad165df2990987"
+    },
+    "ItemHover_Buff9": {
+      "et": "{0} kiirus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e6a2e4ae40dab1c"
+    },
+    "ItemHover_Buff10": {
+      "et": "{0} kaitse",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee0ec40dbf31914d"
+    },
+    "ItemHover_Buff11": {
+      "et": "{0} rünnak",
+      "source": "claude-opus-5-5",
+      "en_hash": "6beff492d802914e"
+    },
+    "ItemHover_CritChanceBonus": {
+      "et": "+{0} kriitilise tabamuse tõenäosus",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e2eddc27ab07c3e"
+    },
+    "ItemHover_CritPowerBonus": {
+      "et": "+{0} kriitilise tabamuse jõud",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9da9b5679fffb31"
+    },
+    "ItemHover_Damage": {
+      "et": "{0}-{1} kahju",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb67c071b661d727"
+    },
+    "ItemHover_DefenseBonus": {
+      "et": "+{0} kaitse",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9070a8ed5455b38"
+    },
+    "ItemHover_DiamondForge_Plural": {
+      "et": "+{0} juhuslikku sepistust",
+      "source": "claude-opus-5-5",
+      "en_hash": "48b0b4b6a3ca86b4"
+    },
+    "ItemHover_DiamondForge_Singular": {
+      "et": "+{0} juhuslik sepistus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f402bd819ade94f"
+    },
+    "ItemHover_Energy": {
+      "et": "{0} energia",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a227b2f83c39906"
+    },
+    "ItemHover_Health": {
+      "et": "{0} tervis",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1fb79fdc928e011"
+    },
+    "ItemHover_ImmunityBonus": {
+      "et": "+{0} immuunsus",
+      "source": "claude-opus-5-5",
+      "en_hash": "348d2881ee53fc43"
+    },
+    "ItemHover_Requirements": {
+      "et": "Vajab {0}\n{1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bc66fbe9ad05cf6"
+    },
+    "ItemHover_Speed": {
+      "et": "{0} kiirus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e6a2e4ae40dab1c"
+    },
+    "ItemHover_Weight": {
+      "et": "{0} kaal",
+      "source": "claude-opus-5-5",
+      "en_hash": "053ed933594f86db"
+    },
+    "ItemList_ItemsLost": {
+      "et": "Kaotatud esemed:",
+      "source": "claude-opus-5-5",
+      "en_hash": "07cbd7640063a47f"
+    },
+    "ItemList_ItemsLostValue": {
+      "et": "Koguväärtus: {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "b606f38c25af20d9"
+    },
+    "Item_CantBeUsedHere": {
+      "et": "Seda eset ei saa siin kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "866f164ce443eb07"
+    },
+    "Item_Tooltip_Forged": {
+      "et": "Sepistatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac158f51e859b3b2"
+    },
+    "Item_Tooltip_GalaxyForged": {
+      "et": "Hing",
+      "source": "claude-opus-5-5",
+      "en_hash": "70629416ece0407f"
+    },
+    "JojaCDMenu_Hover0": {
+      "et": "Parandab bussi, mis sõidab Kirjukõrbesse.",
+      "source": "owner-feedback",
+      "en_hash": "4494dd094859a71f"
+    },
+    "JojaCDMenu_Hover1": {
+      "et": "Parandab kaevanduskärude raudtee, mis ühendab bussipeatust, mägesid ja Pelikanilinna.",
+      "source": "owner-feedback",
+      "en_hash": "d99e42eee4326270"
+    },
+    "JojaCDMenu_Hover2": {
+      "et": "Parandab mägedes katkise silla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0559094897478947"
+    },
+    "JojaCDMenu_Hover3": {
+      "et": "Taastab talu vanad varemed ja teeb neist kasvuhoone.",
+      "source": "owner-feedback",
+      "en_hash": "ddc59bdcd19f7528"
+    },
+    "JojaCDMenu_Hover4": {
+      "et": "Eemaldab kaevanduse sissepääsu juurest sätendava rahnu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdcefc092527e189"
+    },
+    "JukeboxMenu_Title": {
+      "et": "Muusikaautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2ced5c6bc6abca1"
+    },
+    "JunimoNote_BundleName": {
+      "et": "{0} pakk",
+      "source": "import-todo",
+      "en_hash": "670b8550107b2321"
+    },
+    "JunimoNote_MustBeAtAJM": {
+      "et": "Tuleb hoiule anda: mahajäetud JojaMart",
+      "source": "claude-opus-5-5",
+      "en_hash": "98dc22ab1bf6badb"
+    },
+    "JunimoNote_MustBeAtCC": {
+      "et": "Tuleb hoiule anda kogukonnakeskuses",
+      "source": "claude-opus-5-5",
+      "en_hash": "02116bfd03d605e5"
+    },
+    "JunimoNote_RewardBoiler": {
+      "et": "Auhind: kaevanduskärud parandatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "b621eaf8d193236d"
+    },
+    "JunimoNote_RewardBulletin": {
+      "et": "Auhind: sõprus <",
+      "source": "claude-opus-5-5",
+      "en_hash": "baa4e2f2bcf26c99"
+    },
+    "JunimoNote_RewardCrafts": {
+      "et": "Auhind: silla parandus",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed242e5c4ac6b1db"
+    },
+    "JunimoNote_RewardFishTank": {
+      "et": "Auhind: sätendav rahn eemaldatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cb3ff784d3441f9"
+    },
+    "JunimoNote_RewardPantry": {
+      "et": "Auhind: kasvuhoone",
+      "source": "claude-opus-5-5",
+      "en_hash": "1db353d978e1b961"
+    },
+    "JunimoNote_RewardVault": {
+      "et": "Auhind: bussi parandus",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b8c899966acf6d7"
+    },
+    "Junimo_Kart_Level_0": {
+      "et": "Murenev koobas",
+      "source": "claude-opus-5-5",
+      "en_hash": "0192ce6b22c24add"
+    },
+    "Junimo_Kart_Level_1": {
+      "et": "Libedad nõlvad",
+      "source": "claude-opus-5-5",
+      "en_hash": "22232d0dcd88cfe0"
+    },
+    "Junimo_Kart_Level_2": {
+      "et": "Kalliskivimere hiiglane",
+      "source": "claude-opus-5-5",
+      "en_hash": "049b13a5dc11ad23"
+    },
+    "Junimo_Kart_Level_3": {
+      "et": "Kõhe galeon",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aa7fb0d9084c1f5"
+    },
+    "Junimo_Kart_Level_4": {
+      "et": "Tulipunased Ameerika mäed",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f3cb4e2945b58ef"
+    },
+    "Junimo_Kart_Level_5": {
+      "et": "Slompi tümps",
+      "source": "claude-opus-5-5",
+      "en_hash": "337756dbc654b1e2"
+    },
+    "Junimo_Kart_Level_6": {
+      "et": "Päikeseloojangu kiirtee",
+      "source": "claude-opus-5-5",
+      "en_hash": "06653d2a36dad301"
+    },
+    "Junimo_Kart_Level_9": {
+      "et": "Helkseente grott",
+      "source": "claude-opus-5-5",
+      "en_hash": "616fdade43dc99b9"
+    },
+    "Kitchen_InUse": {
+      "et": "Mõni köögiseade on praegu kasutusel, proovi hiljem uuesti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "424b458a9324d964"
+    },
+    "LearnedRecipe": {
+      "et": "Õppisid uue retsepti ({0}): {1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6f15b2594ba38d1"
+    },
+    "LearnedRecipe_cooking": {
+      "et": "toiduvalmistamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "82bd81ea4b030255"
+    },
+    "LearnedRecipe_crafting": {
+      "et": "meisterdamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ecf8bd1f3b8b5e9"
+    },
+    "LetterViewer_LearnedRecipe": {
+      "et": "Uus retsept ({0}):",
+      "source": "claude-opus-5-5",
+      "en_hash": "cde23c6f6943a546"
+    },
+    "LetterViewer_MoneyIncluded": {
+      "et": "$ Kaasas {0}g",
+      "source": "claude-opus-5-5",
+      "en_hash": "efea05bd4ffc395a"
+    },
+    "LevelUp_ChooseProfession": {
+      "et": "Vali elukutse:",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcd378444f7ed41a"
+    },
+    "LevelUp_ExtraInfo_Combat": {
+      "et": "+5 tervist",
+      "source": "claude-opus-5-5",
+      "en_hash": "a894902aaf6a6086"
+    },
+    "LevelUp_ExtraInfo_Farming1": {
+      "et": "+1 kastekanna käsitsemine",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc4eb261ae082d97"
+    },
+    "LevelUp_ExtraInfo_Farming2": {
+      "et": "+1 kõpla käsitsemine",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb26c843718440be"
+    },
+    "LevelUp_ExtraInfo_Fishing": {
+      "et": "+1 õngeoskus",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ba666d8e94e601a"
+    },
+    "LevelUp_ExtraInfo_Foraging1": {
+      "et": "+1 kirveoskus",
+      "source": "claude-opus-5-5",
+      "en_hash": "23b802612db47afe"
+    },
+    "LevelUp_ExtraInfo_Foraging2": {
+      "et": "Puudelt kukub vahel seemneid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "485a9f3bb96ed895"
+    },
+    "LevelUp_ExtraInfo_Foraging3": {
+      "et": "+1 metsmarjade korjamine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ed952d7594042ed"
+    },
+    "LevelUp_ExtraInfo_Luck": {
+      "et": "Õnn suurenes",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2552b22795bc823"
+    },
+    "LevelUp_ExtraInfo_Mining": {
+      "et": "+1 kirkaoskus",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6056358a16b40fb"
+    },
+    "LevelUp_NewRecipe": {
+      "et": "Uus retsept ({0}): {1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "241cc73f465d6285"
+    },
+    "LevelUp_ProfessionDescription_Acrobat": {
+      "et": "Erirünnakute ooteaeg on poole lühem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6fbccae7dae3535"
+    },
+    "LevelUp_ProfessionDescription_Agriculturist": {
+      "et": "Kõik kultuurid kasvavad 10% kiiremini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d7b40083794a162"
+    },
+    "LevelUp_ProfessionDescription_Angler": {
+      "et": "Kalad on 50% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e670081702314743"
+    },
+    "LevelUp_ProfessionDescription_Artisan": {
+      "et": "Käsitöötooted (vein, juust, õli jne) on 40% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "04b79433604da713"
+    },
+    "LevelUp_ProfessionDescription_Blacksmith": {
+      "et": "Metallikangid on 50% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dafe66bf24d50cbf"
+    },
+    "LevelUp_ProfessionDescription_Botanist": {
+      "et": "Korilusesemed on alati kõrgeima kvaliteediga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e080d51ca82acef"
+    },
+    "LevelUp_ProfessionDescription_Brute": {
+      "et": "Teed 15% rohkem kahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c165447d60cb918"
+    },
+    "LevelUp_ProfessionDescription_Coopmaster": {
+      "et": "Kanala loomad hakkavad sind kiiremini usaldama.\nHaudeaeg lüheneb poole võrra.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c28c036cfc274f2"
+    },
+    "LevelUp_ProfessionDescription_Defender": {
+      "et": "+25 tervist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbb49b4a74da0290"
+    },
+    "LevelUp_ProfessionDescription_Desperado": {
+      "et": "Kriitilised tabamused on surmavamad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1234f4e16b0275a2"
+    },
+    "LevelUp_ProfessionDescription_Excavator": {
+      "et": "Geoodide leidmise tõenäosus on kahekordne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b13796999402a538"
+    },
+    "LevelUp_ProfessionDescription_Fighter": {
+      "et": "Kõik rünnakud teevad 10% rohkem kahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e62c7aff4b139d64"
+    },
+    "LevelUp_ProfessionDescription_Fisher": {
+      "et": "Kalad on 25% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1831acc014538018"
+    },
+    "LevelUp_ProfessionDescription_Forester": {
+      "et": "Puudelt saab 25% rohkem puitu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "40808a5f9ad93cd8"
+    },
+    "LevelUp_ProfessionDescription_Gatherer": {
+      "et": "Korilusesemetest võid saada topeltsaagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bcd12daa9f0cbe8"
+    },
+    "LevelUp_ProfessionDescription_Gemologist": {
+      "et": "Kalliskivid on 30% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6eb9e45942e0cb3e"
+    },
+    "LevelUp_ProfessionDescription_Geologist": {
+      "et": "Kalliskivid võivad ilmuda paarikaupa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc56177210d4141b"
+    },
+    "LevelUp_ProfessionDescription_Lumberjack": {
+      "et": "Kõigist puudest võib saada kõvapuitu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "207e98b28624024f"
+    },
+    "LevelUp_ProfessionDescription_Luremaster": {
+      "et": "Krabimõrrad ei vaja enam sööta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "527bf92f02448db8"
+    },
+    "LevelUp_ProfessionDescription_Mariner": {
+      "et": "Krabimõrdadesse ei satu enam rämpsu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab657bc788345290"
+    },
+    "LevelUp_ProfessionDescription_Miner": {
+      "et": "+1 maak iga soone kohta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ab3b3eb99bfa01c"
+    },
+    "LevelUp_ProfessionDescription_Pirate": {
+      "et": "Aarde leidmise tõenäosus on kahekordne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "47bff98dfa14d970"
+    },
+    "LevelUp_ProfessionDescription_Prospector": {
+      "et": "Söe leidmise tõenäosus on kahekordne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a33d84ac1aa35e80"
+    },
+    "LevelUp_ProfessionDescription_Rancher": {
+      "et": "Loomasaadused on 20% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "47836b151085404d"
+    },
+    "LevelUp_ProfessionDescription_Scout": {
+      "et": "Kriitilise tabamuse tõenäosus kasvab 50%.",
+      "source": "claude-opus-5-5",
+      "en_hash": "529e523e50d33d45"
+    },
+    "LevelUp_ProfessionDescription_Shepherd": {
+      "et": "Lauda loomad hakkavad sind kiiremini usaldama.\nLambad annavad kiiremini villa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "251a9d2addbe8790"
+    },
+    "LevelUp_ProfessionDescription_Tapper": {
+      "et": "Siirupid on 25% väärtuslikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1f79b9c8731b14a"
+    },
+    "LevelUp_ProfessionDescription_Tiller": {
+      "et": "Saak on 10% väärtuslikum.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7970e90dab2d7c6f"
+    },
+    "LevelUp_ProfessionDescription_Tracker": {
+      "et": "Korilusesemete asukohad on näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb2c55747cdf287d"
+    },
+    "LevelUp_ProfessionDescription_Trapper": {
+      "et": "Krabimõrdade meisterdamiseks kulub vähem materjali.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba43f6c38250c7ba"
+    },
+    "LevelUp_ProfessionName_Acrobat": {
+      "et": "Akrobaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "246b4a77c4fc6aa2"
+    },
+    "LevelUp_ProfessionName_Agriculturist": {
+      "et": "Agronoom",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc61929e7dfc7542"
+    },
+    "LevelUp_ProfessionName_Angler": {
+      "et": "Õngitseja",
+      "source": "claude-opus-5-5",
+      "en_hash": "2740099841cb1331"
+    },
+    "LevelUp_ProfessionName_Artisan": {
+      "et": "Käsitööline",
+      "source": "claude-opus-5-5",
+      "en_hash": "91117818f38f25e7"
+    },
+    "LevelUp_ProfessionName_Blacksmith": {
+      "et": "Sepp",
+      "source": "claude-opus-5-5",
+      "en_hash": "b919e17acb83badd"
+    },
+    "LevelUp_ProfessionName_Botanist": {
+      "et": "Botaanik",
+      "source": "claude-opus-5-5",
+      "en_hash": "8919a27248eb4d85"
+    },
+    "LevelUp_ProfessionName_Brute": {
+      "et": "Jõmm",
+      "source": "claude-opus-5-5",
+      "en_hash": "60ae363002bbdc3c"
+    },
+    "LevelUp_ProfessionName_Coopmaster": {
+      "et": "Linnukasvataja",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdb3c375d3312b9c"
+    },
+    "LevelUp_ProfessionName_Defender": {
+      "et": "Kaitsja",
+      "source": "claude-opus-5-5",
+      "en_hash": "157ddc59b5e4e7ca"
+    },
+    "LevelUp_ProfessionName_Desperado": {
+      "et": "Desperaado",
+      "source": "claude-opus-5-5",
+      "en_hash": "57dec91139118eac"
+    },
+    "LevelUp_ProfessionName_Excavator": {
+      "et": "Kaevaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3f8f3079ec09c56"
+    },
+    "LevelUp_ProfessionName_Fighter": {
+      "et": "Võitleja",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe5b4864421290ea"
+    },
+    "LevelUp_ProfessionName_Fisher": {
+      "et": "Kalur",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea49f5ee27409740"
+    },
+    "LevelUp_ProfessionName_Forester": {
+      "et": "Metsnik",
+      "source": "claude-opus-5-5",
+      "en_hash": "779718b28671011c"
+    },
+    "LevelUp_ProfessionName_Gatherer": {
+      "et": "Korilane",
+      "source": "claude-opus-5-5",
+      "en_hash": "8945c2a3fca746a8"
+    },
+    "LevelUp_ProfessionName_Gemologist": {
+      "et": "Gemoloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "34c86490dac84b8c"
+    },
+    "LevelUp_ProfessionName_Geologist": {
+      "et": "Geoloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "790fa6f7905c5799"
+    },
+    "LevelUp_ProfessionName_Lumberjack": {
+      "et": "Puuraidur",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e42da6f48441ff0"
+    },
+    "LevelUp_ProfessionName_Luremaster": {
+      "et": "Söödameister",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1aed3649de8f35a"
+    },
+    "LevelUp_ProfessionName_Mariner": {
+      "et": "Meremees",
+      "source": "claude-opus-5-5",
+      "en_hash": "b399612f14f0c945"
+    },
+    "LevelUp_ProfessionName_Miner": {
+      "et": "Kaevur",
+      "source": "claude-opus-5-5",
+      "en_hash": "beb3a6e7a67717b0"
+    },
+    "LevelUp_ProfessionName_Pirate": {
+      "et": "Piraat",
+      "source": "claude-opus-5-5",
+      "en_hash": "2aecfe15c341f5d5"
+    },
+    "LevelUp_ProfessionName_Prospector": {
+      "et": "Maagiotsija",
+      "source": "claude-opus-5-5",
+      "en_hash": "1fe98f0f49381655"
+    },
+    "LevelUp_ProfessionName_Rancher": {
+      "et": "Karjakasvataja",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f6b66ef40ae3379"
+    },
+    "LevelUp_ProfessionName_Scout": {
+      "et": "Luuraja",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a1db462be753774"
+    },
+    "LevelUp_ProfessionName_Shepherd": {
+      "et": "Karjane",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe806cf166eb6ab1"
+    },
+    "LevelUp_ProfessionName_Tapper": {
+      "et": "Mahlakraan",
+      "source": "grok-review-auto",
+      "en_hash": "926511578f164b06"
+    },
+    "LevelUp_ProfessionName_Tiller": {
+      "et": "Põllumees",
+      "source": "claude-opus-5-5",
+      "en_hash": "590c0d5287e6e2eb"
+    },
+    "LevelUp_ProfessionName_Tracker": {
+      "et": "Jälgija",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d87e1c4de97aaa0"
+    },
+    "LevelUp_ProfessionName_Trapper": {
+      "et": "Püünisepanija",
+      "source": "claude-opus-5-5",
+      "en_hash": "85145bde4dda7165"
+    },
+    "LevelUp_Title": {
+      "et": "Tase {0}: {1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "173960f2a0dd99eb"
+    },
+    "LoadGameMenu_Deleting": {
+      "et": "Kustutamine…",
+      "source": "real-spelling-punct",
+      "en_hash": "685ecb984ac29ce8"
+    },
+    "LoadGameMenu_LookingForSavedGames": {
+      "et": "Salvestatud mängude otsimine…",
+      "source": "real-spelling-punct",
+      "en_hash": "2edf2d7ac189ce6a"
+    },
+    "LocalJoinPrompt": {
+      "et": "Mänguga liitumiseks vajuta *.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de53daa8a36f4308"
+    },
+    "MiniFridge_NoKitchen": {
+      "et": "Minikülmiku saab paigutada ainult köögiga majja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0bd18446ac1651c5"
+    },
+    "Mini_JukeBox_NotFarmPlay": {
+      "et": "Mini-muusikaautomaat mängib ainult sinu talus!",
+      "source": "owner-feedback",
+      "en_hash": "5a1aefa15638ad01"
+    },
+    "Mini_JukeBox_Off": {
+      "et": "Väljas",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca7981b46ecf2c17"
+    },
+    "Mini_JukeBox_OutdoorRainy": {
+      "et": "Mini-muusikaautomaat ei saa vihma käes mängida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2eb1421a7ba86f3"
+    },
+    "MovieStartRequest": {
+      "et": "Film hakkab kohe algama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "48a128b49b7e0824"
+    },
+    "NPC_Busy": {
+      "et": "{0} on praegu hõivatud…",
+      "source": "real-spelling-punct",
+      "en_hash": "014123c673008f69"
+    },
+    "NameChange_EasterEgg1": {
+      "et": "ConcernedApe: Mis nimi see selline on? Siin on midagi kala…",
+      "source": "real-spelling-punct",
+      "en_hash": "bdc0be819dc1a767"
+    },
+    "NameChange_EasterEgg2": {
+      "et": "Härra Qi: Kerge {0}, mis? Olen pettunud, noor. Arvasin, et tahad selle mängu ausalt läbi teha?",
+      "source": "owner-feedback",
+      "en_hash": "b1ac1ad1ead135b0"
+    },
+    "NameChange_EasterEgg3": {
+      "et": "*Vanaisa raputab pead… 'Ehitasin selle talu vanaviisi, mitte lõputu varuga: {0}...'",
+      "source": "owner-feedback",
+      "en_hash": "33c64a737f45197e"
+    },
+    "NameChange_EasterEgg4": {
+      "et": "ConcernedApe on pahane, et sa petad…",
+      "source": "real-spelling-punct",
+      "en_hash": "26fec18c7984a78f"
+    },
+    "NameChange_EasterEgg5": {
+      "et": "ConcernedApe: Tegelikult ma pole pahane… lõbutse.",
+      "source": "real-spelling-punct",
+      "en_hash": "fffaaf8560f3cd7a"
+    },
+    "NameChange_EasterEgg6": {
+      "et": "Kõik autod! Kõik autod! Meil on vabaduses varas: {0} {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a0d7fcc64cb3a8b"
+    },
+    "NextPage": {
+      "et": "Järgmine lehekülg",
+      "source": "claude-opus-5-5",
+      "en_hash": "c08ac736a5e29c29"
+    },
+    "NotEnoughMoney1": {
+      "et": "Sul pole piisavalt raha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed134892f9bf843b"
+    },
+    "NotEnoughMoney2": {
+      "et": "Raha ei jätku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19f27030a2e112b0"
+    },
+    "NotEnoughMoney3": {
+      "et": "Sul pole piisavalt raha…",
+      "source": "real-spelling-punct",
+      "en_hash": "676e7ac3423eeab3"
+    },
+    "OptionsPage_FarmhandCreation": {
+      "et": "Luba uute tegelaste loomine",
+      "source": "claude-opus-5-5",
+      "en_hash": "aeace34b4aa34e1e"
+    },
+    "OptionsPage_IPConnections": {
+      "et": "Luba IP-ühendused",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7598a8c3aed5f68"
+    },
+    "OptionsPage_MultiplayerSection": {
+      "et": "Mitmikmäng",
+      "source": "claude-opus-5-5",
+      "en_hash": "563370a7b0ef8fea"
+    },
+    "OptionsPage_OpenFolder": {
+      "et": "Ava sihtkaust",
+      "source": "claude-opus-5-5",
+      "en_hash": "43df1a85f7a02162"
+    },
+    "OptionsPage_ScreenshotHeader": {
+      "et": "Kuvatõmmis:",
+      "source": "claude-opus-5-5",
+      "en_hash": "fca7dc5207e518bb"
+    },
+    "OptionsPage_ShowInviteCode": {
+      "et": "Näita kutsekoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0d638f8a9fccb15"
+    },
+    "OptionsPage_ShowReadyStatus": {
+      "et": "Näita mängijate valmisolekut",
+      "source": "owner-feedback",
+      "en_hash": "a0605b5165d6c430"
+    },
+    "Options_GamepadMode": {
+      "et": "Mängupuldirežiim",
+      "source": "owner-feedback",
+      "en_hash": "40e41a404c1f67ff"
+    },
+    "Options_GamepadMode_Auto": {
+      "et": "Automaatne tuvastus",
+      "source": "claude-opus-5-5",
+      "en_hash": "89ebfb7a88ca8e6c"
+    },
+    "Options_GamepadMode_ForceOff": {
+      "et": "Alati väljas",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb877c3db9f8b332"
+    },
+    "Options_GamepadMode_ForceOn": {
+      "et": "Alati sees",
+      "source": "claude-opus-5-5",
+      "en_hash": "a54982c4cd4b8f1f"
+    },
+    "Options_GamepadStyleMenus": {
+      "et": "Kasuta mängupuldi stiilis menüüsid",
+      "source": "claude-opus-5-5",
+      "en_hash": "2db0e604ffad71aa"
+    },
+    "Options_ShowAdvancedCraftingInformation": {
+      "et": "Näita meisterdamise lisateavet",
+      "source": "claude-opus-5-5",
+      "en_hash": "312a874ded8abe0d"
+    },
+    "Options_SlingshotMode": {
+      "et": "Kada laskmisrežiim",
+      "source": "owner-feedback",
+      "en_hash": "e944c01e8e0596e0"
+    },
+    "Options_SlingshotMode_Hold": {
+      "et": "Hoia ja lase lahti",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cf5ce5e197d2ce1"
+    },
+    "Options_SlingshotMode_Pull": {
+      "et": "Tõmba vastassuunas",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb5eff9ca5b52e20"
+    },
+    "Options_StowingMode": {
+      "et": "Esemete hoiulepanek",
+      "source": "claude-opus-5-5",
+      "en_hash": "37ddbc829ca6d3d3"
+    },
+    "Options_StowingMode_GamepadOnly": {
+      "et": "Ainult mängupuldiga",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ae19085f8e48fdb"
+    },
+    "Options_StowingMode_Off": {
+      "et": "Väljas",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca7981b46ecf2c17"
+    },
+    "Options_StowingMode_On": {
+      "et": "Sees",
+      "source": "claude-opus-5-5",
+      "en_hash": "130011756125313c"
+    },
+    "PT_Cooking": {
+      "et": "Valmistatud toiduretseptid",
+      "source": "claude-opus-5-5",
+      "en_hash": "760f3fec2e9bf87a"
+    },
+    "PT_Crafting": {
+      "et": "Valmistatud meisterdamisretseptid",
+      "source": "claude-opus-5-5",
+      "en_hash": "4114655ce6eaa3d4"
+    },
+    "PT_FarmerLevel": {
+      "et": "Taluniku tase",
+      "source": "claude-opus-5-5",
+      "en_hash": "75144d44d4d65db1"
+    },
+    "PT_Fish": {
+      "et": "Püütud kalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c959ee151985980"
+    },
+    "PT_GoldClock": {
+      "et": "Kuldne kell talus",
+      "source": "owner-feedback",
+      "en_hash": "26762dc745e0ac16"
+    },
+    "PT_GoldenWalnut": {
+      "et": "Leitud kuldsed kreeka pähklid",
+      "source": "claude-opus-5-5",
+      "en_hash": "4323b0478f165fdb"
+    },
+    "PT_GreatFriends": {
+      "et": "Head sõbrad",
+      "source": "claude-opus-5-5",
+      "en_hash": "bffb6a9ebe725b95"
+    },
+    "PT_MonsterSlayer": {
+      "et": "Koletisetapja kangelane",
+      "source": "claude-opus-5-5",
+      "en_hash": "2651d4d057c3f13e"
+    },
+    "PT_Obelisks": {
+      "et": "Obeliskid talus",
+      "source": "owner-feedback",
+      "en_hash": "4d4450b679124c28"
+    },
+    "PT_Shipped": {
+      "et": "Saadetud saak ja korilusesemed",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b1a6f6fabbea0df"
+    },
+    "PT_Stardrops": {
+      "et": "Kõik tähepiisad leitud",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b26995ea9aef493"
+    },
+    "PT_Title": {
+      "et": "Täiuslikkuse jälgija",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bc2091c7d3025ac"
+    },
+    "PT_Total": {
+      "et": "Valmis kokku",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ffa3f34ffb7f422"
+    },
+    "PT_Total_ValueWithWaiver": {
+      "et": "{0}% (¾1 vabastus)",
+      "source": "claude-opus-5-5",
+      "en_hash": "54e832bdcd575256"
+    },
+    "PT_Total_ValueWithWaivers": {
+      "et": "{0}% (¾{1} vabastust)",
+      "source": "claude-opus-5-5",
+      "en_hash": "51f61d504daf5e5f"
+    },
+    "ParrotPlatform_Archaeology": {
+      "et": "Väljakaevamised",
+      "source": "claude-opus-5-5",
+      "en_hash": "5111c6ae88314490"
+    },
+    "ParrotPlatform_Docks": {
+      "et": "Dokid",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d61c77911cb5fcc"
+    },
+    "ParrotPlatform_Farm": {
+      "et": "talu",
+      "source": "owner-review",
+      "en_hash": "3457b1617fe56912"
+    },
+    "ParrotPlatform_Forest": {
+      "et": "Džungel",
+      "source": "owner-feedback",
+      "en_hash": "349b3190be299fcc"
+    },
+    "ParrotPlatform_Question": {
+      "et": "Kas sõidad Papagoiekspressiga?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf2a09678bfc1f1c"
+    },
+    "ParrotPlatform_Volcano": {
+      "et": "Vulkaan",
+      "source": "claude-opus-5-5",
+      "en_hash": "e36bc30435af8559"
+    },
+    "PendingProposal": {
+      "et": "Ootan teist mängijat…",
+      "source": "real-spelling-punct",
+      "en_hash": "73e8590e4887bf74"
+    },
+    "PendingProposal_Canceling": {
+      "et": "Palve tühistamine…",
+      "source": "real-spelling-punct",
+      "en_hash": "0cec6f2be5b27871"
+    },
+    "PlayerWeddingArranged": {
+      "et": "Pulmad toimuvad 3 päeva pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "933e1a8917997993"
+    },
+    "PondQuery_ChangeNetting": {
+      "et": "Muuda välimust",
+      "source": "claude-opus-5-5",
+      "en_hash": "bed8196282f38e2f"
+    },
+    "PondQuery_ConfirmEmpty": {
+      "et": "Kas tahad kindlasti kõik kalad eemaldada ja tiigi algsesse olekusse taastada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8810d57ab24ecc2"
+    },
+    "PondQuery_EmptyPond": {
+      "et": "Tühjenda tiik",
+      "source": "claude-opus-5-5",
+      "en_hash": "97d0f4f202dda911"
+    },
+    "PondQuery_Name": {
+      "et": "Tiik ({0})",
+      "source": "claude-opus-5-5",
+      "en_hash": "31ac38aeaa10d86e"
+    },
+    "PondQuery_Population": {
+      "et": "Asurkond: {0}/{1}",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b3962ebca3b98a4"
+    },
+    "PondQuery_StatusNoFish": {
+      "et": "See tiik on tühi…",
+      "source": "real-spelling-punct",
+      "en_hash": "9d390cb2b7f8769c"
+    },
+    "PondQuery_StatusOk0": {
+      "et": "\"Meil läheb hästi!\"",
+      "source": "owner-feedback",
+      "en_hash": "501efa1e0fc4c6c4"
+    },
+    "PondQuery_StatusOk1": {
+      "et": "\"Pole millegi üle kurta!\"",
+      "source": "owner-feedback",
+      "en_hash": "fed26ce3c2486696"
+    },
+    "PondQuery_StatusOk2": {
+      "et": "\"Kõik on korras!\"",
+      "source": "owner-feedback",
+      "en_hash": "44d1c1eb8cdc943c"
+    },
+    "PondQuery_StatusOk3": {
+      "et": "\"Meil on päris hea olla!\"",
+      "source": "owner-feedback",
+      "en_hash": "b6556bd0d9cffc81"
+    },
+    "PondQuery_StatusOk4": {
+      "et": "\"Tunneme end tervena!\"",
+      "source": "owner-feedback",
+      "en_hash": "fd0791c92730bc15"
+    },
+    "PondQuery_StatusOk5": {
+      "et": "Kalad paistavad õnnelikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5a61f8884a0bb14"
+    },
+    "PondQuery_StatusOk6": {
+      "et": "Kalad paistavad lausa õitsevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "906f7b9b47497025"
+    },
+    "PondQuery_StatusOk_Coral": {
+      "et": "{0} on heas korras.",
+      "source": "claude-opus-5-5",
+      "en_hash": "853390f587c484f1"
+    },
+    "PondQuery_StatusRequestComplete0": {
+      "et": "\"Vau, aitäh selle eest: {0}!\"",
+      "source": "owner-feedback",
+      "en_hash": "125a3c76e90ae79c"
+    },
+    "PondQuery_StatusRequestComplete1": {
+      "et": "\"Hei, vaata, see on {0}. Just seda meil vaja oligi!\"",
+      "source": "owner-feedback",
+      "en_hash": "20317a9b95d4895a"
+    },
+    "PondQuery_StatusRequestComplete2": {
+      "et": "\"Hei! See {0} paistab päris kena!\"",
+      "source": "owner-feedback",
+      "en_hash": "2d7f89cc25d4a1d0"
+    },
+    "PondQuery_StatusRequestComplete3": {
+      "et": "\"Aitäh! See {0} hoiab meid tervena.\"",
+      "source": "owner-feedback",
+      "en_hash": "6d579abe7a2512ef"
+    },
+    "PondQuery_StatusRequestComplete4": {
+      "et": "\"Ah, {0}... nüüd tunneme end tõesti nagu kodus.\"",
+      "source": "owner-feedback",
+      "en_hash": "92d0e2611dbbec7d"
+    },
+    "PondQuery_StatusRequestComplete5": {
+      "et": "\"Vaadake kõik... värske {0}!\"",
+      "source": "owner-feedback",
+      "en_hash": "ca01b8d9b8214adb"
+    },
+    "PondQuery_StatusRequestComplete6": {
+      "et": "Kalad paistavad rõõmsad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b935fe605978b91"
+    },
+    "PondQuery_StatusRequestComplete_Carnivore0": {
+      "et": "\"Paistab, et täna õhtul on menüüs {0}!\"",
+      "source": "owner-feedback",
+      "en_hash": "5b8d8d9e9b21e395"
+    },
+    "PondQuery_StatusRequestComplete_Carnivore1": {
+      "et": "\"Värske {0}! Nämma...\"",
+      "source": "owner-feedback",
+      "en_hash": "8459994bbce9ada5"
+    },
+    "PondQuery_StatusRequestComplete_Carnivore2": {
+      "et": "\"See {0} paistab maitsev. Aitäh!\"",
+      "source": "owner-feedback",
+      "en_hash": "cadb89b259b3fea6"
+    },
+    "PondQuery_StatusRequestComplete_Demanding0": {
+      "et": "\"Aitäh! Aitäh!\"",
+      "source": "owner-feedback",
+      "en_hash": "90220bfcdd80dd11"
+    },
+    "PondQuery_StatusRequestComplete_Demanding1": {
+      "et": "\"{0}! {0}! {0}! Me oleme õnnelikud!\"",
+      "source": "owner-feedback",
+      "en_hash": "83b294987a6d9602"
+    },
+    "PondQuery_StatusRequestComplete_Demanding2": {
+      "et": "Kalad ujuvad ringiratast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1702714af77b2b28"
+    },
+    "PondQuery_StatusRequestComplete_Rude0": {
+      "et": "\"Tšatša-tšaa! Asi käib.\"",
+      "source": "owner-feedback",
+      "en_hash": "c21323ea54adab0c"
+    },
+    "PondQuery_StatusRequestComplete_Rude1": {
+      "et": "\"Ah... see on õige kraam. Aitäh, noor.\"",
+      "source": "owner-feedback",
+      "en_hash": "67449a0f7b7f2dd4"
+    },
+    "PondQuery_StatusRequestComplete_Rude2": {
+      "et": "\"Aitäh, boss!\"",
+      "source": "owner-feedback",
+      "en_hash": "d427f45734775bb1"
+    },
+    "PondQuery_StatusRequestComplete_Stiff0": {
+      "et": "\"Ah... see, mida palusime: {0}.\"",
+      "source": "owner-feedback",
+      "en_hash": "80f4c4b8b486158d"
+    },
+    "PondQuery_StatusRequestComplete_Stiff1": {
+      "et": "\"See {0} rahuldab meie vajadused.\"",
+      "source": "owner-feedback",
+      "en_hash": "406b8be41dc6169f"
+    },
+    "PondQuery_StatusRequestComplete_Stiff2": {
+      "et": "Kalad paistavad olevat rahul: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5ec056b20afdb77"
+    },
+    "PondQuery_StatusRequestOneCount": {
+      "et": "1",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6b46dd0d1ae5e86"
+    },
+    "PondQuery_StatusRequestPending0": {
+      "et": "\"Tead, {0} ({1} tk) elavdaks siin olukorda!\"",
+      "source": "owner-feedback",
+      "en_hash": "0b08d3d9d3b2fa44"
+    },
+    "PondQuery_StatusRequestPending1": {
+      "et": "\"Kui see pole liiga suur palve... kas tooksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "69ac596803f88fa8"
+    },
+    "PondQuery_StatusRequestPending2": {
+      "et": "\"Meil oleks mugavam, kui siin oleks {0} ({1} tk).\"",
+      "source": "owner-feedback",
+      "en_hash": "a519542c0e2f625c"
+    },
+    "PondQuery_StatusRequestPending3": {
+      "et": "\"Palun... kas tooksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "e4e8e03b4016a998"
+    },
+    "PondQuery_StatusRequestPending4": {
+      "et": "\"Meil läheb kenasti, aga oleksime õnnelikumad, kui saaksime: {0} ({1} tk)...\"",
+      "source": "owner-feedback",
+      "en_hash": "080b7d770c998bbb"
+    },
+    "PondQuery_StatusRequestPending5": {
+      "et": "\"Vabandust... me tahaksime palun: {0} ({1} tk).\"",
+      "source": "owner-feedback",
+      "en_hash": "3378665b6b8799cf"
+    },
+    "PondQuery_StatusRequestPending6": {
+      "et": "\"Tunneksime end rohkem kodus, kui siin oleks {0} ({1} tk)...\"",
+      "source": "owner-feedback",
+      "en_hash": "df4fbfe776e02d1b"
+    },
+    "PondQuery_StatusRequestPending_Carnivore0": {
+      "et": "\"Meil on kõht tühi... kas tooksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "d200b59e92e83819"
+    },
+    "PondQuery_StatusRequestPending_Carnivore1": {
+      "et": "\"Kas tooksid meile õhtusöögiks {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "a0b05c977bcac16a"
+    },
+    "PondQuery_StatusRequestPending_Carnivore2": {
+      "et": "\"Meil on valku vaja... {0} ({1} tk) peaks asja ära ajama!\"",
+      "source": "owner-feedback",
+      "en_hash": "3de89a39e9d4cb18"
+    },
+    "PondQuery_StatusRequestPending_Demanding0": {
+      "et": "\"{2}! {2}! Me tahame: {0} ({1} tk)...!\"",
+      "source": "owner-feedback",
+      "en_hash": "4299023f296de876"
+    },
+    "PondQuery_StatusRequestPending_Demanding1": {
+      "et": "\"Meil on vaja: {0} ({1} tk)! Meil on vaja: {0} ({1} tk)!\"",
+      "source": "owner-feedback",
+      "en_hash": "b2b0091cf9bb281f"
+    },
+    "PondQuery_StatusRequestPending_Demanding2": {
+      "et": "\"Kus on {2}? Meil on vaja: {0} ({1} tk)!\"",
+      "source": "owner-feedback",
+      "en_hash": "648e0f535a3fcd2e"
+    },
+    "PondQuery_StatusRequestPending_Rude0_Female": {
+      "et": "\"Kuule, maaelanik, kas tooksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "65b1ed2a9c6b243f"
+    },
+    "PondQuery_StatusRequestPending_Rude0_Male": {
+      "et": "\"Kuule, maarott, kas tooksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "2cad8cfb640de8c2"
+    },
+    "PondQuery_StatusRequestPending_Rude1_Female": {
+      "et": "\"Kuule, daam... Kas sul on meile saata {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "6d8c26899c82cc5b"
+    },
+    "PondQuery_StatusRequestPending_Rude1_Male": {
+      "et": "\"Oi... jalgadega poiss! Too meile {0} ({1} tk), mis?\"",
+      "source": "owner-feedback",
+      "en_hash": "b8d7386b94d49307"
+    },
+    "PondQuery_StatusRequestPending_Rude2_Female": {
+      "et": "\"Psst... kas toimetaksid meile salaja {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "81a24ed1f37193a8"
+    },
+    "PondQuery_StatusRequestPending_Rude2_Male": {
+      "et": "\"Psst... Kuule, semu... kas saadaksid meile {0} ({1} tk)?\"",
+      "source": "owner-feedback",
+      "en_hash": "f71fa549a135c8ae"
+    },
+    "PondQuery_StatusRequestPending_Stiff0": {
+      "et": "\"Me vajame: {0} ({1} tk)...\"",
+      "source": "owner-feedback",
+      "en_hash": "5771f0c591f4592d"
+    },
+    "PondQuery_StatusRequestPending_Stiff1": {
+      "et": "\"{0} ({1} tk) võimaldaks meil edasi paljuneda.\"",
+      "source": "owner-feedback",
+      "en_hash": "0e65937dc1c0176a"
+    },
+    "PondQuery_StatusRequestPending_Stiff2": {
+      "et": "\"Oleme otsustanud, et vajame: {0} ({1} tk).\"",
+      "source": "owner-feedback",
+      "en_hash": "9bf9dd19354d2493"
+    },
+    "PondQuery_StatusRequest_Bring": {
+      "et": "Too",
+      "source": "claude-opus-5-5",
+      "en_hash": "d75025a6a12f4d05"
+    },
+    "PreviousPage": {
+      "et": "Eelmine lehekülg",
+      "source": "claude-opus-5-5",
+      "en_hash": "1208ec01f223c616"
+    },
+    "Profile_Birthday": {
+      "et": "Sünnipäev",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6138abfa6a73426"
+    },
+    "Profile_GiftLog": {
+      "et": "Kingituste logi",
+      "source": "claude-opus-5-5",
+      "en_hash": "13c18abb50e6fd36"
+    },
+    "Profile_GiftLog_NoGiftsGiven": {
+      "et": "Sa pole sellist kingitust veel teinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bbf21669d9fc55fa"
+    },
+    "Profile_Gift_Category_AnimalProduce": {
+      "et": "Loomasaadused",
+      "source": "claude-opus-5-5",
+      "en_hash": "1101aba68559a8ba"
+    },
+    "Profile_Gift_Category_ArtisanItems": {
+      "et": "Käsitöötooted",
+      "source": "claude-opus-5-5",
+      "en_hash": "bad13eb540241e01"
+    },
+    "Profile_Gift_Category_CookedItems": {
+      "et": "Valmistatud road",
+      "source": "claude-opus-5-5",
+      "en_hash": "70d0a452aa66a729"
+    },
+    "Profile_Gift_Category_Fish": {
+      "et": "Kalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f3f8baad08c9ccc"
+    },
+    "Profile_Gift_Category_ForagedItems": {
+      "et": "Lilled ja korilusesemed",
+      "source": "claude-opus-5-5",
+      "en_hash": "224ebff74c808c8e"
+    },
+    "Profile_Gift_Category_FruitsAndVegetables": {
+      "et": "Puu- ja köögiviljad",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e5a89ff2b16764a"
+    },
+    "Profile_Gift_Category_Ingredients": {
+      "et": "Koostisosad",
+      "source": "claude-opus-5-5",
+      "en_hash": "87675db83a32caa1"
+    },
+    "Profile_Gift_Category_LikedGifts": {
+      "et": "Lemmikud: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "7794fd1910620a32"
+    },
+    "Profile_Gift_Category_MineralsAndGems": {
+      "et": "Metallid, mineraalid ja kalliskivid",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4d1ff4c0048da40"
+    },
+    "Profile_Gift_Category_Misc": {
+      "et": "Muu",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cb0b42660589925"
+    },
+    "Profile_Gift_Disliked": {
+      "et": "Ebameeldivad kingitused",
+      "source": "claude-opus-5-5",
+      "en_hash": "a61108d7adb863c0"
+    },
+    "Profile_Gift_Hated": {
+      "et": "Vihatud kingitused",
+      "source": "claude-opus-5-5",
+      "en_hash": "840d4d84b2f06ee1"
+    },
+    "Profile_Gift_Liked": {
+      "et": "Meeldivad kingitused",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3c2c3aa4fc6d4cf"
+    },
+    "Profile_Gift_Loved": {
+      "et": "Armastatud kingitused",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac5e3e4c5253c801"
+    },
+    "Profile_Gift_Neutral": {
+      "et": "Tavalised kingitused",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e4636374c93c0d6"
+    },
+    "Profile_Status": {
+      "et": "Staatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "920e413c7d411b61"
+    },
+    "ProposalWithdrawn": {
+      "et": "{0} tühistas palve.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce51f3d10a673a80"
+    },
+    "Proposal_PlayerBusy_Female": {
+      "et": "{0} ei saa praegu su palvele vastata. Proovi hetke pärast uuesti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b18ffc8d7808a86b"
+    },
+    "Proposal_PlayerBusy_Male": {
+      "et": "{0} ei saa praegu su palvele vastata. Proovi hetke pärast uuesti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b18ffc8d7808a86b"
+    },
+    "QuestButton_Hover": {
+      "et": "Päevik ({0})",
+      "source": "claude-opus-5-5",
+      "en_hash": "56a2ef9f2b4543fc"
+    },
+    "QuestButton_Hover_Console": {
+      "et": "Päevik",
+      "source": "claude-opus-5-5",
+      "en_hash": "43b7c75d56f02a88"
+    },
+    "ReadyCheck": {
+      "et": "Ootan teisi mängijaid… ({0}/{1})",
+      "source": "real-spelling-punct",
+      "en_hash": "7fb1293642bf2f8e"
+    },
+    "Server_InviteCode": {
+      "et": "Kutsekood: {0}",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec2d4a62d01a5c2e"
+    },
+    "Server_InviteCode_Copied": {
+      "et": "Kopeeritud lõikelauale",
+      "source": "claude-opus-5-5",
+      "en_hash": "d37078fe6a1faa15"
+    },
+    "Server_InviteCode_CopyFailed": {
+      "et": "Lõikelauale kopeerimine ebaõnnestus",
+      "source": "claude-opus-5-5",
+      "en_hash": "65442e831db42b95"
+    },
+    "ShippingBin_LastItem": {
+      "et": "Viimati saadetud ese",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf905aba53cecfb7"
+    },
+    "SocialPage_Relationship_MarriedToOtherPlayer_FemaleNpc": {
+      "et": "(abielus)",
+      "source": "claude-opus-5-5",
+      "en_hash": "686a3c533b036938"
+    },
+    "SocialPage_Relationship_MarriedToOtherPlayer_MaleNpc": {
+      "et": "(abielus)",
+      "source": "claude-opus-5-5",
+      "en_hash": "686a3c533b036938"
+    },
+    "Split_Screen": {
+      "et": "Jagatud ekraan",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1862410076c1394"
+    },
+    "StartLocalMulti": {
+      "et": "Alusta kohalikku ühismängu",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d297e90923479eb"
+    },
+    "Syncing_cloud_saves": {
+      "et": "Pilvesalvestuste sünkroonimine",
+      "source": "claude-opus-5-5",
+      "en_hash": "0093d3300636eeaa"
+    },
+    "Tailor_Busy": {
+      "et": "Õmblen…",
+      "source": "real-spelling-punct",
+      "en_hash": "4e23037b15e0289d"
+    },
+    "Tailor_Feed": {
+      "et": "Etteanne",
+      "source": "claude-opus-5-5",
+      "en_hash": "396c3cb18f811a18"
+    },
+    "Tailor_InvalidRecipe": {
+      "et": "Nende materjalidega ei saa midagi õmmelda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "68e60967ad81fb91"
+    },
+    "Tailor_MakeResult": {
+      "et": "Tulemus:",
+      "source": "claude-opus-5-5",
+      "en_hash": "832dd3eb23a041ce"
+    },
+    "Tailor_MissingIngredients": {
+      "et": "Õmblemise alustamiseks pane etteandesse kangas või värvitav riietusese ja poolile materjalid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0656e0486e108d8"
+    },
+    "Tailor_NotDyeable": {
+      "et": "Etteandes olevat riietuseset ei saa värvida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "77a9f70e3ad7e30e"
+    },
+    "Tailor_Spool": {
+      "et": "Pool",
+      "source": "claude-opus-5-5",
+      "en_hash": "28931ab918913e5c"
+    },
+    "Tailor_Valid": {
+      "et": "Õmblemise alustamiseks vajuta toitenuppu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d298dc8ce0dab24"
+    },
+    "TextSignEntry": {
+      "et": "Sisesta sildi tekst",
+      "source": "claude-opus-5-5",
+      "en_hash": "03ca7bda96cd833c"
+    },
+    "TitleMenu_PressAToStart": {
+      "et": "ALUSTAMISEKS VAJUTA @",
+      "source": "claude-opus-5-5",
+      "en_hash": "f64fe5c607970ae2"
+    },
+    "Toggle_ColorPicker": {
+      "et": "Värvivalija sisse/välja",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f4b6249c332ec2a"
+    },
+    "Tomorrow": {
+      "et": "Homme…",
+      "source": "real-spelling-punct",
+      "en_hash": "ef33d2246934564d"
+    },
+    "TooManyFarmsMenu_TooManyFarms": {
+      "et": "Sul on juba maksimaalne arv talusid.",
+      "source": "owner-feedback",
+      "en_hash": "b052c40acc814ba8"
+    },
+    "TrashCanSale": {
+      "et": "Tagasta",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d2867cd18de611f"
+    },
+    "UpgradePerch_Bridge": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Parandame silla!",
+      "source": "real-spelling-punct",
+      "en_hash": "b7289f7b904b1dba"
+    },
+    "UpgradePerch_House": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Parandame magamisonni!",
+      "source": "real-spelling-punct",
+      "en_hash": "2476a1f1cff6c280"
+    },
+    "UpgradePerch_House_Mailbox": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Toome posti!",
+      "source": "real-spelling-punct",
+      "en_hash": "5dff9ad4bae92bd2"
+    },
+    "UpgradePerch_Hut": {
+      "et": "*Kraaks*… Pähkel! *Kraaks*… Annad?",
+      "source": "real-spelling-punct",
+      "en_hash": "6efe912b04c0e0a7"
+    },
+    "UpgradePerch_Obelisk": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Ehitame teleporditorni!",
+      "source": "real-spelling-punct",
+      "en_hash": "85e895abf8bcc89a"
+    },
+    "UpgradePerch_ParrotPlatforms": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Papagoiekspress!",
+      "source": "real-spelling-punct",
+      "en_hash": "51b4002d0a31569f"
+    },
+    "UpgradePerch_Resort": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*…  Ehitame kuurordi!",
+      "source": "real-spelling-punct",
+      "en_hash": "e2779358bb8723a2"
+    },
+    "UpgradePerch_Trader": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Ehitame kauplemisonni!",
+      "source": "real-spelling-punct",
+      "en_hash": "c8355c5ec688da4c"
+    },
+    "UpgradePerch_Turtle": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Äratame kilpkonna!",
+      "source": "real-spelling-punct",
+      "en_hash": "aba149375c87db55"
+    },
+    "UpgradePerch_VolcanoBridge": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Ehitame silla!",
+      "source": "real-spelling-punct",
+      "en_hash": "72f18f308ab754b9"
+    },
+    "UpgradePerch_VolcanoShortcutOut": {
+      "et": "*Kraaks*… {0} pähklit! *Kraaks*… Otsetee välja!",
+      "source": "real-spelling-punct",
+      "en_hash": "f66a39c9da2428b5"
+    },
+    "UserSignoutMenu_Exit": {
+      "et": "Välju",
+      "source": "claude-opus-5-5",
+      "en_hash": "d17d84a604994b72"
+    },
+    "UserSignoutMenu_Returning": {
+      "et": "Naasmine tiitliekraanile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e29517509c3e2a67"
+    },
+    "UserSignoutMenu_SignIn": {
+      "et": "Logi sisse",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bbbe53187ad8e90"
+    },
+    "UserSignoutMenu_SignInChange": {
+      "et": "Sisselogimine muutus. Logi uuesti sisse või välju tiitliekraanile.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d65a1295da2225f3"
+    },
+    "VersionMismatch": {
+      "et": "Versioonid ei klapi ({0})",
+      "source": "claude-opus-5-5",
+      "en_hash": "42969d3e559cfe9b"
+    },
+    "Workbench_Chest_Warning": {
+      "et": "Üks tööpingi lähedal olevatest kirstudest on kasutusel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "680d647b8b97e96d"
+    },
+    "ZoomInButton_Hover": {
+      "et": "Suumi sisse",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a982cf9dc11b4ec"
+    },
+    "ZoomOutButton_Hover": {
+      "et": "Suumi välja",
+      "source": "claude-opus-5-5",
+      "en_hash": "24649ee0c7a92fd8"
+    },
+    "adjust_joypad_controls": {
+      "et": "Kohanda juhtpuldi nuppe",
+      "source": "claude-opus-5-5",
+      "en_hash": "8275467798f01cf6"
+    },
+    "android_storage_migration": {
+      "et": "Mänguversiooni 1.5 jaoks peab Stardew Valley su talud ühe korra uude asukohta kopeerima.\n\nVali järgmisel ekraanil kaust `StardewValley` ja puuduta \"Kasuta seda kausta\".",
+      "source": "owner-feedback",
+      "en_hash": "b41279c66d4fa348"
+    },
+    "button_diameter": {
+      "et": "Nupu läbimõõt",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff99f127f6a2a646"
+    },
+    "confirmExit": {
+      "et": "Kas tahad kindlasti väljuda? Kõik selle mängupäeva edusammud lähevad kaotsi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "95fe13d311f84e59"
+    },
+    "control_method_attack_joystick": {
+      "et": "Puudutusega liikumine ja ründejuhtkang",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f8f4874ebd794f1"
+    },
+    "control_method_invis_1": {
+      "et": "Nähtamatu juhtkang ja 1 nupp",
+      "source": "claude-opus-5-5",
+      "en_hash": "1dd74a551f684442"
+    },
+    "control_method_invis_2": {
+      "et": "Nähtamatu juhtkang ja 2 nuppu",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d74849a48d4306a"
+    },
+    "control_method_joystick": {
+      "et": "Puudutusega liikumine ja juhtkang",
+      "source": "claude-opus-5-5",
+      "en_hash": "e18f8c506b915a17"
+    },
+    "control_method_joystick_buttons": {
+      "et": "Puudutusega liikumine, juhtkang ja nupud",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb299c6b0d5b7545"
+    },
+    "control_method_joystick_buttons_b": {
+      "et": "Puudutusega liikumine ja (juhtkang ja nupud) (relvad)",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3772a78fe2a766d"
+    },
+    "control_method_joystick_buttons_c": {
+      "et": "Puudutusega liikumine ja juhtkang ja (nupud) (relvad)",
+      "source": "claude-opus-5-5",
+      "en_hash": "45970fd8f83761a3"
+    },
+    "control_method_joystick_buttons_no_tap_to_move": {
+      "et": "Juhtkang ja nupud",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba18bb661938e8f7"
+    },
+    "control_method_tap_to_move": {
+      "et": "Puudutusega liikumine ja automaatne rünnak",
+      "source": "claude-opus-5-5",
+      "en_hash": "1dadb645dddbabc0"
+    },
+    "invisible_button_width": {
+      "et": "Nähtamatu nupu laius",
+      "source": "claude-opus-5-5",
+      "en_hash": "34214cb0b11bcad0"
+    },
+    "mobile_button_craft": {
+      "et": "Meisterda",
+      "source": "claude-opus-5-5",
+      "en_hash": "57f64bf9715866ab"
+    },
+    "mobile_options_auto_save": {
+      "et": "Automaatne salvestamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d39756fee1e43f7"
+    },
+    "mobile_options_bigger_numbers": {
+      "et": "Suurem kiri numbritele",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ac4b67610ed24c9"
+    },
+    "mobile_options_date_time_size": {
+      "et": "Kuupäevakasti suurus",
+      "source": "claude-opus-5-5",
+      "en_hash": "e631073e88ba5e38"
+    },
+    "mobile_options_green_squares": {
+      "et": "Eseme paigutamise abi",
+      "source": "claude-opus-5-5",
+      "en_hash": "c99d1ac5e7e63093"
+    },
+    "mobile_options_larger_font": {
+      "et": "Kasuta kohtspikrites suuremat kirja",
+      "source": "claude-opus-5-5",
+      "en_hash": "35f0f53cfcae160a"
+    },
+    "mobile_options_menu_side_margin": {
+      "et": "Menüü veeris",
+      "source": "claude-opus-5-5",
+      "en_hash": "55219efb33f854e7"
+    },
+    "mobile_options_toolbar_padding": {
+      "et": "Tööriistariba veeris",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b84fa37f9e0f7bf"
+    },
+    "mobile_options_toolbar_slot_size": {
+      "et": "Tööriistariba suurus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9706bc801e0f20e8"
+    },
+    "mobile_options_vertical_toolbar": {
+      "et": "Vertikaalne tööriistariba",
+      "source": "claude-opus-5-5",
+      "en_hash": "2071ea6d0bac692e"
+    },
+    "pinch_zoom": {
+      "et": "Näpistusega suum",
+      "source": "claude-opus-5-5",
+      "en_hash": "57947ce9408e9279"
+    },
+    "question_restore_backup": {
+      "et": "Kas tahad jätkata sealt, kus eelmine kord pooleli jäid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8871bc5fb1b85107"
+    },
+    "save_backup": {
+      "et": "Salvesta varukoopia",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b8c1b94230749e9"
+    },
+    "select_building": {
+      "et": "Vali hoone",
+      "source": "claude-opus-5-5",
+      "en_hash": "31bfb45793229fce"
+    },
+    "shippingInstructionText": {
+      "et": "Pane siia esemed, mida tahad müüki saata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5cc1ae38b415f35"
+    },
+    "show_controls_toggle_button": {
+      "et": "Näita juhtnuppude lülitit",
+      "source": "claude-opus-5-5",
+      "en_hash": "e644a8414b29b58e"
+    },
+    "store_demo": {
+      "et": "See Stardew Valley versioon on loodud spetsiaalselt esitluse jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "95e15bbb9818a898"
+    },
+    "swap_saves": {
+      "et": "Vaheta eelmise salvestuse vastu",
+      "source": "claude-opus-5-5",
+      "en_hash": "f526a9b490f02b97"
+    },
+    "tutorial1": {
+      "et": "Kõigepealt vali oma välimus ja talu tüüp. Kui oled valmis, puuduta mängu alustamiseks linnukesega nuppu.",
+      "source": "owner-feedback",
+      "en_hash": "80c6138cca58aed6"
+    },
+    "tutorial2": {
+      "et": "Tere hommikust! Ära unusta hiljem talumajja magama minna, et mäng salvestuks.",
+      "source": "owner-feedback",
+      "en_hash": "9cc4b44de5e52a72"
+    },
+    "tutorial3": {
+      "et": "Said kingituse! Puuduta pakki, et see avada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70195a185e6295a5"
+    },
+    "tutorial4": {
+      "et": "Uued ülesanded on näha päevikus. Puuduta ülesannet, et seda lähemalt vaadata - seal on kasulikku infot!",
+      "source": "owner-feedback",
+      "en_hash": "35ea3b963a500e4f"
+    },
+    "tutorial5": {
+      "et": "Kui oled päevikuga lõpetanud, puuduta nuppu \"Sulge\".",
+      "source": "owner-feedback",
+      "en_hash": "312432a80d986e6b"
+    },
+    "tutorial6": {
+      "et": "Paistab päris segamini! Teeme siin korda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "01aab40cb1fe5042"
+    },
+    "tutorial7": {
+      "et": "Puuduta umbrohtu, et see eemaldada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4198815a8295ea38"
+    },
+    "tutorial8": {
+      "et": "Tubli! Proovi veel umbrohtu ja kive koristada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c28118019d9defd0"
+    },
+    "tutorial9": {
+      "et": "Kõplaga saad mulla istutamiseks ette valmistada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce7ed0011fffecb1"
+    },
+    "tutorial10": {
+      "et": "Proovi teha peenar, et oma esimesed seemned külvata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "db8986a055f831d2"
+    },
+    "tutorial11": {
+      "et": "Väga hea… nüüd on aeg seemned maha panna.",
+      "source": "real-spelling-punct",
+      "en_hash": "99c613bdeaecca62"
+    },
+    "tutorial12": {
+      "et": "Nad paistavad janused - tööriistaribal on kastekann.",
+      "source": "owner-feedback",
+      "en_hash": "bdaca47f88fe2690"
+    },
+    "tutorial13": {
+      "et": "Tubli! Ära unusta oma taimi iga päev kasta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1bf478fcedc3c42b"
+    },
+    "tutorial14": {
+      "et": "Kui kastmisega valmis saad, uudista julgelt Pelikanilinna ja tutvu oma uute naabritega!",
+      "source": "owner-feedback",
+      "en_hash": "00884d54679ed46d"
+    },
+    "tutorial15": {
+      "et": "Kastekannu saad täita tiigist või jõest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cba3b1b90256da86"
+    },
+    "tutorial16": {
+      "et": "Puuduta ja hoia, et kõndida sõrme suunas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d70f8b17800b7d3c"
+    },
+    "tutorial17": {
+      "et": "Hoia ja lohista, et tegelane sõrmele järgneks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2296be9fe3b82ff6"
+    },
+    "tutorial18": {
+      "et": "Vaatame veel mõnda mängufunktsiooni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1232f8c9f1f9b8d8"
+    },
+    "tutorial19": {
+      "et": "Inventaris on esemed, mis sul kaasas on. Lohistades saad neid ümber paigutada või prügikasti visata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bf241b34c8795eb"
+    },
+    "tutorial20": {
+      "et": "Sellel lehel on su oskused - neid saad arendada tööriistu kasutades, korilusega tegeledes, kalastades ja võideldes.",
+      "source": "owner-feedback",
+      "en_hash": "c8791b3aacd2bcd6"
+    },
+    "tutorial21": {
+      "et": "Suhete lehelt näed, millised on su suhted inimestega, keda oled kohanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "59740421dbb3991c"
+    },
+    "tutorial22": {
+      "et": "Siin saad kogutud ja kasvatatud asjadest uusi esemeid meisterdada. Mängu käigus avastad uusi meisterdamisretsepte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60d50a4cc639773c"
+    },
+    "tutorial23": {
+      "et": "Libista sõrme üle kaardi, et uurida Pelikanilinna ja selle ümbrust.",
+      "source": "owner-feedback",
+      "en_hash": "e075fd1e83fae101"
+    },
+    "tutorial24": {
+      "et": "Kogude leht peab arvet selle üle, mida oled saatnud, püüdnud, kaevandanud, valmistanud või avastanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "85210cdf77eb9953"
+    },
+    "tutorial25": {
+      "et": "Poodides puuduta müüja ees olevat letti, et kaupa osta või müüa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05229b834b33580c"
+    },
+    "tutorial26": {
+      "et": "Istutamiseks on vaja seemneid… kas jäi talumajas midagi kahe silma vahele?",
+      "source": "owner-feedback",
+      "en_hash": "b3f71e7dd864a9d4"
+    },
+    "tutorialWant": {
+      "et": "Kas lülitada sisse õpetuse vihjed?",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dbff0ce614885aa"
+    },
+    "tutorial_auto_attack": {
+      "et": "Mängu seadetes saad valida automaatse ja käsitsi ründamise vahel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d725ca4987d77447"
+    }
+  },
+  "untranslated": {
+    "Confirm": "565339bc4d33d728",
+    "Emote_X": "4b68ab3847feda7d",
+    "Options_Vsync": "052810dae19607f5"
+  }
+}

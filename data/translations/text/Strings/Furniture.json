@@ -1,0 +1,2938 @@
+{
+  "asset": "Strings/Furniture",
+  "rows": {
+    "1000YearsFromNow": {
+      "et": "'1000 aasta pärast'",
+      "source": "claude-opus-5-5",
+      "en_hash": "a719fd90a905d629"
+    },
+    "ANightOnEcoHill": {
+      "et": "'Öö Öko-mäel'",
+      "source": "claude-opus-5-5",
+      "en_hash": "065ca110b1112e85"
+    },
+    "AbigailPortrait": {
+      "et": "Abigaili portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ed6b952bcd14a02"
+    },
+    "Abstract": {
+      "et": "'Abstraktsioon'",
+      "source": "claude-opus-5-5",
+      "en_hash": "61a68b2c43eaf9a5"
+    },
+    "AlexPortrait": {
+      "et": "Alexi portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "67f8e6857d38030a"
+    },
+    "AluminumCan": {
+      "et": "Alumiiniumpurk",
+      "source": "claude-opus-5-5",
+      "en_hash": "82ebae04cad0b75a"
+    },
+    "AmethystCrystalBall": {
+      "et": "Ametüstist kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a088cb8d06203bf"
+    },
+    "Anchor": {
+      "et": "Ankur",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4ae750b610e875e"
+    },
+    "AquamarineCrystalBall": {
+      "et": "Akvamariinist kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "08c8550b1f2ff30b"
+    },
+    "AquaticSanctuary": {
+      "et": "Veepühamu",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d38071fed548b79"
+    },
+    "ArtPhoto2": {
+      "et": "Kunstifoto 2",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5938609a97acdaa"
+    },
+    "ArtPhoto": {
+      "et": "Kunstifoto",
+      "source": "claude-opus-5-5",
+      "en_hash": "958870f0f7e94a41"
+    },
+    "ArtistBookcase": {
+      "et": "Kunstniku raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf6ec8e234d17ece"
+    },
+    "BambooMat": {
+      "et": "Bambusmatt",
+      "source": "claude-opus-5-5",
+      "en_hash": "6debe930a88af8a2"
+    },
+    "BasicWindow": {
+      "et": "Lihtne aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "301e588105e6d1b4"
+    },
+    "BearStatue": {
+      "et": "Karukuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "19025831b9af44a9"
+    },
+    "Bed": {
+      "et": "Voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "f816a74c2310179d"
+    },
+    "Binary": {
+      "et": "'Kahendkood'",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e8da0d420c2327d"
+    },
+    "BirchBench": {
+      "et": "Kasepink",
+      "source": "claude-opus-5-5",
+      "en_hash": "ccca11802b0df626"
+    },
+    "BirchChair": {
+      "et": "Kasetool",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cf891df1dd2b5ba"
+    },
+    "BirchDoubleBed": {
+      "et": "Kasest kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "02b7a76dd9dc9a03"
+    },
+    "BirchDresser": {
+      "et": "Kasekummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "3535f28fda3e4a40"
+    },
+    "BirchEndTable": {
+      "et": "Kasest lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a1c3dab53cce6ac"
+    },
+    "BirchLampEndTable": {
+      "et": "Kasepuust lambiga kõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "099bd7a9b49c534f"
+    },
+    "BirchTable": {
+      "et": "Kaselaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cd8d030cf05a22e"
+    },
+    "BirchTeaTable": {
+      "et": "Kasest teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "241250e0d814aad0"
+    },
+    "BirdHouse": {
+      "et": "Linnumaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2459a5ae1fde419"
+    },
+    "BlackCushion": {
+      "et": "Must padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5f1c7d797bd27ae"
+    },
+    "BlossomRug": {
+      "et": "Õitevaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "007209235aa0071e"
+    },
+    "BlueArmchair": {
+      "et": "Sinine tugitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf30f0c8b8bc5dc1"
+    },
+    "BlueBook": {
+      "et": "Sinine raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d876d171cbf32ce"
+    },
+    "BlueBottle": {
+      "et": "Sinine pudel",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e0b8a7d55a65383"
+    },
+    "BlueCity": {
+      "et": "'Sinine linn'",
+      "source": "claude-opus-5-5",
+      "en_hash": "c34df47eebefdd98"
+    },
+    "BlueCouch": {
+      "et": "Sinine diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd3fb5ca36534ce0"
+    },
+    "BlueCushion": {
+      "et": "Sinine padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1c4c0c2440e6057"
+    },
+    "BlueDinerChair": {
+      "et": "Sinine kohvikutool",
+      "source": "claude-opus-5-5",
+      "en_hash": "22105703ac5d31dd"
+    },
+    "BluePinstripeBed": {
+      "et": "Siniste peentriipudega voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "39c1890d7acc1df2"
+    },
+    "BluePinstripeDoubleBed": {
+      "et": "Siniste peentriipudega kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "a21f7bcc229959f6"
+    },
+    "BlueSleepingJunimo": {
+      "et": "Sinine magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "4ab20671fdd86c96"
+    },
+    "BlueStool": {
+      "et": "Sinine taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b62eb82ed82472e"
+    },
+    "Blueberries": {
+      "et": "'Mustikad'",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f01573a8f6a77d0"
+    },
+    "BoardedWindow": {
+      "et": "Laudadega kinni löödud aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebf81cc09a43cac0"
+    },
+    "Boat": {
+      "et": "'Paat'",
+      "source": "claude-opus-5-5",
+      "en_hash": "054c350c6141b925"
+    },
+    "BoboStatue": {
+      "et": "Bobo kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "c882e5b46e2922a6"
+    },
+    "BoneRug": {
+      "et": "Luuvaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b2ee7f4b810f2b1"
+    },
+    "BonsaiTree": {
+      "et": "Bonsai",
+      "source": "claude-opus-5-5",
+      "en_hash": "d87bdf505972dfd5"
+    },
+    "BookPile": {
+      "et": "Raamatuhunnik",
+      "source": "claude-opus-5-5",
+      "en_hash": "c30c3e2e34eb4527"
+    },
+    "BookStack": {
+      "et": "Raamatuvirn",
+      "source": "claude-opus-5-5",
+      "en_hash": "496d93830118cdb4"
+    },
+    "BountifulDiningTable": {
+      "et": "Rikkalik söögilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "52fc08027d1cefc8"
+    },
+    "BoxLamp": {
+      "et": "Kastlamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "06f42453c3916074"
+    },
+    "BreakfastChair": {
+      "et": "Hommikusöögitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ab8e91540c06edf"
+    },
+    "BrickFireplace": {
+      "et": "Telliskamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "b37738c69767f87a"
+    },
+    "BrochureCabinet": {
+      "et": "Brošüürikapp",
+      "source": "owner-feedback",
+      "en_hash": "846c10499b867363"
+    },
+    "BrokenTelevision": {
+      "et": "Katkine televiisor",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbef6caa202c323d"
+    },
+    "BrownArmchair": {
+      "et": "Pruun tugitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "1203d6b29702023c"
+    },
+    "BrownBook": {
+      "et": "Pruun raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a1a908d3bcf5037"
+    },
+    "BrownCouch": {
+      "et": "Pruun diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7af004945446365"
+    },
+    "BrownCushion": {
+      "et": "Pruun padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "591344c4d89b052b"
+    },
+    "BudgetTV": {
+      "et": "Odav teler",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1140b5fdeebeb10"
+    },
+    "BulletinBoard": {
+      "et": "Teadetetahvel",
+      "source": "claude-opus-5-5",
+      "en_hash": "b04f593ab150f780"
+    },
+    "BuriedTire": {
+      "et": "Maetud rehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "9cc4d1eaae54ab52"
+    },
+    "BurlapRug": {
+      "et": "Kotiriidest vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "00b3149a84173cbd"
+    },
+    "BurntOffering": {
+      "et": "'Põletusohver'",
+      "source": "claude-opus-5-5",
+      "en_hash": "9160b3d255e5d341"
+    },
+    "ButterflyHutch": {
+      "et": "Liblikapuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "245600f4f605acd9"
+    },
+    "Cactus": {
+      "et": "Kaktus",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3ba9ece936f9dce"
+    },
+    "Calendar": {
+      "et": "Kalender",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5d0a30b517e3bea"
+    },
+    "CalicoStatue": {
+      "et": "Kirjukuju",
+      "source": "owner-feedback",
+      "en_hash": "3415e3cc6c7827bc"
+    },
+    "CandleLamp": {
+      "et": "Küünlalamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "2472399a3e162146"
+    },
+    "CandyTable": {
+      "et": "Kommilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a7ca440e03162c3"
+    },
+    "CarvedWindow": {
+      "et": "Nikerdatud aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "628b103b88c855af"
+    },
+    "CashRegister": {
+      "et": "Kassaaparaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "d64657bdde73ee36"
+    },
+    "CatTree": {
+      "et": "Kassipuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecbfb2b8bea38100"
+    },
+    "Catalogue": {
+      "et": "Kataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "103451395067d389"
+    },
+    "Cauldron": {
+      "et": "Nõiapada",
+      "source": "claude-opus-5-5",
+      "en_hash": "a895294809364f17"
+    },
+    "CeilingFlags": {
+      "et": "Laelipud",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4ac56047b24caf7"
+    },
+    "CeilingLeaves": {
+      "et": "Laelehed",
+      "source": "claude-opus-5-5",
+      "en_hash": "35666d9e74a6f83c"
+    },
+    "CeramicPillar": {
+      "et": "Keraamiline sammas",
+      "source": "claude-opus-5-5",
+      "en_hash": "cccda582f9b7edf3"
+    },
+    "Checkers": {
+      "et": "'Kabe'",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2d1c0e1c50ecb0e"
+    },
+    "ChickenDecal": {
+      "et": "Kanakleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "8bbc0e9bd11a41d3"
+    },
+    "ChickenStatue": {
+      "et": "Kanakuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "57f6e2b5b2e4b9c8"
+    },
+    "ChildBed": {
+      "et": "Lastevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "c35acfca083730f3"
+    },
+    "ChinaCabinet": {
+      "et": "Portselanikapp",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bf8792e8a931835"
+    },
+    "CircularJunimoRug": {
+      "et": "Ümmargune junimo vaip",
+      "source": "owner-feedback",
+      "en_hash": "d6feedd335e9ad05"
+    },
+    "ClassicLamp": {
+      "et": "Klassikaline lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "48957d847dc70a7d"
+    },
+    "Clothesline": {
+      "et": "Pesunöör",
+      "source": "claude-opus-5-5",
+      "en_hash": "fef9672f9f13ad93"
+    },
+    "CloudDecal": {
+      "et": "Pilvekleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "27f04fa99c91369c"
+    },
+    "Clouds": {
+      "et": "'Pilved'",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6aea015a4cb69b3"
+    },
+    "CloudsBanner": {
+      "et": "Pilvebänner",
+      "source": "claude-opus-5-5",
+      "en_hash": "583fb855264245d3"
+    },
+    "CoatStand": {
+      "et": "Nagi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e91efd257878fdc8"
+    },
+    "CoffeeTable": {
+      "et": "Diivanilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "6de9efa67b979762"
+    },
+    "ColorfulSet": {
+      "et": "Värviline komplekt",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f515c1c486f4104"
+    },
+    "CommunityCenter": {
+      "et": "'Kogukonnakeskus'",
+      "source": "claude-opus-5-5",
+      "en_hash": "48c68d136fb60cff"
+    },
+    "CornPlant": {
+      "et": "Maisitaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "bee0236e6f2fb50f"
+    },
+    "CountryChair": {
+      "et": "Talutool",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1c25fc685340071"
+    },
+    "CountryLamp": {
+      "et": "Talulamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "278c94ee6cefa3d6"
+    },
+    "CoupleElixirs": {
+      "et": "Kaks eliksiiri",
+      "source": "claude-opus-5-5",
+      "en_hash": "67b2531b8ea700f2"
+    },
+    "CowDecal": {
+      "et": "Lehmakleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "a55ac2619a03a0ec"
+    },
+    "CrystalBall": {
+      "et": "Kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4a863612bd4ab69"
+    },
+    "CrystalChair": {
+      "et": "Kristalltool",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1b6fc35a5c8e21a"
+    },
+    "CurlyTree": {
+      "et": "Keerdpuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcaa50459ac0f163"
+    },
+    "CuteChair": {
+      "et": "Armas tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "55932a0db14a902e"
+    },
+    "DancingGrass": {
+      "et": "'Tantsiv rohi'",
+      "source": "claude-opus-5-5",
+      "en_hash": "13bf14faa15ee64a"
+    },
+    "DarkBookcase": {
+      "et": "Tume raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "7964688012deac37"
+    },
+    "DarkCatTree": {
+      "et": "Tume kassipuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "7766b0fdb5f52e78"
+    },
+    "DarkCouch": {
+      "et": "Tume diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "2955e0efb5823d2b"
+    },
+    "DarkDoghouse": {
+      "et": "Tume koerakuut",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f6b0648efcc01bb"
+    },
+    "DarkJunimoCushion": {
+      "et": "Tume junimo padi",
+      "source": "owner-feedback",
+      "en_hash": "b50697a1200b2b83"
+    },
+    "DarkLeafyWallPanel": {
+      "et": "Tume lehtedega seinapaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "b57eded6128badb8"
+    },
+    "DarkPiano": {
+      "et": "Tume klaver",
+      "source": "claude-opus-5-5",
+      "en_hash": "7be7335332d58705"
+    },
+    "DarkRetroCushion": {
+      "et": "Tume retropadi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d666011d87986f28"
+    },
+    "DarkRug": {
+      "et": "Tume vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "b40b64017b6dc1fe"
+    },
+    "DarkTable": {
+      "et": "Tume laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "7db566ec043eba5d"
+    },
+    "DarkThrone": {
+      "et": "Tume troon",
+      "source": "claude-opus-5-5",
+      "en_hash": "169d9999506ecded"
+    },
+    "DarkWizardCushion": {
+      "et": "Tume võluri padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5440f7257aa6121"
+    },
+    "DecorativeAxe": {
+      "et": "Dekoratiivne kirves",
+      "source": "claude-opus-5-5",
+      "en_hash": "3739d89f186609dd"
+    },
+    "DecorativeBarrel": {
+      "et": "Dekoratiivne tünn",
+      "source": "claude-opus-5-5",
+      "en_hash": "e6a1417af2c5d7c4"
+    },
+    "DecorativeBowl": {
+      "et": "Dekoratiivkauss",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fc97ce56c845561"
+    },
+    "DecorativeDoor1": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeDoor2": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeDoor3": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeDoor4": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeDoor5": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeDoor6": {
+      "et": "Dekoratiivne uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a60e4dfab2c9704"
+    },
+    "DecorativeHatch": {
+      "et": "Dekoratiivne luuk",
+      "source": "claude-opus-5-5",
+      "en_hash": "21187bd3eadaea31"
+    },
+    "DecorativeJojaDoor": {
+      "et": "Dekoratiivne Joja uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "307eff4658220ec9"
+    },
+    "DecorativeJunimoDoor": {
+      "et": "Dekoratiivne junimo uks",
+      "source": "owner-feedback",
+      "en_hash": "664a3f465aa22c3c"
+    },
+    "DecorativeLantern": {
+      "et": "Dekoratiivne latern",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a5275b96a0397de"
+    },
+    "DecorativeOakLadder": {
+      "et": "Dekoratiivne tammeredel",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dc77194b35fecb1"
+    },
+    "DecorativePitchfork": {
+      "et": "Dekoratiivsed hangud",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d552f8950d2571a"
+    },
+    "DecorativeRetroDoor": {
+      "et": "Dekoratiivne retrouks",
+      "source": "claude-opus-5-5",
+      "en_hash": "3addd891232623e2"
+    },
+    "DecorativeShovel": {
+      "et": "Dekoratiivne labidas",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff5633d621c29922"
+    },
+    "DecorativeSword": {
+      "et": "Dekoratiivne mõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "96f869174b1d266d"
+    },
+    "DecorativeTrashCan": {
+      "et": "Dekoratiivne prügikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bdcd2a0fd44bab0"
+    },
+    "DecorativeWalnutLadder": {
+      "et": "Dekoratiivne pähklipuuredel",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f1a817e9e5a27e6"
+    },
+    "DecorativeWizardDoor": {
+      "et": "Dekoratiivne võluri uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa1197ea46ce93d"
+    },
+    "DeluxeFishTank": {
+      "et": "Luksuslik akvaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "434224a04a211bfd"
+    },
+    "DeluxeRedDoubleBed": {
+      "et": "Luksuslik punane kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "b795c7773efe4afa"
+    },
+    "DeluxeTree": {
+      "et": "Luksuslik puu",
+      "source": "claude-opus-5-5",
+      "en_hash": "1589fcbfff4f73a0"
+    },
+    "DesertChair": {
+      "et": "Kõrbetool",
+      "source": "claude-opus-5-5",
+      "en_hash": "97add919dbecc59d"
+    },
+    "DesertEndTable": {
+      "et": "Kõrbe lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f6a3be41651bf77"
+    },
+    "DesertFireplace": {
+      "et": "Kõrbekamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3e3821567b0cfe3"
+    },
+    "DesertFlags": {
+      "et": "Kõrbelipud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d889a1d3d7959d7a"
+    },
+    "DesertRug": {
+      "et": "Kõrbevaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c603ea1849d8588"
+    },
+    "DesertTable": {
+      "et": "Kõrbelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad21f9bd49d99354"
+    },
+    "DiningChair": {
+      "et": "Söögitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "657e80b5a1eaaa69"
+    },
+    "DivinerTable": {
+      "et": "Ennustaja laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "368b86ca5275625a"
+    },
+    "Doghouse": {
+      "et": "Koerakuut",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e6b325378fe490c"
+    },
+    "DoubleBed": {
+      "et": "Kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b6e5cb1cc2c23b5"
+    },
+    "DriedSunflowers": {
+      "et": "Kuivatatud päevalilled",
+      "source": "claude-opus-5-5",
+      "en_hash": "230552caa37742b7"
+    },
+    "DustySkull": {
+      "et": "Tolmune pealuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e7432bd59f10abb"
+    },
+    "ElegantFireplace": {
+      "et": "Elegantne kamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "cff9dad8183d3b10"
+    },
+    "ElegantVase": {
+      "et": "Elegantne vaas",
+      "source": "claude-opus-5-5",
+      "en_hash": "071f753d1ffbdfd9"
+    },
+    "ElixirBundle": {
+      "et": "Eliksiiripakk",
+      "source": "owner-feedback",
+      "en_hash": "9f497dccd0c8ae5f"
+    },
+    "ElixirShelf": {
+      "et": "Eliksiiririiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "1327e289a59a70c0"
+    },
+    "ElixirTable": {
+      "et": "Eliksiirilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "759398a98a26fe35"
+    },
+    "ElliottPortrait": {
+      "et": "Elliotti portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "02319a90bccbed6d"
+    },
+    "EmeraldCrystalBall": {
+      "et": "Smaragdist kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1468a22c6843961"
+    },
+    "EmilyPortrait": {
+      "et": "Emily portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f8ffa04b88727df"
+    },
+    "ExoticDoubleBed": {
+      "et": "Eksootiline kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "750ae3239e016327"
+    },
+    "ExoticPalace": {
+      "et": "Eksootiline palee",
+      "source": "claude-opus-5-5",
+      "en_hash": "d555f9e88fa9f484"
+    },
+    "ExoticTree": {
+      "et": "Eksootiline puu",
+      "source": "claude-opus-5-5",
+      "en_hash": "f47fb3fc371b296f"
+    },
+    "FallenBlueBook": {
+      "et": "Mahakukkunud sinine raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cc20d2b27632dea"
+    },
+    "FallenBrownBook": {
+      "et": "Mahakukkunud pruun raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ee4ff4d2c28a4f0"
+    },
+    "FallenGreenBook": {
+      "et": "Mahakukkunud roheline raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "51d48b903e447ed3"
+    },
+    "FallenPurpleBook": {
+      "et": "Mahakukkunud lilla raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea284a554527382a"
+    },
+    "FallenRedBook": {
+      "et": "Mahakukkunud punane raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "32241bb48c2c92b4"
+    },
+    "FallenYellowBook": {
+      "et": "Mahakukkunud kollane raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "7863446d13bce012"
+    },
+    "FancyHousePlant": {
+      "et": "Uhke toataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "30033b8acd625a03"
+    },
+    "FestiveDiningTable": {
+      "et": "Pidulik söögilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b0f9a5126d1ea02"
+    },
+    "FisherDoubleBed": {
+      "et": "Kaluri kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f77d29b85fd9f2a"
+    },
+    "FloorDividerL": {
+      "et": "Põrandaliist V",
+      "source": "claude-opus-5-5",
+      "en_hash": "a976fd0649c57360"
+    },
+    "FloorDividerR": {
+      "et": "Põrandaliist P",
+      "source": "claude-opus-5-5",
+      "en_hash": "6451a85ba6c071a4"
+    },
+    "FloorTV": {
+      "et": "Põrandateler",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7f4f7fe051e4592"
+    },
+    "FoliagePrint": {
+      "et": "Lehestikutrükk",
+      "source": "claude-opus-5-5",
+      "en_hash": "faf357a3ce322221"
+    },
+    "FoodPetBowl": {
+      "et": "Lemmiklooma toidukauss",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4ba730c9b95f6b4"
+    },
+    "FrozenDreams": {
+      "et": "'Jäätunud unistused'",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3be5db65d3f4959"
+    },
+    "FruitSaladRug": {
+      "et": "Puuviljasalati vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "67d9f27e09b771ac"
+    },
+    "FunkyRug": {
+      "et": "Vinge vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ca1f76c3aab2671"
+    },
+    "FurnitureCatalogue": {
+      "et": "Mööblikataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "713364233a1c8559"
+    },
+    "FutanBear": {
+      "et": "Futani karu",
+      "source": "claude-opus-5-5",
+      "en_hash": "26bdcf9b707dd513"
+    },
+    "FutanRabbit": {
+      "et": "Futani jänes",
+      "source": "claude-opus-5-5",
+      "en_hash": "0be031c42c13df0a"
+    },
+    "Globe": {
+      "et": "Gloobus",
+      "source": "claude-opus-5-5",
+      "en_hash": "b565e65f5df7c2f5"
+    },
+    "Glyph": {
+      "et": "Glüüf",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aff48718b6b08f0"
+    },
+    "GoldPillar": {
+      "et": "Kuldsammas",
+      "source": "claude-opus-5-5",
+      "en_hash": "726959657dd92ebf"
+    },
+    "GourmandStatue": {
+      "et": "Gurmaani kuju",
+      "source": "owner-feedback",
+      "en_hash": "6854323c78368297"
+    },
+    "GrandmotherEndTable": {
+      "et": "Vanaema lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "885231dd00cc1d24"
+    },
+    "GrayJojaBookcase": {
+      "et": "Hall Joja raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "58422809222224c4"
+    },
+    "GrayJojaCoffeeTable": {
+      "et": "Hall Joja diivanilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "62d81958b530bc10"
+    },
+    "GrayJojaCushion": {
+      "et": "Hall Joja padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb53369f9a102a0f"
+    },
+    "GrayJojaDresser": {
+      "et": "Hall Joja kummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5060c866f7e4338"
+    },
+    "GrayJojaEndTable": {
+      "et": "Hall Joja lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "426460968b3e673d"
+    },
+    "GraySleepingJunimo": {
+      "et": "Hall magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "36fa4fd03bf6dbc7"
+    },
+    "GreenArmchair": {
+      "et": "Roheline tugitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "eabcf0b8d598be8a"
+    },
+    "GreenBook": {
+      "et": "Roheline raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7311f2c9953bbe4"
+    },
+    "GreenBottle": {
+      "et": "Roheline pudel",
+      "source": "claude-opus-5-5",
+      "en_hash": "f371213b6adc7b79"
+    },
+    "GreenCottageRug": {
+      "et": "Roheline maamaja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce2032582b3c4af7"
+    },
+    "GreenCouch": {
+      "et": "Roheline diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "c169830baa51680b"
+    },
+    "GreenCushion": {
+      "et": "Roheline padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "163a198dd88fe02b"
+    },
+    "GreenOfficeStool": {
+      "et": "Roheline kontoritaburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "20771c53eac33f7a"
+    },
+    "GreenPlushSeat": {
+      "et": "Roheline plüüšiste",
+      "source": "owner-feedback",
+      "en_hash": "235e7d05bdfa9a4e"
+    },
+    "GreenSerpentStatue": {
+      "et": "Rohelise mao kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "be13a362bc43a6ab"
+    },
+    "GreenSleepingJunimo": {
+      "et": "Roheline magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "3360a8d8425976d7"
+    },
+    "GreenStool": {
+      "et": "Roheline taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "a16cf41b9f9652f0"
+    },
+    "GroovyChair": {
+      "et": "Hipitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fa315b59364df6b"
+    },
+    "HaleyPortrait": {
+      "et": "Haley portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bb167093cd64bd2"
+    },
+    "HangingFish": {
+      "et": "Rippuv kala",
+      "source": "claude-opus-5-5",
+      "en_hash": "18ea1d100fc31a87"
+    },
+    "HangingShield": {
+      "et": "Rippuv kilp",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bf18f5f68e48b06"
+    },
+    "HarveyPortrait": {
+      "et": "Harvey portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "a06744dc6114ae23"
+    },
+    "Highway89": {
+      "et": "'Kiirtee 89'",
+      "source": "claude-opus-5-5",
+      "en_hash": "654a2ce7c3cb4f00"
+    },
+    "HousePlant": {
+      "et": "Toataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "751e965b4382dea8"
+    },
+    "Hut": {
+      "et": "'Onn'",
+      "source": "claude-opus-5-5",
+      "en_hash": "161cf4d343b32d35"
+    },
+    "IcyBanner": {
+      "et": "Jäine bänner",
+      "source": "claude-opus-5-5",
+      "en_hash": "b09eb206c2561dcc"
+    },
+    "IcyRug": {
+      "et": "Jäine vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d2efce1239ea381"
+    },
+    "IndoorHangingBasket": {
+      "et": "Toa rippkorv",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c81c5a41f5cbd4d"
+    },
+    "IndoorPalm": {
+      "et": "Toapalm",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8a76ae31a57e786"
+    },
+    "IndustrialPipe": {
+      "et": "Tööstustoru",
+      "source": "claude-opus-5-5",
+      "en_hash": "d91e71bc68a14104"
+    },
+    "IridiumFireplace": {
+      "et": "Iriidiumkamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "198c8a3f0afd3368"
+    },
+    "IridiumKrobus": {
+      "et": "Iriidium-Krobus",
+      "source": "claude-opus-5-5",
+      "en_hash": "48e0575eb1a5d501"
+    },
+    "ItHowlsInTheRain": {
+      "et": "'See ulub vihma käes'",
+      "source": "owner-feedback",
+      "en_hash": "2c55344cd7f09b0c"
+    },
+    "JColaLight": {
+      "et": "J. Cola valgusreklaam",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c0c5efc31561698"
+    },
+    "JLight": {
+      "et": "J. lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c2ad9c6c8e54ae1"
+    },
+    "JPainting": {
+      "et": "J. maal",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd70b22d71cf7d95"
+    },
+    "JadeHills": {
+      "et": "'Jaadimäed'",
+      "source": "claude-opus-5-5",
+      "en_hash": "be26ce234131e530"
+    },
+    "JadeHillsExtended": {
+      "et": "'Jaadimäed, laiendatud'",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c5f027af193c364"
+    },
+    "JojaBed": {
+      "et": "Joja voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab8398cb141f6de1"
+    },
+    "JojaBookcase": {
+      "et": "Joja raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "82bf17b01d9cd48e"
+    },
+    "JojaCatalogue": {
+      "et": "Joja mööblikataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "28dc0b4b771ec799"
+    },
+    "JojaChair": {
+      "et": "Joja tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "db891d213079d4e5"
+    },
+    "JojaCoffeeTable": {
+      "et": "Joja diivanilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa8fcf1117a8fd78"
+    },
+    "JojaColaCans": {
+      "et": "Joja Cola purgid",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e7a87d4ff58640c"
+    },
+    "JojaColaFridge": {
+      "et": "Joja Cola külmik",
+      "source": "claude-opus-5-5",
+      "en_hash": "c32c000efca89cc5"
+    },
+    "JojaColaOrnament": {
+      "et": "Joja Cola ornament",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a8d3d06eb62b35b"
+    },
+    "JojaColaPainting": {
+      "et": "Joja Cola maal",
+      "source": "claude-opus-5-5",
+      "en_hash": "a484367c73341979"
+    },
+    "JojaColaTeaTable": {
+      "et": "Joja Cola teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "433bc1191aa64972"
+    },
+    "JojaCouch": {
+      "et": "Joja diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8e175fa650c0052"
+    },
+    "JojaCrate": {
+      "et": "Joja kast",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b244b96421052b1"
+    },
+    "JojaCushion": {
+      "et": "Joja padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e407419220ae81ea"
+    },
+    "JojaDresser": {
+      "et": "Joja kummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "617fbf7f2b81868e"
+    },
+    "JojaEndTable": {
+      "et": "Joja lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "4739aa6fa55245f1"
+    },
+    "JojaFireplace": {
+      "et": "Joja kamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "89d94c8d14e6ea81"
+    },
+    "JojaHQPainting": {
+      "et": "Joja peakorteri maal",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce408d8dffd998a4"
+    },
+    "JojaLamp": {
+      "et": "Joja lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "704f35a0264a2c15"
+    },
+    "JojaRug": {
+      "et": "Joja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e172172982c270e"
+    },
+    "JojaShoppingCart": {
+      "et": "Joja ostukäru",
+      "source": "claude-opus-5-5",
+      "en_hash": "d801bbd539a8cc99"
+    },
+    "JojaStool": {
+      "et": "Joja taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cceb0e088cec6f0"
+    },
+    "JojaTable": {
+      "et": "Joja laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "8260b88a1d950045"
+    },
+    "JojaVault": {
+      "et": "Joja seif",
+      "source": "claude-opus-5-5",
+      "en_hash": "701a511e77afa609"
+    },
+    "JourneyOfThePrairieKingTheMotionPicture": {
+      "et": "'Preeria kuninga teekond: film'",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c5e75e4519adbcc"
+    },
+    "JungleDecal": {
+      "et": "Džunglikleebis",
+      "source": "owner-feedback",
+      "en_hash": "91ff6f40db7c8c05"
+    },
+    "JungleTank": {
+      "et": "Džungliakvaarium",
+      "source": "owner-feedback",
+      "en_hash": "971ebc40714b0885"
+    },
+    "JungleTorch": {
+      "et": "Džunglitõrvik",
+      "source": "owner-feedback",
+      "en_hash": "410b8119911945b5"
+    },
+    "JunimoBag": {
+      "et": "Junimo kott",
+      "source": "claude-opus-5-5",
+      "en_hash": "891ab1819a1ca69a"
+    },
+    "JunimoBed": {
+      "et": "Junimo voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cbbfbdabf77d1d5"
+    },
+    "JunimoBookcase": {
+      "et": "Junimo raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "788ab585185d15b9"
+    },
+    "JunimoBundle": {
+      "et": "Junimo pakk",
+      "source": "owner-feedback",
+      "en_hash": "ab9fcc91f63c9f0f"
+    },
+    "JunimoCatalogue": {
+      "et": "Junimo kataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "6976707f235720f7"
+    },
+    "JunimoChair": {
+      "et": "Junimo tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd30471e3eb47412"
+    },
+    "JunimoCouch": {
+      "et": "Junimo diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f142bd157de0717"
+    },
+    "JunimoCushion": {
+      "et": "Junimo padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "626f93e1af5c4021"
+    },
+    "JunimoDresser": {
+      "et": "Junimo kummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "2caa1d928b52080c"
+    },
+    "JunimoEndTable": {
+      "et": "Junimo lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "677d023e81b8abdb"
+    },
+    "JunimoFireplace": {
+      "et": "Junimo kamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "73661df18c0051e3"
+    },
+    "JunimoFlower": {
+      "et": "Junimo lill",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8492ccbc51dfa28"
+    },
+    "JunimoHut": {
+      "et": "Junimo onn",
+      "source": "claude-opus-5-5",
+      "en_hash": "5debe4599f81e5f3"
+    },
+    "JunimoLamp": {
+      "et": "Junimo lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "853f7f7d876bce49"
+    },
+    "JunimoMat": {
+      "et": "Junimo matt",
+      "source": "claude-opus-5-5",
+      "en_hash": "798be824b914a4c6"
+    },
+    "JunimoPlant": {
+      "et": "Junimo taim",
+      "source": "claude-opus-5-5",
+      "en_hash": "998b52809eed95b9"
+    },
+    "JunimoPlaque": {
+      "et": "Junimo tahvel",
+      "source": "claude-opus-5-5",
+      "en_hash": "f38daf2d5aa4f632"
+    },
+    "JunimoPlush": {
+      "et": "Junimo kaisuloom",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b5bc71b5fd5117c"
+    },
+    "JunimoPot": {
+      "et": "Junimo pott",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce89d70f2e65b238"
+    },
+    "JunimoRug": {
+      "et": "Junimo vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfa09c4e46328cb3"
+    },
+    "JunimoStar": {
+      "et": "Junimo täht",
+      "source": "claude-opus-5-5",
+      "en_hash": "797aec449ab519bd"
+    },
+    "JunimoStool": {
+      "et": "Junimo taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "643cac161d93e32f"
+    },
+    "JunimoTable": {
+      "et": "Junimo laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "1407189e015ebca4"
+    },
+    "JunimoTeaTable": {
+      "et": "Junimo teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbe5c73c0b13ac91"
+    },
+    "JunimoTree": {
+      "et": "Junimo puu",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b0181b03619c685"
+    },
+    "JunimoWallPlaque": {
+      "et": "Junimo seinatahvel",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e2eefaca62fca29"
+    },
+    "KingChair": {
+      "et": "Kuningatool",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce31ac9ed86882eb"
+    },
+    "Kitemaster95": {
+      "et": "'Tuulelohemeister '95'",
+      "source": "claude-opus-5-5",
+      "en_hash": "4815a43973c525e7"
+    },
+    "KrobusPortrait": {
+      "et": "Krobuse portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c819d04f2f1676a"
+    },
+    "LLightString": {
+      "et": "Pikk tulede kett",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc3751d0bbe175b7"
+    },
+    "LandOfClay": {
+      "et": "'Savimaa'",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e5912e36dc1784d"
+    },
+    "LargeBookPile": {
+      "et": "Suur raamatuhunnik",
+      "source": "claude-opus-5-5",
+      "en_hash": "57770fb54bc53baa"
+    },
+    "LargeBookStack": {
+      "et": "Suur raamatuvirn",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7d495a7b94a486e"
+    },
+    "LargeBrownCouch": {
+      "et": "Suur pruun diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "fda580be9f325eb3"
+    },
+    "LargeCottageRug": {
+      "et": "Suur maamaja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "58890f0e7c17656b"
+    },
+    "LargeFishTank": {
+      "et": "Suur akvaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c2485e8f4fbb4dc"
+    },
+    "LargeGreenRug": {
+      "et": "Suur roheline vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b65ca9e0f12e943"
+    },
+    "LargeJojaCrate": {
+      "et": "Suur Joja kast",
+      "source": "claude-opus-5-5",
+      "en_hash": "854c7d718902e81c"
+    },
+    "LargeJojaRug": {
+      "et": "Suur Joja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "b9aaa7ab47f880a0"
+    },
+    "LargeJunimoHut": {
+      "et": "Suur junimo onn",
+      "source": "owner-feedback",
+      "en_hash": "83c35dadd73c1ad2"
+    },
+    "LargeRedRug": {
+      "et": "Suur punane vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3b2f6ee6afc9603"
+    },
+    "LargeRetroRug": {
+      "et": "Suur retrovaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "b11d81907138f3d6"
+    },
+    "LargeWizardBookcase": {
+      "et": "Suur võluri raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "0da6a8e779c117e1"
+    },
+    "LeafyPlant": {
+      "et": "Sootaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "4400bad9c217652a"
+    },
+    "LeafyWallPanel": {
+      "et": "Lehtedega seinapaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4a0da46f9ce5edd"
+    },
+    "LeahPortrait": {
+      "et": "Leah portree",
+      "source": "owner-feedback",
+      "en_hash": "4c842734d9ce7b70"
+    },
+    "LeahsSculpture": {
+      "et": "Leah skulptuur",
+      "source": "owner-feedback",
+      "en_hash": "a2c07d4c6b1f3eb6"
+    },
+    "LgFutanBear": {
+      "et": "Suur Futani karu",
+      "source": "claude-opus-5-5",
+      "en_hash": "403c1c5fbd5126a1"
+    },
+    "Lifesaver": {
+      "et": "Päästerõngas",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd29043d62392e02"
+    },
+    "LightGreenRug": {
+      "et": "Heleroheline vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "c77d99302c1b20c6"
+    },
+    "LightLeafyWallPanel": {
+      "et": "Hele lehtedega seinapaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a10f2910a444916"
+    },
+    "LightSwitch": {
+      "et": "Lüliti",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7e41ccd053177a8"
+    },
+    "LittleBuddies": {
+      "et": "'Väikesed sõbrad'",
+      "source": "claude-opus-5-5",
+      "en_hash": "b91bc75b1e33c8b6"
+    },
+    "LittlePhotos": {
+      "et": "Väikesed fotod",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5c6e53b7e2beed5"
+    },
+    "LittleTree": {
+      "et": "'Väike puu'",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a6d58056f2ef337"
+    },
+    "LogPanel": {
+      "et": "Palgipaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "27733dbecae6cca5"
+    },
+    "LongCactus": {
+      "et": "Pikk kaktus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ae21b8fc4b92eb3"
+    },
+    "LongElixirTable": {
+      "et": "Pikk eliksiirilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "40aa78892b90a89f"
+    },
+    "LongPalm": {
+      "et": "Pikk palm",
+      "source": "claude-opus-5-5",
+      "en_hash": "f82f1a075de97f1a"
+    },
+    "LuauTable": {
+      "et": "Rannapeo laud",
+      "source": "import-todo",
+      "en_hash": "2259853d8a0e1490"
+    },
+    "LuxuryBookcase": {
+      "et": "Luksuslik raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bc200faf0e76edf"
+    },
+    "LuxuryTable": {
+      "et": "Luksuslik laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c9ccad8b3c49f6b"
+    },
+    "MahoganyBench": {
+      "et": "Mahagonipink",
+      "source": "claude-opus-5-5",
+      "en_hash": "e291a55a3da62edb"
+    },
+    "MahoganyChair": {
+      "et": "Mahagonitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "b040e718c4f84718"
+    },
+    "MahoganyDiningTable": {
+      "et": "Mahagonist söögilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "730433263b2b4730"
+    },
+    "MahoganyDresser": {
+      "et": "Mahagonikummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "9131ebfed9d54d8f"
+    },
+    "MahoganyEndTable": {
+      "et": "Mahagonist lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "9765da489b121a92"
+    },
+    "MahoganyLampEndTable": {
+      "et": "Mahagonist lambiga kõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5ebe92ad8b1f20c"
+    },
+    "MahoganyTable": {
+      "et": "Mahagonilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "32e368d349acc882"
+    },
+    "MahoganyTeaTable": {
+      "et": "Mahagonist teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "81834bf56d0010ad"
+    },
+    "ManicuredPine": {
+      "et": "Pügatud mänd",
+      "source": "claude-opus-5-5",
+      "en_hash": "e1c181513297b5ea"
+    },
+    "MaruPortrait": {
+      "et": "Maru portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "c84fa7f73bc00abd"
+    },
+    "MessyShirt": {
+      "et": "Räpane särk",
+      "source": "claude-opus-5-5",
+      "en_hash": "17cb35191c4e352f"
+    },
+    "MessyShorts": {
+      "et": "Räpased šortsid",
+      "source": "owner-feedback",
+      "en_hash": "23be4416524c94b2"
+    },
+    "MetalChair": {
+      "et": "Metalltool",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8ccfe2b188019e4"
+    },
+    "MetalWindow": {
+      "et": "Metallaken",
+      "source": "claude-opus-5-5",
+      "en_hash": "8570c4dc5e7870b7"
+    },
+    "MidnightBed": {
+      "et": "Kesköise ranna voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "69d9c2fef39525db"
+    },
+    "MidnightDoubleBed": {
+      "et": "Kesköise ranna kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b4f924cccd64afd"
+    },
+    "MinersCrest": {
+      "et": "Kaevuri vapp",
+      "source": "claude-opus-5-5",
+      "en_hash": "beb6b3f34f01baf5"
+    },
+    "ModelPlanes": {
+      "et": "Lennukimudelid",
+      "source": "claude-opus-5-5",
+      "en_hash": "63facc8b096f2293"
+    },
+    "ModelShip": {
+      "et": "Laevamudel",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab9a91b86f924c3f"
+    },
+    "ModernBench": {
+      "et": "Moodne pink",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ffee7bf93ae5679"
+    },
+    "ModernBookcase": {
+      "et": "Moodne raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "25ee56d578072a5a"
+    },
+    "ModernDiningTable": {
+      "et": "Moodne söögilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "be87666f4888ea1a"
+    },
+    "ModernDoubleBed": {
+      "et": "Moodne kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "86d0ef5af8f93f9c"
+    },
+    "ModernEndTable": {
+      "et": "Moodne lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6da0a03afbe5f14"
+    },
+    "ModernFishTank": {
+      "et": "Moodne akvaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "a175564cbeb8186b"
+    },
+    "ModernLamp": {
+      "et": "Moodne lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "341654866a583a1f"
+    },
+    "ModernRug": {
+      "et": "Moodne vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "41791086383af353"
+    },
+    "ModernTable": {
+      "et": "Moodne laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "a89d2938c84fa7d5"
+    },
+    "ModernTeaTable": {
+      "et": "Moodne teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "7546ed4f2db6357f"
+    },
+    "MoldyCouch": {
+      "et": "Hallitanud diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "9424b5f3ffff825e"
+    },
+    "MonsterDanglers": {
+      "et": "Rippuvad koletised",
+      "source": "claude-opus-5-5",
+      "en_hash": "47ece4102a8cdd9d"
+    },
+    "MonsterFireplace": {
+      "et": "Koletisekamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "4eaefb22737caeab"
+    },
+    "MonsterRug": {
+      "et": "Koletisevaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef5f8f20a3821f60"
+    },
+    "MoonTable": {
+      "et": "Kuulaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d807e9eb8c9b6497"
+    },
+    "MoonlightJelliesBanner": {
+      "et": "Kuuvalguse meduuside bänner",
+      "source": "import-todo",
+      "en_hash": "3e0bb0eb3ddab31c"
+    },
+    "MorrisPortrait": {
+      "et": "Aasta juht",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e9f8ea76638be91"
+    },
+    "MountedTrout": {
+      "et": "Topis-forell",
+      "source": "claude-opus-5-5",
+      "en_hash": "e76749ad6d25a102"
+    },
+    "MyFirstPainting": {
+      "et": "Minu esimene maal",
+      "source": "claude-opus-5-5",
+      "en_hash": "df7e0e236e85d7ba"
+    },
+    "Mysterium": {
+      "et": "'Müsteerium'",
+      "source": "claude-opus-5-5",
+      "en_hash": "30db92d1c5f86823"
+    },
+    "MysticRug": {
+      "et": "Müstiline vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "27eccff458e98d72"
+    },
+    "NaturalWondersExploringOurVibrantWorld": {
+      "et": "'Looduseimed: avastame meie elurikast maailma'",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3600d15122b67d6"
+    },
+    "NauticalRug": {
+      "et": "Meremehevaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "5632ae2636012edb"
+    },
+    "NeedlepointFlower": {
+      "et": "Tikitud lill",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d05cd8689efb1d7"
+    },
+    "NeolithicTable": {
+      "et": "Neoliitikumi laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "b58ea8f536eb5636"
+    },
+    "NightSkyDecal1": {
+      "et": "Öötaeva kleebis #1",
+      "source": "claude-opus-5-5",
+      "en_hash": "ddf90d11b9df2322"
+    },
+    "NightSkyDecal2": {
+      "et": "Öötaeva kleebis #2",
+      "source": "claude-opus-5-5",
+      "en_hash": "83e1a3be7126819c"
+    },
+    "NightSkyDecal3": {
+      "et": "Öötaeva kleebis #3",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e032aa3a7025eb5"
+    },
+    "OakBench": {
+      "et": "Tammepink",
+      "source": "claude-opus-5-5",
+      "en_hash": "c42923cc38ac0298"
+    },
+    "OakChair": {
+      "et": "Tammetool",
+      "source": "claude-opus-5-5",
+      "en_hash": "39fa07b481dece9b"
+    },
+    "OakDresser": {
+      "et": "Tammekummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c5d3a133b7b4017"
+    },
+    "OakEndTable": {
+      "et": "Tammest lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ffb9d2d77de2b18"
+    },
+    "OakLampEndTable": {
+      "et": "Tammepuust lambiga kõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b11566bf1dd897e"
+    },
+    "OakTable": {
+      "et": "Tammelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f0860ac15551218"
+    },
+    "OakTeaTable": {
+      "et": "Tammest teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "7a6759b9946a2fab"
+    },
+    "ObsidianVase": {
+      "et": "Obsidiaanvaas",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2729d7b8af931f1"
+    },
+    "OceanicRug": {
+      "et": "Ookeanivaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "e18bd8d392f4099e"
+    },
+    "OldWorldRug": {
+      "et": "Vanaaegne vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd699d9d57a82e05"
+    },
+    "OrangeOfficeStool": {
+      "et": "Oranž kontoritaburet",
+      "source": "owner-feedback",
+      "en_hash": "e325054863cb2b43"
+    },
+    "OrangeSleepingJunimo": {
+      "et": "Oranž magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "a0cbee438746fbed"
+    },
+    "OrnateLamp": {
+      "et": "Kaunistatud lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c3a22531cc50bb2"
+    },
+    "OrnateWindow": {
+      "et": "Kaunistatud aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "371473d33d31da04"
+    },
+    "Outlet": {
+      "et": "Pistikupesa",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f72997c1ef88e7a"
+    },
+    "PalmWallOrnament": {
+      "et": "Palmilehtedest seinakaunistus",
+      "source": "claude-opus-5-5",
+      "en_hash": "82d3d9aa06b4f921"
+    },
+    "PastelBanner": {
+      "et": "Pastelne bänner",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2008102a8d2db69"
+    },
+    "PatchworkRug": {
+      "et": "Lapivaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "006dae9827c03482"
+    },
+    "Pathways": {
+      "et": "'Rajad'",
+      "source": "claude-opus-5-5",
+      "en_hash": "78897fdd094b49ab"
+    },
+    "PennyPortrait": {
+      "et": "Penny portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5343334679faa89"
+    },
+    "PeriodicTable": {
+      "et": "Perioodilisustabel",
+      "source": "claude-opus-5-5",
+      "en_hash": "0479acb7dd82f40e"
+    },
+    "Physics101": {
+      "et": "'Füüsika algkursus'",
+      "source": "claude-opus-5-5",
+      "en_hash": "219aaf7c7aec192f"
+    },
+    "PierresSign": {
+      "et": "Pierre'i silt",
+      "source": "claude-opus-5-5",
+      "en_hash": "707b4fda8bfff8a0"
+    },
+    "PigPainting": {
+      "et": "Seamaal",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3a238bbb0b91b24"
+    },
+    "PinkOfficeChair": {
+      "et": "Roosa kontoritool",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1c2c40da2efc2a6"
+    },
+    "PinkPlushSeat": {
+      "et": "Roosa plüüšiste",
+      "source": "owner-feedback",
+      "en_hash": "094ac418bd134fcd"
+    },
+    "PirateDoubleBed": {
+      "et": "Piraadi kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1070f0d4f49538ec"
+    },
+    "PirateFlag": {
+      "et": "Piraadilipp",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5542d89fb98f473"
+    },
+    "PirateRug": {
+      "et": "Piraadivaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e9e9caac8e32625"
+    },
+    "PlainTorch": {
+      "et": "Lihtne tõrvik",
+      "source": "claude-opus-5-5",
+      "en_hash": "51428352dada5227"
+    },
+    "PlasmaTV": {
+      "et": "Plasmateler",
+      "source": "claude-opus-5-5",
+      "en_hash": "00de45249109ca61"
+    },
+    "PlasticBag": {
+      "et": "Kilekott",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ad5eaa6b3318e52"
+    },
+    "PlasticLawnChair": {
+      "et": "Plastikust aiatool",
+      "source": "claude-opus-5-5",
+      "en_hash": "017fae627914921f"
+    },
+    "PlasticLawnEndTable": {
+      "et": "Plastikust aia-kõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "81564366c0ad44e2"
+    },
+    "PlasticPlant": {
+      "et": "Plastiktaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4b8dddafc41078f"
+    },
+    "PlasticSapling": {
+      "et": "Plastikust taimeke",
+      "source": "claude-opus-5-5",
+      "en_hash": "034abfca8950e205"
+    },
+    "Porthole": {
+      "et": "Illuminaator",
+      "source": "claude-opus-5-5",
+      "en_hash": "df468c24269ad454"
+    },
+    "PortraitOfAMermaid": {
+      "et": "'Merineitsi portree'",
+      "source": "claude-opus-5-5",
+      "en_hash": "18a1c94b4f1800c1"
+    },
+    "PottedRedMushroom": {
+      "et": "Punane seen potis",
+      "source": "claude-opus-5-5",
+      "en_hash": "e31d1d8f606fa8df"
+    },
+    "PrimalMotion": {
+      "et": "'Ürgliikumine'",
+      "source": "claude-opus-5-5",
+      "en_hash": "a74e1fe940dbf3f4"
+    },
+    "PubTable": {
+      "et": "Pubilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7ba37fb10464f00"
+    },
+    "PurpleBook": {
+      "et": "Lilla raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d4daf850695831d"
+    },
+    "PurpleOfficeChair": {
+      "et": "Lilla kontoritool",
+      "source": "claude-opus-5-5",
+      "en_hash": "b21ce027725b2b4e"
+    },
+    "PurpleSerpentStatue": {
+      "et": "Lilla mao kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "eab9b79d879b4a99"
+    },
+    "PurpleSleepingJunimo": {
+      "et": "Lilla magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "107c750ace0547bd"
+    },
+    "PuzzleTable": {
+      "et": "Puslelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c1b10522ad4149f"
+    },
+    "PyramidDecal": {
+      "et": "Püramiidikleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cdd3253a581dd55"
+    },
+    "QueenoftheGemSea": {
+      "et": "'Kalliskivimere kuninganna'",
+      "source": "claude-opus-5-5",
+      "en_hash": "06d25884dd0a093d"
+    },
+    "RadioDesk": {
+      "et": "Raadiolaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "448a4b2e2b9e77c8"
+    },
+    "RedArmchair": {
+      "et": "Punane tugitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "29b54bf172d3b8f2"
+    },
+    "RedBook": {
+      "et": "Punane raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "f003c0777fd1b0d3"
+    },
+    "RedCottageRug": {
+      "et": "Punane maamaja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "76e3d54ce3e40332"
+    },
+    "RedCouch": {
+      "et": "Punane diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "047dc96d4100ec71"
+    },
+    "RedCushion": {
+      "et": "Punane padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ae2302074906609"
+    },
+    "RedDinerChair": {
+      "et": "Punane kohvikutool",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5e7941feffa1dc9"
+    },
+    "RedEagle": {
+      "et": "'Punane kotkas'",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ff6dacc246e5652"
+    },
+    "RedRug": {
+      "et": "Punane vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "69f7334398a493fd"
+    },
+    "RedSleepingJunimo": {
+      "et": "Punane magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "8d6273adde81fd73"
+    },
+    "RetroBanner": {
+      "et": "Retrobänner",
+      "source": "claude-opus-5-5",
+      "en_hash": "c51a09ee67c66d5c"
+    },
+    "RetroBed": {
+      "et": "Retrovoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d114bd9c1f25d97"
+    },
+    "RetroBookcase": {
+      "et": "Retroraamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcd3f4deded9ab77"
+    },
+    "RetroCabinet": {
+      "et": "Retrokapp",
+      "source": "claude-opus-5-5",
+      "en_hash": "37065cc7c7f9caff"
+    },
+    "RetroCatalogue": {
+      "et": "Retrokataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ed7b760c6f9b4e2"
+    },
+    "RetroChair": {
+      "et": "Retrotool",
+      "source": "claude-opus-5-5",
+      "en_hash": "e14835bc8ef26fd7"
+    },
+    "RetroCouch": {
+      "et": "Retrodiivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "81b8411f27ae00f2"
+    },
+    "RetroCushion": {
+      "et": "Retropadi",
+      "source": "claude-opus-5-5",
+      "en_hash": "445bb14cf1b2adc1"
+    },
+    "RetroDresser": {
+      "et": "Retrokummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc409ddaf2972c25"
+    },
+    "RetroEndTable": {
+      "et": "Retrokõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a28039250be14fb"
+    },
+    "RetroFireplace": {
+      "et": "Retrokamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "dda1a60340db51e8"
+    },
+    "RetroFlower": {
+      "et": "Retrolill",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ffc59408543b58d"
+    },
+    "RetroLamp": {
+      "et": "Retrolamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "66745a6a9e2f8e08"
+    },
+    "RetroMat": {
+      "et": "Retromatt",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a7cc2a856c4a62d"
+    },
+    "RetroPlant": {
+      "et": "Retrotaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "06eccf90019cc0f4"
+    },
+    "RetroRadio": {
+      "et": "Retroraadio",
+      "source": "claude-opus-5-5",
+      "en_hash": "8473e020e8ff586e"
+    },
+    "RetroRug": {
+      "et": "Retrovaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "710cd46d96e9b100"
+    },
+    "RetroSquareRug": {
+      "et": "Ruudukujuline retrovaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "37367c8fe11932c1"
+    },
+    "RetroStool": {
+      "et": "Retrotaburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "00c277876a5eec7b"
+    },
+    "RetroTV": {
+      "et": "Retroteler",
+      "source": "claude-opus-5-5",
+      "en_hash": "b64f26a71f09163b"
+    },
+    "RetroTable": {
+      "et": "Retrolaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "6281591d11063be4"
+    },
+    "RetroTeaTable": {
+      "et": "Retroteelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "66012e4ef3c76576"
+    },
+    "RubyCrystalBall": {
+      "et": "Rubiinist kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc3010712c64cf56"
+    },
+    "RuneRug": {
+      "et": "Ruunivaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "72e754332fe3f99c"
+    },
+    "Runes": {
+      "et": "'Ruunid'",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a156082af025035"
+    },
+    "SPine": {
+      "et": "Väike mänd",
+      "source": "claude-opus-5-5",
+      "en_hash": "8021dd47fc2bbbee"
+    },
+    "SWallFlower": {
+      "et": "Väike seinalill",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca89b8b271b3f1f5"
+    },
+    "SamPortrait": {
+      "et": "Sami portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "5778891704746112"
+    },
+    "SamsBoombox": {
+      "et": "Sami makk",
+      "source": "claude-opus-5-5",
+      "en_hash": "97bb41532bbc9df1"
+    },
+    "SamsSkateboard": {
+      "et": "Sami rula",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6e65f5f97311f35"
+    },
+    "SandyRug": {
+      "et": "Liivane vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "77ec480e98fb7c15"
+    },
+    "SebastianPortrait": {
+      "et": "Sebastiani portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "18397362ab922ce8"
+    },
+    "ShanePortrait": {
+      "et": "Shane'i portree",
+      "source": "claude-opus-5-5",
+      "en_hash": "025cac1a22522f0b"
+    },
+    "ShortBookcase": {
+      "et": "Madal raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "efd61f3cb2179537"
+    },
+    "ShortWizardBookcase": {
+      "et": "Madal võluri raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "b30d7071fab33b07"
+    },
+    "SingingStone": {
+      "et": "Laulev kivi",
+      "source": "claude-opus-5-5",
+      "en_hash": "a17fce83b94676fb"
+    },
+    "SixPackRings": {
+      "et": "Pakirõngad",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8c1a7ce6425ee27"
+    },
+    "Skeleton": {
+      "et": "Skelett",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea5f6bdc79b884c3"
+    },
+    "SkullPoster": {
+      "et": "Pealuuplakat",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dcea24b6cfdb1eb"
+    },
+    "SlothSkeletonL": {
+      "et": "Laiskloomaskelett V",
+      "source": "claude-opus-5-5",
+      "en_hash": "16107b9b2e092693"
+    },
+    "SlothSkeletonM": {
+      "et": "Laiskloomaskelett K",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ed1120c3792ba5d"
+    },
+    "SlothSkeletonR": {
+      "et": "Laiskloomaskelett P",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a48b77cc198a10b"
+    },
+    "SmallBookPile": {
+      "et": "Väike raamatuhunnik",
+      "source": "claude-opus-5-5",
+      "en_hash": "29bc408a9812ab65"
+    },
+    "SmallBookStack": {
+      "et": "Väike raamatuvirn",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f2c38b115c2cf40"
+    },
+    "SmallCrystal": {
+      "et": "Väike kristall",
+      "source": "claude-opus-5-5",
+      "en_hash": "8116c39780c87fac"
+    },
+    "SmallElixirShelf": {
+      "et": "Väike eliksiiririiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "7794167ee026bad7"
+    },
+    "SmallFishTank": {
+      "et": "Väike akvaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce553c0ea76c4dd9"
+    },
+    "SmallJojaRug": {
+      "et": "Väike Joja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "27fc29a844e924e6"
+    },
+    "SmallJunimoHut": {
+      "et": "Väike junimo onn",
+      "source": "owner-feedback",
+      "en_hash": "f8f79d8b23301126"
+    },
+    "SmallJunimoMat": {
+      "et": "Väike junimo matt",
+      "source": "owner-feedback",
+      "en_hash": "13c0987d4d29005f"
+    },
+    "SmallJunimoPlush": {
+      "et": "Väike junimo kaisuloom",
+      "source": "owner-feedback",
+      "en_hash": "af6d85f9ad39b0ae"
+    },
+    "SmallJunimoPot": {
+      "et": "Väike junimo pott",
+      "source": "owner-feedback",
+      "en_hash": "9d7ff65a4b2aca22"
+    },
+    "SmallPlant": {
+      "et": "Väike taim",
+      "source": "claude-opus-5-5",
+      "en_hash": "eba21c170b9fbc5b"
+    },
+    "SmallStackedElixirShelf": {
+      "et": "Väike virnastatud eliksiiririiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c7c906df7b97e3c"
+    },
+    "SmallWallPumpkin": {
+      "et": "Väike seinakõrvits",
+      "source": "claude-opus-5-5",
+      "en_hash": "fef0e3b5cc5b4ba5"
+    },
+    "SmallWindow": {
+      "et": "Väike aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2096c7fd7ce512a"
+    },
+    "SmallWizardBookcase": {
+      "et": "Väike võluri raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0438c9714bd901b"
+    },
+    "SnowyRug": {
+      "et": "Lumine vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e579dae03d8a3d8"
+    },
+    "SolarKingdom": {
+      "et": "'Päikesekuningriik'",
+      "source": "claude-opus-5-5",
+      "en_hash": "f47b77515b8ba816"
+    },
+    "SpilledBeverage": {
+      "et": "Mahaläinud jook",
+      "source": "claude-opus-5-5",
+      "en_hash": "e02f8e2bb9b52fd3"
+    },
+    "Spires": {
+      "et": "'Tornid'",
+      "source": "claude-opus-5-5",
+      "en_hash": "df33685b8578510a"
+    },
+    "SpiritsTable": {
+      "et": "Kangete jookide laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "753e5ac403913ce1"
+    },
+    "SquareJojaRug": {
+      "et": "Ruudukujuline Joja vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4c10caa279da90b"
+    },
+    "SquareJunimoRug": {
+      "et": "Ruudukujuline junimo vaip",
+      "source": "owner-feedback",
+      "en_hash": "dd99743e6a35617f"
+    },
+    "SquidKid": {
+      "et": "'Kalmaarilaps'",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc4e864aaae8ab57"
+    },
+    "SquirrelFigurine": {
+      "et": "Oravakuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e1bbbacc8ba98b3"
+    },
+    "StackedElixirShelf": {
+      "et": "Virnastatud eliksiiririiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "d416a465e2c946c1"
+    },
+    "StackedJojaBoxes": {
+      "et": "Virnastatud Joja kastid",
+      "source": "claude-opus-5-5",
+      "en_hash": "44a0259b4c2ec8b2"
+    },
+    "StandingGeode": {
+      "et": "Geood alusel",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0da7a04e23a0b65"
+    },
+    "Stardrop": {
+      "et": "'Tähepiisk'",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b0fec67bab5f3ad"
+    },
+    "StarportDecal": {
+      "et": "Kosmosesadama kleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "e05859bf71955308"
+    },
+    "StarryDoubleBed": {
+      "et": "Tähistaeva kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "c66760a4c0f90a16"
+    },
+    "StarryMoonRug": {
+      "et": "Tähistaeva ja kuu vaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d52b04f950edc4c"
+    },
+    "Starship": {
+      "et": "'Tähelaev'",
+      "source": "claude-opus-5-5",
+      "en_hash": "db80c318c32a6f7b"
+    },
+    "StoneFireplace": {
+      "et": "Kivikamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "c487edd8ee69b489"
+    },
+    "StoneFlooring": {
+      "et": "Kivipõrand",
+      "source": "claude-opus-5-5",
+      "en_hash": "59b7533d7e522d6b"
+    },
+    "StoneSlab": {
+      "et": "Kiviplaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce70b7e969982979"
+    },
+    "StoveFireplace": {
+      "et": "Pliitkamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "5fc91ea85f1e533c"
+    },
+    "StrawberryDecal": {
+      "et": "Maasikakleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "2133547ffc6b5f18"
+    },
+    "StrawberryDoubleBed": {
+      "et": "Maasikakaunistusega kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "9246ce86245bdf76"
+    },
+    "StumpSeat": {
+      "et": "Kännuiste",
+      "source": "claude-opus-5-5",
+      "en_hash": "f73c74e296586a6f"
+    },
+    "StumpTorch": {
+      "et": "Kännutõrvik",
+      "source": "claude-opus-5-5",
+      "en_hash": "62308231e533adc4"
+    },
+    "Sun44": {
+      "et": "'Päike #44'",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5a53e3f15cc2ba9"
+    },
+    "Sun45": {
+      "et": "'Päike #45'",
+      "source": "claude-opus-5-5",
+      "en_hash": "db37c935e25d7932"
+    },
+    "SunDunes": {
+      "et": "Päikeseluited",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f9b54c7919670ff"
+    },
+    "SunTable": {
+      "et": "Päikeselaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "76c176e64dbacb58"
+    },
+    "SwirlRug": {
+      "et": "Keerisvaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3236db8115b8c5e"
+    },
+    "TablePlant": {
+      "et": "Lauataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fd8d970704ca1a4"
+    },
+    "TallHousePlant": {
+      "et": "Kõrge toataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "918132f194f4cdd5"
+    },
+    "TheBraveLittleSapling": {
+      "et": "'Väike vapper idu'",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c3edf3b23d33f44"
+    },
+    "TheMiracleAtColdstarRanch": {
+      "et": "'Ime Coldstari rantšos'",
+      "source": "owner-feedback",
+      "en_hash": "85029b4836b13647"
+    },
+    "TheMuzzamaroo": {
+      "et": "'Muzzamaroo'",
+      "source": "claude-opus-5-5",
+      "en_hash": "18ffa3d9183041d6"
+    },
+    "TheSerpent": {
+      "et": "'Madu'",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdf143f976f84089"
+    },
+    "TheZuzuCityExpress": {
+      "et": "'Zuzulinna ekspress'",
+      "source": "owner-feedback",
+      "en_hash": "211077093607c81f"
+    },
+    "ThreeTrees": {
+      "et": "'Kolm puud'",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8767caf3f607844"
+    },
+    "Tire": {
+      "et": "Rehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "09bea92f8e1864be"
+    },
+    "TopazCrystalBall": {
+      "et": "Topaasist kristallkuul",
+      "source": "claude-opus-5-5",
+      "en_hash": "1086d8356969074f"
+    },
+    "TopiaryTree": {
+      "et": "Vormipuu",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf89d253134b5bf9"
+    },
+    "TotemPole": {
+      "et": "Totemipost",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7a49bd3e0adbd74"
+    },
+    "TrashCatalogue": {
+      "et": "Prahikataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ae2c697a6f4be4f"
+    },
+    "TreeColumn": {
+      "et": "Puusammas",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9d1120ae19c1413"
+    },
+    "TreeoftheWinterStar": {
+      "et": "Talvetähe puu",
+      "source": "import-todo",
+      "en_hash": "b99ad7545be7ecaf"
+    },
+    "TriangleWindow": {
+      "et": "Kolmnurkne aken",
+      "source": "claude-opus-5-5",
+      "en_hash": "c583aaae70d8285a"
+    },
+    "TropicalBed": {
+      "et": "Troopiline voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "398f48525883409c"
+    },
+    "TropicalChair": {
+      "et": "Troopiline tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e26fba17077bd40"
+    },
+    "TropicalDoubleBed": {
+      "et": "Troopiline kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c4fc7c87d1f9d63"
+    },
+    "TropicalFish173": {
+      "et": "'Troopiline kala #173'",
+      "source": "claude-opus-5-5",
+      "en_hash": "49db5d9a29753867"
+    },
+    "TropicalTV": {
+      "et": "Troopiline teler",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2414aefa341ec98"
+    },
+    "UprightPiano": {
+      "et": "Pianiino",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a8c939fee82fe32"
+    },
+    "VGAParadise": {
+      "et": "'VGA paradiis'",
+      "source": "claude-opus-5-5",
+      "en_hash": "6af0405bee577b0e"
+    },
+    "VanillaVilla": {
+      "et": "'Vanillivilla'",
+      "source": "claude-opus-5-5",
+      "en_hash": "39ff8a4feee44df2"
+    },
+    "Vista": {
+      "et": "'Vaade'",
+      "source": "claude-opus-5-5",
+      "en_hash": "28b0e49d86e9bf0a"
+    },
+    "VoidSwirls": {
+      "et": "'Tühjuse keerised'",
+      "source": "claude-opus-5-5",
+      "en_hash": "c36483f1266bdb6e"
+    },
+    "VolcanoPhoto": {
+      "et": "Foto 'Vulkaan'",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b9ea2f82bd0296f"
+    },
+    "WallBasket": {
+      "et": "Seinakorv",
+      "source": "claude-opus-5-5",
+      "en_hash": "62bbdca3b4f69d3e"
+    },
+    "WallCactus": {
+      "et": "Seinakaktus",
+      "source": "claude-opus-5-5",
+      "en_hash": "21fab426e83b46b1"
+    },
+    "WallClock": {
+      "et": "Seinakell",
+      "source": "claude-opus-5-5",
+      "en_hash": "94b3a8d7bbdc19d7"
+    },
+    "WallFlower": {
+      "et": "Seinalill",
+      "source": "claude-opus-5-5",
+      "en_hash": "141cc48ddba4cf6e"
+    },
+    "WallPalm": {
+      "et": "Seinapalm",
+      "source": "claude-opus-5-5",
+      "en_hash": "312ae6fcadcbdd6a"
+    },
+    "WallPumpkin": {
+      "et": "Seinakõrvits",
+      "source": "claude-opus-5-5",
+      "en_hash": "e19c46939ee1b230"
+    },
+    "WallSconce": {
+      "et": "Seinalamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "2056514e4469ddae"
+    },
+    "WallSword": {
+      "et": "Seinamõõk",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2355009a460f226"
+    },
+    "WallflowerPal": {
+      "et": "Seinalillesõber",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6ffdd9eb9a309b2"
+    },
+    "WalnutBench": {
+      "et": "Pähklipuust pink",
+      "source": "claude-opus-5-5",
+      "en_hash": "a882e655802ea407"
+    },
+    "WalnutChair": {
+      "et": "Pähklipuust tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "31f758801fcfc21d"
+    },
+    "WalnutDresser": {
+      "et": "Pähklipuust kummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ab6e057b5de8598"
+    },
+    "WalnutEndTable": {
+      "et": "Pähklipuust lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "6123854cd7cd5eda"
+    },
+    "WalnutLampEndTable": {
+      "et": "Pähklipuust lambiga kõrvallaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "76891ab0d0a8c79b"
+    },
+    "WalnutTable": {
+      "et": "Pähklipuust laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b59968fe10e5a04"
+    },
+    "WalnutTeaTable": {
+      "et": "Pähklipuust teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3edb205d9c1318f"
+    },
+    "WaterPetBowl": {
+      "et": "Lemmiklooma veekauss",
+      "source": "claude-opus-5-5",
+      "en_hash": "869707e14b2b6507"
+    },
+    "WildDoubleBed": {
+      "et": "Looduslik kaheinimesevoodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "70e8ecaaa5be03e7"
+    },
+    "WineTable": {
+      "et": "Veinilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "70a4194eba4bcf09"
+    },
+    "WinterBanner": {
+      "et": "Talvebänner",
+      "source": "claude-opus-5-5",
+      "en_hash": "03119381a0f222df"
+    },
+    "WinterChair": {
+      "et": "Talvetool",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b4f5bb101751ce1"
+    },
+    "WinterDiningTable": {
+      "et": "Talvine söögilaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d975f9ed2d9bce8"
+    },
+    "WinterEndTable": {
+      "et": "Talvine lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd4476eeea2d9196"
+    },
+    "WinterTable": {
+      "et": "Talvelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8abb3d9d8bc1209"
+    },
+    "WinterTreeDecal": {
+      "et": "Talvepuu kleebis",
+      "source": "claude-opus-5-5",
+      "en_hash": "0465865dc9160b3d"
+    },
+    "WitchBroom": {
+      "et": "Nõialuud",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2d5ae35701e48bf"
+    },
+    "WizardBed": {
+      "et": "Võluri voodi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1397169ba1153923"
+    },
+    "WizardBookcase": {
+      "et": "Võluri raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "31ac0083f6b5c9d7"
+    },
+    "WizardBookshelf": {
+      "et": "Võluri raamaturiiul",
+      "source": "claude-opus-5-5",
+      "en_hash": "be44d891bd693f2f"
+    },
+    "WizardCatalogue": {
+      "et": "Võluri kataloog",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0371e60c803e7ce"
+    },
+    "WizardChair": {
+      "et": "Võluri tool",
+      "source": "claude-opus-5-5",
+      "en_hash": "badb99aab4122a8c"
+    },
+    "WizardCouch": {
+      "et": "Võluri diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "9550f8f9b67ef198"
+    },
+    "WizardCushion": {
+      "et": "Võluri padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "07393a64a87d6d76"
+    },
+    "WizardDresser": {
+      "et": "Võluri kummut",
+      "source": "claude-opus-5-5",
+      "en_hash": "52df93efed6855a5"
+    },
+    "WizardEndTable": {
+      "et": "Võluri lisalaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cfe7b449114fbd3"
+    },
+    "WizardFireplace": {
+      "et": "Võluri kamin",
+      "source": "claude-opus-5-5",
+      "en_hash": "409f0b7e3cceaf77"
+    },
+    "WizardLamp": {
+      "et": "Võluri lamp",
+      "source": "claude-opus-5-5",
+      "en_hash": "161f9d8367d89271"
+    },
+    "WizardStool": {
+      "et": "Võluri taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "54a4b31185e5bb42"
+    },
+    "WizardStudy": {
+      "et": "Võluri kirjutuslaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "1277e88a4a8699ae"
+    },
+    "WizardTable": {
+      "et": "Võluri laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8eb7c2437250245"
+    },
+    "WizardTeaTable": {
+      "et": "Võluri teelaud",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aa49859b7c2016f"
+    },
+    "WizardTower": {
+      "et": "'Võluri torn'",
+      "source": "owner-feedback",
+      "en_hash": "7f504792072c2c68"
+    },
+    "WoodPanel": {
+      "et": "Puitpaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "397fbf5b7b77d641"
+    },
+    "WoodcutRug": {
+      "et": "Puulõikevaip",
+      "source": "claude-opus-5-5",
+      "en_hash": "47ac714120191518"
+    },
+    "WoodsyCouch": {
+      "et": "Metsamaja diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "359427f8b59fbbea"
+    },
+    "WorldMap": {
+      "et": "Maailmakaart",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c711ffcc45b669b"
+    },
+    "Wrapper": {
+      "et": "Kommipaber",
+      "source": "claude-opus-5-5",
+      "en_hash": "6245d2f0ea7a1d04"
+    },
+    "WumbusStatue": {
+      "et": "Wumbuse kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2b2e0aece096aaf"
+    },
+    "YellowArmchair": {
+      "et": "Kollane tugitool",
+      "source": "claude-opus-5-5",
+      "en_hash": "62907a431d5e57d4"
+    },
+    "YellowBook": {
+      "et": "Kollane raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "b29f1263472c36d4"
+    },
+    "YellowCouch": {
+      "et": "Kollane diivan",
+      "source": "claude-opus-5-5",
+      "en_hash": "b20a64f4ba6c0c04"
+    },
+    "YellowCushion": {
+      "et": "Kollane padi",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac5b31d20986486f"
+    },
+    "YellowSleepingJunimo": {
+      "et": "Kollane magav junimo",
+      "source": "owner-feedback",
+      "en_hash": "26bd500c7137b109"
+    }
+  },
+  "untranslated": {
+    "CCFishTank": "c2710b447212c05d",
+    "CalicoFalls": "cbccbd190ff7bd6e",
+    "Groovy": "1e3599abc7c320c5",
+    "J": "6da43b944e494e88",
+    "UFO": "b84cd3c3405c0475",
+    "Wumbus": "7dac065d02721b42"
+  }
+}

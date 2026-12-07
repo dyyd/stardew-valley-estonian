@@ -206,6 +206,27 @@ JojaMart jääb JojaMartiks. Salongi ja salooni asemel on tekstis **kõrts**.
 
 Peod on samuti tõlgitud: Egg Festival on Munapüha, Flower Dance on Lilletants, Feast of the
 Winter Star on Talvetähe pidu ja ülejäänud peod käivad sama moodi.
+## Tõlked gitis ja paki ise ehitamine
+
+Pakis olev eestikeelne tekst on hoidlas kaustas `data/translations/` (issue #64): iga rea kohta
+eestikeelne tekst, kes selle tegi (`source`) ja ingliskeelse algrea räsi (`en_hash`). Mängu enda
+teksti (inglise ega ametlikke tõlkeid) seal ei ole. Oma mängu failidest saab sama paki ehitada nii:
+
+```
+uv run python -m sdvet.extract ~/sdvet/content-unpacked minu.db
+uv run python -m sdvet.import_translations minu.db --report import-report.md
+uv run python -m sdvet.build --db minu.db --groups ui,items,dialogue,events,mail,maps,other --out "pack/[CP] Eesti keel"
+```
+
+Kui mängu ingliskeelne rida on vahepeal muutunud, imporditakse tõlge **aegununa** (stale): seda ei
+saadeta pakki (mäng näitab inglise teksti), raport loetleb need ja ülevaatustööriista filter
+„Stale import“ näitab neid, kuni keegi rea uuesti salvestab. Koordinaator uuendab ekspordi pärast
+igat ülevaatusringi käsuga `uv run python -m sdvet.export_translations` (CI kontrollib vormingut:
+`--check`). Mängu uuenduse järel näitab `uv run python -m sdvet.update_check --content UUS_SISU`,
+millised read, pildialad ja fondid muutusid; vaata [notes/game-update-safety.md](notes/game-update-safety.md).
+Kogu töö andmebaas (kõik mustandid, ülevaatused ja hinded, ilma mängu tekstita) on eraldi harus
+`db-backup`, mida kunagi main-i ei liideta; seda uuendab `uv run python tools/backup_db_branch.py --push`.
+
 ## Probleemidest teatamine
 
 Ava GitHubis uus [issue](https://github.com/dyyd/stardew-valley-estonian/issues) ja kirjelda, mida

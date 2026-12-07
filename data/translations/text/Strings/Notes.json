@@ -1,0 +1,113 @@
+{
+  "asset": "Strings/Notes",
+  "rows": {
+    "0": {
+      "et": "Nõuandeid põllunduseks--\n*Kasuta väetist, et parandada saagi kvaliteeti, vähendada tööd või kiirendada kasvu.\n*Viljapuud kasvavad terve aastaaja, aga vajavad väga vähe hoolt. Hoia uue istiku vahetu ümbrus tühjana, muidu ei pruugi see korralikult kasvada.\n*Taimed hukkuvad kohe, kui aastaaeg lõpeb, välja arvatud need, mis kasvavad mitu aastaaega (nt mais).\n*Mõned taimed, näiteks lehtkapsas ja nisu, tuleb koristada vikatiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "abd078eeeb00b97a"
+    },
+    "1": {
+      "et": "…See raamat on Marnie kirjutatud.\n \"Loomad on väga tundlikud. Neile meeldib, kui neid iga päev paitatakse, ja nad söövad meelsamini õues rohtu kui kuiva heina. Vihma käes õues olla neile aga ei meeldi. Õnnelikud loomad annavad kvaliteetsemat toodangut!\"",
+      "source": "real-spelling-punct",
+      "en_hash": "8f58cb69d3e70f1f"
+    },
+    "2": {
+      "et": "Korilusest\n Kohalikud metsad ja mäed on suurepärased kohad looduse andide leidmiseks! Hea korilane puhastab need alad umbrohust, kändudest ja kividest, et looduslikel taimedel oleks palju ruumi kasvada!\nKogenud korilased teavad saladust, kuidas metsikuid taimi kasvatada nii, et neid saab ka talus kasvatada. Kas pole hämmastav?",
+      "source": "claude-opus-5-5",
+      "en_hash": "69c249d5beef1549"
+    },
+    "3": {
+      "et": "Kalamees, I vaatus:\nTex: Gordy, kuidas sa nii palju kala püüad? Mul võtab see terve igaviku!\nGordy: Sa pead otsustama saada tõeliseks kalameheks… ja aja jooksul hakkad kiiremini püüdma!\nTex: Sa tahad öelda, et kui ma oma kalapüügioskust arendan, hakkan kiiremini kala püüdma?\nGordy: Just nii. Ühel päeval võid isegi õppida oma ujukeid meisterdama, mis teeb sind veelgi osavamaks. Ja nüüd kao!",
+      "source": "real-spelling-punct",
+      "en_hash": "608991e6a9f895e5"
+    },
+    "4": {
+      "et": "  Kui sügavale kaevandus ulatub?\n Selle küsimuse üle on aastate jooksul pead murdnud paljud Stardew Valley maadeuurijad… Tõde on see, et keegi ei tea. Või vähemalt ei räägi nad seda kellelegi.\nKahjuks ei naase paljud neist, kes kaevandusse sügavale lähevad, enam kunagi…\nSiiski on mõned julged seiklejad sügavale kaevandusse rännanud ja huvitavate lugudega tagasi tulnud.\n Väidetavalt on kaevanduses kolm selgelt eristuvat ala, igaühel omad koletised ja aarded.\nMõned seiklejad räägivad hiiglaslikest maa-alustest järvedest ja kummalistest olenditest… Aga ühtki neist väidetest pole tõestatud.",
+      "source": "real-spelling-punct",
+      "en_hash": "8dd372478cd84de1"
+    },
+    "5": {
+      "et": "Vana taluniku päevik:\n Olen siin nüüd aasta olnud ja hakanud kohalike linnaelanikega sõbrustama. See on küll suurepärane tunne! Ja nad saadavad mulle postiga kingitusi ja pere salaretsepte ka! See on tõesti abiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "edeaeb85ee8fc64b"
+    },
+    "6": {
+      "et": "\"Hernehirmutised\"\n Kui sa oma talus palju taimi kasvatama hakkad, võid oodata vareste külaskäike. Hommikul võid avastada, et mõni vares on su raskest tööst endale hommikusöögi teinud!\nÜks viis neid tüütuid vareseid su saagist eemal hoida on panna taimede lähedale hernehirmutised.\nPea meeles, et hernehirmutise ulatus on piiratud, nii et suure talu jaoks läheb neid vaja mitu.\nHernehirmutised peavad arvet, mitu varest nad on eemale peletanud. Selle järgi saad aru, kas nad on kasulikus kohas.\n\n* \"Kogutavad hernehirmutised\" pole ainult iluks! Need töötavad täpselt nagu tavaline mudel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60e3cf310e62cd12"
+    },
+    "7": {
+      "et": "Tähepiisa saladus\n--\nJuba tuhandeid aastaid on inimesi paelunud tähepiiskade salapärane vägi… aga keegi ei tea, kust need pärit on!\n Kummaliste viljade juhtiv uurija professor R. J. Kutler ütleb nii: \"Oleme meteoriitidelt leidnud geneetilise materjali jälgi, mis meenutavad väga tähepiiska, kuid vastavust pole tõestatud.\"\nOlgu nende päritolu milline tahes, väidetavalt on see omapärane vili erakordselt maitsev… ja mõned väidavad isegi, et see annab sööjale erilise väe.",
+      "source": "real-spelling-punct",
+      "en_hash": "aa3a899b8a729ea9"
+    },
+    "8": {
+      "et": "Preeria kuninga teekond -- menuk-videomäng!\n\nKas teadsid? Kõik, kes \"Preeria kuninga teekonna\" läbi mängivad, osalevad automaatselt eriauhinna loosimises!\n\nKas teadsid? Mängu looja on öelnud, et peategelane põhineb päriselt elanud isikul… tõelisel kauboikangelasel ühelt Kalliskivimere Preeriasaarelt!",
+      "source": "owner-feedback",
+      "en_hash": "c72b64b4d8809295"
+    },
+    "9": {
+      "et": "-- Uurimus teemantide leidumisest --\n\n Pärast aastatepikkust uurimistööd kaevanduses usun, et olen teemantide sageduse kohta midagi teada saanud.\nMu uurimus hõlmas ainult kaevanduses laiali olevaid kive… neid, mida purustatakse kirkaga. Mineraalide saak muudest allikatest vajab veel uurimist.\nTeemandid paistavad tekkivat alles kaevanduse 50. tasandil või sügavamal. 50. tasandil on umbes 1 kivi 500-st teemandirikas.\n Pärast 50. tasandit näib teemantide tekkesagedus kasvavat umbes 0,000016 võrra tasandi kohta. Üsna haruldane kalliskivi!\n-M. Jasper",
+      "source": "real-spelling-punct",
+      "en_hash": "cd4de037a019905b"
+    },
+    "10": {
+      "et": "-~-Pruulmeistri käsiraamat-~-\n   Ah… pruulimine!\nPärmi rikkalik lõhn seedripuust pööningul… Värskelt lõigatud humala lillelised noodid talveõhtul… aga ma kaldun kõrvale. Sind huvitab ilmselt rohkem pruulimise praktiline pool…\nPruulimiseks on sul vaja käärimisvaati. Käärimisvaadi jooniste väljamõtlemise jätan sinu hooleks.\nKäärimisvaadis saab valmistada mitut sorti tooteid. Kui sinna panna köögivilju, tuleb mahl. Mahl valmib kõige kiiremini.\nKui panna käärimisvaati nisu, tuleb õlu. Õlu valmib omajagu aega, kuid on üsna tulus.\nKui panna käärimisvaati humalat, tuleb armastatud \"hele õlu\".\nPane käärimisvaati puuvilju, et teha veini. Vein valmib kõige kauem, aga parimatest puuviljadest tehtud vein on päris palju väärt!\nOle oma käärimisvaadiga kannatlik… kui see on täiesti vaikne, on toode valmis. Ja joo ainult mõõdukalt, muidu kahetsed kindlasti!",
+      "source": "real-spelling-punct",
+      "en_hash": "6fd494a9d7805851"
+    },
+    "11": {
+      "et": "Kääbuste saladused\nKääbused nimetavad end \"Smoluanu\"… mis tähendab tõlkes \"taevarahvas\". Kummaline nimi rahvale, kes elab sügaval maa all, kas pole?\nKääbuste teine saladus on arenenud tehnoloogia, mis neil väidetavalt on. Sellised tõendid on pannud mind kolleegide pilkamisest hoolimata välja käima uue teooria:\nUsun, et kääbused on kunagise kõrgelt arenenud tsivilisatsiooni jäänused, kelle planeetidevaheline sõiduk ammu sellele planeedile kukkus.\nOletan, et see kääbuste kosmoselaev tungis sügavale maa alla… ja aja jooksul kohanesid kääbused oma uue maa-aluse keskkonnaga.\n Kolleegid küsivad: \"Miks nad siis maa peale elama ei tulnud?\" …Võib-olla oli nende vanal planeedil paksem atmosfäär, mis kaitses neid tähekiirguse eest, ja nad lihtsalt ei suuda meie päikesevalguses ellu jääda.\n See seletaks, miks nad tulevad maapinnale ainult öösiti, et meie majadest vajalikku võtta…\n\n-M. Jasper",
+      "source": "real-spelling-punct",
+      "en_hash": "9d7cc81c42f3e291"
+    },
+    "12": {
+      "et": "Valik Yoba raamatust\n\nEnne aegade algust oli vaid lõputu kuldne valgus.\n Valgus hüüdis iseennast…\"Yoba\".\nYoba tahtis enamat.\nYoba keerutas kuldse valguse keeriseks. Yoba keerutas ja keerutas, kuni keerise silma tekkis auk.\nSellest august tärkas seeme.\nYoba silus kuldset valgust.\nYoba silus ja silus ning valgus muutus mullaks.\nSellesse mulda istutas Yoba seemne.\nSeeme idanes ja vaata! Taeva poole tõusis väänlev, kobav väät, heites kuldsesse tühjusse vingerdava varju.\n11 päeva pärast kandis väät vilja.\nOma teadjas tarkuses koorus Yoba viljalt sitke kesta ja nägi, et selle sees oli maailm.\nJa nii saigi maailm alguse.",
+      "source": "real-spelling-punct",
+      "en_hash": "990e056ec8e75eef"
+    },
+    "13": {
+      "et": "Abielujuhend talunikele\nEnne kui kellelegi abieluettepaneku teed, pead temaga mõnda aega käima (küsi kelleltki kohtingut, kinkides talle Pierre'i poest ostetud lillekimbu).\n Kui oled valmis suure küsimuse esitama, pead talle andma \"merineitsi ripatsi\". Kõik teavad, mida see tähendab, kui sa kellelegi sellise kingid.\n Räägitakse, et tormistel päevadel ilmub Stardew Valleysse ühe vana meremehe vaim, kes hoiab käes just sellist ripatsit.\n Pärast pulmatseremooniat kolib su kaasa sinu juurde. Ära unusta oma abikaasat hästi kohelda… Kingitused meeldivad talle ka pärast pulmi!\n\n(Rahastas Pierre)",
+      "source": "real-spelling-punct",
+      "en_hash": "439bdc6ceffd1753"
+    },
+    "14": {
+      "et": "Kalamees, II vaatus:\nTex: Gordy, räägi mulle oma parim kalamehelugu.\nGordy: *sügav ohe*…Ma olen oma elu jooksul palju suuri kalu püüdnud…Ja mõned väga haruldased ja raskesti püütavad ka…Aga üht kala püüdsin ma kolm päeva ja kolm ööd\nGordy: Ma kutsun seda kala… \"Legendiks\". Ta oli hiiglaslik elukas… Ja mida kõvemini ma õngenöörist tirisin, seda kõvemini tiris tema vastu. Lasin hetkeks valvsuse käest ja ta murdis mu paadi pooleks. Sestsaadik pole ma enam kalal käinud.\nTex: Kas sa arvad, et keegi ta kunagi kätte saab?\nGordy: Hmm… Kui see inimene oleks kalapüügi meister, püüaks enne kõik teised haruldased kalad ja sööks just õiget toitu… siis võib-olla. Aga eelkõige pead sa vett austama, poeg.\nTex:…poeg? Kas sa tahad öelda… et sa oled…\n …m…minu isa?\nGordy: Jah, mu poiss.\n\n**Dramaatiline muusika, eesriie langeb**",
+      "source": "real-spelling-punct",
+      "en_hash": "b979ea19e91a13ad"
+    },
+    "15": {
+      "et": "Tehnikaülevaade!\n\nHiljuti avaldati joonised keeruka masina jaoks, mille nimi on \"kristalaarium\".\n See masin suudab kasvatada kristalle peaaegu eimillestki, pakkudes omanikule lõputult väärtuslikke kalliskive!\nSee töötab nii: pane kristalaariumi enda valitud kalliskivi…\nja nüüd ole kannatlik, see võib võtta mitu päeva… aga lõpuks kasvatab kristalaarium koopia sellest, mille sinna panid!\nKui see enam ei vappu, on koopia valmis. Kui oma kalliskivi välja võtad, hakkab kristalaarium kohe uue klooni kallal tööle… Sa ei pea seda kunagi uuesti täitma, kui sa just ei taha kalliskivi liiki vahetada!\nKahjuks ei tööta kristalaarium üliharuldase kalliskiviga, mida tuntakse nime all \"prismaatiline kild\"… Mingil põhjusel mõjutab killu elektromagnetväli kristalaariumi negatiivselt.",
+      "source": "real-spelling-punct",
+      "en_hash": "b27d4b81742fbe54"
+    },
+    "16": {
+      "et": "Legendaarsete kalade saladused\n\nKalamehed räägivad viiest haruldasest ja ainulaadsest kalast, mida suudavad püüda vaid osavad õngitsejad. Kui need on kord püütud, ei ilmu need enam kunagi.\n\nPurpurkala elab suvel soojas ookeanivees. Teda on nähtud ranna kaugemas idaosas.\n\nLiustikukala, keda kohtab ainult talvel, saab püüda Tuhamahla metsa noolekujulise saare lõunatipu juures… kohas, kus jõgi ookeani suubub.\n\nMerikuradit on nähtud sügisel linnast põhja pool, kus jõgi mägedest alla voolab.\n\nRäägitakse ka kummalisest, väändunud kalast, kes elab kanalisatsioonis.\n\n\n\nViimane kala, mille liiki pole kunagi varem püütud, on tuntud lihtsalt kui \"legend\". Räägitakse, et ta elab mägijärve põhjas vettinud palgis ja ujub välja vaid vihmastel kevadpäevadel, et konnakudu näksida. Ainult kõige osavam kalamees võib loota teda püüda.\n\nHarjuta kalapüüki, ole järjekindel ja lõpuks püüad ka need tabamatud kalad. Austa kindlasti vett ja ära püüa ökosüsteemist liiga palju kala.",
+      "source": "owner-feedback",
+      "en_hash": "40148ff2b6cfcb8a"
+    },
+    "17": {
+      "et": "…Nägin Pelikanilinnast välja viivas tunnelis midagi imelikku. Pimeduses on peidus väike uks. Lahti ma seda küll ei saanud.\n\n-Gunther",
+      "source": "owner-feedback",
+      "en_hash": "f71c205b2602b59f"
+    },
+    "18": {
+      "et": "Gunther kirjutab: Vau, sinu abiga on sellest raamatukogust tõesti midagi vahvat saanud! Suur-suur aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc8509d8a25d4969"
+    },
+    "19": {
+      "et": "Goblinid^M. Jasper^^Liik, keda üldiselt tuntakse \"goblinite\" nime all, näib olevat pärit kauge kirde metsadest, Sinisoo küngastest kaugemalt. Neil on roheline nahk, erepunased silmad ja vänge lõhn, nii et esimene kohtumine goblinitega võib kogenematule rändurile hirmutav olla.^^Vaatamata häirivale välimusele on goblinite vaimsed ja emotsionaalsed võimed inimestega sarnased ning neil pole raskusi meie kommete ja keelte õppimisega. Goblinid, keda ma olen kohanud, on olnud üsna sõbralikud ja lahked, kui olen näidanud, et ma ei taha neile halba. Kahjuks on inimeste sajanditepikkune umbusk ja halb kohtlemine viinud paljud goblinid nõidade, võlurite, nekromantide ja muude kahtlaste tegelaste teenistusse.^^Goblinite traditsiooniline toit koosneb peamiselt tõugulihast, tavaliselt goblinite kodumetsas elavatest suurtest ja mahlastest tõukudest. Erilistel puhkudel maiustavad goblinid millegagi, mida kutsutakse \"tühjusemajoneesiks\"… seda peetakse vist kogu goblinite köögi suurimaks delikatessiks.",
+      "source": "owner-feedback",
+      "en_hash": "a1ec6bded4b64e4f"
+    },
+    "Missing": {
+      "et": "Siit on üks raamat puudu…",
+      "source": "real-spelling-punct",
+      "en_hash": "b3dff91f3bb73ce0"
+    }
+  },
+  "untranslated": {
+    "20": "eda56871126393a7"
+  }
+}

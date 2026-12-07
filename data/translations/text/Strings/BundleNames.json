@@ -1,0 +1,101 @@
+{
+  "asset": "Strings/BundleNames",
+  "rows": {
+    "Aquatic Jelly": {
+      "et": "Veeželeede",
+      "source": "owner-feedback",
+      "en_hash": "6ce6cdc6a8583b6a"
+    },
+    "Bookworm's": {
+      "et": "Raamatuussi",
+      "source": "claude-opus-5-5",
+      "en_hash": "37929ff55a96de9e"
+    },
+    "Brewer's": {
+      "et": "Õllepruulija",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e0c561c985eecb5"
+    },
+    "Children's": {
+      "et": "Laste",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bcebd6bc304e255"
+    },
+    "Engineer's": {
+      "et": "Inseneri",
+      "source": "claude-opus-5-5",
+      "en_hash": "889743022831195d"
+    },
+    "Fish Farmer's": {
+      "et": "Kalakasvataja",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ca0f6f1a2270a7e"
+    },
+    "Forager's": {
+      "et": "Korilase",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe6014c21d677074"
+    },
+    "Forest": {
+      "et": "Metsa",
+      "source": "claude-opus-5-5",
+      "en_hash": "eed88b3afe90b755"
+    },
+    "Garden": {
+      "et": "Aia",
+      "source": "claude-opus-5-5",
+      "en_hash": "e462ccce40514da7"
+    },
+    "Helper's": {
+      "et": "Abilise",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bf3edee9f0fe8f3"
+    },
+    "Home Cook's": {
+      "et": "Koduköögi",
+      "source": "owner-feedback",
+      "en_hash": "fe3238f3c196d91c"
+    },
+    "Master Fisher's": {
+      "et": "Kalurimeistri",
+      "source": "claude-opus-5-5",
+      "en_hash": "180a73e59e30bbf6"
+    },
+    "Quality Fish": {
+      "et": "Kvaliteetkala",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b2eafa2498efe92"
+    },
+    "Rare Crops": {
+      "et": "Haruldaste saakide",
+      "source": "claude-opus-5-5",
+      "en_hash": "0bd2dfcf00df027a"
+    },
+    "Spirit's Eve": {
+      "et": "Vaimude õhtu",
+      "source": "import-todo",
+      "en_hash": "beb263016753f23e"
+    },
+    "Sticky": {
+      "et": "Kleepuvate asjade",
+      "source": "claude-opus-5-5",
+      "en_hash": "8747176853dbc234"
+    },
+    "Treasure Hunter's": {
+      "et": "Aardeküti",
+      "source": "claude-opus-5-5",
+      "en_hash": "bac5f7f92c8b9cf0"
+    },
+    "Wild Medicine": {
+      "et": "Looduslike ravimite",
+      "source": "claude-opus-5-5",
+      "en_hash": "678426d505126141"
+    },
+    "Winter Star": {
+      "et": "Talvetähe peo",
+      "source": "import-todo",
+      "en_hash": "4aef7495f71c5530"
+    }
+  },
+  "untranslated": {}
+}

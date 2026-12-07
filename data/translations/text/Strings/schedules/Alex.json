@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/Alex",
+  "rows": {
+    "Sun.000_married": {
+      "et": "Hei, @! Võid meiega mängu vaadata, kui tahad, aga kui sul on kiire, pole hullu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfef006a0577f0ef"
+    },
+    "Sun.000": {
+      "et": "%Alex on mängust täiesti haaratud. Ta ei märka sind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d568ab1cd851b0eb"
+    },
+    "marriage_Mon.000": {
+      "et": "Olen siin terve päeva. Mu vanavanemad ei jää nooremaks…",
+      "source": "real-spelling-punct",
+      "en_hash": "ad5ea4c0f01c80a8"
+    },
+    "summer_16.000": {
+      "et": "Tere. Eh, väänasin just pahkluu välja. Vaatan, kas saan selle teibiga kinni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74acbc3fe5635c63"
+    },
+    "summer_16.001": {
+      "et": "Jah, jah… Mul on kõik hästi, doktor. Teibi see lihtsalt kinni, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "c2c4a4f5633c1f77"
+    },
+    "winter_17.000": {
+      "et": "Kas oled merineitsite etendust näinud? See on mu lemmik…",
+      "source": "real-spelling-punct",
+      "en_hash": "90537bd49de4355e"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,210 @@
+{
+  "asset": "Strings/credits",
+  "rows": {
+    "5": {
+      "et": "[3] Stardew Valley looja:",
+      "source": "claude-opus-5-5",
+      "en_hash": "480e60c661c0c597"
+    },
+    "8": {
+      "et": "[3] Uuendus 1.6:",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae17ff4bd880dc53"
+    },
+    "16": {
+      "et": "[3] Uuendus 1.5:",
+      "source": "claude-opus-5-5",
+      "en_hash": "e42236dc03b0cb9b"
+    },
+    "20": {
+      "et": "[3] Mitmikmängu kood:",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba6fabe088a7430e"
+    },
+    "23": {
+      "et": "[3] Lisakood:",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecf275477b4976d9"
+    },
+    "27": {
+      "et": "[3] Tõlked:",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d925ce205bed63e"
+    },
+    "30": {
+      "et": "Alessio Messersì (itaalia keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd424f2db645c1d3"
+    },
+    "31": {
+      "et": "Junho Won (korea keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7213789c84fc65c"
+    },
+    "32": {
+      "et": "Jo \"Josh\" Sanghee (korea keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "93730c8cbd1414d2"
+    },
+    "33": {
+      "et": "Not Shalulu (prantsuse keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "316903da961160e7"
+    },
+    "34": {
+      "et": "Gőz Richárd \"TRC\" (ungari keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fe3a972f480d9be"
+    },
+    "35": {
+      "et": "Hüseyin Serhat Çavunt (türgi keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ee5c65bc47e211f"
+    },
+    "36": {
+      "et": "Salih Emircan Ayyıldız (türgi keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "a768c6ded43c91fb"
+    },
+    "37": {
+      "et": "Ali Batuhan Özkan (türgi keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2550f8aca741032"
+    },
+    "38": {
+      "et": "Hilmi Furkan Yaşık (türgi keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c400e02407128a2"
+    },
+    "39": {
+      "et": "Daniel Ruiz \"TheBrightKing\" (hispaania keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "d84397beec02f0a0"
+    },
+    "40": {
+      "et": "Sandra Martín Sigüenza (hispaania keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d2157f6083b6190"
+    },
+    "41": {
+      "et": "Alexander Preymak (vene keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "e819f229053544b1"
+    },
+    "42": {
+      "et": "Arina Bedrina (vene keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "06a7d414874c3288"
+    },
+    "43": {
+      "et": "Niclaus Leo \"Royami\" (vene kiri/graafika)",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aa79c5ec042d045"
+    },
+    "44": {
+      "et": "Alessandro Raffaele-Addamo (saksa keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cf20e8983035ff6"
+    },
+    "45": {
+      "et": "Vinícius de Medeiros Miguel (portugali keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "8de2bebf9c85dc68"
+    },
+    "46": {
+      "et": "Watermelon Translations (lihtsustatud hiina keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "60254bdc2f8a767a"
+    },
+    "47": {
+      "et": "Takashi Fujimoto (jaapani keel)",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7f0574e6e3ea56c"
+    },
+    "49": {
+      "et": "[3] Tõlgete juht:",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb2aa2b80ee6e37c"
+    },
+    "52": {
+      "et": "[3] Mac, Linux, Xbox One, \"PlayStation 4\", \"PS Vita\" ja Nintendo Switchi portimine:",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4ba5d7ddcf08b9e"
+    },
+    "55": {
+      "et": "[3] Mobiiliversioonid:",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2ff97308267fb23"
+    },
+    "59": {
+      "et": "[3] Konsoolide kvaliteedikontroll:",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef38349b47d9b221"
+    },
+    "62": {
+      "et": "[3] Jaemüük:",
+      "source": "claude-opus-5-5",
+      "en_hash": "70bc8ac3145f96d5"
+    },
+    "66": {
+      "et": "[3] Jaemüügi kvaliteedikontroll:",
+      "source": "claude-opus-5-5",
+      "en_hash": "7eea2a7cd23545cb"
+    },
+    "70": {
+      "et": "[3] Lingid:",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9a7c9e95961c8e0"
+    },
+    "71": {
+      "et": "[link] https://www.stardewvalley.net Ametlik veebileht",
+      "source": "claude-opus-5-5",
+      "en_hash": "b73c2ac77234c5e8"
+    },
+    "72": {
+      "et": "[link] https://forums.stardewvalley.net Ametlikud foorumid",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb21c6941d7a15b6"
+    },
+    "73": {
+      "et": "[link] https://www.stardewvalley.net/links Uudised ja kogukond",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e23b0811bfcb0c1"
+    },
+    "77": {
+      "et": "[1] Aitäh, et mängisid! <",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0cb6693f06b723f"
+    }
+  },
+  "untranslated": {
+    "0": "7cfcfacd58bebe5a",
+    "1": "8ac22f267de7c675",
+    "2": "4c30c1b51e0c5b05",
+    "3": "ea10b70d273cad7c",
+    "6": "4e6c46b839411843",
+    "9": "a1a199c4656f779f",
+    "10": "c26241015c8aed2a",
+    "11": "1fedfcf26c02ac6c",
+    "12": "a44f8b417deec985",
+    "13": "b73d41dd2210f5c5",
+    "14": "7690c36735652ded",
+    "17": "a1a199c4656f779f",
+    "18": "a44f8b417deec985",
+    "21": "a6e62bb730fc5bf3",
+    "24": "7690c36735652ded",
+    "25": "049a2ee4c9265fe1",
+    "28": "1dcce87169576aa4",
+    "29": "4498150d3a12c01d",
+    "50": "b3c07b3aaa35fa3c",
+    "53": "2dbfc96f6450bf40",
+    "56": "c1569b2d99dcb8e9",
+    "57": "2dbfc96f6450bf40",
+    "60": "8eb0b98d518c4815",
+    "63": "e42feb4f73cd4235",
+    "64": "c5f3dbf23eeb787c",
+    "67": "fb5bb81d1a9f173d",
+    "69": "6dd910274f54782c",
+    "75": "afa824e357477995"
+  }
+}

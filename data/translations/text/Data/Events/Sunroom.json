@@ -1,0 +1,81 @@
+{
+  "asset": "Data/Events/Sunroom",
+  "rows": {
+    "719926\\/t 900 1700\\/w sunny#q0": {
+      "et": "Oh, tere! Tere hommikust, @. Hea, et sa sisse astusid…#$b#Ma olen tahtnud sulle seda näidata… see on minu oma päikesetuba.",
+      "source": "real-spelling-punct",
+      "en_hash": "96fa3284fe37beef"
+    },
+    "719926\\/t 900 1700\\/w sunny#q1": {
+      "et": "Noh, mis sa arvad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b265ebee7ac003b"
+    },
+    "719926\\/t 900 1700\\/w sunny#q2": {
+      "et": "#See on imeilus!#Siin on väga rahustav.#Siin on liiga palav…#Minu talu on parem!",
+      "source": "real-spelling-punct",
+      "en_hash": "d7c47e0f4a36af16"
+    },
+    "719926\\/t 900 1700\\/w sunny#q3": {
+      "et": "Aitäh! Ma olen kõvasti vaeva näinud, et see selline saaks…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c0a7178b8c496b76"
+    },
+    "719926\\/t 900 1700\\/w sunny#q4": {
+      "et": "Jah… kui ma siia astun, tunnen end kohe rahulikult ja lõdvestunult. See on tõesti tervendav!",
+      "source": "real-spelling-punct",
+      "en_hash": "45b47bf7520bbd19"
+    },
+    "719926\\/t 900 1700\\/w sunny#q5": {
+      "et": "Oi? Mulle endale mõjub soojus rahustavalt.$s#$b#Kui paigal püsid, on parem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8611e12cb42a646"
+    },
+    "719926\\/t 900 1700\\/w sunny#q6": {
+      "et": "Oh, aga sina oled ju professionaal… Minu jaoks on see lihtsalt hobi.",
+      "source": "real-spelling-punct",
+      "en_hash": "3aaac93018afbc14"
+    },
+    "719926\\/t 900 1700\\/w sunny#q7": {
+      "et": "Näed, see on minu pelgupaik… koht, kus ma leian alati rahu…",
+      "source": "real-spelling-punct",
+      "en_hash": "a6a1c4b7f296c8b0"
+    },
+    "719926\\/t 900 1700\\/w sunny#q8": {
+      "et": "Ja siin on täiuslik juua minu enda kasvatatud teed! Võta, joome ühe tassi…",
+      "source": "real-spelling-punct",
+      "en_hash": "0871e5f512381ee6"
+    },
+    "719926\\/t 900 1700\\/w sunny#q9": {
+      "et": "Kas jood tassi teed?#Jah#Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "091109121f0c14ab"
+    },
+    "719926\\/t 900 1700\\/w sunny#q10": {
+      "et": "Muidugi, pole probleemi…",
+      "source": "real-spelling-punct",
+      "en_hash": "8978b43cea11959e"
+    },
+    "719926\\/t 900 1700\\/w sunny#q11": {
+      "et": "Maitsev",
+      "source": "claude-opus-5-5",
+      "en_hash": "61f75e9bb9714f07"
+    },
+    "719926\\/t 900 1700\\/w sunny#q12": {
+      "et": "Mulle meeldib iga päev siia värsket teed jooma tulla.#$b#See on mu väike rituaal… #$b#Ee… las ma proovin seletada…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1a96a9532e680244"
+    },
+    "719926\\/t 900 1700\\/w sunny#q13": {
+      "et": "Loodan, et sa said aru… #$b#Elu võib olla päris kiire, nii et selline hobi on tore.",
+      "source": "real-spelling-punct",
+      "en_hash": "802c83264a28eccf"
+    },
+    "719926\\/t 900 1700\\/w sunny#q14": {
+      "et": "Tule siia puhkama, millal iganes tahad, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5be413ed2fb658b"
+    }
+  },
+  "untranslated": {}
+}

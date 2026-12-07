@@ -1,0 +1,161 @@
+{
+  "asset": "Data/Bundles",
+  "rows": {
+    "Abandoned Joja Mart\\/36#f6": {
+      "et": "Kadunud",
+      "source": "claude-opus-5-5",
+      "en_hash": "cafcd8b8bf88bfaf"
+    },
+    "Boiler Room\\/20#f6": {
+      "et": "Sepa",
+      "source": "claude-opus-5-5",
+      "en_hash": "434a33e46769ae03"
+    },
+    "Boiler Room\\/21#f6": {
+      "et": "Geoloogi",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3749ae7d044baf4"
+    },
+    "Boiler Room\\/22#f6": {
+      "et": "Seikleja",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb220ae8445a669c"
+    },
+    "Bulletin Board\\/31#f6": {
+      "et": "Köögimeistri",
+      "source": "owner-feedback",
+      "en_hash": "2cd0d415f33c9a13"
+    },
+    "Bulletin Board\\/32#f6": {
+      "et": "Välitööde",
+      "source": "import-todo",
+      "en_hash": "541d22cd608149de"
+    },
+    "Bulletin Board\\/33#f6": {
+      "et": "Loitsija",
+      "source": "owner-feedback",
+      "en_hash": "8c75e4834d6ebd92"
+    },
+    "Bulletin Board\\/34#f6": {
+      "et": "Värvide",
+      "source": "import-todo",
+      "en_hash": "5930c048f31bad10"
+    },
+    "Bulletin Board\\/35#f6": {
+      "et": "Loomasööda",
+      "source": "import-todo",
+      "en_hash": "9c20f0b2860b7fca"
+    },
+    "Crafts Room\\/13#f6": {
+      "et": "Kevadise koriluse",
+      "source": "import-todo",
+      "en_hash": "ec6af1a32758282f"
+    },
+    "Crafts Room\\/14#f6": {
+      "et": "Suvise koriluse",
+      "source": "import-todo",
+      "en_hash": "4bf28826a5fa6184"
+    },
+    "Crafts Room\\/15#f6": {
+      "et": "Sügisese koriluse",
+      "source": "import-todo",
+      "en_hash": "32b016664f58bd0b"
+    },
+    "Crafts Room\\/16#f6": {
+      "et": "Talvise koriluse",
+      "source": "import-todo",
+      "en_hash": "931090a4b63e4a78"
+    },
+    "Crafts Room\\/17#f6": {
+      "et": "Ehituse",
+      "source": "import-todo",
+      "en_hash": "9dc7e90e56b2f263"
+    },
+    "Crafts Room\\/19#f6": {
+      "et": "Eksootilise koriluse",
+      "source": "import-todo",
+      "en_hash": "c476192cdd615153"
+    },
+    "Fish Tank\\/6#f6": {
+      "et": "Jõekalade",
+      "source": "import-todo",
+      "en_hash": "cb648ec3b03e09cc"
+    },
+    "Fish Tank\\/7#f6": {
+      "et": "Järvekalade",
+      "source": "import-todo",
+      "en_hash": "e52d7af74ecdac2a"
+    },
+    "Fish Tank\\/8#f6": {
+      "et": "Ookeanikalade",
+      "source": "import-todo",
+      "en_hash": "27371c0996f29d00"
+    },
+    "Fish Tank\\/9#f6": {
+      "et": "Öise kalapüügi",
+      "source": "import-todo",
+      "en_hash": "ed169d336dbfb9ae"
+    },
+    "Fish Tank\\/10#f6": {
+      "et": "Eriliste kalade",
+      "source": "import-todo",
+      "en_hash": "5339b2923b298ba2"
+    },
+    "Fish Tank\\/11#f6": {
+      "et": "Krabimõrra",
+      "source": "import-todo",
+      "en_hash": "49a6846de6c47f53"
+    },
+    "Pantry\\/0#f6": {
+      "et": "Kevadsaagi",
+      "source": "import-todo",
+      "en_hash": "a358fdaa8750f0f7"
+    },
+    "Pantry\\/1#f6": {
+      "et": "Suvesaagi",
+      "source": "import-todo",
+      "en_hash": "5264330039a3ec92"
+    },
+    "Pantry\\/2#f6": {
+      "et": "Sügissaagi",
+      "source": "import-todo",
+      "en_hash": "4bdedc593571adeb"
+    },
+    "Pantry\\/3#f6": {
+      "et": "Kvaliteetse saagi",
+      "source": "import-todo",
+      "en_hash": "9a56e385da1391d2"
+    },
+    "Pantry\\/4#f6": {
+      "et": "Loomasaaduste",
+      "source": "import-todo",
+      "en_hash": "3f257e684a3beb0e"
+    },
+    "Pantry\\/5#f6": {
+      "et": "Käsitöötoodete",
+      "source": "import-todo",
+      "en_hash": "91117818f38f25e7"
+    },
+    "Vault\\/23#f6": {
+      "et": "2500g",
+      "source": "claude-opus-5-5",
+      "en_hash": "c732c6c7f36fde40"
+    },
+    "Vault\\/24#f6": {
+      "et": "5000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b741dedec2527b9"
+    },
+    "Vault\\/25#f6": {
+      "et": "10 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f7f9e65677a8b93"
+    },
+    "Vault\\/26#f6": {
+      "et": "25 000g",
+      "source": "claude-opus-5-5",
+      "en_hash": "fee27561efd2df48"
+    }
+  },
+  "untranslated": {}
+}

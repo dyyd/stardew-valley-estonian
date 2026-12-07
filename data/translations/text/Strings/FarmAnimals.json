@@ -1,0 +1,156 @@
+{
+  "asset": "Strings/FarmAnimals",
+  "rows": {
+    "DisplayType_Chicken_Blue": {
+      "et": "Sinine kana",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b387dd5079e8cdb"
+    },
+    "DisplayType_Chicken_Brown": {
+      "et": "Pruun kana",
+      "source": "claude-opus-5-5",
+      "en_hash": "89be779470e1b880"
+    },
+    "DisplayType_Chicken_Golden": {
+      "et": "Kuldne kana",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b1a56e4a3ba4027"
+    },
+    "DisplayType_Chicken_Void": {
+      "et": "Tühjuse kana",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d12d9bc78dc59b9"
+    },
+    "DisplayType_Chicken_White": {
+      "et": "Valge kana",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8ee4afd6e34e38e"
+    },
+    "DisplayType_Cow_Brown": {
+      "et": "Pruun lehm",
+      "source": "claude-opus-5-5",
+      "en_hash": "323148a92189ba1e"
+    },
+    "DisplayType_Cow_White": {
+      "et": "Valge lehm",
+      "source": "claude-opus-5-5",
+      "en_hash": "e73a4b3e294ae16d"
+    },
+    "DisplayType_Dinosaur": {
+      "et": "Dinosaurus",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc6435e5ee1f976d"
+    },
+    "DisplayType_Duck": {
+      "et": "Part",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b67f1c91f4f245f"
+    },
+    "DisplayType_Goat": {
+      "et": "Kits",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac68bd931568ef75"
+    },
+    "DisplayType_Ostrich": {
+      "et": "Jaanalind",
+      "source": "claude-opus-5-5",
+      "en_hash": "6deacca464f0a12f"
+    },
+    "DisplayType_Pig": {
+      "et": "Siga",
+      "source": "claude-opus-5-5",
+      "en_hash": "69243f2eec872aed"
+    },
+    "DisplayType_Rabbit": {
+      "et": "Küülik",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ea93dfb214b46a9"
+    },
+    "DisplayType_Sheep": {
+      "et": "Lammas",
+      "source": "claude-opus-5-5",
+      "en_hash": "8df1b307b69868d7"
+    },
+    "MoodMessage_DisturbedByDog_Female": {
+      "et": "{0} paistab täna stressis ja hirmunud. Tundub, et eile öösel juhtus midagi halba.",
+      "source": "claude-opus-5-5",
+      "en_hash": "51edf89071b7cbe7"
+    },
+    "MoodMessage_DisturbedByDog_Male": {
+      "et": "{0} paistab täna stressis ja hirmunud. Tundub, et eile öösel juhtus midagi halba.",
+      "source": "claude-opus-5-5",
+      "en_hash": "51edf89071b7cbe7"
+    },
+    "MoodMessage_Fine": {
+      "et": "{0} paistab olevat heas korras.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de09b1767d7cfcd3"
+    },
+    "MoodMessage_Happy": {
+      "et": "{0} paistab täna väga õnnelik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe67ddfb3749362b"
+    },
+    "MoodMessage_Hungry1": {
+      "et": "{0} paistab pahur.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0867648f120584a"
+    },
+    "MoodMessage_Hungry2": {
+      "et": "{0} paistab veidi kõhn.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25a10477e9c06015"
+    },
+    "MoodMessage_LeftOutsideAtNight_Female": {
+      "et": "{0} jäeti eile öösel suletud uksega õue… Ta on pahur.",
+      "source": "real-spelling-punct",
+      "en_hash": "c5524e2cc863c186"
+    },
+    "MoodMessage_LeftOutsideAtNight_Male": {
+      "et": "{0} jäeti eile öösel suletud uksega õue… Ta on pahur.",
+      "source": "real-spelling-punct",
+      "en_hash": "243bba2c9251f1ec"
+    },
+    "MoodMessage_NewHome_Adult_Female_1": {
+      "et": "{0} paistab uudishimulik, kuid veidi ettevaatlik. Ta harjub uue koduga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1021214dc8cc6e16"
+    },
+    "MoodMessage_NewHome_Adult_Female_2": {
+      "et": "{0} paistab uudishimulik, kuid veidi ettevaatlik. See on talle kummaline uus maailm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ee335a6a1bdd480"
+    },
+    "MoodMessage_NewHome_Adult_Male_1": {
+      "et": "{0} paistab uudishimulik, kuid veidi ettevaatlik. Ta harjub uue koduga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7649d841220387d9"
+    },
+    "MoodMessage_NewHome_Adult_Male_2": {
+      "et": "{0} paistab uudishimulik, kuid veidi ettevaatlik. See on talle kummaline uus maailm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ee335a6a1bdd480"
+    },
+    "MoodMessage_NewHome_Baby_Female": {
+      "et": "{0} on sünnist veel veidi kohmakas. Ta on oma uue maailma vastu uudishimulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "99618b27c15412af"
+    },
+    "MoodMessage_NewHome_Baby_Male": {
+      "et": "{0} on sünnist veel veidi kohmakas. Ta on oma uue maailma vastu uudishimulik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cdb03c45659b0d5a"
+    },
+    "MoodMessage_Sad": {
+      "et": "{0} paistab kurb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "704d8ec7ade3e3e1"
+    },
+    "TryingToSleep": {
+      "et": "{0} püüab magada",
+      "source": "claude-opus-5-5",
+      "en_hash": "7407ed46d708f9e4"
+    }
+  },
+  "untranslated": {}
+}

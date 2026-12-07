@@ -1,0 +1,206 @@
+{
+  "asset": "Characters/Dialogue/Marnie",
+  "rows": {
+    "AcceptGift_(O)SkillBook_0": {
+      "et": "Aitäh, @. Mulle meeldib, kui kalender-käsiraamat on alati käepärast. See on päris täpne!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bc136843c1111a9"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, tuhat tänu, @. Ma ei unusta seda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "834869cfad8df50c"
+    },
+    "Fair_Judged": {
+      "et": "Noh, ma ei võitnud… aga ikkagi oli tore oma tööd teistele näidata!",
+      "source": "real-spelling-punct",
+      "en_hash": "7f45e51f6c6ad043"
+    },
+    "Fair_Judged_PlayerLost_PurpleShorts": {
+      "et": "Küll oli sinu väljapanekul imelik lilla salat!$h#$b#Ausalt, see nägi välja täpselt nagu linnapea Lewise erilised aluspü… $3#$b#Oh!… heh… pole tähtis!$4",
+      "source": "real-spelling-punct",
+      "en_hash": "06cd2aae097b1b8a"
+    },
+    "Fair_Judging": {
+      "et": "Noh, ega midagi…",
+      "source": "real-spelling-punct",
+      "en_hash": "32b7fa996560aa1f"
+    },
+    "Fri6": {
+      "et": "Huvitav, kas härra Lewis tunneb end oma suures majas üksikuna… $s#$e#Seal tundub nii tühi olevat, kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "985560ebcafe90c4"
+    },
+    "Fri": {
+      "et": "Enamikul õhtutel leiad mind kõrtsist.#$e#Loomad on toredad seltsilised, aga mul on vaja ka inimestega aega veeta.",
+      "source": "owner-feedback",
+      "en_hash": "687e1dfc987d4b49"
+    },
+    "GreenRain": {
+      "et": "Sa ei muretse selle vihma pärast? See rahustab mind natuke…#$e#Loodan vaid, et lehmad end ise sooja tekki mässisid…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "11c53300a99995c2"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, paistab, et ehmusime kõik asjata… See vihm oli täiesti ohutu!",
+      "source": "real-spelling-punct",
+      "en_hash": "87eef96f45b04ca6"
+    },
+    "GreenRain_2": {
+      "et": "Loomadele paistab see vihm meeldivat… Ma arvan, et see annab rohule lisatoitaineid.",
+      "source": "real-spelling-punct",
+      "en_hash": "43bddf3421e051f6"
+    },
+    "Introduction": {
+      "et": "Ah, linnapea Lewis ütles, et sa just saabusid. Mina olen Marnie!#$e#Müün oma karjatalus kariloomi ja loomahoolduse tooteid. Astu kunagi läbi.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d561b61a65f506d0"
+    },
+    "Mon4": {
+      "et": "Loomad on nii süütud, nii armsad. Ja kui mina nende eest ei hoolitse, kes siis?$s#$e#Loodan vaid, et mu kanad väga ei pahanda, kui nende munad ära võtan.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9cd5919fddb4ccf"
+    },
+    "Mon": {
+      "et": "Ma armastan loomi, härra @. Kui sa oma loomi hästi kohtled, saame kindlasti headeks sõpradeks!^Ma lihtsalt armastan loomi, preili @. Kohtle neid hästi ja küll me sõbraks saame!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5de03d283aa80cc"
+    },
+    "Resort": {
+      "et": "Hehe… lõpuks saan näidata, kui kõvasti ma aeroobikaklubis vaeva olen näinud.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "73e8f79306264c7a"
+    },
+    "Resort_Bar": {
+      "et": "Uhh… On see palav!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5f8b6cd935e92516"
+    },
+    "Resort_Chair": {
+      "et": "Õäk… tool on märg.",
+      "source": "real-spelling-punct",
+      "en_hash": "f9febcc60d756602"
+    },
+    "Resort_Leaving": {
+      "et": "Mul on soe.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8ba88aec7ac0914"
+    },
+    "Resort_Shore": {
+      "et": "Hihii… Huvitav on näha kõiki ujumisriietes.",
+      "source": "real-spelling-punct",
+      "en_hash": "dffbd628a627336c"
+    },
+    "Saloon": {
+      "et": "Nüüd, kui ma siin olen, saan lõpuks lõõgastuda ja natuke seltskonda nautida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6a9962a62320b57"
+    },
+    "Saloon_Fri": {
+      "et": "%Marnie ei paista märkavat, et sa seal oled…",
+      "source": "real-spelling-punct",
+      "en_hash": "1ef39a0bf1d2e958"
+    },
+    "Saloon_Sat": {
+      "et": "Näen siin alati Clinti, aga ta ei räägi kellegagi. Ta lihtsalt vaatab aeg-ajalt üle õla.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "d573bcd515312ee3"
+    },
+    "Saloon_Sun": {
+      "et": "*ohkab*… Täna ma suurt midagi ära ei teinud.",
+      "source": "real-spelling-punct",
+      "en_hash": "20749c85fdfb56af"
+    },
+    "Saloon_Thu": {
+      "et": "Uhh! Küll on hea pärast rasket tööpäeva jalad seinale visata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7be9c182beb15aca"
+    },
+    "Saloon_Tue": {
+      "et": "Täna pole siin just palju rahvast…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3114994ce382477e"
+    },
+    "Saloon_Wed": {
+      "et": "#$1 marnieAnimalSal#Täna läks mul terve ämbritäis piima põrandale, see oli kohutav. Ja nii kahju mu vaese Belinda tööst.$k$s#$e#Tore, et sa tulid! Nüüd on natuke elavam.",
+      "source": "claude-opus-5-5",
+      "en_hash": "901eec35ac3a2d36"
+    },
+    "Sat": {
+      "et": "Kas oled käinud selles imelikus tornis minu majast läänes?#$e#Kord kuulsin sealt kohutavat, ebamaist häält.$s#$e#Sinu asemel hoiaksin sellest kohast eemale…",
+      "source": "real-spelling-punct",
+      "en_hash": "bf885c79a3c2e989"
+    },
+    "Sun8": {
+      "et": "Tere, @!$h#$e#Mul on hea meel, et oleme sõbraks saanud. Tean, et võin sind usaldada mu kallite loomade eest hoolitsema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "693fb5911d5b6514"
+    },
+    "Sun": {
+      "et": "Tere-tere, tore sind näha!#$e#Tule meile külla, millal iganes tahad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "68c3858dfb99f731"
+    },
+    "Thu": {
+      "et": "Tere. Kas vajad midagi?#$e#Võib-olla toon tulevikus teistsuguseid loomi ka.#$e#Aga enne pean kindel olema, et neile leidub ostjaid, nii et sa pead kõigepealt näitama, et oskad loomadega ümber käia.#$e#Kohtle oma loomi lihtsalt austusega ja head asjad tulevad ise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4915ae13561439bd"
+    },
+    "Thu_2": {
+      "et": "Oled nüüd juba mõnda aega siin olnud… Kuidas su talul läheb?#$e#Loomade eest hoolitsemine on lihtne, kui sa neid lihtsalt ära ei unusta!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "393ea832a6f63690"
+    },
+    "Tue": {
+      "et": "$query PLAYER_NPC_RELATIONSHIP any Shane married roommate#Nüüd, kui Shane on ära läinud, pean Jasile õpetama, kuidas kanade eest hoolitseda.|Mu vennapoeg Shane on viimased paar kuud minu juures elanud.#$e#Ta aitab mul kanade eest hoolitseda, nii et ma ei kurda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa8fe032e282a0ef"
+    },
+    "Wed": {
+      "et": "Vikatiga saad rohust looma sööta lõigata.#$e#Või võid seda muidugi minult osta!$h#$e#Raha kuluks mulle ära…$u#$e#Head aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "60243177c6618d63"
+    },
+    "dating_Shane_memory_oneweek": {
+      "et": "Shane tundub viimasel ajal palju positiivsem ja lootusrikkam.#$b#Mul on nii hea meel, et sa siia kolisid ja et te nii hästi läbi saate!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4bcfbdb4e3b8e26"
+    },
+    "gotPet": {
+      "et": "Usun, et sulle hakkab väga meeldima, kui talus on väike sõber sinuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dde22be67d179221"
+    },
+    "gotPet_memory_oneday": {
+      "et": "Küllap on %pet alguses natuke arg. Loomal võtab aega, enne kui ta uues kohas end mugavalt tunneb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "caceefca6dfbe43d"
+    },
+    "gotPet_memory_oneweek": {
+      "et": "Kas väike %pet on juba ära harjunud? Sinu talu on lemmikloomale nii tore koht avastamiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fb691798455d921"
+    },
+    "gotPet_memory_oneyear": {
+      "et": "Mul tuli just meelde… Sellest on umbes aasta, kui %pet sinu juurde elama tuli. Küllap olete nüüdseks väga lähedaseks saanud!",
+      "source": "real-spelling-punct",
+      "en_hash": "501cf48c7c9e59bc"
+    },
+    "married_Shane": {
+      "et": "Mul on hea meel, et Shane sinu tallu kolib… Ta saab pere traditsiooni elus hoida!",
+      "source": "real-spelling-punct",
+      "en_hash": "31df07328890311c"
+    },
+    "reject_789": {
+      "et": "Ahh!$4#$b#…Ee… Mis? Heh.. Ma ei tea, mis see on…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "4bd375faf130e562"
+    },
+    "structureBuilt_Stable": {
+      "et": "Oh, sa said hobuse? See on nii tore! Hobused on imelised loomad.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6822188db0b5af69"
+    }
+  },
+  "untranslated": {}
+}

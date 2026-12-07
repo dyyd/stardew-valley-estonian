@@ -1,0 +1,56 @@
+{
+  "asset": "Strings/schedules/Abigail",
+  "rows": {
+    "Sun.000": {
+      "et": "Me peidame end siin, et ei peaks kellegagi rääkima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56874925b947ac29"
+    },
+    "marriage_Fri.000": {
+      "et": "Mis teoksil, @? Ütlen lihtsalt emale tere.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7d2596f9d915d49"
+    },
+    "marriage_Fri.001": {
+      "et": "Tore on vana seltskonda jälle näha. Midagi pole muutunud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c5c4f4859b8d7102"
+    },
+    "marriage_Mon.000": {
+      "et": "Isa paistab ilma minuta päris hästi hakkama saavat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2753961615a2257"
+    },
+    "marriage_Mon.001": {
+      "et": "Hei, @. Mulle meeldib siin puhata… siin on nii rahulik.",
+      "source": "real-spelling-punct",
+      "en_hash": "d547a33a4edadc25"
+    },
+    "marriage_Mon.002": {
+      "et": "Ahh… Ma ei saa seda ikka üksi läbi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "819b8f9bcca89cdc"
+    },
+    "spring_4.000": {
+      "et": "Õhh… Mul on hiljem arsti juures aeg.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f46f2c0efc1f882e"
+    },
+    "spring_4.001": {
+      "et": "Olen siin lihtsalt iga-aastasel kontrollil! Ära muretse, ma pole rase… ma mõtlen, ma pole haige! Heh.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "d40a40d8421786e9"
+    },
+    "spring_4.002": {
+      "et": "Kui kaua sul veel läheb, doktor? Mul on kõht tühi.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f0bc2cb2c5a1dbf"
+    },
+    "winter_15.000": {
+      "et": "See on nii salapärane… Mulle meeldib!",
+      "source": "real-spelling-punct",
+      "en_hash": "3d9bb76d34c4beb4"
+    }
+  },
+  "untranslated": {}
+}

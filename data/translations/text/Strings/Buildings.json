@@ -1,0 +1,348 @@
+{
+  "asset": "Strings/Buildings",
+  "rows": {
+    "AddedHay": {
+      "et": "Silosse lisati {0} tükki heina.",
+      "source": "owner-review",
+      "en_hash": "5c0c58c771fb6295"
+    },
+    "Barn_Description": {
+      "et": "Siia mahub 4 laudalooma.",
+      "source": "owner-review",
+      "en_hash": "123026fbc494ef3b"
+    },
+    "Barn_GeneralName": {
+      "et": "Laut",
+      "source": "claude-opus-5-5",
+      "en_hash": "84113c4f55bd0a7c"
+    },
+    "Barn_Name": {
+      "et": "Laut",
+      "source": "owner-review",
+      "en_hash": "84113c4f55bd0a7c"
+    },
+    "BigBarn_Description": {
+      "et": "Siia mahub 8 laudalooma. Loomad saavad poegi. Avab kitsed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9eeec0def488e802"
+    },
+    "BigBarn_Name": {
+      "et": "Suur laut",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7ddc96ebb5f891f"
+    },
+    "BigCoop_Description": {
+      "et": "Siia mahub 8 kanalalooma. Kaasas inkubaator. Avab pardid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31a3d0d16f4bebcf"
+    },
+    "BigCoop_Name": {
+      "et": "Suur kanala",
+      "source": "claude-opus-5-5",
+      "en_hash": "1eb73c71e5b1b110"
+    },
+    "BigShed_Description": {
+      "et": "Kahekordistab kuuri suuruse. Sisemust saab kaunistada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d0d9cd45ce50db1"
+    },
+    "BigShed_Name": {
+      "et": "Suur kuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "077ce7599492bd33"
+    },
+    "BuildingSkinMenu_ChooseAppearance": {
+      "et": "Vali hoonele välimus: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a83bea7ea2c6653b"
+    },
+    "Cabin_Description": {
+      "et": "Kodu sõbrale! Linna põllumajandusfondi toetusel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c7ce500b0618734"
+    },
+    "Cabin_Name": {
+      "et": "Majake",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfab94fc4a58cc05"
+    },
+    "CantEnter": {
+      "et": "Praegu ei saa siseneda",
+      "source": "owner-review",
+      "en_hash": "548336dc60f3ee99"
+    },
+    "CantMill": {
+      "et": "Seda ei saa jahvatada",
+      "source": "owner-review",
+      "en_hash": "a0d3bc5fde6a00f5"
+    },
+    "CantPutInPonds": {
+      "et": "{0} ei oleks seal õnnelik.",
+      "source": "owner-review",
+      "en_hash": "593e415d89952c8f"
+    },
+    "Construction_ChooseLocation": {
+      "et": "Kus soovid hooneid hallata?",
+      "source": "owner-review",
+      "en_hash": "23b007268185999c"
+    },
+    "Coop_Description": {
+      "et": "Siia mahub 4 kanalalooma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8e1fa9722f060ea"
+    },
+    "Coop_GeneralName": {
+      "et": "Kanala",
+      "source": "claude-opus-5-5",
+      "en_hash": "78a19b6608805ee2"
+    },
+    "Coop_Name": {
+      "et": "Kanala",
+      "source": "claude-opus-5-5",
+      "en_hash": "78a19b6608805ee2"
+    },
+    "DeluxeBarn_Description": {
+      "et": "Siia mahub 12 laudalooma. Kaasas automaatne söötmissüsteem. Avab lambad ja sead.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f92ffa3dad82769"
+    },
+    "DeluxeBarn_Name": {
+      "et": "Luksuslik laut",
+      "source": "claude-opus-5-5",
+      "en_hash": "d812e3a4e9cbcfcd"
+    },
+    "DeluxeCoop_Description": {
+      "et": "Siia mahub 12 kanalalooma. Kaasas automaatne söötmissüsteem. Avab küülikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a87604f6a7e0a713"
+    },
+    "DeluxeCoop_Name": {
+      "et": "Luksuslik kanala",
+      "source": "claude-opus-5-5",
+      "en_hash": "efc1f9b15ff18efb"
+    },
+    "DesertObelisk_Description": {
+      "et": "Teleporteerib sind kõrbesse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd9917c9b185e105"
+    },
+    "DesertObelisk_Name": {
+      "et": "Kõrbeobelisk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a516008e9c61bb37"
+    },
+    "DismountBeforeEntering": {
+      "et": "Enne sisenemist tule sadulast maha",
+      "source": "owner-review",
+      "en_hash": "0ae96b9cf66be698"
+    },
+    "EarthObelisk_Description": {
+      "et": "Teleporteerib sind mägedesse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53ec6b7775718049"
+    },
+    "EarthObelisk_Name": {
+      "et": "Maa obelisk",
+      "source": "claude-opus-5-5",
+      "en_hash": "52fe3e9b1039b913"
+    },
+    "FishPond_Description": {
+      "et": "Kasvata kalu ja korja nende saadusi. Kalad paljunevad aja jooksul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3128411feab7cbb"
+    },
+    "FishPond_Name": {
+      "et": "Kalatiik",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7cc702e31ff6dda"
+    },
+    "GoldClock_Description": {
+      "et": "Takistab prahi tekkimist su talus. Hoiab aiad lagunemast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0059e21022ee7f24"
+    },
+    "GoldClock_Name": {
+      "et": "Kuldkell",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1f710cb5c28a671"
+    },
+    "Greenhouse_Description": {
+      "et": "Koht, kus kasvatada mis tahes aastaaja taimi aasta ringi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "623a4ad58d575543"
+    },
+    "Greenhouse_Name": {
+      "et": "Kasvuhoone",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5150bb6c5de17cb"
+    },
+    "IslandObelisk_Description": {
+      "et": "Teleporteerib sind Ingverisaarele.",
+      "source": "owner-feedback",
+      "en_hash": "8f3ea356f4053fe3"
+    },
+    "IslandObelisk_Name": {
+      "et": "Saareobelisk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4080850d5554a3bb"
+    },
+    "JunimoHut_Description": {
+      "et": "Junimod korjavad onni ümbert saagi sinu eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f949512668d64bd"
+    },
+    "JunimoHut_Name": {
+      "et": "Junimo onn",
+      "source": "claude-opus-5-5",
+      "en_hash": "5debe4599f81e5f3"
+    },
+    "MillFull": {
+      "et": "Ruumi pole enam",
+      "source": "owner-review",
+      "en_hash": "385812e34b2bfa17"
+    },
+    "Mill_Description": {
+      "et": "Võimaldab jahvatada nisu, peete ja riisi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10ab43db867aff56"
+    },
+    "Mill_Name": {
+      "et": "Veski",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5feb9527e767094"
+    },
+    "NeedSilo": {
+      "et": "Vaja on silo",
+      "source": "owner-review",
+      "en_hash": "1321e8ec13d73e52"
+    },
+    "NoFish": {
+      "et": "Sellesse tiiki saab kalu panna.",
+      "source": "owner-review",
+      "en_hash": "7c5330dd37298fbd"
+    },
+    "Paint_Region_Building": {
+      "et": "Hoone",
+      "source": "owner-review",
+      "en_hash": "87c5912f2cefdf9d"
+    },
+    "Paint_Region_Roof": {
+      "et": "Katus",
+      "source": "owner-review",
+      "en_hash": "c2f6a4d9ec7682e6"
+    },
+    "Paint_Region_Trim": {
+      "et": "Ääris",
+      "source": "owner-review",
+      "en_hash": "aaa5478b266f283f"
+    },
+    "PetBowl_Description": {
+      "et": "Annab ühele lemmikloomale oma kodu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c52c089a53063a9d"
+    },
+    "PetBowl_Name": {
+      "et": "Lemmiklooma kauss",
+      "source": "claude-opus-5-5",
+      "en_hash": "a92e06577042ca28"
+    },
+    "PiecesOfHay": {
+      "et": "Heina: {0}/{1}",
+      "source": "owner-review",
+      "en_hash": "353eecdc71d46353"
+    },
+    "PondFull": {
+      "et": "See tiik on täis.",
+      "source": "owner-review",
+      "en_hash": "52b2c6f74c606b8d"
+    },
+    "Shed_Description": {
+      "et": "Tühi hoone. Täida see, millega soovid! Sisemust saab kaunistada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05c48d6ee07bd0ed"
+    },
+    "Shed_GeneralName": {
+      "et": "Kuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cc9098afd0a9210"
+    },
+    "Shed_Name": {
+      "et": "Kuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cc9098afd0a9210"
+    },
+    "ShippingBin_Description": {
+      "et": "Viska esemed sisse ja need müüakse öö jooksul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b720b2acc78f2e6"
+    },
+    "ShippingBin_Name": {
+      "et": "Saatekast",
+      "source": "claude-opus-5-5",
+      "en_hash": "c17867b09ca64a0e"
+    },
+    "Silo_Description": {
+      "et": "Võimaldab rohtu niita ja söödaks säilitada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0bb914ea7fbe8e2"
+    },
+    "SlimeHutch_Description": {
+      "et": "Kasvata kuni 20 limukat. Täida veekünad ja limukad teevad limapalle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "796db8a032ee40e8"
+    },
+    "SlimeHutch_Name": {
+      "et": "Limukapuur",
+      "source": "claude-opus-5-5",
+      "en_hash": "91a0a67b9fc2f6b7"
+    },
+    "Stable_Description": {
+      "et": "Võimaldab hobust pidada ja ratsutada. Hobune kaasa arvatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11a538d60d0ae271"
+    },
+    "Stable_Name": {
+      "et": "Tall",
+      "source": "claude-opus-5-5",
+      "en_hash": "90ee305714d71033"
+    },
+    "UnderConstruction": {
+      "et": "Ehitamisel.",
+      "source": "owner-review",
+      "en_hash": "686818b03a86839e"
+    },
+    "WaterObelisk_Description": {
+      "et": "Teleporteerib sind randa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "55e143d50e2eedce"
+    },
+    "WaterObelisk_Name": {
+      "et": "Veeobelisk",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7fcd14ae6507392"
+    },
+    "Well_Description": {
+      "et": "Siin saad oma kastekannu uuesti täita.",
+      "source": "claude-opus-5-5",
+      "en_hash": "37c8b8f2e56f63a8"
+    },
+    "Well_Name": {
+      "et": "Kaev",
+      "source": "claude-opus-5-5",
+      "en_hash": "bdc7e96514483428"
+    },
+    "WrongFishType": {
+      "et": "{0} ei taha elada samas tiigis, kus elab {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3578946d76aeead4"
+    },
+    "WrongFishTypeCoral": {
+      "et": "{0} saab panna ainult tiiki, kus on juba {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f045e6cee435681d"
+    }
+  },
+  "untranslated": {
+    "Silo_Name": "d16c3275b35f9f39"
+  }
+}

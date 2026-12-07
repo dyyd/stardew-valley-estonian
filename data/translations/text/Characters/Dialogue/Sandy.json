@@ -1,0 +1,111 @@
+{
+  "asset": "Characters/Dialogue/Sandy",
+  "rows": {
+    "AcceptGift_(O)18": {
+      "et": "Oh, vau! Miski ei ütle „kevad“ paremini kui Stardew Valley nartsiss!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c691bbb36fa20552"
+    },
+    "AcceptGift_(O)402": {
+      "et": "*nuuh*… Mmm… lõhnavatel hiirehernestel on kõige imelisem lõhn.",
+      "source": "real-spelling-punct",
+      "en_hash": "df83d9bef0a78add"
+    },
+    "AcceptGift_(O)418": {
+      "et": "Ahh… isegi talvel on Stardew Valleys ilusad lilled.",
+      "source": "real-spelling-punct",
+      "en_hash": "a2ccb0fa8b182b7e"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, see on nii haruldane… Ma ei suuda uskuda, et sa selle mulle annad! Aitäh, kullake!",
+      "source": "real-spelling-punct",
+      "en_hash": "eea783cb8b08fa85"
+    },
+    "Fri4": {
+      "et": "Tegelikult pole mu nimi Sandy, tead. See on lihtsalt äri jaoks hea.#$e#Aga kõik kutsuvad mind niikuinii Sandyks, nii et olen harjunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e70214504b7ffba8"
+    },
+    "Fri": {
+      "et": "Siin sul põlluharimisega eriti ei veaks, kullake.#$e#Noh, kui sa just kaktusekasvataja pole.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a133e281eba7819"
+    },
+    "GreenRain": {
+      "et": "Kuulsin, et orus on haruldane ilmanähtus.#$e#Tahaksin, et siin ka vahel sajaks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7831e849e6bf5f92"
+    },
+    "Mon": {
+      "et": "Tere-tere, kullake!#$b#Mul on nii hea meel, et buss jälle sõidab. Siin hakkas üksildane.#$e#…Mu äri läks peaaegu põhja.$s#$e#Aga nüüd oled sina siin, et terve hunnik seemneid osta… eks, kullake?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f7453efc80be9d97"
+    },
+    "Sat": {
+      "et": "Tere! Tere tulemast Sandy oaasi, Kirjukõrbe number üks sihtkohta!#$e#*sosin* Kas see kõlas professionaalselt?$h#$e#Vaata kindlasti üle meie hooaja seemnevalik.#$e#Sa paistad väga janune. Võta, maitse seda jääkülma piima. [184]#$e#Maitsev, mis?$h",
+      "source": "owner-feedback",
+      "en_hash": "13fa448fadd979e9"
+    },
+    "Sun8": {
+      "et": "Tere, kullake. Jah, ainult mina üksi selles suures vanas poes. Hmmm…#$e#Noh, kui see jube tüüp seal taga välja arvata. Aga ta ei liiguta kunagi ühtegi lihast, nii et unustan ta tihti ära.",
+      "source": "real-spelling-punct",
+      "en_hash": "bbf29dfd623848fe"
+    },
+    "Sun": {
+      "et": "Siin paistab alati päike, isegi talvel!#$e#Tegelikult on minu jaoks natuke liiga palav… mu õrn nahk põleb päikese käes kiiresti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "80eb730659dd652e"
+    },
+    "Thu2": {
+      "et": "See kahtlase välimusega tüüp seal taga? Ma tõesti ei tohi sellest rääkida.#$e#Igatahes… milline ilm orus on?",
+      "source": "real-spelling-punct",
+      "en_hash": "14de527d20d0c156"
+    },
+    "Thu4": {
+      "et": "Kuule… Ma usun, et võin sind usaldada. Sa oskad saladust hoida, eks?#$b#*sosin* See tüüp seal taga… see on mingi eriline klubi. Ma pole ise kunagi sees käinud, aga nad maksavad mulle igas kuus heldelt üüri, nii et ma ei küsi midagi.#$e#NIIIII! Milline ilm praegu Stardew Valleys on?",
+      "source": "real-spelling-punct",
+      "en_hash": "78c5b1586fd356b3"
+    },
+    "Thu": {
+      "et": "See kahtlase välimusega tüüp seal taga? Ma ei tohi sellest rääkida.#$e#Igatahes… milline ilm orus on?",
+      "source": "real-spelling-punct",
+      "en_hash": "3da460291d65fe42"
+    },
+    "Tue10": {
+      "et": "Tere!~ Ole siin nii kaua, kui tahad.#$e#Konditsioneer on ikka mõnus, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "54d736f3e2f29efb"
+    },
+    "Tue": {
+      "et": "Väljast leiab kookospähkleid ja kaktuseviljasid. Võta nii palju, kui leiad.#$e#Need on ka oooi-kui-head. Hiii!~$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "478434d247eebaec"
+    },
+    "Wed8": {
+      "et": "Kas pole kallis nii tihti kõrbes käia, nagu sina käid?#$e#Sulle vist meeldib mind väga näha, mis? Hmmm… $h||*ohh*… Mul on Stardew Valley ilusatest lilledest küll puudus…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "47eec64c44c1214c"
+    },
+    "Wed10": {
+      "et": "Hei, see on ju @! Hea sind näha, lapsuke. Hakkasin juba arvama, et sa ei tulegi enam tagasi!#$e#Kui mul poleks seda poodi pidada, tuleksin sinuga päevaks-paariks orgu tagasi… ainult sina ja mina vanas talus.$s#$e#Sa pead lihtsalt tihemini külas käima, et mul tuju ära ei läheks.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3779f877176d9d5f"
+    },
+    "Wed": {
+      "et": "No tere! Kui näed linnas mu sõpra Emilyt, kas ütleksid talle minu poolt „tere“?#$e#Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0605a0d101c373e3"
+    },
+    "accept_866": {
+      "et": "Stardew Valley roos? Kui armas! Aitäh!$h#$b#Kui mul orgu igatsus tuleb, nuusutan seda roosi. Hehe.$h#$b#Võta, see on sulle. See on 10 aastat riiulil seisnud ja keegi pole seda ostnud. Võid selle endale võtta!",
+      "source": "claude-opus-5-5",
+      "en_hash": "18bf9a44927baf09"
+    },
+    "married_Emily": {
+      "et": "Kuidas suur päev läks? Emily käis siin hiljuti ja rääkis mulle kõik teie plaanid ära.#$b#Pean teile kahele kunagi tallu külla tulema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "32feb6d0122cb5cf"
+    }
+  },
+  "untranslated": {}
+}

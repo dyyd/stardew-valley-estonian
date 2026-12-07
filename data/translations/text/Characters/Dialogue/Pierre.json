@@ -1,0 +1,296 @@
+{
+  "asset": "Characters/Dialogue/Pierre",
+  "rows": {
+    "AcceptGift_(O)Book_PriceCatalogue": {
+      "et": "Haarav! Põnev! See on mulle täiuslik raamat!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "e505631c3e6e08f4"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, ma ei suuda uskuda, et sa selle mulle annad. See pidi sulle terve varanduse maksma! Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "eda09111f02ae71f"
+    },
+    "Event_naga1": {
+      "et": "Aitäh, ma hindan seda. Unusta lihtsalt, et sa seda kunagi nägid, eks?$h#$b#…Ja mina unustan, et sa mu magamistoas nuhkisid!",
+      "source": "real-spelling-punct",
+      "en_hash": "8ba6424167a45529"
+    },
+    "Event_naga2": {
+      "et": "Sa teeksid mulle tõesti nii? Sa oled kohutav.$s#$b#Sa poleks üldse tohtinud mu magamistoas nuhkida! Uudishimulikud naabrid on kõige hullemad.$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b855591180e6ae0"
+    },
+    "Fair_Judged_PlayerLost": {
+      "et": "Tore on olla parim! Hah!$h#$e#Aga hea katse siiski.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b319fdc523d36c42"
+    },
+    "Fair_Judged_PlayerWon": {
+      "et": "Ma ei suuda uskuda, et kaotasin…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e720f95e47f0ac28"
+    },
+    "Fair_Judging": {
+      "et": "Hei, edu sulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba24cd709e41256c"
+    },
+    "Fri": {
+      "et": "#$1 pierreJoja#Äri on vaikne olnud sellest ajast, kui Joja linna tuli. Nende valikuga on raske võistelda.$k$s#$e#Tere. Kas su talul läheb hästi?#$e#Võib-olla teevad mõned minu seemned asja paremaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06832365f90b0180"
+    },
+    "GreenRain": {
+      "et": "Ahh, ühtegi klienti! Veel natuke seda „rohelist“ vihma ja mu kassa on „punases“!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "80f6faee0837995a"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, hea, et kõik on jälle tavaline. Tundub, et sellest tehti liiga suur asi… nagu kõigest.",
+      "source": "real-spelling-punct",
+      "en_hash": "8e8292f651a319d2"
+    },
+    "GreenRain_2": {
+      "et": "Hea sind näha, @. Mis see natuke mürgist vihma ära on, kui on vaja seemneid osta?$h#$e#Teen nalja. Vihm paistab olevat täiesti ohutu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94f7a128c2d9bafd"
+    },
+    "Introduction": {
+      "et": "Hei, see on ju härra @, uus talunik! Mina olen Pierre, kohaliku poe omanik.^Hei, see on ju proua @, uus talunik! Mina olen Pierre, kohaliku poe omanik.#$b#Kui otsid seemneid, siis minu pood on õige koht. Ostan sinult ka saaki hea hinnaga!#$e#Natuke põllumajandust võiks kohalikku majandust tõesti elavdada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "018971738c100554"
+    },
+    "Mon4_inlaw_Abigail": {
+      "et": "Tere, @. Kuidas Abigailil läheb? Pood pole ilma temata enam see, mis enne…",
+      "source": "real-spelling-punct",
+      "en_hash": "159d63568c82c34c"
+    },
+    "Mon4": {
+      "et": "Tere, @. Kas vajad seemneid või viljapuu istikuid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "aee9f2c4ce57aec1"
+    },
+    "Mon": {
+      "et": "Tere tulemast! Kui otsid seemneid, oled õiges kohas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "969545602c9ec1c7"
+    },
+    "Mon_inlaw_Abigail": {
+      "et": "Tere, ee… ${mu poeg^mu tütar}$?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "95b97005cd2a0f18"
+    },
+    "MovieInvitation": {
+      "et": "Hei, see on suurepärane mõte… Tore on leti tagant välja saada. Kohtume seal!",
+      "source": "real-spelling-punct",
+      "en_hash": "a1d5463932608e09"
+    },
+    "Resort": {
+      "et": "Ma kaotan palju raha, kui ma poest eemal olen…$s#$b#Aga tead mis? See on seda väärt.",
+      "source": "real-spelling-punct",
+      "en_hash": "22073d98bffe94c6"
+    },
+    "Resort_Bar": {
+      "et": "Jook joogi järel… Gus teenib vist hullult raha!",
+      "source": "real-spelling-punct",
+      "en_hash": "7c9d6cca28b1ae13"
+    },
+    "Resort_Chair": {
+      "et": "Eh, las lapsed mängivad päikese käes. Mina istun lihtsalt siin toolil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1895b5cf4aa92ba9"
+    },
+    "Resort_Shore": {
+      "et": "Mmm… see soolane merelõhn tekitab isu sašimi järele.",
+      "source": "owner-feedback",
+      "en_hash": "189dc4bf97584f0e"
+    },
+    "Sat8": {
+      "et": "Räägin sulle ühe saladuse. Vahel, kui pood on tühi, harjutan leti taga ooperilaulu.$h#$e#Ära kellelegi ütle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "58be9f89473e3aa6"
+    },
+    "Sat": {
+      "et": "Kui leiad looduses midagi söödavat, ostan selle sinult mõistliku hinnaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0010e8595933c15c"
+    },
+    "Sun": {
+      "et": "#$1 pierreBlue#*ohh*… Mul on see leti taga seismise kurbus…$k$s#$e#Tahaksin jalutama minna, aga ma ei saa poodi järelevalveta jätta.#$e#Kuulsin, et lilled õitsevad ja õhk lõhnab imeliselt…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d33c67fee9b9d8c9"
+    },
+    "Thu2": {
+      "et": "Ma hindan tõesti, et sa minu juures ostad, härra @. Mul on aina raskem korralikku kasumit teenida.^Ma hindan tõesti, et sa minu juures ostad, proua @. Mul on aina raskem korralikku kasumit teenida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "317a82b058b88b67"
+    },
+    "Thu4": {
+      "et": "Hei, @. Sa oled mu number üks klient!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fc49010b04659eb"
+    },
+    "Thu8": {
+      "et": "#$1 pierre2#Kas Abigail on minu moodi? Ära mu naisele ütle, aga vahel mõtlen, kas ma olen ikka päriselt tema isa.$k$s#$e#Ära mu naisele ütle, aga ma vihkan õhtusöögi tegemist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5a43bd075b17c12"
+    },
+    "Thu": {
+      "et": "Ostan sinult hea meelega igasugust saaki.#$b#Muidugi õiglase hinnaga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5263b02dc90e324"
+    },
+    "Tue6": {
+      "et": "Tead, vanasti olin ma päris hea poksija… mu parem haak oli lausa legendaarne!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "7afa95fe0129d453"
+    },
+    "Tue": {
+      "et": "Vahel tuleb mulle uut kaupa, nii et astu aeg-ajalt läbi.#$e#Poe pidamine on suur töö.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "955a8153c620665c"
+    },
+    "Wed4": {
+      "et": "#$1 pierre1#*ohh*… Ükskõik kui hästi äri ka ei läheks, ei rahulda see kunagi mu edujanu. Mis minuga lahti on? Võib-olla on mul koduelust lihtsalt igav.$s#$e#Noorena oli mul alati midagi huvitavat teha… nüüd raiskan lihtsalt aega, kui ma tööl ei ole.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b2cbcf5e2418ac50"
+    },
+    "Wed6": {
+      "et": "$d joja#Ühel päeval avan suurlinnas uue poe ja teenin hunniku raha.#$e#Kahjuks on äri nii vaikne, et ma ei saa peaaegu üldse raha kõrvale panna…$s|Äri on päris hästi läinud sellest ajast, kui JojaMart kinni pandi.",
+      "source": "real-spelling-punct",
+      "en_hash": "f9df1aa9fe30264e"
+    },
+    "Wed": {
+      "et": "$d Joja#Mul on täna vaba päev.#$e#Hmmm… mida teha…$s|Kui leiad looduses midagi söödavat, ostan selle sinult mõistliku hinnaga.",
+      "source": "real-spelling-punct",
+      "en_hash": "c3c816894967acf6"
+    },
+    "cc_Complete": {
+      "et": "See on unistuse täitumine! Sa ei kujuta ette, kui palju stressi JojaMart mulle tekitas.#$e#Nii väikesele linnale piisab ühest poest! Liiga kõrgeid hindu ma niikuinii küsida ei saaks, inimesed räägiksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6752afecaaacf11"
+    },
+    "eventSeen_4": {
+      "et": "Abigailil on mässumeelne aeg… Ma saan aru.#$e#Küll ta mõistuse pähe saab, kui peab esimese laenumakse tegema!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6106326177179399"
+    },
+    "eventSeen_3102768_memory_oneday": {
+      "et": "Kuidas ma saan üldse Jojaga võistelda?$s#$e#Neil on nii palju raha, et nad võivad kahjumiga müüa, kuni väikesed poed nagu minu oma kinni panevad… ja siis tõstavad nad hinnad üles!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "acd96c7cfb8e4bdb"
+    },
+    "eventSeen_3102768_memory_oneweek": {
+      "et": "Olen otsustanud oma poodi lahti hoida kuni kibeda lõpuni.$s#$b#Morris ja tema sõbrad peavad mu leti tagant välja tirima, kui ma rabelen ja karjun!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8dd7ed7d32bb8533"
+    },
+    "fall_Fri": {
+      "et": "#$1 pierreMEGA#Minu unistus on avada aina uusi poode, kuni saan ülirikkaks. Hehehe.$k#$e#Tere. Kas su talul läheb ikka hästi?#$e#Võib-olla teevad mõned minu seemned asja paremaks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7611b2584fa15c73"
+    },
+    "fall_Mon": {
+      "et": "Sügisseemned on käes! Talvel taimed ei kasva, nii et see on su viimane võimalus enne kevadet.#$b#Parem pinguta täiega, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "37e8f4206f4a617e"
+    },
+    "fall_Sat": {
+      "et": "Ostan hea meelega kõike, mida sa talus toodad.#$e#Jah, ma müün selle kasumiga edasi… aga see ongi kauaaegse poepidaja eelis.#$e#Ära parem midagi välja mõtle…",
+      "source": "real-spelling-punct",
+      "en_hash": "465bfbdbe42fc4f1"
+    },
+    "fall_Sun": {
+      "et": "Kui mul poleks seda poodi pidada, oleksin praegu õues…#$e#Lehed on ilusad ja seened tulevad välja.",
+      "source": "real-spelling-punct",
+      "en_hash": "60233ad970cd37ca"
+    },
+    "fall_Thu": {
+      "et": "Õues hakkab külmaks minema…#$b#See tähendab, et rohkem inimesi tuleb poodi sooja… Hehe.",
+      "source": "real-spelling-punct",
+      "en_hash": "ca2e3de350d30331"
+    },
+    "joja_Begin": {
+      "et": "See on Pelikanilinnale kurb päev… Mida tugevamaks Joja muutub, seda lähemal olen pankrotile. Võib-olla pean poe varsti maha müüma…$s",
+      "source": "owner-feedback",
+      "en_hash": "56dc9ac9543c1668"
+    },
+    "married": {
+      "et": "Noh, nüüd, kui teil on kaks sissetulekut, ostate ilmselt kaks korda rohkem seemneid, eks?$h#$b#Haha… teen ainult nalja.... *köhatab*…",
+      "source": "real-spelling-punct",
+      "en_hash": "26edc1027e5b4532"
+    },
+    "married_Abigail_memory_oneday": {
+      "et": "Tere, ee… ${mu poeg^mu tütar}$?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "95b97005cd2a0f18"
+    },
+    "summer_Fri": {
+      "et": "Oh, tere. Kas oled minu suveseemnete kvaliteediga rahul?",
+      "source": "claude-opus-5-5",
+      "en_hash": "95a07a80d42272a4"
+    },
+    "summer_Mon": {
+      "et": "Mul on suveseemned saadaval! Parem varu neid aegsasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b7d85a8852cb55d"
+    },
+    "summer_Sat": {
+      "et": "Suvi on hea aeg värskendava salati söömiseks, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a702283c9289544"
+    },
+    "summer_Sun": {
+      "et": "Õhh… Siin on nii palav.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc00c6350c5ccf55"
+    },
+    "summer_Thu": {
+      "et": "Kõik naudivad ilma, selle asemel et poes käia… *ohh*",
+      "source": "real-spelling-punct",
+      "en_hash": "1836c7163a998c6a"
+    },
+    "summer_Wed2": {
+      "et": "$d joja#Poe pidamine on mu elus üks tähtsamaid asju, aga vahel on lihtsalt vaba päeva vaja…|Nüüd, kui Jojat enam pole, tunnen kohustust hoida poodi lahti seitse päeva nädalas. Inimesed vajavad toitu!",
+      "source": "real-spelling-punct",
+      "en_hash": "3a46b41fbc50c5cd"
+    },
+    "summer_Wed": {
+      "et": "$d joja#Mul on nii hea meel, et saan tööst vaba päeva.|Nüüd, kui Jojat enam pole, tunnen kohustust hoida poodi lahti seitse päeva nädalas. Inimesed vajavad toitu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "64e22c575b18d0fd"
+    },
+    "winter_Fri": {
+      "et": "Ma müün peamiselt söödavat, nii et kui sul on maaki või puitu, proovi neid mujal müüa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a38de25b6540acba"
+    },
+    "winter_Mon": {
+      "et": "Talvel ei saa midagi kasvatada… nii et mul pole sulle seemneid pakkuda.#$e#See vähendab meie kasumit tõsiselt.",
+      "source": "real-spelling-punct",
+      "en_hash": "150d31ad969a2567"
+    },
+    "winter_Sat": {
+      "et": "Kas see olen ainult mina või tõmbab siin külma?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f6da35d1b2ddae7"
+    },
+    "winter_Sun": {
+      "et": "Kui mul poleks seda poodi pidada, oleksin praegu õues.#$e#Tore oleks lumepalli visata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94b108b4c209d212"
+    },
+    "winter_Thu": {
+      "et": "#$1 pierreDin#Üllatan täna õhtul Caroline'i õhtusöögi ja pudeli Stardew Rediga. Ära kellelegi ütle!$k#$e#Tere. Kas on tuju natuke poodelda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1aa5d12ac19e0d65"
+    },
+    "winter_Wed": {
+      "et": "$d joja#Lõpuks ometi… puhkepäev.|Nüüd, kui Jojat enam pole, tunnen kohustust hoida poodi lahti seitse päeva nädalas. Inimesed vajavad toitu!",
+      "source": "real-spelling-punct",
+      "en_hash": "8075d104aba400ca"
+    }
+  },
+  "untranslated": {}
+}

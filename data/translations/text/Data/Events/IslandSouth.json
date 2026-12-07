@@ -1,0 +1,128 @@
+{
+  "asset": "Data/Events/IslandSouth",
+  "rows": {
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q0": {
+      "et": "Oota!",
+      "source": "claude-opus-5-5",
+      "en_hash": "34621f0d50c83c4d"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q1": {
+      "et": "Tere, Leo… Minu nimi on Linus.#$b#Olen sinust ja su papagoiperest palju kuulnud.#$b#See on tõesti midagi erilist!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "11b792a7ef519852"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q2": {
+      "et": "Jah, poiss… Linus elab mandril koos meiega.#$b#Kui ma su lugu kuulsin… tahtsin aidata. Nii et rääkisin siin Linusega ja haudusime välja väikese plaani.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "cd8fc632830189eb"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q3": {
+      "et": "Räägi, Linus… ütle talle.",
+      "source": "real-spelling-punct",
+      "en_hash": "4e14f4a5f73995e4"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q4": {
+      "et": "Leo…#$b#Ma tahaksin, et sa tuleksid meiega Stardew Valleysse.#$b#See on ilus paik… mitte nii soe kui siin, aga ikka elu täis… ja mina elan otse selle keskel!#$b#Ma tunnen seda maad ja tean palju vetest, puudest, loomadest ja muust…#$b#Näed… ma olen ka looduse laps. Võib öelda, et oleme ühest puust.$h#$b#Aga ma jään vanaks… Ja ma tahaksin kõike, mida olen õppinud, kellelegi edasi õpetada, enne kui lahkun…$s#$b#Leo… kas sa tuled meiega?",
+      "source": "real-spelling-punct",
+      "en_hash": "000403ed6ddb0712"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q5": {
+      "et": "S… saarelt ära minna?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "d9f129827b32410b"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q6": {
+      "et": "Ma võin sind siia külla tuua millal iganes!$h#$b#Aga, poiss… Sa ei saa siin igavesti elada…#$b#Tead, meil on kodus ka teisi lapsi. Kindlasti tahaksid nad sinuga tuttavaks saada…",
+      "source": "real-spelling-punct",
+      "en_hash": "a524536a722f07f3"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q7": {
+      "et": "T… teisi lapsi?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "9da22e07b3300f56"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q8": {
+      "et": "Mis sa arvad, @?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a0cbee882c0be19"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q9": {
+      "et": "#Minu arust on see suurepärane mõte.#Minu arust peaks ta siia jääma.#Seda otsustab Leo…",
+      "source": "real-spelling-punct",
+      "en_hash": "5b727d01dd186f89"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q10": {
+      "et": "Noh, ärme unusta… tegelikult otsustab Leo…",
+      "source": "real-spelling-punct",
+      "en_hash": "9712caa1c073b505"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q11": {
+      "et": "Saan aru. See on ju Leo kodu.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4244b5e18d544e5"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q12": {
+      "et": "…Muutused on rasked. Aga vahel on need parimaks.#$b#Ikkagi… tegelikult otsustab Leo.",
+      "source": "real-spelling-punct",
+      "en_hash": "37c04eca9b1d3d63"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q13": {
+      "et": "Ma… $u#$b#Ma tulen…",
+      "source": "real-spelling-punct",
+      "en_hash": "aa2361c0dd544ef1"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q14": {
+      "et": "Tore!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3765ea16037b1bc3"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q15": {
+      "et": "Aga… minu pere…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "41a67d593855862e"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q16": {
+      "et": "Ta ütleb…",
+      "source": "real-spelling-punct",
+      "en_hash": "cfd52d971e4c99c9"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q17": {
+      "et": "Ta ütleb, et kõik papagoid on minu üle õnnelikud.#$b#…Ja et nad tahavad, et ma alustaksin elu järgmist peatükki, kuhu iganes see ka ei viiks…",
+      "source": "real-spelling-punct",
+      "en_hash": "1f69ae9d858fdbb6"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q18": {
+      "et": "Ja mis ka ei juhtuks… nad on alati minu pere… igavesti.",
+      "source": "real-spelling-punct",
+      "en_hash": "38a84740929dda88"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q19": {
+      "et": "Head aega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cb7b221b7adda1c"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q20": {
+      "et": "Ma olen valmis!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e58527f4093f729"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q21": {
+      "et": "Orgu saabus uus elanik…",
+      "source": "real-spelling-punct",
+      "en_hash": "ba7f740f9f9c761d"
+    },
+    "6497428\\/e 6497423\\/f Leo 1500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q22": {
+      "et": "Paistab, et meie väike linn kasvab!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8e30df5bcfccd9b"
+    },
+    "PlayerKilled#q1": {
+      "et": " {2}, ärka üles!",
+      "source": "claude-opus-5-5",
+      "en_hash": "be5a82ed7192d202"
+    }
+  },
+  "untranslated": {
+    "PlayerKilled#q0": "b024e067f128e011"
+  }
+}

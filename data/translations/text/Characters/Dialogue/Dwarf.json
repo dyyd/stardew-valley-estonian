@@ -1,0 +1,121 @@
+{
+  "asset": "Characters/Dialogue/Dwarf",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Oh! Olen sellest kombest lugenud… see on „sünnipäevakink“, eks?#$b#Kas kombe juurde käib ka selline prügi kinkimine?",
+      "source": "real-spelling-punct",
+      "en_hash": "5c8b277a4fed3345"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Oh! Olen sellest kombest lugenud… see on „sünnipäevakink“, eks? Hmm, väga huvitav…",
+      "source": "real-spelling-punct",
+      "en_hash": "806964da467c984d"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "*nuuh*… kas see on piim? *lonks*… hmm… maitseb hästi.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc9a42635a1e73cf"
+    },
+    "AcceptGift_Neutral_milk_item": {
+      "et": "Aa, „piim“… *lürps*… Kui huvitav. Tuleta mulle meelde… kust see mahl täpselt tuleb?#$b#…!!! *pritš*",
+      "source": "owner-feedback",
+      "en_hash": "344f8a4365e52d8a"
+    },
+    "Fri": {
+      "et": "Sa pole kunagi varem kääbust näinud, ega?",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c323c01dd13ee98"
+    },
+    "Fri_2": {
+      "et": "Enamik inimesi kardab tundmatut… sellepärast peitsingi oma poe siia.#$e#Su kaevamisoskus näitab, et sind võib usaldada.",
+      "source": "real-spelling-punct",
+      "en_hash": "ab403c2370c72b24"
+    },
+    "GreenRain": {
+      "et": "Ma ei näe rohelist värvi eriti hästi.#$b#Vist on see sellest, et olen nii kaua maa all elanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ff90b9d8f762358"
+    },
+    "Introduction": {
+      "et": "Hei, sa oled inimese kohta päris hea kaevaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e961f4c594077290"
+    },
+    "Mon": {
+      "et": "Sain kõik need asjad maa pealt. Võtan need lihtsalt öösiti teie inimeste käest.#$e#Hmm? Mis asi see „eraomand“ on, millest sa räägid?",
+      "source": "real-spelling-punct",
+      "en_hash": "1faec8b9755f85aa"
+    },
+    "Sat": {
+      "et": "Kaevanduses on ohtlik. Miks sa ei osta mu poest paari asja, et end kaitsta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "638e2c404385f95b"
+    },
+    "Sat_8": {
+      "et": "Kaevandus võib olla salakaval koht. Ole ettevaatlik, sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff45b4cb155dc64a"
+    },
+    "Sun": {
+      "et": "Kunagi pead mulle sellest joogist rääkima, mida te „piimaks“ nimetate.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a37ed2879fcce9b"
+    },
+    "Thu": {
+      "et": "Sa ju pole Varjurahva saadetud spioon, ega?#$e#Ma hoian sul silma peal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa2d2405afe4ef5f"
+    },
+    "Thu_4": {
+      "et": "Maa all tunnen end kõige mugavamalt.#$e#Mida sügavamal, seda parem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "320384cc31f72544"
+    },
+    "Tue": {
+      "et": "Aa… koopaporgandi hautis, koopaporgandi praad, koopaporgandi supp ja ahjus küpsetatud koopaporgandid.#$e#…Ja kausike koopaporgandi kreemi õhtu magusaks.#$e#Mis on?",
+      "source": "real-spelling-punct",
+      "en_hash": "5e83ddac6a696562"
+    },
+    "Wed": {
+      "et": "Hei, tahad midagi osta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c007ab386e62674d"
+    },
+    "Wed_6": {
+      "et": "Ammu teadis meie rahvas keerulise tehnika saladusi. Arheoloogilised leiud tõestavad seda.#$e#Aga huvitav, kust see tuli? Ja kuhu see kõik kadus? Vist ei saa mõnele küsimusele kunagi vastust…",
+      "source": "real-spelling-punct",
+      "en_hash": "7b8b3b6943f84305"
+    },
+    "firstVisit_Caldera": {
+      "et": "Sa leidsid legendaarse kääbuste sepikoja? Uskumatu… Ma pole seda ise kunagi näinud.#$e#Masinad on nii vanad, et keegi meie rahvast ei saa aru, kuidas need töötavad. Aga see on kindlasti kääbuste tehnika.",
+      "source": "real-spelling-punct",
+      "en_hash": "f8b439184171f579"
+    },
+    "firstVisit_IslandNorth": {
+      "et": "Kui lähed Ingverisaare vulkaani, võid kohata teisi minusuguseid. Ära karda! Me oleme inimestega rahumeelsed.",
+      "source": "owner-feedback",
+      "en_hash": "f65d4fabe0e5a4f6"
+    },
+    "fishCaught_158": {
+      "et": "Oh, sa püüdsid kivikala? Ma tunnen neid väga hästi. Me peame neid vahel lemmikloomadena.",
+      "source": "claude-opus-5-5",
+      "en_hash": "edf702a0cd7a6f47"
+    },
+    "fishCaught_161": {
+      "et": "Oh, sa püüdsid jääpisiku? Need on energilised kalakesed, kuigi elavad jääkülmas. Aga meie rahvas hoiab külmunud kohtadest eemale… liiga külm!",
+      "source": "real-spelling-punct",
+      "en_hash": "379c99c25738bcf1"
+    },
+    "fishCaught_162": {
+      "et": "Oh, sa püüdsid laavaangerja? Väga hea! Laavaangerja püük on meie kultuuri tähtis osa. Seda peetakse maiuspalaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "339c001a60769508"
+    },
+    "mineArea_121": {
+      "et": "Tead, sa oled inimese kohta päris hea kaevaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f46125a6d565e05"
+    }
+  },
+  "untranslated": {}
+}

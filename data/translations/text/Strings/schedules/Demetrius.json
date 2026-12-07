@@ -1,0 +1,21 @@
+{
+  "asset": "Strings/schedules/Demetrius",
+  "rows": {
+    "summer_25.000": {
+      "et": "Külmem aastaaeg on tulekul, nii et tulin gripivaktsiini saama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a50155f1fb83e20a"
+    },
+    "summer_25.001": {
+      "et": "Doktor Harvey, kas oled lugenud uusimat „Bioloogiat ja meditsiini“? Seal on üks artikkel, mis võiks sind huvitada.",
+      "source": "real-spelling-punct",
+      "en_hash": "68618ac3250499bd"
+    },
+    "winter_16.000": {
+      "et": "Soovitan väga allveelaevaga sõitu. Sügavas ookeanis elab väga põnevaid olendeid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ac13c049ac6805b"
+    }
+  },
+  "untranslated": {}
+}

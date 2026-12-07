@@ -1,0 +1,71 @@
+{
+  "asset": "Data/Events/Trailer_Big",
+  "rows": {
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q0": {
+      "et": "Hei, kullake…",
+      "source": "real-spelling-punct",
+      "en_hash": "447cb45760635afd"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q1": {
+      "et": "Sa tabasid mind palvetamas…",
+      "source": "real-spelling-punct",
+      "en_hash": "2d5d3d6e1db444f1"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q2": {
+      "et": "See siin on mu uus 'Anuma märgi' kuju.#$b#…Tellisin Joja.com-ist tasuta kahepäevase tarnega. Pierre ei tohi sellest teada saada.",
+      "source": "real-spelling-punct",
+      "en_hash": "647b7e138999cfec"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q3": {
+      "et": "…Ma olen uues majas sisse elanud. See on tõesti suurepärane koht. Tundub juba nagu kodu. Ma hindan seda uut mugavust tõesti.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "7161ee28af91ca7f"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q4": {
+      "et": "Oh, vabandust…",
+      "source": "real-spelling-punct",
+      "en_hash": "0fa7649d4ee6350f"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q5": {
+      "et": "*nuuks*… Asi on lihtsalt…$s#$b#…ma peaksin nii õnnelik olema…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "195284e1d02e5bd6"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q6": {
+      "et": "…Aga ma pole suutnud õllejoomist vähendada… Ma pole üldse muutunud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e77a37d1fbbc7f46"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q7": {
+      "et": "Juba pikka aega… on mul tunne, et mu elust on midagi puudu, @... $s#$b#Ma arvasin alati, et asi on rahas… Lihtsalt vaesuses… tead? Nii et ma arvasin, et see maja lahendab kõik. Aga… ei lahendanud.$s#$b#Nii et see… Sellepärast ma selle kuju tellisingi.",
+      "source": "real-spelling-punct",
+      "en_hash": "91cab2033832de72"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q8": {
+      "et": "Ütle Pamile midagi:#Mul on hea meel, et sul on lootust#Vabandust, Pam, aga Yobat pole olemas…",
+      "source": "real-spelling-punct",
+      "en_hash": "9138e3586b5dc91b"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q9": {
+      "et": "See pole naljakas! …Ma avan sulle oma südame ja sa vastad nii? Mis kurat sul viga on?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f8a2c3fd250482e8"
+    },
+    "503180\\/f Pam 2250\\/A pamHouseUpgrade\\/A pamHouseUpgradeAnonymous\\/Hn pamHouseUpgrade#q10": {
+      "et": "Mind ei huvita, mida sa ütled… Ma usun Yobasse! Paljud meist usuvad! Nüüd kao minema.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6d404fa044f4dce3"
+    },
+    "positive#q0": {
+      "et": "Hah! No vaata mind! Muutun vanas eas päris tundeliseks, mis?  …hehehe.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5f198b826604ba62"
+    },
+    "positive#q1": {
+      "et": "Aitäh, et kuulasid, kullake",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9f5f107c52f8f6b"
+    }
+  },
+  "untranslated": {}
+}

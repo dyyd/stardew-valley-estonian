@@ -1,0 +1,190 @@
+{
+  "areas": {
+    "LooseSprites/Billboard@82,31,173,27": {
+      "action": "translate",
+      "et": "Otsitakse abilist",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Billboard@275,114,53,76": {
+      "action": "translate",
+      "et": "Kvaliteetsed seemned! Ainult Pierre'is",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@0,438,10,10": {
+      "action": "translate",
+      "et": "T",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@17,412,14,14": {
+      "action": "translate",
+      "et": "T",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@27,1368,61,21": {
+      "action": "translate",
+      "et": "TUBLI!",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@187,437,65,20": {
+      "action": "translate",
+      "et": "Kevad Suvi Sügis Talv",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@271,410,6,7": {
+      "action": "translate",
+      "et": "T",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@296,430,18,7": {
+      "action": "translate",
+      "et": "SEA",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@318,411,45,7": {
+      "action": "translate",
+      "et": "UUS! / VALMIS",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@342,478,5,8": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@409,478,7,7": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@545,1921,53,19": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Cursors@608,1730,32,28": {
+      "action": "translate",
+      "et": "SEE PUHAS SÜDA PÄÄSTAB MU!",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/JojaCDForm@172,54,66,23": {
+      "action": "translate",
+      "et": "RÖÖPAKÄRUD",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/MobileAtlas_manually_made@33,169,5,7": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/MobileAtlas_manually_made@34,49,5,8": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Movies@16,896,90,50": {
+      "action": "translate",
+      "et": "SEE ULUB VIHMA KÄES",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Movies@17,514,88,54": {
+      "action": "translate",
+      "et": "ZUZU / LINNA / EKSPRESS",
+      "source": "owner-decision",
+      "decided": "2026-12-07"
+    },
+    "LooseSprites/Movies@17,640,88,50": {
+      "action": "translate",
+      "et": "Ime Coldstari rantšos",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Movies@31,90,15,6": {
+      "action": "keep",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "LooseSprites/Movies@34,805,55,18": {
+      "action": "translate",
+      "et": "Avastame meie elurikast maailma",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/FishingDerbyTiles@69,134,54,33": {
+      "action": "translate",
+      "et": "FORELLI- / VÕISTLUS",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/desert_festival_tilesheet_text@4,2,39,11": {
+      "action": "translate",
+      "et": "VÄLJAKUTSE",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/fall_outdoorsTileSheet@176,288,16,30": {
+      "action": "translate",
+      "et": "RT",
+      "source": "owner-decision",
+      "decided": "2026-12-07"
+    },
+    "Maps/fall_town@94,1055,85,17": {
+      "action": "translate",
+      "et": "KINO",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/fall_town@194,997,60,35": {
+      "action": "translate",
+      "et": "PILETID",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/fall_town@258,8,29,15": {
+      "action": "translate",
+      "et": "RENTSEL",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/spring_outdoorsTileSheet@176,288,16,30": {
+      "action": "translate",
+      "et": "RT",
+      "source": "owner-decision",
+      "decided": "2026-12-07"
+    },
+    "Maps/summer_outdoorsTileSheet@176,288,16,30": {
+      "action": "translate",
+      "et": "RT",
+      "source": "owner-decision",
+      "decided": "2026-12-07"
+    },
+    "Maps/townInterior@145,434,12,6": {
+      "action": "translate",
+      "et": "KÖHA",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    },
+    "Maps/winter_outdoorsTileSheet@176,288,16,31": {
+      "action": "translate",
+      "et": "RT",
+      "source": "owner-decision",
+      "decided": "2026-12-07"
+    },
+    "Minigames/jojacorps@509,743,82,25": {
+      "action": "translate",
+      "et": "VALLANDATUD",
+      "source": "owner-decision",
+      "decided": "2026-12-06"
+    }
+  }
+}

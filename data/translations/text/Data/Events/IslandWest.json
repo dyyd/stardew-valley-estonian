@@ -1,0 +1,118 @@
+{
+  "asset": "Data/Events/IslandWest",
+  "rows": {
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q0": {
+      "et": "Mis sa teed, @?",
+      "source": "claude-opus-5-5",
+      "en_hash": "60e48357e114a955"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q1": {
+      "et": "#Naudin lihtsalt laineid#Otsin kalu#Mõtlen ühele erilisele inimesele#Mõtisklen suurte küsimuste üle",
+      "source": "claude-opus-5-5",
+      "en_hash": "e35e66d1ba983de4"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q2": {
+      "et": "Lained…$s#$b#Teised linnud ütlevad, et Leo ei saa lennata… sest Leo oli kaua aega tagasi liiga palju lainetes.$s#$b#Minu tiivad nüüd vett täis.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "84e200243009b080"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q3": {
+      "et": "Kalad? Lihtne… $h#$b#Kui tahad 'tere' öelda, pead lihtsalt küsima.",
+      "source": "real-spelling-punct",
+      "en_hash": "5d7d7c8665528511"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q4": {
+      "et": "Hmm… Seda ma veel ei mõista.$s#$b#Võib-olla siis, kui minust kunagi vanem saab.",
+      "source": "real-spelling-punct",
+      "en_hash": "fa88f1a8fe5b76bf"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q5": {
+      "et": "Oh… Jah. Leo mõtiskleb ka suurte küsimuste üle.",
+      "source": "real-spelling-punct",
+      "en_hash": "1b06d45c7f199c02"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q6": {
+      "et": "Näiteks… 'kas ma leian rohkem pähkleid rannast või vulkaanist?'",
+      "source": "real-spelling-punct",
+      "en_hash": "5f3c8d43987632a6"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q7": {
+      "et": "*ohe*…Elu keeruline…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5e86bce4f29cb27f"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q9": {
+      "et": "Räägi mulle paigast, kust sa tuled… oma kodust.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5c4990712875603b"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q10": {
+      "et": "#Seal on linn täis inimesi#Seal on metsad, rannad ja mäed#Nagu siin, aga külmem#Ma elan talus",
+      "source": "claude-opus-5-5",
+      "en_hash": "14b83f5472f8f0c0"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q11": {
+      "et": "Inimesed…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b17d5bd57b34215b"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q12": {
+      "et": "Kõlab toredasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc253d9eb67cd473"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q13": {
+      "et": "Külm? …Ma ei saa aru…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "63dded06c99c45b9"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q14": {
+      "et": "Talu? Tähendab, sa kasvatad oma pähklid ise? Sa ei pea neid otsimas käima?$3#$b#…Vau..$3",
+      "source": "real-spelling-punct",
+      "en_hash": "341cb0d52f64e3e5"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q15": {
+      "et": "Mina mõtlen… sa oled tark, @.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bd8f70e4618e50df"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q16": {
+      "et": "Kas… Kas seal on… teisi lapsi?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4373ec164f29f2f6"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q17": {
+      "et": "#Jah#Mis vahet see linnule teeb?",
+      "source": "claude-opus-5-5",
+      "en_hash": "833abd48a7dc2843"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q18": {
+      "et": "…Ma tean, et ma pole päriselt lind, @...$s#$b#Ma olen nagu sina.$s#$b#Aga mulle ei meeldi sellele mõelda…$s#$b# …sest ma olen nii üksi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fc4327f1c4542d70"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q19": {
+      "et": "Oma linnuperega tunnen, et kuulun kuhugi.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cd0baf18151a451"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q20": {
+      "et": "Aga… ma ei kuulu sinna.$s#$b#…Ma ei kuulu kuhugi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7d20b07a78486ec5"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q21": {
+      "et": "Vaene poiss…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f3773cd4c5d78fa0"
+    },
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q22": {
+      "et": "Huvitav, kas saaks kuidagi aidata…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d8330a96dea382d"
+    }
+  },
+  "untranslated": {
+    "6497423\\/e 1039573\\/f Leo 500\\/w sunny\\/t 600 1800\\/Hl leoMoved#q8": "d87e816357c95d3e"
+  }
+}

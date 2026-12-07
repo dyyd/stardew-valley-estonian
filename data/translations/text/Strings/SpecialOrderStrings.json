@@ -1,0 +1,736 @@
+{
+  "asset": "Strings/SpecialOrderStrings",
+  "rows": {
+    "Caroline_Name": {
+      "et": "Saare koostisosad",
+      "source": "claude-opus-5-5",
+      "en_hash": "4859bc0868791690"
+    },
+    "Caroline_Objective_0_Text": {
+      "et": "Müü 100 tk: {Crop:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f776e5aa8d283c14"
+    },
+    "Caroline_Text": {
+      "et": "Tahan katsetada troopilist kööki, aga koostisosi on raske leida. Kui keegi saaks müüa 100 tk ({Crop:TextPlural}), oleks sellest abi! ",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c6a8eb65117379d"
+    },
+    "Clint_Name": {
+      "et": "Koopapatrull",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ea1648615b0196a"
+    },
+    "Clint_Objective_0_Text": {
+      "et": "Tapa 50 koletist: {Monster:LocalizedName}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "26361e04dc89a1d9"
+    },
+    "Clint_RE_Monster_0_LocalizedName": {
+      "et": "nahkhiired",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7aa07008b379970"
+    },
+    "Clint_RE_Monster_1_LocalizedName": {
+      "et": "tolmuvaimud",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fe018cc51efbff2"
+    },
+    "Clint_RE_Monster_2_LocalizedName": {
+      "et": "skeletid",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6fb698c6074f81c"
+    },
+    "Clint_RE_Monster_3_LocalizedName": {
+      "et": "tõugud",
+      "source": "claude-opus-5-5",
+      "en_hash": "48499a6292800efe"
+    },
+    "Clint_Text": {
+      "et": "Kohalikes koobastes on nii palju koletisi ({Monster:LocalizedName}), et kaevamine on muutunud ohtlikuks… teistele, mitte mulle! Kes on valmis neist 50 tapma, saab head raha.          -Clint",
+      "source": "real-spelling-punct",
+      "en_hash": "9e71eb0d9199b234"
+    },
+    "Demetrius2_Name": {
+      "et": "Elustiku tasakaal",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3b1f004e59d76e9"
+    },
+    "Demetrius2_Objective_0_Text": {
+      "et": "Püüa 20 kala: {FishType:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "863caa44e60ab736"
+    },
+    "Demetrius2_RE_FishType_0_Text": {
+      "et": "jõekalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a32cbb396e937c3"
+    },
+    "Demetrius2_RE_FishType_1_Text": {
+      "et": "merekalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ac5d46378b6a763"
+    },
+    "Demetrius2_RE_FishType_2_Text": {
+      "et": "järvekalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "a51cfe42bb82a5dd"
+    },
+    "Demetrius2_Text": {
+      "et": "Teadmata põhjustel on kohalike kalade ({FishType:Text}) arvukus kasvanud talumatult suureks. Vajan kohalikku kalastajat, kes aitaks nende arvu vähendada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b314d478ce68ef6"
+    },
+    "Demetrius_Name": {
+      "et": "Liiga palju kalu",
+      "source": "claude-opus-5-5",
+      "en_hash": "510aab9e3468bd6e"
+    },
+    "Demetrius_Objective_0_Text": {
+      "et": "Püüa 10 kala: {FishType:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dad67c488864dde4"
+    },
+    "Demetrius_Text": {
+      "et": "Teadmata põhjustel on kohalike kalade ({FishType:Text}) arvukus kasvanud talumatult suureks. Vajan kohalikku kalastajat, kes aitaks nende arvu vähendada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b314d478ce68ef6"
+    },
+    "Emily_Name": {
+      "et": "Kivide noorendamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc70efec0b6c896e"
+    },
+    "Emily_Objective_0_Text": {
+      "et": "Vii Emilyle rubiin",
+      "source": "claude-opus-5-5",
+      "en_hash": "ffad083f2c1da7dd"
+    },
+    "Emily_Objective_1_Text": {
+      "et": "Vii Emilyle topaas",
+      "source": "claude-opus-5-5",
+      "en_hash": "88dcfa8cfdf97e31"
+    },
+    "Emily_Objective_2_Text": {
+      "et": "Vii Emilyle smaragd",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0ddbb13759fb155"
+    },
+    "Emily_Objective_3_Text": {
+      "et": "Vii Emilyle jaad",
+      "source": "owner-feedback",
+      "en_hash": "07c0b7d8216125e8"
+    },
+    "Emily_Objective_4_Text": {
+      "et": "Vii Emilyle ametüst",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee07fd540684aadc"
+    },
+    "Emily_Text": {
+      "et": "Hei! Kutsun mõned sõbrad \"kivide noorendamise\" tseremooniale, aga õigete energiate juhtimiseks on mul vaja kristalle. Kas saaksid mind aidata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "69bc1866c158f902"
+    },
+    "Evelyn_Name": {
+      "et": "Kingitused George jaoks",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4fb5a875b9899c0"
+    },
+    "Evelyn_Objective_0_Text": {
+      "et": "Kogu 12 porrut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "134bd60bba2b5d61"
+    },
+    "Evelyn_Objective_1_Text": {
+      "et": "Pane porrud Evelyni kööki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f087b14b4692a85"
+    },
+    "Evelyn_Text": {
+      "et": "George arvab, et kedagi linnas ei huvita ta. Tahaksin talle tõestada, et ta eksib! Tosin porrut peaks asja ära ajama… need on tema lemmikud.                      -Evelyn",
+      "source": "real-spelling-punct",
+      "en_hash": "159cd0a9ea39333e"
+    },
+    "Gunther_Name": {
+      "et": "Mineviku killud",
+      "source": "claude-opus-5-5",
+      "en_hash": "058ad016d5b27dd8"
+    },
+    "Gunther_Objective_0_Text": {
+      "et": "Pane luud muuseumi leti juures olevasse kasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43d6836b34dff563"
+    },
+    "Gunther_Objective_1_Text": {
+      "et": "Kogu 100 luutükki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ab938b1f909250a"
+    },
+    "Gunther_Text": {
+      "et": "Kõik harrastuspaleontoloogid, tähelepanu! Vajan uurimistööks 100 luutükki. Palun too need muuseumi letile!          -Gunther",
+      "source": "claude-opus-5-5",
+      "en_hash": "1dd33731d47555ef"
+    },
+    "Gus_Name": {
+      "et": "Gusi kuulus omlett",
+      "source": "claude-opus-5-5",
+      "en_hash": "d49fcbcfecdd79c1"
+    },
+    "Gus_Objective_0_Text": {
+      "et": "Kogu 24 muna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a9a4aed759505cf"
+    },
+    "Gus_Objective_1_Text": {
+      "et": "Pane munad Gusi külmkappi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfce6028df1277b4"
+    },
+    "Gus_RE_Greeting_0": {
+      "et": "Mul on tuju teha oma kuulsat hiiglaslikku omletti",
+      "source": "claude-opus-5-5",
+      "en_hash": "89045acb648435ef"
+    },
+    "Gus_RE_Greeting_1": {
+      "et": "Mul on tuju teha jälle üks hiiglaslik omlett",
+      "source": "claude-opus-5-5",
+      "en_hash": "7fc4d153729c291e"
+    },
+    "Gus_Text": {
+      "et": "{Greeting}... aga selleks on mul vaja kaks tosinat muna. Kas keegi aitab?                -Gus",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4ea2666045e87a2"
+    },
+    "Lewis_Name": {
+      "et": "Saagitellimus",
+      "source": "claude-opus-5-5",
+      "en_hash": "4079a5ca4bdf6e5a"
+    },
+    "Lewis_Objective_0_Text": {
+      "et": "Müü 100 tk: {Crop:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f776e5aa8d283c14"
+    },
+    "Lewis_Objective_1_Text": {
+      "et": "Korja 100 tk: {Crop:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "707b717b2312ee9e"
+    },
+    "Lewis_RE_Text_0": {
+      "et": "{Crop:TextPluralCapitalized} on sel aastal väga nõutud. ",
+      "source": "claude-opus-5-5",
+      "en_hash": "5193b14344a43970"
+    },
+    "Lewis_RE_Text_1": {
+      "et": "Väidetavalt on Zuzulinna uusim 'supertoit' {Crop:TextPlural}. ",
+      "source": "owner-feedback",
+      "en_hash": "8971c106cd948d46"
+    },
+    "Lewis_RE_Text_2": {
+      "et": "Zuzulinnas on uus ilutrend… räägitakse, et kreem, mille koostises on {Crop:Text}, kaotab kortsud. ",
+      "source": "owner-feedback",
+      "en_hash": "33e0be141c18874e"
+    },
+    "Lewis_RE_Text_3": {
+      "et": "Kastmekuninganna sõi hiljuti midagi värsket: {Crop:Text}. Nüüd tahavad seda kõik!",
+      "source": "owner-feedback",
+      "en_hash": "5d00d2d8fab5e63d"
+    },
+    "Lewis_RE_Text_4": {
+      "et": "Kuberner korraldab banketi ja tema kokad tellivad tohututes kogustes kraami: {Crop:TextPlural}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a545bceb38bd73b0"
+    },
+    "Lewis_Text": {
+      "et": "{Text} Kes hooaja lõpuks müüb 100 tk ({Crop:TextPlural}), saab Pelikanilinna põllumajandusfondilt kopsaka tasu.",
+      "source": "owner-feedback",
+      "en_hash": "40d109c62c297ff5"
+    },
+    "Linus_Name": {
+      "et": "Kogukonna koristuspäev",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5fc0aee8858074c"
+    },
+    "Linus_Objective_0_Text": {
+      "et": "Kogu 20 tükki prügi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c150d89d592ef7b"
+    },
+    "Linus_Objective_1_Text": {
+      "et": "Vii prügi rongiplatvormi taga olevasse taaskasutuskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8965afba456bb8b4"
+    },
+    "Linus_Text": {
+      "et": "Mul on idee. Vees on palju prügi. Miks mitte natuke välja õngitseda, et org kaunimaks muuta?                     -Linus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9fb0bcc9788e027a"
+    },
+    "Marlon_DF_0_Name": {
+      "et": "Koletisejaht",
+      "source": "claude-opus-5-5",
+      "en_hash": "6859e3cb91a75db1"
+    },
+    "Marlon_DF_0_Objective": {
+      "et": "Tapa 10 koletist: {Monster:LocalizedName}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4dc47e12c462163"
+    },
+    "Marlon_DF_0_Text": {
+      "et": "Laskudu Koljukoopasse ja tapa 10 koletist: {Monster:LocalizedName}.",
+      "source": "owner-feedback",
+      "en_hash": "60936c895b57ac84"
+    },
+    "Marlon_DF_1_Name": {
+      "et": "Sügav sukeldumine",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4d80cda29affe1f"
+    },
+    "Marlon_DF_1_Objective": {
+      "et": "Jõua Koljukoopa 30. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "5c9d2a6762b02857"
+    },
+    "Marlon_DF_1_Text": {
+      "et": "Jõua Koljukoopa 30. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "5c9d2a6762b02857"
+    },
+    "Marlon_DF_2_Name": {
+      "et": "Aardejaht",
+      "source": "claude-opus-5-5",
+      "en_hash": "f9488b73b1e7d847"
+    },
+    "Marlon_DF_2_Objective": {
+      "et": "Kogu: {Treasure:LocalizedName}, {Treasure:Count} tk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8da90900dcb06dce"
+    },
+    "Marlon_DF_2_Text": {
+      "et": "Kogu Koljukoopast: {Treasure:LocalizedName}, {Treasure:Count} tk.",
+      "source": "owner-feedback",
+      "en_hash": "5f29b8be59d251c2"
+    },
+    "Marlon_DF_Item_0_LocalizedName": {
+      "et": "omnigeoodid",
+      "source": "claude-opus-5-5",
+      "en_hash": "83e16f840636d1ab"
+    },
+    "Marlon_DF_Item_1_LocalizedName": {
+      "et": "iriidiumimaagi tükid",
+      "source": "claude-opus-5-5",
+      "en_hash": "66d2a7bbb04e88f1"
+    },
+    "Marlon_DF_Item_2_LocalizedName": {
+      "et": "prismaatilised killud",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa0c2ff76bfb3d87"
+    },
+    "Marlon_DF_Monster_0_LocalizedName": {
+      "et": "lendmaod",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f1bbdc508bc6a49"
+    },
+    "Marlon_DF_Monster_1_LocalizedName": {
+      "et": "lillad limukad",
+      "source": "claude-opus-5-5",
+      "en_hash": "50eea187ec3122c5"
+    },
+    "Marlon_DF_Monster_2_LocalizedName": {
+      "et": "muumiad",
+      "source": "claude-opus-5-5",
+      "en_hash": "085a2e3b587f90cd"
+    },
+    "Pam_Name": {
+      "et": "Kange kraam",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fc2d8199c966d3a"
+    },
+    "Pam_Objective_0_Text": {
+      "et": "Pane kartuleid käärimisvaati ja kogu 12 partiid",
+      "source": "claude-opus-5-5",
+      "en_hash": "7094e588161b2a60"
+    },
+    "Pam_Objective_1_Text": {
+      "et": "Vii toodang Pami kööki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d59a46209fad92bb"
+    },
+    "Pam_Text": {
+      "et": "Kuulsin, et kartulitest tehakse üht napsi, mis lööb korralikult jalust, kui sa saad aru, mida ma mõtlen. Kas viskaksid paar kartulit käärimisvaati ja tooksid mulle partii või paar?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8342603f0d6a5db4"
+    },
+    "Pierre_Name": {
+      "et": "Pierre'i parim toodang",
+      "source": "import-todo",
+      "en_hash": "852bab9a95af5e68"
+    },
+    "Pierre_Objective_0_Text": {
+      "et": "Korja kuldse kvaliteediga köögivilju",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce204071f8aa48b1"
+    },
+    "Pierre_Objective_1_Text": {
+      "et": "Pane saak Pierre'i poes olevasse tühja kasti.",
+      "source": "import-todo",
+      "en_hash": "c7b3d77d3f287094"
+    },
+    "Pierre_Text": {
+      "et": "Tere. Kavatsen eelseisva kampaania jaoks pakkuda veidi kõrgema hinnaga kvaliteetseid köögivilju… Tead äkki, kust üks kokkuhoidlik poepidaja võiks leida 25 kuldtähega köögivilja?",
+      "source": "real-spelling-punct",
+      "en_hash": "4b21a79d8d199063"
+    },
+    "QiChallenge2_Name": {
+      "et": "Qi saak",
+      "source": "claude-opus-5-5",
+      "en_hash": "a32c7c06031aab7f"
+    },
+    "QiChallenge2_Objective_0_Text": {
+      "et": "Müü 500 Qi vilja",
+      "source": "claude-opus-5-5",
+      "en_hash": "47d383b54b4e316c"
+    },
+    "QiChallenge2_Text": {
+      "et": "Olen peitnud Qi ube üle kogu maailma. Leia need, kasvata, paljunda ja müü ajapiirangu jooksul 500 Qi vilja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ed801c26eceeffe"
+    },
+    "QiChallenge3_Name": {
+      "et": "Mängime üht mängu",
+      "source": "claude-opus-5-5",
+      "en_hash": "32f0a2ad3a6d975b"
+    },
+    "QiChallenge3_Objective_0_Text": {
+      "et": "Kogu Junimo Karti lõputus režiimis 50 000 punkti.",
+      "source": "owner-feedback",
+      "en_hash": "c12d202cc73c81c8"
+    },
+    "QiChallenge3_Text": {
+      "et": "Arvad, et suudad Junimo Karti lõputus režiimis koguda 50 000 punkti? Tõesta.",
+      "source": "owner-feedback",
+      "en_hash": "c2722b791b9d245c"
+    },
+    "QiChallenge4_Name": {
+      "et": "Neli väärtuslikku kivi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d41f7fb72d435b7b"
+    },
+    "QiChallenge4_Objective_0_Text": {
+      "et": "Pane 4 prismaatilist killu Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cea7fbd78997313f"
+    },
+    "QiChallenge4_Text": {
+      "et": "Leia 4 prismaatilist killu. Pane need minu kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb30dcd6fe3a34ed"
+    },
+    "QiChallenge5_Name": {
+      "et": "Qi näljane väljakutse",
+      "source": "claude-opus-5-5",
+      "en_hash": "d020e2e52bb7733a"
+    },
+    "QiChallenge5_Objective_0_Text": {
+      "et": "Jõua Koljukoopa 100. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "cc8e7992de0c9071"
+    },
+    "QiChallenge5_Text": {
+      "et": "Sinu ülesanne on jõuda Koljukoopa 100. korrusele. Seal olles ei tohi sa aga midagi süüa ega juua.",
+      "source": "owner-feedback",
+      "en_hash": "7cb035c5d79ff2a4"
+    },
+    "QiChallenge6_Name": {
+      "et": "Qi köök",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb24c207a66f9844"
+    },
+    "QiChallenge6_Objective_0_Text": {
+      "et": "Müü värskelt valmistatud toite 100 000g väärtuses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da35cf8cf02820d6"
+    },
+    "QiChallenge6_Text": {
+      "et": "Müü värskelt valmistatud toite 100 000g väärtuses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da35cf8cf02820d6"
+    },
+    "QiChallenge7_Name": {
+      "et": "Qi lahkus",
+      "source": "claude-opus-5-5",
+      "en_hash": "df9189800309a1e0"
+    },
+    "QiChallenge7_Objective_0_Text": {
+      "et": "Tee nädala jooksul 50 armastatud kingitust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "436b90a6f69ff89d"
+    },
+    "QiChallenge7_Text": {
+      "et": "Tee nädala jooksul 50 armastatud kingitust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "436b90a6f69ff89d"
+    },
+    "QiChallenge8_Name": {
+      "et": "Suguvõsa",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcb551942731001e"
+    },
+    "QiChallenge8_Objective_0_Text": {
+      "et": "Püüa Proua Merikurat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31de504be392035b"
+    },
+    "QiChallenge8_Objective_1_Text": {
+      "et": "Püüa Liustikukala juunior.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8294fd45072e8100"
+    },
+    "QiChallenge8_Objective_2_Text": {
+      "et": "Püüa Purpurkala poeg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e06f3b4f12535701"
+    },
+    "QiChallenge8_Objective_3_Text": {
+      "et": "Püüa Radioaktiivne karpkala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "898352d1e205ed92"
+    },
+    "QiChallenge8_Objective_4_Text": {
+      "et": "Püüa Legend II.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d976768c1cfdce4d"
+    },
+    "QiChallenge8_Text": {
+      "et": "Legendaarsete kalade pereliikmed on orgu naasnud. Sul on kolm päeva aega püüda Proua Merikurat, Liustikukala juunior, Purpurkala poeg, Radioaktiivne karpkala ja Legend II.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b47a3412b99c7543"
+    },
+    "QiChallenge9_Name": {
+      "et": "Oht sügavuses",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cb447c252dc1494"
+    },
+    "QiChallenge9_Objective_0_Text": {
+      "et": "Jõua uuesti kaevanduse põhja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fdcbec6ca1bb812"
+    },
+    "QiChallenge9_Text": {
+      "et": "Kaevanduse liftisüsteem on lähtestatud ja sügavalt maa alt on välja ilmunud uued ohud. Jõua nädala jooksul kaevanduse põhja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b1fcfd2023c0947"
+    },
+    "QiChallenge10_Name": {
+      "et": "Koljukoopa sissetung",
+      "source": "owner-feedback",
+      "en_hash": "b1192b61d991f368"
+    },
+    "QiChallenge10_Objective_0_Text": {
+      "et": "Jõua Koljukoopa 100. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "008385f557ced894"
+    },
+    "QiChallenge10_Text": {
+      "et": "Koljukoopa on tunginud võimsad koletised. Jõua tervena 100. korrusele.",
+      "source": "owner-feedback",
+      "en_hash": "af27cf4cf5e8f835"
+    },
+    "QiChallenge11_Name": {
+      "et": "Leia Qi teisik",
+      "source": "claude-opus-5-5",
+      "en_hash": "df7f8d2a3c53cb69"
+    },
+    "QiChallenge11_Objective_0_Text": {
+      "et": "Püüa kinni Qi teisik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "825c610777059b67"
+    },
+    "QiChallenge11_Text": {
+      "et": "Kuskil linnas peidab end minu teine versioon. Kas suudad ta kinni püüda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9c09aa8a3ae285b"
+    },
+    "QiChallenge12_Name": {
+      "et": "Qi prismaatiline väljapanek",
+      "source": "claude-opus-5-5",
+      "en_hash": "23c6afb2a31b4752"
+    },
+    "QiChallenge12_Objective_0_Text": {
+      "et": "Pane 100 punast eset Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7fcfb07637980ca"
+    },
+    "QiChallenge12_Objective_1_Text": {
+      "et": "Pane 100 oranži eset Qi kogumiskasti.",
+      "source": "owner-feedback",
+      "en_hash": "d5d9124c68edbd7d"
+    },
+    "QiChallenge12_Objective_2_Text": {
+      "et": "Pane 100 kollast eset Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea85b63a7aa4be0e"
+    },
+    "QiChallenge12_Objective_3_Text": {
+      "et": "Pane 100 rohelist eset Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d47b46c09873527e"
+    },
+    "QiChallenge12_Objective_4_Text": {
+      "et": "Pane 100 sinist eset Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0bf095f46b14e4d"
+    },
+    "QiChallenge12_Objective_5_Text": {
+      "et": "Pane 100 lillat eset Qi kogumiskasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "61d4401c396587c9"
+    },
+    "QiChallenge12_Text": {
+      "et": "Leia igat värvi 100 eset: punaseid, oranže, kollaseid, rohelisi, siniseid ja lillasid. Pane need minu kogumiskasti.",
+      "source": "owner-feedback",
+      "en_hash": "211ee27599c3f8f6"
+    },
+    "QiChallenge_Name": {
+      "et": "Viis nuhtlust",
+      "source": "claude-opus-5-5",
+      "en_hash": "20bf72d598615cf0"
+    },
+    "QiChallenge_Objective_0_Text": {
+      "et": "Müü 500 Qi vilja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "01aee6d82c69234e"
+    },
+    "QiChallenge_Text": {
+      "et": "Annan sulle 600 Qi uba. Istuta need, kasvata ja müü vähemalt 500 vilja nädala jooksul või kiiremini. Aga ole valvel: sinu saaki ähvardavad viis nuhtlust…",
+      "source": "real-spelling-punct",
+      "en_hash": "6e8c5c6fa94c0162"
+    },
+    "Robin2_Name": {
+      "et": "Robini ressursijaht",
+      "source": "claude-opus-5-5",
+      "en_hash": "e39c3df69b9b6682"
+    },
+    "Robin2_Objective_0_Text": {
+      "et": "Kogu 1000 tükki: {Resource:Text}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f004a502a5b57b14"
+    },
+    "Robin2_Text": {
+      "et": "Korraldan väikese kampaania, lihtsalt lõbu pärast. Kes suudab nädalaga koguda 1000 tükki ({Resource:Text}), saab auhinna. Ja {Resource:Text} jääb ka sulle!             -Robin",
+      "source": "claude-opus-5-5",
+      "en_hash": "95bf551f36a6daf4"
+    },
+    "Robin_Name": {
+      "et": "Robini projekt",
+      "source": "claude-opus-5-5",
+      "en_hash": "47b6fbf79db119e0"
+    },
+    "Robin_Objective_0_Text": {
+      "et": "Kogu 80 tükki kõvapuitu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b4e6b14b788db8f"
+    },
+    "Robin_Objective_1_Text": {
+      "et": "Lisa kõvapuit Robini majas olevasse varuhunnikusse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "85545658e18838fb"
+    },
+    "Robin_Text": {
+      "et": "Hei! Mul on idee uut tüüpi voodi jaoks, aga selle tegemiseks on mul vaja 80 kõvapuitu. Kas keegi saab aidata?                     -Robin",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b6b2c7115d89f4b"
+    },
+    "Willy2_Name": {
+      "et": "Troopilised kalad",
+      "source": "claude-opus-5-5",
+      "en_hash": "8525893052a37b68"
+    },
+    "Willy2_Objective_0_Text": {
+      "et": "Püüa 5 lõvikala.",
+      "source": "claude-opus-5-5",
+      "en_hash": "54bb75a4d8bcc531"
+    },
+    "Willy2_Objective_1_Text": {
+      "et": "Püüa 5 sinist diskust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c4d8d7982af6b8c"
+    },
+    "Willy2_Objective_2_Text": {
+      "et": "Püüa 5 astelraid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b93f9bed9495f243"
+    },
+    "Willy2_Text": {
+      "et": "Pole midagi paremat kui troopiline kalapüük… Et see kunst elus püsiks, panen välja auhinna sellele, kes toob korraliku saaresaagi.",
+      "source": "real-spelling-punct",
+      "en_hash": "07f3995bd2ccd31b"
+    },
+    "Willy_Name": {
+      "et": "Otsitakse mahlaseid putukaid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c770ed65a62a506d"
+    },
+    "Willy_Objective_0_Text": {
+      "et": "Kogu hulk putukaliha",
+      "source": "claude-opus-5-5",
+      "en_hash": "d09630e4156cf113"
+    },
+    "Willy_Objective_1_Text": {
+      "et": "Pane putukaliha Willy maja kõrval olevasse tünni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e18778c9962d6840"
+    },
+    "Willy_Text": {
+      "et": "Kuule, otsin suurt hunnikut putukasisikonda. Mida mahlasem, seda parem… vähemalt krabidele paistab see meeldivat… 100 tükki peaks piisama.",
+      "source": "real-spelling-punct",
+      "en_hash": "82a16de22c4c747d"
+    },
+    "Wizard2_Name": {
+      "et": "Prismaatiline želee",
+      "source": "owner-feedback",
+      "en_hash": "598b60e2e5b7f672"
+    },
+    "Wizard2_Objective_0_Text": {
+      "et": "Tapa prismaatiline limukas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "37b1a9b99e434670"
+    },
+    "Wizard2_Objective_1_Message": {
+      "et": "Ah… sa oled jahilt naasnud. Tunnen, et see õnnestus!$h#$b#Nüüd anna želee siia ja kao! Mul on tähtis töö teha.",
+      "source": "owner-feedback",
+      "en_hash": "d398c54958e57aee"
+    },
+    "Wizard2_Objective_1_Text": {
+      "et": "Vii Võlurile prismaatiline želee",
+      "source": "owner-feedback",
+      "en_hash": "6e2ee2e2eab7fccf"
+    },
+    "Wizard2_Text": {
+      "et": "Vajan abi haruldase ja ohtliku prismaatilise limuka jälitamisel kohalikes koobastes. Too mulle purk tema prismaatilist želeed ja sind tasustatakse vääriliselt.        -M. Rasmodius",
+      "source": "owner-feedback",
+      "en_hash": "7e15447442cd3d72"
+    },
+    "Wizard_Name": {
+      "et": "Kummaline aine",
+      "source": "claude-opus-5-5",
+      "en_hash": "2dc01b509b762565"
+    },
+    "Wizard_Objective_0_Message": {
+      "et": "Ah, see on tulvil unustatud hingede energiat… täiuslik.$h#$b#Nüüd kao! Selle aine tõelise olemuse mõistmiseks vajan täielikku vaikust.",
+      "source": "real-spelling-punct",
+      "en_hash": "dacb65cc66fd131b"
+    },
+    "Wizard_Objective_0_Text": {
+      "et": "Vii Võlurile ektoplasma",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a0175ef92d0a61e"
+    },
+    "Wizard_Text": {
+      "et": "Otsin äärmiselt haruldast ja võimsat löga, mida tuntakse nime all 'ektoplasma'. Seda leidub tapetud kummituste jäänustes.      -M. Rasmodius",
+      "source": "claude-opus-5-5",
+      "en_hash": "dad7250ed1d36f0c"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,446 @@
+{
+  "asset": "Data/Events/HaleyHouse",
+  "rows": {
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q0": {
+      "et": "Ahhh! Mina koristan alati patjade alt! Sel nädalal on SINU kord!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bd0f9f31462d5be"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q1": {
+      "et": "Sa käitud nagu laps, Haley. Mina teen siin majas valdava osa tööst ja sa tead seda.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "e74cf382ab4c3a25"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q2": {
+      "et": "Oh, see on see uus ${talupoiss^talutüdruk}$.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "7332df4820979ead"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q3": {
+      "et": "${Temal^Temal}$ on nimi ka, tead.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "516750dcd03104f4"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q4": {
+      "et": "Kuule, ma vean kihla, et sina saad minust aru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "75d4002d47bbbe88"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q5": {
+      "et": "*ohe*… Mul on väga kahju, et sind sellesse segan, @. Haley vingub, sest ma palusin tal patjade alt koristada.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f5340bf220727237"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q6": {
+      "et": "$q 45 null#Ainult sellepärast, et mina koristasin seal eelmisel nädalal!$a#$r 46 -50 Event_clean2#Lõpeta virisemine ja koristagi ära!#$r 45 30 Event_clean1#Haley, miks see ei võiks olla sinu üks iganädalane töö?#$r 46 -30 Event_clean3#Emily, ole targem ja tee seekord ise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0517d475ba7541dc"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q7": {
+      "et": "Hea küll, sina võitsid. Las see olla siis minu töö igal nädalal. Siis pole enam põhjust selle üle tülitseda.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ac14c1e7361ddb8"
+    },
+    "11\\/f Haley 500\\/p Haley\\/p Emily#q8": {
+      "et": "Aitäh, @. See oli suurepärane lahendus.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "85407f0711920d15"
+    },
+    "12\\/f Haley 1000\\/p Haley#q0": {
+      "et": "Nnnnghhh… Ma ei saa seda purki kuidagi lahti!$a#$b#…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b9c631c3f983b2d0"
+    },
+    "12\\/f Haley 1000\\/p Haley#q1": {
+      "et": "Oh! See oled sina… @, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "44f120490f29a22a"
+    },
+    "12\\/f Haley 1000\\/p Haley#q2": {
+      "et": "$q 47 null#Kuule… sa oled päris tugev, eks?#$r 47 30 Event_jar1#Jah#$r 47 -30 Event_jar2#Ei",
+      "source": "real-spelling-punct",
+      "en_hash": "518e109279d5ae13"
+    },
+    "12\\/f Haley 1000\\/p Haley#q3": {
+      "et": "Hei, sa said hakkama! Sa oled tugevam, kui paistad!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "93f32ef6c33ec906"
+    },
+    "12\\/f Haley 1000\\/p Haley#q4": {
+      "et": "Aitäh!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "535f523ea785be02"
+    },
+    "15\\/f Haley 2500\\/p Haley#q0": {
+      "et": "Tule sisse! Pane ainult uks kiiresti enda järel kinni!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a06947c732060928"
+    },
+    "15\\/f Haley 2500\\/p Haley#q1": {
+      "et": "@, sa tulid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6357317e1bcdeb1f"
+    },
+    "15\\/f Haley 2500\\/p Haley#q2": {
+      "et": "Tere tulemast minu uhiuude pimikusse!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b99cf844613a32cd"
+    },
+    "15\\/f Haley 2500\\/p Haley#q3": {
+      "et": "$q -1 null#Noh… mis sa arvad?#$r -1 10 Event_darkroom1#Näeb suurepärane välja!#$r -1 0 Event_darkroom2#Milleks see on?#$r -1 -50 Event_darkroom3#Olen paremaid näinud.",
+      "source": "real-spelling-punct",
+      "en_hash": "4a3859859cd98ff8"
+    },
+    "15\\/f Haley 2500\\/p Haley#q4": {
+      "et": "Ee… noh, igatahes… mida sa teha tahad?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "65a252190f7fd2d9"
+    },
+    "15\\/f Haley 2500\\/p Haley#q5": {
+      "et": " #Paku abi pimiku kaunistamisel.#Leia vabandus ja lahku.#Proovi teda suudelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "edf1d0ed64d80053"
+    },
+    "15\\/f Haley 2500\\/p Haley#q6": {
+      "et": "Oh, @... Ma olen nii kaua oodanud, et sa seda teeksid.$11",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3fbfa59b096363a"
+    },
+    "15\\/f Haley 2500\\/p Haley#q7": {
+      "et": "Üks hetk…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "e64f421295330025"
+    },
+    "15\\/f Haley 2500\\/p Haley#q8": {
+      "et": "See oli mõnus…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "351a029f98c48192"
+    },
+    "150938\\/n emilyStones#q0": {
+      "et": "Tore… kõigil on oma kivi.#$b#Nüüd sulgege silmad ja hingake aeglaselt ja sügavalt. Keskenduge oma kopsudele.",
+      "source": "real-spelling-punct",
+      "en_hash": "4f7664f4483dcf14"
+    },
+    "150938\\/n emilyStones#q1": {
+      "et": "Kujutage ette, kuidas iga hingetõmbega voolab teie kehasse puhast energiat.#$b#Ja kui välja hingate, tundke, kuidas kogu pinge ja halb energia välja voolab ning iga hingetõmbega muutute aina rahulikumaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bfe85a4aaaa9f97"
+    },
+    "150938\\/n emilyStones#q2": {
+      "et": "Nüüd avage oma süda kivi võnkesagedusele. Kas tunnete midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d62f14f2db410cea"
+    },
+    "150938\\/n emilyStones#q3": {
+      "et": "Ei.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d08b37cdf5c2183"
+    },
+    "150938\\/n emilyStones#q4": {
+      "et": "Mina tunnen!",
+      "source": "claude-opus-5-5",
+      "en_hash": "09141003dee8665c"
+    },
+    "150938\\/n emilyStones#q5": {
+      "et": "Rahulik",
+      "source": "claude-opus-5-5",
+      "en_hash": "43ddd4ca77f3867d"
+    },
+    "150938\\/n emilyStones#q6": {
+      "et": "Paistab, et vääriskivid läksid asja ette…",
+      "source": "real-spelling-punct",
+      "en_hash": "a3c4e56cde1ac870"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q0": {
+      "et": "Mitte nii kiiresti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "40624a6a486cebe0"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q1": {
+      "et": "Oota!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c60da26c760d2d6"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q2": {
+      "et": "Seis!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f446c6811212263"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q3": {
+      "et": "Ei arvanud vist, et leiad kõik oma \"tüdruksõbrad\" ühest toast, mis, @?$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc31a6a46a4861d3"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q4": {
+      "et": "Ma… Ma arvasin, et sa oled teistsugune kui teised mehed…$s^Sa petsid meid kõiki uskuma, et me armastame sind… Sa oled kohutav…$a",
+      "source": "real-spelling-punct",
+      "en_hash": "2fc92471a6536f2f"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q5": {
+      "et": "Kuidas sa võisid meiega nii teha, @?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f5d31930e6b3321"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q6": {
+      "et": "Arvad vist, et oled väga osav, mis? Mõtlesid, et maitsed kogu 'rootsi lauda', mis? Milline limane tüüp…$a",
+      "source": "real-spelling-punct",
+      "en_hash": "5c5d1c8448dd98e1"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q7": {
+      "et": "S… Sel ööl telgis… sa sosistasid mulle pimeduses nii armsaid asju…$s#$b#Nüüd pean iga päev elama teadmisega, et see kõik oli vale.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "881ff1ebd3711d12"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q8": {
+      "et": "Noh, meie naised hoiame kokku! Ja me ei lepi sellega!$a^Noh, me ei lase sul end enam niimoodi kohelda!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "5528b3e00f48c686"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q9": {
+      "et": "Just nii!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a8d713905887b93"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q10": {
+      "et": "Noh? Mis sul enda kaitseks öelda on?$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "404f8614582b3cf2"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q11": {
+      "et": "#Anna andeks… ma tegin valesti.#Tüdrukud, rahunege! Ma oskan seletada…",
+      "source": "real-spelling-punct",
+      "en_hash": "081e8239a470735d"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q12": {
+      "et": "Hmph…",
+      "source": "real-spelling-punct",
+      "en_hash": "59d14cbcc7a2f5c6"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q13": {
+      "et": "Hea katse, aga sellest ei piisa…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f8444db7d23f7b57"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q14": {
+      "et": "…nii et me jõudsime otsusele… eks, tüdrukud?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f79841dca7806a3f"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q15": {
+      "et": "…jah.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "263cb2c0e7e8a83f"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q16": {
+      "et": "Täpselt.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "86426f040f006148"
+    },
+    "195012\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/k 195019#q17": {
+      "et": "Me kõik hakkame sind eirama!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "09a8f88a706def25"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q0": {
+      "et": "Mingil põhjusel otsustad panna käe taskusse…",
+      "source": "real-spelling-punct",
+      "en_hash": "43a570ffcf51084b"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q1": {
+      "et": "Puudutad jänesekäppa ja tunned kergendust…",
+      "source": "real-spelling-punct",
+      "en_hash": "184260ab5aadc0ba"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q2": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca51ce1fb15acc6d"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q3": {
+      "et": "Hei!",
+      "source": "claude-opus-5-5",
+      "en_hash": "96e919bedc30d13e"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q4": {
+      "et": "Vaata, kes tuli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ccd4483c1280c3fe"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q5": {
+      "et": "Me just lobisesime linnapea Lewisist ja Marniest…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6eed1709348af997"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q6": {
+      "et": "Minu arust ei ole nende vahel midagi kahtlast…",
+      "source": "real-spelling-punct",
+      "en_hash": "1ff0c0897b75014d"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q7": {
+      "et": "Hah! Kas sa eile sündisid või?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6e87cee71e2111f"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q8": {
+      "et": "Veetsid natuke aega seltskonnaga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1ee4c5897d8807e"
+    },
+    "195019\\/f Haley 2500\\/f Emily 2500\\/f Penny 2500\\/f Abigail 2500\\/f Leah 2500\\/f Maru 2500\\/o Abigail\\/o Penny\\/o Leah\\/o Emily\\/o Maru\\/o Haley\\/o Shane\\/o Harvey\\/o Sebastian\\/o Sam\\/o Elliott\\/o Alex\\/e 38\\/e 2123343\\/e 10\\/e 901756\\/e 54\\/e 15\\/i 446\\/k 195012#q9": {
+      "et": "See oli igati rahulik koosviibimine!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ed9e6f804188682"
+    },
+    "471942\\/f Emily 500\\/p Emily#q0": {
+      "et": "Mui-vaa",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc9baac729b6aca8"
+    },
+    "471942\\/f Emily 500\\/p Emily#q1": {
+      "et": "Muuui-vaa",
+      "source": "claude-opus-5-5",
+      "en_hash": "420b2671e53526d7"
+    },
+    "471942\\/f Emily 500\\/p Emily#q2": {
+      "et": "Miks sa siin oled?$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf51c2343a1ee2cd"
+    },
+    "471942\\/f Emily 500\\/p Emily#q3": {
+      "et": "…$u#$b#See tuletas mulle midagi meelde.$u#$b#Isegi kõige pisemas, tuhmimas ja lihtsamas valguses peitub imeline saladus.",
+      "source": "real-spelling-punct",
+      "en_hash": "a40412037f27b4a4"
+    },
+    "471942\\/f Emily 500\\/p Emily#q4": {
+      "et": "Nüüüüüüd ma tean, miks sa siin oled. See on märk. Hahaha!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8d92228bfdb0f0f"
+    },
+    "471942\\/f Emily 500\\/p Emily#q5": {
+      "et": "@... Sinus on midagi erilist, @...$u#$b#Meie saatused põimuvad…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "6cef5ef39c169bf4"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q0": {
+      "et": "Tule sisse, @! Ma tahan sulle midagi näidata.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ff58f6b5d164cb4"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q1": {
+      "et": "See on mu salajane hobi… Olen kuude kaupa harjutanud.#$b#Nüüd istu mugavalt, lõdvestu ja lase end viia kuhugi paremasse paika… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "54232e1b3fb9838e"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q2": {
+      "et": "$q 213 null#Noh… *ahh*… mis sa arvasid?$h#$r 213 25 event_dance1#See oli imeline!#$r 213 -50 event_dance2#See oli piinlik…#$r 213 25 event_dance1#(Ära ütle midagi ja plaksuta aeglaselt)",
+      "source": "real-spelling-punct",
+      "en_hash": "37634435ddb29be3"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q3": {
+      "et": "Puhh… see oli paras trenn…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "269f8874b9fceffd"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q4": {
+      "et": "Ma pole nii higine olnud sellest saati, kui tellisin Abigaili lõpupeol terava pipra vaagna!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc6c2319f26ac2ab"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q5": {
+      "et": "…Noh, parem lähen ennast pesema. Aitäh, et vaatasid.",
+      "source": "real-spelling-punct",
+      "en_hash": "0c4217810eb092fa"
+    },
+    "917409\\/e 463391\\/f Emily 1500\\/p Emily#q6": {
+      "et": "Ära räägi kellelegi sellest tantsust. See oli ainult sinu silmadele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "20f29a8a614247e3"
+    },
+    "choseToExplain#q0": {
+      "et": "Vaevalt küll…",
+      "source": "real-spelling-punct",
+      "en_hash": "e2a69d9d52c79535"
+    },
+    "choseToExplain#q1": {
+      "et": "#Ma arvasin, et oleme lihtsalt sõbrad! Ma ei teadnud, et see on nii tõsine!#Pierre sundis mind! Ta tahtis rohkem lillekimpe müüa!#Tüdrukud, see on täiesti normaalne! See on lihtsalt minu eluviis…",
+      "source": "real-spelling-punct",
+      "en_hash": "e87f3a500c25c2de"
+    },
+    "choseToExplain#q2": {
+      "et": "Valetaja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d832a73a2c7c43d"
+    },
+    "choseToExplain#q3": {
+      "et": "Jah, nagu muidugi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3d09623553da625"
+    },
+    "choseToExplain#q4": {
+      "et": "Kas sa tõesti arvad, et me seda usume? Sa kaevad end ainult sügavamale auku…$a",
+      "source": "real-spelling-punct",
+      "en_hash": "5a5cbcfb9773aa1e"
+    },
+    "choseToExplain#q5": {
+      "et": "…Ma arvan, et me jõudsime otsusele… eks, tüdrukud?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "b281454d0333d171"
+    },
+    "choseToExplain#q6": {
+      "et": "…jah.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "263cb2c0e7e8a83f"
+    },
+    "choseToExplain#q7": {
+      "et": "Täpselt.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "86426f040f006148"
+    },
+    "choseToExplain#q8": {
+      "et": "Me kõik hakkame sind eirama!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "09a8f88a706def25"
+    },
+    "haleyWontDoIt#q0": {
+      "et": "*ohe*… Teen siis vist ise ära…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f446b01b43f719ed"
+    },
+    "lifestyleChoice#q0": {
+      "et": "Hmph! Ma ei tea, mida Zuzulinnas 'normaalseks' peetakse, aga mina küll sellise asjaga ei lepi!$a",
+      "source": "owner-feedback",
+      "en_hash": "ac060d0432507360"
+    },
+    "lifestyleChoice#q1": {
+      "et": "See pole mingi \"eluviis\", kui keegi meist sellest isegi ei tea!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "e582c312bdcdcb33"
+    },
+    "lifestyleChoice#q2": {
+      "et": "Sellest sa end välja ei keeruta, @.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3ea9a1a0c689812"
+    },
+    "lifestyleChoice#q3": {
+      "et": "…Ma arvan, et me jõudsime otsusele… eks, tüdrukud?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "b281454d0333d171"
+    },
+    "lifestyleChoice#q4": {
+      "et": "…jah.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "263cb2c0e7e8a83f"
+    },
+    "lifestyleChoice#q5": {
+      "et": "Täpselt.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "86426f040f006148"
+    },
+    "lifestyleChoice#q6": {
+      "et": "Me kõik hakkame sind eirama!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "09a8f88a706def25"
+    }
+  },
+  "untranslated": {}
+}

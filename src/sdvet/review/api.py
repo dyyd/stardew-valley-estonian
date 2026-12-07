@@ -15,7 +15,9 @@ History (issue #32): a row's details list every version of its Estonian (``histo
 review row, oldest first, with who made it, what it did and when; the review whose text ships (``Store.decision``)
 is marked. A save with action ``revert`` stores one of those versions again as a normal owner edit (same checks as
 an edit; nothing is deleted). Rows whose shipped text is an automatic Grok edit (``grok-review-auto`` decides) are
-marked ``grok_auto`` and can be listed with the ``grok_auto`` filter.
+marked ``grok_auto`` and can be listed with the ``grok_auto`` filter. Rows whose committed translation was imported
+after the game's English changed (``sdvet.translations``, issue #64) are marked ``stale`` and listed by the ``stale``
+filter until a person saves them; the old Estonian is the ``import-stale`` draft in their history.
 
 Calibration (issue #12): mode ``rate`` lists the fixed calibration sample (``sdvet.review.calibration``) in rating
 order, each row with its newest rating. A save with ``naturalness`` (1-5, approve/edit/Grok/revert only) stores the
@@ -40,6 +42,7 @@ from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
 from sdvet.textmode import FALLBACK_FORBIDDEN as _TEXTMODE_FORBIDDEN
 from sdvet.textmode import allowed_chars, fallback
+from sdvet.translations import STALE_ENGINE
 
 # Reviews saved by this tool: a person's reviews (sdvet.db.PEOPLE), so a later machine edit never replaces them.
 REVIEWER = "owner-review"
@@ -65,6 +68,10 @@ _FLAGGED = f"COALESCE({_PERSON_LAST} = 'flag', 0)"
 # The shipped text of row s is an automatic Grok edit: the review that decides (Store.decision) is grok-review-auto.
 _GROK_AUTO = (f"COALESCE((SELECT r.reviewer FROM reviews r WHERE r.string_id = s.id AND {DECISION_SQL}) = "
               f"'{GROK_AUTO}', 0)")
+# Stale (issue #64): the committed translation was imported while the game's English had changed
+# (sdvet.translations): kept as an import-stale candidate, not shipped, until a person saves the row.
+_STALE = (f"(EXISTS (SELECT 1 FROM candidates c WHERE c.string_id = s.id AND c.engine = '{STALE_ENGINE}') "
+          f"AND NOT {_PROOFREAD})")
 
 
 # --- fonts -----------------------------------------------------------------------------------------------------
@@ -254,7 +261,7 @@ class Review:
     # --- listing --------------------------------------------------------------------------------------------
     def _where(self, f: dict) -> tuple[str, list]:
         """SQL condition for the filters: group, asset, speaker, q (text, id or key), unreviewed, flagged, grok,
-        grok_auto, low, inconsistent."""
+        grok_auto, stale, low, inconsistent."""
         cond, args = ["1"], []
         if f.get("group"):
             cond.append("COALESCE(s.grp, sdvet_group(s.asset)) = ?")
@@ -277,6 +284,8 @@ class Review:
             args.append(GROK)
         if f.get("grok_auto"):  # the shipped text is an automatic Grok edit
             cond.append(_GROK_AUTO)
+        if f.get("stale"):  # an imported translation whose English changed since (sdvet.translations)
+            cond.append(_STALE)
         if f.get("low"):  # "signal:threshold", on the row or one of its candidates
             sig, _, thr = f["low"].partition(":")
             cond.append("EXISTS (SELECT 1 FROM scores sc WHERE sc.string_id = s.id AND sc.signal = ? AND sc.value < ?)")
@@ -299,7 +308,8 @@ class Review:
         marks = ",".join("?" * len(ids))
         rows = {r["id"]: r for r in self.db.execute(
             f"SELECT s.id, s.asset, s.key, s.en, s.speaker, s.grp, s.max_len, {_PROOFREAD} AS done, "
-            f"{_FLAGGED} AS flagged, {_GROK_AUTO} AS grok_auto FROM strings s WHERE s.id IN ({marks})", ids)}
+            f"{_FLAGGED} AS flagged, {_GROK_AUTO} AS grok_auto, {_STALE} AS stale FROM strings s "
+            f"WHERE s.id IN ({marks})", ids)}
         grok = {r[0] for r in self.db.execute(
             f"SELECT DISTINCT string_id FROM candidates WHERE engine = ? AND string_id IN ({marks})", [GROK, *ids])}
         out = []
@@ -309,7 +319,7 @@ class Review:
             out.append({"id": i, "asset": r["asset"], "key": r["key"], "speaker": r["speaker"],
                         "group": r["grp"] or group_of(r["asset"]), "en": r["en"], "et": text,
                         "ship": reason, "done": bool(r["done"]), "grok": i in grok, "flagged": bool(r["flagged"]),
-                        "grok_auto": bool(r["grok_auto"]),
+                        "grok_auto": bool(r["grok_auto"]), "stale": bool(r["stale"]),
                         **(extra or {}).get(i, {})})
         return out
 

@@ -1,0 +1,41 @@
+{
+  "asset": "Data/Events/BathHouse_Pool",
+  "rows": {
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q0": {
+      "et": "Seal sa oled… Ma kartsin, et sa ei saanud mu kirja kätte.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "21f0acdbf276a6e1"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q1": {
+      "et": "Paistab, et oleme kahekesi.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2743e9e7ed180df"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q2": {
+      "et": "Vesi on nii mõnus pärast öist külma, eks?$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "2eb01114a1ba3bbc"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q3": {
+      "et": "$q -1 null#Kas sa tead, miks ma su täna õhtul siia kutsusin?$8#$r -1 0 event_pool1#Sul on mulle midagi öelda.#$r -1 0 event_pool2#Ma pole päris kindel.#$r -1 0 event_pool3#Sa tahtsid mind trikoos näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f33e0fd6e0b56758"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q4": {
+      "et": "Ee, kuidas ma seda ütlen…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "2ba711a5b398a22e"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q5": {
+      "et": "Olen tahtnud sulle juba ammu öelda… seda, mida ma tunnen.$8#$b#Ma ei suuda lõpetada sinule mõtlemist…$8#$b#Ma pole kunagi kellegi vastu midagi sellist tundnud.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "36f781087c67024d"
+    },
+    "38\\/f Penny 2500\\/t 1900 2400\\/n pennySpa#q6": {
+      "et": "$q -1 null#…$8#$r -1 0 event_pool4#Ma tunnen sinu vastu sama.#$r -1 -1500 event_pool5#Vabandust, aga sa ei meeldi mulle sel moel…",
+      "source": "real-spelling-punct",
+      "en_hash": "0057d7e25c0a9c48"
+    }
+  },
+  "untranslated": {}
+}

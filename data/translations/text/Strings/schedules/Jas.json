@@ -1,0 +1,36 @@
+{
+  "asset": "Strings/schedules/Jas",
+  "rows": {
+    "spring.000": {
+      "et": "1… 2… 3… 4… Oh ei! Eksisin jälle.",
+      "source": "real-spelling-punct",
+      "en_hash": "981b3ebcc9ef6746"
+    },
+    "summer.000": {
+      "et": "1… 2… 3… 4… Laine tuleb! *itsitab*$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6185ecbb84025935"
+    },
+    "winter_15.000": {
+      "et": "1… 2… 3… 4… Oh ei! Eksisin jälle.",
+      "source": "real-spelling-punct",
+      "en_hash": "981b3ebcc9ef6746"
+    },
+    "winter_15.001": {
+      "et": "Tahaksin, et oleksin piisavalt vana, et merineitsite etendust näha…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3fe0d675c537c7ec"
+    },
+    "winter_18.000": {
+      "et": "Pean täna arsti juurde minema, aga ma ei karda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5e49c529a88ef56"
+    },
+    "winter_18.001": {
+      "et": "Kas sa näitaksid mulle, kuidas see riist töötab, doktor Harvey?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ecd212fde169e63"
+    }
+  },
+  "untranslated": {}
+}

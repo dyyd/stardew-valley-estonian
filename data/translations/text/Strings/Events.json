@@ -1,0 +1,141 @@
+{
+  "asset": "Strings/Events",
+  "rows": {
+    "AnimalBirth": {
+      "et": "Öösel tõi {0} ilmale järglase ({1}).",
+      "source": "claude-opus-5-5",
+      "en_hash": "2875dc963c828552"
+    },
+    "AnimalNamingTitle": {
+      "et": "Anna nimi oma uuele järglasele ({0}):",
+      "source": "claude-opus-5-5",
+      "en_hash": "6521f60260272791"
+    },
+    "BabyNamingTitle_Female": {
+      "et": "Mis nime me talle paneme?",
+      "source": "claude-opus-5-5",
+      "en_hash": "07066c76ec8377e8"
+    },
+    "BabyNamingTitle_Male": {
+      "et": "Mis nime me talle paneme?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2d12efceb68a652"
+    },
+    "BeachNightMarket_NowOpen": {
+      "et": "Ööturg on nüüd avatud.",
+      "source": "import-todo",
+      "en_hash": "b89b7207c1093fc0"
+    },
+    "BirthMessage_Adoption": {
+      "et": "Öösel tõi lapsendamisagentuur teile uue lapse. See on {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d44134b1aea878d"
+    },
+    "BirthMessage_PlayerMother": {
+      "et": "Öösel sünnitasid lapse. See on {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab91a6803d050cca"
+    },
+    "BirthMessage_SpouseMother": {
+      "et": "Öösel sünnitas {1} lapse. See on {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "62eb4b7f93d6bfc7"
+    },
+    "BirthMessage_SpouseNaming_Female": {
+      "et": "{0} paneb teie tütrele nime.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a67e9d50e6e275c6"
+    },
+    "BirthMessage_SpouseNaming_Male": {
+      "et": "{0} paneb teie pojale nime.",
+      "source": "claude-opus-5-5",
+      "en_hash": "00e7a5eaa744bf79"
+    },
+    "ElliottBook_default": {
+      "et": "Planeet Yazzo tõus ja langus",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdda839ecbd4b6d2"
+    },
+    "ElliottBook_mystery": {
+      "et": "Sinine torn",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f331b264c7bd227"
+    },
+    "ElliottBook_romance": {
+      "et": "Camellia jaam",
+      "source": "claude-opus-5-5",
+      "en_hash": "f535001fd17ec1e9"
+    },
+    "HaveBabyAnswer_No": {
+      "et": "Mitte praegu…",
+      "source": "real-spelling-punct",
+      "en_hash": "9c31d0a26abfb5d5"
+    },
+    "HaveBabyAnswer_Yes": {
+      "et": "Jah",
+      "source": "claude-opus-5-5",
+      "en_hash": "85a39ab345d672ff"
+    },
+    "HaveBabyQuestion": {
+      "et": "Kas me peaksime last saama, {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2b1517fa9d470fa"
+    },
+    "HaveBabyQuestion_Adoption": {
+      "et": "Kas me peaksime lapse lapsendama, {0}?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4fe0a657a4a80ca"
+    },
+    "HavePlayerBabyQuestion": {
+      "et": "Kas tahad koos partneriga {0} last saada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ea608ad1496f786"
+    },
+    "HavePlayerBabyQuestion_Adoption": {
+      "et": "Kas tahad koos partneriga {0} lapse lapsendada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "23fbaa835d9ce9d3"
+    },
+    "Maru_comet1": {
+      "et": "Ilus, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2025fea09272ca6a"
+    },
+    "Maru_comet2": {
+      "et": "Kosmose haruldane ime…",
+      "source": "real-spelling-punct",
+      "en_hash": "b8e0b63611b98383"
+    },
+    "Maru_comet3": {
+      "et": "Siin vaid üheks põgusaks hetkeks oma lõputul teekonnal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b19a1fb9f21ba2b5"
+    },
+    "Maru_comet4": {
+      "et": "Nii tühi, nii üksildane…",
+      "source": "real-spelling-punct",
+      "en_hash": "427336ecd7ed9ebf"
+    },
+    "Maru_comet5": {
+      "et": "Mul on nii hea meel elada selles elavas maailmas koos sinuga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "298f2dd1ab21909a"
+    },
+    "SoundInTheNight_Earthquake": {
+      "et": "Öösel oli maavärin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "39dcaaa54b6b603a"
+    },
+    "SoundInTheNight_Meteorite": {
+      "et": "Öösel kostis plahvatus…",
+      "source": "real-spelling-punct",
+      "en_hash": "c512b880b82e74d4"
+    },
+    "SoundInTheNight_UFO": {
+      "et": "Öösel kostis kummaline heli…",
+      "source": "real-spelling-punct",
+      "en_hash": "428a322a76fb47ed"
+    }
+  },
+  "untranslated": {}
+}

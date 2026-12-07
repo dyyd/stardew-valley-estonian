@@ -1,0 +1,81 @@
+{
+  "asset": "Characters/Dialogue/Mister Qi",
+  "rows": {
+    "Fri": {
+      "et": "Ära kunagi lõpeta täiuslikkuse poole püüdlemist.#$e#Ära lepi millegi vähemaga kui tipptase kõiges, mida teed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df0a7064a3e7b06c"
+    },
+    "Mon": {
+      "et": "Jätka samas vaimus, noor. Ma arvan, et sinust saab täht.#$e#Küsi minult, kui sul midagi vaja on.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a71cd67bd0f069f"
+    },
+    "QiNutRoom_Fri": {
+      "et": "Vali sihiks kõige kaugem täht ja olgu see sinu eesmärk.#$b#Sinu võimuses on alati minna sammu võrra kaugemale, kui varem uskusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5de23ca0ccaf818f"
+    },
+    "QiNutRoom_Mon": {
+      "et": "Selles maailmas on rohkem, kui silm näeb, noor. Ühel päeval võid sa sellest aru saada.#$b#Seni püüdle lihtsalt kõiges, mida teed, tipptaseme poole.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90c44079d1edaba2"
+    },
+    "QiNutRoom_Sat": {
+      "et": "Mõned asjad on aja ja ruumi ülesed, noor. See on eriline tunne südames… sosin millestki kaugemast.",
+      "source": "real-spelling-punct",
+      "en_hash": "394ff8d50f27216f"
+    },
+    "QiNutRoom_Sun": {
+      "et": "Vasakul leiad tahvli minu eriliste väljakutsetega… sinu jaoks rätsepatööna tehtud, noor.#$b#Paremal on hulk fantastilisi auhindu neile, kes mu väljakutse vastu võtavad…#$b#Edu, noor.",
+      "source": "real-spelling-punct",
+      "en_hash": "32bf90fff05c7e63"
+    },
+    "QiNutRoom_Thu": {
+      "et": "Kuhu sa ka ei läheks… olen alati eesriide taga ja hoolitsen, et etendus oleks huvitav. Hahaha…#$b#Või… olen ma?",
+      "source": "real-spelling-punct",
+      "en_hash": "894cebd1085da433"
+    },
+    "QiNutRoom_Tue": {
+      "et": "Jõudsin sinna, kus ma olen, puhta tahtejõuga, noor.#$b#Näed… Mõistus on väga võimas tööriist.#$b#Tegelikult on see kõige võimsam tööriist kogu tegelikkuses… ja kaugemalgi.",
+      "source": "real-spelling-punct",
+      "en_hash": "75eb1bf83a4a6475"
+    },
+    "QiNutRoom_Wed": {
+      "et": "Sinu visadus avaldab mulle muljet, noor… nii kaugele jõudmiseks kulus palju kreeka pähkleid.",
+      "source": "real-spelling-punct",
+      "en_hash": "bddcbaf17274a6fd"
+    },
+    "Sat": {
+      "et": "Astu läbi, millal iganes tahad puhata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "559c64ca2b656fdc"
+    },
+    "Sun": {
+      "et": "Tööta edasi kõvasti ja võib-olla saab sinust ühel päeval minusugune.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc45af357d5d51e1"
+    },
+    "Thu": {
+      "et": "Hei. Ära räägi sellest kohast kellelegi, eks? Tahan, et see jääks… valitud seltskonnale.#$e#Sa ju hoiaksid oma sõbra härra Qi saladust, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "cedfa4c27e9d246c"
+    },
+    "Tue": {
+      "et": "Teadsin, et jõuad ühel päeval siia. Muidugi pidin asja natuke raskeks tegema, et sul oleks põhjust tipptasemele püüelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b722abb666d327ba"
+    },
+    "Wed": {
+      "et": "Ma sündisin tavalise poisina, aga otsustasin juba varakult, et minust saab keegi erakordne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b20d590cd1cab59f"
+    },
+    "married": {
+      "et": "See oli väga õnnistatud pulmatseremoonia, @.#$b#…Mis? Sa ei näinud mind seal?#$b#Hahaha… Noor… Härra Qi eest ei saa midagi saladuses hoida.",
+      "source": "real-spelling-punct",
+      "en_hash": "b6cc6c523b46eed0"
+    }
+  },
+  "untranslated": {}
+}

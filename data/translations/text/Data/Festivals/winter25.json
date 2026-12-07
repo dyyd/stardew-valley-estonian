@@ -1,0 +1,451 @@
+{
+  "asset": "Data/Festivals/winter25",
+  "rows": {
+    "Abigail": {
+      "et": "Pole midagi paremat kui tulikuum pidusöök külmal talvepäeval, eks?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8ae6387189c4351"
+    },
+    "Abigail_spouse": {
+      "et": "Huvitav, kas ma võiksin mõnda neist suhkrupulkadest limpsida…",
+      "source": "real-spelling-punct",
+      "en_hash": "ee59d29659f45845"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Brr… On külm! Ma tahan tagasi teki alla…",
+      "source": "real-spelling-punct",
+      "en_hash": "c93115bca890a78e"
+    },
+    "Abigail_y2": {
+      "et": "Huvitav, milline kingitus on minu oma…$0#$e#Loodan, et see suur karp!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f9be6072b0ef9e7e"
+    },
+    "Alex": {
+      "et": "Oh, tere.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ed2c877e7afef5b"
+    },
+    "Alex_spouse": {
+      "et": "Mille eest ma tänulik olen? Ma näitan sulle, kui koju tagasi jõuame…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "f53bc88d36e287e7"
+    },
+    "Alex_spouse_y2": {
+      "et": "Ütle mulle, kui sul külm hakkab. Ma laenan sulle oma jopet.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "2992ebdc9fa5e367"
+    },
+    "Alex_y2": {
+      "et": "Ma olen päris kindel, et vaimupuu all on minu nimega ruudupallikujuline kingitus.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e266679f4c37f52"
+    },
+    "Caroline": {
+      "et": "Ooohh… Ma jõin liiga palju munalikööri.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "8a143b562a71188d"
+    },
+    "Caroline_y2": {
+      "et": "Kas pole puu imeilus?$h#$b#Kaunistasin seda terve hommiku koos Marnie ja Jodiga. See on tore traditsioon!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab0b487d4e5e9ccc"
+    },
+    "Clint": {
+      "et": "*ohe*… Kõik need õnnelikud pered. Aga minu jaoks on see lihtsalt üks järjekordne üksik aasta.",
+      "source": "real-spelling-punct",
+      "en_hash": "ccf3bd5e6cb0dcc2"
+    },
+    "Clint_y2": {
+      "et": "Mul kuluks ära mõni uus sepatööriist. Minu omad on aastatega veidi roostes.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a4fca99b99f7059"
+    },
+    "Demetrius": {
+      "et": "Ilmselt saan ma sel aastal jälle tööriistakomplekti… *ohe*",
+      "source": "real-spelling-punct",
+      "en_hash": "3388f0444bcf704a"
+    },
+    "Demetrius_y2": {
+      "et": "Hmm… sellel rohelisel želeel on mündimaitse.$3#$b#Huvitav, kuidas münt Talvetähe peoga seotuks sai? Kas münt üldse kasvab talvel?$3",
+      "source": "owner-feedback",
+      "en_hash": "c1c48f811e3be508"
+    },
+    "Elliott": {
+      "et": "Ah, tere, @. Jahe on, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7964655ed9c177a4"
+    },
+    "Elliott_spouse": {
+      "et": "Sa ei pea mulle midagi kinkima, sa oled mulle juba kõige suurema kingituse teinud…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "3342472e138b737a"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Mu kallis, mul pole sel päeval midagi vaja… sa oled juba suurim kingitus, mida üks mees loota saab.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0b28b6947484b9fd"
+    },
+    "Elliott_y2": {
+      "et": "*röh*$8#$b#Ahh… vabandust. Kus on mu kombed? Selles vürtsisiidris on päris tugev mull.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "46798771c68ca565"
+    },
+    "Emily": {
+      "et": "$y '@! Mida sa loodad vaimupuu alt leida?_Uue kastekannu._Ainult töö ja mitte mingit lõbu? See pole eriti tore.$s_Kannu vürtsikat mõdu._Ooo... see kõlab hästi. Anna mulle kindlasti ka maitsta.$h_Paari stiilseid saapaid._Selge. See oleks suurepärane kingitus!'",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9cc2a4a81eadf3d"
+    },
+    "Emily_spouse_y2": {
+      "et": "Kui Haley ja mina lapsed olime, kaunistasime sellel peol alati küpsiseid.#$b#Me peaksime seda kunagi tegema! Häid traditsioone ei tohi välja surra lasta.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a65f08eb62f0cca"
+    },
+    "Emily_y2": {
+      "et": "Vaata! See on \"Talvetäht\"!%noturn$6#$e#Oh, ma eksisin. See on lihtsalt kaunistus!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9a7504c1941d34e"
+    },
+    "Evelyn": {
+      "et": "Oh sa mu meie! Kas sul külm ei ole, kullake? Väljas on ju pakane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b404eae47d8ba92"
+    },
+    "Evelyn_y2": {
+      "et": "Sa oled meie laua taha väga oodatud, kullake.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "712e0bf669a5c8cd"
+    },
+    "George": {
+      "et": "Pidusöök mingi rumala tähe auks? Jama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "57a32980b26d8ef1"
+    },
+    "George_y2": {
+      "et": "Ma veedan niikuinii terve päeva perega. Milleks on vaja suurt kära külma käes?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c80695e0e053bf3"
+    },
+    "Gus": {
+      "et": "Suhkrupulkade tegemine on peen kunst. Parimaid koostisosi pead otsima kaugelt ja laialt. Neid pole tänapäeval lihtne saada!$h#$e#Oma parimate pulkade jaoks kasutan tavaliselt Sõnajalasaarte rõngasvilju. Sellest erepunasest värvist pole midagi paremat… Ja see on täiesti looduslik!#$e#Oh, tahad teada mu luksuslike topeltpulkade saladust? Olgu, aga sa pead lubama, et hoiad seda täiesti saladuses. *sosistab* Valge kommi sees on tilk vanilli, mis sobib kirsimaitsega.$h#$e#Muidugi on piparmündi-suhkrupulgad tavalised ja neid teen ma alati ka korraliku hunniku.#$e#Hei, sa näed välja, nagu jääksid magama. Kas kõik on korras?$s",
+      "source": "owner-feedback",
+      "en_hash": "a0d1513f1cb58568"
+    },
+    "Gus_y2": {
+      "et": "Söö! Söö, kuni see on veel värske ja kuum.$0#$e#Ma võiksin oma uuest suhkrupulkade tegemise viisist lõputult rääkida… aga sel aastal säästan sind üksikasjadest!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "6c4f2a8a2fe5a8a7"
+    },
+    "Haley": {
+      "et": "Loodan, et vaimupuu all ootab mind uus kaamera!",
+      "source": "claude-opus-5-5",
+      "en_hash": "19a892297bef7e43"
+    },
+    "Haley_spouse": {
+      "et": "Mina?… Oh, ma olen tänulik… kuidas oleks, kui ma näitan sulle seda, kui täna õhtul koju jõuame?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "1fb4eefa48600f3b"
+    },
+    "Haley_spouse_y2": {
+      "et": "Kui ma loen kokku kõik head asjad oma elus, tundub, nagu oleks Talvetäht mind õnnistanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bddf76751edb9587"
+    },
+    "Haley_y2": {
+      "et": "See on nii ilus… Ma tahaks, et meie linn alati selline välja näeks!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "73ac424a9d81cc5f"
+    },
+    "Harvey": {
+      "et": "Ma olen tänulik, et sel aastal ei olnud ühtegi meditsiinilist hädaolukorda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "caec57ee9164a7c9"
+    },
+    "Harvey_spouse": {
+      "et": "Ma olen natuke liigutatud… hea, et õhk nii karge on…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "976c51f6784d5dbb"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Mul on palju, mille eest tänulik olla, näiteks mu kliinik ja mu patsientide hea tervis…#$b#Aga kõige rohkem olen ma tänulik elu eest, mida me koos üles ehitame…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "dde1461938e6dd9a"
+    },
+    "Harvey_y2": {
+      "et": "Kas oled pekanipirukat proovinud? See on mu lemmik.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "48f851dca9718a7e"
+    },
+    "Jas": {
+      "et": "Ohh! Kingitused!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "e722f14117f0a44d"
+    },
+    "Jas_y2": {
+      "et": "Kas juba on aeg kingitusi avada?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ef687f383085dfd"
+    },
+    "Jodi": {
+      "et": "See pole aasta kõige parem aeg dieediks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "78a0c2afd09e4824"
+    },
+    "Jodi_y2": {
+      "et": "See koht on üleliigsete kingituste jaoks. Sel aastal on neid lihtsalt lugematult!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7744eba997c423f"
+    },
+    "Kent": {
+      "et": "Tere päevast, @. Head pidusööki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "89529788f7bddcde"
+    },
+    "Kent_y2": {
+      "et": "Ma olen tänulik, et mu väike poeg on õnnelik ja terve.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "15abdc0c36e509c3"
+    },
+    "Leah": {
+      "et": "Gus just rääkis mulle oma käsitöö-suhkrupulkadest. *haigutab*$u#$e#Ma arvan, et ta jõi liiga palju kaneeliga munalikööri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e442483b732e4dba"
+    },
+    "Leah_spouse": {
+      "et": "Ma olen tänulik meie lihtsa talueluga eest.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e2097f2effb637e"
+    },
+    "Leah_spouse_y2": {
+      "et": "Elliott joob jälle liiga palju siidrit…$7#$e#Tulen sinu juurde laua taha, kui leian võimaluse minema lipsata… Mul on kõht nii tühi!",
+      "source": "real-spelling-punct",
+      "en_hash": "ec9239020f9ac3e3"
+    },
+    "Leah_y2": {
+      "et": "Vahel ma kardan pidudele minna, aga pärast on mul alati hea meel, et läksin!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd8473bf48b8c8a6"
+    },
+    "Leo": {
+      "et": "Linusel on ebamugav teistega ühineda, nii et ma hoian talle seltsi.#$e#Meil on oma väike pidusöök… talvejuure püree ja vürtsimarjadega kala!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "55d11b0b0b485c2d"
+    },
+    "Leo_y2": {
+      "et": "Ma ei tea, mis enamik neist asjadest on… aga need maitsevad hästi!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "5a6b8e440e6f2773"
+    },
+    "Lewis": {
+      "et": "Täna on aeg olla tänulik selle aasta õnne eest. Unustage üheks päevaks mured ja puhake!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5533c6c1de06c33c"
+    },
+    "Lewis_y2": {
+      "et": "Head Talvetähe pidu, @.$h#$e#See on aeg puhata, nautida head seltskonda ja olla tänulik kõige eest, mis meil on.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "84457ef78c6de418"
+    },
+    "Linus": {
+      "et": "Ma ühineksin… aga ma ei usu, et mind oodatakse.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6783bb0f7bdfbd71"
+    },
+    "Linus_y2": {
+      "et": "Linnapea kutsus mind isiklikult oma laua taha. Ma ei saanud keelduda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f7e5caeeb4f61c55"
+    },
+    "Marlon": {
+      "et": "Hei, tere päevast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a1115317c5529d22"
+    },
+    "Marlon_y2": {
+      "et": "Hmm? Oh, tere.$0#$e#Ära minust välja tee. Mine lõbutse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6870b8d763b249f0"
+    },
+    "Marnie": {
+      "et": "Tere tulemast Talvetähe peole!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b4fe738ff744cc6"
+    },
+    "Marnie_y2": {
+      "et": "Head pidusööki, @!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0902c8c0ef09b95"
+    },
+    "Maru": {
+      "et": "Tere, @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "22e9d761c6c99ce9"
+    },
+    "Maru_spouse": {
+      "et": "Hei, @. Ma olen valmis koju minema, kui sina oled.",
+      "source": "claude-opus-5-5",
+      "en_hash": "44e876aa1d7a3711"
+    },
+    "Maru_spouse_y2": {
+      "et": "Ma olen tänulik, et mu elus on armastav pere ja sina…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "9befa1af66a41679"
+    },
+    "Maru_y2": {
+      "et": "Täna on päris jahe. Hea, et kõik on siin soojalt riides.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a888c7ea682b89de"
+    },
+    "Pam": {
+      "et": "Hmhh… Mul on ikka veel meel paha, et ma jääpüügivõistlust ei võitnud.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "88e230e585f9036b"
+    },
+    "Pam_y2": {
+      "et": "Hõõgvein on ainus, mis mind selle pakasega soojas hoiab!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a6d4650cc8f134b"
+    },
+    "Penny": {
+      "et": "Milline ilus puu.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0526c5d034fd6640"
+    },
+    "Penny_spouse": {
+      "et": "Ma olen tänulik, et sind kohtasin…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "dff63ab551e7b503"
+    },
+    "Penny_spouse_y2": {
+      "et": "Loodan, et kõigile maitseb mu puudermeloni puru-koogike…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "be887c698eadf303"
+    },
+    "Penny_y2": {
+      "et": "$y 'Tere, @. Millist kingitust sa sel aastal saada loodad?_Iriidiumist piimaämbrit_Oh? Ma pole sellisest asjast kuulnudki. See kõlab kallis._Huvitavat raamatut_Jah, raamat võib olla väga tore kingitus!$h_Tükikest sütt_...Ma ei saa aru, kas sa teed nalja, aga see võib olla kasulik kingitus!$h'",
+      "source": "claude-opus-5-5",
+      "en_hash": "f933fb9868951c43"
+    },
+    "Pierre": {
+      "et": "Mu müüginumbrid on viimasel ajal olnud fantastilised… tänu Talvetähe peole!$h#$e#Oh, pühad on ärile head. Huvitav, kas ma saaksin mõne uue välja mõelda…",
+      "source": "real-spelling-punct",
+      "en_hash": "a5e23906905dbcb1"
+    },
+    "Pierre_y2": {
+      "et": "Kas vajad viimase hetke kingitusi? Minult saad kõik! Vaata mu kaupa.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "37a47968b57f4a0e"
+    },
+    "Robin": {
+      "et": "Tere, @. Kui seltsi tahad, oled meie perelaua taha oodatud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7c82450fef37f70"
+    },
+    "Robin_y2": {
+      "et": "Noh… Mees kinkis mulle sel aastal uue elektrisae…$6#$b#Ta on vist unustanud, et kinkis mulle kaks aastat tagasi täpselt sama asja!$6",
+      "source": "real-spelling-punct",
+      "en_hash": "689db5e4ccbc7cf6"
+    },
+    "Sam": {
+      "et": "Ma olen tänulik oma kitarri ja rula eest. Oh, ja vist ka oma pere eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8188ff69372af48d"
+    },
+    "Sam_spouse": {
+      "et": "*haigutab*… Ma olen siin kingituste ja küpsiste pärast.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0418125fdeacf89a"
+    },
+    "Sam_spouse_y2": {
+      "et": "On kuidagi tore vaadata, kuidas kõik oma kingitusi lahti teevad… ja näha, kuidas nad reageerivad.$h#$e#Ahjaa, ma sain sulle ka midagi. Ma… näitan sulle, kui talumajja tagasi jõuame!$10",
+      "source": "real-spelling-punct",
+      "en_hash": "049081e4df7edef1"
+    },
+    "Sam_y2": {
+      "et": "Kes kingib kellelegi Joja korvi?…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "10c05c7644a17b46"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Perega aja veetmine on vahel väsitav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cdc3d1331561bf6"
+    },
+    "Sebastian_spouse": {
+      "et": "Hei, @. Nagu näed, täidan ma oma perekondlikke kohustusi…",
+      "source": "real-spelling-punct",
+      "en_hash": "f643f6d10a48dff8"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Hei… ära muretse, sa ei pea mulle midagi kinkima.$h#$e#Ma olen lihtsalt õnnelik, et ärkan iga hommik sinu kõrval… mida veel tahta?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "617a61e670a3573c"
+    },
+    "Sebastian_y2": {
+      "et": "Vist on tore, et kogu pere on kord koos.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2ceb881e2fad6ae"
+    },
+    "Shane": {
+      "et": "Ma olen kohanud inimesi, kes usuvad vaimudesse ja võlukunsti… aga mina? Ma pole kunagi näinud midagi, mida teadus seletada ei suudaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "bfbf595c36065468"
+    },
+    "Shane_spouse_y2": {
+      "et": "Mille eest ma tänulik olen?#$b#....ee…$3#$b#Ma olen tänulik… et sa mu põhjast välja tõmbasid. Ja näitasid mulle, et elu on elamist väärt.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "a3d630feeee0ef5a"
+    },
+    "Shane_y2": {
+      "et": "Külma ilma üks hea külg on see, et saan puu alla külmutatud pitsasid panna.#$e#Keegi saab tõelise maiuse…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "edc278f2c26cc3e9"
+    },
+    "Vincent": {
+      "et": "Kas me võime nüüd kingitusi avada?!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8bbe6b6b4d88418d"
+    },
+    "Vincent_y2": {
+      "et": "Ma sain mänguasja-dinosauruse, mida tahtsin! Näed?!$1#$e#Selle nimi on ee… ste-…stego-…stegosonaurus! …Ma arvan.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "c3f3df7680465855"
+    },
+    "Willy": {
+      "et": "$y 'Kas tahad kuulda Talvetähe legendi?_Jah_Talvisel öötaevas on üks hele täht, mida näeb ainult sellest orust. Keegi ei tea, miks see nii on... aga vanasti tulid inimesed kaugelt ja laialt seda vaatama.*Nad uskusid, et igaüks, kes Talvetähte näeb, saab õnnistuseks hea õnne. Mõned väidavad isegi, et salapärane vili nimega =Tähepiisk on Talvetähega kuidagi seotud._Ei, aitäh_Nagu tahad.'",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4021e8af7dd65c6"
+    },
+    "Willy_y2": {
+      "et": "Ma olen lihtne mees, @... Ma olen tänulik tugeva katuse eest pea kohal ja kuuma oakonservi eest hommikul!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "676a431e75aaad55"
+    },
+    "Wizard": {
+      "et": "Ah, salapärane Talvetäht. Üks põhjustest, miks ma valisin selle oru oma… uurimistöö paigaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "14fb45e68face6ee"
+    },
+    "Wizard_y2": {
+      "et": "Ah, salapärane Talvetäht. Üks põhjustest, miks ma valisin selle oru oma… uurimistöö paigaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "14fb45e68face6ee"
+    },
+    "name": {
+      "et": "Talvetähe pidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e31ac6ac5ab0104"
+    }
+  },
+  "untranslated": {
+    "secretSanta#q0": "d124788a11bad012",
+    "secretSanta#q1": "62e8ccb06b67326b",
+    "secretSanta_y2#q0": "d124788a11bad012",
+    "secretSanta_y2#q1": "62e8ccb06b67326b"
+  }
+}

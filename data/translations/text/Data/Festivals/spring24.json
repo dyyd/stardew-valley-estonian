@@ -1,0 +1,416 @@
+{
+  "asset": "Data/Festivals/spring24",
+  "rows": {
+    "Abigail": {
+      "et": "Ma vihkan kõigi ees tantsida… See on nii piinlik.#$e#Ema sunnib mind.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f7f3c5d681a9ce34"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Me ei pea tantsima, kui sa ei taha!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "abf3af28b1a647cb"
+    },
+    "Abigail_y2": {
+      "et": "Sel aastal peaksid nad laskma vanemad inimesed tantsima. Neile meeldiks see kindlasti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "98d554c4312e339c"
+    },
+    "Alex": {
+      "et": "Ma lihtsalt naudin vaadet… hehe.",
+      "source": "real-spelling-punct",
+      "en_hash": "cf05a7c2e9eab4ee"
+    },
+    "Alex_spouse_y2": {
+      "et": "Hei, mul on tänase päeva suhtes päris hea tunne. Me saame tseremooniaga hästi hakkama… lihtsalt tee nagu mina.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "a4e121499286535e"
+    },
+    "Alex_y2": {
+      "et": "Tantsimise saladus on enesekindlus.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8dc37eb06320bce"
+    },
+    "Caroline": {
+      "et": "Ma soovin, et Pierre veedaks selle aja perega…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8257c6b0aad7e64f"
+    },
+    "Caroline_y2": {
+      "et": "Ma kutsuksin oma mehe tantsima, aga ta ei oska eriti.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "da3ea5a552ee4b47"
+    },
+    "Clint": {
+      "et": "Huvitav, kas Emily tantsiks minuga?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5dea833c00cac81d"
+    },
+    "Clint_y2": {
+      "et": "*ohe* Kõigil on paariline… ja mina olen jälle üksi…$2#$e#Noh, mis teha… uputan oma mured selle magushapu moosi sisse.",
+      "source": "real-spelling-punct",
+      "en_hash": "aaa70621a5f61e2e"
+    },
+    "Demetrius": {
+      "et": "Neid kevadtantse saab seostada iidsete viljakusrituaalidega.#$e#Hei… Talunikuna peaksid sa neist asjadest teadma.",
+      "source": "real-spelling-punct",
+      "en_hash": "9ac78793ce150171"
+    },
+    "Demetrius_y2": {
+      "et": "Sellised kokkutulekud annavad meie kogukonnale ühtekuuluvustunde.#$b#Või nagu mu naine ütleb… \"see teeb linna elavaks\"!",
+      "source": "real-spelling-punct",
+      "en_hash": "5f9718c0f45a4600"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Dwarf_y2": {
+      "et": "Sa ütled, et seal üleval sajab vihma?#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "8b6c6807bd15abbc"
+    },
+    "Elliott": {
+      "et": "Panin tantsuks selga oma parima särgi… Selliseid asju ei juhtu just tihti!",
+      "source": "real-spelling-punct",
+      "en_hash": "d19af736035e9ae4"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Kas tohin paluda seda tantsu?$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "08cc587be9f0ed36"
+    },
+    "Elliott_y2": {
+      "et": "Tantsida keset lillede kaunist taustapilti on hingekosutav kogemus.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e6f2423a9f4e580"
+    },
+    "Emily": {
+      "et": "Uhh… Mu kõht on täis. Hei, kas sa punast želeed oled juba proovinud?",
+      "source": "owner-feedback",
+      "en_hash": "dc1555865592e2c7"
+    },
+    "Emily_spouse_y2": {
+      "et": "Hei, ma just mõtlesin, mida sa teed!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8053e1aeda80211d"
+    },
+    "Emily_y2": {
+      "et": "Oh, hei! Sel aastal võistlen ma õega lillekuninganna tiitli pärast.$0#$b#Ma olen oma tantsusamme harjutanud!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b91f37d3e0a505e"
+    },
+    "Evelyn": {
+      "et": "Ma olen nende lilleseadete kallal terve nädala töötanud. Kas need meeldivad sulle?",
+      "source": "claude-opus-5-5",
+      "en_hash": "4be540f8b2f2c15e"
+    },
+    "Evelyn_y2": {
+      "et": "Noorena käisin ma siin tihti. See koht pole aastatega eriti muutunud.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0adcdd2569faa866"
+    },
+    "George": {
+      "et": "Lilled? Ma näen neid vaevu.#$e#Siin on liiga ere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e0cb6d784f51698"
+    },
+    "George_y2": {
+      "et": "Lilled? Pigem kimalaste magnetid. Hmh. Lõhna ma niikuinii eriti ei tunne.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fc54356f509a65a"
+    },
+    "Gus": {
+      "et": "Konnahooaeg hakkab tõesti hoogu sisse saama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "75552abfcf867a09"
+    },
+    "Gus_y2": {
+      "et": "Kas oled võilillesalatit proovinud? Tegin selle siinsamas värskelt!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e42d886b1223fe9"
+    },
+    "Haley": {
+      "et": "Ma harjutan oma tantsusamme… See peab olema täiuslik.#$e#Ma olen viimased 5 aastat lillekuninganna olnud ega ole veel valmis troonilt lahkuma!",
+      "source": "real-spelling-punct",
+      "en_hash": "f1d52e006eab051d"
+    },
+    "Haley_spouse_y2": {
+      "et": "Täna on suur päev! Meie oleme kogu tantsu tähelepanu keskpunkt!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "702d809f645d7507"
+    },
+    "Haley_y2": {
+      "et": "Üks, kaks, kolm… üks, kaks, kolm… Oh, tere. Mul on natuke kiire.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "f231c691d4a33b67"
+    },
+    "Harvey": {
+      "et": "Ma kogun julgust, et kedagi endaga tantsima kutsuda.$11",
+      "source": "claude-opus-5-5",
+      "en_hash": "48f780555384fe05"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Panin selle puhul ette oma parima lipsu.$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "02313f4b48b23468"
+    },
+    "Harvey_y2": {
+      "et": "Kui mõtiskled natuke elu raskuste üle, paneb see asjad õigesse valgusesse.$0#$b#Äkki ei tundugi kogu linna ees halvasti istuvas ülikonnas tantsimine enam nii hull!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1c76d0222e528fe"
+    },
+    "Jas": {
+      "et": "Ühel päeval saan minust lillekuninganna!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b5aba07b1065c12d"
+    },
+    "Jas_y2": {
+      "et": "*itsitab* Kas ma teen õigesti?$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "1944b8b79be66e79"
+    },
+    "Jodi": {
+      "et": "Kas sa tantsid täna, @?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c908c917d09b434d"
+    },
+    "Jodi_y2": {
+      "et": "Mul on erilised kõrvarõngad, mida kannan ainult kord aastas selle peo puhul.$0#$e#Need on väikesed nartsissid… näed?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "03bba59cceba3f8e"
+    },
+    "Kent": {
+      "et": "See lage väli… see teeb mind närviliseks.#$e#*sosistab* Rõõmsad mõtted, Kent. Rõõmsad mõtted.",
+      "source": "real-spelling-punct",
+      "en_hash": "09819b443bc4e347"
+    },
+    "Kent_y2": {
+      "et": "Kas sa oled kunagi mõelnud… miks lilled meile ilusad tunduvad?#$e#Kui Jodil ja minul peaks kunagi tütar sündima, paneme talle ehk lille nime.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fe938ad91486062f"
+    },
+    "Leah": {
+      "et": "Tere, @. Hea meel sind siin näha.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "65fa8ee7c04cfe44"
+    },
+    "Leah_spouse_y2": {
+      "et": "Me peaksime kunagi nendes metsades matkama minema! Kindlasti on siin seeni…",
+      "source": "real-spelling-punct",
+      "en_hash": "5687db94b77b0b35"
+    },
+    "Leah_y2": {
+      "et": "Linnast nii kaugel tunnen ma end loodusega tõesti seotuna.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "2eeebdccd92870d7"
+    },
+    "Leo": {
+      "et": "Lilled on siin ilusad, aga mitte nii värvikirevad kui kodus!$h#$e#Huvitav, kas ma pean kunagi ka sinna üles tantsima minema…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "a699fc93e4c67e2c"
+    },
+    "Leo_y2": {
+      "et": "Tantsus osalemiseks on paarilist vaja? Kas lind ka loeb?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "7356f6f62c951e6c"
+    },
+    "Lewis": {
+      "et": "Kui tahad teiste noortega tantsida, pead endale paarilise leidma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c496cf149a85526b"
+    },
+    "Lewis_y2": {
+      "et": "Tere päevast, @. Tänaseks peoks ei saakski ilm parem olla.$0#$b#Räägi minuga, kui oled tseremooniaks valmis.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "7805357c1eca4975"
+    },
+    "Linus": {
+      "et": "Oh, tere. Tore, et sa minuga räägid.#$b#Kevad on peaaegu läbi… kui kahju.",
+      "source": "real-spelling-punct",
+      "en_hash": "4ddae5fd1edd0bfe"
+    },
+    "Linus_y2": {
+      "et": "Kas sul oli hea lõhemarjasaak?$0#$b#Ma korjasin piisavalt, et teha magushaput moosi! Tõin täna natuke, et kõik saaksid maitsta.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "47834187b7400931"
+    },
+    "Marlon": {
+      "et": "Marnie näeb täna armas välja…",
+      "source": "real-spelling-punct",
+      "en_hash": "66e3a1d38ce0861e"
+    },
+    "Marlon_y2": {
+      "et": "Hmm. Mulle tundus, et nägin midagi üle vee liikumas.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8296af77cde16e8c"
+    },
+    "Marnie": {
+      "et": "*ohe*… Õhus on armastust… Ja mina olen ikka üksi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1031546b4fd55517"
+    },
+    "Marnie_y2": {
+      "et": "See lage väli on loomadele täiuslik karjamaa, kas pole?$0#$e#Psst… Ma arvan, et Lewis kutsub mind tantsima!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "1119385e9df23fd0"
+    },
+    "Maru": {
+      "et": "Mulle meeldib tantsida, aga see tants on natuke kange. Vanematele inimestele meeldib see aga väga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2905dadfa1363716"
+    },
+    "Maru_spouse_y2": {
+      "et": "Ma ei harjutanud eelnevalt eriti, aga annan meie mõlema nimel endast parima.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e994618fa1977ed2"
+    },
+    "Maru_y2": {
+      "et": "Kellegi tantsima kutsumine võib olla päris närvesööv.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "510d5aef3f9b1825"
+    },
+    "Pam": {
+      "et": "Vat see on elu… Mis, kullake? Magus vein, vulisev oja, soe õhk… Kas ma veinist juba rääkisin?",
+      "source": "real-spelling-punct",
+      "en_hash": "9f95eb22da9a9012"
+    },
+    "Pam_y2": {
+      "et": "Punane želee väriseb tuules, nagu ta tantsiks!$1#$e#Heh… Võib-olla räägib minu suu läbi lihtsalt vein.$0",
+      "source": "owner-feedback",
+      "en_hash": "7fa9d1c643bafbeb"
+    },
+    "Penny": {
+      "et": "*neelatus*… Ma olen närvis.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cac9ea4a045e5448"
+    },
+    "Penny_spouse_y2": {
+      "et": "Ma võiksin ette kujutada, et kunagi kolime sellisesse kohta.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "40cb4af89ae175c6"
+    },
+    "Penny_y2": {
+      "et": "Vincent kutsus mind endaga tantsima. Kas pole armas?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "44faa6ca08aed92a"
+    },
+    "Pierre": {
+      "et": "Mis! Kuidas sa siia taha said?$u#$b#Ära midagi puutu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0ced59050206ee2"
+    },
+    "Pierre_y2": {
+      "et": "Hei, sa ei tohiks siin taga olla!$3#$e#Noh, kui sa juba siin oled… kas hoiaksid natuke aega letti? Ma tahan Linuse magushapu moosi maitsta.#$e#Teen nalja, ma ei suuda kassast eemal olla…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "75bbcdc8cc9bf08a"
+    },
+    "Robin": {
+      "et": "Ahh… Kõigi nende lillede tõttu on õhk nii magusa lõhnaga.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2ecec301165c5d67"
+    },
+    "Robin_y2": {
+      "et": "Kas see on lillede lõhn? Või Caroline parfüüm?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "748988b15cd9d55a"
+    },
+    "Sam": {
+      "et": "Tead mis? Ma tunnistan… Mulle meeldivad lilled väga!",
+      "source": "real-spelling-punct",
+      "en_hash": "03adfd36dff82f5e"
+    },
+    "Sam_spouse_y2": {
+      "et": "Vau, sa näed täna tõesti suurepärane välja.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a415a7ea0faa189c"
+    },
+    "Sam_y2": {
+      "et": "*nuuh* Mul oleks sellel kokkutulekul toredam, kui mu allergia ei segaks. Pean lihtsalt vastu pidama!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2996dcda6782981"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sandy_y2": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Ähh…",
+      "source": "real-spelling-punct",
+      "en_hash": "06291b224a144910"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Sa oled ainus põhjus, miks ma üldse siia tulin…$1",
+      "source": "real-spelling-punct",
+      "en_hash": "cffe130804515ba5"
+    },
+    "Sebastian_y2": {
+      "et": "Ma ei tulnud siia vabatahtlikult.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "3268e04020b79f92"
+    },
+    "Shane": {
+      "et": "Mmm… suurepärane kaste. *lürp*#$e#Ah, see roheline kraam on terav! *mäts*#$b#*krõmps* …ai.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "73d36e274ae36c2c"
+    },
+    "Shane_spouse_y2": {
+      "et": "*röh* Ma sõin vist tantsimiseks liiga palju… vabandust.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "21fe84113ce18f7c"
+    },
+    "Shane_y2": {
+      "et": "Ma ei leidnud ühtegi puhast särki, nii et see peab sobima.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "f590433917bfba46"
+    },
+    "Vincent": {
+      "et": "See pole aus… Miks mina ei või lillekuninganna olla?",
+      "source": "real-spelling-punct",
+      "en_hash": "049d8a18b2af892d"
+    },
+    "Vincent_y2": {
+      "et": "Kui on olemas lillekuninganna… siis peab olema ka lillekuningas!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "ac2164a3f44d7f0f"
+    },
+    "Willy": {
+      "et": "Ma oleksin pidanud oma õnge kaasa võtma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29293deb70c84fd6"
+    },
+    "Willy_y2": {
+      "et": "Jah, need veed kubisevad suurtest kaladest. Kahju, et ma oma õnge kaasa ei võtnud!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a9540133c3fae5f"
+    },
+    "Wizard": {
+      "et": "Sa ei peaks siin üleval olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee70940422423abe"
+    },
+    "Wizard_y2": {
+      "et": "Hmm? Kuidas sa siia üles ronisid?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "8734382bf2e5c2fe"
+    },
+    "mainEvent#q0": {
+      "et": "See oli lõbus! On aeg koju minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "f7f68dcd40e6bdb4"
+    },
+    "name": {
+      "et": "Lilletants",
+      "source": "claude-opus-5-5",
+      "en_hash": "919b8f09e524c30f"
+    }
+  },
+  "untranslated": {}
+}

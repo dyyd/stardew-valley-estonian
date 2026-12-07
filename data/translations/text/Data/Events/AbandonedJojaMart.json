@@ -1,0 +1,21 @@
+{
+  "asset": "Data/Events/AbandonedJojaMart",
+  "rows": {
+    "missingBundleComplete#q0": {
+      "et": "Kõik teised jõudsid tagasi, ainult mina mitte… ",
+      "source": "real-spelling-punct",
+      "en_hash": "ba37e3d95d257e7f"
+    },
+    "missingBundleComplete#q1": {
+      "et": "Nüüd saan minagi koju minna. Aitäh! Aitäh! ",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8b5aaeca71946b0"
+    },
+    "missingBundleComplete#q2": {
+      "et": "Varsti juhtub midagi head… ",
+      "source": "real-spelling-punct",
+      "en_hash": "ba1430dc7d827b49"
+    }
+  },
+  "untranslated": {}
+}

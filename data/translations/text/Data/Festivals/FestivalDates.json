@@ -1,0 +1,46 @@
+{
+  "asset": "Data/Festivals/FestivalDates",
+  "rows": {
+    "fall16": {
+      "et": "Stardew Valley laat",
+      "source": "claude-opus-5-5",
+      "en_hash": "74308771fc7b7f6d"
+    },
+    "fall27": {
+      "et": "Vaimude õhtu",
+      "source": "claude-opus-5-5",
+      "en_hash": "beb263016753f23e"
+    },
+    "spring13": {
+      "et": "Munapüha",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab977a1f9a17cd9d"
+    },
+    "spring24": {
+      "et": "Lilletants",
+      "source": "claude-opus-5-5",
+      "en_hash": "919b8f09e524c30f"
+    },
+    "summer11": {
+      "et": "Rannapidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "be140fca8d99392d"
+    },
+    "summer28": {
+      "et": "Kuuvalguse meduuside tants",
+      "source": "claude-opus-5-5",
+      "en_hash": "8531ad1793a0814e"
+    },
+    "winter8": {
+      "et": "Jääpidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a2130899af0f9f9"
+    },
+    "winter25": {
+      "et": "Talvetähe pidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e31ac6ac5ab0104"
+    }
+  },
+  "untranslated": {}
+}

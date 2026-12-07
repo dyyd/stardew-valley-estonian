@@ -284,6 +284,8 @@ of the Winter Star is Talvetähe pidu, and the rest follow the same way.
 
 - **Never commit game content**: no unpacked assets, no string database, no translation batches
   (they contain the English source). `.gitignore` enforces the usual paths; check before pushing.
+  The shipped Estonian is committed in `data/translations/` without any game text (see
+  [Translations in git](#translations-in-git)).
 - Style: simple, child-friendly spoken Estonian; translate the meaning, not the words; informal
   *sina*; real š/ž spelling and Estonian punctuation (the build makes the sh/zh fallback, and UI
   labels must fit their boxes in that longer spelling). See `prompts/style-et.md`.
@@ -345,6 +347,45 @@ settled term decisions. The correction scripts (`tools/apply_*.py`, `fix_import_
 `import_grok_review.py`) hold only logic: the corrections themselves quote translated game lines, so
 they are JSON files in `~/sdvet/work/corrections/` (one per script, read via `--data`; format in
 `src/sdvet/corrections.py`).
+
+### Translations in git
+
+The Estonian the pack ships is committed in `data/translations/` (issue #64), so anyone with their own copy of the
+game can rebuild the same pack and keep improving it:
+
+- `text/<asset>.json`: per shipped row its key, the Estonian (`et`), who made it (`source`: `claude-opus-5-5`,
+  `owner-review`, `owner-feedback`, `grok-review-auto`, ...) and `en_hash`, a hash of the English line it translates;
+  `untranslated` holds the hashes of the asset's other rows. No English or official-translation text.
+- `images.json`: the owner's image text decisions (area → Estonian, action, date), without the English labels.
+- `source-hashes.json`: pixel hashes of every image area the pack draws over or has a decision for, of the patched
+  sheets and the font files, and the row count of every English asset (for `sdvet.update_check`).
+
+**After every review round** the coordinator runs the export and commits the diff (git history is the changelog):
+
+```
+uv run python -m sdvet.export_translations          # master DB (read-only) -> data/translations/
+uv run python -m sdvet.export_translations --check  # what CI runs: schema, only et/source/en_hash, canonical order
+```
+
+**Rebuilding from your own game files:**
+
+```
+uv run python -m sdvet.extract ~/sdvet/content-unpacked my.db
+uv run python -m sdvet.import_translations my.db --report import-report.md
+uv run python -m sdvet.build --db my.db --groups ui,items,dialogue,events,mail,maps,other --out "pack/[CP] Eesti keel"
+```
+
+With the same game version this gives a byte-identical pack. A row whose English changed since the export is imported
+as **stale**: it is not shipped (the game shows English), the report lists it, and the review tool's "Stale import"
+filter shows it with the old Estonian in its history until someone saves it.
+
+**After a game update**, before anything else: `uv run python -m sdvet.update_check --content NEW_CONTENT --report
+update.md` lists changed, removed and new lines and assets, and changed image areas, sheets and fonts. See
+[notes/game-update-safety.md](notes/game-update-safety.md) for what each kind of change means.
+
+**Full database backup.** The orphan branch `db-backup` (never merged into main) holds every candidate, review,
+score and calibration label as sorted JSONL, with the English, the official translations and anything copied from
+them stripped. Refresh it with `uv run python tools/backup_db_branch.py --push`; its README explains the restore.
 
 ### Proofreading outside the game
 

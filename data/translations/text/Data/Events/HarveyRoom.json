@@ -1,0 +1,46 @@
+{
+  "asset": "Data/Events/HarveyRoom",
+  "rows": {
+    "normal#q0": {
+      "et": "Vabandust, et ma nii sasitud olen… Ma ei teadnud, et sa tuled.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "fd4352dfcf821912"
+    },
+    "normal#q1": {
+      "et": "Kuule, mulle tundub, et ma kuulen lennukit…",
+      "source": "real-spelling-punct",
+      "en_hash": "658b47db911879ac"
+    },
+    "normal#q2": {
+      "et": "@, tule siia!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f33856b685c2822"
+    },
+    "normal#q3": {
+      "et": "Vaata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b2e6386fdfb8327"
+    },
+    "normal#q4": {
+      "et": "Lapsena unistasin alati lenduriks saamisest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3dd0b5a4f515b27"
+    },
+    "normal#q5": {
+      "et": "…Aga halva nägemise ja kohutava kõrgusekartuse tõttu hakkas see unistus kaduma.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e7138600e8c6891d"
+    },
+    "normal#q6": {
+      "et": "Pole hullu… ära ole kurb.#$b#Olen oma kohaga elus leppinud. Mitte kõik ei saa oma unistusi täita… selline see maailm lihtsalt on.",
+      "source": "real-spelling-punct",
+      "en_hash": "7f72aed75b1e9873"
+    },
+    "normal#q7": {
+      "et": "Kuule, las ma näitan sulle oma lennukimudeleid. Sain just valmis uue TR-Tähelinnu luksuskomplekti.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "9515ff7dc24be1dc"
+    }
+  },
+  "untranslated": {}
+}

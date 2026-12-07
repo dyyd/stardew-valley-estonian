@@ -1,0 +1,106 @@
+{
+  "asset": "Characters/Dialogue/LeoMainland",
+  "rows": {
+    "4": {
+      "et": "Nägin taevas hõljumas suurt mangot. Linus ütles, et see oli kuumaõhupall!$u#$b#Ma arvasin, et ainult linnud oskavad lennata…",
+      "source": "real-spelling-punct",
+      "en_hash": "370d57130a9090a0"
+    },
+    "18": {
+      "et": "Kui ma esimest korda tulin, tegi Linus mulle lehtedest ülikonna, nagu tal endal…#$b#Aga ma nägin naljakas välja… nagu karvane mango!$h#$e#Ma arvan, et jään oma sulgede juurde.",
+      "source": "real-spelling-punct",
+      "en_hash": "254a7a09e17eff5f"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Vau, maitseb täpselt nagu kuldsed kreeka pähklid! See on suurepärane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bf2f8c967810bc3"
+    },
+    "Fri8": {
+      "et": "Linus-onu ütleb, et peaksin oma kala enne söömist „küpsetama“…$s#$b#Mul on raske sellega harjuda… nii kuiv…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4799afea93015b9c"
+    },
+    "Fri": {
+      "et": "Linus on mulle õpetanud kõigist oru metsikutest toitudest. Siin on palju head!$h#$e#Kuigi… natuke igatsen küll kuldseid kreeka pähkleid iga hommik hommikusöögiks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "454080ab5c590127"
+    },
+    "GreenRain": {
+      "et": "Mulle meeldib see ilm… nii niiske. See meenutab mulle kodust metsa.",
+      "source": "real-spelling-punct",
+      "en_hash": "cb8ac2ae9bb21be8"
+    },
+    "LeoDeparture": {
+      "et": "Pean leidma koha, kus elada…$s#$b#Aga mul on plaan… Ma loodan oma sõprade peale.",
+      "source": "real-spelling-punct",
+      "en_hash": "8d5d1f37ca48c0a0"
+    },
+    "Mon": {
+      "et": "Hei, @. Tore sind jälle saarel näha, täpselt nagu vanasti. See on lõbus!#$e#Tead, ma kartsin, kui sa esimest korda tulid… Teadsin, et mu elu hakkab muutuma.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "0202c9ec286f82b0"
+    },
+    "Sat10": {
+      "et": "@? Ee… Mul on natuke piinlik küsida…$u#$b#Aga… kas sa arvad, et Jas võiks kunagi minusugust poissi armastada?$u#$b#Või olen ma liiga imelik?$s#$e#Hahaha… pole tähtis. Küll ma kunagi selle välja nuputan.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "537f72a649975ccb"
+    },
+    "Sat": {
+      "et": "Võib-olla lähen kunagi Zuzulinnasse…$u#$b#Aga ma pole selleks veel üldse valmis. See maailm on mulle niigi nii kummaline ja mul on praegu siin väga mugav!$h",
+      "source": "owner-feedback",
+      "en_hash": "2cd38bb925de5703"
+    },
+    "Sun10": {
+      "et": "Papagoid tahavad, et ma tänaksin sind kõigi kuldsete kreeka pähklite eest, mis sa leidnud oled. Need maitsevad neile väga.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a5744bf75a54899"
+    },
+    "Sun": {
+      "et": "Tead, Stardew Valley võib olla mu uus kodu… aga saar jääb ka alati mu koduks.#$e#Tore on, et saan tagasi külla tulla.",
+      "source": "real-spelling-punct",
+      "en_hash": "654fac1cee09aeb4"
+    },
+    "Thu8": {
+      "et": "Alguses oli halb tunne… lahkuda saarelt ja astuda võõrale maale.$s#$e#Aga mõne aja pärast harjusin ära.#$b#Ma olen väga paindlik inimene!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0c6e143a83aa79b1"
+    },
+    "Thu10": {
+      "et": "Alguses tundsin end siin võõrana. Aga olen leidnud palju sõpru!$h#$b#Kord ometi tunnen, et kuulun kuhugi…",
+      "source": "real-spelling-punct",
+      "en_hash": "49221864560a2ddf"
+    },
+    "Thu": {
+      "et": "Kas sa oled märganud kõiki huvitavaid linde, kes siin elavad?#$e#Kui hoolega kuulad, võivad nad sulle midagi öelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "641ee82c8649877a"
+    },
+    "Tue10": {
+      "et": "Olen kindel, et Jas ja Vincent pidasid mind alguses imelikuks. Kogemata kraaksusin paar korda koolilaua taga… see ei aidanud.$s#$e#See oli kõigile suur muutus. Aga nüüd oleme head sõbrad!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "04e805cfe0e42585"
+    },
+    "Tue": {
+      "et": "Preili Penny annab endast parima, et ma kooliga järele jõuaksin. Ta on väga tore…#$e#…Õnneks mäletan mõnda asja oma vanast-vanast elust… enne kui mind saarele uhuti… nii et see pole nii raske, kui võiks olla.#$e#Preili Penny ütleb, et ta on üllatunud, kui palju ma tean!",
+      "source": "real-spelling-punct",
+      "en_hash": "6a88aca79f4f3d7d"
+    },
+    "Wed": {
+      "et": "Linuse ja preili Penny abiga õpin ma ära kõik, mida õppida on!$h#$e#Linnapea Lewis ütleb, et minust saab kiiresti „mitmekülgne kodanik“… mida iganes see ka ei tähendaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "8f85adbd9eb7f1b7"
+    },
+    "winter_Fri": {
+      "et": "Linus õpetas mulle, kuidas teha erilist vürtsimarjadega hõõrutud kala…#$b#Ta ütleb, et kui ma seda piisavalt söön, hoiab see mind sel talvel soojas!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "769b25d9b9367ef2"
+    },
+    "winter_Thu": {
+      "et": "Selle oru linnud ei pane külma eriti pahaks.#$e#Ma olen natuke kade nende soojade kasukate peale…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "cb4c937495c24bdb"
+    }
+  },
+  "untranslated": {}
+}

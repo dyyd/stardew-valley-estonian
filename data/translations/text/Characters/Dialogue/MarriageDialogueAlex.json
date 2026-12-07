@@ -1,0 +1,251 @@
+{
+  "asset": "Characters/Dialogue/MarriageDialogueAlex",
+  "rows": {
+    "Good_0": {
+      "et": "@... Ma armastan sind alati.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "9bd2b0cb2a3468d7"
+    },
+    "Good_1": {
+      "et": "Sa oled väga kena… kas olen sulle seda öelnud?$l^Sa oled väga ilus… kas olen sulle seda öelnud?$l",
+      "source": "real-spelling-punct",
+      "en_hash": "8e4894bff46eb791"
+    },
+    "Good_6": {
+      "et": "Tean, et oled tugev, aga vahel muretsen, et limukad söövad su ära… või veel hullem. Ole lihtsalt ettevaatlik.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "8a25cacc3541088c"
+    },
+    "Indoor_Day_0": {
+      "et": "Ahh… pole midagi paremat kui hea uni oma mehe kõrval!$h^Ahh… pole midagi paremat kui hea uni oma naise kõrval!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6442531435df652d"
+    },
+    "Indoor_Day_1": {
+      "et": "Hei, kullake! Tegin sulle sooja hommikusöögi.[195 210 211]#$e#Kui tahad tugevaks saada, pead korralikult sööma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c53211e7d6ff0bf"
+    },
+    "Indoor_Day_2": {
+      "et": "Tule siia. *pigistab*… Mhmm. Sa oled kogu sellest talutööst tugevamaks muutunud.",
+      "source": "real-spelling-punct",
+      "en_hash": "d401a0bc5ea6dd0a"
+    },
+    "Indoor_Day_3": {
+      "et": "Harjun ikka veel süüa tegema ja pesu pesema… See pole just mu lemmiktegevus, aga teadsin, millega nõustun, kui sinuga abiellusin.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "92a8223c5cc55708"
+    },
+    "Indoor_Day_4": {
+      "et": "Kodus on paar asja, mida proovin täna korda teha. Ära minu pärast muretse, mul pole igav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1d11a9c0fa5255c"
+    },
+    "Indoor_Night_0": {
+      "et": "On hea end piirini pingutada, kas pole? Täna õhtul tunned, et oled pehme voodi tõesti välja teeninud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "91031ad3cdc2e26c"
+    },
+    "Indoor_Night_1": {
+      "et": "Kas käisid juuksuris või midagi? Näed täna päris hea välja. Võib-olla on see kogu see värske õhk…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "ccd92e5518250635"
+    },
+    "Indoor_Night_2": {
+      "et": "Räägi mulle oma päevast kõike. Vahel on hea kõik südamelt ära rääkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af190f6fafa4bbd5"
+    },
+    "Indoor_Night_3": {
+      "et": "Hei… Ostsin uued šortsid. Mõtlesin, et sind võib huvitada…$l",
+      "source": "owner-feedback",
+      "en_hash": "762917324010463b"
+    },
+    "Indoor_Night_4": {
+      "et": "Kui vajad natuke omaette aega, on see minu poolest okei.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5d69c3076267574"
+    },
+    "OneKid_0": {
+      "et": "Harjun ikka veel oma uue eluga koduse isana.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd7c0b997b9572d2"
+    },
+    "OneKid_1": {
+      "et": "Väike %kid1 kasvab suureks ja tugevaks, täpselt nagu issi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f056cd82a4876fa"
+    },
+    "OneKid_3": {
+      "et": "Huvitav, mis tunne on lapseootel olla…?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "928b56a7c9122877"
+    },
+    "Outdoor_0": {
+      "et": "Hei. Kui ma siin seisan ja vaatan üle meie maa… olen tõesti uhke. Sa oled suurepärast tööd teinud.",
+      "source": "real-spelling-punct",
+      "en_hash": "45ffc5017bc1080d"
+    },
+    "Outdoor_1": {
+      "et": "See on suurepärane koht lastele. Mulle oleks meeldinud sellises kohas üles kasvada. Nii palju ruumi ringi joosta!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dc4eec06632d1ad"
+    },
+    "Outdoor_2": {
+      "et": "Mulle meeldib nii palju kui võimalik õues olla. Siin lihtsalt on parem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3cacd7bcd8ee04d4"
+    },
+    "Outdoor_3": {
+      "et": "Vaata meid, meie väikese taluga. Oleme armas paar.$h^Hei. Võib-olla on see kuldne valgus, aga sa näed täna ilus välja.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "944d44d6c1fc7e90"
+    },
+    "Outdoor_4": {
+      "et": "Ahh… Õues on suurepärane olla. Stardew Valley on tõesti kõige ilusam koht…",
+      "source": "real-spelling-punct",
+      "en_hash": "adeeabb7aaa19ab3"
+    },
+    "Rainy_Day_0": {
+      "et": "Nii palju ruumi, et saan siin korralikult kogu keha treenida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0160d81a2ed6563e"
+    },
+    "Rainy_Day_1": {
+      "et": "Mul polnud linnas kunagi palju sõpru… Vahel mõtlen, mis minust saanud oleks, kui sa poleks siia kolinud.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "3f21ae44c00b386f"
+    },
+    "Rainy_Day_2": {
+      "et": "Oh… tahtsin õues sörkida. Aga sellise ilmaga ei saa.",
+      "source": "real-spelling-punct",
+      "en_hash": "75000769852ff55c"
+    },
+    "Rainy_Day_3": {
+      "et": "*korin*… Ärkasin just ja mul on valgu järele nälg.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "76640b2763e69178"
+    },
+    "Rainy_Day_4": {
+      "et": "Ma vist hakkan raamatuid lugema. Ei taha nüüd, kui olen abielus mees, paigale tammuma jääda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad8ac3b0e841595e"
+    },
+    "Rainy_Night_0": {
+      "et": "Hei, kas sul oli hea päev? Küllap tuleb homme veel parem.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c2aa7d5aa149b1e"
+    },
+    "Rainy_Night_1": {
+      "et": "Kuidas läheb? Kandsin terve päeva vana ruudupalli kaasas. Unistada ju võib…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "48c60956458cd323"
+    },
+    "Rainy_Night_2": {
+      "et": "Oh… see lõhn? Sõin terve päeva küüslauku. Proovin mehine püsida… Vabandust.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "0b93025dfa263217"
+    },
+    "Rainy_Night_3": {
+      "et": "Olen Dustyle mõned toidupalad kõrvale pannud. Ta väärib vahel maiust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a051fdde1058313"
+    },
+    "Rainy_Night_4": {
+      "et": "Mul oli kõht tühi, nii et tegin õhtusööki. Võta, jätsin sulle taldrikutäie. [241 242 225 214 198]$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "64d78b61bba8741e"
+    },
+    "TwoKids_2": {
+      "et": "Võib-olla saab %kid2 esimeseks Pelikanilinna elukutseliseks ruudupallimängijaks?$h",
+      "source": "owner-feedback",
+      "en_hash": "04aefd520c774199"
+    },
+    "TwoKids_3": {
+      "et": "Lõpuks on mul pereelu, millest lapsena ilma jäin… aitäh.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "d274538b95d4166c"
+    },
+    "fall_1": {
+      "et": "Noh, suvi on läbi… aga ma jään positiivseks. Soojemad aastaajad tulevad alati tagasi.",
+      "source": "real-spelling-punct",
+      "en_hash": "0117ca3fd54fa84e"
+    },
+    "fall_15": {
+      "et": "Homme on laat, kas me läheme?#$e#Mulle on see ükskõik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4828dfd6a1ec7e78"
+    },
+    "fall_26": {
+      "et": "Loodan, et mu vanavanematel läheb hästi. Vanaisa on nii kitsi, et lülitab kütte sisse alles viimasel hetkel.",
+      "source": "owner-feedback",
+      "en_hash": "9137194ee64bae3d"
+    },
+    "funLeave_Alex": {
+      "et": "Lähen täna linna. Näeme õhtul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c432a77822342f8"
+    },
+    "funReturn_Alex": {
+      "et": "Mul oli hea päev. Mulle meeldib vanavanematel tihti külas käia, nad on juba päris vanad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6310f4c91483eef"
+    },
+    "patio_Alex": {
+      "et": "Õhh… üks… Õhhh… kaks… Õues raskusi tõsta on suurepärane!$6",
+      "source": "real-spelling-punct",
+      "en_hash": "5be713a4fb92a414"
+    },
+    "spring_1": {
+      "et": "Lõpuks on lumi sulanud ja päike tagasi! Mu keha tunneb end suurepäraselt.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d61013aee4ae845"
+    },
+    "spring_6": {
+      "et": "Huvitav, kas tähepiisa pulbrist oleks lihaste kasvatamisel abi…",
+      "source": "real-spelling-punct",
+      "en_hash": "9b4c9eeaf7dd2ea3"
+    },
+    "spring_12": {
+      "et": "Kas ootad homset pidu? Vist on hea seal tasuta mune varuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "627c71cf2439025f"
+    },
+    "spring_23": {
+      "et": "Oh… homme on Lilletants, eks? Peaksin täna õhtul paar kätekõverdust rohkem tegema.$9#$e#Need kombinesoonid on päris kitsad… ja kõik vaatavad hoolega.",
+      "source": "real-spelling-punct",
+      "en_hash": "b02e6cb35f66285e"
+    },
+    "summer_1": {
+      "et": "Suvi on väga energiline aastaaeg ja keha tunneb seda ka! Tunnen end tugevana.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bcc4e0caaf15713"
+    },
+    "summer_10": {
+      "et": "Kas oled mõelnud, mida Rannapeo suurde suppi paned?#$e#Mul pole aimugi, mis hea on… sina oled ju kokk!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c50cd0fd4e6cabec"
+    },
+    "summer_27": {
+      "et": "Oh… suvi on peaaegu läbi. Mu lihased hakkavad tühjaks minema…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6708fa070c3cb886"
+    },
+    "winter_1": {
+      "et": "Hoia end sel talvel kindlasti soojas. Muretsen su õrna naha pärast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34afb41b577e5a26"
+    },
+    "winter_7": {
+      "et": "Kas lähed homme kalapüügivõistlusele? Ma arvan, et võid võita!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f453d2e4a26e313"
+    },
+    "winter_28": {
+      "et": "See on olnud suurepärane aasta, @. Ootan juba järgmist aastat! Nüüd tule lähemale… $l",
+      "source": "real-spelling-punct",
+      "en_hash": "c6f2ecffd0db5153"
+    }
+  },
+  "untranslated": {}
+}

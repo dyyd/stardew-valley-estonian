@@ -1,0 +1,296 @@
+{
+  "asset": "Characters/Dialogue/Robin",
+  "rows": {
+    "AcceptGift_(O)Book_Woodcutting": {
+      "et": "Mis see on… „Woody saladus“? … Ee, mis raamat see selline on, @?$6#$b#Oh, see räägib puulõhkumisest! Hahaha… Oh jaa, see meeldib mulle kindlasti. Aitäh!$4",
+      "source": "real-spelling-punct",
+      "en_hash": "05a3d72b368414e5"
+    },
+    "AcceptGift_(O)SkillBook_2": {
+      "et": "Ah, „Metsaraiuja nädalaleht“… Lootsin uusimat numbrit kätte saada! Siin on kõik uusimad võtted!#$b#Ühelt metsaraiujalt teisele… Aitäh.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3d5a4b95d2ce7c31"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Oota hetk… sa annad selle mulle? Milline eriline maiuspala! Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "28a4a52948b0ddaf"
+    },
+    "Fri4_inlaw_Sebastian": {
+      "et": "Sebastian ütles mulle, et proovib suitsetamisest loobuda! Olen tema üle väga uhke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "50599472dac74486"
+    },
+    "Fri4": {
+      "et": "#$1 RobinSeb#Leidsin Sebastiani toast tuhatoosi ja see lõhnas väga imelikult. Kas ma peaksin muretsema?#$e#Vahel muretsen Sebastiani pärast… tal pole palju sõpru ja teda ei paista oma tulevik eriti huvitavat…#$e#Räägiksin temaga sellest, aga ta ei ava end mulle kunagi.",
+      "source": "real-spelling-punct",
+      "en_hash": "6377c7902a02dee9"
+    },
+    "Fri": {
+      "et": "Sa oled mu poja Sebastianiga kohtunud, eks? Ta elab all keldris.#$e#Ta on natuke häbelik, aga kui sa oled tema vastu kena, sulab ta kindlasti üles.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b90402e57bf896fe"
+    },
+    "Fri_inlaw_Sebastian": {
+      "et": "Mul on oma Sebbyst puudus… teda ei mõistetud alati päris hästi, aga mina uskusin temasse.",
+      "source": "real-spelling-punct",
+      "en_hash": "9593723398b69750"
+    },
+    "GreenRain": {
+      "et": "See mees on hull! Miks ta peab sinna välja minema? Me ei tea üldse, kas see vihm on ohtlik!$u%noturn",
+      "source": "claude-opus-5-5",
+      "en_hash": "51296a7b9ba8a158"
+    },
+    "GreenRainFinished": {
+      "et": "Loodan, et Demetrius on oma kogutud „proovidega“ rahul. Paistab, et tema väike teadusprojekt on talle tähtsam kui oma naine. Hmph.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "908c5fc559ee8d8c"
+    },
+    "GreenRain_2": {
+      "et": "Täna on väljas igasugust head puitu. Parem hakka raiuma, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac40f5a47bcaee8c"
+    },
+    "Introduction": {
+      "et": "Kas oled juba kõigi linnaelanikega tuttavaks saanud? See kõlab väsitavalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "924932e17487ca2c"
+    },
+    "Mon": {
+      "et": "Kas ma olen sulle rääkinud, et ehitasin meie maja ise algusest lõpuni?#$e#See on kindlasti mu karjääri tipphetk siiani.",
+      "source": "claude-opus-5-5",
+      "en_hash": "18c255e974bef788"
+    },
+    "MovieInvitation": {
+      "et": "Ooh… Kaks piletit tänaõhtusele seansile? Kõlab hästi! Kohtume seal.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d43faa4b2051b02f"
+    },
+    "Resort": {
+      "et": "Vau, vaata neid ehitisi!$h#$b#On näha, et need on teinud tõeline meister. Olen väga vaimustuses!",
+      "source": "claude-opus-5-5",
+      "en_hash": "81023b55ff10bbcf"
+    },
+    "Resort_Bar": {
+      "et": "See on nii lõõgastav…",
+      "source": "real-spelling-punct",
+      "en_hash": "26e2195115f7ee24"
+    },
+    "Resort_Chair": {
+      "et": "Hei, @. Tead, ma just mõtlesin, kui palju linn on muutunud sellest ajast, kui sa siia kolisid.#$b#Sa võid kõige üle, mis oled teinud, tõesti uhke olla!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "eff7bb92b2ee322b"
+    },
+    "Resort_Leaving": {
+      "et": "See oli lõbus!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7be8a6de78fa01fb"
+    },
+    "Resort_Shore": {
+      "et": "Hei, vaata! Siit paistab teine saar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "37b25b0d51c0d075"
+    },
+    "Sat": {
+      "et": "Meie maja on nii ilusas kohas, kas pole?#$e#Ma armastan mägede värsket õhku.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e176c3c3d93bdecc"
+    },
+    "Sun2": {
+      "et": "#$1 RobinDem#Mu mees pani eile õhtul oma teaduskatsega maja peaaegu põlema. Üks tema keeduklaasidest plahvatas ja paiskas tulekera laetaladesse! Tänu Yobale kasutasin maja ehitades tulekindlat lakki.$u#$e#Vabandust, kui siin imelikult lõhnab, @. See on mu mehe veider teadusprojekt…",
+      "source": "real-spelling-punct",
+      "en_hash": "67eb53603f62526d"
+    },
+    "Sun6": {
+      "et": "Tere, @! Tore sind näha.#$e#Sa oled nüüd juba päris kogukonna liige, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8baef3d2b3ff513f"
+    },
+    "Sun": {
+      "et": "Loodan, et Demetrius ei lase oma teaduskatsetega maja õhku.#$e#Ma ei teagi täpselt, millega ta tegeleb. Vist on see kuidagi taimedega seotud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8e0597044cd152b"
+    },
+    "Thu": {
+      "et": "Sa oled meil alati oodatud, isegi kui sa midagi ei osta, tead.$h#$e#Siin üleval mägedes võib päris üksildane olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4b99f11a76d64a3"
+    },
+    "Tue": {
+      "et": "Hei, kui vajad ehitusmaterjale või jooniseid, on minu pood just see koht!#$e#Pealegi toetad nii kohalikku majandust.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "044608503b17c08d"
+    },
+    "Wed": {
+      "et": "Tere, @.#$e#Ma just unistasin uutest puutööprojektidest.#$e#Kas sul kodus on kõik korras? Kuidas su majakese puitosad vastu peavad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "71542d145f5c3b3e"
+    },
+    "cc_Begin": {
+      "et": "Hei! Kuulsin, et Lewis näitas sulle kogukonnakeskust… Oleks tore, kui sa selle koha korda teeksid. See oli kunagi väga ilus maja!",
+      "source": "real-spelling-punct",
+      "en_hash": "341a0750cbdb0130"
+    },
+    "cc_Bridge": {
+      "et": "Hei! Kuulsin eile õhtul imelikke hääli ja täna hommikul ärgates oli karjääri sild täiesti korda tehtud!#$b#See on puutöö ime!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5091d39b25e63ad8"
+    },
+    "cc_Complete": {
+      "et": "Ma teadsin seda hetkest, kui sa bussist maha astusid, @... sinust pidi saama linna kangelane!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "11b3d00e7fd90def"
+    },
+    "divorced_Maru": {
+      "et": "Maru nuttis terve öö… Me kõik oleme täiesti murtud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "370c692353285ea6"
+    },
+    "divorced_Sebastian": {
+      "et": "Sebastian on jälle keldris tagasi… mis teie kahe vahel juhtus?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2da033ae54c74277"
+    },
+    "event_wood1": {
+      "et": "Tore, siis on see joonis sulle käkitegu!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "465dd9d21fbdc89e"
+    },
+    "event_wood2": {
+      "et": "Noh, siis on mul just õige joonis, millega alustada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b7fe1c81fa35d7e"
+    },
+    "fall_Fri": {
+      "et": "Kas oled kohanud seda metsikut meest, kes elab meie maja taga?$s#$e#Minu poolest võib ta seal olla, kui ta meid ei sega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b8dc53ae1f2f1008"
+    },
+    "fall_Mon": {
+      "et": "#$1 RobinMaru#Marule meeldivad kalliskivid. Ta kasutab neid oma leiutistes.#$e#Niisiis, kuidas sul Maruga läheb?",
+      "source": "claude-opus-5-5",
+      "en_hash": "aea21b5f3472a635"
+    },
+    "fall_Thu": {
+      "et": "Sa oled meil alati oodatud, isegi kui sa hoonet paremaks ehitada ei taha!$h#$e#Siin üleval mägedes võib päris üksildane olla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "28b978bc89b9ab4a"
+    },
+    "houseUpgrade_1": {
+      "et": "Sinu maja kallal oli tore töötada. See võib olla üks parimaid ehitustöid, mis ma kunagi teinud olen!$h#$e#Loodan, et uus köök meeldib sulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f0a968ab9052601"
+    },
+    "houseUpgrade_2": {
+      "et": "Mida sa kogu selle uue ruumiga oma majas tegema hakkad?#$e#Või peaksin seda nimetama… sinu „lossiks“?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "cf8f8de3fd2cbac3"
+    },
+    "houseUpgrade_3": {
+      "et": "Niisiis, kas hakkad laagerdunud veiniga äri ajama? Kuulsin, et see on väga tulus… kui sul kannatust jätkub.",
+      "source": "real-spelling-punct",
+      "en_hash": "2558098bcf1e6366"
+    },
+    "married_Maru": {
+      "et": "Meil kõigil hakkab Marust kodus puudu tulema, aga küllap näeme teda ikka tihti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d078f1f4f653bd6"
+    },
+    "married_Sebastian": {
+      "et": "Oh, ära muretse… need on rõõmupisarad. Ma tean, et Sebastian on %farm talus väga õnnelik!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "98a9eafa954d14a8"
+    },
+    "pamHouseUpgrade": {
+      "et": "Meie väike plaan läks hästi, kas pole? Pam ja Penny paistavad väga õnnelikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0727df861ab607f7"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Meie väike plaan läks hästi, kas pole? Pam ja Penny paistavad väga õnnelikud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0727df861ab607f7"
+    },
+    "reject_865": {
+      "et": "Köögiviljasool? Kõlab hästi, aga mul pole seda vaja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c31a7ba05a5b4618"
+    },
+    "reject_866": {
+      "et": "Hmm… kui ma mõtlen lillede peale, tuleb mulle meelde Evelyn. Võib-olla näita seda talle?",
+      "source": "real-spelling-punct",
+      "en_hash": "5400ebb5c0bc98e8"
+    },
+    "structureBuilt_Barn_memory_oneweek": {
+      "et": "Kas oled uue lauda üle rahul? Küllap kasvatad seal väga õnnelikke loomi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6eaaaf52a0f9e52e"
+    },
+    "structureBuilt_Coop": {
+      "et": "See on vist kõige tugevam kanala, mis ma kunagi ehitanud olen. Loodan, et sellest on sulle palju kasu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "07463642c6d1a202"
+    },
+    "structureBuilt_Coop_memory_oneweek": {
+      "et": "Kuidas uus kanala sulle meeldib? Ootan põnevusega su uusi loomi näha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "717903a0785fbe67"
+    },
+    "structureBuilt_Fish Pond": {
+      "et": "Mainisin Willyle, et said uue kalatiigi. Ta paistis selle üle väga rõõmus.#$e#Noorena kasvatas ta vist ise krabisid. Nimetas seda „aegade jooksul läbi proovitud traditsiooniks“.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "57575966b1a3acdc"
+    },
+    "structureBuilt_Shed": {
+      "et": "Niisiis, mis plaanid sul uue kuuriga on? Võimalusi on lõputult!",
+      "source": "claude-opus-5-5",
+      "en_hash": "81be5dd2318e65a7"
+    },
+    "structureBuilt_Slime Hutch": {
+      "et": "*puuh*… Selle limukapuuri ehitamine oli suur töö… Mul on taastumiseks vaja päev spaas!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "bad1ed2d676c360a"
+    },
+    "structureBuilt_Stable_memory_oneweek": {
+      "et": "Niisiis, kas oled oma uue hobusega mööda linna ringi ratsutanud?#$b#Arvan, et kõik valutab, aga küll sa varsti harjud.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "e468505fa68e5a8d"
+    },
+    "summer_Fri": {
+      "et": "Siin Stardew Valleys oleme muust maailmast üsna eraldatud.#$e#Sel on oma head ja vead.",
+      "source": "claude-opus-5-5",
+      "en_hash": "86c9177259e4f10e"
+    },
+    "summer_Mon": {
+      "et": "Puit on imeline materjal… see on mitmekülgne, odav, tugev ja igal tükil on oma iseloom!",
+      "source": "real-spelling-punct",
+      "en_hash": "3695d6f5b54ae301"
+    },
+    "summer_Tue": {
+      "et": "Kui tahad mõnda oma talu hoonet paremaks ehitada, küsi lihtsalt minult!#$e#Pead tooma piisavalt saematerjali ja kivi. Ja see maksab ka raha.#$e#Aga küllap jääd tulemusega rahule!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7f1f2ea4d1708f9"
+    },
+    "winter_Fri": {
+      "et": "Mu vanemad olid jahmunud, kui ütlesin neile, et tahan saada puusepaks.#$e#Nad olid üsna vanamoodsad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fd536dbe2ea176a"
+    },
+    "winter_Fri_inlaw_Sebastian": {
+      "et": "Minu meelest on taluelu Sebbyle väga tervislik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cdaf14eac3f172a"
+    },
+    "winter_Mon": {
+      "et": "Hei, praegu on täpselt õige aeg puitu koguda.#$e#Võib-olla kogud piisavalt, et oma maja suuremaks ehitada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "be1a0b4ef1917d8e"
+    },
+    "winter_Sat": {
+      "et": "Meie maja on nii ilusas kohas, kas pole?#$e#Pärast värsket lund on kõik nii vaikne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7654fe7997fd9d35"
+    }
+  },
+  "untranslated": {}
+}

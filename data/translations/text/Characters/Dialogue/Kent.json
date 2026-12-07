@@ -1,0 +1,176 @@
+{
+  "asset": "Characters/Dialogue/Kent",
+  "rows": {
+    "AcceptGift_(O)Book_Bombs": {
+      "et": "Noh, ma ei oska kääbuskeelt lugeda, aga see on huvitav kogumisese. Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "71c6dbea7042fcaf"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Mulle? Noh, see on ootamatu… Aga ära ma ei ütle. Aitäh!",
+      "source": "real-spelling-punct",
+      "en_hash": "1270e359308fd610"
+    },
+    "Fri4": {
+      "et": "Peaksin kalastama hakkama. Siis oleks mul midagi teha ja käed tegevuses.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f68890c6c4a0a3f"
+    },
+    "Fri": {
+      "et": "Paistab üsna hea päev kalapüügiks, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "067294fc8f7c679a"
+    },
+    "GreenRain_2": {
+      "et": "Heh… See vihm on õnnistus. Meeldetuletus, et alati on olemas jõude, mis on suuremad kui miski, mida inimene välja mõelda suudab.#$e#See on tegelikult lohutav, @.",
+      "source": "real-spelling-punct",
+      "en_hash": "66f3fe1d8ca20c2e"
+    },
+    "Mon4": {
+      "et": "Ma ei tea, kas ma kunagi koju tagasi tulemisega harjun.#$e#Linna rahu tundub nagu mask. Aga see on vist ainult minu arvamus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "07a4b0f987cf1096"
+    },
+    "Mon": {
+      "et": "Tere, talunik.#$e#Olin nii kaua ära… Tunnen end nagu võõras.",
+      "source": "real-spelling-punct",
+      "en_hash": "b5b2b70e70f8c868"
+    },
+    "MovieInvitation": {
+      "et": "Ee… olgu. Aitäh. Saame seal kokku.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "9e5b8e9a9afd42ac"
+    },
+    "Resort": {
+      "et": "Paadisõit oli lõbus. Sain isegi oma meremeheõpet kasutada, et kurssi hoida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "074a3f3f7d80d40f"
+    },
+    "Resort_Bar": {
+      "et": "Võtan lihtsalt vett.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5919b44dd0387577"
+    },
+    "Resort_Chair": {
+      "et": "See on suurepärane koht perega koos aja veetmiseks. Olen väga tänulik, et sa selle korda tegid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "815d2d874dd6b60d"
+    },
+    "Resort_Entering": {
+      "et": "Hei, @. Tore sind näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff1b22eb9bf8c456"
+    },
+    "Resort_Leaving": {
+      "et": "Aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "Resort_Shore": {
+      "et": "Selles rannas seistes… tunnen haruldast rahu.$h#$e#Ookean on midagi väga erilist.",
+      "source": "real-spelling-punct",
+      "en_hash": "ded195f3d55cb03f"
+    },
+    "Sat8": {
+      "et": "Mul on raske magada, nii et vabanda, kui ma väsinud tundun.#$e#Olen kindel, et sa saad aru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca6e05b82246f321"
+    },
+    "Sat": {
+      "et": "Jodi ütleb, et sinust on tõesti saanud selle kogukonna osa. Hea kuulda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b0275f281215307"
+    },
+    "Sun4": {
+      "et": "Sul on oma päevakava, mis hoiab sind tegevuses, mis? See on hea.#$e#Liiga palju vabadust võib lämmatada. Meile kõigile tuleb kasuks, kui elus on mingi kord.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9eac12f814b04e02"
+    },
+    "Sun": {
+      "et": "Ma ei tea, mida endaga peale hakata, kui olen tagasi.#$e#Olen harjunud, et mu päeval on kindlam kord.",
+      "source": "claude-opus-5-5",
+      "en_hash": "210a7f5921042a6a"
+    },
+    "Thu6": {
+      "et": "#$1 Kent1#Olen kella neljast üleval olnud… vahel mõtlen, kas ma kunagi tavalise päevakava juurde tagasi jõuan.$k#$e#Sam on pärast minu lahkumist tõesti suureks kasvanud. Ta on nüüd mees.#$e#Tahaks, et oleksin saanud tema kõrval olla.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a6143e24e9d050d7"
+    },
+    "Thu": {
+      "et": "Kas sa oled mu pojaga sõber?#$e#Sa tunned teda ilmselt paremini kui mina…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "31c4825ea3e786cc"
+    },
+    "Thu_inlaw_Sam": {
+      "et": "Hei, @. Kas sulle meeldib abielu-elu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e45f74d83578b80"
+    },
+    "Tue2": {
+      "et": "Asjad pole sellest ajast, kui ma ära läksin, eriti muutunud.#$e#Peale selle, et linnas on uus talunik.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "1fccc1e89561787f"
+    },
+    "Tue6": {
+      "et": "Tundub, et harjun siin päris hästi tagasi. Tore, et mul on linnas sõber.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae52b998806f346c"
+    },
+    "Tue": {
+      "et": "Asjad pole sellest ajast, kui ma ära läksin, eriti muutunud.#$e#Noh, peale selle, et sina oled siin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "562a029bc99140bc"
+    },
+    "Wed6": {
+      "et": "…Kaotasin lahingus palju sõpru.$s#$e#Kurb on see, et ma ei mäleta isegi nende nägusid.#$e#…",
+      "source": "real-spelling-punct",
+      "en_hash": "860318e88ecda85c"
+    },
+    "Wed10": {
+      "et": "Elus olla on eriline kingitus ja see tuleb ja läheb silmapilguga… ära seda kunagi unusta.",
+      "source": "real-spelling-punct",
+      "en_hash": "5e6dc6bd5cb3eed2"
+    },
+    "Wed": {
+      "et": "Sa oled siin juba tükk aega olnud, eks? Su talu peab hästi õitsema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3064668bac8257e"
+    },
+    "accept_864": {
+      "et": "…!$4#$b#…Kust sa selle leidsid?$4#$b#…$5#$b#See mees… Me võitlesime koos sõjas, @. Ta oli mulle nagu vend. #$b#Aga… ainult üks meist tuli tagasi.$5#$b#Ta ei kaotanud kunagi julgust. Isegi surma silmis. Tõeline kangelane… Ma ei unusta teda kunagi.#$b#Aitäh, et selle mulle tõid… See on mulle väga tähtis.#$b#Võta, see on sulle. See on aastaid meie kapi tagaosas seisnud ja me pole seda kunagi kasutanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "04fd1ce63b0dfd71"
+    },
+    "eventSeen_100_memory_oneday": {
+      "et": "Vabandan selle päeva pärast.#$e#Ma ei taha mingit erikohtlemist. Ma tahan lihtsalt olla tavaline inimene, nagu kõik teised.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27ca6c9477ed8d22"
+    },
+    "event_popcorn1": {
+      "et": "Ole vait! Ära püüa mind mu naise vastu pöörata.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "4231aee7a23e5557"
+    },
+    "event_popcorn2": {
+      "et": "…$s#$b#Sul on täiesti õigus, @.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ea162a0d94670766"
+    },
+    "event_popcorn3": {
+      "et": "Ära valeta mulle! Ma vihkan valesid rohkem kui midagi muud!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "afe15c0575854eff"
+    },
+    "married_Sam": {
+      "et": "Isal on uhke tunne näha, kuidas tema poisist saab mees. Sul on minu südamest tulev õnnistus.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "1ff52ea08236cc60"
+    },
+    "reject_865": {
+      "et": "Jah… See on tihedalt suletud, nii et maitse peaks olema veel väga tugev.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a016549a7468da4"
+    }
+  },
+  "untranslated": {}
+}

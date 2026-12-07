@@ -1,0 +1,16 @@
+{
+  "asset": "Strings/schedules/Linus",
+  "rows": {
+    "winter.000": {
+      "et": "Isegi minusugune peab vahel toas sooja saama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "35dabf5e599e400e"
+    },
+    "winter_15.000": {
+      "et": "Need inimesed on rändurid, nagu mina… Tunnen sidet. Aga mulle sobib ka lihtsalt siin olla, kuulata ja vaadata.",
+      "source": "real-spelling-punct",
+      "en_hash": "147f19285224566b"
+    }
+  },
+  "untranslated": {}
+}

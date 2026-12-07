@@ -1,0 +1,76 @@
+{
+  "asset": "Data/Events/Woods",
+  "rows": {
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q0": {
+      "et": "See lõhn… tule lähemale…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "28b75e91eae9dbf7"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q1": {
+      "et": "Hehe… Ma ei saa iga päev inimesega rääkida. Paistab, et sinus on natuke 'metsamaagiat'…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "5c61863c0042c95f"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q2": {
+      "et": "Nii… mu kirja asjus… Kas sa tõid head-paremat?",
+      "source": "real-spelling-punct",
+      "en_hash": "4ce08c3a33c1e4f0"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q3": {
+      "et": "HUUuUuUuuuh… see lõhn… see on ikka magus kraam!$h#$b#…see on mu lemmikkaste… see teeb mind väga õnnelikuks.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "554301d669fa1778"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q4": {
+      "et": "…Sa leidsid täna sõbra, @.",
+      "source": "real-spelling-punct",
+      "en_hash": "0a33329568019f7a"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q5": {
+      "et": "Mul on midagi erilist, mida tahan sulle näidata…",
+      "source": "real-spelling-punct",
+      "en_hash": "d07e7840db811011"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q6": {
+      "et": "Karu jagas sinuga oma erilisi teadmisi…",
+      "source": "real-spelling-punct",
+      "en_hash": "a19c885db8db14e5"
+    },
+    "2120303\\/S 23\\/i 724\\/t 600 1900#q7": {
+      "et": "Lõhemarjad ja põldmarjad on nüüd 3 korda rohkem kulda väärt!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9670517ed4501fbc"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q0": {
+      "et": "Noh, see on ju lõbus, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f7aa534921428f9"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q1": {
+      "et": "Tegelikult natuke õudne…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "d34ff11ae67443d8"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q2": {
+      "et": "Hehe… siin väljas on jahe…$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6dd2a0c733835c92"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q3": {
+      "et": "Karu! Loodan, et tal pole kõht tühi… $6",
+      "source": "real-spelling-punct",
+      "en_hash": "49f408ffe9d3f2bb"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q4": {
+      "et": "Oh… teine magamiskott on ikka väljas…$u#$b#Ma küll sinna tagasi ei lähe!$6",
+      "source": "real-spelling-punct",
+      "en_hash": "5163ad0b7c847caf"
+    },
+    "2123343\\/e 2111294\\/t 2200 2540\\/w sunny\\/F\\/D Emily#q5": {
+      "et": "Ee… @? Sul pole ju midagi selle vastu, kui me ühes magamiskotis oleme?$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6915cbcc1260c0cf"
+    }
+  },
+  "untranslated": {}
+}

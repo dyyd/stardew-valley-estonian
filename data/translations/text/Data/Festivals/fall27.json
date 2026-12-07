@@ -1,0 +1,451 @@
+{
+  "asset": "Data/Festivals/fall27",
+  "rows": {
+    "Abigail": {
+      "et": "Ma ei suuda edasi minna… ämblikud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ec79a5f5700a484e"
+    },
+    "Abigail_spouse": {
+      "et": "Sa pead mulle rääkima, mis seal edasi on, ma ei suuda edasi minna… ämblikud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5002803821a8acd9"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Kas sa oled kunagi mõne sellise koletisega võidelnud?$0#$e#Isegi… ä-ämblikega?$2",
+      "source": "real-spelling-punct",
+      "en_hash": "ffcb0d73e84b1e67"
+    },
+    "Abigail_y2": {
+      "et": "Kas sa nägid kaunistusi meie majal? Mulle need ei meeldi…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "0df6c7dd609207a2"
+    },
+    "Alex": {
+      "et": "Seal on midagi imelikku. Aga kuidas ma sinna saan?#$e#Kuskil siin peab olema salakäik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6cb924b46bada47d"
+    },
+    "Alex_spouse_y2": {
+      "et": "Hei, sa said nendest jubedatest kätest mööda.$1#$e#Mulle tundub, et keegi hüüab kuskil lähedal appi.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9fa5f468ace2c88"
+    },
+    "Alex_y2": {
+      "et": "Ma vist kuulsin, kuidas mingi tüdruk karjus… Ta vajab mu abi!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "95c4a54e1f888acf"
+    },
+    "Caroline": {
+      "et": "Ma ehmun väga kergesti. Jätan kummituslabürindi noorematele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d780574fb6872e0c"
+    },
+    "Caroline_y2": {
+      "et": "Ma peaksin oma mehele taldrikutäie toitu tegema. Ta on terve õhtu poes olnud.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "a97e35b009f52edb"
+    },
+    "Clint": {
+      "et": "Üks mu iriidiumiga tugevdatud nuiadest teeks neist asjadest kiiresti lõpu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ec75e54f254ee8b"
+    },
+    "Clint_y2": {
+      "et": "Mina sain labürindist juba läbi… nüüd on aeg kõrvitsaõlle kõrvale lõdvestuda!#$e#…Ma annan endast parima, et mitte märgata mu selja taga sagivaid ämblikke.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "b123681353380a50"
+    },
+    "Demetrius": {
+      "et": "Ma pole Marut juba tunde näinud… Loodan, et temaga on kõik korras.",
+      "source": "real-spelling-punct",
+      "en_hash": "e36ab8518a885d84"
+    },
+    "Demetrius_y2": {
+      "et": "Kas sa teadsid… Antropoloogilise Füsioloogia Ajakirjas avaldatud uuring leidis, et muusika rütm, tempo ja helistik võivad kortisoolitaset mõõdetavalt mõjutada?#$e#Õõ… Kas põldmarjakoogi kõrvale on ka vaniljejäätist?$0",
+      "source": "real-spelling-punct",
+      "en_hash": "cc6aff504baf5ff8"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Dwarf_y2": {
+      "et": "See koht on väga imelik…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "27d36cee27bcc3fb"
+    },
+    "Elliott": {
+      "et": "Ah, tere, @. Jahe on, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7964655ed9c177a4"
+    },
+    "Elliott_spouse": {
+      "et": "Mmh… Ma usun, et sõin paar kõrvitsapiruka viilu liiga palju.",
+      "source": "real-spelling-punct",
+      "en_hash": "5e91ca85f4af514e"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Mind võtab värisema, kui mõtlen, mis juhtuks, kui need lahti pääseksid...%noturn$2#$e#Ära karda, kallis! Ma torkaksin selle neetud eluka läbi enne, kui see sind näpuga puutuda saaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c8579eba43f2251"
+    },
+    "Elliott_y2": {
+      "et": "Oh vilets olend… millises haisvas koopas asub sinu kuningriik?%noturn$0#$e#Mõnikord tuleb vaadata kuristikku, et loid muusa ärkaks…",
+      "source": "real-spelling-punct",
+      "en_hash": "be937c600800300b"
+    },
+    "Emily": {
+      "et": "Kas sulle meeldivad kõrvitsalaternad? Ma nikerdasin need ise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee45bdb914347609"
+    },
+    "Emily_spouse_y2": {
+      "et": "*itsitab* Ma teadsin, et sa leiad siia tee.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e858470220aec480"
+    },
+    "Emily_y2": {
+      "et": "Ooooh. Sa leidsid ka salasissekäigu!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ca71aae0484a977"
+    },
+    "Evelyn": {
+      "et": "Ma soovin, et Gus pakuks ka taimetoitu. Näiteks suvikõrvitsavardaid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c93577d5f392898"
+    },
+    "Evelyn_y2": {
+      "et": "Kallis, kas sa ulataksid mulle palun suvikõrvitsapannkoogid?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "51568c756d7b1f3c"
+    },
+    "George": {
+      "et": "Hmm… suitsutatud kalkunikoib? Eks see pidu polegi siis täitsa halb.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2bc5f91f0ef293d5"
+    },
+    "George_y2": {
+      "et": "Kui ma ei istuks selles neetud toolis, jookseksin selles labürindis kõigist mööda!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "d72614b0b9fe263a"
+    },
+    "Gus": {
+      "et": "Kõrvitsaga on väga lõbus süüa teha. Nii huvitav vili.",
+      "source": "claude-opus-5-5",
+      "en_hash": "488af917fd8eabc8"
+    },
+    "Gus_y2": {
+      "et": "Kõrvitsate nikerdamine on minu anne. Tavaliselt teen ma enamiku kõrvitsalaternaid kogu linnale.#$b#Vastu palun ainult seemned endale jätta… raputa neile natuke kaneelisuhkrut peale ja sul on kuldne näks!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "32a7514350e9d760"
+    },
+    "Haley": {
+      "et": "Iii! Mul on liiga hirm.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "170e819c34d0d44b"
+    },
+    "Haley_spouse": {
+      "et": "Ma ehmun kergesti… Ma vist jään lihtsalt siia.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "027c3a9c60a2c258"
+    },
+    "Haley_spouse_y2": {
+      "et": "Hah! Miski sellest pole päris.$h#$b#.... eks, @? See pole päris… eks?$12",
+      "source": "real-spelling-punct",
+      "en_hash": "d957a58c95e897fe"
+    },
+    "Haley_y2": {
+      "et": "Kas sa oled mu õde näinud?$2#$e#Emily! Kas sa kuuled mind?$2",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d782554e4f8c27e"
+    },
+    "Harvey": {
+      "et": "Oh! Sa leidsid mu…$8#$b#Tõde on see, et mul hakkas liiga hirm ja tulin siia peitu. Ära kellelegi räägi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "274ff862d2df73b1"
+    },
+    "Harvey_spouse": {
+      "et": "Tere… Ma lootsin, et sa leiad mu siit…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "48798bf331515053"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Ma juba mõtlesin, millal sind näen.$1#$e#Ära minust välja tee. Ma lihtsalt puhkan hetke.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2ce813a79d6f916"
+    },
+    "Harvey_y2": {
+      "et": "Pean kahjuks tunnistama, et sellega olen ma päris segaduses…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "0e18e1da7da79a63"
+    },
+    "Jas": {
+      "et": "Aga tädi Marnie! Ma tahan labürinti minna! Mul pole hirm!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "0342fa1f90b61495"
+    },
+    "Jas_y2": {
+      "et": "Lähme siitpoolt!%noturn$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "4cd40f807da40dd2"
+    },
+    "Jodi": {
+      "et": "Vincent on pahane, et ma ei lase teda kummituslabürinti… aga ta on ju alles väike poiss!",
+      "source": "real-spelling-punct",
+      "en_hash": "bef8490d9b1f8de1"
+    },
+    "Jodi_y2": {
+      "et": "Sam viis Vincenti labürinti. Loodan, et nendega on kõik korras…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "7c2ce34921001b62"
+    },
+    "Kent": {
+      "et": "Hei, @. Kena õhtu, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "90e4edc1dee570f7"
+    },
+    "Kent_y2": {
+      "et": "Need asjad ei paista üldse nii karmid.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "4784f7cb29e35719"
+    },
+    "Krobus_y2": {
+      "et": "M-mida sa siin teed?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "4aa96f15d553d981"
+    },
+    "Leah": {
+      "et": "Mm, tere. Vabandust… suu on põldmarju täis.",
+      "source": "real-spelling-punct",
+      "en_hash": "a3f6c69df7cb0935"
+    },
+    "Leah_spouse": {
+      "et": "Ma jõin vist natuke liiga palju kõrvitsaõlut…",
+      "source": "real-spelling-punct",
+      "en_hash": "58961c737dfc0f70"
+    },
+    "Leah_spouse_y2": {
+      "et": "Ma jõin vist enne labürinti hüppamist liiga palju kõrvitsaõlut.$2#$e#Mine sina ees. Ma tulen järele.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e316525591abcb06"
+    },
+    "Leah_y2": {
+      "et": "Kas siitpoolt? Või hoopis sealtpoolt?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "64709024de945c4d"
+    },
+    "Leo": {
+      "et": "%Leo silmad on pilgutamata ekraanile naelutatud. Sa ei suuda tema tähelepanu saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "02ccaa920a032839"
+    },
+    "Leo_y2": {
+      "et": "See on labürint labürindi sees… Mul käib pea ringi…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "a22964d89529db1d"
+    },
+    "Lewis": {
+      "et": "Tere õhtust, @. Kas sa oled juba kummituslabürindis käinud? See on päris õudne.#$e#See imelik mees, kes tornis elab, ehitas selle ise üles. Ta ei lasknud kedagi ligi, kui selle kallal töötas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f32cb929b40723a7"
+    },
+    "Lewis_y2": {
+      "et": "Tere õhtust, @. Meid on taas õnnistatud kummituslabürindiga, mille ehitas salaja see veider tegelane, kes metsas elab.$0#$e#Kuulsin, et sel aastal on see suurem. Palju edu, kui julged sisse minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "741048d0fa3419dd"
+    },
+    "Linus": {
+      "et": "Tore etendus, vana sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a2d29e042739cd9"
+    },
+    "Linus_y2": {
+      "et": "Haha! Jälle üks tore looming, mu vana sõber.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "01f22dea5b8e1d90"
+    },
+    "Marlon": {
+      "et": "Ära puuri liiga lähedale mine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebd2c349d16ada5a"
+    },
+    "Marlon_y2": {
+      "et": "Püüdsin sel aastal rohkem koletisi. Hoia puuride juures vahemaad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b298a8bc35bc6fc8"
+    },
+    "Marnie": {
+      "et": "Tere, @. Kas sul oli tulemuslik sügis?#$e#Läheb juba päris külmaks… saak ei pea enam kaua vastu.",
+      "source": "real-spelling-punct",
+      "en_hash": "200768e3e019409a"
+    },
+    "Marnie_y2": {
+      "et": "Loodan, et Jasil on seal kõik korras.$2#$e#Kas sul oli talus edukas aasta, @?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd0ac653a3cb92ce"
+    },
+    "Maru": {
+      "et": "Ma vist olen siit juba läbi käinud… ei, oota…$s#$e#Ma olen ära eksinud…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "41c99a63d76666c0"
+    },
+    "Maru_spouse": {
+      "et": "Ma olen segaduses… mine sina ees ja las ma mõtlen selle välja.",
+      "source": "real-spelling-punct",
+      "en_hash": "39f7e2223b0da096"
+    },
+    "Maru_spouse_y2": {
+      "et": "Võta taldrik ja istu perega lauda!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "530026f0621a1f93"
+    },
+    "Maru_y2": {
+      "et": "Kui ma selle toidu ära söön, sukeldun pea ees sinna labürinti!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0255a11ab65f7be6"
+    },
+    "Pam": {
+      "et": "Ma tulen igale üritusele, kus on tasuta söök! Aga kummituslabürindis sa mind ei näe.",
+      "source": "claude-opus-5-5",
+      "en_hash": "393dc336322f678a"
+    },
+    "Pam_y2": {
+      "et": "Andke siia veel üks pudel kõrvitsaõlut!… *luks*$1",
+      "source": "real-spelling-punct",
+      "en_hash": "d4a45e0cb4b311c2"
+    },
+    "Penny": {
+      "et": "Selle nõiapaja aur… see ajab mul pea ringi käima, aga ma ei suuda kuidagi ära minna…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "d39fc96459253952"
+    },
+    "Penny_spouse": {
+      "et": "Oh… Need aurud… Hmmm… Sa näed täna kena välja.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "e7f5e7d9a45547dd"
+    },
+    "Penny_spouse_y2": {
+      "et": "*uhh* Ma eksisin labürinti ära…$3#$e#Kartsin, et jään lõksu ja kõik lähevad ilma minuta koju!$12",
+      "source": "real-spelling-punct",
+      "en_hash": "9c272e837dfca538"
+    },
+    "Penny_y2": {
+      "et": "Olin tükk aega labürindis, aga siis hakkas kõht tühjaks minema.$0#$e#Paistab, et emal on lõbus.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf6f91dfc81f6e25"
+    },
+    "Pierre_y2": {
+      "et": "Ah, see on ju talunik @! Mul on täna õhtul päris suur kaubavalik. Vaata aga!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5e29a74ab1b88b9"
+    },
+    "Robin": {
+      "et": "Noh, talv on peaaegu käes. Nüüd on hea aeg puitu ja kivi varuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fac7122188c960f1"
+    },
+    "Robin_y2": {
+      "et": "Kas ootad juba, et elu varsti rahulikumaks läheks? Talv on nurga taga.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a3d47086312a1b9"
+    },
+    "Sam": {
+      "et": "Imelik… Ees on lihtsalt tupik.#$e#Ma oleksin võinud vanduda, et kui ma labürindist läbi läksin, oli keegi minu ees. Kuhu ta kadus?",
+      "source": "real-spelling-punct",
+      "en_hash": "e23a7a2dc449dae7"
+    },
+    "Sam_spouse": {
+      "et": "Hei, ma juba mõtlesin, millal sa välja ilmud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ca0622ad7558d94"
+    },
+    "Sam_spouse_y2": {
+      "et": "Mu väikevend ja mina jõudsime siin päris kaugele, aga jäime kinni.#$e#Mine sina edasi… leia see aare meie jaoks üles!",
+      "source": "real-spelling-punct",
+      "en_hash": "f888c8fd583e51de"
+    },
+    "Sam_y2": {
+      "et": "Kas mina olen Sam? He-he-hee…$11",
+      "source": "real-spelling-punct",
+      "en_hash": "ce63670bb513b80e"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sandy_y2": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Mul pole aimugi, kuidas need skeletid kõnnivad… jube.#$e#Aga päris lahe on see küll.",
+      "source": "real-spelling-punct",
+      "en_hash": "4aec8d651819b46d"
+    },
+    "Sebastian_spouse": {
+      "et": "Oleks huvitav, kui meil talus ka selline oleks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e345966d249c4b6d"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Hei, kas sa… ulataksid mulle käe? Hehehe…$h#$e#Need hauakivid näeksid meie talus kenad välja, kas pole?$0",
+      "source": "real-spelling-punct",
+      "en_hash": "36f3bb5f3f41d98f"
+    },
+    "Sebastian_y2": {
+      "et": "See on minu koht.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "eea4994171f0fa01"
+    },
+    "Shane": {
+      "et": "Miks kõrvitsaõlut enam pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d8a7acf20127f4e7"
+    },
+    "Shane_spouse_y2": {
+      "et": "Ma rääkisin Marnie ära, et ta lubaks mul Jasi labürinti viia. Ma arvan, et ta on piisavalt vana.$0#$e#Aga me liigume väga aeglaselt. Mine aga ilma meieta edasi!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "7537202e1743c9e2"
+    },
+    "Shane_y2": {
+      "et": "Sa pead minu lähedale jääma, Jas. Ära jookse minema!%noturn$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "df08e9ec37aa773b"
+    },
+    "Vincent": {
+      "et": "Ema ei lase mind labürinti. *nutab*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "688116226cfb1530"
+    },
+    "Vincent_y2": {
+      "et": "Kas me saime labürindist läbi? Kus mu auhind on?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e0b5dce1a2908d5"
+    },
+    "Willy_y2": {
+      "et": "Ma hoiaks silmad lahti, poiss… selles labürindis on midagi kohutavat…^Ma hoiaks silmad lahti, preili… selles labürindis on midagi kohutavat…",
+      "source": "real-spelling-punct",
+      "en_hash": "1dfb675886e2fb98"
+    },
+    "Wizard": {
+      "et": "Tavaliste inimeste asjad mind eriti ei huvita, aga elementaalid tahavad sind lähedalt näha.#$e#Nende pärast ma selle rumala labürindi tegingi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2ed55cebe04f027"
+    },
+    "Wizard_y2": {
+      "et": "Katsumused jätkuvad… Igal võluril peab olema õpipoiss…",
+      "source": "real-spelling-punct",
+      "en_hash": "b2fe6a3cf5b583f7"
+    },
+    "name": {
+      "et": "Vaimude õhtu",
+      "source": "claude-opus-5-5",
+      "en_hash": "beb263016753f23e"
+    }
+  },
+  "untranslated": {}
+}

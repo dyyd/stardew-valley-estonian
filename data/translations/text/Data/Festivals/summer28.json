@@ -1,0 +1,421 @@
+{
+  "asset": "Data/Festivals/summer28",
+  "rows": {
+    "Abigail": {
+      "et": "Nii haruldane ja põnev asi…",
+      "source": "real-spelling-punct",
+      "en_hash": "8c2e35f82301672d"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Võtsin meile teki kaasa, juhuks kui hiljem külm hakkab.$0#$e#See on natuke väike, aga küll me hakkama saame…$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6ea5ae433314c9f4"
+    },
+    "Abigail_y2": {
+      "et": "Kuuldavasti on olemas haruldane roheline meduus. Ma tahan täna õhtul esimesena seda näha!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "09463b86aa74e547"
+    },
+    "Alex": {
+      "et": "Ma ei suuda uskuda, et suvi on läbi… Tundub, nagu see oleks alles alanud.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6ee1c361243d0890"
+    },
+    "Alex_spouse_y2": {
+      "et": "Veedan lihtsalt natuke aega perega. Tulen varsti sinu juurde kaile, eks?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "c3fa56f1aca95383"
+    },
+    "Alex_y2": {
+      "et": "Kahju, et suvi peab läbi saama, aga selline see elu on…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "5b342ef14cdba910"
+    },
+    "Caroline": {
+      "et": "Need küünlad on romantilised, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ad1eeb32fec15e9"
+    },
+    "Caroline_y2": {
+      "et": "Mul on hea meel, et meduusid oma lõunareisil meid külastavad. See on võluhetk, mida kogu kogukond saab koos jagada.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "31c0bc3bab6ae726"
+    },
+    "Clint": {
+      "et": "Panin täna õhtuks jalga oma erilised kingad… Keegi ei märganud.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "dd4d8ee8c6116e72"
+    },
+    "Clint_y2": {
+      "et": "Läksin lainele liiga lähedale ja see tegi mu jala märjaks…$2",
+      "source": "real-spelling-punct",
+      "en_hash": "70cb7fb82fe019a3"
+    },
+    "Demetrius": {
+      "et": "\"Kuuvalguse meduus\"… milline tähelepanuväärne liik! Meil on suur õnn, et nad oma pikal teekonnal lõunasse siin peatuvad.#$e#Keegi ei tea, miks valgus neid ligi tõmbab… väga huvitav.",
+      "source": "real-spelling-punct",
+      "en_hash": "1d16fe94b901238b"
+    },
+    "Demetrius_y2": {
+      "et": "On olemas ka teistsugune \"želee\", mida kalastajad vahel veest välja tõmbavad. Nimest hoolimata on need kuuvalguse meduusidest väga erinevad…",
+      "source": "owner-feedback",
+      "en_hash": "0bc5f837e58405e5"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Dwarf_y2": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Elliott": {
+      "et": "Kui me ookeane edasi reostame, surevad meduusid kindlasti välja. See juba toimub.#$e#Kui kahju… meil pole enam looduse vastu mingit austust.",
+      "source": "real-spelling-punct",
+      "en_hash": "de1b142da2306b4f"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Ah, ma juba mõtlesin, millal sa saabud!$0#$e#Lähme varsti kaile ja tervitame oma veealuseid külalisi!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "4833a9da4a2cd40d"
+    },
+    "Elliott_y2": {
+      "et": "Küünlatuled vee peal sätendamas on lihtsalt hingematvad. See on nagu ellu ärkav maal.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "4df525d4985e3f22"
+    },
+    "Emily": {
+      "et": "Vaata sinna, lõputu mere poole. Sügaval vee all liigub pimeduses igasuguseid elusolendeid.#$b#Natuke õudne, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a264ac2094d1dd75"
+    },
+    "Emily_spouse_y2": {
+      "et": "Hei, seal sa oled!$0#$e#Ookean peidab nii palju saladusi ja imesid. See on tõesti hämmastav.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "65b81e957376decb"
+    },
+    "Emily_y2": {
+      "et": "Kuuvalguse meduusidel on sügavsinine saladuslik aura…$0#$e#Neis on rohkem, kui esmapilgul paistab.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "114199564a2b184e"
+    },
+    "Evelyn": {
+      "et": "Mäletan, kuidas nägin meduuse kord väikese tüdrukuna. Oh, kuidas ma rõõmust hüppasin, kui nad saabusid!#$e#Aga see oli ammu… Nüüd on mul palju vähem energiat.",
+      "source": "real-spelling-punct",
+      "en_hash": "bbf2c54664ef0080"
+    },
+    "Evelyn_y2": {
+      "et": "George ja mina oleme juba aastakümneid koos vaadanud, kuidas meduusid tulevad ja lähevad.$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "3af146de521cc93f"
+    },
+    "George": {
+      "et": "Mis on, miks sa mind nii vaatad? Arvad, et ma olen selliste asjade nautimiseks liiga vana?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf41fafb07999367"
+    },
+    "George_y2": {
+      "et": "Vanasti kühveldasime me neid välja ja panime purkidesse…$h#$e#Ajad on muutunud… Ajad on muutunud…",
+      "source": "real-spelling-punct",
+      "en_hash": "2cc854997b5e30a1"
+    },
+    "Gus": {
+      "et": "\"Kuuvalguse meduusid\"… Huvitav, mis maitse neil on?$h#$b#Muidugi ma ei prooviks seda kunagi!$u",
+      "source": "real-spelling-punct",
+      "en_hash": "bbb2e551a8e26073"
+    },
+    "Gus_y2": {
+      "et": "*nuuh* Ahh… ookeani värske lõhn teeb alati meele heaks.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "6594cdaecad85734"
+    },
+    "Haley": {
+      "et": "Ma teen meduusidest pilti, kui nad saabuvad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "368299dc29cc8a7b"
+    },
+    "Haley_spouse_y2": {
+      "et": "Ohh… Kõigi nende küünaldega on see nii romantiline.$4#$e#Head aega, suvi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f124f24e56e8cffc"
+    },
+    "Haley_y2": {
+      "et": "Mul polnud aega meiki teha… Kas arvad, et keegi märkab seda pimedas?",
+      "source": "real-spelling-punct",
+      "en_hash": "39a8f21619eb9b9d"
+    },
+    "Harvey": {
+      "et": "Noh, suvi on läbi. Ausalt öeldes on mul hea meel nende neetud sääskedega hüvasti jätta!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ccfbaec523a3b5db"
+    },
+    "Harvey_spouse_y2": {
+      "et": "Tere, kallis. Iga hetk ilmuvad meduusid välja… See ei tüüta kunagi ära!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "c2e8269c32d8ff1e"
+    },
+    "Harvey_y2": {
+      "et": "Iga möödunud sekundiga kasvab mu ootusärevus…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "a936e0aecace7692"
+    },
+    "Jas": {
+      "et": "Loodan, et sel aastal on ka beebisid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "20d59e8a076d992d"
+    },
+    "Jas_y2": {
+      "et": "Kuidas meduusid teavad, kuhu ujuda, kui neil silmi pole?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "066c7dd5b3fd968f"
+    },
+    "Jodi": {
+      "et": "Seal! Ma nägin just midagi helendamas!#$b#Oh… See kadus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "945c8802fa4714f3"
+    },
+    "Jodi_y2": {
+      "et": "Täiskuu juhatab meduusid meie kaldale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6a1fbbd6c15df16"
+    },
+    "Kent": {
+      "et": "Tere õhtust, @. Loodan, et leiad enne lõikusaega natuke aega puhata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "96c9e38d883ef871"
+    },
+    "Kent_y2": {
+      "et": "Hei. Kas sul on sügiseks suuri plaane?",
+      "source": "claude-opus-5-5",
+      "en_hash": "362c75cc687f0ba5"
+    },
+    "Leah": {
+      "et": "Hei. Ma jätan hüvasti järjekordse möödunud suvega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "85b4334a9c523d06"
+    },
+    "Leah_spouse": {
+      "et": "Hei. Ma jätan hüvasti järjekordse möödunud suvega. Tulen sinu juurde, kui küünlapaadi vette laseme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "052a6b51b0f69704"
+    },
+    "Leah_spouse_y2": {
+      "et": "Tõin peaürituse jaoks natuke vahuveini… Suvi pole veel läbi!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "6bc29c065b77b1c2"
+    },
+    "Leah_y2": {
+      "et": "Kas sul on sügiseks mingeid toredaid plaane? Ma pean varsti oma maja kaunistama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "afa5d3f36f786b25"
+    },
+    "Leo": {
+      "et": "Kuuvalguse meduusid on mu vanad sõbrad… nad tulevad igal aastal ka saarele.",
+      "source": "real-spelling-punct",
+      "en_hash": "1915e7ab7e0c5b7b"
+    },
+    "Leo_y2": {
+      "et": "Mu vanad sõbrad kodust tulevad meile varsti külla!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "29304d24c4970339"
+    },
+    "Lewis": {
+      "et": "Tere õhtust, @. Kuuvalguse meduusid on lähedal… Nägin juba üht kaugel helendamas.#$b#Kui küünlapaadi vette laseme, tulevad nad kai äärde tere ütlema.",
+      "source": "real-spelling-punct",
+      "en_hash": "d20bb63992a0f106"
+    },
+    "Lewis_y2": {
+      "et": "Tervitus, @. Kui õhtu saabub, tulevad kuuvalguse meduusid kaldale lähemale.#$b#Kui küünlapaadi teele saadame, kogunevad nad kai ümber.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3cf10269e2d1eb4"
+    },
+    "Linus": {
+      "et": "Ma hiilin lähemale alles siis, kui meduusid saabuvad… Ma ei taha kedagi segada.",
+      "source": "real-spelling-punct",
+      "en_hash": "b6faa2dd497dfc35"
+    },
+    "Linus_y2": {
+      "et": "Märkasin, et keegi teine seda kaid ei kasuta, nii et hiilisin vaikselt siia.$0#$e#Mulle meeldib ka meduuse vaadata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "30bc7491e797ad7d"
+    },
+    "Marlon_y2": {
+      "et": "Mul on võib-olla alles ainult üks terve silm, aga ma luban, et märkan iga kurja olendit, kes pimeduses varitseb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "51f5acc438307b0e"
+    },
+    "Marnie": {
+      "et": "See on vanale puukaile päris suur rahvahulk! Ma jään siia ranna lähedale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa10235413ce7ef1"
+    },
+    "Marnie_y2": {
+      "et": "Ma ei saa kail kaugemale minna. Prageneva puidu hääl paneb mind värisema.$s#$e#Kui ma väike tüdruk olin, kukkusin kord läbi mädanenud kai ja sellest jäi mulle suur hirm…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "bf60be923c4e2e26"
+    },
+    "Maru": {
+      "et": "Tegelikult on natuke külm. Sügis on vist kohe ukse ees.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea7ff228a3c8d421"
+    },
+    "Maru_spouse_y2": {
+      "et": "Kas arvad, et jõuan veel oma teleskoobi talumajast tuua?$0#$e#Hmm… vist mitte. Ma ei taha seda maha magada!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "a9c7543ade81cf04"
+    },
+    "Maru_y2": {
+      "et": "Kas näed silmapiiril nõrka kuma? Need peavad nemad olema!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf82bf6a975c58a2"
+    },
+    "Pam": {
+      "et": "Ära Gusile ütle, aga ma olen natuke pettunud, et täna õhtul puhvetit pole.",
+      "source": "claude-opus-5-5",
+      "en_hash": "75c6d6ae04e74add"
+    },
+    "Pam_y2": {
+      "et": "Hei, lapsuke. Sa oled ju talunik. Ütle siis… kas nendest asjadest saab moosi teha?#$e#Säästaksin palju raha, kui saaksin neid röstsaia peale määrida!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "de426493ba2db231"
+    },
+    "Penny": {
+      "et": "Meduusi elu on nii lihtne… lased lihtsalt lainetel end igavesti edasi kanda.",
+      "source": "real-spelling-punct",
+      "en_hash": "173e5985b5f5a727"
+    },
+    "Penny_spouse_y2": {
+      "et": "Ma oleksin meile kannu teed toonud, kui oleksin teadnud, et nii jahe on!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a62a602a8b5139a"
+    },
+    "Penny_y2": {
+      "et": "Brr… see tuul on jahe. Ma oleksin pidanud mütsi pähe panema!",
+      "source": "real-spelling-punct",
+      "en_hash": "e8ff0519417ea34d"
+    },
+    "Pierre": {
+      "et": "Psst… Astu kindlasti homme poest läbi ja osta oma sügisseemned!",
+      "source": "real-spelling-punct",
+      "en_hash": "08ef1ff74e58f188"
+    },
+    "Pierre_y2": {
+      "et": "Tere, talunik @. Astu kindlasti homme mu poest läbi ja osta oma sügisseemned!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "48efdc79c0531894"
+    },
+    "Robin": {
+      "et": "*haigutab*… Mu magamaminekuaeg on ammu möödas.$s#$e#Hei, kas sa nägid seda küünlapaati? Meisterdasin selle ise.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "65109fe00f6b3693"
+    },
+    "Robin_y2": {
+      "et": "Igal aastal kontrollin ma küünlapaadi üle ja lappan kõik augud.#$e#Kujuta ette, kui see peo ajal põhja läheks…$1",
+      "source": "real-spelling-punct",
+      "en_hash": "1c01d1b0beb50055"
+    },
+    "Sam": {
+      "et": "Huvitav, kas nad on mürgised?#$e#Võib-olla ma ei peaks Sebastianit ikkagi vette lükkama…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "63ddaf76044bbba1"
+    },
+    "Sam_spouse_y2": {
+      "et": "Vau… sa näed täna õhtul suurepärane välja!$10",
+      "source": "real-spelling-punct",
+      "en_hash": "20d8ee0dc0ecdfc3"
+    },
+    "Sam_y2": {
+      "et": "Suvi hakkab läbi saama. Ma hakkan pikki päevi igatsema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "532b5fabc40bf85c"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sandy_y2": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Mulle tundus, et seal liikus midagi… midagi suurt ja tumedat.#$e#Tahtsin sind lihtsalt hirmutada…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "965bb865bca0dc37"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Mäletan esimest Kuuvalguse meduuside tantsu, kuhu sa tulid.#$b#Sa ei märganud, aga ma vaatasin sind, kui meduusid tulid. Sa nägid selles sinises valguses kaunis välja…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "c52026685c6a10cc"
+    },
+    "Sebastian_y2": {
+      "et": "Kui sa ookeani vahid, võib juhtuda, et miski seal all vahib sulle vastu…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "bcc22721abd22d82"
+    },
+    "Shane": {
+      "et": "Meduusid olid siin aasta tagasi ja tulevad aasta pärast jälle tagasi… loodus on hämmastav.",
+      "source": "real-spelling-punct",
+      "en_hash": "989c84f4ffd37682"
+    },
+    "Shane_spouse_y2": {
+      "et": "Kas kõik on sügiseks valmis? Mina olen…#$e#Mis? Oh, ostsin hiiglasliku koti kõrvitsakrõpse. Võid ühe võtta, kui tahad.",
+      "source": "real-spelling-punct",
+      "en_hash": "0be1ea4df9ef3798"
+    },
+    "Shane_y2": {
+      "et": "Huvitav, kui palju neid sel aastal tuleb?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "9fcf1e9a17a4fcfa"
+    },
+    "Vincent": {
+      "et": "Ma tahan näha haruldast rohelist meduusi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0afacbec03c6794f"
+    },
+    "Vincent_y2": {
+      "et": "Ma puudutasin kord meduusi ja see kõrvetas mu kätt.$2",
+      "source": "claude-opus-5-5",
+      "en_hash": "83235f91903621e1"
+    },
+    "Willy": {
+      "et": "Enamik öiseid kalu kardaks valgust… need on imelikud.",
+      "source": "real-spelling-punct",
+      "en_hash": "bf1443d2a2a8dee2"
+    },
+    "Willy_y2": {
+      "et": "See on vana kalurite reegel… kui sa kunagi kuuvalguse meduusi välja püüad, pead ta merre tagasi viskama.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "40d2c40bc83accda"
+    },
+    "Wizard": {
+      "et": "Kuidas sa mind siit tagant leidsid? Arvasin, et olen hästi peidus.#$b#Võib-olla on sul selgeltnägija and.#$e#Ma olen siin, et jälgida Lunaloosid… või \"kuuvalguse meduuse\", nagu teie neid kutsute. Veeolendi kohta on neil ebatavaliselt tugev võlujõu aura.",
+      "source": "real-spelling-punct",
+      "en_hash": "d8194fa3463801c5"
+    },
+    "Wizard_y2": {
+      "et": "Lunaloode helendavad munad on võimas nõiarohu koostisosa…",
+      "source": "real-spelling-punct",
+      "en_hash": "acd8b183510c0e9e"
+    },
+    "mainEvent#q0": {
+      "et": "Suve sära on nüüd kustunud… ja kuuvalguse meduusid jätkavad teed suure tundmatuse poole.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc3f8d0b936960bf"
+    },
+    "mainEvent_y2#q0": {
+      "et": "Suve sära on nüüd kustunud… ja kuuvalguse meduusid jätkavad teed suure tundmatuse poole.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc3f8d0b936960bf"
+    },
+    "name": {
+      "et": "Kuuvalguse meduuside tants",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc9f8627f06b0dba"
+    }
+  },
+  "untranslated": {}
+}

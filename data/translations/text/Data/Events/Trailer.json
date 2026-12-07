@@ -1,0 +1,136 @@
+{
+  "asset": "Data/Events/Trailer",
+  "rows": {
+    "35\\/f Penny 1000\\/p Penny#q0": {
+      "et": "Ähh… Siin on nii räpane.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f3eec4043bd01c1c"
+    },
+    "35\\/f Penny 1000\\/p Penny#q1": {
+      "et": "@! Ee… Vabandust, et siin selline segadus on. Ma hakkasin just koristama.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "add556b91d031b7b"
+    },
+    "35\\/f Penny 1000\\/p Penny#q2": {
+      "et": "Sa aitad mind? Kas sa mõtled seda päriselt?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9a5a945042af372"
+    },
+    "35\\/f Penny 1000\\/p Penny#q3": {
+      "et": "Olgu, sa võid sealt alustada. Mina koristan kööki.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9b024458ddbbf12"
+    },
+    "35\\/f Penny 1000\\/p Penny#q4": {
+      "et": "Mida kuradit sa teed?!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "9044ffe9d1d41e22"
+    },
+    "35\\/f Penny 1000\\/p Penny#q5": {
+      "et": "Lõpeta! Mul oli kõik täpselt nii, nagu mulle meeldib!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "614facce604920ed"
+    },
+    "35\\/f Penny 1000\\/p Penny#q6": {
+      "et": "Ema, maja on täielik segadus. @ ja mina tahtsime lihtsalt natuke koristada.#$b#*nuuh* *nuuh*… Kas sa olid just kõrtsis? Sa lõhnad õlle järele…$s",
+      "source": "owner-feedback",
+      "en_hash": "f998ec68f9db7694"
+    },
+    "35\\/f Penny 1000\\/p Penny#q7": {
+      "et": "Sinu asi pole, kus ma käin!$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0e2adeebac99cd3"
+    },
+    "35\\/f Penny 1000\\/p Penny#q8": {
+      "et": "On KÜLL minu asi! Ma ei taha, et sa ennast hävitad!$a#$b#Kas sa ei saa aru, et su valikud mõjutavad ka mind? Lõpeta see isekus!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "65277950caabe9ca"
+    },
+    "35\\/f Penny 1000\\/p Penny#q9": {
+      "et": "Isekus? Ma annan sulle katuse pea kohale ja riided selga ja sa nimetad mind isekaks!? Sa tänamatu väike…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "90f20cf5087d96e2"
+    },
+    "35\\/f Penny 1000\\/p Penny#q10": {
+      "et": "Parem mine. Vabandust, et sa seda nägema pidid, kullake.$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "14962b9612e3d45d"
+    },
+    "35\\/f Penny 1000\\/p Penny#q11": {
+      "et": "Ta on tore noormees…^Ta on tore noor neiu…",
+      "source": "real-spelling-punct",
+      "en_hash": "8e21988d15d187ce"
+    },
+    "35\\/f Penny 1000\\/p Penny#q12": {
+      "et": "Aga ma ei taha, et sa teistele ütled, et nad mu maja koristaksid! See on piinlik! Said aru?$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ea8446dbf309ac6"
+    },
+    "35\\/f Penny 1000\\/p Penny#q13": {
+      "et": "…Jah, ema.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "83cd4db23be65ff6"
+    },
+    "36\\/f Penny 1500\\/p Penny#q0": {
+      "et": "@, sa tulid just õigel ajal!#$b#Mul on just valmimas üks uus roog, mille ise välja mõtlesin!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d27b7475f89777e"
+    },
+    "36\\/f Penny 1500\\/p Penny#q1": {
+      "et": "Las ma teen selle ruttu valmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c96a364ee47b846a"
+    },
+    "36\\/f Penny 1500\\/p Penny#q2": {
+      "et": "Võta, maitse natuke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9054bd28bd686e65"
+    },
+    "36\\/f Penny 1500\\/p Penny#q3": {
+      "et": "$q 72 null#…noh?#$r 72 50 event_cook1#(Valeta) Mmm! See oli maitsev!#$r 73 -50 event_cook2#Ee… kas ma saaksin ülejäänu kaasa võtta?#$r 73 0 event_cook3#Noh, see on kindlasti omapärane… kuidas sa selle nii kummiseks said?",
+      "source": "real-spelling-punct",
+      "en_hash": "9cde0a31b308e275"
+    },
+    "36\\/f Penny 1500\\/p Penny#q4": {
+      "et": "$p 72#Hei, kuna sa oled esimene, kes seda maitses, panen sellele nimeks 'Chili de @'.$h|Noh, see retsept läks vist aia taha…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f30481b6e31dc282"
+    },
+    "36\\/f Penny 1500\\/p Penny#q5": {
+      "et": "Ee… mis sa arvad, kui vaataksime filmi või midagi?",
+      "source": "real-spelling-punct",
+      "en_hash": "6570c35138ff19a2"
+    },
+    "36\\/f Penny 1500\\/p Penny#q6": {
+      "et": "Aitäh, et olid mu maitsmiskatsetaja.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ff54aff84985403"
+    },
+    "963313\\/n pamPotatoJuice#q0": {
+      "et": "Hehe… Näen, et saadetis jõudis kohale.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "60841ef71085358e"
+    },
+    "963313\\/n pamPotatoJuice#q1": {
+      "et": "Maitseme natuke.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f979a4281853f663"
+    },
+    "963313\\/n pamPotatoJuice#q2": {
+      "et": "Ptüi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a922d4e2a77898b"
+    },
+    "963313\\/n pamPotatoJuice#q3": {
+      "et": "Ma ütlesin kartul, mitte kääritatud paaviani neer!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "f31dcd758977e187"
+    },
+    "963313\\/n pamPotatoJuice#q4": {
+      "et": "Mahl? Jah, ma proovisin, kullake. $4#$b#Kuidas maitses? …Mõned asjad on parem ütlemata jätta. Jätame selle sinnapaika.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "55ba2a92f60d4ec5"
+    }
+  },
+  "untranslated": {}
+}

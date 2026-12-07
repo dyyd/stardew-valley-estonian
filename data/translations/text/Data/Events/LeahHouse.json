@@ -1,0 +1,199 @@
+{
+  "asset": "Data/Events/LeahHouse",
+  "rows": {
+    "50\\/f Leah 500\\/p Leah#q0": {
+      "et": "Oh, tere, @! Tule sisse, tule sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe7063bf60b6802f"
+    },
+    "50\\/f Leah 500\\/p Leah#q1": {
+      "et": "Ma just töötan selle skulptuuri kallal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "695a39f9f21a55c3"
+    },
+    "50\\/f Leah 500\\/p Leah#q2": {
+      "et": "Tule siia. Vaata seda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf80682bc3317e67"
+    },
+    "50\\/f Leah 500\\/p Leah#q3": {
+      "et": "Näed? Ma toon välja puidu tõelise olemuse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "241cb88347538b11"
+    },
+    "50\\/f Leah 500\\/p Leah#q4": {
+      "et": "$q -1 null#Kui välimistest kihtidest läbi jõuad, hakkab tõeline olemus paistma…#$r -1 0 event_sculpt1#Inimestega on täpselt samamoodi.#$r -1 0 event_sculpt2#Mulle meeldib tegelikult töötlemata ja puhas puit rohkem.#$r -1 -100 event_sculpt3#(lipitsedes) Kas ma saaksin musi?",
+      "source": "real-spelling-punct",
+      "en_hash": "4a52a230d6d6f5c1"
+    },
+    "50\\/f Leah 500\\/p Leah#q5": {
+      "et": "Käisin selles orus esimest korda väikese tüdrukuna, kui olin vanematega puhkusel.#$b#Teadsin, et pean kunagi tagasi tulema… Sellel paigal on suur kunstiline potentsiaal!",
+      "source": "real-spelling-punct",
+      "en_hash": "8d46fdf2dcc8f06e"
+    },
+    "50\\/f Leah 500\\/p Leah#q6": {
+      "et": "Kuigi pean tunnistama… Kunstnikuna pole arveid lihtne maksta.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "af73c312610dadb0"
+    },
+    "50\\/f Leah 500\\/p Leah#q7": {
+      "et": "#Miks sa ei tee linnas kunstinäitust?#Miks sa ei müü oma kunsti internetis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2ee749856ba1c25"
+    },
+    "50\\/f Leah 500\\/p Leah#q8": {
+      "et": "Hmmm… huvitav. See võiks olla esimene samm, et Pelikanilinnast saaks tõeline kunstipaik…$7",
+      "source": "owner-feedback",
+      "en_hash": "29a168ff5c607f08"
+    },
+    "50\\/f Leah 500\\/p Leah#q9": {
+      "et": "Aga mis siis, kui kellelegi mu skulptuurid ei meeldi? Ma oleksin täiesti murtud.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f0aa34970fe4f41"
+    },
+    "50\\/f Leah 500\\/p Leah#q10": {
+      "et": "…Pean selle üle järele mõtlema.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1ca8e244bd9a400b"
+    },
+    "50\\/f Leah 500\\/p Leah#q11": {
+      "et": "Noh, aitäh, et läbi astusid, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df06136cbfe4a325"
+    },
+    "50\\/f Leah 500\\/p Leah#q12": {
+      "et": "Kunstinäitus kogu külale? See on julge mõte, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b823bb625a45769"
+    },
+    "51\\/f Leah 1000\\/p Leah#q0": {
+      "et": "Kel… Mitu korda ma pean sulle ütlema? Ma ei taha linna tagasi tulla!$8#$b#Lõpeta mulle helistamine… Ma ei taha sinust enam midagi kuulda! *klõps*$8",
+      "source": "real-spelling-punct",
+      "en_hash": "b8feb526fead89b9"
+    },
+    "51\\/f Leah 1000\\/p Leah#q2": {
+      "et": "Sa kuulsid vist, kuidas ma telefonis karjusin?$s",
+      "source": "grok-review-auto",
+      "en_hash": "9ba0aa32e47818d6"
+    },
+    "51\\/f Leah 1000\\/p Leah#q3": {
+      "et": "See oli mu endine kallim…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d6f995abbdd46b48"
+    },
+    "51\\/f Leah 1000\\/p Leah#q4": {
+      "et": "Ma peaksin sulle sellest vist natuke rääkima…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "3b0bc46dc8e972be"
+    },
+    "51\\/f Leah 1000\\/p Leah#q5": {
+      "et": "Meil oli linnas ühine korter.$u#$b#Ma tegin päeval juhutöid ja veetsin kõik ööd kunstiprojektide kallal… me saime vaevu ots otsaga kokku.$u#$b#${Tema^Tema}$ käis mulle kogu aeg peale, et ma läheksin tagasi kooli ja õpiksin ärindust või meditsiini… midagi, millega saab palju raha teenida.$a#$b#Mõte oli vist koguda raha tavalise elu jaoks. Tead küll… maja eeslinnas, lapsed, lastevanemate koosolekud… sellised asjad.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "1409c8a796775e29"
+    },
+    "51\\/f Leah 1000\\/p Leah#q6": {
+      "et": "Ma polnud selliseks eluks valmis, @... Ma pidin lahkuma. Nii et tulin siia, et oma kunstnikuunistust täita.",
+      "source": "grok-review-auto",
+      "en_hash": "7c8f258608123d9b"
+    },
+    "51\\/f Leah 1000\\/p Leah#q7": {
+      "et": "$q 83 null#Kas see oli minust isekas, @?$s#$r 83 0 event_parents1#Ei, see tuli ära teha.#$r 83 0 event_parents2#Ei, ja su endine kallim tundub üks tola olevat.#$r 83 -20 event_parents3#Ei, aga sul oleks parem olnud linna jääda.#$r 83 -20 event_parents4#Jah, natuke.#$r 83 -20 event_parents5#Jah, aga on loomulik kõigepealt enda peale mõelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c475017a88fb755"
+    },
+    "51\\/f Leah 1000\\/p Leah#q8": {
+      "et": "Noh, aitäh, et mind kuulasid. Hea on omada sõpra.",
+      "source": "claude-opus-5-5",
+      "en_hash": "998ef2fe66cef46f"
+    },
+    "51\\/f Leah 1000\\/p Leah#q9": {
+      "et": "Kuule, aitäh, et mind enne nii kannatlikult kuulasid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fb1cbc3d215e94c"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q0": {
+      "et": "Hei! Tule vaata seda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1c465b838028e20"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q1": {
+      "et": "Ostsin sülearvuti ja tegin oma kunsti e-poe… nagu sa soovitasid.",
+      "source": "real-spelling-punct",
+      "en_hash": "ab149a98b10da583"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q2": {
+      "et": "Kas sa kuulsid? See tähendab, et keegi ostis just poest midagi!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "77d413dea987462c"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q3": {
+      "et": "Hmm… Üks 'härra K' ostab kogu aeg kõik mu skulptuurid ära.$7#$b#Küllap on see mõni rikas inimene, kellele mu tööd meeldivad.",
+      "source": "real-spelling-punct",
+      "en_hash": "97ee217b616ec965"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q4": {
+      "et": "Vau! Pärast seda müüki ei pea ma tükk aega elektriarve pärast muretsema…$6",
+      "source": "real-spelling-punct",
+      "en_hash": "22607b43bf0fa0dc"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q5": {
+      "et": "Igatahes… Aitäh, et sa mulle selle mõtte andsid, @. Seni on see läinud väga hästi! Nii saan raha, et täiskohaga kunstiga tegeleda.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "5886219370bfcafa"
+    },
+    "584059\\/f Leah 2000\\/p Leah\\/n LeahInternet#q6": {
+      "et": "Vabandust, et ma sind nüüd ei märka… aga ma pean need CSS-failid ära sättima…$7",
+      "source": "real-spelling-punct",
+      "en_hash": "f3c49426f45fcc4c"
+    },
+    "angry#q0": {
+      "et": "Vabandust… Ma ei peaks vihaseks saama.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c2c398e8f7f2ca2c"
+    },
+    "angry#q1": {
+      "et": "Võib-olla on sul õigus… mu elu oleks olnud palju lihtsam, kui oleksin jäänud.$u#$b#Võib-olla on parem olla praktiline ja realistlik… kes teab, ehk ei tule mu kunstnikukarjäärist midagi välja ja ma elan oma viimased aastad vaesuses.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7be3aa64714d760f"
+    },
+    "angry#q2": {
+      "et": "Noh, aitäh, et mind kuulasid. Hea on omada sõpra.",
+      "source": "claude-opus-5-5",
+      "en_hash": "998ef2fe66cef46f"
+    },
+    "artShowSuggest#q0": {
+      "et": "Igatahes… Olen su kunstinäituse mõtte üle veel natuke mõelnud.#$b#Teen näituse jaoks mõned uued skulptuurid… Olen närvis, aga mõte oma töid inimestele näidata on päris põnev.#$b#Mul on lihtsalt hea meel, et sa toetad mõtet teha Stardew Valleyst üks tipptasemel kunstipaik, @!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "ee1a5b7575ed4bab"
+    },
+    "internet2#q0": {
+      "et": "Ma olen raha kogunud, et arvuti osta… Tead küll, et saaksin proovida oma kunsti internetis müüa, nagu sa soovitasid.",
+      "source": "real-spelling-punct",
+      "en_hash": "d2e9a077a427af3e"
+    },
+    "internet2#q1": {
+      "et": "Hea on omada sõpra, kes sinust hoolib!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cfbd11c14ea012e"
+    },
+    "internet#q0": {
+      "et": "Hmm… See on vist üks mõte… Aga kõigepealt oleks mul vaja arvutit.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "807f90c20fef01a7"
+    },
+    "internet#q1": {
+      "et": "Ja jällegi… see on kallis.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7ebc0dc55b94fdff"
+    },
+    "internet#q2": {
+      "et": "Noh, tore, et külla tulid…",
+      "source": "real-spelling-punct",
+      "en_hash": "0a93579f10e6436b"
+    }
+  },
+  "untranslated": {
+    "51\\/f Leah 1000\\/p Leah#q1": "bf4ebd0e45c20eb1",
+    "creepySexualPass#q0": "0f0d7ca2818e96fc"
+  }
+}

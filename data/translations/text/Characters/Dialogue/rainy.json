@@ -1,0 +1,156 @@
+{
+  "asset": "Characters/Dialogue/rainy",
+  "rows": {
+    "Abigail": {
+      "et": "Org paistab vihmaga huvitavam… kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "53c6c67a87bab215"
+    },
+    "Alex": {
+      "et": "Hmph. See pole spordiks hea ilm.$s#$e#Noh, ma võin ju alati toas raskusi tõsta.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd46cf96ca7a8560"
+    },
+    "Caroline": {
+      "et": "Mu aed on täna õnnelik.$h#$e#…ja meie veearve on sel kuul väiksem.",
+      "source": "real-spelling-punct",
+      "en_hash": "96964b7b8c73bf73"
+    },
+    "Clint": {
+      "et": "Täna oleks hea päev kaevandusi uurida… Kes teab, võib-olla leiad mõnda haruldast maaki.",
+      "source": "real-spelling-punct",
+      "en_hash": "f4723acbda41c66c"
+    },
+    "Demetrius": {
+      "et": "Tervitus. Kui tahad soojas olla, jää tuppa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a417610ba4bda54"
+    },
+    "Dwarf": {
+      "et": "Vihm… See on meie jaoks peaaegu nagu muinasjutt. Mõned meist, kääbustest, elavad terve elu, ilma et seda kunagi kogeksid.",
+      "source": "real-spelling-punct",
+      "en_hash": "62851cc4769ee9db"
+    },
+    "Elliott": {
+      "et": "Vahel, kui voodis laman, kuulen, kuidas kauge udusireen vihmast läbi kostab.#$b#Aga kui aknast välja vaatan, näen ainult halli eesriiet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73944e30ea046184"
+    },
+    "Emily": {
+      "et": "Kirjukõrbes ei saja kunagi vihma… Seal elab mu sõber Sandy.#$e#Tahaksin, et oleksin saanud talle täna külla minna.$s",
+      "source": "owner-feedback",
+      "en_hash": "7f62b286d606d98a"
+    },
+    "Evelyn": {
+      "et": "Kui ärkasin, kuulsin kusagilt tilkumist… Vist lekib katus.$s#$e#Vanasti oleks George kohe üles roninud ja selle korda teinud… *ohh*$s",
+      "source": "real-spelling-punct",
+      "en_hash": "868dd11cbfb10339"
+    },
+    "George": {
+      "et": "Kohutavalt külm on, kas pole? Milline jäle päev.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d69fe56a682a3f3f"
+    },
+    "Gus": {
+      "et": "Sellisel päeval pole midagi paremat kui klaas kuiva punast veini, mis?#$e#Ma armastan oma tööd. Hehehe.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fe701b0f98b0fc9"
+    },
+    "Haley": {
+      "et": "Tegin terve hommiku soengut… nüüd võib vihm selle ära rikkuda.$s#$e#*ohh* … Elu on vahel raske.",
+      "source": "real-spelling-punct",
+      "en_hash": "cd761b07f96e55d9"
+    },
+    "Harvey": {
+      "et": "Tere, @! Ee… Kas oled raamatukogus viimasel ajal midagi huvitavat lugenud?#$e#Heh. Noh, ee… näeme siis?",
+      "source": "real-spelling-punct",
+      "en_hash": "5d0be3f8f4a37de9"
+    },
+    "Jodi": {
+      "et": "Kas sa pühkisid enne sisse tulemist saapad puhtaks? Vabandust… Pesin just põrandat.#$e#Aga sa oled siin alati oodatud! Heh.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "a1a81e6632041819"
+    },
+    "Krobus": {
+      "et": "Ah, kanalisatsioonis voolab täna vesi kiiresti. Siin läheb mõnusalt niiskeks… Just nii, nagu mulle meeldib.",
+      "source": "real-spelling-punct",
+      "en_hash": "b367aa167b77f436"
+    },
+    "Leah": {
+      "et": "Võib-olla peaksin täna midagi uut ja põnevat süüa tegema. Midagi vürtsikat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecf35f94b410b9a4"
+    },
+    "Leo": {
+      "et": "Org on vihmaga rahulik.#$e#Minu jaoks… on loodus nagu tuttav, kellel on erinevad tujud.",
+      "source": "real-spelling-punct",
+      "en_hash": "3cfc77c35e3e4b0e"
+    },
+    "Lewis": {
+      "et": "Tere, @. Teed pausi?#$e#Loodan, et jõgi üle kallaste ei tõuse…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1a8376bc9c0e71ff"
+    },
+    "Linus": {
+      "et": "Soe vihm on mõnus viis puhtaks saada.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d0af6d71c26a712"
+    },
+    "Marnie": {
+      "et": "Tere, @. Sa paistad läbimärg olevat… vaeseke!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "f1ba16e99b16d451"
+    },
+    "Maru": {
+      "et": "Kui sajab, on mul hea põhjus terve päev oma vidinatega tegeleda.$h#$e#Aga sinul on vist kuidagi igav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dcbf051aad962a8c"
+    },
+    "Pam": {
+      "et": "Tervist, lapsuke. Püsid kuivana?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fe8c16908d5dbe9"
+    },
+    "Penny": {
+      "et": "Vihmapiisad teevad meie haagismaja plekk-katusel kõvasti lärmi.#$e#…Aga see on rahustav.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "085143cd226b6e9d"
+    },
+    "Pierre": {
+      "et": "Enamik inimesi on sellistel päevadel toas… See pole äri jaoks hea.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8db5aa39a2d6f2ab"
+    },
+    "Robin": {
+      "et": "Vihm ei takista mind tööd tegemast!$h#$e#Kuigi märja puiduga pole just lõbus töötada.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f5ba39d7b770949"
+    },
+    "Sam": {
+      "et": "Vihm summutab hääli, nii et saan kitarri valjemini mängida, ilma et ema pahaseks saaks. Hehe.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2597e6b7585f698f"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab. Kas sellepärast tulidki siia?$h#$e#Tegelikult on mul vihmast natuke puudus…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Kui sul veab, võid sellise ilmaga konna näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2ba86f49055f5ff"
+    },
+    "Shane": {
+      "et": "Hmm… selle ilmaga hakkab janu.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d56d631638e1ab7d"
+    },
+    "Wizard": {
+      "et": "Tormistel päevadel saan suhelda teatud elementaalidega, muul ajal mitte.#$e#Ma ei eelda, et sa sellest aru saad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fdff7e49a98c5cd"
+    }
+  },
+  "untranslated": {}
+}

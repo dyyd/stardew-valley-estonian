@@ -1,0 +1,51 @@
+{
+  "asset": "Strings/schedules/Sebastian",
+  "rows": {
+    "Fri.000": {
+      "et": "Kas lasta Samil kord võita? …ei.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d52950bb2ad4c934"
+    },
+    "marriage_Fri.000": {
+      "et": "Olen täna õhtul oma vanade sõpradega. Tulen hiljem koju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec53fa48c42070a3"
+    },
+    "marriage_Fri.001": {
+      "et": "Mu oskused pole kehvemaks jäänud… Samist on ikka sama kerge jagu saada.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c3e0ae374b0fbff1"
+    },
+    "marriage_Mon.000": {
+      "et": "Siin seistes tahaks väga suitsu teha… aga olen otsustanud nüüd maha jätta.",
+      "source": "real-spelling-punct",
+      "en_hash": "a5a560eda331be25"
+    },
+    "marriage_Mon.001": {
+      "et": "Ema nägu läks särama, kui sisse astusin. Ta väärib õnne.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "eae74b93347ee3ef"
+    },
+    "rain.000": {
+      "et": "Ookeani on kõige parem üksi nautida… kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "a12cc4de9dd7eeba"
+    },
+    "summer_4.000": {
+      "et": "Pagan… Peaaegu unustasin. Pean täna doktor Harvey juurde minema.",
+      "source": "real-spelling-punct",
+      "en_hash": "8e380b928d89f74c"
+    },
+    "summer_4.001": {
+      "et": "Mida sa siin teed? Ma oleksin võinud alasti olla!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "56ed0a7ce50ea15f"
+    },
+    "winter_16.000": {
+      "et": "Öösel tunnen end rahulikumalt… Võib-olla ostan isegi mõne nipsasja.",
+      "source": "real-spelling-punct",
+      "en_hash": "3e9ae6f6176ef015"
+    }
+  },
+  "untranslated": {}
+}

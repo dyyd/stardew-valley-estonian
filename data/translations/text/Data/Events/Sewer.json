@@ -1,0 +1,56 @@
+{
+  "asset": "Data/Events/Sewer",
+  "rows": {
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q0": {
+      "et": "Varjurahva liige maa peal? See on ennekuulmatu!#$b#Sinu rahvas on süüdi kogu mu pere surmas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fa5a476972459a0"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q1": {
+      "et": "Kui teie, kääbused, poleks meid meie esivanemate kodust välja ajanud, poleks me pidanud vägivalla juurde minema!#$b#Mul on su pere pärast kahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29f39522eed5d54e"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q2": {
+      "et": "\"Kahju\" ei aita siin midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e7aa6ca926057e7"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q3": {
+      "et": "Laske mind tema kallale! Ta on põlastusväärne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "adaa9308319e365a"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q4": {
+      "et": "Tule aga, pisike.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a48646dcfb399b2c"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q5": {
+      "et": "Vaikust! Mõlemad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1f113c5e51f9e02"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q6": {
+      "et": "Elementide sõjad on ammu läbi. Mõlemal teist pole enam põhjust tülitseda.#$b#Te peate rahu tegema teie ümber elavate inimeste pärast. Seda te ju mõistate.",
+      "source": "claude-opus-5-5",
+      "en_hash": "529654cbb26af039"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q7": {
+      "et": "Olgu peale. Ma hoian edaspidi kanalisatsioonist eemale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8b6c1d99a6aebbf"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q8": {
+      "et": "…Ja mul on minevikus juhtunu pärast tõesti kahju, Kääbus. Mul pole sinu vastu midagi isiklikku.",
+      "source": "real-spelling-punct",
+      "en_hash": "83e4079c017941b9"
+    },
+    "691039\\/f Dwarf 50\\/n CF_Sewer\\/d Fri#q9": {
+      "et": "Väga hea. Ma panen selle kokkuleppe kinnituseks \"Lubaduse pitseri\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b666dddd2003608"
+    }
+  },
+  "untranslated": {}
+}

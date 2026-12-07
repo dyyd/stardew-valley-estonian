@@ -1,0 +1,141 @@
+{
+  "asset": "Data/Events/WizardHouse",
+  "rows": {
+    "112\\/n seenJunimoNote#q0": {
+      "et": "Ah… Tule sisse.",
+      "source": "real-spelling-punct",
+      "en_hash": "ea224eef9c7d1a71"
+    },
+    "112\\/n seenJunimoNote#q1": {
+      "et": "Mina olen Rasmodius… Salatõdede otsija.#$b#Vahendaja füüsilise ja eeterliku vahel.#$b#Seitsme elemendi isand.#$b#Püha ka-… no saad aru küll.",
+      "source": "real-spelling-punct",
+      "en_hash": "f3de875981d47b80"
+    },
+    "112\\/n seenJunimoNote#q2": {
+      "et": "Ja sina… @. See, kelle saabumist olen ammu ette näinud.",
+      "source": "real-spelling-punct",
+      "en_hash": "bbf6dffab5aedc54"
+    },
+    "112\\/n seenJunimoNote#q3": {
+      "et": "Vaata, ma tahan sulle midagi näidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1b88ec7f3bff623"
+    },
+    "112\\/n seenJunimoNote#q4": {
+      "et": "Vaata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "68e170b12b2fa556"
+    },
+    "112\\/n seenJunimoNote#q5": {
+      "et": "Sa oled ju sellist varem näinud, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e674670a5ff7e740"
+    },
+    "112\\/n seenJunimoNote#q6": {
+      "et": "Nad nimetavad end 'junimodeks'…#$b#Salapärased vaimud… Mingil põhjusel keelduvad nad minuga rääkimast.",
+      "source": "owner-feedback",
+      "en_hash": "b6d16045777c362f"
+    },
+    "112\\/n seenJunimoNote#q7": {
+      "et": "Ma ei tea, miks nad kogukonnakeskusesse kolisid, aga sul pole põhjust neid karta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "95e482208929e006"
+    },
+    "112\\/n seenJunimoNote#q8": {
+      "et": "Hmmm? Sa leidsid tundmatus keeles kirjutatud kuldse kirjarulli?#$b#Väga huvitav…",
+      "source": "real-spelling-punct",
+      "en_hash": "12a8e0afd2df7c03"
+    },
+    "112\\/n seenJunimoNote#q9": {
+      "et": "Jää siia. Lähen vaatan ise. Tulen varsti tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6883339110f9373b"
+    },
+    "112\\/n seenJunimoNote#q10": {
+      "et": "Ma leidsin selle kirja…",
+      "source": "real-spelling-punct",
+      "en_hash": "6fea1c77b87e7041"
+    },
+    "112\\/n seenJunimoNote#q11": {
+      "et": "Keel on haruldane, aga mul õnnestus see lahti mõtestada:",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e97035b596496a9"
+    },
+    "112\\/n seenJunimoNote#q12": {
+      "et": "Meie, junimod, aitame sind hea meelega. Vastutasuks palume oru ande. Kui oled metsaga üks, näed selle kirjarulli tõelist olemust.",
+      "source": "owner-feedback",
+      "en_hash": "cd76401b0810c5fb"
+    },
+    "112\\/n seenJunimoNote#q13": {
+      "et": "Hmm… 'Metsaga üks'… Mida nad sellega mõtlevad?",
+      "source": "real-spelling-punct",
+      "en_hash": "266a35e5cff72576"
+    },
+    "112\\/n seenJunimoNote#q14": {
+      "et": "…*nuuh*…*nuuh*…",
+      "source": "real-spelling-punct",
+      "en_hash": "0203bf0052731d31"
+    },
+    "112\\/n seenJunimoNote#q15": {
+      "et": "Ahaa!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "bfaabf9fcb146f92"
+    },
+    "112\\/n seenJunimoNote#q16": {
+      "et": "Tule siia!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "228f251adebd5e8e"
+    },
+    "112\\/n seenJunimoNote#q17": {
+      "et": "Mu nõiapada mullitab metsast korjatud koostisosadest.$h#$b#Sõnajalavõrsed, samblavaglad, karamellikübaraga kärbseseen… Kas tunned lõhna?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "89d3ae118ab26242"
+    },
+    "112\\/n seenJunimoNote#q18": {
+      "et": "Võta. Joo ära. Las metsa olemus imbub su kehasse.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c298cc660e3a296b"
+    },
+    "112\\/n seenJunimoNote#q19": {
+      "et": "Sa said metsamaagia väe! Nüüd suudad junimo kirjarullide tõelist tähendust lugeda.",
+      "source": "owner-feedback",
+      "en_hash": "39298bc96a4b4212"
+    },
+    "418172\\/n hasPickedUpMagicInk#q0": {
+      "et": "Sa leidsid mu tindi! Suurepärane.",
+      "source": "claude-opus-5-5",
+      "en_hash": "14b131a21585558b"
+    },
+    "418172\\/n hasPickedUpMagicInk#q1": {
+      "et": "Õõ…",
+      "source": "real-spelling-punct",
+      "en_hash": "6c3d2451723f1363"
+    },
+    "418172\\/n hasPickedUpMagicInk#q2": {
+      "et": "Kas sa… juhtumisi nägid mu endist naist?#$b#Ei? Noh, aga tema maja…?#$b#Kas sa arvad, et ta elab üksi? Või…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6825a2cd65197c1f"
+    },
+    "418172\\/n hasPickedUpMagicInk#q3": {
+      "et": "…Tegelikult ära ütle… Ma ei taha teada.",
+      "source": "real-spelling-punct",
+      "en_hash": "9f105114c02a54dd"
+    },
+    "418172\\/n hasPickedUpMagicInk#q4": {
+      "et": "Igatahes… sa mõtled vist oma tasu peale. Võta…",
+      "source": "real-spelling-punct",
+      "en_hash": "0ebd93a68e928b11"
+    },
+    "418172\\/n hasPickedUpMagicInk#q5": {
+      "et": "See on väljakutsumise raamat.#$b#Selle salajõud on tohutu… aga ma teen selle sulle lihtsaks.#$b#Selle raamatu abil saad võluhooneid otse oma tallu kutsuda.#$b#Ma arvan, et sellest on sulle kasu.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc232b2eba53a9ea"
+    },
+    "418172\\/n hasPickedUpMagicInk#q6": {
+      "et": "Oh, peaaegu unustasin öelda… ahemm… Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "996e4d44aeaf55c8"
+    }
+  },
+  "untranslated": {}
+}

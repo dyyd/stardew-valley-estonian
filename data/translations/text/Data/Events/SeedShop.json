@@ -1,0 +1,308 @@
+{
+  "asset": "Data/Events/SeedShop",
+  "rows": {
+    "1\\/f Abigail 500\\/p Abigail\\/d Sat#q1": {
+      "et": "Sa ehmatasid mind, kui niimoodi mu tuppa hiilisid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d18f688c84cba51"
+    },
+    "1\\/f Abigail 500\\/p Abigail\\/d Sat#q2": {
+      "et": "*ohe*… Ma olen tunde mänginud 'Preeria kuninga teekonda' ega saa isegi esimest taset läbi…$s#$b#See mäng on naeruväärselt raske!$a#$b#Noh, kas see või olen ma lihtsalt täitsa kehv.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "98f98638fa4b2a47"
+    },
+    "1\\/f Abigail 500\\/p Abigail\\/d Sat#q3": {
+      "et": "Hei, kas tahad seda taset koos minuga proovida? Sinu abiga läheks mul ehk paremini.",
+      "source": "claude-opus-5-5",
+      "en_hash": "88152c18da831f28"
+    },
+    "1\\/f Abigail 500\\/p Abigail\\/d Sat#q4": {
+      "et": "Ahh, ma annan alla… Ma ei saa iial esimesest tasemest mööda.$s#$b#Noh, mis teha… aitäh, et proovisid.",
+      "source": "real-spelling-punct",
+      "en_hash": "27f5a204c4cd8e1d"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q0": {
+      "et": "Hei! Ma lootsin, et sa tuled. Ma tahan sulle midagi näidata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "91d76888f3d914da"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q1": {
+      "et": "Näed seda? See on vaimude laud. Oled sa kunagi sellist kasutanud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f51d87cccfb5bb4"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q2": {
+      "et": "Pane oma käed koos minuga osutile…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "75616a6dff3f38b7"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q3": {
+      "et": "Nüüd juhatavad vaimud meid…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "0e30b76d7347c038"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q4": {
+      "et": "VAATA, see liigub!$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "40d08b93e5b7eec8"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q5": {
+      "et": "Esimene täht on… 'M' … 'A' …",
+      "source": "real-spelling-punct",
+      "en_hash": "2c0181606723f94c"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q6": {
+      "et": "Järgmine on… '<' …",
+      "source": "real-spelling-punct",
+      "en_hash": "b12a94f23135ef8b"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q7": {
+      "et": "Vau, vaata, kuidas see liigub! See kirjutab… '%firstnameletter'…#$b#MA < %firstnameletter...?",
+      "source": "real-spelling-punct",
+      "en_hash": "e5ec364280568c1f"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q8": {
+      "et": "Oih, ajasin kogemata laua ümber! He-he…$h#$b#See on lihtsalt rumal mäng, see ei tähenda midagi.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "0bc87bb3d894b25d"
+    },
+    "3\\/f Abigail 2000\\/p Abigail\\/t 2000 2200\\/n abbySpiritBoard#q9": {
+      "et": "Mul on, ee, üks asi teha. Sa pead minema… Vabandust.$9",
+      "source": "real-spelling-punct",
+      "en_hash": "3969e0e273fd860a"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q0": {
+      "et": "Leidsid Pierre'i \"salavaru\".",
+      "source": "claude-opus-5-5",
+      "en_hash": "863529272087001d"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q1": {
+      "et": "Hei! Kes seal magamistoas on?$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ce8c54290744694"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q2": {
+      "et": "Mis…? Kuidas sa selle leidsid?!$4",
+      "source": "real-spelling-punct",
+      "en_hash": "a6bde185fdca8758"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q3": {
+      "et": "Kiiresti, anna see mulle!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ebcd25f50eee284"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q4": {
+      "et": "$q 50 null#Luba mulle, et sa ei räägi sellest kellelegi.#$r 50 70 Event_naga1#Su saladus on minu juures kindlas kohas.#$r 50 -500 Event_naga2#Su naine peaks sellest teadma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe072fa5557a4670"
+    },
+    "16\\/f Pierre 1500\\/p Pierre#q5": {
+      "et": "*nurin*…nüüd pean uue peidukoha leidma…*nurin*$u ",
+      "source": "real-spelling-punct",
+      "en_hash": "ac5b3aa064c4316b"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q0": {
+      "et": "Lõpeta mulle ütlemast, kuidas ma pean elama!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "d34ab3c9155203f0"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q1": {
+      "et": "Hei, jäta järele! Me laseme sul siin tasuta elada, kuni sa kooli lõpetad. Paistab, et sa ei hinda seda üldse!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a530d34091e4529"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q2": {
+      "et": "Lõpeta mulle süütunde tekitamine.$a#$b#Ma hindan, et sina ja isa mind aitate, aga nõuda, et ma riietuksin nii, nagu teile meeldib, on naeruväärne.$a#$b#Ma pole enam väike tüdruk, ema.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "85c294a27711ff14"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q3": {
+      "et": "…Sul on õigus. Anna andeks.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b2fa0619d6366f13"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q4": {
+      "et": "Kas keegi on seal?$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "d308bed24e6b49a4"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q5": {
+      "et": "Ausalt, selles majas kummitab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6db6b2b89f3b99c"
+    },
+    "17\\/f Caroline 1500\\/p Caroline\\/p Abigail#q6": {
+      "et": "Ahhh…$a#$b#Vabandust… Ma tülitsesin enne emaga.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0339924c1e6a166b"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q0": {
+      "et": "Nii! Meie aeroobikatund on läbi!#$b#Kas higi juba voolab?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8aebbfe2ec05fbc"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q1": {
+      "et": "*ähh*…*ähh*…Jah.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "4d4827f6a0dcf0a7"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q2": {
+      "et": "@! Sa vaatasid mind?$8#$b#…Kui piinlik… Ma ei tahtnud, et keegi teada saaks. Kõige vähem sina.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f86d6ccfa208c815"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q3": {
+      "et": "Ma püüan lihtsalt terve püsida. Mida vanemaks saad, seda rohkem vaeva see nõuab.#$b#Aga ma pole just heas vormis… Ma suudan neil vaevu sammu pidada.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fd50bfcc1dc8d238"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q4": {
+      "et": "$q -1 null#Kuule… Ära räägi kogu linnale, et ma tantsuaeroobikas käin, eks?#$r -1 20 event_aerobics1#Ma ei räägi.#$r -1 -50 event_aerobics2#Seda ma lubada ei saa.",
+      "source": "real-spelling-punct",
+      "en_hash": "7bc006490e785ac9"
+    },
+    "58\\/f Harvey 1500\\/t 1100 1500#q5": {
+      "et": "Vau, see oli alles trenn…",
+      "source": "real-spelling-punct",
+      "en_hash": "5b91fcb4a10b260f"
+    },
+    "963113\\/n pierreQualityCrops#q0": {
+      "et": "Gus, mul on sulle just õige asi…",
+      "source": "real-spelling-punct",
+      "en_hash": "588db8c76f2c70ec"
+    },
+    "963113\\/n pierreQualityCrops#q1": {
+      "et": "Räägi aga, ma kuulan.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba3bfc9d71121134"
+    },
+    "963113\\/n pierreQualityCrops#q2": {
+      "et": "See on pakk kohalikke mahedaid vanade sortide köögivilju...#$b#Need on käsitsi korjatud ja sorteeritud, et tagada ainult parim kvaliteet ja maitse.#$b#Selline pakkumine tuleb kord elus!",
+      "source": "owner-feedback",
+      "en_hash": "422e4d999a0de18d"
+    },
+    "963113\\/n pierreQualityCrops#q3": {
+      "et": "Kõlab päris hästi! Mul kuluks kõrtsi jaoks head köögivilja ära. Kui palju see maksab?",
+      "source": "owner-feedback",
+      "en_hash": "af18f9cf117b16dd"
+    },
+    "963113\\/n pierreQualityCrops#q4": {
+      "et": "AINULT… *pomin* pomin*",
+      "source": "real-spelling-punct",
+      "en_hash": "02f46d5e9fbf7ae9"
+    },
+    "963113\\/n pierreQualityCrops#q5": {
+      "et": "Kuidas palun?#$b#Hahaha… hetkeks tundus mulle, et kuulsin '25 000g'.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "32d09b995bf7432d"
+    },
+    "963113\\/n pierreQualityCrops#q6": {
+      "et": "Hehe… täpselt nii. See on ju tõeline sooduspakkumine, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "865c8cc2f3401c91"
+    },
+    "963113\\/n pierreQualityCrops#q7": {
+      "et": "Pierre, kas sa oled hulluks läinud? Seda ma endale lubada ei saa. Ma peaksin kõrtsi maha müüma!$3",
+      "source": "owner-feedback",
+      "en_hash": "1d09e1928dba8d60"
+    },
+    "963113\\/n pierreQualityCrops#q8": {
+      "et": "Ma kuulsin hinda… see on ennekuulmatu! Häbi sulle.$3",
+      "source": "real-spelling-punct",
+      "en_hash": "36271051d0cae850"
+    },
+    "963113\\/n pierreQualityCrops#q9": {
+      "et": "Oota! Mis siis 10 000g kohta arvad!?$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "7dc1b06d29e6f7e6"
+    },
+    "963113\\/n pierreQualityCrops#q10": {
+      "et": "Mitte mingil juhul!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f90990995c720d1"
+    },
+    "963113\\/n pierreQualityCrops#q11": {
+      "et": "See on katastroof, @... $s#$b#Ma arvasin, et see on kindla peale minev äriplaan.$s#$b#Aga välja tuli, et keegi ei taha osta köögivilju kümme korda kallimalt, isegi kui ma neile väikese \"mahe\" kleebise panen.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "1fb877902e8df652"
+    },
+    "963113\\/n pierreQualityCrops#q12": {
+      "et": "#Kord võidad, kord kaotad#Sa võiksid vähem ahne olla#Mind solvab, et nad mu köögivilju ei tahtnud",
+      "source": "grok-review-auto",
+      "en_hash": "9ac3256b2362aede"
+    },
+    "963113\\/n pierreQualityCrops#q13": {
+      "et": "Sul on õigus, äri ei saa ajada ilma natuke riskimata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a709af4ed11ec533"
+    },
+    "963113\\/n pierreQualityCrops#q14": {
+      "et": "Kuule, ma ei sunni kedagi ostma! Kui hind ei meeldi, võivad nad edasi minna.$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "51f116eb9204c0c5"
+    },
+    "963113\\/n pierreQualityCrops#q15": {
+      "et": "…Aga sul on vist õigus. Kui ma kõik oma kliendid vihaseks ajan, pole mul varsti ühtegi klienti…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "f83b25ffe6a82b01"
+    },
+    "963113\\/n pierreQualityCrops#q16": {
+      "et": "Su köögiviljad näevad suurepärased välja, @. Meid peletas eemale Pierre'i hind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d2032d21a23f705"
+    },
+    "963113\\/n pierreQualityCrops#q17": {
+      "et": "Muide, @... sa näed välja nagu sul kuluks täna õhtul üks köögiviljaõhtusöök ära.#$b#Mis arvad, kas ostad need tagasi imeodava hinnaga 2501g?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a084e273c5002e3f"
+    },
+    "3102768\\/j 15\\/H#q0": {
+      "et": "Tere tulemast Pierre'i poodi! Kuidas saan aidata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "31f1bac78f8dbc08"
+    },
+    "3102768\\/j 15\\/H#q1": {
+      "et": "Ahemm…",
+      "source": "real-spelling-punct",
+      "en_hash": "84046f1d2be4df16"
+    },
+    "3102768\\/j 15\\/H#q2": {
+      "et": "Tulge võtke, inimesed… kupongid 50% allahindlusega JojaMartis ostlemiseks!",
+      "source": "real-spelling-punct",
+      "en_hash": "cca22f4ba2ecafd0"
+    },
+    "3102768\\/j 15\\/H#q3": {
+      "et": "50 protsenti!?!?",
+      "source": "claude-opus-5-5",
+      "en_hash": "674471604c0fb5df"
+    },
+    "3102768\\/j 15\\/H#q4": {
+      "et": "Noh? Kas keegi tahab?",
+      "source": "claude-opus-5-5",
+      "en_hash": "69724db329d2a434"
+    },
+    "3102768\\/j 15\\/H#q5": {
+      "et": "Aga… Ma ei saa nii madalaid hindu pakkuda! Ma müüksin kahjumiga!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "aa99b207fe341dc3"
+    },
+    "3102768\\/j 15\\/H#q6": {
+      "et": "See peab sulle nii raske olema… Kaotada niimoodi oma truud kliendid.#$b#Aga kas sa saad neid süüdistada? Joja korporatsioon on selgelt parem valik.$h#$b#Varsti saab kogu linn sellest aru.",
+      "source": "owner-feedback",
+      "en_hash": "131124b8d1ae8c3c"
+    },
+    "3102768\\/j 15\\/H#q7": {
+      "et": "Ohh…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d2057470b6dd536a"
+    },
+    "beatGame#q0": {
+      "et": "Hei, see oli lõbus!$h#$b#Aitäh, @. Sa oskad juhtkangiga päris hästi ümber käia, mis? Eks see ole arusaadav. $h^Aitäh, @. Ma ei arvanud, et sa juhtkangiga nii hästi hakkama saad! Aga paistab, et sul on kogemust.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "49c8792cdcd6dfb9"
+    }
+  },
+  "untranslated": {
+    "1\\/f Abigail 500\\/p Abigail\\/d Sat#q0": "df84e7a7b6437014"
+  }
+}

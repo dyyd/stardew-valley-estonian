@@ -1,0 +1,326 @@
+{
+  "asset": "Data/TV/TipChannel",
+  "rows": {
+    "1": {
+      "et": "See on kõigile algajatele: raiu puid ja otsi metsast korilusande, et esimest saaki oodates natuke raha teenida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "11ae2e433cd1fafa"
+    },
+    "4": {
+      "et": "See on teile, kes te elate Stardew Valleys. Otsi kevadsibulat linnast edelas, kus jõgi suubub ookeani. Mõnikord leiab terve hunniku otse mullast kasvamas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b94577946aa54598"
+    },
+    "8": {
+      "et": "Räägime aedadest. Aiad aitavad umbrohtu eemal hoida ja su saaki kaitsta. Nendega saavad talunikud ka oma loomi koos hoida. Aiad lagunevad mõne aja pärast, aga kivi-, raua- ja kõvapuidust aiad peavad palju kauem vastu kui tavaline puitaed!",
+      "source": "owner-feedback",
+      "en_hash": "36c3043f3620208d"
+    },
+    "11": {
+      "et": "Varestega mured? Sul on vist vaja hernehirmutist! Hernehirmutis talus hoiab vareseid päris suurelt alalt eemal. Kaitse kindlasti oma väärtuslikku saaki!^Veel üks asi… kas vajad oma asjade jaoks suuremat seljakotti? Vaata kohalikku poodi.",
+      "source": "real-spelling-punct",
+      "en_hash": "e4ca2a69efa4a1c6"
+    },
+    "15": {
+      "et": "Käes on lõhemarjade aeg! Kõikjal maal on põõsad täis mahlaseid väikesi marju ja neid võib vabalt korjata! Nende korjamine on suurepärane viis lisaraha teenida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f367e413357b849"
+    },
+    "18": {
+      "et": "Ahh, värskendav vihm… taluniku parim sõber! Kui sajab, ei pea sa taimi kastma. Kasuta seda ära!",
+      "source": "owner-feedback",
+      "en_hash": "be623580f5e46ec3"
+    },
+    "22": {
+      "et": "Hangi endale õng ja müü oma saak! Kalapüük on suurepärane viis vabal ajal natuke lisaraha teenida. See, kui kaugele kuivast maast su ujuk maandub, mõjutab, milliseid kalu sa püüad… samuti koht, aastaaeg, kellaaeg ja ilm!",
+      "source": "real-spelling-punct",
+      "en_hash": "da59ad6dc07c5f77"
+    },
+    "25": {
+      "et": "Viljapuud. Nende kasvamiseks kulub terve aastaaeg, nii et plaani ette! Kui uue puu ümber pole vaba ruumi, segab see kasvamist. Kui viljapuu on täiskasvanud, annab see oma aastaajal iga päev maitsvaid vilju. Parem hakka juba raha koguma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e36dd0f9d98e082f"
+    },
+    "29": {
+      "et": "Suvi on käes ja koos sellega terve hulk uusi taimi istutamiseks! Näiteks humal. Väätidel läheb kasvamiseks aega, aga kui need on valmis, saab neilt iga päev saaki koguda. Edu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "015f92efff227040"
+    },
+    "32": {
+      "et": "Siin on ülevaade kaladest, mida leiab ainult suvel: dorado, keda leiab päeval metsajõgedest. Vikerforell, keda leiab päeval metsajõgedest ja mägedest. Kerakala, keda leiab ookeanist varasel pärastlõunal. Ja kaheksajalg, keda leiab ookeanist hommikul. Püüa neid, kuni saad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2dd4dedbf0167f35"
+    },
+    "36": {
+      "et": "Räägime maisist. See on eriline taim, sest see kasvab kaks aastaaega! Täpselt nii, kui enamik taimi aastaaja vahetudes sureb, siis mais elab edasi. Seda saab kasvatada nii suvel kui ka sügisel. Nüüd mine välja ja istuta maisi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a5de6b3bc4359d0"
+    },
+    "39": {
+      "et": "Alates homsest uhutakse kõikjal maailmas randadele eriti palju karpe ja koralle. Ma pole teadlane, aga olen kuulnud, et see on seotud krabide paaritumisajaga. Igal juhul võid kohalikku randa läbi kammides head raha teenida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "20445689e3b614d5"
+    },
+    "43": {
+      "et": "Kas su linnas on spaa? Lõdvestu ja ole aurava kuuma vee sees rahulikult, et energiat taastada. Ahh… mõnus, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "eb3ef38ba22a4db4"
+    },
+    "46": {
+      "et": "Suvi on tuntud oma äikesetormide poolest. Kui oskad piksevarda meisterdada, saad elektrit koguda ja akupakke teha. Neid saab müüa või meisterdamiseks kasutada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "875b3233d1fd9b3e"
+    },
+    "50": {
+      "et": "Enamikus linnades on poe ees aastaaegade kalender. Seda on hea aeg-ajalt vaadata, et teada, mis kogukonnas toimub. Vaata kindlasti ka tööpakkumisi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "09c3ef8a7d0e7d9c"
+    },
+    "53": {
+      "et": "Sügis on peaaegu käes! See on talunikele ilmselt kõige tulusam aastaaeg, nii et kogu kindlasti raha uute seemnete jaoks. Kui sa pole veel oma kastekannu täiendanud, on nüüd ilmselt hea aeg.",
+      "source": "owner-feedback",
+      "en_hash": "1edfa42af7651f14"
+    },
+    "57": {
+      "et": "Räägime päevalilledest. Kui neid korjad, saad lisaks ilusale lillele tõenäoliselt ka seemneid. Neid seemneid võid uuesti külvata või müüa. Mulle meeldib!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e11df8619d10700a"
+    },
+    "60": {
+      "et": "Kui oled väikelinna talunik, kutsutakse sind tõenäoliselt mingil hetkel tegema „talunäitust“. Tavaliselt on talunäitusel 9 asja, mis näitavad kõige paremini su oskusi. Püüa valida kvaliteetseid ja väärtuslikke asju ning et oleks ka palju erinevaid. Kalad, mineraalid, käsitöötooted, puuviljad ja köögiviljad on kõik head!",
+      "source": "owner-feedback",
+      "en_hash": "f7a4be6cfb8daf07"
+    },
+    "64": {
+      "et": "Käes on põldmarjade aeg! Põõsad kõikjal maal on küpseid marju täis. Mine lihtsalt õue ja vaata ise!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9485aff96cbf85a4"
+    },
+    "67": {
+      "et": "Kalanurk: lõhe. Lõhed naasevad sügisel oma kudemispaika, et marja lasta. See tähendab, et jõed on neid täis! Neid leiab ainult sügisel, nii et mine välja ja viska õng vette.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd1f16da525c0711"
+    },
+    "71": {
+      "et": "Kas sul on mahlakraane? Osavad korilased oskavad neid ehitada. Neid saab panna metsikutele puudele, mis kasvavad kõikjal. Vahtrad annavad vahtrasiirupit, tammed annavad vaiku ja männid annavad männitõrva. Siirup on kõige väärtuslikum, aga kõigil puutoodetel on oma kasutus!",
+      "source": "grok-review-auto",
+      "en_hash": "1a9bd153fec86069"
+    },
+    "74": {
+      "et": "Talv on peaaegu käes. Ole valmis oma loomi talvel heinaga toitma, sest neile ei meeldi külmaga õues käia. Pärast esimest öökülma ei kasva ka su rohi enam. Igasse silotorni mahub 240 heina, nii et arvuta välja, kas pead neid juurde ehitama!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a49d2ff71c3e0bb5"
+    },
+    "78": {
+      "et": "Kalanurk: kollane koha. Seda kala leiab sügisel ja talvel vihmastel õhtutel. Teda võib leida igast mageveekogust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8cc68d76b908e35"
+    },
+    "81": {
+      "et": "Talv tuleb varsti… ja see tähendab, et põllutööd jäävad seisma. Talvel ei kasva midagi, kui sul pole just kasvuhoonet. Aga teha on ikka palju! Rohkem järgmine kord.",
+      "source": "real-spelling-punct",
+      "en_hash": "7334a40383d1bdfd"
+    },
+    "85": {
+      "et": "Talv… Aeg, kui kogu maailm jääb vaikseks.  Nüüd on hea aeg kaevandada, kala püüda ja korjata. Täienda oma tööriistu, et kevad oleks tulus. Või lase kohalikul puusepal oma tallu midagi ehitada! Kogu varusid, täienda ja valmistu järgmiseks aastaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "b71f7dbdac7ebf6e"
+    },
+    "88": {
+      "et": "Kas mõtled, kuidas saada „puhastatud kvartsi“? Pane lihtsalt tavaline kvarts sulatusahju. Tule jaoks on sul vaja tükki sütt.",
+      "source": "real-spelling-punct",
+      "en_hash": "843ea2dc499a23a7"
+    },
+    "92": {
+      "et": "Kas leidsid puid raiudes puuseemneid? Neid saab maasse istutada ja kasvab uus puu. Ole loov!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d6140691b0a2bc3"
+    },
+    "95": {
+      "et": "Mõnda kala leiab ainult talvel… kalmaari ja pikk-lõuhaugi. Kalmaari saab püüda ookeanist õhtul. Pikk-lõuhaugi leiab mageveest terve päeva. Muidugi räägitakse ka väga haruldastest ja erilistest kaladest, keda leiab ainult kindlatel aastaaegadel, aga minul pole nende kohta teavet.",
+      "source": "real-spelling-punct",
+      "en_hash": "c28a7bb631d16fae"
+    },
+    "99": {
+      "et": "Räägime geoodidest. Geoodid on õõnsad kivid, mille sees on tihti väärtuslikke mineraale. Sepp võib need sulle tasu eest lahti lüüa. On olemas eri liiki geoode… ja igast tuleb erinev valik mineraale. Haruldane „omnigeood“ võib aga sisaldada igat liiki mineraale.",
+      "source": "real-spelling-punct",
+      "en_hash": "c28cb82d7fdcc24d"
+    },
+    "102": {
+      "et": "Kui tahad kedagi tõesti rõõmustada, anna talle sünnipäeval tema lemmikkingitus! Usu mind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c06d3c8c9057073f"
+    },
+    "106": {
+      "et": "Kas oled näinud maast välja turritamas kolme väikest pruuni varrekest? Neid on vahel raske märgata. Aga kui sellest kohast kaevad, leiad alati midagi. Ära küsi minult, kuidas see töötab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d88278d87c07a7c1"
+    },
+    "109": {
+      "et": "Kas sul on kunagi tekkinud tahtmine naabri prügikastis sorida? Õäkk! Noh, kui sulle see meeldib, ära tee seda siis, kui keegi on lähedal. Kui nad sind märkavad, on neil väga vastik ja see kahjustab teie sõprust. Kui neile just sama asi ei meeldi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0664729b40e983a"
+    },
+    "113": {
+      "et": "Noh, uus aasta on käes. Vaata hoolega, kas kohalikku poodi tuleb uusi seemneid. Loodetavasti täiendasid talvel oma tööriistu ja oled valmis tulusaks aastaks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "94d491f035dfb384"
+    },
+    "116": {
+      "et": "Kalanurk: angerjas. Angerjaid saab püüda ookeanist kevadel ja sügisel vihmastel õhtutel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "939f65935b4ddb21"
+    },
+    "120": {
+      "et": "Kas sul on köök? Süüa tegemine on suurepärane viis oma võimeid parandada. Toit ei anna ainult mugavalt energiat, vaid paljud road tõstavad ajutiselt ka su oskusi, kiirust ja muud! Lõhnab hästi, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1622a8c8e85aa43"
+    },
+    "123": {
+      "et": "Asi tähelepanu all: krabimõrd. Kogenud kalastajad oskavad krabimõrdu meisterdada. Nimest hoolimata saab mõrraga püüda väga erinevaid veeloomi nii mage- kui ka soolases vees. Pane krabimõrd vette ja lisa sööta. Tule järgmisel päeval tagasi ja vaata, mis sa püüdsid. Et rohkem püüda, pead uuesti sööta panema.",
+      "source": "grok-review-auto",
+      "en_hash": "7db805d5e874407d"
+    },
+    "127": {
+      "et": "Käes on lõhemarjade aeg! Kõikjal maal on põõsad täis mahlaseid väikesi marju ja neid võib vabalt korjata! Nende korjamine on suurepärane viis lisaraha teenida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f367e413357b849"
+    },
+    "130": {
+      "et": "Räägime meest. Ei, mitte sinust, kullake. Ma räägin magusast asjast, mida teevad meie sõbrad mesilased. Asi on selles… kui su mesilastaru lähedal õitsevad lilled, saavad mesilased teha maitsestatud mett. Muidu saad ainult „metsmett“. Päris magus, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "188f9927a232a974"
+    },
+    "134": {
+      "et": "Siin on nõuanne kõigile seiklejatele… ära unusta oma relva erirünnakut! Mõõkadega saab rünnakuid tõrjuda, mis on väga kasulik, kui limukad sinu peale hüppavad. Nuiadega saab vastu maad lüüa, nii et vaenlased lendavad… ja pistodaga saad teha ülikiire kolmikrünnaku! Ole ettevaatlik.",
+      "source": "real-spelling-punct",
+      "en_hash": "a1f72c01d663ab61"
+    },
+    "137": {
+      "et": "Ma tahaksin rääkida kuulsast Seiklejate gildist Pelikanilinna lähedal. Gildi juhil Marlonil on tore auhinnaprogramm kõigile, kes on piisavalt julged, et kohalikes koobastes koletisi tappa. Seiklejad saavad paljude koletiste tapmise eest võimsaid asju. Seinal on plakat, kus on rohkem infot. Väga lahe!",
+      "source": "owner-feedback",
+      "en_hash": "00882ac26393370d"
+    },
+    "141": {
+      "et": "Olen kuulnud, et mõned inimesed seisavad sõitvate rongide lähedal, et korjata maha kukkuvat kraami. Vau… mida inimesed ei tee, et midagi tasuta saada!",
+      "source": "real-spelling-punct",
+      "en_hash": "165ec62284e80148"
+    },
+    "144": {
+      "et": "Loom tähelepanu all: siga.^^Siinkandis õpetatakse sigu väärtuslikke trühvleid nuusutama. Pead põrsad õue laskma ja kannatlik olema… nad teevad oma imet siis, kui on valmis. Tee trühvlitest õli, et kasum oleks suurim.",
+      "source": "real-spelling-punct",
+      "en_hash": "66e6e399b13c9d7b"
+    },
+    "148": {
+      "et": "Siin on meeldetuletus kaladest, mida leiab ainult suvel: dorado, keda leiab päeval metsajõgedest. Vikerforell, keda leiab päeval metsajõgedest ja mägedest. Kerakala, keda leiab ookeanist varasel pärastlõunal. Ja kaheksajalg, keda leiab ookeanist hommikul. Püüa neid, kuni saad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c4232f7010b80f7"
+    },
+    "151": {
+      "et": "Kalanurk: supermerikurk. Seda haruldast kala leiab ookeanist. See tuleb välja ainult õhtuti, suvel ja sügisel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f7137d4aedad21a"
+    },
+    "155": {
+      "et": "Ma tean, et see on raske… aga ära muretse oma hobuse pärast nii palju! Võid ta jätta ükskõik kuhu ja ta leiab ise koju tee. Hobused on väga targad ja iseseisvad loomad!",
+      "source": "real-spelling-punct",
+      "en_hash": "9f23cdd23051ae7f"
+    },
+    "158": {
+      "et": "Siin on üks mõte… raja metsikute puude aed! Pane puudele mahlakraanid ja kogu väärtuslikku siirupit. Või ära pane! Mis mul sellest.",
+      "source": "real-spelling-punct",
+      "en_hash": "b7d42a00e13896e1"
+    },
+    "162": {
+      "et": "Asi tähelepanu all: käärimisvaat. Tavaliselt tehakse käärimisvaadis viinamarjadest veini. Aga kas teadsid, et veini saab teha igast puuviljast? Jah.^Köögiviljadest saab teha ka mahla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6a1a198bbef4c46"
+    },
+    "165": {
+      "et": "Kas sul on päevik? Ära unusta seda aeg-ajalt vaadata. Kergesti võib ununeda, et oled midagi tähtsat üles kirjutanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6f48315d268fee4"
+    },
+    "169": {
+      "et": "Kui sul õnnestus saada „haruldane seeme“, on nüüd aeg see maha panna. Kuigi öeldakse, et see kasvab terve aastaaja, on usaldusväärsed allikad mulle öelnud, et tegelikult kulub ainult 24 päeva. Räägitakse, et tulemuseks on kõige magusam vili terves maailmas.",
+      "source": "real-spelling-punct",
+      "en_hash": "f21b21ffa6ad24b8"
+    },
+    "172": {
+      "et": "Mõned talunikud on rääkinud imelikest asjadest, mis juhtuvad, kui suured lillkapsa-, meloni- või kõrvitsapõllud valmivad. Hmmm. Ise ma seda kinnitada ei saa.",
+      "source": "owner-feedback",
+      "en_hash": "17c6876041673f36"
+    },
+    "176": {
+      "et": "Käes on põldmarjade aeg! Põõsad kõikjal maal on küpseid marju täis. Mine lihtsalt õue ja vaata ise!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9485aff96cbf85a4"
+    },
+    "179": {
+      "et": "Kas tahad abielluda? Siis on sul vaja merineitsi ripatsit. Kõik siinpool Kalliskivimerd teavad, mida see tähendab, kui sa kellelegi merineitsi ripatsi annad.^Sellise ripatsi kättesaamine võib olla keeruline. Igal kandil on oma komme, aga see on alati kuidagi seotud ranna või ookeaniga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6669c6835cfe2819"
+    },
+    "183": {
+      "et": "Asi tähelepanu all: ümbertöötlusmasin. Kas oled kalal käies palju prahti püüdnud? Tänapäeval juhtub seda liiga tihti. Noh, ümbertöötlusmasinaga saad need asjad millekski kasulikuks muuta. Pane prügi masinasse ja lase sel oma tööd teha. Igast prügist tuleb erinevaid asju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9da5b58e004dfd22"
+    },
+    "186": {
+      "et": "Kalanurk: valge tuun. Seda kala leiab kas varahommikul või öösel. Otsi teda ookeanist sügisel või talvel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43d5c81d03c3ff32"
+    },
+    "190": {
+      "et": "Kalanurk: metsahüppaja, liivakala ja skorpionkarp. Räägitakse, et metsahüppaja elab ainult sügaval metsas. Liivakala ja skorpionkarpi leiab ainult kõrbe oaasidest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e7fbfd62f56c8d29"
+    },
+    "193": {
+      "et": "Veel paar päeva ja Sõnajalamaa Vabariigi kogukonnad tähistavad Vaimude õhtut! Üks traditsioon, millest sa ehk ei tea, on kuldkõrvitsa otsimine. Kui su linnas on kummituslabürint, võid kindel olla, et kuskile on peidetud kuldkõrvits. Need on väärtuslikud!",
+      "source": "owner-feedback",
+      "en_hash": "5c07283b1e0b48b5"
+    },
+    "197": {
+      "et": "Sõbrad, võtke minult nõu. Enne kui saate lapsi, on teie majas vaja lastetuba. Beebil on vaja võrevoodit!",
+      "source": "claude-opus-5-5",
+      "en_hash": "71f8e486a483c0fe"
+    },
+    "200": {
+      "et": "Asi tähelepanu all: kristallaarium. See imeline masin teeb igast kalliskivist lõputult koopiaid. Pane kalliskivi, mida tahad kopeerida, masinasse ja lase sel oma tööd teha. See võib natuke aega võtta, aga hei… see on puhas kasum!",
+      "source": "real-spelling-punct",
+      "en_hash": "8856bd905c89844b"
+    },
+    "204": {
+      "et": "Kui sul on täiskasvanud lauda loomi ja laudas on veel ruumi… võib alati juhtuda, et mõni loom saab poja. Pea seda meeles.",
+      "source": "real-spelling-punct",
+      "en_hash": "f1fb6f4d9482e498"
+    },
+    "207": {
+      "et": "Kalanurk: säga. See üsna haruldane kala tuleb vihmaga peidust välja. Neid leiab linnade kõrval olevatest jõgedest, kus nad söövad meelsasti kõike, mis vette satub. Neile ei meeldi kuum ilm, nii et suvel pole mõtet neid püüda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ec2f4a7aee4974b"
+    },
+    "211": {
+      "et": "Asi tähelepanu all: ussikast. Kas vajad lõputult sööta? Ehita endale ussikast. Kui see töötab, saad iga päev mõne tüki sööta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "410bfe4a4fc61437"
+    },
+    "214": {
+      "et": "Kogu selle lume all ootavad kevadseemned pikisilmi, et alustada uut elu päikese käes. Ära imesta, kui kevadel on su talu vaja natuke korda teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d671daa948b5e166"
+    },
+    "218": {
+      "et": "Kui sul on kuldpann, vaata, kas vees sätendab midagi.^Seal on tihti head maaki, mida võib vabalt võtta!   ",
+      "source": "claude-opus-5-5",
+      "en_hash": "05ab50fac420f0e4"
+    },
+    "221": {
+      "et": "Sõbrad, mul on teile teadaanne. See on saate „Talutarkused“ viimane uus osa enne mu pensionile minekut. Mul oli tore aeg ja ma igatsen teid. Oh, ja mulle öeldi, et järgmisel aastal hakkab kanal vanu osi kordama. ^^Hoidke end!",
+      "source": "owner-feedback",
+      "en_hash": "b2dcf8d56f8ae096"
+    }
+  },
+  "untranslated": {}
+}

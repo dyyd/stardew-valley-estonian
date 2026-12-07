@@ -1,0 +1,258 @@
+{
+  "asset": "Data/Events/JoshHouse",
+  "rows": {
+    "18\\/f George 1500\\/p George#q0": {
+      "et": "Nnnnggghh....Ma lihtsalt ei ulatu!$u#$b#Kui ma vaid saaksin sellest neetud toolist püsti…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "603573b2721933e8"
+    },
+    "18\\/f George 1500\\/p George#q1": {
+      "et": "Aitäh, noormees.^Aitäh, preili.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e81335353fce1b2"
+    },
+    "18\\/f George 1500\\/p George#q2": {
+      "et": "*ohe*…See juhtus 30 aastat tagasi.$s#$b#Töötasin söekaevanduses. Vahetus oli lõppemas, aga üks viimane soon oli vaja lahti lõhkuda.#$b#Läksin sinna, et dünamiidipulka süüdata, aga mu jalg libises pragu ja ma pillasin selle maha. Dünamiit plahvatas kohe.",
+      "source": "real-spelling-punct",
+      "en_hash": "c56644d8e3bde49b"
+    },
+    "18\\/f George 1500\\/p George#q3": {
+      "et": "Järgmine asi, mida ma mäletan, oli see, et lamasin haiglas… ja mulle öeldi, et ma ei kõnni enam kunagi.",
+      "source": "real-spelling-punct",
+      "en_hash": "63bcd7d66e2b00e3"
+    },
+    "18\\/f George 1500\\/p George#q4": {
+      "et": "Nii see oligi. Sa arvasid ilmselt, et olen kõndimiseks lihtsalt liiga vana.#$b#Noh, tea siis, et ilma selle õnnetuseta oleksin ma krapsakam kui noor kukepoeg!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3e2d7cf0f1cb9dd"
+    },
+    "18\\/f George 1500\\/p George#q6": {
+      "et": "Sa oled minu vastu väga kena olnud, noormees. Ma hindan seda.^Sa oled minu vastu väga kena olnud, preili. Ma hindan seda.#$b#Kui oled vana, hakkad unustama, et kellelegi sinust üldse korda läheb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9f8e688f6104c35"
+    },
+    "19\\/f Evelyn 1000\\/p Evelyn#q0": {
+      "et": "Oh! @! Sa tahad teada, mis see hea lõhn on?#$b#Oi, kui kena, et sa seda ütled! Ma küpsetan oma kuulsaid küpsiseid!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b50ea919e456055"
+    },
+    "19\\/f Evelyn 1000\\/p Evelyn#q1": {
+      "et": "Säh, proovi üht?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6318e740f28c324c"
+    },
+    "19\\/f Evelyn 1000\\/p Evelyn#q2": {
+      "et": "$q 51 null#Noh, mis sa arvad?#$r 51 100 Event_cookies1#See on maitsev!#$r 51 -100 Event_cookies2#See oli nagu hokilitri närimine",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d1833f8096a789c"
+    },
+    "19\\/f Evelyn 1000\\/p Evelyn#q3": {
+      "et": "Ma arvan, et tunnen sind juba piisavalt hästi, et sulle oma retsepti anda. Hoia seda ainult saladuses.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "682579cdcbac5623"
+    },
+    "19\\/f Evelyn 1000\\/p Evelyn#q4": {
+      "et": "Õppisid tegema: Küpsised",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c7bb98901365405"
+    },
+    "21\\/f Alex 1250\\/p Alex#q0": {
+      "et": "*ohe*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ed689ec51bfe152"
+    },
+    "21\\/f Alex 1250\\/p Alex#q1": {
+      "et": "Oh, tere, @.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "885ef4266d4b3dbf"
+    },
+    "21\\/f Alex 1250\\/p Alex#q2": {
+      "et": "Vaata kõiki neid raamatuid. Ma pole ühtegi lugenud. Juba mõte mõnda neist avada teeb mind närviliseks.$s#$b#Aga ilma tarkuseta ei saa selles maailmas korralikult elatist teenida…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "600b8844b31a5389"
+    },
+    "21\\/f Alex 1250\\/p Alex#q3": {
+      "et": "$q 57 null#Ma olen väärtusetu…$s#$r 57 0 Event_books1#Mis jama. Sa oled geenius!#$r 57 50 Event_books2#Kõigil on oma tugevad ja nõrgad küljed.#$r 57 -50 Event_books3#Väärtusetu? Jah, see võtab asja üsna hästi kokku.",
+      "source": "real-spelling-punct",
+      "en_hash": "2ea4e1daad53118a"
+    },
+    "21\\/f Alex 1250\\/p Alex#q4": {
+      "et": "Noh, mina küll alla ei anna!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a3ad32f235caba1"
+    },
+    "21\\/f Alex 1250\\/p Alex#q5": {
+      "et": "Kui ma kõvasti tööd teen, suudan kõike!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ee5f508b633b539"
+    },
+    "21\\/f Alex 1250\\/p Alex#q6": {
+      "et": "Hei, võib-olla sööme varsti koos õhtust ja arutame ....fi-lo-soo-fi-at. Kas te targad inimesed ei räägigi sellest?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "29083569cefbab2f"
+    },
+    "56\\/f Harvey 500\\/p George#q0": {
+      "et": "Okei, George. Hinga nüüd minu jaoks sügavalt sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25c551171f920185"
+    },
+    "56\\/f Harvey 500\\/p George#q1": {
+      "et": "Mhmm… pööra palun ümber.",
+      "source": "real-spelling-punct",
+      "en_hash": "ea7f7ee2b92f78a7"
+    },
+    "56\\/f Harvey 500\\/p George#q2": {
+      "et": "George, ma olen sinuga aus. Kui tahad terveks jääda, pead oma eluviisi natuke muutma.#$b#Ma tahaksin, et sa sööksid vähem soola ja proovisid kätega mõõdukalt võimelda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "051267a96419567b"
+    },
+    "56\\/f Harvey 500\\/p George#q3": {
+      "et": "Hmph… Ma tean ise, mis mulle hea on. Kes sa arvad, et sa oled, et mulle ette kirjutad, kuidas elada?",
+      "source": "real-spelling-punct",
+      "en_hash": "5188e890a6843726"
+    },
+    "56\\/f Harvey 500\\/p George#q4": {
+      "et": "Ma olen sinu arst, George. Seda ma olengi…#$b#Ja ma õppisin 8 aastat, et osata inimesi terveks jääda aidata.",
+      "source": "real-spelling-punct",
+      "en_hash": "7a177a472da8082b"
+    },
+    "56\\/f Harvey 500\\/p George#q5": {
+      "et": "Oh!#$b#Vabandust, aga sa ei peaks siin olema… need läbivaatused on privaatsed.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a7f113b00373612"
+    },
+    "56\\/f Harvey 500\\/p George#q6": {
+      "et": "Mitte nii kiiresti! Ma tahaksin selle noormehe arvamust ka kuulda.^Mitte nii kiiresti! Ma tahaksin selle noore daami arvamust ka kuulda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94348782b53c0bb8"
+    },
+    "56\\/f Harvey 500\\/p George#q7": {
+      "et": "Hea küll…",
+      "source": "real-spelling-punct",
+      "en_hash": "f56be1ff5499b25a"
+    },
+    "56\\/f Harvey 500\\/p George#q8": {
+      "et": "$q 84 null#@, mis sa arvad, mida George peaks tegema?#$r 84 40 event_george1 friend_George_-20#George peaks kuulama doktor Harvey nõuannet.#$r 84 40 event_george1 friend_George_-20#George teab ise, mis tema kehale kõige parem on.",
+      "source": "claude-opus-5-5",
+      "en_hash": "61eee2cf9a6663c2"
+    },
+    "56\\/f Harvey 500\\/p George#q9": {
+      "et": "Hea küll. Teen, nagu sa ütled, doktor.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74410a70a0a5ba24"
+    },
+    "56\\/f Harvey 500\\/p George#q10": {
+      "et": "$p 84#Aitäh abi eest, @. Ma hindan seda.$h|Parem on mitte anda mu patsientidele vastukäivaid sõnumeid, @. Palun pea seda edaspidi meeles.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b1d56ae1ab488b3"
+    },
+    "2119820\\/f Alex 1500\\/p Alex#q0": {
+      "et": "Oh! Hei… Tegin just oma igapäevast jõutrenni.$6#$b#… vabandust, et mul särki seljas pole.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "3832924e4e86e185"
+    },
+    "2119820\\/f Alex 1500\\/p Alex#q1": {
+      "et": "Ee… @? Ma olen tahtnud sinuga ühest asjast rääkida…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "a4c686aac9dae71b"
+    },
+    "2119820\\/f Alex 1500\\/p Alex#q2": {
+      "et": "Mulle on hakanud kohale jõudma, et… noh, et ma olen varem sinu vastu väga ebaviisakas olnud. Tead küll, see profiks saamise jutt ja kõik muu.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "c636d4cbf0d65f54"
+    },
+    "2119820\\/f Alex 1500\\/p Alex#q3": {
+      "et": "Ma ei ole vist tegelikult profisportlaseks loodud… võib-olla oli see lihtsalt lapsik unistus… tead?$8#$b#Igatahes… Tahan vabandada, et kiitlesin ja sellega tüütasin. Olen tänulik, et jäid kõige sellest hoolimata minu sõbraks.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "9db678e555b23896"
+    },
+    "5837189\\/n georgeGifts#q0": {
+      "et": "@? Mida see kõik tähendab…#$b#Kas see on mingi vemp?",
+      "source": "real-spelling-punct",
+      "en_hash": "131721f9190a28e1"
+    },
+    "5837189\\/n georgeGifts#q1": {
+      "et": "#Me tahtsime näidata, et hindame sind#Sinu naine korraldas selle#Jah, see on vemp",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb6a8cbe5f81bd75"
+    },
+    "5837189\\/n georgeGifts#q2": {
+      "et": "Porrulauk… $s",
+      "source": "real-spelling-punct",
+      "en_hash": "c7b4707305753af3"
+    },
+    "5837189\\/n georgeGifts#q3": {
+      "et": "Minu lemmik… Täpselt nagu emme vanasti tegi, nii palju aastaid tagasi…",
+      "source": "real-spelling-punct",
+      "en_hash": "db040b6d1d115582"
+    },
+    "5837189\\/n georgeGifts#q4": {
+      "et": "Hmph. Noh…",
+      "source": "real-spelling-punct",
+      "en_hash": "02a44f09d5ff8306"
+    },
+    "5837189\\/n georgeGifts#q5": {
+      "et": "Noh… See… Hmph.#$b#Võib-olla ei olegi ma nii unustatud ja kõrvale jäetud, kui arvasin…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2f8ae28e2f403da5"
+    },
+    "5837189\\/n georgeGifts#q6": {
+      "et": "Aitäh, poiss.$h^Aitäh, kullake.$h#$b#Sa tegid ühe vanamehe päeva ilusaks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "70250ccad04272cd"
+    },
+    "5837189\\/n georgeGifts#q7": {
+      "et": "Hah! Ta arvas, et suudab mind lollitada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9c3570d824a1902"
+    },
+    "5837189\\/n georgeGifts#q8": {
+      "et": "Ta arvas, et suudab mind lollitada… uskuma, et ma olen midagi enamat kui tüütus.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "839dd9f99394fe72"
+    },
+    "5837189\\/n georgeGifts#q9": {
+      "et": "Noh, mina tean paremini…",
+      "source": "real-spelling-punct",
+      "en_hash": "e2f6cdf36ad983e7"
+    },
+    "5837189\\/n georgeGifts#q10": {
+      "et": "Ja nüüd kasi minema!$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "85e089036950378c"
+    },
+    "5837189\\/n georgeGifts#q11": {
+      "et": "Hah! Sa oled siis naljahammas?",
+      "source": "claude-opus-5-5",
+      "en_hash": "90a923d5034211a0"
+    },
+    "5837189\\/n georgeGifts#q12": {
+      "et": "Hahah… Tead, minagi olin omal ajal paras naljahammas.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "26c123c3017a447c"
+    },
+    "5837189\\/n georgeGifts#q13": {
+      "et": "Noh, vähemalt ajasid mind naerma.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ff8f85c40ef7584"
+    },
+    "5837189\\/n georgeGifts#q14": {
+      "et": "Mis, sa arvad, et ma teen need lahti?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ede6e1e8571055e9"
+    },
+    "5837189\\/n georgeGifts#q15": {
+      "et": "Hah! Mitte mingil juhul. Arvad, et ma langen vana \"plahvatava kingituse\" vembu õnge?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ba5e4bd5badf6d9"
+    },
+    "5837189\\/n georgeGifts#q16": {
+      "et": "Need lähevad otse prügikasti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "135524650cef6641"
+    }
+  },
+  "untranslated": {
+    "18\\/f George 1500\\/p George#q5": "ab5df625bc76dbd4"
+  }
+}

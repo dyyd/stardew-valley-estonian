@@ -1,0 +1,1921 @@
+{
+  "assets": {
+    "Characters/Dialogue/Abigail": 149,
+    "Characters/Dialogue/Alex": 124,
+    "Characters/Dialogue/Caroline": 52,
+    "Characters/Dialogue/Clint": 45,
+    "Characters/Dialogue/Demetrius": 60,
+    "Characters/Dialogue/Dwarf": 23,
+    "Characters/Dialogue/Elliott": 96,
+    "Characters/Dialogue/Emily": 106,
+    "Characters/Dialogue/Evelyn": 49,
+    "Characters/Dialogue/George": 33,
+    "Characters/Dialogue/Gil": 2,
+    "Characters/Dialogue/Gus": 38,
+    "Characters/Dialogue/Haley": 129,
+    "Characters/Dialogue/Harvey": 70,
+    "Characters/Dialogue/Jas": 41,
+    "Characters/Dialogue/Jodi": 53,
+    "Characters/Dialogue/Kent": 34,
+    "Characters/Dialogue/Krobus": 28,
+    "Characters/Dialogue/Leah": 96,
+    "Characters/Dialogue/Leo": 12,
+    "Characters/Dialogue/LeoMainland": 20,
+    "Characters/Dialogue/Lewis": 71,
+    "Characters/Dialogue/Linus": 53,
+    "Characters/Dialogue/Marnie": 40,
+    "Characters/Dialogue/MarriageDialogue": 211,
+    "Characters/Dialogue/MarriageDialogueAbigail": 72,
+    "Characters/Dialogue/MarriageDialogueAlex": 49,
+    "Characters/Dialogue/MarriageDialogueElliott": 54,
+    "Characters/Dialogue/MarriageDialogueEmily": 58,
+    "Characters/Dialogue/MarriageDialogueHaley": 44,
+    "Characters/Dialogue/MarriageDialogueHarvey": 52,
+    "Characters/Dialogue/MarriageDialogueKrobus": 73,
+    "Characters/Dialogue/MarriageDialogueLeah": 73,
+    "Characters/Dialogue/MarriageDialogueMaru": 57,
+    "Characters/Dialogue/MarriageDialoguePenny": 53,
+    "Characters/Dialogue/MarriageDialogueSam": 53,
+    "Characters/Dialogue/MarriageDialogueSebastian": 67,
+    "Characters/Dialogue/MarriageDialogueShane": 66,
+    "Characters/Dialogue/Maru": 112,
+    "Characters/Dialogue/Mister Qi": 15,
+    "Characters/Dialogue/Pam": 71,
+    "Characters/Dialogue/Penny": 105,
+    "Characters/Dialogue/Pierre": 58,
+    "Characters/Dialogue/Robin": 58,
+    "Characters/Dialogue/Sam": 117,
+    "Characters/Dialogue/Sandy": 21,
+    "Characters/Dialogue/Sebastian": 125,
+    "Characters/Dialogue/Shane": 71,
+    "Characters/Dialogue/Vincent": 27,
+    "Characters/Dialogue/Willy": 42,
+    "Characters/Dialogue/Wizard": 24,
+    "Characters/Dialogue/rainy": 30,
+    "Characters/schedules/Abigail": 23,
+    "Characters/schedules/Alex": 15,
+    "Characters/schedules/Caroline": 11,
+    "Characters/schedules/Clint": 8,
+    "Characters/schedules/Demetrius": 10,
+    "Characters/schedules/Elliott": 16,
+    "Characters/schedules/Emily": 15,
+    "Characters/schedules/Evelyn": 12,
+    "Characters/schedules/George": 9,
+    "Characters/schedules/Gus": 8,
+    "Characters/schedules/Haley": 16,
+    "Characters/schedules/Harvey": 15,
+    "Characters/schedules/Jas": 13,
+    "Characters/schedules/Jodi": 13,
+    "Characters/schedules/Kent": 7,
+    "Characters/schedules/Leah": 15,
+    "Characters/schedules/Leo": 4,
+    "Characters/schedules/LeoMainland": 14,
+    "Characters/schedules/Lewis": 20,
+    "Characters/schedules/Linus": 8,
+    "Characters/schedules/Marnie": 13,
+    "Characters/schedules/Maru": 17,
+    "Characters/schedules/Pam": 9,
+    "Characters/schedules/Penny": 22,
+    "Characters/schedules/Pierre": 5,
+    "Characters/schedules/Robin": 9,
+    "Characters/schedules/Sam": 22,
+    "Characters/schedules/Sandy": 3,
+    "Characters/schedules/Sebastian": 19,
+    "Characters/schedules/Shane": 15,
+    "Characters/schedules/Vincent": 13,
+    "Characters/schedules/Willy": 13,
+    "Characters/schedules/template": 0,
+    "Data/Achievements": 78,
+    "Data/AdditionalFarms": 5,
+    "Data/AdditionalLanguages": 0,
+    "Data/AdditionalWallpaperFlooring": 4,
+    "Data/AquariumFish": 72,
+    "Data/AudioChanges": 0,
+    "Data/BigCraftables": 578,
+    "Data/Boots": 36,
+    "Data/Buffs": 87,
+    "Data/Buildings": 411,
+    "Data/Bundles": 31,
+    "Data/ChairTiles": 180,
+    "Data/Characters": 989,
+    "Data/ConcessionTastes": 198,
+    "Data/Concessions": 143,
+    "Data/Crops": 204,
+    "Data/EngagementDialogue": 26,
+    "Data/Events/AbandonedJojaMart": 3,
+    "Data/Events/AnimalShop": 37,
+    "Data/Events/ArchaeologyHouse": 28,
+    "Data/Events/Backwoods": 13,
+    "Data/Events/BathHouse_Pool": 7,
+    "Data/Events/Beach": 94,
+    "Data/Events/BoatTunnel": 10,
+    "Data/Events/BusStop": 34,
+    "Data/Events/CommunityCenter": 13,
+    "Data/Events/DesertFestival": 0,
+    "Data/Events/ElliottHouse": 25,
+    "Data/Events/Farm": 116,
+    "Data/Events/FarmHouse": 122,
+    "Data/Events/FishShop": 16,
+    "Data/Events/Forest": 149,
+    "Data/Events/HaleyHouse": 88,
+    "Data/Events/HarveyRoom": 8,
+    "Data/Events/Hospital": 40,
+    "Data/Events/IslandFarmHouse": 0,
+    "Data/Events/IslandHut": 18,
+    "Data/Events/IslandNorth": 20,
+    "Data/Events/IslandSouth": 25,
+    "Data/Events/IslandWest": 23,
+    "Data/Events/JoshHouse": 51,
+    "Data/Events/LeahHouse": 40,
+    "Data/Events/ManorHouse": 42,
+    "Data/Events/Mine": 14,
+    "Data/Events/Mountain": 109,
+    "Data/Events/QiNutRoom": 9,
+    "Data/Events/Railroad": 40,
+    "Data/Events/Saloon": 126,
+    "Data/Events/SamHouse": 50,
+    "Data/Events/SandyHouse": 3,
+    "Data/Events/ScienceHouse": 81,
+    "Data/Events/SebastianRoom": 88,
+    "Data/Events/SeedShop": 61,
+    "Data/Events/Sewer": 10,
+    "Data/Events/Sunroom": 15,
+    "Data/Events/Temp": 47,
+    "Data/Events/Tent": 0,
+    "Data/Events/Town": 373,
+    "Data/Events/Trailer": 26,
+    "Data/Events/Trailer_Big": 13,
+    "Data/Events/WizardHouse": 27,
+    "Data/Events/Woods": 14,
+    "Data/ExtraDialogue": 163,
+    "Data/FarmAnimals": 207,
+    "Data/Fences": 21,
+    "Data/Festivals/FestivalDates": 8,
+    "Data/Festivals/fall16": 91,
+    "Data/Festivals/fall27": 89,
+    "Data/Festivals/spring13": 92,
+    "Data/Festivals/spring24": 82,
+    "Data/Festivals/summer11": 143,
+    "Data/Festivals/summer28": 83,
+    "Data/Festivals/winter25": 92,
+    "Data/Festivals/winter8": 113,
+    "Data/Fish": 360,
+    "Data/FishPondData": 912,
+    "Data/FloorsAndPaths": 87,
+    "Data/FruitTrees": 56,
+    "Data/Furniture": 2798,
+    "Data/GarbageCans": 87,
+    "Data/GiantCrops": 30,
+    "Data/HairData": 69,
+    "Data/HomeRenovations": 142,
+    "Data/IncomingPhoneCalls": 17,
+    "Data/JukeboxTracks": 118,
+    "Data/LocationContexts": 120,
+    "Data/Locations": 2397,
+    "Data/LostItemsShop": 103,
+    "Data/Machines": 1170,
+    "Data/MakeoverOutfits": 400,
+    "Data/Mannequins": 16,
+    "Data/Minecarts": 17,
+    "Data/MonsterSlayerQuests": 55,
+    "Data/Monsters": 51,
+    "Data/Movies": 283,
+    "Data/MoviesReactions": 778,
+    "Data/MuseumRewards": 60,
+    "Data/NPCGiftTastes": 169,
+    "Data/Objects": 5011,
+    "Data/PaintData": 36,
+    "Data/Pants": 57,
+    "Data/PassiveFestivals": 15,
+    "Data/Pets": 304,
+    "Data/Powers": 137,
+    "Data/Quests": 220,
+    "Data/RandomBundles": 196,
+    "Data/SecretNotes": 38,
+    "Data/Shirts": 909,
+    "Data/Shops": 7550,
+    "Data/SpecialOrders": 533,
+    "Data/TV/CookingChannel": 32,
+    "Data/TV/TipChannel": 64,
+    "Data/TailoringRecipes": 1313,
+    "Data/Tools": 212,
+    "Data/TriggerActions": 141,
+    "Data/Trinkets": 34,
+    "Data/Weapons": 268,
+    "Data/Weddings": 78,
+    "Data/WildTrees": 223,
+    "Data/WorldMap": 588,
+    "Data/animationDescriptions": 32,
+    "Data/hats": 241,
+    "Data/mail": 179,
+    "Fonts/SmallFont": 248,
+    "Fonts/SpriteFont1": 248,
+    "Fonts/tinyFont": 248,
+    "Strings/1_6_Strings": 590,
+    "Strings/BigCraftables": 311,
+    "Strings/Buildings": 69,
+    "Strings/BundleNames": 19,
+    "Strings/Characters": 170,
+    "Strings/EnchantmentNames": 18,
+    "Strings/Events": 27,
+    "Strings/FarmAnimals": 30,
+    "Strings/Furniture": 591,
+    "Strings/Lexicon": 20,
+    "Strings/Locations": 422,
+    "Strings/MovieConcessions": 48,
+    "Strings/MovieReactions": 267,
+    "Strings/Movies": 87,
+    "Strings/NPCNames": 49,
+    "Strings/Notes": 22,
+    "Strings/Objects": 1527,
+    "Strings/Pants": 38,
+    "Strings/Quests": 2,
+    "Strings/Shirts": 398,
+    "Strings/SimpleNonVillagerDialogues": 22,
+    "Strings/SpecialOrderStrings": 146,
+    "Strings/SpeechBubbles": 70,
+    "Strings/StringsFromCSFiles": 1671,
+    "Strings/StringsFromMaps": 367,
+    "Strings/Tools": 54,
+    "Strings/UI": 871,
+    "Strings/Weapons": 134,
+    "Strings/WorldMap": 14,
+    "Strings/animationDescriptions": 21,
+    "Strings/credits": 63,
+    "Strings/schedules/Abigail": 10,
+    "Strings/schedules/Alex": 6,
+    "Strings/schedules/Caroline": 9,
+    "Strings/schedules/Clint": 4,
+    "Strings/schedules/Demetrius": 3,
+    "Strings/schedules/Elliott": 4,
+    "Strings/schedules/Emily": 16,
+    "Strings/schedules/Evelyn": 6,
+    "Strings/schedules/George": 6,
+    "Strings/schedules/Gus": 4,
+    "Strings/schedules/Haley": 7,
+    "Strings/schedules/Harvey": 7,
+    "Strings/schedules/Jas": 6,
+    "Strings/schedules/Jodi": 8,
+    "Strings/schedules/Leah": 4,
+    "Strings/schedules/Leo": 5,
+    "Strings/schedules/Lewis": 8,
+    "Strings/schedules/Linus": 2,
+    "Strings/schedules/Marnie": 6,
+    "Strings/schedules/Maru": 8,
+    "Strings/schedules/Pam": 2,
+    "Strings/schedules/Penny": 8,
+    "Strings/schedules/Pierre": 1,
+    "Strings/schedules/Robin": 4,
+    "Strings/schedules/Sam": 9,
+    "Strings/schedules/Sandy": 6,
+    "Strings/schedules/Sebastian": 9,
+    "Strings/schedules/Shane": 9,
+    "Strings/schedules/Vincent": 4,
+    "Strings/schedules/Willy": 10
+  },
+  "areas": {
+    "LooseSprites/Billboard@45,232,17,15": "ad8def766f88939c",
+    "LooseSprites/Billboard@77,232,17,15": "bc724a09ab338b25",
+    "LooseSprites/Billboard@82,31,173,27": "98d5fe555cb0d75d",
+    "LooseSprites/Billboard@93,31,154,27": "975e7d34442fb470",
+    "LooseSprites/Billboard@107,232,20,15": "27adb4850752b361",
+    "LooseSprites/Billboard@141,232,15,15": "fa7e89dc35861462",
+    "LooseSprites/Billboard@173,232,16,15": "d9e2c2d586830207",
+    "LooseSprites/Billboard@203,232,21,15": "007a6a75d45d6460",
+    "LooseSprites/Billboard@233,232,24,15": "ef5e7e2410ab97e6",
+    "LooseSprites/Billboard@275,114,53,76": "62270113e040203d",
+    "LooseSprites/ControllerMaps@513,10,74,15": "d451083217bdc77d",
+    "LooseSprites/ControllerMaps@513,76,74,15": "985c660daa40439f",
+    "LooseSprites/ControllerMaps@513,298,74,15": "d451083217bdc77d",
+    "LooseSprites/ControllerMaps@513,364,74,15": "985c660daa40439f",
+    "LooseSprites/ControllerMaps@513,586,74,15": "d451083217bdc77d",
+    "LooseSprites/ControllerMaps@513,652,74,15": "985c660daa40439f",
+    "LooseSprites/ControllerMaps@513,874,74,15": "d451083217bdc77d",
+    "LooseSprites/ControllerMaps@513,940,74,15": "985c660daa40439f",
+    "LooseSprites/ControllerMaps@598,10,74,15": "36dbe8d377aadee9",
+    "LooseSprites/ControllerMaps@598,76,74,15": "514a0673e41d64fa",
+    "LooseSprites/ControllerMaps@598,298,74,15": "36dbe8d377aadee9",
+    "LooseSprites/ControllerMaps@598,364,74,15": "514a0673e41d64fa",
+    "LooseSprites/ControllerMaps@598,586,74,15": "36dbe8d377aadee9",
+    "LooseSprites/ControllerMaps@598,652,74,15": "514a0673e41d64fa",
+    "LooseSprites/ControllerMaps@598,874,74,15": "36dbe8d377aadee9",
+    "LooseSprites/ControllerMaps@598,940,74,15": "514a0673e41d64fa",
+    "LooseSprites/Cursors@0,438,10,10": "690e0ce1cde73527",
+    "LooseSprites/Cursors@17,412,14,14": "e157f2a7666500f5",
+    "LooseSprites/Cursors@27,1368,61,21": "1ec5fb11ad4009e2",
+    "LooseSprites/Cursors@29,1369,58,18": "4c78f5238cec4dfe",
+    "LooseSprites/Cursors@144,440,15,8": "1351a27818868617",
+    "LooseSprites/Cursors@187,437,65,20": "b792b3e069fef7fa",
+    "LooseSprites/Cursors@188,438,32,9": "c765c63b4da2986a",
+    "LooseSprites/Cursors@188,447,32,11": "e2a01d9804b3bffb",
+    "LooseSprites/Cursors@207,409,18,9": "0f04fce2d9ed2269",
+    "LooseSprites/Cursors@220,437,34,10": "be0579942ce3e546",
+    "LooseSprites/Cursors@220,447,34,11": "4f5eef4fffe48d16",
+    "LooseSprites/Cursors@271,410,6,7": "32aa5391d2356784",
+    "LooseSprites/Cursors@276,4,37,9": "0981221103be3510",
+    "LooseSprites/Cursors@276,37,37,9": "8ea00cc79a14f9e9",
+    "LooseSprites/Cursors@276,70,37,9": "427b856d2c56b03f",
+    "LooseSprites/Cursors@296,430,18,7": "85109474bf83f4ab",
+    "LooseSprites/Cursors@296,431,17,6": "935c34bd1c79b699",
+    "LooseSprites/Cursors@318,4,37,9": "ee529907f004ec23",
+    "LooseSprites/Cursors@318,37,37,9": "333b62373601d2b1",
+    "LooseSprites/Cursors@318,411,45,7": "50c45a20001696d5",
+    "LooseSprites/Cursors@319,412,19,5": "52793796b4fc5683",
+    "LooseSprites/Cursors@342,412,21,5": "996fdde2238f62a6",
+    "LooseSprites/Cursors@342,478,5,8": "174566a9780002b4",
+    "LooseSprites/Cursors@409,478,7,7": "fce6854afb51f5dc",
+    "LooseSprites/Cursors@545,1921,53,19": "ef44d33f44483467",
+    "LooseSprites/Cursors@608,1730,32,28": "639c57a91b25700d",
+    "LooseSprites/JojaCDForm@172,54,66,23": "da7f4f8058c6767c",
+    "LooseSprites/JojaCDForm@172,57,100,15": "d205d7deb11deac0",
+    "LooseSprites/MobileAtlas_manually_made@33,169,5,7": "0e0fe78bee9e2d89",
+    "LooseSprites/MobileAtlas_manually_made@34,49,5,8": "174566a9780002b4",
+    "LooseSprites/Movies@16,896,90,50": "81279e0b5f9c4bb2",
+    "LooseSprites/Movies@17,514,88,54": "843e908a6624f353",
+    "LooseSprites/Movies@17,514,89,54": "bc25a9f53b7713f5",
+    "LooseSprites/Movies@17,640,88,50": "f451cb0ac3987fce",
+    "LooseSprites/Movies@31,90,15,6": "2a6adc559fd08d81",
+    "LooseSprites/Movies@34,805,55,18": "e36215216e9eb296",
+    "Maps/FishingDerbyTiles@69,134,54,33": "71e9f2f0740be0a8",
+    "Maps/desert_festival_tilesheet_text@4,1,39,11": "e4a9b53340aade06",
+    "Maps/desert_festival_tilesheet_text@4,2,39,11": "7effeaa990c5beb5",
+    "Maps/fall_outdoorsTileSheet@176,288,16,30": "28c4ac9611aab1a5",
+    "Maps/fall_outdoorsTileSheet@187,294,3,4": "e23a172ab98e2018",
+    "Maps/fall_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/fall_town@194,997,60,35": "e61f3a33edfc3240",
+    "Maps/fall_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/fall_town@258,8,29,15": "d1859932dcd4be37",
+    "Maps/fall_town@258,10,29,10": "115a625995a91985",
+    "Maps/spring_outdoorsTileSheet@176,288,16,30": "92ff10c3bea1a3b5",
+    "Maps/spring_outdoorsTileSheet@187,294,3,4": "d7578cc315c17aa3",
+    "Maps/spring_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/spring_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/spring_town@258,10,29,10": "da3df67b9b1eecbc",
+    "Maps/summer_outdoorsTileSheet@176,288,16,30": "fba77c8b89ef5a9f",
+    "Maps/summer_outdoorsTileSheet@187,294,3,4": "edf062656d0ab542",
+    "Maps/summer_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/summer_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/summer_town@258,10,29,10": "da3df67b9b1eecbc",
+    "Maps/townInterior@145,434,12,6": "9e0c089fe27ab611",
+    "Maps/winter_outdoorsTileSheet@176,288,16,31": "bdb834bfeeeb0f1d",
+    "Maps/winter_outdoorsTileSheet@187,294,3,4": "a1863865173191ad",
+    "Maps/winter_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/winter_town@194,998,60,10": "16838d598c1b7b39",
+    "Minigames/Intro@72,205,22,11": "34ec45b668409758",
+    "Minigames/jojacorps@509,743,82,25": "3ec6dea7ab626e64"
+  },
+  "images": {
+    "Fonts/SmallFont": {
+      "size": [
+        256,
+        260
+      ],
+      "hash": "7b2a3cdec317658c"
+    },
+    "Fonts/SmallFont.de-DE": {
+      "size": [
+        256,
+        260
+      ],
+      "hash": "7b2a3cdec317658c"
+    },
+    "Fonts/SmallFont.es-ES": {
+      "size": [
+        256,
+        260
+      ],
+      "hash": "7b2a3cdec317658c"
+    },
+    "Fonts/SmallFont.fr-FR": {
+      "size": [
+        512,
+        276
+      ],
+      "hash": "3d363b736688635c"
+    },
+    "Fonts/SmallFont.hu-HU": {
+      "size": [
+        512,
+        276
+      ],
+      "hash": "ea3a39a493b9c508"
+    },
+    "Fonts/SmallFont.ja-JP": {
+      "size": [
+        2048,
+        672
+      ],
+      "hash": "2bf431fc8a84356f"
+    },
+    "Fonts/SmallFont.ko-KR": {
+      "size": [
+        1024,
+        1108
+      ],
+      "hash": "bd3058b2dc9c4912"
+    },
+    "Fonts/SmallFont.pt-BR": {
+      "size": [
+        256,
+        228
+      ],
+      "hash": "af4c136426c5fc15"
+    },
+    "Fonts/SmallFont.ru-RU": {
+      "size": [
+        1024,
+        320
+      ],
+      "hash": "7674376d7712d7d0"
+    },
+    "Fonts/SmallFont.tr-TR": {
+      "size": [
+        512,
+        280
+      ],
+      "hash": "942a5f15ebb6a938"
+    },
+    "Fonts/SmallFont.zh-CN": {
+      "size": [
+        2048,
+        1404
+      ],
+      "hash": "9e2611a3e3d0f359"
+    },
+    "Fonts/SpriteFont1": {
+      "size": [
+        512,
+        272
+      ],
+      "hash": "df7b0fa1fefe49a3"
+    },
+    "Fonts/SpriteFont1.de-DE": {
+      "size": [
+        256,
+        260
+      ],
+      "hash": "7b2a3cdec317658c"
+    },
+    "Fonts/SpriteFont1.es-ES": {
+      "size": [
+        512,
+        272
+      ],
+      "hash": "df7b0fa1fefe49a3"
+    },
+    "Fonts/SpriteFont1.fr-FR": {
+      "size": [
+        512,
+        576
+      ],
+      "hash": "b019d3b4e11e5f58"
+    },
+    "Fonts/SpriteFont1.hu-HU": {
+      "size": [
+        512,
+        576
+      ],
+      "hash": "d0809776d8e2bf60"
+    },
+    "Fonts/SpriteFont1.ja-JP": {
+      "size": [
+        2048,
+        940
+      ],
+      "hash": "5b49340313fe9518"
+    },
+    "Fonts/SpriteFont1.ko-KR": {
+      "size": [
+        2048,
+        900
+      ],
+      "hash": "d4b6224bf9689fec"
+    },
+    "Fonts/SpriteFont1.pt-BR": {
+      "size": [
+        512,
+        236
+      ],
+      "hash": "770f4f6ea71ad6b7"
+    },
+    "Fonts/SpriteFont1.ru-RU": {
+      "size": [
+        1024,
+        320
+      ],
+      "hash": "7674376d7712d7d0"
+    },
+    "Fonts/SpriteFont1.tr-TR": {
+      "size": [
+        512,
+        580
+      ],
+      "hash": "38997861c381a912"
+    },
+    "Fonts/SpriteFont1.zh-CN": {
+      "size": [
+        2048,
+        2236
+      ],
+      "hash": "5311f7416e7a89c2"
+    },
+    "Fonts/tinyFont": {
+      "size": [
+        512,
+        196
+      ],
+      "hash": "08eff67984e83296"
+    },
+    "LooseSprites/Billboard": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "b90e0371c56bed62"
+    },
+    "LooseSprites/Billboard.de-DE": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "dec79e53ba401907"
+    },
+    "LooseSprites/Billboard.es-ES": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "9358a298e2abcfab"
+    },
+    "LooseSprites/Billboard.fr-FR": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "7b375e0ce2f2600d"
+    },
+    "LooseSprites/Billboard.hu-HU": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "1fb5664e9f2a30d6"
+    },
+    "LooseSprites/Billboard.it-IT": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "bb6e3317c69f5cfd"
+    },
+    "LooseSprites/Billboard.ja-JP": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "eae8dbc0758febaf"
+    },
+    "LooseSprites/Billboard.ko-KR": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "b65e7e136e4cacff"
+    },
+    "LooseSprites/Billboard.pt-BR": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "924bb783b7cff9ef"
+    },
+    "LooseSprites/Billboard.ru-RU": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "3c01e1a92bbac35c"
+    },
+    "LooseSprites/Billboard.tr-TR": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "cd30d87ff72130b7"
+    },
+    "LooseSprites/Billboard.zh-CN": {
+      "size": [
+        338,
+        512
+      ],
+      "hash": "3e555bd0aafd104c"
+    },
+    "LooseSprites/ControllerMaps": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "e30f104f00e41728"
+    },
+    "LooseSprites/ControllerMaps.de-DE": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "25dcf54314d9cc2c"
+    },
+    "LooseSprites/ControllerMaps.es-ES": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "0623b52b56fbb9ab"
+    },
+    "LooseSprites/ControllerMaps.fr-FR": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "468a389c8f54ae2d"
+    },
+    "LooseSprites/ControllerMaps.hu-HU": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "8ab47b817b10895b"
+    },
+    "LooseSprites/ControllerMaps.it-IT": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "2b70bc5d9acde1a0"
+    },
+    "LooseSprites/ControllerMaps.ja-JP": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "50fae52b4b9f6fca"
+    },
+    "LooseSprites/ControllerMaps.ko-KR": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "21b9b62339438a52"
+    },
+    "LooseSprites/ControllerMaps.pt-BR": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "362885bc59daa852"
+    },
+    "LooseSprites/ControllerMaps.ru-RU": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "bf3c43afdc6b19b8"
+    },
+    "LooseSprites/ControllerMaps.tr-TR": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "b8b706908329e4c6"
+    },
+    "LooseSprites/ControllerMaps.zh-CN": {
+      "size": [
+        841,
+        1152
+      ],
+      "hash": "700f058bfd00c66e"
+    },
+    "LooseSprites/Cursors": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "2fc63d01e3c9bbb9"
+    },
+    "LooseSprites/Cursors.de-DE": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "eb11d7ce3cd369be"
+    },
+    "LooseSprites/Cursors.es-ES": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "11463c7e83d90ae8"
+    },
+    "LooseSprites/Cursors.fr-FR": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "8a45d64e6c749541"
+    },
+    "LooseSprites/Cursors.hu-HU": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "11077fe5d532ef1c"
+    },
+    "LooseSprites/Cursors.it-IT": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "5c2f53a899591655"
+    },
+    "LooseSprites/Cursors.ja-JP": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "e9d6e2766dae2d8c"
+    },
+    "LooseSprites/Cursors.ko-KR": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "898947705b842cc6"
+    },
+    "LooseSprites/Cursors.pt-BR": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "5d0bb86d7b3360b0"
+    },
+    "LooseSprites/Cursors.ru-RU": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "8c7bbce337ab54e9"
+    },
+    "LooseSprites/Cursors.tr-TR": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "a1a63ca21beaf881"
+    },
+    "LooseSprites/Cursors.zh-CN": {
+      "size": [
+        704,
+        2256
+      ],
+      "hash": "7abe57ad9b58015b"
+    },
+    "LooseSprites/JojaCDForm": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "4636bdb56a6dd65c"
+    },
+    "LooseSprites/JojaCDForm.de-DE": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "eaf8312f0d139256"
+    },
+    "LooseSprites/JojaCDForm.es-ES": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "0295338670eb93e6"
+    },
+    "LooseSprites/JojaCDForm.fr-FR": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "82c9d8e62994000d"
+    },
+    "LooseSprites/JojaCDForm.hu-HU": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "8e7c7af0b052d1d9"
+    },
+    "LooseSprites/JojaCDForm.it-IT": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "6f308d9a0b1111f1"
+    },
+    "LooseSprites/JojaCDForm.ja-JP": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "74883c9bcb97a2b0"
+    },
+    "LooseSprites/JojaCDForm.ko-KR": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "c65ba8ed94675ac2"
+    },
+    "LooseSprites/JojaCDForm.pt-BR": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "acb785263d5f6739"
+    },
+    "LooseSprites/JojaCDForm.ru-RU": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "0aa9a4eaa0f0ed0a"
+    },
+    "LooseSprites/JojaCDForm.tr-TR": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "e2e0a2c42088c3e6"
+    },
+    "LooseSprites/JojaCDForm.zh-CN": {
+      "size": [
+        320,
+        160
+      ],
+      "hash": "820126b986f020ce"
+    },
+    "LooseSprites/LanguageButtons": {
+      "size": [
+        348,
+        546
+      ],
+      "hash": "71fd90a41d1e9ba1"
+    },
+    "LooseSprites/MobileAtlas_manually_made": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "7531486a4471c76e"
+    },
+    "LooseSprites/MobileAtlas_manually_made.de-DE": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "111f1e17b0cf8188"
+    },
+    "LooseSprites/MobileAtlas_manually_made.es-ES": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "22f78c2b18529303"
+    },
+    "LooseSprites/MobileAtlas_manually_made.fr-FR": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "9099aa000c361391"
+    },
+    "LooseSprites/MobileAtlas_manually_made.hu-HU": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "75d29304dc6ff555"
+    },
+    "LooseSprites/MobileAtlas_manually_made.it-IT": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "c0ea5b6c2d45d10b"
+    },
+    "LooseSprites/MobileAtlas_manually_made.ko-KR": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "fc529f179be8794e"
+    },
+    "LooseSprites/MobileAtlas_manually_made.pt-BR": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "7603fb07d4caed92"
+    },
+    "LooseSprites/MobileAtlas_manually_made.ru-RU": {
+      "size": [
+        256,
+        512
+      ],
+      "hash": "c0aa264ac93176e7"
+    },
+    "LooseSprites/Movies": {
+      "size": [
+        512,
+        1024
+      ],
+      "hash": "41884c21f46528e5"
+    },
+    "LooseSprites/Movies.ru-RU": {
+      "size": [
+        512,
+        1024
+      ],
+      "hash": "ad89f35564c8cbad"
+    },
+    "LooseSprites/font_bold": {
+      "size": [
+        128,
+        592
+      ],
+      "hash": "59e8d68a0bbd4ea0"
+    },
+    "LooseSprites/font_colored": {
+      "size": [
+        128,
+        592
+      ],
+      "hash": "07e13ab4a022bf7f"
+    },
+    "Maps/FishingDerbyTiles": {
+      "size": [
+        128,
+        256
+      ],
+      "hash": "434fd9354fa00ce1"
+    },
+    "Maps/FishingDerbyTiles.fr-FR": {
+      "size": [
+        128,
+        256
+      ],
+      "hash": "3c9e31759c328df6"
+    },
+    "Maps/FishingDerbyTiles.ru-RU": {
+      "size": [
+        128,
+        256
+      ],
+      "hash": "69981e5f1cdb2162"
+    },
+    "Maps/desert_festival_tilesheet_text": {
+      "size": [
+        128,
+        128
+      ],
+      "hash": "bcbaf7bd002a5dda"
+    },
+    "Maps/desert_festival_tilesheet_text.zh-CN": {
+      "size": [
+        128,
+        128
+      ],
+      "hash": "6fb35c852cd2acfc"
+    },
+    "Maps/fall_outdoorsTileSheet": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "521d1990b0633b3b"
+    },
+    "Maps/fall_outdoorsTileSheet.es-ES": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "48fdf3bab7f4da8c"
+    },
+    "Maps/fall_outdoorsTileSheet.fr-FR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "7a3545535b301de0"
+    },
+    "Maps/fall_outdoorsTileSheet.hu-HU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "4ed7e078876a602c"
+    },
+    "Maps/fall_outdoorsTileSheet.it-IT": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "89fb480dc85e8785"
+    },
+    "Maps/fall_outdoorsTileSheet.ja-JP": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "6239df6a3eead360"
+    },
+    "Maps/fall_outdoorsTileSheet.ko-KR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "320caa14db96bb6b"
+    },
+    "Maps/fall_outdoorsTileSheet.pt-BR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "197cc9a8968db146"
+    },
+    "Maps/fall_outdoorsTileSheet.ru-RU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "b92ea96544780b57"
+    },
+    "Maps/fall_outdoorsTileSheet.tr-TR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "2389ddcae6600a95"
+    },
+    "Maps/fall_outdoorsTileSheet.zh-CN": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "8fdcf3eff23cdb9f"
+    },
+    "Maps/fall_town": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "42fba22d0b0c9660"
+    },
+    "Maps/fall_town.es-ES": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "047272e83a81eb6a"
+    },
+    "Maps/fall_town.fr-FR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "a38229f4c87c7953"
+    },
+    "Maps/fall_town.hu-HU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "5abb2071b84a1b6c"
+    },
+    "Maps/fall_town.it-IT": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "bfd6a23c2dc61db3"
+    },
+    "Maps/fall_town.ja-JP": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "686ced10d6d22c7b"
+    },
+    "Maps/fall_town.ko-KR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "b46bc9023cab5972"
+    },
+    "Maps/fall_town.pt-BR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "d1001c0b194dc05f"
+    },
+    "Maps/fall_town.ru-RU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "5e79c26b17793d79"
+    },
+    "Maps/fall_town.tr-TR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "93b5b9eaed3afeb3"
+    },
+    "Maps/fall_town.zh-CN": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "019e941b4c1f637f"
+    },
+    "Maps/spring_outdoorsTileSheet": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "ce475bf3c69092ff"
+    },
+    "Maps/spring_outdoorsTileSheet.es-ES": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "8a7ee998c9865f46"
+    },
+    "Maps/spring_outdoorsTileSheet.fr-FR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "538c3ff54ddd63b5"
+    },
+    "Maps/spring_outdoorsTileSheet.hu-HU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "81ecf9f9183b2522"
+    },
+    "Maps/spring_outdoorsTileSheet.it-IT": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "11c001a66a47ade8"
+    },
+    "Maps/spring_outdoorsTileSheet.ja-JP": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "a42d37639c6f0194"
+    },
+    "Maps/spring_outdoorsTileSheet.ko-KR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "42a04bd4c6a2432b"
+    },
+    "Maps/spring_outdoorsTileSheet.pt-BR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "7c51248b7380e461"
+    },
+    "Maps/spring_outdoorsTileSheet.ru-RU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "3bb16107f6023c71"
+    },
+    "Maps/spring_outdoorsTileSheet.tr-TR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "008836a8fc812d66"
+    },
+    "Maps/spring_outdoorsTileSheet.zh-CN": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "32db82306702b75c"
+    },
+    "Maps/spring_town": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "6f14f4f7f1f1c4ce"
+    },
+    "Maps/spring_town.es-ES": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "c02ff1a4413e402c"
+    },
+    "Maps/spring_town.fr-FR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "b497bfb23e5aeccd"
+    },
+    "Maps/spring_town.hu-HU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "8d873d00f9fbef35"
+    },
+    "Maps/spring_town.it-IT": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "28cb6a8568bd3ff4"
+    },
+    "Maps/spring_town.ja-JP": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "2bbc109f233ee9ae"
+    },
+    "Maps/spring_town.ko-KR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "fec91b06f6858a00"
+    },
+    "Maps/spring_town.pt-BR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "5d12a0e861440dd7"
+    },
+    "Maps/spring_town.ru-RU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "c526b2e1b172e7e7"
+    },
+    "Maps/spring_town.tr-TR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "9244c6ac751df9d5"
+    },
+    "Maps/spring_town.zh-CN": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "44a644c95988c761"
+    },
+    "Maps/summer_outdoorsTileSheet": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "d24dcde65466c90a"
+    },
+    "Maps/summer_outdoorsTileSheet.es-ES": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "feff99c6660d1ef5"
+    },
+    "Maps/summer_outdoorsTileSheet.fr-FR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "337d640f35a2a9d5"
+    },
+    "Maps/summer_outdoorsTileSheet.hu-HU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "f8657a005e6d926c"
+    },
+    "Maps/summer_outdoorsTileSheet.it-IT": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "5d95eccfd1d785aa"
+    },
+    "Maps/summer_outdoorsTileSheet.ja-JP": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "703d5b1de2442817"
+    },
+    "Maps/summer_outdoorsTileSheet.ko-KR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "e3b6bf069f5df61b"
+    },
+    "Maps/summer_outdoorsTileSheet.pt-BR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "8a2cd786eaa0b288"
+    },
+    "Maps/summer_outdoorsTileSheet.ru-RU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "162407aa1c87fad2"
+    },
+    "Maps/summer_outdoorsTileSheet.tr-TR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "57cefc9d48aeaefa"
+    },
+    "Maps/summer_outdoorsTileSheet.zh-CN": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "8851f4761d7eacf2"
+    },
+    "Maps/summer_town": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "c15c27ec0cfa1841"
+    },
+    "Maps/summer_town.es-ES": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "9c4da121e0b9e30a"
+    },
+    "Maps/summer_town.fr-FR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "37b21586eb1e06bb"
+    },
+    "Maps/summer_town.hu-HU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "603bf3501ff830ff"
+    },
+    "Maps/summer_town.it-IT": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "e5ad43c5d90f6dcf"
+    },
+    "Maps/summer_town.ja-JP": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "61d084c907e22db0"
+    },
+    "Maps/summer_town.ko-KR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "e586004c019bb508"
+    },
+    "Maps/summer_town.pt-BR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "228c0ed47d1b6c61"
+    },
+    "Maps/summer_town.ru-RU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "c05ead902c6e0051"
+    },
+    "Maps/summer_town.tr-TR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "0015666f2482e059"
+    },
+    "Maps/summer_town.zh-CN": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "7d4449c38b645777"
+    },
+    "Maps/townInterior": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "28c543c52ab2417b"
+    },
+    "Maps/townInterior.de-DE": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "d37099f9e871a1c0"
+    },
+    "Maps/townInterior.es-ES": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "01d9131969b9b80a"
+    },
+    "Maps/townInterior.fr-FR": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "67bb923107867541"
+    },
+    "Maps/townInterior.hu-HU": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "d32e1f95582fb333"
+    },
+    "Maps/townInterior.it-IT": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "2e7db35a963d8d7a"
+    },
+    "Maps/townInterior.ja-JP": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "2577ba2fbcafb199"
+    },
+    "Maps/townInterior.ko-KR": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "3d36066e2b77ff9b"
+    },
+    "Maps/townInterior.pt-BR": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "6c8af0f30486e300"
+    },
+    "Maps/townInterior.ru-RU": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "fd84819f03c563da"
+    },
+    "Maps/townInterior.tr-TR": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "20c7ffd6d42828c7"
+    },
+    "Maps/townInterior.zh-CN": {
+      "size": [
+        512,
+        1088
+      ],
+      "hash": "e576bb9fc939f251"
+    },
+    "Maps/winter_outdoorsTileSheet": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "905ff41f023d63e9"
+    },
+    "Maps/winter_outdoorsTileSheet.es-ES": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "00cb154a70a8ece2"
+    },
+    "Maps/winter_outdoorsTileSheet.fr-FR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "0385c045c70a07ef"
+    },
+    "Maps/winter_outdoorsTileSheet.hu-HU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "0ecb4ed97de9a56a"
+    },
+    "Maps/winter_outdoorsTileSheet.it-IT": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "5afc6cfba2ef48d3"
+    },
+    "Maps/winter_outdoorsTileSheet.ja-JP": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "e71745680c3d8396"
+    },
+    "Maps/winter_outdoorsTileSheet.ko-KR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "5ec2bc0f326b566a"
+    },
+    "Maps/winter_outdoorsTileSheet.pt-BR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "f70700cc8eafabd1"
+    },
+    "Maps/winter_outdoorsTileSheet.ru-RU": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "2be8b333814b3713"
+    },
+    "Maps/winter_outdoorsTileSheet.tr-TR": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "a1e92ae2885923bd"
+    },
+    "Maps/winter_outdoorsTileSheet.zh-CN": {
+      "size": [
+        400,
+        1264
+      ],
+      "hash": "428b12dabbfd868d"
+    },
+    "Maps/winter_town": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "86946ab5cf4519ae"
+    },
+    "Maps/winter_town.es-ES": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "120708c75b6a8984"
+    },
+    "Maps/winter_town.fr-FR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "20b7821704530e13"
+    },
+    "Maps/winter_town.hu-HU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "be762d28ecabab52"
+    },
+    "Maps/winter_town.it-IT": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "688bde7926fcfcb6"
+    },
+    "Maps/winter_town.ja-JP": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "340e90c933e2825c"
+    },
+    "Maps/winter_town.ko-KR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "eb1b30db848b521d"
+    },
+    "Maps/winter_town.pt-BR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "5b6916a049cf6e9a"
+    },
+    "Maps/winter_town.ru-RU": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "a112f8646d7ca1c0"
+    },
+    "Maps/winter_town.tr-TR": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "3420bd4671168daf"
+    },
+    "Maps/winter_town.zh-CN": {
+      "size": [
+        512,
+        1152
+      ],
+      "hash": "32db5401f3b92845"
+    },
+    "Minigames/Intro": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "5d0632919f65fd78"
+    },
+    "Minigames/Intro.de-DE": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "6ef7da6a66afae3a"
+    },
+    "Minigames/Intro.es-ES": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "9df4d386ec6be6b6"
+    },
+    "Minigames/Intro.fr-FR": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "81bf0730374dacac"
+    },
+    "Minigames/Intro.hu-HU": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "fbb0f9be4b47c367"
+    },
+    "Minigames/Intro.ja-JP": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "4a2a62f7e4893186"
+    },
+    "Minigames/Intro.ko-KR": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "9bc2301d6c52b588"
+    },
+    "Minigames/Intro.pt-BR": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "2657714ad1ce682f"
+    },
+    "Minigames/Intro.ru-RU": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "f00220da1a008cf1"
+    },
+    "Minigames/Intro.zh-CN": {
+      "size": [
+        240,
+        357
+      ],
+      "hash": "322758638100b6ae"
+    },
+    "Minigames/TitleButtons": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "ed9d855a4f825ca8"
+    },
+    "Minigames/TitleButtons.de-DE": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "fbf2e9b71fc7bc3f"
+    },
+    "Minigames/TitleButtons.es-ES": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "da5b423ec2d1ea9a"
+    },
+    "Minigames/TitleButtons.fr-FR": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "e4fd43047cdb3220"
+    },
+    "Minigames/TitleButtons.hu-HU": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "94c5feb50a382531"
+    },
+    "Minigames/TitleButtons.it-IT": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "35641251c60e70ac"
+    },
+    "Minigames/TitleButtons.ja-JP": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "0ac10e46fd663b07"
+    },
+    "Minigames/TitleButtons.ko-KR": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "4f343f7065644598"
+    },
+    "Minigames/TitleButtons.pt-BR": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "20c557174234051d"
+    },
+    "Minigames/TitleButtons.ru-RU": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "70387741e862b9e8"
+    },
+    "Minigames/TitleButtons.tr-TR": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "ef375e692571a933"
+    },
+    "Minigames/TitleButtons.zh-CN": {
+      "size": [
+        400,
+        655
+      ],
+      "hash": "81b5e6a14c5de0b5"
+    },
+    "Minigames/jojacorps": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "5ccbae047f341273"
+    },
+    "Minigames/jojacorps.es-ES": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "c59f50cf23dc3ee9"
+    },
+    "Minigames/jojacorps.fr-FR": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "ab9b1e2643d7ee01"
+    },
+    "Minigames/jojacorps.hu-HU": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "e5d2743c8ed8906c"
+    },
+    "Minigames/jojacorps.ja-JP": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "5680c5e279f8725b"
+    },
+    "Minigames/jojacorps.ko-KR": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "28343d0ba8b08371"
+    },
+    "Minigames/jojacorps.pt-BR": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "43e4557984d616c3"
+    },
+    "Minigames/jojacorps.ru-RU": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "9159feb56b141966"
+    },
+    "Minigames/jojacorps.zh-CN": {
+      "size": [
+        1200,
+        800
+      ],
+      "hash": "b77d1daa9094bd36"
+    }
+  },
+  "data": {
+    "Fonts/SpriteFont1": "f0a0c084004fbbb8",
+    "Fonts/SmallFont": "7a3c39babdef10b2",
+    "Fonts/tinyFont": "0373565b6d5c1603"
+  }
+}

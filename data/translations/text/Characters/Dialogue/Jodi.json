@@ -1,0 +1,271 @@
+{
+  "asset": "Characters/Dialogue/Jodi",
+  "rows": {
+    "2_1": {
+      "et": "Mu mees Kent on sõdur ja teenib välismaal. Sellepärast ta praegu siin polegi.#$b#Ma tean, et ta tuleb pärast teenistuse lõppu turvaliselt tagasi!!#$e#Kas sul on midagi vaja?",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab2b88254c4bc868"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Aa… Kas sa oled kindel, et tahad nii kallist asja ära anda? Noh, aitäh!",
+      "source": "real-spelling-punct",
+      "en_hash": "80d5ff781fc03427"
+    },
+    "Fri": {
+      "et": "$d Joja#JojaMarti toit ei pruugi mu perele kõige tervislikum olla, aga nii madalate hindade juures oleks hullus mujalt osta!|Pierre'i poe toit on palju värskem ja tervislikum kui miski, mida ma kunagi JojaMartist ostsin. Aga neid odavaid Joja hindu ma küll igatsen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ac8e55f3a7500c1"
+    },
+    "GreenRain": {
+      "et": "Kas sinuga on kõik korras? Me pole kunagi midagi sellist näinud…$s#$e#Tahaks, et mu mees oleks siin. Tema teaks täpselt, mida teha.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2336c850edfb0ba2"
+    },
+    "GreenRain_2": {
+      "et": "Vincent tõusis vara, et vihma kätte mängima minna. Loodan lihtsalt, et neil on õigus ja see on täiesti ohutu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "22dfc9880275d7e3"
+    },
+    "Introduction": {
+      "et": "Oh! Sa pole päris selline, nagu ma ette kujutasin… aga see on okei! Mina olen Jodi.#$e#See on vaikne väike linn, nii et on väga põnev, kui keegi uus siia kolib! Talunik siin kandis võib tõesti palju muuta.",
+      "source": "real-spelling-punct",
+      "en_hash": "882be8d7dd3e1c1e"
+    },
+    "Mon2": {
+      "et": "$d kent#Käisin eile Yoba altari juures tänamas, et mu mees turvaliselt tagasi tuli.|Käisin eile Yoba altari juures palumas, et mu mees turvaliselt tagasi tuleks.#$e#Püüan positiivseks jääda, aga vahel on raske.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e11e3dde5c89254"
+    },
+    "Mon6": {
+      "et": "Tore on pere omada… aga ma valetaksin, kui ütleksin, et ma kunagi nooruse vabadust ei igatse…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "31a418c7036342a9"
+    },
+    "Mon": {
+      "et": "Kodu korras hoidmine on raske töö… aga keegi peab seda tegema.#$e#Jah?",
+      "source": "real-spelling-punct",
+      "en_hash": "ed77ce204e93282d"
+    },
+    "Resort": {
+      "et": "Vaade võtab hinge kinni! Sügavsinine, nii kaugele kui silm ulatub…",
+      "source": "real-spelling-punct",
+      "en_hash": "8f09a785d56eba55"
+    },
+    "Resort_Bar": {
+      "et": "Meile kõigile meeldib, kui Gus kohale tuleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a97dce6f16f274c8"
+    },
+    "Resort_Entering": {
+      "et": "Milline maiuspala!",
+      "source": "claude-opus-5-5",
+      "en_hash": "60ae232d2d6200f4"
+    },
+    "Resort_Leaving": {
+      "et": "Ma arvan, et teen täna õhtul mereande.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "5f2a37e33bf7db93"
+    },
+    "Sat4": {
+      "et": "Mul on nii hea meel, et sa püüad seda vana talu korda teha.#$e#Kui sul kõik korras on, annab see meie kogukonnale palju juurde!$h#$e#Aga see tähendab sulle palju tööd.#$e#Head aega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "02129c1c2ca0cf76"
+    },
+    "Sat": {
+      "et": "Tere.#$e#Kas sul on midagi vaja?",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d6618e59d7763ea"
+    },
+    "Sun8": {
+      "et": "Nägin unes, et olin täiesti vaba ja polnud kellelegi peale enda midagi võlgu…#$b#…Siis ärkasin ja sain aru, et mind ootab terve päev kodutöid…$s#$e#Aga ma ei kahetse, et mul on pere, @... Sam ja Vincent on mulle kõik!",
+      "source": "real-spelling-punct",
+      "en_hash": "826a956165105f8e"
+    },
+    "Sun": {
+      "et": "#$c .5#Teen täna kodutöödest pausi.$h#$e#Võtan täna vaba päeva.$h#$e#Kui ma üldse õues ei käi, lähen hulluks!#$e#Pealegi ei taha ma, et mu jalad lõdvaks muutuksid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5cfd2a98201ffb64"
+    },
+    "Thu6": {
+      "et": "Kuhu küll kogu aeg kaob? *ohe*#$e#Mäletan, kui Sam oli mähkmetega väike beebi. Ta oli nii armas väike laps.$s#$e#Ära talle ütle, et ma seda ütlesin.$h#$e#Sulle vist tõesti meeldib minuga rääkida, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "740ebfe74169f6d4"
+    },
+    "Thu": {
+      "et": "Nii et sa oled talunik, mis? Huvitav.#$e#Ma pole kunagi varem talunikku kohanud.#$e#Võib-olla saad mulle kunagi õpetada, kuidas köögivilju kasvatada.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "02a93120f67a51e3"
+    },
+    "Tue": {
+      "et": "Trenn on tervise jaoks tähtis. Leian selleks alati aega.#$e#Lapsevanemana pole mul endale eriti aega. Nii et püüan igast minutist kõik võtta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "826dc5e4901b983f"
+    },
+    "Wed4": {
+      "et": "Tahaks rohkem õues olla, aga tööd on nii palju.#$e#Hakkasin kummikindaid kandma, et käed pehmed püsiksid.#$e#Mida vanemaks saad, seda rohkem pead terve püsimiseks vaeva nägema.$s#$e#Olgu, head aega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fce473e312666dbf"
+    },
+    "Wed": {
+      "et": "Mis sa ütlesid? Kell on juba %time? Oi-oi!#$e#Mul on veel hunnik tööd teha!$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "a82ead4167a2627b"
+    },
+    "cc_Bus": {
+      "et": "Räägitakse, et buss sõidab jälle. Olen kindel, et Pam on selle üle rõõmus…#$b#Kuulsin, et ta hakkas pärast töö kaotamist rohkem jooma… nii et loodetavasti aitab see.",
+      "source": "real-spelling-punct",
+      "en_hash": "eeb8fdee73afc111"
+    },
+    "dating_Sam_memory_oneday": {
+      "et": "Kuulsin sinust ja Samist. Loodetavasti ta sulle muret ei valmista!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "27fb128d425004d2"
+    },
+    "eventSeen_58": {
+      "et": "Olen igal nädalal naistega aeroobikatunnis käinud…#$b#Hiljuti liitus tunniga keegi uus, aga ta pani meid kõiki vanduma, et me ei ütle, kes ta on!",
+      "source": "real-spelling-punct",
+      "en_hash": "68aa7e227cef587a"
+    },
+    "eventSeen_94": {
+      "et": "Aitäh veel kord selle kala eest! See oli üks parimaid, mida me ammu söönud oleme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2119228afec93422"
+    },
+    "eventSeen_101": {
+      "et": "Vaene Clint… räägitakse, et ta on Emilysse kõrvuni armunud, aga ma kuulsin, et Emily peab teda ainult sõbraks…",
+      "source": "real-spelling-punct",
+      "en_hash": "561c332013fa36b8"
+    },
+    "eventSeen_3102768": {
+      "et": "Penny on armas tüdruk. Ta on juba tükk aega Vincenti õpetaja olnud ja Vincent armastab teda väga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ccf7c95eff41d86"
+    },
+    "eventSeen_3910975": {
+      "et": "*sosin* Kas sa kuulsid Shanest? See on nii kohutav… Loodan, et tal läheb hästi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "881eca685df0514a"
+    },
+    "fall_Mon6": {
+      "et": "Peaksin tihemini mõtlema, kui hästi mul läheb. Meil on siin hea elu. Mõnel inimesel pole piisavalt süüa.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "26961c6e04bcb6ce"
+    },
+    "fall_Sun2": {
+      "et": "Kui sinust saab lapsevanem, pead oma vana eluviisi seljataha jätma.#$e#Võib-olla pole see päris tõsi… aga kui sa ei ole ettevaatlik, siis nii juhtub.",
+      "source": "real-spelling-punct",
+      "en_hash": "918c398243d25a8d"
+    },
+    "fall_Sun": {
+      "et": "Caroline ja mina oleme head sõbrad. Ma räägin talle kõike.",
+      "source": "claude-opus-5-5",
+      "en_hash": "326e055622fa1f5a"
+    },
+    "fall_Thu": {
+      "et": "Võib-olla olen poisse natuke ära hellitanud. Nad pole kunagi pidanud kodutöid tegema.#$e#Vist tahan, et nad saaksid oma lapsepõlve nautida, kuni veel saavad. Noh, Sam on küll juba peaaegu täiskasvanud mees.#$b#Loodan, et temast pole laiska inimest kasvanud. See ei lähe.$s#$e#Lapsevanem olla pole sugugi lihtne.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a330234ff6edf5bd"
+    },
+    "fall_Thu_inlaw_Sam": {
+      "et": "Kas Sam lihtsalt logeleb talus või aitab ka?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9273934f998ba67"
+    },
+    "married_Sam": {
+      "et": "Mul on sinu ja Sami üle nii hea meel. Ma arvan, et te sobite ideaalselt kokku!#$e#Ma ei arvanud, et seda kunagi ütlen… aga ma hakkan igatsema neid kohutavaid hääli Sami kitarrist…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "104890bfc87dcdb8"
+    },
+    "pamHouseUpgrade": {
+      "et": "Vau… Kuulsin, mida sa Pami heaks tegid… Oi-oi, huvitav, mida ta tegi, et sinu soosingu niimoodi võitis?$s#$e#…Tahaks, et mul oleks nii palju raha, mida ringi loopida…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "24c6d80959f74200"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Kas sa nägid Pami uut maja? Oi-oi… Tahaks, et mul oleks nii palju raha… Tahaksin vähemalt köögi ümber ehitada…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e58e55e4cf0337bc"
+    },
+    "reject_864": {
+      "et": "Mis see on? See näeb välja nagu üks Kenti sõjaaja sõpradest. Võib-olla peaksid seda talle näitama?",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb8a83785caaa4a6"
+    },
+    "summer_Mon": {
+      "et": "Suvi on tore, aga see tähendab ka rohkem tööd.#$e#Pean lisaks majatööle ka aeda korras hoidma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a6d5468a4c6fa98"
+    },
+    "summer_Sun": {
+      "et": "Mida ma küll õhtusöögiks teen?#$e#*ohe*…",
+      "source": "real-spelling-punct",
+      "en_hash": "50aaa94dc3c0a068"
+    },
+    "summer_Thu": {
+      "et": "Majatöö on tüütu, sest see ei saa kunagi valmis.#$e#Päev pärast põranda pühkimist on see jälle must.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31e89cd1977f4f42"
+    },
+    "summer_Tue": {
+      "et": "Tere.#$e#Kas sul on midagi vaja? Mul on natuke kiire.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d652a80daeebc74b"
+    },
+    "summer_Tue_inlaw_Sam": {
+      "et": "Kuidas mu väikesel Sammyl vanas talus läheb?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e60fb3c42d8de78"
+    },
+    "winter_Fri": {
+      "et": "Oleks tore vahel puhkusele minna…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b1fc2c6f4207ad60"
+    },
+    "winter_Mon": {
+      "et": "Lapsena armastasin lumes mängida. Ema olemise juures on tore see, et saan seda jälle nautida.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d64c0bb26e9e8681"
+    },
+    "winter_Sun": {
+      "et": "Kui ma oleksin rikas, palkaksin kõigepealt koristaja ja koka.#$e#Oi-oi, küll see oleks tore!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "38a37ebfb0ac44ea"
+    },
+    "winter_Thu8": {
+      "et": "Me kiirustasime abieluga natuke, sest Kent oli sõdur ja nii edasi… Ma ei saanud noorusest ja vabadusest peaaegu üldse osa ja nüüd on tagasi minekuks liiga hilja.$s#$e#Ma ei suuda uskuda, et ma sulle seda räägin.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "0670bf52c99c1f1c"
+    },
+    "winter_Thu": {
+      "et": "Sam teeb oma muusikaga palju lärmi. Loodan, et see naabreid ei sega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "680c30076005d7da"
+    },
+    "winter_Thu_inlaw_Sam": {
+      "et": "Kuidas Samil läheb? Pean tunnistama, et pärast tema välja kolimist on vähem süüa teha ja koristada…",
+      "source": "real-spelling-punct",
+      "en_hash": "b01cf26ff78f75dd"
+    },
+    "winter_Tue6": {
+      "et": "*ohe*… Vahel unistan elust üksi… ilma pereta, kelle eest hoolitseda. Kas see on kohutav?$s#$e#Ära kellelegi ütle.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "9277fdd5aeb85065"
+    },
+    "winter_Tue": {
+      "et": "Tere. Kas sa ei tüdine, kui inimesed kogu aeg su talu kohta küsivad?#$e#Mina vist tüdineksin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7010a89725752ad0"
+    },
+    "winter_Wed2": {
+      "et": "Mida ma lõbu pärast teen? Hmm… Hea küsimus.#$e#Mulle meeldib magada.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "acba01001468ede8"
+    },
+    "winter_Wed4_2": {
+      "et": "Kent on juba tükk aega kodus olnud, aga ta tundub ikka rahutu.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc0ce6d7db2175af"
+    }
+  },
+  "untranslated": {}
+}

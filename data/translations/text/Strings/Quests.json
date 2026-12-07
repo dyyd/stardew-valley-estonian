@@ -1,0 +1,16 @@
+{
+  "asset": "Strings/Quests",
+  "rows": {
+    "MessageFoundLostItem": {
+      "et": "Leidsid eseme: {0}. Vii see parem tagasi, {1} otsib seda kindlasti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed9a8b5e741b863e"
+    },
+    "ObjectiveReturnToNPC": {
+      "et": "Mine tagasi, sind ootab {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed41de1cf8a58c6b"
+    }
+  },
+  "untranslated": {}
+}

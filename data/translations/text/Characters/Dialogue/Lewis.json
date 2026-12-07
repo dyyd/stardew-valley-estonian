@@ -1,0 +1,361 @@
+{
+  "asset": "Characters/Dialogue/Lewis",
+  "rows": {
+    "AcceptBirthdayGift_Negative": {
+      "et": "Aa, sa mäletasid vana linnapea sünnipäeva… mis see on?$h#$b#Ee… noh, tead küll, mida öeldakse: „Tähtis on hool, mitte kink.“",
+      "source": "real-spelling-punct",
+      "en_hash": "74c19b6dcd3f3ad5"
+    },
+    "AcceptBirthdayGift_Positive": {
+      "et": "Aa, sa mäletasid vana linnapea sünnipäeva. See on sinust väga tähelepanelik. Ja kena kink ka!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f8eae55bb344442"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Olen elus palju teesid maitsnud, aga ükski pole olnud nii haruldane ja eriline kui see. Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "32807114e430173e"
+    },
+    "Fri": {
+      "et": "Loodan, et %farm talus läheb kõik hästi. Oleks kahju, kui kõik ära kuivaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b7bcf50d3a394b8"
+    },
+    "GreenRain": {
+      "et": "Rääkisin just kuberneriga telefonis… Väidetavalt peaks see vihm olema täiesti ohutu. Lihtsalt ebatavaline loodusnähtus.#$b#Ikkagi on mõned linlased paanikas, mis pole kunagi hea…",
+      "source": "real-spelling-punct",
+      "en_hash": "f788b3e0ae134a03"
+    },
+    "GreenRainFinished": {
+      "et": "Noh, see oli meie väikese linna jaoks alles põnevus! Mul on lihtsalt kergendus, et kõigiga on kõik korras.$h#$e#Kui see peaks kunagi uuesti juhtuma, oleme kõik vist natuke rahulikumad. See pole ju maailma lõpp!",
+      "source": "claude-opus-5-5",
+      "en_hash": "930884a71bf2795d"
+    },
+    "GreenRain_2": {
+      "et": "Vist võime neid ebatavalisi vihmasid igal aastal oodata. Ma arvan, et kõik on natuke rahulikumad, kui teavad, et see on lihtsalt osa loodusest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f6d6575a87cd53b"
+    },
+    "Introduction": {
+      "et": "Noh, kuidas su esimene öö vanas majakeses läks?#$e#Su vanaisa kurtis alati selle logu vana voodi üle. Aga ma arvan, et sügaval sisimas ta tegelikult armastas seda maja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a3ba4b6bff9a772"
+    },
+    "Mon": {
+      "et": "See on hea aastaaeg, et aiapidamisele mõelda, isegi meile, kes me pole talunikud.#$e# Org on kuulus mõne kõige ilusama kevadlille poolest!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "073409fe20752b39"
+    },
+    "Resort": {
+      "et": "See avaldab mulle muljet, @. Sa oled selle koha tõesti korda teinud!$h",
+      "source": "grok-review-auto",
+      "en_hash": "b7d03f3803121f2d"
+    },
+    "Resort_Bar": {
+      "et": "Hehe… Gus on tõesti oma elemendis.",
+      "source": "real-spelling-punct",
+      "en_hash": "1532dfb40c087412"
+    },
+    "Resort_Chair": {
+      "et": "Hehe… vaata seda kohta! Ma ei tea, kuidas sa sellega hakkama said, aga see väike puhkusepaik on kogu linna jututeema.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4a1dff54b674d001"
+    },
+    "Resort_Leaving": {
+      "et": "Kõik pardale! Sõidame tagasi orgu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b9cadaebafd5a9d"
+    },
+    "Resort_Shore": {
+      "et": "Sellised puhkusevõimalused võiksid kohalikku majandust tõesti edendada!#$e#Parem ma ei jää liiga kauaks päikese kätte, muidu mu vuntsid kuivavad ära.",
+      "source": "grok-review-auto",
+      "en_hash": "eba0879b3dbfa722"
+    },
+    "Saloon4": {
+      "et": "Tere õhtust, @! Tore näha, et puhkad kõrtsis. Vahel on hea endale hingetõmbeaega anda.$h#$b#Sinu vanaisa töötas alati liiga palju… Joon täna tema auks ühe õlle rohkem.",
+      "source": "owner-feedback",
+      "en_hash": "b04317831c380c02"
+    },
+    "Saloon": {
+      "et": "Tere õhtust! Tore näha, et sa linnarahvaga suhtled.#$b#Vahel on hea sisse astuda ja kuulda, mis uudist.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "01d6f19870acd4cd"
+    },
+    "Saloon_Entry": {
+      "et": "Tere, Gus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f06d2b1e7a7df2ff"
+    },
+    "Sat": {
+      "et": "Nädalavahetusel tunduvad kõik natuke rõõmsamad, kas pole?#$e#Mina olen küll tööl seitse päeva nädalas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "159e3ab547dec08d"
+    },
+    "Sun": {
+      "et": "Olen olnud Pelikanilinna linnapea üle kahekümne aasta!#$e#Valimistel ei kandideeri keegi minu vastu. Mulle meeldib mõelda, et see tähendab, et teen oma tööd hästi.#$e#Mulle meeldib linnapea olla.",
+      "source": "owner-feedback",
+      "en_hash": "25cda472be0b9ed3"
+    },
+    "Thu": {
+      "et": "Õhtuti võib kõrtsis päris lõbus olla. Vahel paneme isegi mündi muusikaautomaati *muheleb*$h#$e#Mulle meeldib umbes kord nädalas sisse astuda ja uudistega kursis olla.",
+      "source": "owner-feedback",
+      "en_hash": "9829d99e294a7294"
+    },
+    "Town_57_40": {
+      "et": "#$c .3#Oled nii vara linnas? Kas talutööd on juba tehtud?#$e#Tere hommikust! Vaatan nagu ikka oma aeda üle.$h#$c .5#Hmm… kas need on lehetäid?$s#$e#Hmm… loodan, et need pole kilptäid…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1638230ef4e181a0"
+    },
+    "Tue2": {
+      "et": "Iga aastaaja alguses pead eelmise aastaaja surnud taimed põllult ära koristama. Kõige lihtsam on seda teha vikatiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a7322a9066253ff"
+    },
+    "Tue": {
+      "et": "Pane lihtsalt kõik, mida tahad müüa, oma maja kõrval olevasse saatekasti.#$e#Mul on huvitav näha, mida sa sinna paned.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d6010d668092007"
+    },
+    "Wed": {
+      "et": "Hmm… maksude kogumine… *pomiseb* …kevadpidustuste kulud… *pomiseb*…$u#$e#Jah?",
+      "source": "real-spelling-punct",
+      "en_hash": "8126095e45e322c5"
+    },
+    "cc_Begin": {
+      "et": "*nuuh*… *nuuh*… Aa, tundub, et oled vanas kogukonnakeskuses aega veetnud. Hea teada, et keegi selle koha eest hoolitseb.",
+      "source": "real-spelling-punct",
+      "en_hash": "1df4bdc0d3dbcbf7"
+    },
+    "cc_Bridge": {
+      "et": "Kuidagi on see vana sild karjääri juurde nüüd parandatud.#$b#Olen jahmunud… Selle parandamiseks pidi olema vaja tervet meeskonda!#$b#Kes küll võis seda teha?",
+      "source": "real-spelling-punct",
+      "en_hash": "1d1af5bca4c52d36"
+    },
+    "cc_Bus": {
+      "et": "@, kas sa kuulsid? Paistab, et vana linnabuss hakkas üleöö jälle tööle!$h#$b#See vana asi on aastakümneid seisnud… See on tõesti suur mõistatus.",
+      "source": "real-spelling-punct",
+      "en_hash": "8a1835111df65ed6"
+    },
+    "cc_Complete": {
+      "et": "Ma pole kunagi tundnud oma kogukonna üle nii suurt uhkust. Sa oled Pelikanilinna heaks väga palju teinud, @.$h",
+      "source": "owner-feedback",
+      "en_hash": "4bddf8f8c3bb5e66"
+    },
+    "cropMatured_24": {
+      "et": "Hei, tegin oma õhtust tiiru ja märkasin, et su esimene pastinaak oli valmis. Palju õnne!",
+      "source": "claude-opus-5-5",
+      "en_hash": "93643bf2cf6cfc6a"
+    },
+    "cropMatured_254": {
+      "et": "Need melonid näevad %farm talus küll väga head välja!$h#$b#Tead, see oli kunagi üks su vanaisa lemmikvilju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "288cf6774be36f44"
+    },
+    "cropMatured_276": {
+      "et": "Miski ei ütle „sügis“ nii hästi kui kõrvits, kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "6d92fa48d3c88164"
+    },
+    "divorced_once": {
+      "et": "Lahutuse paberid on kõik korras. Kahju, et asjad ei läinud nii, nagu lootsid…",
+      "source": "real-spelling-punct",
+      "en_hash": "cfdc266e679717dd"
+    },
+    "divorced_twice": {
+      "et": "Jälle lahutus? No kuule, @... tulevikus peaksid natuke hoolikamalt valima, kellega abiellud…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "1e378f5b3fad6bbf"
+    },
+    "event_secret1": {
+      "et": "Aitäh, @. Ma ei unusta seda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2d23c2b281cd62d"
+    },
+    "event_secret2": {
+      "et": "*nuuks* … Ma ei suuda uskuda, et sa nii tegid…$s#$b#Sa oled kohutav.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "98f5b643e30b1c6c"
+    },
+    "fall_12": {
+      "et": "Kas sul on talus mesitarusid?#$e#Kui paned need lillede lähedale, saad eri sorti mett.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7680ef21bf99772d"
+    },
+    "fall_19": {
+      "et": "Vahel on näha, kui midagi on maa alla maetud. Hoia lihtsalt silmad lahti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "30df22f07dff3e15"
+    },
+    "fall_Fri4": {
+      "et": "Kas oled proovinud Gusi „salajast“ spagetikastet?$s#$b#…Koostisosad võivad olla salajased, aga lõhn küll mitte.#$b#Näeme hiljem.",
+      "source": "real-spelling-punct",
+      "en_hash": "3f4ee472de84352e"
+    },
+    "fall_Fri": {
+      "et": "Loodan, et sul läheb talus hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ce446a4f87ea1c4"
+    },
+    "fall_Mon": {
+      "et": "Mõned linlased on võõraste suhtes umbusklikud. Pead nende usalduse võitma, enne kui nad sinuga avameelseks muutuvad.#$e#Ole lihtsalt järjekindel ja küll sa nendeni jõuad.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6ef9b579ba78368"
+    },
+    "fall_Sun": {
+      "et": "Kas annad talus endast parima, @? Kui tahad saada igakülgseks kodanikuks, pead paljudes asjades edu saavutama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4057db76ab8ef7f"
+    },
+    "fall_Thu": {
+      "et": "Õhtuti on kõrtsis päris lõbus.#$e#Mulle meeldib umbes kord nädalas sisse astuda ja uudistega kursis olla.",
+      "source": "owner-feedback",
+      "en_hash": "7d32efd5f564fec1"
+    },
+    "fall_Town_57_40": {
+      "et": "#$c .3#Hmmm… need imelikud väikesed seened on mu puiduhakke sisse kasvanud. Huvitav, mis seened need on?#$c .3#Tere hommikust! Külmad kuud on tulekul, nii et saadan oma aia vaikselt talvele vastu.#$e#Ah, oled nii vara linnas? Kas talutööd on juba tehtud?",
+      "source": "real-spelling-punct",
+      "en_hash": "7a4c458d67adae46"
+    },
+    "fall_Tue": {
+      "et": "Just sel aastaajal sain ma esimest korda linnapeaks, üle kahekümne aasta tagasi.#$e#Selle peale tunnen end päris vanana.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb0aa2ec8659d9bd"
+    },
+    "fall_Wed2": {
+      "et": "Igal kolmapäeval söön hommikuks tatravahvleid ja joon kohvi. See on mu väike traditsioon, et vanapoisi elu põnevam oleks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4df9f6989060570"
+    },
+    "fall_Wed": {
+      "et": "Kui sul on linna jaoks ettepanekuid, pane lihtsalt kiri mu ettepanekute kasti.#$e#Ah jaa… mul polegi ettepanekute kasti.",
+      "source": "real-spelling-punct",
+      "en_hash": "931651d382978920"
+    },
+    "joja_Begin": {
+      "et": "Nii et vana kogukonnakeskus on läinud… Vist ajad muutuvad ja head asjad tulevad ja lähevad… Ikka ei saa ma jätta tundmata kaotusvalu.$s#$e#Loodan lihtsalt, et see ei riku minu kui linnapea mainet.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b5bd119784b99e20"
+    },
+    "married": {
+      "et": "Palju õnne, @. Sina ja %spouse astusite suure sammu edasi. Sa oled selles linnas tõesti juured alla ajanud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "16464cca2ccb14d6"
+    },
+    "married_twice": {
+      "et": "Veel kord palju õnne, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90f9018d11cd7b74"
+    },
+    "movieTheater": {
+      "et": "Kõik noored tunduvad uue kino üle rõõmsad.#$e#Hästi käiv kino on kohalikule majandusele hea. Loodan lihtsalt, et neis tänapäeva filmides pole midagi sündsusetut!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc1cda6d6fb6ae20"
+    },
+    "pamHouseUpgrade": {
+      "et": "@, kuulsin, mida sa Pami ja Penny heaks tegid… *sellist* kogukonna toetust tahan ma Pelikanilinnas näha!$h",
+      "source": "owner-feedback",
+      "en_hash": "3fdad0cfd9a98e76"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "@, kas sa kuulsid? Keegi maksis Robinile, et ta ehitaks Pamile ja Pennyle maja! Aga Robin ei ütle mulle, kes see oli.#$e#Ükskõik kes maksis, mulle meeldib Pelikanilinnas sellist kogukonna toetust näha!$h",
+      "source": "owner-feedback",
+      "en_hash": "2ae28db1b85ef4b5"
+    },
+    "spring_3": {
+      "et": "Kas oled juba kevadisi vilju külvanud? Kevad ei kesta igavesti, tead.",
+      "source": "claude-opus-5-5",
+      "en_hash": "28311ac57bc025b5"
+    },
+    "spring_10": {
+      "et": "Ah… Pole midagi paremat kui tass kanget teed hommikul.",
+      "source": "real-spelling-punct",
+      "en_hash": "44287eabda6b6c7f"
+    },
+    "summer_Fri": {
+      "et": "Hmm… kas kellelgi on täna sünnipäev? Peaksin Pierre'i poe juures kalendrit vaatama.",
+      "source": "real-spelling-punct",
+      "en_hash": "557ad35b14f99dcb"
+    },
+    "summer_Mon": {
+      "et": "Aiapidamine on minu hobi, nii et ootan sooja ilma väga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3977ef0b8d375b29"
+    },
+    "summer_Sat": {
+      "et": "Nädalavahetusel tunduvad kõik natuke rõõmsamad, kas pole?#$e#Mina olen küll tööl seitse päeva nädalas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "159e3ab547dec08d"
+    },
+    "summer_Sun": {
+      "et": "Kuule, kas sa kasvatad oma talus mustikaid?#$e#Värske mustikas on ikka hea.%revealtaste:Lewis:258",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb7cf72b75a5dbc9"
+    },
+    "summer_Thu": {
+      "et": "Õhtuti on kõrtsis päris lõbus.#$e#Mulle meeldib umbes kord nädalas sisse astuda ja uudistega kursis olla. Ja maitsta Gusi ehtsat spagetti.",
+      "source": "owner-feedback",
+      "en_hash": "cde0a0bf5e3eaa65"
+    },
+    "summer_Town_57_40": {
+      "et": "#$c .3#Ah, mu lilled kasvavad imeliselt!$h#$c .3#Tere hommikust! Kas tunned nende kastelillede magusat lõhna?#$e#On alles vara, aga õhk on juba päris soe. Suvi on minusugusele vanamehele just paras, hehe.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e876184aaf353dcb"
+    },
+    "summer_Tue": {
+      "et": "Kuidas ma üldse linnapeaks sain? See on pikk lugu.#$e#Meil mõlemal on praegu juttude jaoks liiga kiire.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b0e6453a3bd6c701"
+    },
+    "summer_Wed": {
+      "et": "Kuuvalguse meduusid tulevad varsti. See on üks mu lemmikasju siin orus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c13849bca316b7de"
+    },
+    "willyCrabs": {
+      "et": "*nuuh*… *nuuh*… kas sa tunned? Olen terve päeva värske krabi lõhna tundnud…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "751469a2e3f6ee8f"
+    },
+    "winter_1": {
+      "et": "Noh, talv on käes! See tähendab, et linnarahvas veedab suurema osa päevast toas.#$e#Vähemalt tead, kust neid leida!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9f88ddc8182fc44"
+    },
+    "winter_Fri6": {
+      "et": "Ma pole kunagi abielus olnud. Mul pole perekonda. Ma elan ainult selleks, et olla linnapea.$s#$e#Kas see on seda väärt?$s#$e#…*ohkab*…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d80e20a3fc36d435"
+    },
+    "winter_Fri": {
+      "et": "Loodan, et sul läheb talus hästi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ce446a4f87ea1c4"
+    },
+    "winter_Mon": {
+      "et": "Jälle üks aasta peaaegu läbi!#$e#Loodan, et sul oli tulus aasta!",
+      "source": "claude-opus-5-5",
+      "en_hash": "373e139a37bf70a8"
+    },
+    "winter_Sun": {
+      "et": "Tere, @! Kuidas sul täna läheb?$h#$e#Kui Marnie't näed, ütle talle minu poolt „tere“.",
+      "source": "real-spelling-punct",
+      "en_hash": "3d439a43736a9b92"
+    },
+    "winter_Tue": {
+      "et": "Pean hakkama plaani tegema, kuidas järgmisel aastal meie linna paremaks teha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b03fb38db0fa399c"
+    },
+    "winter_Wed": {
+      "et": "Käin ikka igal õhtul su saadetisi korjamas, isegi lumega.#$e#Ka talvel on vaja raha teenida!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ca9c2fe6aaf7f42"
+    },
+    "wonGrange": {
+      "et": "Palju õnne laada saagiväljapaneku võistluse võitmise puhul.#$e#Hehe… Meie vahel öeldes, Pierre'ile kulus väike alandlikkuse õppetund ära!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1d2f8f119a0c5c2e"
+    }
+  },
+  "untranslated": {}
+}

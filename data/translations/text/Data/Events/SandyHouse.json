@@ -1,0 +1,21 @@
+{
+  "asset": "Data/Events/SandyHouse",
+  "rows": {
+    "67\\/m 10#q0": {
+      "et": "Kas… klient?",
+      "source": "real-spelling-punct",
+      "en_hash": "97766883fd5e45a7"
+    },
+    "67\\/m 10#q1": {
+      "et": "Tere! Tere tulemast 'Sandy oaasi'!#$b#Hei, sa näed välja täpselt nagu see uus talunik, kellest Emily mulle kirjutas!#$b#Siis… bussiliin Stardew Valleysse sõidab jälle!$h#$b#Oh, ma olen nii õnnelik!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2b52a529c1f1f7d5"
+    },
+    "67\\/m 10#q2": {
+      "et": "Tule palun varsti jälle, mul on siin nii igav.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c3bcfa784e7d2a7"
+    }
+  },
+  "untranslated": {}
+}

@@ -1,0 +1,261 @@
+{
+  "asset": "Data/Monsters",
+  "rows": {
+    "Bat#f14": {
+      "et": "Nahkhiir",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2813a523c21f665"
+    },
+    "Big Slime#f14": {
+      "et": "Suur limukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "c305fa08a6d8224b"
+    },
+    "Blue Squid#f14": {
+      "et": "Sinine kalmaar",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d8b09348300d02c"
+    },
+    "Bug#f14": {
+      "et": "Putukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "703a5028367b34d8"
+    },
+    "Carbon Ghost#f14": {
+      "et": "Söekummitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "f131c41354891eb1"
+    },
+    "Cat#f14": {
+      "et": "Kass",
+      "source": "claude-opus-5-5",
+      "en_hash": "48735c4fae42d150"
+    },
+    "Crow#f14": {
+      "et": "Vares",
+      "source": "claude-opus-5-5",
+      "en_hash": "4edb2d15b8db5bf0"
+    },
+    "Duggy#f14": {
+      "et": "Tuhnur",
+      "source": "claude-opus-5-5",
+      "en_hash": "86762d609e45c52e"
+    },
+    "Dust Spirit#f14": {
+      "et": "Tolmuvaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfdc4d2f4f83c394"
+    },
+    "Dwarvish Sentry#f14": {
+      "et": "Kääbuste valvur",
+      "source": "claude-opus-5-5",
+      "en_hash": "505fed42b3f204b2"
+    },
+    "False Magma Cap#f14": {
+      "et": "Vale magmamütsik",
+      "source": "claude-opus-5-5",
+      "en_hash": "42497e9881a340a0"
+    },
+    "Fireball#f14": {
+      "et": "Tulekera",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc173df6702cba90"
+    },
+    "Fly#f14": {
+      "et": "Kärbes",
+      "source": "claude-opus-5-5",
+      "en_hash": "31bbe05d43158cd2"
+    },
+    "Frog#f14": {
+      "et": "Konn",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a9be7ac6d979ce0"
+    },
+    "Frost Bat#f14": {
+      "et": "Härmanahkhiir",
+      "source": "claude-opus-5-5",
+      "en_hash": "faba013f4bd2a1e3"
+    },
+    "Frost Jelly#f14": {
+      "et": "Härmaželee",
+      "source": "owner-feedback",
+      "en_hash": "ea81692cb80db0e0"
+    },
+    "Ghost#f14": {
+      "et": "Kummitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "df1bc4984a055e10"
+    },
+    "Green Slime#f14": {
+      "et": "Roheline limukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "97c142f2db730a31"
+    },
+    "Grub#f14": {
+      "et": "Tõuk",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a35cfc374410e89"
+    },
+    "Hot Head#f14": {
+      "et": "Tulipea",
+      "source": "claude-opus-5-5",
+      "en_hash": "0eee8177eb2e135a"
+    },
+    "Iridium Bat#f14": {
+      "et": "Iriidiumnahkhiir",
+      "source": "claude-opus-5-5",
+      "en_hash": "41a6c500ae0125d6"
+    },
+    "Iridium Crab#f14": {
+      "et": "Iriidiumkrabi",
+      "source": "claude-opus-5-5",
+      "en_hash": "124bfa6965333143"
+    },
+    "Iridium Golem#f14": {
+      "et": "Kõnnumaa golem",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3c716f1b9e9149f"
+    },
+    "Lava Bat#f14": {
+      "et": "Laavanahkhiir",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbee1395f87a7fe1"
+    },
+    "Lava Crab#f14": {
+      "et": "Laavakrabi",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc2bdaf9bd910a4d"
+    },
+    "Lava Lurk#f14": {
+      "et": "Laavavaritseja",
+      "source": "claude-opus-5-5",
+      "en_hash": "20e4833f4ce2cf7c"
+    },
+    "Magma Duggy#f14": {
+      "et": "Magmatuhnur",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa4a224d0c92d29c"
+    },
+    "Magma Sparker#f14": {
+      "et": "Magmasädeleja",
+      "source": "claude-opus-5-5",
+      "en_hash": "6893d0bd42265c5f"
+    },
+    "Magma Sprite#f14": {
+      "et": "Magmavaim",
+      "source": "claude-opus-5-5",
+      "en_hash": "4273db23e1e3102e"
+    },
+    "Metal Head#f14": {
+      "et": "Metallpea",
+      "source": "claude-opus-5-5",
+      "en_hash": "d419257476864708"
+    },
+    "Mummy#f14": {
+      "et": "Muumia",
+      "source": "claude-opus-5-5",
+      "en_hash": "16e58e706912e1df"
+    },
+    "Pepper Rex#f14": {
+      "et": "Pipra-Rex",
+      "source": "claude-opus-5-5",
+      "en_hash": "f235f1eda2494471"
+    },
+    "Putrid Ghost#f14": {
+      "et": "Mädanenud kummitus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c466d14158f4ca4"
+    },
+    "Rock Crab#f14": {
+      "et": "Kivikrabi",
+      "source": "claude-opus-5-5",
+      "en_hash": "f641103566ffd848"
+    },
+    "Royal Serpent#f14": {
+      "et": "Kuninglik madu",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0a4ca76e651bb70"
+    },
+    "Serpent#f14": {
+      "et": "Madu",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb01a030df624241"
+    },
+    "Shadow Brute#f14": {
+      "et": "Varjujõmm",
+      "source": "claude-opus-5-5",
+      "en_hash": "7eef4b51448f96eb"
+    },
+    "Shadow Guy#f14": {
+      "et": "Varjumees",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfb93a9b4d2acbc1"
+    },
+    "Shadow Shaman#f14": {
+      "et": "Varjušamaan",
+      "source": "owner-feedback",
+      "en_hash": "4fedc208520af57d"
+    },
+    "Shadow Sniper#f14": {
+      "et": "Varjukütt",
+      "source": "claude-opus-5-5",
+      "en_hash": "31f70d55845e6fc1"
+    },
+    "Skeleton Mage#f14": {
+      "et": "Skelettvõlur",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a4b3bc927caddc1"
+    },
+    "Skeleton Warrior#f14": {
+      "et": "Skelettsõdalane",
+      "source": "claude-opus-5-5",
+      "en_hash": "d38c1710d7a5c464"
+    },
+    "Skeleton#f14": {
+      "et": "Skelett",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea5f6bdc79b884c3"
+    },
+    "Sludge#f14": {
+      "et": "Mudalimukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "800ec96fd99ebe87"
+    },
+    "Spider#f14": {
+      "et": "Ämblik",
+      "source": "claude-opus-5-5",
+      "en_hash": "2964c4cc2db4b4fb"
+    },
+    "Spiker#f14": {
+      "et": "Okkaline",
+      "source": "claude-opus-5-5",
+      "en_hash": "404c2fe906985310"
+    },
+    "Squid Kid#f14": {
+      "et": "Kalmaarilaps",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a39443d5de90465"
+    },
+    "Stone Golem#f14": {
+      "et": "Kivigolem",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a234744f50cea32"
+    },
+    "Tiger Slime#f14": {
+      "et": "Tiigerlimukas",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f3b06debc58f4e8"
+    },
+    "Truffle Crab#f14": {
+      "et": "Kivikrabi",
+      "source": "claude-opus-5-5",
+      "en_hash": "f641103566ffd848"
+    },
+    "Wilderness Golem#f14": {
+      "et": "Kõnnumaa golem",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3c716f1b9e9149f"
+    }
+  },
+  "untranslated": {}
+}

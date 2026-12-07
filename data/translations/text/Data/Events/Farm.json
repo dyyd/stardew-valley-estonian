@@ -1,0 +1,583 @@
+{
+  "asset": "Data/Events/Farm",
+  "rows": {
+    "5\\/e 3\\/v Abigail\\/t 600 800#q0": {
+      "et": "Tere. Ee… Tahtsin lihtsalt vabandada, et ma eile nii imelikult käitusin.#$b#Sa saad vist aru, mis juhtus…$l#$b#Ee, okei… head aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "91c153de74295b51"
+    },
+    "47\\/f Sam 2000\\/t 600 800\\/e 44#q0": {
+      "et": "Tere, @. Arva ära, mis? Mu bänd esineb täna õhtul Zuzulinnas!#$b#Tule täna kella nelja paiku bussipeatusesse, siis sõidame koos kontserdile. Parem ole kohal!",
+      "source": "owner-feedback",
+      "en_hash": "7f65018aefd42f2b"
+    },
+    "47\\/f Sam 2000\\/t 600 800\\/e 44#q1": {
+      "et": "Täna õhtune kontsert teeb mind elevaks ja natuke närviliseks. Kindlasti läheb kõik hästi.",
+      "source": "grok-review-auto",
+      "en_hash": "c9b38fb003374a52"
+    },
+    "55\\/f Leah 2000\\/t 600 800\\/z winter\\/n LeahArtShowSuggestion#q0": {
+      "et": "Tere, @! Kas sul on täna pärastlõunal aega?#$b#Võtsin end lõpuks kokku ja teen täna õhtul linnaväljakul oma kunstinäituse!$h#$b#Kui tahad tulla, tule linna kella 15.00 ja 17.00 vahel!",
+      "source": "claude-opus-5-5",
+      "en_hash": "18bdc4dcf38d7867"
+    },
+    "55\\/f Leah 2000\\/t 600 800\\/z winter\\/n LeahArtShowSuggestion#q1": {
+      "et": "Ma olen närvis…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "838ad2b1a7286ddf"
+    },
+    "63\\/y 2\\/t 600 1800\\/H#q0": {
+      "et": "Ee, tere. Mu nimi on Kent. Tulin alles eile õhtul tagasi… välismaalt. Naine rääkis, et minu äraolekul kolis siia uus talunik.",
+      "source": "real-spelling-punct",
+      "en_hash": "2f39c696c664f2b3"
+    },
+    "63\\/y 2\\/t 600 1800\\/H#q1": {
+      "et": "Noh, ma tahtsin lihtsalt end tutvustada… Küll me kohtume.",
+      "source": "real-spelling-punct",
+      "en_hash": "381b558170f8c62a"
+    },
+    "65\\/m 25000\\/t 600 1200\\/H#q0": {
+      "et": "Tere, @! Mul on sulle head uudised. Paar päeva tagasi tegin oma kohaliku looduse uurimises suure läbimurde.$h#$b#Ma jätan tehnilised üksikasjad vahele ja tulen asja juurde… Tead seda tühja koobast, mis sul seal kaljude juures on?#$b#Noh, ma tean, kuidas sellest midagi kasulikku teha… meile mõlemale.#$b#Tahaksin koopa nii sisse seada, et see meelitaks ligi mõnda kohalikku liiki. Nii saan neid paremini jälgida. Ja sina saad korjata kõike, mida nad toodavad.#$b#Ma võin koopa sisse seada kas seente või puuviljanahkhiirte jaoks. Nahkhiired jätavad sulle vahel puuvilju korjamiseks.",
+      "source": "real-spelling-punct",
+      "en_hash": "dfc213ce55bc4785"
+    },
+    "65\\/m 25000\\/t 600 1200\\/H#q1": {
+      "et": "Hästi! Lähen ja sean selle kohe sisse! See ei võta üldse kaua aega.$h#$b#Aitäh, et lubasid mul seda teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e96d154591a35b8c"
+    },
+    "65\\/m 25000\\/t 600 1200\\/H#q2": {
+      "et": "Olen elevil, mis selle koopaga juhtuma hakkab. Kas sina ka?#$e#Loodan, et oled mu tööga rahul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "26f7f252dc16a763"
+    },
+    "66\\/e 295672\\/t 600 700\\/H#q0": {
+      "et": "Oh, tere hommikust, ${härra^proua}$ @!#$b#Loodan, et pole liiga vara…$s#$b#Noh, ma tahtsin lihtsalt läbi astuda ja sind isiklikult tänada kõigi imeliste muinasesemete ja mineraalide eest, mis sa oled leidnud… sa oled ühe inimese kohta nii palju teinud!$h#$b#Tegelikult sain just kirja piirkonna muinasesemete ameti büroost… Meile antakse ihaldatud 'Kuldse labida' auhind meie suure panuse eest teadusesse!#$b#Ja see kõik on sinu teene!$h#$b#Noh, ma lasen sul oma töö juurde tagasi minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "4db0af12639e7677"
+    },
+    "66\\/e 295672\\/t 600 700\\/H#q1": {
+      "et": "Oh! Peaaegu unustasin!#$b#Mul on sulle kingitus… See on vana võti, mis on olnud muuseumi seifis luku taga vähemalt 100 aastat. See on natuke roostes, aga ikka ilus.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "368275190b529ffb"
+    },
+    "66\\/e 295672\\/t 600 700\\/H#q2": {
+      "et": "Said roostes võtme! See lisati su rahakotti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e17eb67c740ccc21"
+    },
+    "91\\/f Marnie 750\\/t 600 930#q0": {
+      "et": "Tere hommikust, ${härra^proua}$ @!$h#$b#Tulin sinult teene paluma, sest sa oled nii lahke naaber.#$b#Näed, ma püüan oma kitsi õpetada 'tere' ütlema… aga nad ei pane mind üldse tähele, kui mul pole nende lemmikmaiust, koopaporgandeid!$u#$b#Ja… kuna ma kardan kaevandusi… mõtlesin, et noh, võib-olla tooksid sa mulle koopaporgandi, kui sul võimalust on?#$b#Pole kiiret… aga kui tahad, astu kella 9.00 ja 17.00 vahel koopaporgandiga mu majast läbi. Teeksid ühe vana naise väga õnnelikuks. Head aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "003838fb1ac178e5"
+    },
+    "91\\/f Marnie 750\\/t 600 930#q1": {
+      "et": "Mu kitsed lähevad koopaporgandist hulluks… Ei kujuta ette, miks.",
+      "source": "real-spelling-punct",
+      "en_hash": "3500016a1bc99312"
+    },
+    "93\\/f Jodi 1000\\/t 600 930\\/d Tue Wed Thu Fri Sat Sun#q0": {
+      "et": "*puhh* …tere, @! *ähh* Huh… siia üles kõndimine oli päris trenn.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "be611bb64f39aa1b"
+    },
+    "93\\/f Jodi 1000\\/t 600 930\\/d Tue Wed Thu Fri Sat Sun#q1": {
+      "et": "Igatahes… Tulin küsima, kas tahaksid täna õhtul meiega õhtust süüa!#$b#Sa ei pea… aga kui otsustad tulla, kas võiksid kaasa võtta ühe suursuu-forellahvena?#$b#…just nii. Ühe neist suurtest libedatest kaladest järvest. Mul on seda vaja vormiroa jaoks.$h#$b#Okei, noh… see on meie majas täna umbes kell 19.00… ära unusta suursuu-forellahvenat! Head aega.",
+      "source": "real-spelling-punct",
+      "en_hash": "d3fe61715a3a02e0"
+    },
+    "93\\/f Jodi 1000\\/t 600 930\\/d Tue Wed Thu Fri Sat Sun#q2": {
+      "et": "Kalavormiroog on alati hea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f607075e4f306cc4"
+    },
+    "102\\/z spring\\/z summer\\/z fall\\/d Mon Tue Wed Thu Fri Sat\\/y 1\\/H#q0": {
+      "et": "Tere, @. Niisiis! Su esimene aasta Stardew Valleys on peaaegu läbi, mis?#$b#Kui ostad seemneid edasi minult, oled järgmisel aastal kaks korda tublim!$h#$b#Ja mul on põnevaid uudiseid…#$b#Järgmisel aastal hakkan oma poes müüma uusi seemnesorte! Igal aastaajal peaks tulema üks uus sort.#$b#…Noh, see oli kõik, mis ma öelda tahtsin. Head päeva.",
+      "source": "real-spelling-punct",
+      "en_hash": "34e7a94e3e9a88eb"
+    },
+    "102\\/z spring\\/z summer\\/z fall\\/d Mon Tue Wed Thu Fri Sat\\/y 1\\/H#q1": {
+      "et": "Tead… Ma ei viitsiks konkurendi seemneid proovidagi.$u#$b# Pierre'i seemned on *parima* kvaliteediga seemned, mida kuskilt leiad. Seda ma luban.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "8928c7d0ea769c93"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q0": {
+      "et": "Põrkasin täna hommikul Robiniga kokku… ta rääkis, et sul on uus limukapuur!",
+      "source": "real-spelling-punct",
+      "en_hash": "75706cf4862f692d"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q1": {
+      "et": "Pole paha!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d87e3bbd9c8ef63"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q2": {
+      "et": "Sinuvanusena kasvatasin ka limukaid. See on tore hobi… aga ohtlik.#$b#Mis sa arvad, kuidas ma selle silma kaotasin?",
+      "source": "real-spelling-punct",
+      "en_hash": "91bcb00f93811a79"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q4": {
+      "et": "Nalja tegin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "77cb56555742371c"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q5": {
+      "et": "Säh, mul on sulle midagi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b02d66abe4638f64"
+    },
+    "690006\\/n slimeHutchBuilt\\/H#q6": {
+      "et": "See on limukamuna. Pane see limukainkubaatorisse, siis see koorub.#$b#Nüüd vaata seda muna hoolega. Kui järgmine kord limukaid jahtimas käid, hoia silmad lahti ja otsi veel mune. Need on haruldased, aga limukad pillavad neid vahel maha.#$b#Korja mune eri limukatelt, siis on su karjas rohkem vaheldust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0338aadd230d9591"
+    },
+    "897405\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h dog\\/H#q0": {
+      "et": "Tere, @!$h#$b#Näed seda koera siin?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0de91b68d7facf6b"
+    },
+    "897405\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h dog\\/H#q1": {
+      "et": "Leidsin ta su talu värava juurest istumast! Ma arvan, et ta on hulkuv… vaeseke.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b16582c490607b4d"
+    },
+    "897405\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h dog\\/H#q2": {
+      "et": "Kuule, paistab, et talle meeldib siin! Kuule, ee… Kas sinu talule ei kuluks üks tubli koer ära?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "d63ad554bc71702e"
+    },
+    "897405\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h dog\\/H#q3": {
+      "et": "Noh,  %pet... Ole nüüd hea kutsu… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "c4fdbcce5aba74c6"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q0": {
+      "et": "Tere hommikust, kullake.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fed9e097006b0f3"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q1": {
+      "et": "Siia oli mõnus jalutada… Ma pole seda vana talu ammu näinud.$s#$b#See näeb veel parem välja, kui mäletan!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "dca6aa2c555294d6"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q2": {
+      "et": "Säh, ma tõin sulle väikese kingituse.#$b#See on kingitus… ühelt aednikult teisele.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "31e8bc23a120be20"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q3": {
+      "et": "Said aiapoti",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb59cda5c4405b63"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q4": {
+      "et": "Need potid on väga kasulikud. Nendes saad toas kasvatada iga aastaaja taimi!#$b#Õues näevad need ka kenad välja… aga seal saab neis kasvatada ainult praeguse aastaaja taimi.",
+      "source": "real-spelling-punct",
+      "en_hash": "629e34e676dc167f"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q5": {
+      "et": "Kui sul on rohkem vaja, on neid väga lihtne ka ise teha… säh, mul on vana ajakirjaväljalõige õpetusega.",
+      "source": "real-spelling-punct",
+      "en_hash": "6f0e4a240fe9e395"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q6": {
+      "et": "Õppisid valmistama: Aiapott",
+      "source": "claude-opus-5-5",
+      "en_hash": "57dedfd25e0dc624"
+    },
+    "900553\\/t 600 1130\\/Hn ccPantry\\/A cc_Greenhouse\\/w sunny#q7": {
+      "et": "Noh, ma pean minema. George läheb pahuraks, kui ta oma kaerahelbeputru õigel ajal ei saa…#$b#Ilusat päeva sulle, kullake!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "16ce4d79927e2c13"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q0": {
+      "et": "Tere hommikust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9ebfb6f4b8e8809"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q1": {
+      "et": "Ah… milline ilus päev, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "7bff4971c6813dc7"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q2": {
+      "et": "Tead, kõrtsi omanikuna kuulen ma kõigest, mis linnas toimub.#$b#Mäletan, kui sa siia kolisid… keegi ei teadnud päris täpselt, mida oodata.#$b#Võõras suurlinnast… tundmatu inimene…$s",
+      "source": "owner-feedback",
+      "en_hash": "703d6c2c4a457cab"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q3": {
+      "et": "Üks hetk…",
+      "source": "real-spelling-punct",
+      "en_hash": "762d2cfc148eaf96"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q4": {
+      "et": "Vabandust, ma pean seda potti iga 5 minuti järel segama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52b3e9191bb9b8ee"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q5": {
+      "et": "Igatahes, mida ma rääkisin? Ah jaa… tead, see on nagu kastme tegemine…",
+      "source": "real-spelling-punct",
+      "en_hash": "f06f11805d3a774d"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q6": {
+      "et": "…Kui paned sisse uue vürtsi, võid kõik ära rikkuda!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "96df036bf4ab2869"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q7": {
+      "et": "…Aga teisalt võid ka luua midagi uut ja maitsvat! Eks? Hahahaha.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "265803b30f17fc43"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q8": {
+      "et": "Ee… Ma tahan öelda, et…$s#$b#On olnud väga tore, et sa linnas oled, ja ma pean sind üheks oma heaks sõbraks!",
+      "source": "real-spelling-punct",
+      "en_hash": "4c1cd3ef2ce2bd67"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q9": {
+      "et": "Igatahes, ma tulin sulle midagi andma…#$b#Koristasin tagatuba ja leidsin selle vana mini-muusikaautomaadi. Ma tahan, et see oleks sinu!",
+      "source": "real-spelling-punct",
+      "en_hash": "56e3958238cfd664"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q10": {
+      "et": "Said mini-muusikaautomaadi",
+      "source": "claude-opus-5-5",
+      "en_hash": "32258b57977bc260"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q11": {
+      "et": "See on tegelikult üks mu vana isetegemise projekt, juba palju aastaid tagasi. Neid on päris lihtne teha!#$b#Nii et kui juhuks tahad neid veel teha, tõin sulle joonised…",
+      "source": "real-spelling-punct",
+      "en_hash": "a726267915729203"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q12": {
+      "et": "Õppisid valmistama: Mini-muusikaautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea72dc42e317cfe6"
+    },
+    "980558\\/t 600 1130\\/w sunny\\/f Gus 1250#q13": {
+      "et": "Noh, ma lähen koju. Pean selle tomatikastme tagasi pliidile panema! Head päeva!",
+      "source": "claude-opus-5-5",
+      "en_hash": "72b01fe5d7ba07f2"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q0": {
+      "et": "Tere hommikust, ${poiss^preili}$!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0d488e8114cf059"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q1": {
+      "et": "Vabandust, et nii vara segan, aga, ee… Märkasin, et sa pole eriti kala püüdmas käinud.",
+      "source": "real-spelling-punct",
+      "en_hash": "b8028fa7da2aead4"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q2": {
+      "et": "Jah… algajal võib olla raske selle alaga pihta hakata.",
+      "source": "real-spelling-punct",
+      "en_hash": "9e1803b44a3bc789"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q3": {
+      "et": "Nii et mõtlesin, et annan sulle paar näpunäidet… võib-olla aitab see sul merejalad alla saada!",
+      "source": "real-spelling-punct",
+      "en_hash": "c00aebd01bce7b1e"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q4": {
+      "et": "Niisiis, õnge tuleb hoida niimoodi, näed?…",
+      "source": "real-spelling-punct",
+      "en_hash": "1a5e941154319f27"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q5": {
+      "et": "Willy andis sulle kiire tunni kalapüügi põhitõdedest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8cd9836ad8eba91"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q6": {
+      "et": "Tunned end juba kindlamalt!",
+      "source": "claude-opus-5-5",
+      "en_hash": "edb5069c80093f13"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q7": {
+      "et": "Veel üks asi… Ma tahtsin sulle selle anda.#$b#See on 'harjutusõng'. Sellega peaks kala püüdmine palju lihtsam olema.#$b#Pea ainult meeles, et sellega saad püüda ainult lihtsaid kalu. Aga alguses on see suurepärane viis oskusi arendada!",
+      "source": "real-spelling-punct",
+      "en_hash": "8cb1638993f53a85"
+    },
+    "980559\\/t 600 1130\\/w sunny\\/e 739330\\/j 27\\/!Skill Fishing 1#q8": {
+      "et": "Loodan, et proovid kalapüüki veel kord. Kui oled selle selgeks saanud, on sul väga lõbus.#$b#Edu sulle!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e4980e48b7bee0a"
+    },
+    "992253\\/t 600 1130\\/f Leah 1500\\/w sunny#q0": {
+      "et": "Tere, @. Ilus päev, eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b820e74a4342511"
+    },
+    "992253\\/t 600 1130\\/f Leah 1500\\/w sunny#q1": {
+      "et": "Ma tõin sulle kingituse.#$b#See on skulptuur, mille kallal olen töötanud, just sinu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "064570c1f3867999"
+    },
+    "992253\\/t 600 1130\\/f Leah 1500\\/w sunny#q2": {
+      "et": "Selle nimi on… 'Mida ma tunnen, kui mõtlen: @'. Loodan, et see meeldib sulle.",
+      "source": "real-spelling-punct",
+      "en_hash": "cd1efd7f28289879"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q0": {
+      "et": "Ee… Tere. Tere hommikust.#$b#Märkasin, et oled kive lõhkunud ja maaki leidnud. See on hea!",
+      "source": "real-spelling-punct",
+      "en_hash": "58ff5fd8aa673515"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q1": {
+      "et": "Kui tahad leitud maagist kõige rohkem kasu saada, on sul vaja sulatusahju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c791bc6f9ce09ab6"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q2": {
+      "et": "Juhtumisi oli mul üks lisakomplekt jooniseid vedelemas. Säh, ma tahan, et need oleksid sinu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "39c6130f56c70d59"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q3": {
+      "et": "Õppisid valmistama: Sulatusahi",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f09b71f8b3d698b"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q4": {
+      "et": "Sulatusahjus saad sulatada metallikange. Kange saab kasutada meisterdamiseks, ehitamiseks ja tööriistade täiustamiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6900e00c0fab9795"
+    },
+    "992553\\/t 600 1130\\/n copperFound#q5": {
+      "et": " Kui oled paar vasekangi sulatanud, võiksid lasta mul mõne oma tööriista täiustada. See teeb su töö palju lihtsamaks.#$b#Noh, hea küll. Ma lähen koju. Ole tubli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6b4abf31cb0ebc3"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/O Emily\\/w sunny#q0": {
+      "et": "Tere hommikust, @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c33337aae4ff9e1e"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/O Emily\\/w sunny#q1": {
+      "et": "Mulle just meenus… mu vanas kodus on õmblusmasin!",
+      "source": "real-spelling-punct",
+      "en_hash": "c07c3ba6321a2117"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/O Emily\\/w sunny#q2": {
+      "et": "Kui sul tekib kunagi tahtmine riideid teha, astu läbi ja vaata seda.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd0694ac28d6e706"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/O Emily\\/w sunny#q3": {
+      "et": "Nüüd saad kasutada Emily õmblusmasinat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f99f9bdf120a2a40"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/O Emily\\/w sunny#q4": {
+      "et": "Õmblemiseks on sul vaja tükki kangast ja üht teist eset. Katseta ja vaata, mis ainulaadseid stiile leidub!#$b#Mul saab olema väga lõbus näha sind igasugustes riietes!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3edf4a32fff7b9e"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q0": {
+      "et": "Tere, @! Tere hommikust!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c4906b2dcb8859b"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q1": {
+      "et": "Paistab, et sul läheb hästi… talu näeb suurepärane välja!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "c89a97b6559e8eac"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q2": {
+      "et": "Niisiis… sa oled siin juba tükk aega olnud ja kindlasti oled saanud ka natuke 'kangast'… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "93837511902fd5fb"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q3": {
+      "et": "Noh, kas sa teadsid, et kangast saab õmmelda igasuguseid riideid? Vaja on ainult õmblusmasinat…#$b#Ja juhtumisi on mul kodus üks! Astu julgelt läbi ja kasuta seda millal tahes.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "ea032e26da017f75"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q4": {
+      "et": "Nüüd saad kasutada Emily õmblusmasinat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f99f9bdf120a2a40"
+    },
+    "992559\\/t 600 1130\\/n clothFound\\/o Emily\\/w sunny#q5": {
+      "et": "Õmblemiseks on sul vaja tükki kangast ja üht teist eset. Katseta ja vaata, mis ainulaadseid stiile leidub!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5d00ab521f785f3"
+    },
+    "1590166\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h cat\\/H#q0": {
+      "et": "Tere, @!$h#$b#Näed seda kassi siin?",
+      "source": "claude-opus-5-5",
+      "en_hash": "30aa4ce29fcf0a12"
+    },
+    "1590166\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h cat\\/H#q1": {
+      "et": "Leidsin ta su talu värava juurest istumast! Ma arvan, et ta on hulkuv… vaeseke.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9b265bd860691d58"
+    },
+    "1590166\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h cat\\/H#q2": {
+      "et": "Paistab, et talle meeldib siin! Kuule, ee… Kas sinu talule ei kuluks üks tubli kass ära?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "3614b5ef8be893a8"
+    },
+    "1590166\\/m 1000\\/t 600 930\\/d Mon Tue Thu Sat Sun\\/w sunny\\/h cat\\/H#q3": {
+      "et": "Noh, pisike %pet... Ole nüüd hea kiisu… eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "16753c02ac51d18f"
+    },
+    "2118991\\/e 3910975\\/t 600 800#q0": {
+      "et": "Hei…",
+      "source": "real-spelling-punct",
+      "en_hash": "1375f3c0971d8cf7"
+    },
+    "2118991\\/e 3910975\\/t 600 800#q1": {
+      "et": "Oh sa poiss… Ee… Kuidas ma seda ütlen?$s#$b#Mul on väga kahju sellest, mis kaljude juures juhtus. See oli… piinlik…",
+      "source": "real-spelling-punct",
+      "en_hash": "947b38b50ccaaef2"
+    },
+    "2118991\\/e 3910975\\/t 600 800#q2": {
+      "et": "$q -1 null#  #$r -1 10 event_apologize1#Mul on hea meel, et sain aidata.#$r -1 -10 event_apologize2#Sul oli tõsist äratust vaja.#$r -1 10 event_apologize3#Mul on lihtsalt hea meel, et sa veel siin oled.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0119c9a169c4f75e"
+    },
+    "2118991\\/e 3910975\\/t 600 800#q3": {
+      "et": "Ma otsustasin, et tahan minna terapeudi juurde. Harvey viis mind kokku ühe oma kolleegiga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9d38bf8bb3ccc238"
+    },
+    "2118991\\/e 3910975\\/t 600 800#q4": {
+      "et": "Igatahes… Tahtsin lihtsalt tänada, et minu eest hoolitsesid. Ja tahan, et sa teaksid: nüüdsest võtan asju natuke tõsisemalt.#$b#Ma ei taha kellelegi koormaks olla…",
+      "source": "real-spelling-punct",
+      "en_hash": "2bae51fa923a17fb"
+    },
+    "2128292\\/e 3900074\\/t 600 630\\/f Shane 2500\\/D Shane#q0": {
+      "et": "Hei, @!$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "faa2afc74d8c659e"
+    },
+    "2128292\\/e 3900074\\/t 600 630\\/f Shane 2500\\/D Shane#q1": {
+      "et": "Ee… Mul on kaks piletit täna õhtusele Tunnelersi mängule.$6",
+      "source": "real-spelling-punct",
+      "en_hash": "6228d840454cc4da"
+    },
+    "2128292\\/e 3900074\\/t 600 630\\/f Shane 2500\\/D Shane#q2": {
+      "et": "Kui tahad tulla, tule umbes kell viis bussipeatusesse.$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc5b9b35ae1cd035"
+    },
+    "3911124\\/f Leah 3500\\/O Leah\\/t 500 820\\/w sunny\\/z winter\\/d Sun#q0": {
+      "et": "Hei, @. Mul on üks mõte…#$b#Tule homme keskpäeval Tuhamahla metsa.#$b#Ma õpetan sind maalima!$h",
+      "source": "owner-feedback",
+      "en_hash": "50abfc2054a0ac15"
+    },
+    "3911124\\/f Leah 3500\\/O Leah\\/t 500 820\\/w sunny\\/z winter\\/d Sun#q1": {
+      "et": "Kui ilm on halb, teeme seda järgmisel päeval. Eks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "4241d6107f6959c8"
+    },
+    "3911124\\/f Leah 3500\\/O Leah\\/t 500 820\\/w sunny\\/z winter\\/d Sun#q2": {
+      "et": "Tore oleks oma loomingulist poolt natuke rohkem avastada, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc209420de06e094"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q0": {
+      "et": "@! Ma sain just kõige põnevama uudise!",
+      "source": "claude-opus-5-5",
+      "en_hash": "199bf2330d78b8a7"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q1": {
+      "et": "See tuleb väga ootamatult… aga mind kutsuti ettelugemisringreisile oma raamatuga '%book'!",
+      "source": "real-spelling-punct",
+      "en_hash": "f2dacfd7dcb80727"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q2": {
+      "et": "…Ma olen nädal aega linnast ära. Kas saad hakkama?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d71d535a2c2bdcac"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q3": {
+      "et": "#Jah, saan hakkama.#Ma olen õnnelik nagu põrsas porilombis!#Ära mine!",
+      "source": "claude-opus-5-5",
+      "en_hash": "989c76b0e90211da"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q4": {
+      "et": "Ma igatsen sind väga, mu kallis.#$b#Ja ma kirjutan sulle muidugi iga päev!",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe0c45c3f425c653"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q5": {
+      "et": "Hah… hea nali. Ära nüüd liiga elevile mine…$8#$b#Ma kirjutan sulle kindlasti iga päev. Ma hakkan sind igatsema!",
+      "source": "real-spelling-punct",
+      "en_hash": "3aeb07bf4fc55e2b"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q6": {
+      "et": "Aga, mu kallis… See on minu jaoks haruldane võimalus. Ma pean minema!$s#$b#Palun ära tekita mulle süütunnet. Ma kirjutan sulle iga päev ja olen tagasi enne, kui arugi saad.",
+      "source": "real-spelling-punct",
+      "en_hash": "d37efdb32c368daf"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q7": {
+      "et": "Ma lähen homme vara hommikul…#$b#Pean asjad kokku pakkima!$8",
+      "source": "real-spelling-punct",
+      "en_hash": "b2f3bec8bbb80f73"
+    },
+    "3912125\\/f Elliott 3500\\/O Elliott\\/t 500 1500\\/p Elliott\\/U 8#q8": {
+      "et": "Ära lase mul unustada oma juukseharja, juukselakki, tihedat kammi ja granaatõunapalsamit!",
+      "source": "grok-review-auto",
+      "en_hash": "df157878b1e81774"
+    },
+    "3917587\\/f Alex 3500\\/O Alex\\/t 500 820\\/M 5000\\/d Sun\\/y 2#q0": {
+      "et": "Hei, @. Enne kui lähed…#$b#Mulle ei meeldi seda küsida… aga kas ma saaksin 5000g?#$b#See on ühe salajase projekti jaoks… Ma tean, et meil on ühine pangakonto, aga mõtlesin, et küsin ikkagi.",
+      "source": "owner-feedback",
+      "en_hash": "421ddbf4eb5dc72b"
+    },
+    "3917587\\/f Alex 3500\\/O Alex\\/t 500 820\\/M 5000\\/d Sun\\/y 2#q1": {
+      "et": "Kas annad Alexile tema salajase projekti jaoks 5000g?#Jah#Ei",
+      "source": "owner-feedback",
+      "en_hash": "78a83a7652a4cab3"
+    },
+    "3917587\\/f Alex 3500\\/O Alex\\/t 500 820\\/M 5000\\/d Sun\\/y 2#q2": {
+      "et": "Tõesti? Sa ei raatsi mind õnnelikuks teha mingi tühise 5000g eest?$a#$b#Ma ei teadnud, et sa nii kitsi oled…$s",
+      "source": "owner-feedback",
+      "en_hash": "0988ae9e345c2c49"
+    },
+    "3917587\\/f Alex 3500\\/O Alex\\/t 500 820\\/M 5000\\/d Sun\\/y 2#q3": {
+      "et": "Ma tahtsin lihtsalt natuke lõbutseda…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "1673445df43a7479"
+    },
+    "3917587\\/f Alex 3500\\/O Alex\\/t 500 820\\/M 5000\\/d Sun\\/y 2#q4": {
+      "et": "Ma ei taha praegu sinuga rääkida…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "2062c754b3fb8122"
+    },
+    "3917600\\/f Emily 3500\\/O Emily\\/t 500 820#q0": {
+      "et": "Hei, kullake… enne kui täna tööle lähed, kas sul on hetk aega?#$b#Olen sulle midagi erilist teinud… aga mul on selle lõpetamiseks natuke abi vaja.",
+      "source": "real-spelling-punct",
+      "en_hash": "472af568f371c14d"
+    },
+    "3917600\\/f Emily 3500\\/O Emily\\/t 500 820#q1": {
+      "et": "See on saladus, nii et ma ei saa öelda, mis see on… aga kas sa tooksid mulle 200 tükki kiudu?",
+      "source": "real-spelling-punct",
+      "en_hash": "8f800e06a6edc145"
+    },
+    "3917600\\/f Emily 3500\\/O Emily\\/t 500 820#q2": {
+      "et": "Rohkem mul vaja ei ole! Too need 200 kiudu lihtsalt siis, kui sul võimalust on… pole kiiret!",
+      "source": "real-spelling-punct",
+      "en_hash": "583ffaa3722f3fd1"
+    },
+    "3917600\\/f Emily 3500\\/O Emily\\/t 500 820#q3": {
+      "et": "Ära piilu! Varsti näed tulemust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dd13a36c6f44cd0"
+    },
+    "giveAlexMoney#q0": {
+      "et": "Super! Astu pühapäeval kõrtsist läbi, siis näitan sulle tulemust!$h",
+      "source": "owner-feedback",
+      "en_hash": "dbe643057acbd021"
+    }
+  },
+  "untranslated": {
+    "690006\\/n slimeHutchBuilt\\/H#q3": "185285d9f35f89eb"
+  }
+}

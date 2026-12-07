@@ -1,0 +1,849 @@
+{
+  "asset": "Strings/Characters",
+  "rows": {
+    "AbigailInMine0": {
+      "et": "Hei! Ma jõudsin päris kaugele, kas pole?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "c12efc0e778e394f"
+    },
+    "AbigailInMine1": {
+      "et": "Ii!$7#$b#Hahah! Sa ehmatasid mind! Ma ei oodanud siin all teist inimest näha!$h#$e#Vabandust, olen elevusest üleni higine…",
+      "source": "real-spelling-punct",
+      "en_hash": "f73110dee08ff958"
+    },
+    "AbigailInMine2": {
+      "et": "Tere, @! Jõudsin siia ilma ühegi koletisega võitlemata… ",
+      "source": "real-spelling-punct",
+      "en_hash": "ae016153933fc4e9"
+    },
+    "AbigailInMine3": {
+      "et": "Hei! Nii hea on sind siin all näha…$h#$e#Ee… ära isale ütle, et ma siin olen, eks?$9",
+      "source": "real-spelling-punct",
+      "en_hash": "01d72cc978b06eb1"
+    },
+    "AbigailInMine4": {
+      "et": "Hei! Uurid vihmasel päeval kaevandust, mis? Mina ka!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "babe3de95d9608a6"
+    },
+    "AbigailInMineFirst": {
+      "et": "Hei, @. Üllatunud? …Lõpuks leidsin julguse siia alla tulla.#$b#Alguses oli hirm, aga ma ei andnud alla.#$b#Nüüd tunnen end palju julgemalt. See on tegelikult väga lõbus!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "27ca578955e3f595"
+    },
+    "AbigailInMineFlute": {
+      "et": "%Abigail on oma muusikasse süvenenud…",
+      "source": "real-spelling-punct",
+      "en_hash": "47917fff263d7583"
+    },
+    "Divorced_bouquet": {
+      "et": "See… Kas sa tahad mulle veel rohkem haiget teha?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d026684b25723720"
+    },
+    "Divorced_gift": {
+      "et": "Ma ei taha sinu kingitust.$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5cf4c5b2d222eea"
+    },
+    "Henchman1": {
+      "et": "Gviii-ahh!! Inimene!#$b#…Sa tahad mööda minna? Vabandust, see on eraomand.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4a44ac948db5aba8"
+    },
+    "Henchman2": {
+      "et": "Vabandust, aga ma ei saa sind mööda lasta… Ma kaotaksin oma töö.",
+      "source": "real-spelling-punct",
+      "en_hash": "dc4ccebf635d1105"
+    },
+    "Henchman3": {
+      "et": "Sa pakud seda mulle? Hmm… ei, aitäh.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "72b66937f2210440"
+    },
+    "Henchman4": {
+      "et": "Mmmm… see paistab värske, aga ei, aitäh… miks sa seda ise ei söö?",
+      "source": "real-spelling-punct",
+      "en_hash": "ed7a018f1868f7e9"
+    },
+    "Henchman5": {
+      "et": "*nuuh*…*nuuh*…#$b#See lõhn…#$b#Ma ei suuda vastu panna… Anna siia!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "967f97e15716ebd2"
+    },
+    "Henchman6": {
+      "et": "Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f51bead488e14b65"
+    },
+    "JunimoTextAboveHead2": {
+      "et": "Täht!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f66ffe0845c9ac5f"
+    },
+    "JunimoThankYou1": {
+      "et": "Aitäh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3afdda2c098fc834"
+    },
+    "JunimoThankYou2": {
+      "et": "Kingitus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "50eae40dfe1d0f38"
+    },
+    "KrobusDarkTalisman": {
+      "et": "Mis see on… sa otsid tumedat talismani?#$b#…Hmmm. Nüüd, kui sa seda mainid, oli mul üks hiljuti olemas.#$b#Kahjuks pillasin selle, kui uurisin seda tunnelit seal kaugemas nurgas.#$b#Seal läks asi kuumaks, nii et lahkusin kiiruga ja sulgesin sissepääsu.#$b#Aga sa paistad päris tugev… Nii et ma teen selle sulle uuesti lahti. Ole ainult ettevaatlik, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "bb0aef59d6cf7fda"
+    },
+    "KrobusDarkTalisman_elsewhere": {
+      "et": "Mis see on… sa otsid tumedat talismani?#$b#…Hmmm. Nüüd, kui sa seda mainid, oli mul üks hiljuti olemas.#$b#Kahjuks pillasin selle, kui uurisin üht tunnelit kanalisatsioonis.#$b#Seal läks asi kuumaks, nii et lahkusin kiiruga ja sulgesin sissepääsu.#$b#Aga sa paistad päris tugev… Nii et ma teen selle sulle uuesti lahti. Ole ainult ettevaatlik, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "86aeb0b35760dd21"
+    },
+    "Leo_Memory": {
+      "et": "Hei… Ma just mõtlesin sellele ajale seal saarel… Kas mäletad?",
+      "source": "real-spelling-punct",
+      "en_hash": "a8f0009c67c5b583"
+    },
+    "Leo_Memory_6497421": {
+      "et": "Kui me rääkisime lindudest?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2949a1ffe59c36f3"
+    },
+    "Leo_Memory_6497423": {
+      "et": "Kui me rääkisime sinu kodust?",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd2494f30dc50d02"
+    },
+    "Leo_Memory_6497428": {
+      "et": "Kui ma otsustasin ära kolida?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e67d0ebd4540ab68"
+    },
+    "Leo_Memory_Answer_No": {
+      "et": "Mul on kiire",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fb4c407bc01d8bf"
+    },
+    "Leo_Memory_Answer_Yes": {
+      "et": "Tuleta meelde",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e679adbfcc8b3fc"
+    },
+    "MovieInvite_AlreadyInvitedSomeone": {
+      "et": "Sa oled juba kokku leppinud, et lähed täna kinno. Sinuga tuleb {0}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f92a3aeca312012"
+    },
+    "MovieInvite_AlreadySeen": {
+      "et": "Vabandust, olen sel nädalal juba ühe filmi ära vaadanud…",
+      "source": "real-spelling-punct",
+      "en_hash": "513b568f5394c502"
+    },
+    "MovieInvite_CantInvite": {
+      "et": "{0} ei saa sinuga kinno tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe0657ca82b0bd53"
+    },
+    "MovieInvite_Closed": {
+      "et": "Kino on selleks õhtuks kinni…",
+      "source": "real-spelling-punct",
+      "en_hash": "4f9d169cf1e0019c"
+    },
+    "MovieInvite_FarmerAlreadySeen": {
+      "et": "Mul pole tuju veel kohe uuesti kinno minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "4d06a99b2bcdf56a"
+    },
+    "MovieInvite_Festival": {
+      "et": "Pidupäevadel on kino kinni!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e86bb670ec5dff31"
+    },
+    "MovieInvite_Invited": {
+      "et": "Kino? Muidugi. Kohtume kinos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0e62206f1ddb6bd"
+    },
+    "MovieInvite_InvitedBySomeoneElse": {
+      "et": "Vabandust, mul on juba plaan täna kinno minna, aga võib-olla saad sinna meiega ühineda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a13d12ab5410d893"
+    },
+    "MovieInvite_Invited_Child": {
+      "et": "Kino? Jeee! Kohtume kinos!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ca326fb0c78e383"
+    },
+    "MovieInvite_Invited_Dwarf": {
+      "et": "Kii-mis? Noh, küllap see mulle meeldib! Tulen hea meelega sinuga kaasa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3f350dc1ff3a793"
+    },
+    "MovieInvite_Invited_Krobus": {
+      "et": "Oh? Tavaliselt peidan end inimeste eest…#$b#Aga mul on üks mõte… Kohtume hiljem kino juures.",
+      "source": "real-spelling-punct",
+      "en_hash": "2c128bf2be2985e8"
+    },
+    "MovieInvite_Invited_Rude": {
+      "et": "Kino? Jah, mis iganes, sobib. Näeme kinos…",
+      "source": "real-spelling-punct",
+      "en_hash": "1ea1481654e7424f"
+    },
+    "MovieInvite_Invited_Sandy": {
+      "et": "Ooh.. Tuleksin hea meelega.  Mine sina ees, ma tulen järele, kullake… Pean end natuke korda tegema!",
+      "source": "real-spelling-punct",
+      "en_hash": "a67e15893eda537e"
+    },
+    "MovieInvite_Invited_Wizard": {
+      "et": "Hmph… Olgu peale. Tulen sinuga sellele… etendusele.",
+      "source": "real-spelling-punct",
+      "en_hash": "1e97298202cb0eb1"
+    },
+    "MovieInvite_NoTheater": {
+      "et": "{0} paistab segaduses olevat…",
+      "source": "real-spelling-punct",
+      "en_hash": "ceabd233c2bcd47b"
+    },
+    "MovieInvite_Reject": {
+      "et": "Vabandust, mul pole praegu tuju kinno minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "b9effb1e698483f0"
+    },
+    "MovieInvite_Reject_Child": {
+      "et": "Ma vist ei tohi seda vaadata…",
+      "source": "real-spelling-punct",
+      "en_hash": "a670a919ab1a7e26"
+    },
+    "MovieInvite_Spouse_Abigail": {
+      "et": "Kino? Muidugi, kõlab lõbusalt! Kohtume kinos.$h#$e#Loodan, et see on põnev film.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cddf76c358755de3"
+    },
+    "MovieInvite_Spouse_Alex": {
+      "et": "Hei, kõlab lõbusalt! Olen tahtnud seda filmi näha… ja vaatan seda pigem koos sinuga!#$b#Kohtume kinos.",
+      "source": "real-spelling-punct",
+      "en_hash": "513ef74e1d096f27"
+    },
+    "MovieInvite_Spouse_Elliott": {
+      "et": "Jah, mu kallis, vaataksin hea meelega sinuga filmi! Kohtume kinos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a47d91174814035"
+    },
+    "MovieInvite_Spouse_Emily": {
+      "et": "Kinopilet! Tead, ma mõtlesin terve päeva kino peale. Sa pidid mu mõtteid lugema! $h#$e#Kohtume kinos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "175a317f3467c040"
+    },
+    "MovieInvite_Spouse_Haley": {
+      "et": "Ooo… kohtinguõhtu, mis? Las ma teen end natuke korda ja kohtume kinos.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "09e3d40a0359ccaa"
+    },
+    "MovieInvite_Spouse_Harvey": {
+      "et": "Kinopiletid? Noh… jah, tulen hea meelega sinuga!$h#$e#Selliseid asju on hea teha, ma ei taha, et abielu sulle igavaks muutuks!",
+      "source": "real-spelling-punct",
+      "en_hash": "6cbb25b8c94de7bd"
+    },
+    "MovieInvite_Spouse_Leah": {
+      "et": "Oh, kino? Muidugi, kõlab lõbusalt.... See on nagu siis, kui me alles käisime, hehe.$h#$e#Kohtume kinos.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5eda9c53a9902426"
+    },
+    "MovieInvite_Spouse_Maru": {
+      "et": "Oh! Sa plaanisid meile kohtinguõhtu? $h#$b#Tulen hea meelega! Näeme kinos.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce9a694463b99797"
+    },
+    "MovieInvite_Spouse_Penny": {
+      "et": "Kinopilet? Jah, tulen hea meelega sinuga! Kohtume kinos, kullake.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "387e02cf5bf76772"
+    },
+    "MovieInvite_Spouse_Sam": {
+      "et": "Lahe! Sa ostsid meile piletid? Sa oled parim! Ootan sind kinos.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "598c9ffaaf162bf5"
+    },
+    "MovieInvite_Spouse_Sebastian": {
+      "et": "Oh, sa tahad kinno minna? Kõlab päris hästi. Kohtume seal.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3ac7a7a62507bad"
+    },
+    "MovieInvite_Spouse_Shane": {
+      "et": "Oh, tahad etendust vaadata, mis? Osta mulle suupiste ja lepime kokku, hehe…$h#$e#Kohtume seal.",
+      "source": "real-spelling-punct",
+      "en_hash": "c22ac47359fb56b7"
+    },
+    "MovieTheater_AfterMovie": {
+      "et": "{0} arutab elavalt filmi üle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a0d561c3b5f99b5"
+    },
+    "MovieTheater_AfterMovieAlone": {
+      "et": "{0} mõtleb vaikselt filmi üle järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ee8c2362842d67d"
+    },
+    "MovieTheater_AlreadySeen": {
+      "et": "Sa oled sel nädalal juba ühe filmi ära vaadanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29d6df819d45811f"
+    },
+    "MovieTheater_BoxOfficeClosed": {
+      "et": "Piletikassa on tühi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "41fd99eec551a716"
+    },
+    "MovieTheater_Closed": {
+      "et": "Kino on kinni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "159bcb4b5c896d1f"
+    },
+    "MovieTheater_ClosedFestival": {
+      "et": "Kino on peo tõttu kinni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "66faf211444749a6"
+    },
+    "MovieTheater_Concession": {
+      "et": "Tere tulemast suupistete letti! Kas soovid oma külalisele suupistet tellida?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8e69ca1c4780ef24"
+    },
+    "MovieTheater_ConcessionAfterMovie": {
+      "et": "Noh, kuidas film oli?",
+      "source": "claude-opus-5-5",
+      "en_hash": "6551de96bac09d67"
+    },
+    "MovieTheater_ConcessionAlone": {
+      "et": "Oh, paistab, et oled siin üksi. Kui tuled koos külalisega, saad talle suupistet tellida. Proovi kunagi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8ff3e77dc2ad035d"
+    },
+    "MovieTheater_ConcessionPurchased": {
+      "et": "Sa tahtsid seda: {0}, eks? Kui film algab, viime selle sinu kaaslase kohale ({1})!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4c904719e8dd5a48"
+    },
+    "MovieTheater_CurrentlyShowing": {
+      "et": "Praegu näidatakse filmi, tule hiljem tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4bf4d079318f604"
+    },
+    "MovieTheater_DislikeConcession": {
+      "et": "{0} pole oma suupistet üldse puutunud: {1}...",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b44a6d0eea48a1f"
+    },
+    "MovieTheater_DislikeConcession_Female": {
+      "et": "{0} pole oma suupistet üldse puutunud: {1}...",
+      "source": "claude-opus-5-5",
+      "en_hash": "f4754043fd39c89f"
+    },
+    "MovieTheater_DislikeConcession_Male": {
+      "et": "{0} pole oma suupistet üldse puutunud: {1}...",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5542ed7d5ce91f3"
+    },
+    "MovieTheater_DislikeMovie": {
+      "et": "{0} tukub…",
+      "source": "real-spelling-punct",
+      "en_hash": "3fb5290628780e95"
+    },
+    "MovieTheater_LeavePrompt": {
+      "et": "Kas oled kindel, et tahad kinost lahkuda filmi vaatamata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "149d643c1df28cd3"
+    },
+    "MovieTheater_LikeConcession": {
+      "et": "{0} naudib oma suupistet: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2a4b9f344eab7e9"
+    },
+    "MovieTheater_LikeConcession_Female": {
+      "et": "{0} naudib oma suupistet: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6624af47098d507c"
+    },
+    "MovieTheater_LikeConcession_Male": {
+      "et": "{0} naudib oma suupistet: {1}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53333c95068d6bfa"
+    },
+    "MovieTheater_LikeMovie": {
+      "et": "{0} paistab end hästi tundvat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c90c394c667146ea"
+    },
+    "MovieTheater_LoveConcession": {
+      "et": "{0} naudib väga oma suupistet: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab9a2404d48982c5"
+    },
+    "MovieTheater_LoveConcession_Female": {
+      "et": "{0} naudib väga oma suupistet: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "98003a3078e6dd64"
+    },
+    "MovieTheater_LoveConcession_Male": {
+      "et": "{0} naudib väga oma suupistet: {1}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4294ef397e4e7503"
+    },
+    "MovieTheater_LoveMovie": {
+      "et": "{0} on täiesti lummatud…!",
+      "source": "real-spelling-punct",
+      "en_hash": "950fca3a3bb0b04c"
+    },
+    "MovieTheater_NoTicket": {
+      "et": "Ilma piletita kinno ei saa!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d505c8abe86f876f"
+    },
+    "MovieTheater_WatchAlonePrompt": {
+      "et": "Kas tahad kasutada kinopileti, et üksi filmi vaadata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2ef795ffb3f3e0d"
+    },
+    "MovieTheater_WatchWithFriendPrompt": {
+      "et": "Kas tahad kasutada kinopileti, et sina ja {0} koos filmi vaataksite?",
+      "source": "claude-opus-5-5",
+      "en_hash": "146dd20e2213f565"
+    },
+    "NameYourHorse": {
+      "et": "Pane hobusele nimi",
+      "source": "claude-opus-5-5",
+      "en_hash": "7287c2d30e8f0f40"
+    },
+    "PetLovesYou": {
+      "et": "{0} armastab sind. <",
+      "source": "claude-opus-5-5",
+      "en_hash": "2de5c54d79a1ae64"
+    },
+    "Phone_CheckAnimalPrices": {
+      "et": "Vaata loomade hindu",
+      "source": "claude-opus-5-5",
+      "en_hash": "a350f195b745ddee"
+    },
+    "Phone_CheckBuildingCost": {
+      "et": "Vaata hoonete suurendamise hindu",
+      "source": "claude-opus-5-5",
+      "en_hash": "702737803346c849"
+    },
+    "Phone_CheckHouseCost": {
+      "et": "Vaata maja suurendamise hinda",
+      "source": "claude-opus-5-5",
+      "en_hash": "80060baf84680f05"
+    },
+    "Phone_CheckSeedStock": {
+      "et": "Vaata poe kaubavalikut",
+      "source": "claude-opus-5-5",
+      "en_hash": "c9f22dd2f6dc57aa"
+    },
+    "Phone_CheckToolCost": {
+      "et": "Vaata tööriistade parandamise hindu",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d21380d2837f6a1"
+    },
+    "Phone_Clint_Closed": {
+      "et": "Siin on Clinti automaatvastaja. Ma pole praegu kättesaadav… Olen avatud kella 9-st 16-ni. *piiks*",
+      "source": "real-spelling-punct",
+      "en_hash": "639dc4696ffee96d"
+    },
+    "Phone_Clint_Festival": {
+      "et": "Tere, siin Clint. Võtan täna vaba päeva. *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d20bf588e007d03"
+    },
+    "Phone_Clint_Open": {
+      "et": "Halloo? Oh, tere, @. Jah, olen avatud kella 16-ni. Ee… Olgu. Head aega. *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "c9b223d8011f3acd"
+    },
+    "Phone_Clint_Open_Rare": {
+      "et": "Halloo? Jah, jah, olen avatud kella 16-ni. Pean minema. *klõps*^Halloo? Oh… @... Su hääl kõlab telefonis väga kenasti… Ee… Olgu. Selge. Olen avatud kella 16-ni. *põmm*$4",
+      "source": "real-spelling-punct",
+      "en_hash": "598b53be8f21b44d"
+    },
+    "Phone_Clint_Working": {
+      "et": "Halloo? Jah? Su tööriistaga läheb veel paar päeva. Helista hiljem uuesti. *klõps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b217e78fe915a5a"
+    },
+    "Phone_Clint_Working_OneDay": {
+      "et": "Tere… Su tööriista saab homme kätte. Pean nüüd tööle tagasi minema. *kõlks* *kõlks* *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "025fa4f7f6c821ab"
+    },
+    "Phone_Gus_Closed": {
+      "et": "Tere, siin Gus Tähepiisa kõrtsist. Oleme praegu suletud, aga tule hiljem, kui tahad proovida meie päeva eripakkumist, \"{0}\"! *piiks*",
+      "source": "owner-feedback",
+      "en_hash": "6e288a209f245df0"
+    },
+    "Phone_Gus_Closed_NoDishOfTheDay": {
+      "et": "Tere, siin Gus Tähepiisa kõrtsist. Oleme praegu suletud. Kui tahad meie maitsvat toitu ja jooki, astu sisse keskpäevast keskööni. *piiks*",
+      "source": "owner-feedback",
+      "en_hash": "86d73f50b9d28cd2"
+    },
+    "Phone_Gus_Festival": {
+      "et": "Tere, siin Gus Tähepiisa kõrtsist. Oleme täna terve päeva suletud. *piiks*",
+      "source": "owner-feedback",
+      "en_hash": "887b67eef13aebb3"
+    },
+    "Phone_Gus_Open": {
+      "et": "Halloo? Tere, @! Jah… tänane eripakkumine on: \"{0}\"! Oleme praegu avatud, nii et tule julgelt maitsma. *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "e40fa9da898f7c37"
+    },
+    "Phone_Gus_Open_NoDishOfTheDay": {
+      "et": "Halloo? Tere, @! Jah, oleme praegu avatud. Loodan sind varsti näha! *klõps*$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ffdbccaf9c6d1370"
+    },
+    "Phone_Gus_Open_Rare": {
+      "et": "(Kuuled teises otsas lürpimist ja närimist…)#$b#*neelatab* … Ee.. Oh! Noh, tere! Hahah… vabandust, ma just maitsesin tänast eripakkumist, \"{0}\". See on maitsev. Jah… Jah, oleme praegu avatud. Tule läbi, kui tahad maitsta! *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "13d32b92964eb595"
+    },
+    "Phone_HangUp": {
+      "et": "(Pane toru ära)",
+      "source": "claude-opus-5-5",
+      "en_hash": "f22da2e2ae9a16f4"
+    },
+    "Phone_Marlon_AlreadyRecovering": {
+      "et": "Halloo?… Jah, toon su asja täna öösel ära. Võid rahulik olla. Pole vaja kogu aeg helistada! *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "f3dba7a78eaf0c65"
+    },
+    "Phone_Marlon_NoDeathItems": {
+      "et": "Mis see on? Sa pole kaevanduses midagi kaotanud? Olgu. Siis pole sul minu abi vaja. Hoia end. *klõps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d4b8fa3edc6fa5f"
+    },
+    "Phone_Marlon_Open": {
+      "et": "Marlon kuuleb… Kas kaotasid jälle kaevanduses midagi? Jah, jah… Olen nõus selle ära tooma… tasu eest.",
+      "source": "real-spelling-punct",
+      "en_hash": "746b1ff173c308c5"
+    },
+    "Phone_Marnie_Closed": {
+      "et": "Tere, siin on Marnie karjatalu. Olen avatud kella 9-st 16-ni. Palun tule siis külla. *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "0836f6a2cf380471"
+    },
+    "Phone_Marnie_ClosedDay": {
+      "et": "Tere, siin on Marnie karjatalu. Mu pood on täna suletud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9d893a4a60408b8"
+    },
+    "Phone_Marnie_Open": {
+      "et": "Halloo? Oh, tere, @! Jah, mu pood on täna avatud kella 16-ni. Loodan sind varsti näha! *klõps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fd1fd0e5aaab60a"
+    },
+    "Phone_Marnie_Open_Rare": {
+      "et": "Lew…? Hah… Tereee! Jah, olen praegu avatud. *mää*. See hääl? Oh, see on üks mu kitsedest. Kui sul midagi vaja on, astu läbi! *klõps* $4",
+      "source": "real-spelling-punct",
+      "en_hash": "83a62c43b425bc93"
+    },
+    "Phone_Pierre_Closed": {
+      "et": "Aitäh, et helistasid Pierre'i poodi. Oleme praegu suletud, aga lahtiolekuajad on kella 9-st 17-ni. Näeme siis! *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "f45da25844b7495d"
+    },
+    "Phone_Pierre_Festival": {
+      "et": "Aitäh, et helistasid Pierre'i poodi. Oleme täna peo puhul suletud. *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "727468c11dc98306"
+    },
+    "Phone_Pierre_Open": {
+      "et": "Pierre'i pood! Oh, tere, @! Jah, olen täna avatud kella 17-ni. Tule seemnete ja saagi suurepäraste pakkumiste järele! Head aega. *klõps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "7d33d6c576fee820"
+    },
+    "Phone_Pierre_Open_Rare": {
+      "et": "Abigail! Su merisiga on jälle lahti! Tule siia *kohe praegu* ja tee sellega midagi! $3#$b#Oh! Ee… Halloo? Aitäh, et helistasite. J… Jah, oleme avatud kella 17-ni. Head aega. *klõps*$4",
+      "source": "real-spelling-punct",
+      "en_hash": "53fa55b2d6601e92"
+    },
+    "Phone_Ring_Bear": {
+      "et": "*nuuh* *nuuh*$2#$b#HuUuUuUuUu!$3#$b#… Kas see oled sina? #$b# *röhh*… Mul on veel seda head kastet, sõber.#$b#See teeb mind väga, väga õnnelikuks. *nohin*$1#$b#Tahan lihtsalt tänada… head aega, sõber. *klõps*",
+      "source": "real-spelling-punct",
+      "en_hash": "5e52c396acee560c"
+    },
+    "Phone_Ring_Cursed": {
+      "et": "Paned toru kõrva äärde ja kuuled vahutavat, kriipivat sahinat. # Aga oota… selle all on veel midagi… teispoolne hääl… # 'S-A H-Ü-L-G-A-S-I-D M-E-I-D'",
+      "source": "real-spelling-punct",
+      "en_hash": "22e962027b827bcb"
+    },
+    "Phone_Ring_Foreign": {
+      "et": "See on salvestatud sõnum võõras keeles. Sa ei saa sellest üldse aru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0a355bd395ca15f4"
+    },
+    "Phone_Ring_HatMouse": {
+      "et": "Kuuled teises otsas kiledat häält: # Tsauki, togija! Mina müüb hääd mütse. Palun tule, too münte, togija. Mina armastab münte. *klõps*",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c71fc9e1eb1d836"
+    },
+    "Phone_Ring_Lewis": {
+      "et": "Hei, @. #$b#Tahtsin lihtsalt uurida, kuidas sul läheb ja kas %farm talul läheb hästi.#$b#$y 'Kuidas kõik läheb?_Hästi! Tunnen end siin tõesti kodus._Hea kuulda. *Ma arvan, et võin kõigi nimel öelda, et hindame väga sinu olemasolu kogukonnas.*Su vanaisa oleks väga uhke selle üle, mida oled saavutanud. *Noh, ma lasen sul oma töö juurde tagasi minna. Head aega!_Hästi! Talu annab väga palju saaki._Hea kuulda! *Su talu on kohalikku majandust tõesti turgutanud ja see on kõigile hea. Me kõik hindame su kõva tööd! *Võib julgelt öelda, et su vanaisa oleks väga uhke selle üle, mida oled saavutanud.*Noh, ma lasen sul oma töö juurde tagasi minna. Head aega!_Mitte eriti hästi..._Oh... Kahju seda kuulda. $s*Ee... Tee edasi kõvasti tööd ja küll asjad paranevad... *Noh... Ma lasen sul siis edasi teha... Eks? Räägime hiljem. Head aega. $s_Ma tean su saladust, Lewis._Mis see oli? Vist katkes liin... Ma ei kuule midagi. Olgu, noh, vist panen siis toru ära. Head aega.$3'",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d38d6ec194c4fd8"
+    },
+    "Phone_Ring_Pierre": {
+      "et": "Hei, @. Siin Pierre. #$b#Kuidas läheb? Hästi? Väga hea.#$b#Noh, tahtsin lihtsalt öelda, et hindan, et sa minu juures ostad. Ja tuletan meelde, et Pierre'i poes on *kõige paremad* seemned ja saak terves maailmas.#$b#Loodan sind varsti poes näha. Head aega! *klõps* ",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd3d776f0912cd81"
+    },
+    "Phone_Ring_RoboCaller": {
+      "et": "Kuuled teises otsas robotihäält. # Palju. Õnne. . . Sind. Ootab. 10 000g. JOJA. Tagasimakse. . . Palun. Saada. Oma. Krediitkaardi. Number. Aadressil. N. Gungeri. Tn. 133. Zuzulinn. Et. Saada. Oma. Tagasimakse. . . *KLÕPS*",
+      "source": "owner-feedback",
+      "en_hash": "097a81915bd61032"
+    },
+    "Phone_Ring_Vincent": {
+      "et": "Halloo?#$b#Ee… Õõõ… Siin on Vincent.$3#$b#… $3#$b#Ee… Kas sul talus põrsaid on?$h#$b#…$3#$b#Olgu, ma pean minema! *klõps* $3",
+      "source": "real-spelling-punct",
+      "en_hash": "804e43953c44b496"
+    },
+    "Phone_Robin_Closed": {
+      "et": "Tere, siin Robin. Olen avatud kella 9-st 17-ni. Kui sul midagi vaja on, tule siis! *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b3e254ddce47f9a"
+    },
+    "Phone_Robin_Festival": {
+      "et": "Tere, siin Robin. Võtan täna vaba päeva. Vabandust ebamugavuse pärast! *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4b96af0fc3ca5a3"
+    },
+    "Phone_Robin_Open": {
+      "et": "Halloo? Tere! Jah, praegu olen avatud… kui sul midagi vaja on, astu läbi enne kella 17! *klõps* $h",
+      "source": "real-spelling-punct",
+      "en_hash": "fdd667f55a360fda"
+    },
+    "Phone_Robin_Open_Rare": {
+      "et": "Halloo? Oh, tere, @! *PAUH*… Ee, üks hetk… (Summutatud hääl: Kullake, kas sa saaksid ukse kinni panna? Ma püüan siin äri ajada.)… Vabandust! Jah, olen täna avatud kella 17-ni. Näeme hiljem! *klõps* ",
+      "source": "real-spelling-punct",
+      "en_hash": "ae95daa650767cb5"
+    },
+    "Phone_Robin_Working": {
+      "et": "Tere, siin Robin. Olen järgmised paar päeva ühe tööga hõivatud. *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "63cd5b3fe859441f"
+    },
+    "Phone_Robin_Working_OneDay": {
+      "et": "Tere, siin Robin. Olen homseni kodust ära, et üks töö lõpetada. *piiks*",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d7c42b4e457fd1b"
+    },
+    "Phone_Robin_Workout": {
+      "et": "Tere, siin Robin. Olen täna kodust ära oma iganädalases aeroobikaklubis… Vabandust! *piiks*",
+      "source": "real-spelling-punct",
+      "en_hash": "e28d94d747718492"
+    },
+    "Phone_SelectNumber": {
+      "et": "Palun vali number:",
+      "source": "claude-opus-5-5",
+      "en_hash": "203e2073b5ab0054"
+    },
+    "Phone_SelectOption": {
+      "et": "Palun vali:",
+      "source": "claude-opus-5-5",
+      "en_hash": "777c40582656b0fd"
+    },
+    "PierreStockListDialogue": {
+      "et": "Oh, vau! See on mu vana kaubanimekiri! Olen seda igalt poolt otsinud.$h#$b#Las ma vaatan… jah! Kõik on veel alles.#$b#Nende tellimiskoodidega saan müüa kõigi aastaaegade seemneid terve aasta läbi!#$b#Suur aitäh, et selle mulle tagasi tõid, @.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "1aec3c7df13aeb23"
+    },
+    "Relative_Aunt": {
+      "et": "tädi",
+      "source": "claude-opus-5-5",
+      "en_hash": "a892fec0a7ca63b4"
+    },
+    "Relative_Dad": {
+      "et": "isa",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fe8ecbc1deafa51"
+    },
+    "Relative_Daughter": {
+      "et": "tütar",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ed28f82ca96c334"
+    },
+    "Relative_EldestSon": {
+      "et": "vanim poeg",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae35d8a93fa67ebb"
+    },
+    "Relative_Grandma": {
+      "et": "vanaema",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba8d3e6a2d8b5ed6"
+    },
+    "Relative_Grandpa": {
+      "et": "vanaisa",
+      "source": "claude-opus-5-5",
+      "en_hash": "1eb4d6a000efefe9"
+    },
+    "Relative_Grandson": {
+      "et": "lapselaps",
+      "source": "claude-opus-5-5",
+      "en_hash": "8644c8af89f1a425"
+    },
+    "Relative_HalfBrother": {
+      "et": "poolvend",
+      "source": "claude-opus-5-5",
+      "en_hash": "45ca5d0e8b766613"
+    },
+    "Relative_HalfSister": {
+      "et": "poolõde",
+      "source": "claude-opus-5-5",
+      "en_hash": "5653022486303f1d"
+    },
+    "Relative_Husband": {
+      "et": "abikaasa",
+      "source": "claude-opus-5-5",
+      "en_hash": "9fee8f88b93ae8b3"
+    },
+    "Relative_LittleBabyGirl": {
+      "et": "väike tütreke",
+      "source": "claude-opus-5-5",
+      "en_hash": "205011b43822af6d"
+    },
+    "Relative_LittleBrother": {
+      "et": "väike vend",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e7da780e66e2561"
+    },
+    "Relative_Mom": {
+      "et": "ema",
+      "source": "claude-opus-5-5",
+      "en_hash": "bcb9dae6ea88dbf2"
+    },
+    "Relative_Mother": {
+      "et": "ema",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf0622ef2a661cd2"
+    },
+    "Relative_Nephew": {
+      "et": "vennapoeg",
+      "source": "claude-opus-5-5",
+      "en_hash": "f1004e926e8eb10e"
+    },
+    "Relative_Niece": {
+      "et": "vennatütar",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbe6181036b5818e"
+    },
+    "Relative_Sister": {
+      "et": "õde",
+      "source": "claude-opus-5-5",
+      "en_hash": "1980d3927f07fec9"
+    },
+    "Relative_Son": {
+      "et": "poeg",
+      "source": "claude-opus-5-5",
+      "en_hash": "98aa667548255288"
+    },
+    "Relative_Wife": {
+      "et": "naine",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d52a3c8e4d6e27d"
+    },
+    "Relative_YoungestBoy": {
+      "et": "noorim poiss",
+      "source": "claude-opus-5-5",
+      "en_hash": "25b3e7461d63a49d"
+    },
+    "Relative_YoungestSon": {
+      "et": "noorim poeg",
+      "source": "claude-opus-5-5",
+      "en_hash": "e99b1c88beec04e2"
+    },
+    "Saloon_badEvent_0": {
+      "et": "Ahhh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "559308f04dcb425d"
+    },
+    "Saloon_badEvent_1": {
+      "et": "Eiii!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a78f94d86090b1f"
+    },
+    "Saloon_badEvent_2": {
+      "et": "Buuu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a4d8660a06f8bd9"
+    },
+    "Saloon_badEvent_3": {
+      "et": "Õhh",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e3470d8c6811926"
+    },
+    "Saloon_badEvent_4": {
+      "et": "Pole hea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f53d6786bfb596e7"
+    },
+    "Saloon_goodEvent_0": {
+      "et": "Värav!!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7227951a2007fcbb"
+    },
+    "Saloon_goodEvent_1": {
+      "et": "Vuuu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f3bfe4063b4809f"
+    },
+    "Saloon_goodEvent_2": {
+      "et": "Suur käik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef2cfc61a6757039"
+    },
+    "Saloon_goodEvent_3": {
+      "et": "JAA!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cb6318b9f4550a8"
+    },
+    "Saloon_goodEvent_4": {
+      "et": "Hästi tehtud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "50bc133e05434024"
+    },
+    "Saloon_neutralEvent_0": {
+      "et": "No nii…",
+      "source": "real-spelling-punct",
+      "en_hash": "605a88f6d61f5ff0"
+    },
+    "Saloon_neutralEvent_1": {
+      "et": "Nii lähedal!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6db115f369e873f"
+    },
+    "Saloon_neutralEvent_2": {
+      "et": "Lähme!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4455be73df06b0d1"
+    },
+    "Saloon_neutralEvent_3": {
+      "et": "Sööda palli!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cdd0edfd21532b1"
+    },
+    "Saloon_neutralEvent_4": {
+      "et": "Mine nüüd!",
+      "source": "claude-opus-5-5",
+      "en_hash": "860ede2808e2507c"
+    },
+    "WipedMemory": {
+      "et": "Sa oled see uus talunik, eks?#$e#Sa tundud… ei. Me pole kindlasti kunagi kohtunud.",
+      "source": "real-spelling-punct",
+      "en_hash": "5be6db895874265a"
+    }
+  },
+  "untranslated": {
+    "DefaultHorseName": "081d99a3176c6a6a",
+    "JunimoTextAboveHead1": "1d3fc2d46bf776eb"
+  }
+}

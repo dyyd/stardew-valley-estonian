@@ -1,0 +1,96 @@
+{
+  "asset": "Data/Events/IslandHut",
+  "rows": {
+    "1039573\\/N 10\\/Hl addedParrotBoy#q0": {
+      "et": "…$u#$b#…S…Sina… Linnusõber?$u",
+      "source": "real-spelling-punct",
+      "en_hash": "f3eb4a0d464ed303"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q1": {
+      "et": "…Tundub hea.",
+      "source": "real-spelling-punct",
+      "en_hash": "0edb7163d4f45f58"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q2": {
+      "et": "…Tema küsib, kas sina linnusõber.#$b#Mina ütlesin… jah.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "62df3b69499c76be"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q3": {
+      "et": "#Kuidas sa siia sattusid?#Kus su vanemad on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "06364962f6144136"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q4": {
+      "et": "…Suur torm… Lained… Välk…$s#$b#Ema… Isa… meri neelas…$s#$b#Mina… mina uhuti kaldale…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "4e00600c5447ecff"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q5": {
+      "et": "…Ei, ei, ei… S… See oli ainult unenägu… eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8e783fe102aea69a"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q6": {
+      "et": "…Ei… Ma olen siin sündinud, nagu kõik teised linnusõbrad. Kas sa ei näe?",
+      "source": "real-spelling-punct",
+      "en_hash": "8a1b4c1d2978316d"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q7": {
+      "et": "#Kui sa oled lind, kuidas sa siis räägid?#Kui vana sa oled?",
+      "source": "claude-opus-5-5",
+      "en_hash": "783a7b41f55d4d17"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q8": {
+      "et": "*Kraak*",
+      "source": "claude-opus-5-5",
+      "en_hash": "2bc5398502de510b"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q9": {
+      "et": "Kui sa oled lind",
+      "source": "claude-opus-5-5",
+      "en_hash": "d284125fa48cb23b"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q10": {
+      "et": "*Kraak*",
+      "source": "claude-opus-5-5",
+      "en_hash": "2bc5398502de510b"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q11": {
+      "et": "Kuidas sa siis räägid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ec11fc263967920"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q12": {
+      "et": "Haha! Näed? Me räägime! Me räägime!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "52456bc0a1cd2c22"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q13": {
+      "et": "Vana?$s#$b#…Me ei mõtle nii.#$b#Me ütleme… 'Mitu kuldset kreeka pähklit oled sa söönud?'$h#$b#…Mina olen söönud 3729 kuldset kreeka pähklit.#$b#…Aga vanemaks saab alles siis, kui oled söönud 10 000.$s#$b#Kunagi jõuan ka mina sinnani!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "39506066d43fcc34"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q14": {
+      "et": "Hei.",
+      "source": "claude-opus-5-5",
+      "en_hash": "580684f8909e025d"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q15": {
+      "et": "…Mulle meenus midagi.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6fe2416ef5601d8e"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q16": {
+      "et": "Minu nimi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3914ae3f9fa9d18b"
+    },
+    "1039573\\/N 10\\/Hl addedParrotBoy#q17": {
+      "et": "…See on Leo.",
+      "source": "real-spelling-punct",
+      "en_hash": "256e2cc54772dd3d"
+    }
+  },
+  "untranslated": {}
+}

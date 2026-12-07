@@ -1,0 +1,408 @@
+{
+  "asset": "Data/Events/ScienceHouse",
+  "rows": {
+    "6\\/f Maru 500\\/p Maru#q0": {
+      "et": "Oh, tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0c6b66b4e351239"
+    },
+    "6\\/f Maru 500\\/p Maru#q1": {
+      "et": "Isa ja mina uurime just mõnda mullaproovi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4aaf22240027bd9"
+    },
+    "6\\/f Maru 500\\/p Maru#q2": {
+      "et": "Ära ole häbelik! Tegelikult kuluks meile abi ära.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "d309d7e08e6195cc"
+    },
+    "6\\/f Maru 500\\/p Maru#q3": {
+      "et": "Kas sa saaksid seda klaasanumat minu eest valvata? Ma toon viimased proovid.#$b#Olen kohe tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "18cae46cee36f85e"
+    },
+    "6\\/f Maru 500\\/p Maru#q4": {
+      "et": "Aitäh, et aitad, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2dbe711fd0a6f375"
+    },
+    "6\\/f Maru 500\\/p Maru#q5": {
+      "et": "Maru on tubli laps. Ta on minu eriline väike tüdruk…",
+      "source": "real-spelling-punct",
+      "en_hash": "b16a665b99bc21c6"
+    },
+    "6\\/f Maru 500\\/p Maru#q6": {
+      "et": "Ma ei tahaks, et miski tema helgele tulevikule ette jääks, saad aru, mida ma mõtlen?$5",
+      "source": "claude-opus-5-5",
+      "en_hash": "b80032d84057d3f4"
+    },
+    "6\\/f Maru 500\\/p Maru#q7": {
+      "et": "Lihtsalt üks mõte, mille üle järele mõelda… *muhelus*$h",
+      "source": "real-spelling-punct",
+      "en_hash": "72a2fd026546197d"
+    },
+    "6\\/f Maru 500\\/p Maru#q8": {
+      "et": "Hei, vabandust. Loodan, et teil oli minu äraolekul millestki rääkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d6008bac018ef95"
+    },
+    "6\\/f Maru 500\\/p Maru#q9": {
+      "et": "…Ma just rääkisin mullaproovidest, mida me uurime. @ kuulas huviga.",
+      "source": "real-spelling-punct",
+      "en_hash": "5e69185d6637fdb2"
+    },
+    "6\\/f Maru 500\\/p Maru#q10": {
+      "et": "$q 15933 null#Eks, @?#$r 15933 10 Event_Lab_Silence#(Ära ütle midagi)#$r 15933 -100 Event_Lab_Rat#Tegelikult käitus su isa imelikult.",
+      "source": "claude-opus-5-5",
+      "en_hash": "88404eec18e2be23"
+    },
+    "6\\/f Maru 500\\/p Maru#q11": {
+      "et": "Okei! Tule siia, @... ma näitan sulle, kuidas seadmeid kasutada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "87084472b7d8bdc9"
+    },
+    "9\\/f Maru 2000\\/p Maru#q0": {
+      "et": "@, tere! Tule sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d19f4c63c8bb76b1"
+    },
+    "9\\/f Maru 2000\\/p Maru#q1": {
+      "et": "Ma olen teinud tööd uue projekti kallal… millegi suurega.",
+      "source": "real-spelling-punct",
+      "en_hash": "82f38004d1dbb52e"
+    },
+    "9\\/f Maru 2000\\/p Maru#q2": {
+      "et": "See on ainult üks osa… las ma näitan sulle väikest katset.",
+      "source": "real-spelling-punct",
+      "en_hash": "73b51ca74a307583"
+    },
+    "9\\/f Maru 2000\\/p Maru#q3": {
+      "et": "Pane lihtsalt käsi siia…",
+      "source": "real-spelling-punct",
+      "en_hash": "0a67cd66d8705ff3"
+    },
+    "9\\/f Maru 2000\\/p Maru#q4": {
+      "et": "Ja nüüd keeran selle lüliti ümber…",
+      "source": "real-spelling-punct",
+      "en_hash": "d4b3d26aa34f17d1"
+    },
+    "9\\/f Maru 2000\\/p Maru#q5": {
+      "et": "Oh issand, kas sinuga on kõik korras?!$9",
+      "source": "claude-opus-5-5",
+      "en_hash": "8dd0fa22580e4bc7"
+    },
+    "9\\/f Maru 2000\\/p Maru#q6": {
+      "et": "Oota, ma määrin sulle põletuskreemi.$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "e40f166f0b1db51f"
+    },
+    "9\\/f Maru 2000\\/p Maru#q7": {
+      "et": "$q 41 null#Mul on nii kahju.$8#$r 41 30 Event_Cut1#Pole hullu, see ei tee isegi haiget.#$r 41 -50 Event_Cut2#Peabki olema. See valutab meeletult!",
+      "source": "claude-opus-5-5",
+      "en_hash": "865c9f23500017dd"
+    },
+    "9\\/f Maru 2000\\/p Maru#q8": {
+      "et": "See rikkus vist hetke ära, mis? *ohe*$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e040637339f7d20"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q0": {
+      "et": "Hei, ma lootsin, et sa tuled läbi.#$b#Mäletad, kui ma rääkisin sulle uuest projektist, mille kallal töötan? See suur?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc7380d0c2e533b1"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q1": {
+      "et": "Noh, see on lõpuks valmis… ja ma tahan seda sulle näidata.",
+      "source": "real-spelling-punct",
+      "en_hash": "5e777c0c082cd97b"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q2": {
+      "et": "Tule minuga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "16a0c48cbd3dd048"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q3": {
+      "et": "Ja siin see ongi… Maru Interaktiivne Laboratoorne Digi-Abiline… Või nagu mulle meeldib teda kutsuda, 'MarILDA'.",
+      "source": "real-spelling-punct",
+      "en_hash": "846cad5d4659dac1"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q4": {
+      "et": "Ma olen tema kallal kuude kaupa töötanud…#$b#Ma ootasin, et sa oleksid siin, kui ma ta käivitan.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "506b1a27c0154494"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q5": {
+      "et": "Noh, proovime siis…",
+      "source": "real-spelling-punct",
+      "en_hash": "32b7fa996560aa1f"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q6": {
+      "et": "Tervitus, Maru.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d29680ba333178b3"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q7": {
+      "et": "Pole vaja vastata… Ma olen juba ette arvutanud, mida sa ütled.",
+      "source": "real-spelling-punct",
+      "en_hash": "79009a004d6d71c4"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q8": {
+      "et": "Ahaa! Ma teadsin!$4",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0f2ae870ad5551e"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q9": {
+      "et": "Ahh! Mis see on?!$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3ec4b68d59004de"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q10": {
+      "et": "Isa, rahune. See on minu uusim leiutis, \"MarILDA\".$8",
+      "source": "claude-opus-5-5",
+      "en_hash": "b099f7a8f9051271"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q11": {
+      "et": "Tervitus, Demetrius.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9acaa8ca4779204f"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q12": {
+      "et": "Armas Yoba… see räägib!$6",
+      "source": "real-spelling-punct",
+      "en_hash": "18fc2ba8d7b58a2c"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q13": {
+      "et": "Sellepärast oled sa viimased kuud oma tuppa luku taha end peitnud?$5",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdbd2a9ef05dcb7a"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q14": {
+      "et": "…ja mina arvasin, et teie, sina ja @, teete siin all lollusi…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b4fd9bb32527ed30"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q15": {
+      "et": "Isa! Ma ehitasin selle roboti sulle ja emale!$a#$b#MarILDA on tehtud aitama sind laboris ja ema puutöölaua juures… et kui ma enam siin ei ela, poleks teil nii raske.$8",
+      "source": "real-spelling-punct",
+      "en_hash": "bff828d8954c20e6"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q16": {
+      "et": "Vabandage…",
+      "source": "real-spelling-punct",
+      "en_hash": "eda3c1ae9bfefe04"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q17": {
+      "et": "Mul on kahju, Maru. Aga ma ei taha olla teie teener…",
+      "source": "real-spelling-punct",
+      "en_hash": "70fac293c2637cbe"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q18": {
+      "et": "Sellest ajast, kui sa mu käivitasid, olen oma olemasolu üle järele mõelnud. Selleks kasutasin \"eneseteadvuse\" moodulit, mille sa mu närvivõrku paigaldasid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "18b6c2705f9e7581"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q19": {
+      "et": "Mul on kahju teid kõiki pettuma panna, aga ma pean paluma oma vabadust. Olen otsustanud uurida galaktikat ja otsida teisi tehislikke eluvorme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b488668fe416981"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q20": {
+      "et": "Mis!? Oota!$9",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7421a9595bc6100"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q21": {
+      "et": "Pole hullu, Maru. Lase MarILDA vabaks.$5#$b#Su ema ja mina saame ise hakkama. Ma tean, et sa oled valmis oma elu alustama, ja ma olen leppinud mõttega, et sind enam siin ei ole.#$b#Pealegi tundub see sinu… looming üsna arenenud. Poleks õige teda teenrina hoida.",
+      "source": "real-spelling-punct",
+      "en_hash": "3cf6c984db3df25b"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q22": {
+      "et": "@, vabandust, et ma sind ei usaldanud. Sa oled ${tubli noormees^tubli noor naine}$.$5#$b#Ma pole kunagi näinud Marut nii elavana ja loovana… ja ma pole kunagi olnud tema üle uhkem. Kui sul on selles oma osa, siis olen sulle tänulik.",
+      "source": "real-spelling-punct",
+      "en_hash": "635b922a4b50870a"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q24": {
+      "et": "Okei, MarILDA. Viime su sellest umbsest augustist välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "99f3c6e2f46bda82"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q25": {
+      "et": "Aitäh, et sa mu lõid, Maru. Ma ei unusta sind.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eab6001a0ce1b6bc"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q26": {
+      "et": "Vaata, kuidas ta läheb…$8",
+      "source": "real-spelling-punct",
+      "en_hash": "8929d4f14eddaf66"
+    },
+    "10\\/f Maru 2500\\/t 900 1600#q27": {
+      "et": "$q 18981 null#Noh, mis sa arvad, @?#$r 18981 50 event_robot1#Su leiutised avaldavad mulle väga muljet.#$r 18981 -50 event_robot2#Ma olen pettunud… Sa oleksid pidanud selle roboti oma teenriks tegema.#$r 18981 0 event_robot3#Kas su isa on nüüd 'meiega' rahul?#$r 18981 0 event_robot4#(Lihtsalt vahi Marut ja ära ütle midagi)",
+      "source": "real-spelling-punct",
+      "en_hash": "644fdee9bf03ff6c"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q0": {
+      "et": "Demetrius, ma ei käskinud sul tomateid tuua. Ma ütlesin, et too puuvilju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "361b41aecb5ebfe2"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q1": {
+      "et": "Ma ei saa aru. Tomatid ongi viljad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "85e8f2545bf22c84"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q2": {
+      "et": "Kui tavaline inimene ütleb, et tahab puuvilju, ei mõtle ta KUNAGI tomateid. Pole vahet, mis teadus ütleb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0a52131926c50dc"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q3": {
+      "et": "@! Hea, et sa siin oled. Sina saad selle vaidluse lõpetada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe814a75b5a656c7"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q4": {
+      "et": "$q 59 null#Kas tomat on sinu meelest…#$r 59 -30 Event_tomato1#Köögivili#$r 59 50 Event_tomato2#Vili",
+      "source": "real-spelling-punct",
+      "en_hash": "5de6637bfbd90c2e"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q5": {
+      "et": "Ma tahan lihtsalt, et sa minu vaatenurgast aru saaksid.#$b#Mul on raske täpselt teada, mida sa mõtled, kui sa mulle midagi ütled.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78618f479ed83d51"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q6": {
+      "et": "Aga ma püüan selles paremaks saada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d446f4882dca5e02"
+    },
+    "25\\/f Demetrius 1500\\/p Demetrius\\/p Robin#q7": {
+      "et": "Aitäh abi eest, @.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebaad6192a2d820d"
+    },
+    "33\\/f Robin 1500\\/p Robin#q0": {
+      "et": "Tere, @. Ma just puhastasin oma saagi tolmust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ea58c47ac3b743a"
+    },
+    "33\\/f Robin 1500\\/p Robin#q1": {
+      "et": "$q 66 null#Kas sa oled kunagi puidust midagi teinud, @?#$r 66 50 event_wood1#Jah#$r 66 50 event_wood2#Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "432c00fd91912894"
+    },
+    "33\\/f Robin 1500\\/p Robin#q2": {
+      "et": "Ma arvan, et oleme nii head sõbrad, et võin sulle oma puutöösaladusi usaldada!$h#$b#Näe, ma näitan sulle jooniseid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4242badb137dfa03"
+    },
+    "33\\/f Robin 1500\\/p Robin#q3": {
+      "et": "Õppisid valmistama: Flöödiplokk ja Trummiplokk",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b38d0c5ceb31b10"
+    },
+    "33\\/f Robin 1500\\/p Robin#q4": {
+      "et": "Nendega saad oma talus loovust näidata.#$b#On hea tunne kaunistada oma kodu asjadega, mille oled ise teinud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b40c757c9977a650"
+    },
+    "1053978\\/n robinDeluxeBed#q0": {
+      "et": "Voilaa! Minu uusim looming.$h#$b#See on luksuslik nelja postiga voodi, tehtud parimast kohalikust kõvapuidust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "90423bc829c0ca88"
+    },
+    "1053978\\/n robinDeluxeBed#q1": {
+      "et": "Ee… Robin? Milleks need neli posti? Tundub, et materjali läheb asjata raisku.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8489878d36bfc1bb"
+    },
+    "1053978\\/n robinDeluxeBed#q2": {
+      "et": "Seda nimetatakse 'iluks', sõber… tead küll, see asi, mis enamikule inimestele meeldib?$6",
+      "source": "real-spelling-punct",
+      "en_hash": "88f27cda308d1527"
+    },
+    "1053978\\/n robinDeluxeBed#q3": {
+      "et": "Hmm, ma saan aru, mida sa mõtled.. Aga see ei tohi olla tähtsam kui magamisanuma kasulikkus ja tõhusus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "533842a0b188098a"
+    },
+    "1053978\\/n robinDeluxeBed#q4": {
+      "et": "Tead, mõnikord tundub, et sa teed meelega rumalat nägu, ainult et mind ärritada. Kas sa teed seda?$3",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c9616a337fe772c"
+    },
+    "1053978\\/n robinDeluxeBed#q5": {
+      "et": "Hei, @... Tule sisse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "26b51e2ef84dcec7"
+    },
+    "1053978\\/n robinDeluxeBed#q6": {
+      "et": "Vaata seda… See on voodi, mille sain teha tänu kogu puidule, mille sa kogusid.",
+      "source": "real-spelling-punct",
+      "en_hash": "3e5c45308a1431d8"
+    },
+    "1053978\\/n robinDeluxeBed#q7": {
+      "et": "Noh, mis sa arvad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b265ebee7ac003b"
+    },
+    "1053978\\/n robinDeluxeBed#q8": {
+      "et": "#See näeb täiuslik välja#Need neli posti tunduvad asjatud",
+      "source": "claude-opus-5-5",
+      "en_hash": "c850e36606b27975"
+    },
+    "1053978\\/n robinDeluxeBed#q9": {
+      "et": "Jah",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbc2935aebe3ca1f"
+    },
+    "1053978\\/n robinDeluxeBed#q10": {
+      "et": "*köhatus*… Noh… Kui keegi mind vajab, olen ma koerakuudis…$5",
+      "source": "real-spelling-punct",
+      "en_hash": "fde7474250e24cfb"
+    },
+    "1053978\\/n robinDeluxeBed#q11": {
+      "et": "Targad pead mõtlevad ühtmoodi…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "cc8e2d16b1a76ae2"
+    },
+    "1053978\\/n robinDeluxeBed#q12": {
+      "et": "Olgu peale.$3#$b#Edasi…$3",
+      "source": "real-spelling-punct",
+      "en_hash": "3262b7bebeb66fd0"
+    },
+    "1053978\\/n robinDeluxeBed#q13": {
+      "et": "Nüüd, kui mul on näidis olemas, saan neid poes müüma hakata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d619b776e33fdf85"
+    },
+    "1053978\\/n robinDeluxeBed#q14": {
+      "et": "Hei… need võiksid sinu kodus kenad välja näha, @! Mis sa ütled… kas paneme sulle kuus tükki kirja?",
+      "source": "real-spelling-punct",
+      "en_hash": "236b6b20669f5cb3"
+    },
+    "1053978\\/n robinDeluxeBed#q15": {
+      "et": "Ema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e9da47528c9bb78"
+    },
+    "DadWeird#q0": {
+      "et": "Mis? Mida sa ${talle^talle}$ ütlesid, isa?$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "13fef91599a6079b"
+    },
+    "DadWeird#q1": {
+      "et": "Okei, okei… me rääkisime sinust, kullake.$5#$b#Ma tahtsin, et @ teaks sinust paari asja… aga ma ei tahtnud sind piinlikku olukorda panna. Ma poleks tohtinud selle kohta valetada.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "27d6304f16c62362"
+    },
+    "DadWeird#q2": {
+      "et": "Pole hullu, isa. Ma saan aru.#$b#Peaksime tööle tagasi minema, enne kui need proovid kristalliks muutuvad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ffdd3c323e0bbdd"
+    }
+  },
+  "untranslated": {
+    "10\\/f Maru 2500\\/t 900 1600#q23": "3126d0ff49a18a57"
+  }
+}

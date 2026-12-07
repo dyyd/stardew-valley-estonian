@@ -1,0 +1,2097 @@
+{
+  "asset": "Strings/Locations",
+  "rows": {
+    "AdventureGuild_Greeting": {
+      "et": "Kas vajad midagi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "64cc50f6d87326b4"
+    },
+    "AdventureGuild_ItemRecovery": {
+      "et": "Asjade tagasisaamise teenus",
+      "source": "claude-opus-5-5",
+      "en_hash": "563ef75c5c93c835"
+    },
+    "AdventureGuild_KillList_Bats": {
+      "et": "Nahkhiired",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7aa07008b379970"
+    },
+    "AdventureGuild_KillList_CaveInsects": {
+      "et": "Koopaputukad",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed7f8bfabe91ab55"
+    },
+    "AdventureGuild_KillList_Duggies": {
+      "et": "Tuhnurid",
+      "source": "claude-opus-5-5",
+      "en_hash": "27ead2840eecda8d"
+    },
+    "AdventureGuild_KillList_DustSprites": {
+      "et": "Tolmuvaimud",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fe018cc51efbff2"
+    },
+    "AdventureGuild_KillList_Footer": {
+      "et": "\n  -Auhindade saamiseks räägi Giliga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "45432a1a21e5952e"
+    },
+    "AdventureGuild_KillList_Header": {
+      "et": "------------------------------\n\t\t\t --Koletiste hävitamise eesmärgid--\n             \"Aita meil orgu kaitsta.\"\n------------------------------",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c1ee42db7b330b2"
+    },
+    "AdventureGuild_KillList_MagmaSprite": {
+      "et": "Magmavaimud",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c8394ad5a1e1355"
+    },
+    "AdventureGuild_KillList_Mummies": {
+      "et": "Muumiad",
+      "source": "claude-opus-5-5",
+      "en_hash": "085a2e3b587f90cd"
+    },
+    "AdventureGuild_KillList_PepperRex": {
+      "et": "Pipra-Rex",
+      "source": "claude-opus-5-5",
+      "en_hash": "f235f1eda2494471"
+    },
+    "AdventureGuild_KillList_RockCrabs": {
+      "et": "Kivikrabid",
+      "source": "claude-opus-5-5",
+      "en_hash": "13947680e19a7b97"
+    },
+    "AdventureGuild_KillList_Serpent": {
+      "et": "Lendmaod",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f1bbdc508bc6a49"
+    },
+    "AdventureGuild_KillList_Skeletons": {
+      "et": "Skeletid",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6fb698c6074f81c"
+    },
+    "AdventureGuild_KillList_Slimes": {
+      "et": "Limukad",
+      "source": "claude-opus-5-5",
+      "en_hash": "afb5807e3f728c25"
+    },
+    "AdventureGuild_KillList_VoidSpirits": {
+      "et": "Tühjusevaimud",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5c13f04be493aed"
+    },
+    "AnimalHouse_Incubator_Hatch_DinosaurEgg": {
+      "et": "Koorus uus väike …sisalik?…",
+      "source": "real-spelling-punct",
+      "en_hash": "e0853b1e32122d3b"
+    },
+    "AnimalHouse_Incubator_Hatch_DuckEgg": {
+      "et": "Koorus uus väike pardipoeg!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dca77d85ebdc22c"
+    },
+    "AnimalHouse_Incubator_Hatch_GoldenEgg": {
+      "et": "Koorus säravkuldne tibu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2834ea53dd568304"
+    },
+    "AnimalHouse_Incubator_Hatch_Ostrich": {
+      "et": "Koorus uus jaanalinnu tibu… see on suur!",
+      "source": "real-spelling-punct",
+      "en_hash": "76cad4235a509c86"
+    },
+    "AnimalHouse_Incubator_Hatch_RegularEgg": {
+      "et": "Koorus uus väike tibu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9889a061bc5fd47a"
+    },
+    "AnimalHouse_Incubator_Hatch_VoidEgg": {
+      "et": "Koorus uus tibu… See näeb imelik välja.",
+      "source": "real-spelling-punct",
+      "en_hash": "9aa08931bbf19b40"
+    },
+    "AnimalHouse_Incubator_HouseFull": {
+      "et": "Muna on koorumiseks valmis, aga hoone on täis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d6e0f3054bb02dd"
+    },
+    "AnimalShop_Marnie_Absent": {
+      "et": "Täna suletud.\n\n-Marnie",
+      "source": "claude-opus-5-5",
+      "en_hash": "51bd7d060eb298f0"
+    },
+    "AnimalShop_Marnie_Animals": {
+      "et": "Osta loomi",
+      "source": "claude-opus-5-5",
+      "en_hash": "64a6c52ceac6b39c"
+    },
+    "AnimalShop_Marnie_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "AnimalShop_Marnie_Supplies": {
+      "et": "Tarvete pood",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6c0f844ce5f1ebd"
+    },
+    "AnimalShop_MoneyBox": {
+      "et": "Olen täna saarel. Kui tahad midagi osta, jäta raha lihtsalt sellesse kasti!^     -Marnie",
+      "source": "claude-opus-5-5",
+      "en_hash": "6838a57bb1d31cd6"
+    },
+    "ArchaeologyHouse_Gunther_Collect": {
+      "et": "Võta auhinnad",
+      "source": "claude-opus-5-5",
+      "en_hash": "51c9700f44eeb5f0"
+    },
+    "ArchaeologyHouse_Gunther_Donate": {
+      "et": "Anneta muuseumile",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d96ecf3b50ea999"
+    },
+    "ArchaeologyHouse_Gunther_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "ArchaeologyHouse_Rearrange": {
+      "et": "Kas tahad muuseumi kogu ümber paigutada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0f9593f30f3e7a1"
+    },
+    "Backwoods_MonsterGrave": {
+      "et": "Abigail võttis elu, et päästa minu oma…#Ma ei unusta seda kunagi.",
+      "source": "real-spelling-punct",
+      "en_hash": "341e1c45e11aeb63"
+    },
+    "BeachNightMarket_Closed": {
+      "et": "Avatakse kell 17.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ba71615ce12ccdf"
+    },
+    "BeachNightMarket_GiftGiverClosed": {
+      "et": "Kaupmees: Ööturg algab kell 17… tule siis, saad tassi kohvi tasuta! ",
+      "source": "real-spelling-punct",
+      "en_hash": "1e8f5f82a4b515da"
+    },
+    "BeachNightMarket_GiftGiverEnjoy": {
+      "et": "Kaupmees: Mmm… lõhnab hästi, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "abb351f0b7161004"
+    },
+    "BeachNightMarket_GiftGiverQuestion": {
+      "et": "Kaupmees: Tere-tere! Kas tahad tassi kohvi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "948e7a265bb42471"
+    },
+    "BeachNightMarket_PainterClosed": {
+      "et": "Kuulus maalikunstnik Lupini: Kui tahad mu kauneid töid osta, tule tagasi, kui turg on avatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e013eee8ba0ad3d"
+    },
+    "BeachNightMarket_PainterQuestion": {
+      "et": "Kuulus maalikunstnik Lupini: Müün selle maali 1200g eest. Mis sa arvad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a85862ea36363959"
+    },
+    "BeachNightMarket_PainterSold": {
+      "et": "Kuulus maalikunstnik Lupini: Vabandust… Täna mul rohkem maale müüa pole.",
+      "source": "real-spelling-punct",
+      "en_hash": "478b791a575d152b"
+    },
+    "BeachNightMarket_SubmarineInUse": {
+      "et": "Allveelaev on praegu kasutusel. Tule hiljem tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "65761bfac652b646"
+    },
+    "BeachNightMarket_WarperQuestion": {
+      "et": "Kapuutsiga kuju: Ma võin su 250g eest koju saata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "589ef7e9708c5c43"
+    },
+    "Beach_FixBridge_Hint": {
+      "et": "Hmmm… 300 tüki puiduga saaks selle korda teha.",
+      "source": "real-spelling-punct",
+      "en_hash": "29c32ea4fa79edea"
+    },
+    "Beach_FixBridge_Question": {
+      "et": "Kas kasutad silla parandamiseks 300 tükki puitu?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1529b3b22c9eeb54"
+    },
+    "Beach_GoneFishingMessage": {
+      "et": "    Läksin kalale.\n\n   Tulen homme tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1fde41aa2411ccd0"
+    },
+    "Beach_Mariner_PlayerBuyItem_AnswerNo": {
+      "et": "Mitte praegu…",
+      "source": "real-spelling-punct",
+      "en_hash": "9c31d0a26abfb5d5"
+    },
+    "Beach_Mariner_PlayerBuyItem_AnswerYes": {
+      "et": "Osta (5000g)",
+      "source": "claude-opus-5-5",
+      "en_hash": "509888d1a5adec56"
+    },
+    "Beach_Mariner_PlayerBuyItem_Question": {
+      "et": "Vana meremees: Ahh, ma näen su silmist… Su südames on keegi eriline. Juhtumisi müün ma just \"Merineitsi ripatsit\". Anna see oma kallimale ja ta saab kohe aru, mida sa mõtled.",
+      "source": "real-spelling-punct",
+      "en_hash": "f22baa200646691f"
+    },
+    "Beach_Mariner_PlayerHasItem": {
+      "et": "Vana meremees: Ära nüüd häbene. Näita seda amuletti sellele, kellega tahad abielluda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a22b194930a9448f"
+    },
+    "Beach_Mariner_PlayerMarried": {
+      "et": "Vana meremees: Tore, et amulett sulle õnne tõi, {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6808a6be9855db4c"
+    },
+    "Beach_Mariner_PlayerNoRelationship": {
+      "et": "Vana meremees: Mul on müüa üks vana amulett… aga miski ütleb mulle, et sa pole selleks veel valmis, {0}.",
+      "source": "real-spelling-punct",
+      "en_hash": "d244a88d8ce5a217"
+    },
+    "Beach_Mariner_PlayerNotUpgradedHouse": {
+      "et": "Vana meremees: Ma näen seda sära su silmis, {0}. Sa oled vist üle pea armunud. Aga kardan, et õnnelikuks abieluks on vaja suuremat maja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dc4e5b12f1fe05d6"
+    },
+    "Beach_Mariner_Player_Female": {
+      "et": "neiu",
+      "source": "claude-opus-5-5",
+      "en_hash": "80688fc3d5f88a06"
+    },
+    "Beach_Mariner_Player_Male": {
+      "et": "noormees",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5f02630dd666a73"
+    },
+    "Blacksmith_Clint_Geodes": {
+      "et": "Ava geoodid",
+      "source": "claude-opus-5-5",
+      "en_hash": "3401e1604fe8a1ed"
+    },
+    "Blacksmith_Clint_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "Blacksmith_Clint_Shop": {
+      "et": "Pood",
+      "source": "claude-opus-5-5",
+      "en_hash": "d00aae6b7fbf77a4"
+    },
+    "Blacksmith_Clint_Upgrade": {
+      "et": "Täienda tööriistu",
+      "source": "claude-opus-5-5",
+      "en_hash": "2fc61438f41703fb"
+    },
+    "BoatTunnel_DonateBatteries": {
+      "et": "Kas annetad 5 akupakki, et piletiautomaat parandada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3466486dcb1c432f"
+    },
+    "BoatTunnel_DonateBatteriesHint": {
+      "et": "Selle masina saaks parandada 5 akupakiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5a0bd356fb77f8f"
+    },
+    "BoatTunnel_DonateHardwood": {
+      "et": "Kas annetad 200 tükki kõvapuitu laevakere parandamiseks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2c581833703bb9c"
+    },
+    "BoatTunnel_DonateHardwoodHint": {
+      "et": "Laevakere saaks parandada 200 tüki kõvapuiduga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23c296dad6c0172d"
+    },
+    "BoatTunnel_DonateIridium": {
+      "et": "Kas annetad 5 iriidiumikangi, et ankur parandada?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2bcf5e56160bdbf"
+    },
+    "BoatTunnel_DonateIridiumHint": {
+      "et": "Ankru saaks parandada 5 iriidiumikangiga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c70c3ac5d758f2f"
+    },
+    "BoatTunnel_boatcomplete": {
+      "et": "Kõik materjalid on leitud!#Paat parandatakse öö jooksul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d76b90ccbb12e6bc"
+    },
+    "BoatTunnel_willyText_firstRide": {
+      "et": "Ta näeb välja nagu uus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e49d2b11cb9c6b3b"
+    },
+    "BoatTunnel_willyText_random0": {
+      "et": "Vabandust, kui ma kala järele lõhnan, hehe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "21c3bd032f78c455"
+    },
+    "BoatTunnel_willyText_random1": {
+      "et": "Ahoi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "41fad04ef5fb5ec4"
+    },
+    "BusStop_BuyTicketToDesert": {
+      "et": "Kas ostad {0}g eest pileti Kirjukõrbesse?",
+      "source": "owner-feedback",
+      "en_hash": "2ee1f2523d5f53dc"
+    },
+    "BusStop_DesertOutOfService": {
+      "et": "Buss Kirjukõrbesse ei sõida.",
+      "source": "owner-feedback",
+      "en_hash": "7baf968f10542995"
+    },
+    "BusStop_NoDriver": {
+      "et": "Tule tagasi, kui bussijuht on kohal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e48dd351043a8dbb"
+    },
+    "BusStop_NotEnoughMoneyForTicket": {
+      "et": "Sul pole piisavalt raha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed134892f9bf843b"
+    },
+    "BusStop_ReturnToHorse1": {
+      "et": "Hobune {0} mõtleb, kus sa küll olid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9cb9c4735008e012"
+    },
+    "BusStop_ReturnToHorse2": {
+      "et": "Su truu hobune ootab kannatlikult su tagasitulekut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "48dc8754a982fbc4"
+    },
+    "BuyTicket": {
+      "et": "Kas ostad pileti {0}g eest?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cbcc92792b05215e"
+    },
+    "Caroline_Sunroom_Door": {
+      "et": "Caroline laseb siia ainult oma sõpru…",
+      "source": "real-spelling-punct",
+      "en_hash": "2cdbe2e55ed5ef21"
+    },
+    "Caroline_Tea_Event1": {
+      "et": "Kui olen üksi rahustava teega…",
+      "source": "real-spelling-punct",
+      "en_hash": "40bcd1c11c3a0a2e"
+    },
+    "Caroline_Tea_Event2": {
+      "et": "Mu meel on tühi ja võib vabalt rännata…",
+      "source": "real-spelling-punct",
+      "en_hash": "48be462229ee72ba"
+    },
+    "Caroline_Tea_Event3": {
+      "et": "Kes teab, mis võib ilmuda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c846bb03eedac4ff"
+    },
+    "ChallengeShrine_Activated": {
+      "et": "Su soov täitub öö jooksul.",
+      "source": "claude-opus-5-5",
+      "en_hash": "20eead33001e7882"
+    },
+    "ChallengeShrine_AlreadyActive": {
+      "et": "Sa oled juba soovi esitanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73e457756e6e4f20"
+    },
+    "ChallengeShrine_AlreadyHard": {
+      "et": "         --Katsumuste pühamu--^Kas kutsud tagasi iidse kaitsva võlupitseri, et kaevandus oleks jälle endine?",
+      "source": "claude-opus-5-5",
+      "en_hash": "798352f9b308a9de"
+    },
+    "ChallengeShrine_NotYetHard": {
+      "et": "         --Katsumuste pühamu--^Kas eemaldad iidse kaitsva võlupitseri, et sügavusest saaksid tõusta võimsad koletised?",
+      "source": "claude-opus-5-5",
+      "en_hash": "07271e04a5de049f"
+    },
+    "ChallengeShrine_OnQiChallenge": {
+      "et": "Siin on härra Qi kiri: ^ Panin selle pühamu ajutiselt kinni. Tule homme tagasi!",
+      "source": "owner-feedback",
+      "en_hash": "1747dea94169a7d5"
+    },
+    "Club_Bouncer_PlayerClubMember": {
+      "et": "Võid sisse minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "48206415d5850fb7"
+    },
+    "Club_Bouncer_TextAboveHead1": {
+      "et": "Nüüd ma olen vihane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f25ab3d13113bd5a"
+    },
+    "Club_Bouncer_TextAboveHead2": {
+      "et": "Sa väike pätt…",
+      "source": "real-spelling-punct",
+      "en_hash": "f12d1ef5ba9d98d8"
+    },
+    "Club_Buy100Coins": {
+      "et": "Kas ostad 100 Qi münti 1000g eest?",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ca1161393dc3a0b"
+    },
+    "Club_CalicoJack": {
+      "et": "Kas tahad CalicoJacki mängida? See on 100 mündi laud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "60cd6ac6fc844c34"
+    },
+    "Club_CalicoJackHS_NotEnoughCoins": {
+      "et": "Siin mängimiseks on sul vaja vähemalt 1000 münti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a201bec8b2ab93e4"
+    },
+    "Club_CalicoJack_HS": {
+      "et": "See laud on suurtele tegijatele. Panus on 1000 münti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fba53d4b41addd67"
+    },
+    "Club_CalicoJack_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "Club_CalicoJack_NotEnoughCoins": {
+      "et": "Kuule, panus on alati 100 münti. Sul pole piisavalt. Kui tahad mängida, osta automaadist münte juurde.",
+      "source": "claude-opus-5-5",
+      "en_hash": "86d7f2b3e119a6d3"
+    },
+    "Club_CalicoJack_Play": {
+      "et": "Mängi",
+      "source": "claude-opus-5-5",
+      "en_hash": "436e61016e26fcb7"
+    },
+    "Club_CalicoJack_Rules1": {
+      "et": "Eesmärk on saada 21-le võimalikult lähedale. Kaardid on 1 kuni 9, välja arvatud esimene kaart, mis võib olla kuni 11. Iga mängija alustab kahe kaardiga, aga jagaja esimene kaart jääb peitu. Igal käigul võid võtta juhusliku numbri 1 kuni 9 või passida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "954f250328b67917"
+    },
+    "Club_CalicoJack_Rules2": {
+      "et": "Kui sa passid, näidatakse jagaja peidetud kaarti. Jagaja peab võtma kaarte, kuni tema summa on 18 või rohkem. Kui keegi läheb oma käigul üle 21, kaotab ta. Kui jagaja passib, näidatakse kõiki kaarte ja suurim summa võidab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa126a38c08131da"
+    },
+    "Club_CalicoJack_Rules": {
+      "et": "Reeglid",
+      "source": "claude-opus-5-5",
+      "en_hash": "4228aeb07c410ffc"
+    },
+    "Club_ClubSeller": {
+      "et": "Psst… mul on müüa \"Igavese õnne kuju\"… ainult 1 000 000g. Mis sa arvad?",
+      "source": "real-spelling-punct",
+      "en_hash": "1b618616d04f5511"
+    },
+    "Club_ClubSeller_No": {
+      "et": "Mitte mingil juhul!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f90990995c720d1"
+    },
+    "Club_ClubSeller_NotEnoughMoney": {
+      "et": "Kuule, ma ütlesin 1 000 000g! Sellest ei piisa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "de814c5303e9bec4"
+    },
+    "Club_ClubSeller_Yes": {
+      "et": "Ma võtan selle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "15051c9769aec101"
+    },
+    "Club_QiCoins": {
+      "et": "Klubi münte sul: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d51a81593322c3be"
+    },
+    "Club_QiCoins_BuyStarter": {
+      "et": "Sul on 0 klubi münti. Kas ostad 1000g eest alustuspaki?",
+      "source": "claude-opus-5-5",
+      "en_hash": "19d4e175a39c6007"
+    },
+    "CommunityCenter_AreaCompletion1": {
+      "et": "Meie oleme junimod… Metsa hoidjad.",
+      "source": "real-spelling-punct",
+      "en_hash": "4c6c9c6cc894b81c"
+    },
+    "CommunityCenter_AreaCompletion2": {
+      "et": "See maja seisis aastaid tühjana… Puud kolisid sisse ja meie ka.",
+      "source": "real-spelling-punct",
+      "en_hash": "e02a62ce1bbebbc0"
+    },
+    "CommunityCenter_AreaCompletion3": {
+      "et": "Aitame hea meelega… See pole ju meie maja.",
+      "source": "real-spelling-punct",
+      "en_hash": "74b24bec86033da7"
+    },
+    "CommunityCenter_AreaCompletion4": {
+      "et": "Nii palju toredaid pakke... aitäh! Aitäh!",
+      "source": "owner-feedback",
+      "en_hash": "883337ae435430b2"
+    },
+    "CommunityCenter_AreaCompletion5": {
+      "et": "Kui me siin valmis saame, läheme tagasi teise maailma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "710791a6152ce903"
+    },
+    "CommunityCenter_AreaCompletion6": {
+      "et": "Viimane pakk... Hüvasti... {0}.",
+      "source": "owner-feedback",
+      "en_hash": "e9655fdf0f5e4e62"
+    },
+    "CommunityCenter_AreaName_AbandonedJojaMart": {
+      "et": "Mahajäetud JojaMart",
+      "source": "claude-opus-5-5",
+      "en_hash": "23d91712c55c9f79"
+    },
+    "CommunityCenter_AreaName_BoilerRoom": {
+      "et": "Katlaruum",
+      "source": "claude-opus-5-5",
+      "en_hash": "00cfe2b8af6c8a02"
+    },
+    "CommunityCenter_AreaName_BulletinBoard": {
+      "et": "Teadetetahvel",
+      "source": "claude-opus-5-5",
+      "en_hash": "b04f593ab150f780"
+    },
+    "CommunityCenter_AreaName_CraftsRoom": {
+      "et": "Meisterdamistuba",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ab831e0bae9bd38"
+    },
+    "CommunityCenter_AreaName_FishTank": {
+      "et": "Akvaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "38ef7f02b4745f78"
+    },
+    "CommunityCenter_AreaName_Pantry": {
+      "et": "Sahver",
+      "source": "claude-opus-5-5",
+      "en_hash": "d02fe055456e5164"
+    },
+    "CommunityCenter_AreaName_Vault": {
+      "et": "Varakamber",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d55c415e356dd7b"
+    },
+    "CommunityCenter_JunimosReturned": {
+      "et": "Junimod on läinud tagasi vaimude maailma.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8adbc37f5205414e"
+    },
+    "Desert_Return_No": {
+      "et": "Veel mitte",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9549d7d06368d83"
+    },
+    "Desert_Return_Question": {
+      "et": "Kas lähed tagasi Stardew Valleysse?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc55d3d8aeeb3577"
+    },
+    "Desert_Return_Yes": {
+      "et": "Jah",
+      "source": "claude-opus-5-5",
+      "en_hash": "85a39ab345d672ff"
+    },
+    "Desert_SandDragon_ConsumeEssence": {
+      "et": "Sa paned essentsi draakoni suhu. Alles siis märkad silmakoopas peidetud kirja:",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf15efb865a658ed"
+    },
+    "Desert_SandDragon_Initial": {
+      "et": "Ta suu on avatud kõrbepäikese poole. Isegi surnuna ihkab ta midagi maitsta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7360352802e5b8e9"
+    },
+    "Desert_SandDragon_MrQiNote": {
+      "et": "\"Sa oled end tõestanud, noor. Vaata oma maja kõrval olevat saematerjali hunnikut. -Härra Qi\"",
+      "source": "owner-feedback",
+      "en_hash": "5a3760ca84efda87"
+    },
+    "Desert_Trader_Closed": {
+      "et": "Suletud kuni 18. kuupäevani, sest olen Pelikanilinna ööturul.",
+      "source": "owner-feedback",
+      "en_hash": "ba86d4bc81b608df"
+    },
+    "DoorUnlock_NotFriend_Couple": {
+      "et": "{0} ja {1} pole sinuga veel nii head sõbrad, et lubaksid sind oma magamistuppa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fb82d31efe0a88cc"
+    },
+    "DoorUnlock_NotFriend_Female": {
+      "et": "{0} pole sinuga veel nii hea sõber, et lubaks sind oma magamistuppa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9666407a31de603"
+    },
+    "DoorUnlock_NotFriend_Male": {
+      "et": "{0} pole sinuga veel nii hea sõber, et lubaks sind oma magamistuppa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "559f1c453a49f22c"
+    },
+    "ElliottHouse_ElliottBook_Blank": {
+      "et": "Tühi raamat",
+      "source": "claude-opus-5-5",
+      "en_hash": "11c8bc91869dba7a"
+    },
+    "FarmHouse_Bed_GoToSleep": {
+      "et": "Kas lähed magama?",
+      "source": "claude-opus-5-5",
+      "en_hash": "64aea2223fbac0d7"
+    },
+    "FarmHouse_Crib_NewbornSleeping": {
+      "et": "{0} magab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11ab8decbebc6399"
+    },
+    "FarmHouse_SpouseAttacked1": {
+      "et": "Mis nüüd…?",
+      "source": "real-spelling-punct",
+      "en_hash": "8466db0ed4f98569"
+    },
+    "FarmHouse_SpouseAttacked5": {
+      "et": "Sure!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9ded09b93cba6621"
+    },
+    "FarmHouse_SpouseAttacked6": {
+      "et": "Kao minema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "916d0f88753dc67c"
+    },
+    "FarmHouse_SpouseAttacked7": {
+      "et": "Õäkk!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a30fc4346c594760"
+    },
+    "FarmHouse_SpouseAttacked8": {
+      "et": "Säh sulle!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f02e8b9ae3225e6"
+    },
+    "FarmHouse_SpouseAttacked9": {
+      "et": "Appi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd9b8e680471bd87"
+    },
+    "FarmHouse_SpouseAttacked10": {
+      "et": "Too oma mõõk!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6427363d977712d6"
+    },
+    "FarmHouse_SpouseAttacked11": {
+      "et": "Ahh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6f8975c7db251139"
+    },
+    "FarmHouse_SpouseAttacked12": {
+      "et": "Ähh!",
+      "source": "claude-opus-5-5",
+      "en_hash": "31694deadb917dfb"
+    },
+    "Farm_1SlimeEscaped": {
+      "et": "Üks limukas põgenes öösel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5416a9468aa6a65"
+    },
+    "Farm_GrandpaNote": {
+      "et": "{0}-\n\nOota mind tagasi oma kolmanda aasta koidikul.\n\n-Vanaisa",
+      "source": "claude-opus-5-5",
+      "en_hash": "b09929421850fbe6"
+    },
+    "Farm_GrandpaShrine_DiamondSlot": {
+      "et": "Pühamus on teemandikujuline auk… kas see on alati seal olnud?",
+      "source": "real-spelling-punct",
+      "en_hash": "0d904f4efd7156b6"
+    },
+    "Farm_GrandpaShrine_PlaceDiamond": {
+      "et": "Sa paned teemandi Vanaisa pühamusse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a530e17b705d4de"
+    },
+    "Farm_GreenhouseRuins": {
+      "et": "Mis see kunagi ka polnud, nüüd on see varemetes.",
+      "source": "claude-opus-5-5",
+      "en_hash": "595e1f36982e3c02"
+    },
+    "Farm_NSlimesEscaped": {
+      "et": "Limukaid põgenes öösel: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52456811bc2afb7a"
+    },
+    "Farm_OtherPlayerMailbox": {
+      "et": "See pole sinu postkast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca30c2c4469d4e9c"
+    },
+    "Farm_WeedsDestruction": {
+      "et": "Laialt levinud umbrohi on su talu kahjustanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "15a2458989e7970d"
+    },
+    "FestivalDay_DoorLocked": {
+      "et": "Uks on lukus…",
+      "source": "real-spelling-punct",
+      "en_hash": "9f3d66bd6fa1c314"
+    },
+    "FieldOfficeDonated_0": {
+      "et": "Ahh… See on tõeliselt põnev tükk loodusajalugu! Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "35519c66b2763d25"
+    },
+    "FieldOfficeDonated_1": {
+      "et": "Imeline! Need luud on just need, mida ma otsin. Las ma puhastan nüüd oma luubi…",
+      "source": "real-spelling-punct",
+      "en_hash": "e331458016ab4dcd"
+    },
+    "FieldOfficeDonated_2": {
+      "et": "Sa ületasid iseennast, @. See on üks kõige puhtamaid leide, mida ma kunagi näinud olen. Aitäh!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "771d003a37b26f41"
+    },
+    "FieldOfficeDonated_3": {
+      "et": "Mõelda vaid… põlvkonnad on tulnud ja läinud, kui see väike luu oli mulla all peidus. Nüüd on see minu oma!",
+      "source": "real-spelling-punct",
+      "en_hash": "52884c7b373980a1"
+    },
+    "FieldOfficeDonated_Reward": {
+      "et": "Ja vaata seda! Selle annetusega saime veel ühe tervikkomplekti kokku.$h#$b#Mul ootab sind leti taga väike üllatus, kui oled valmis!",
+      "source": "claude-opus-5-5",
+      "en_hash": "36eb984f17fdfea6"
+    },
+    "FieldOfficeFinale#q0": {
+      "et": "Vau…#$b#Vaata, kui kaugele me oleme jõudnud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac5997e2233363ac"
+    },
+    "FieldOfficeFinale#q1": {
+      "et": "Kollektsioon näeb fantastiline välja ja see kõik on sinu teene, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "08205a7c509f09cf"
+    },
+    "FieldOfficeFinale#q2": {
+      "et": "Näe, tänutäheks tahan ma sulle midagi õpetada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "73ec700e569fcb83"
+    },
+    "FieldOfficeFinale#q3": {
+      "et": "Õppisid valmistama: Jaanalinnu inkubaator",
+      "source": "claude-opus-5-5",
+      "en_hash": "756b361eb4fa937d"
+    },
+    "FieldOfficeFinale#q4": {
+      "et": "See seade laseb sul kodus jaanalinde kasvatada. Pane inkubaator lihtsalt lauta, aseta jaanalinnu muna sisse ja oota…",
+      "source": "claude-opus-5-5",
+      "en_hash": "6242cbe04e3a89ad"
+    },
+    "FieldOfficeFinale#q5": {
+      "et": "Jaanalinnu muna kättesaamine on aga hoopis teine lugu… Selle jätan sinu hooleks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "df8d9a435721d9e9"
+    },
+    "FieldOfficeFinale#q6": {
+      "et": "Heh… Noh… nüüd algab päris töö.#$b#Ma uurin neid luid veel aastaid!",
+      "source": "claude-opus-5-5",
+      "en_hash": "44f8b7f69a43d19b"
+    },
+    "FieldOfficeFinale#q7": {
+      "et": "Head aega, @!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f954627d393514b6"
+    },
+    "Forest_HatMouseStore_Abandoned": {
+      "et": "See paistab mahajäetud…",
+      "source": "real-spelling-punct",
+      "en_hash": "08f1c8f1b52d49e7"
+    },
+    "Forest_OpenedSewer": {
+      "et": "Sa avad kanalisatsiooni luugi Roostes võtmega!",
+      "source": "claude-opus-5-5",
+      "en_hash": "79542e6c5eb7557a"
+    },
+    "Forest_WizardTower_Locked": {
+      "et": "Uks on lukus. Aga sa kuuled, et keegi on sees.",
+      "source": "claude-opus-5-5",
+      "en_hash": "717f61ecf24e563a"
+    },
+    "Gil_Telephone": {
+      "et": "Kuule. 150 magmavaimu, mis? See avaldab mulle muljet.#$b#Tead mis… Ma annan sulle Marloni telefoninumbri. Talle ei meeldi, kui ma seda jagan, aga minu meelest oled selle ära teeninud.#$b#Kui sul on vaja asjade tagasisaamise teenust, aga sa ei taha siia välja joosta… helista lihtsalt meile. Kuidas tundub?",
+      "source": "real-spelling-punct",
+      "en_hash": "48073ef8f24e38b3"
+    },
+    "Gourmand_Finished": {
+      "et": "*Krõiibbitt*… Tore sind jälle näha, mu sõber.|Sul on minu õnnistus neid põlde harida. Olgu vihmad sinuga!",
+      "source": "real-spelling-punct",
+      "en_hash": "72639dc519c5a0a1"
+    },
+    "Gourmand_InProgress": {
+      "et": "Ahh… Näen, et kasvatad seda, mida ma otsin. Aga see on alles laps. Tule tagasi, kui see on valmis…",
+      "source": "real-spelling-punct",
+      "en_hash": "82088ab1cf34a332"
+    },
+    "Gourmand_Intro": {
+      "et": "*Krõbbibbit*… Kes julgeb mu pessa tulla?|Ahh… Tagasihoidlik talunik, kes tuli mu maid harima… Milline õnn!|Oh, kuidas vihmad mind õnnistanud on!",
+      "source": "real-spelling-punct",
+      "en_hash": "f362d874b83e07bb"
+    },
+    "Gourmand_LastReward": {
+      "et": "*Krõiibbitt*… Jah… Sa tegid mulle suure teene. Sa lasid vanal kärnkonnal veel viimast korda mälestustes rännata…|Siin on sulle viimane auhind, sõber.",
+      "source": "real-spelling-punct",
+      "en_hash": "e587f61821c037cd"
+    },
+    "Gourmand_RequestFailed": {
+      "et": "*Krõiibbitt*… Mida see tähendab?! Sa pole kasvatanud seda, mida ma otsin… Mine nüüd!",
+      "source": "real-spelling-punct",
+      "en_hash": "e53af18ab979ee2c"
+    },
+    "Gourmand_RequestIntro": {
+      "et": "*Gurrp*… Näed… mu põllud olid kunagi täis värskeid puu- ja köögivilju…|Aga ma olen vanaks jäänud ja ilma nooruse jõuta muutusid mu põllud kasutuks tolmuks…|*ohe*… Mida ma küll annaksin, et veel kord seda maiuspalade pidusööki näha…|Ja siin tuled mängu sina.",
+      "source": "real-spelling-punct",
+      "en_hash": "ecfded16322bc054"
+    },
+    "Gourmand_RequestQuestion": {
+      "et": "Ahh… Sul on mulle midagi näidata?",
+      "source": "real-spelling-punct",
+      "en_hash": "191e76109c626cd2"
+    },
+    "Gourmand_Request_0_Success": {
+      "et": "*Gurrrp*… Jah… See ongi see!|…See viib mind tagasi vanadesse aegadesse… päikselistesse päevadesse, kui kõik oli magusam…|*lürps*… Oh, ma võiksin suure mahlase ampsu võtta…|…Aga ma ei võta.",
+      "source": "real-spelling-punct",
+      "en_hash": "a321fd89443c64b7"
+    },
+    "Gourmand_Request_0": {
+      "et": "Sa pead mulle kasvatama… selle magusa maiuse, mis on roosa ja mahlane…|Ära kitku seda maast! Ma tahan seda näha nii, nagu see looduses on…",
+      "source": "real-spelling-punct",
+      "en_hash": "0e085ccd00b9df6d"
+    },
+    "Gourmand_Request_1_Success": {
+      "et": "*Gurrrp*… Jah… See ongi see!|Hehe… See meenutab mulle üht vana tüdruksõpra… *gurp*…|Vaata… ma võiksin sind sellega kõditada!|…Aga ma ei kõdita.",
+      "source": "real-spelling-punct",
+      "en_hash": "30bd51976ee3f87e"
+    },
+    "Gourmand_Request_1": {
+      "et": "Ma tahan näha seda pikka kollast asja, mis kõditab nahka ja lehvib tuules.",
+      "source": "claude-opus-5-5",
+      "en_hash": "40ffc73449e3fc1a"
+    },
+    "Gourmand_Request_2_Success": {
+      "et": "*Gurrrp*… Jah… Ma sõin seda kord, ammu-ammu. Ma lõhnasin pärast seda mitu päeva teravalt…|…Meenutab mulle isa, kui ma olin alles kulles…|Hehe… Ma võiksin ampsu võtta ja jälle seda vänget lõhna levitada…|…Aga ma ei võta.",
+      "source": "real-spelling-punct",
+      "en_hash": "d0725f8ff09ff08a"
+    },
+    "Gourmand_Request_2": {
+      "et": "Ma tahan näha seda vürtsikat maa-alust vilja, mis teeb hingeõhu haisvaks…",
+      "source": "real-spelling-punct",
+      "en_hash": "b1296a89239d503e"
+    },
+    "Gourmand_Reward": {
+      "et": "*Krõiibbitt*… Jah… Olen väga rahul.|Säh… See on sulle.",
+      "source": "real-spelling-punct",
+      "en_hash": "eafa3b295eb09832"
+    },
+    "HaleyHouse_DyePot": {
+      "et": "Rida erksavärvilisi värve.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78f173e396b4f209"
+    },
+    "HaleyHouse_EmilyRoomObject": {
+      "et": "Sees on kassett: \"Vabatantsu rütmid\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd4c969cd8e7f908"
+    },
+    "HaleyHouse_SewingMachine": {
+      "et": "See on õmblusmasin… Aga ma ei tea päris täpselt, kuidas seda kasutada.",
+      "source": "real-spelling-punct",
+      "en_hash": "ad50c5f7b61634cc"
+    },
+    "Hint": {
+      "et": "Vihje",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7b4cf9f7e429771"
+    },
+    "IceCreamStand_ComeBackLater": {
+      "et": "Tule tagasi, kui keegi on tööl.",
+      "source": "claude-opus-5-5",
+      "en_hash": "204c6faef751407c"
+    },
+    "IceCreamStand_NotSummer": {
+      "et": "Suveni suletud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "34b7349b1595731b"
+    },
+    "IslandFieldOffice_Intro_Event#q0": {
+      "et": "Ah… tule sisse!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8be5fea8e6b5185"
+    },
+    "IslandFieldOffice_Intro_Event#q1": {
+      "et": "Tere tulemast mu välibüroosse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "92de0edb4e8472b0"
+    },
+    "IslandFieldOffice_Intro_Event#q2": {
+      "et": "Nagu näed… siin on üsna tühi.$s#$b#Selles koopas lõksus olemine pidurdas mu projekti tõsiselt.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "31c558dff03b4025"
+    },
+    "IslandFieldOffice_Intro_Event#q3": {
+      "et": "Aga just siin tuledki sina mängu! Hihii…$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6af74851167e7a26"
+    },
+    "IslandFieldOffice_Intro_Event#q4": {
+      "et": "Näed, minu ala on luud…#$b#Täpsemalt iidsed luud… Ja see saar on neid täis.#$b#Nii et kui sa sellel saarel kunagi luid, kivistisi või muumiastunud leide leiad, too need mu laua juurde, eks? Küll ma su vaeva tasun!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d2221cff35a8849"
+    },
+    "IslandFieldOffice_Survey_Failed": {
+      "et": "Hmm… Mulle tundub, et sa peaksid puhkama ja uuringut homme uuesti proovima…",
+      "source": "real-spelling-punct",
+      "en_hash": "c1f6b5ed2fd585d5"
+    },
+    "IslandFieldOffice_Survey_Notyet": {
+      "et": "Pole veel valmis",
+      "source": "claude-opus-5-5",
+      "en_hash": "330010f40240ecd8"
+    },
+    "IslandFieldOffice_Survey_Prompt_LeftPlant": {
+      "et": "Saare uuring – Teata, mitu lillat lille saarel kasvab.",
+      "source": "real-spelling-punct",
+      "en_hash": "d42af7ef477c2bc6"
+    },
+    "IslandFieldOffice_Survey_Prompt_RightPlant": {
+      "et": "Saare uuring – Teata, mitu lillat meritähte saarel on.",
+      "source": "real-spelling-punct",
+      "en_hash": "359d6a49b8beb935"
+    },
+    "IslandFieldOffice_Survey_PurpleFlower_Correct": {
+      "et": "Jah, jah… see tundub väga täpne. Aitäh!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2d60488315cb0d02"
+    },
+    "IslandFieldOffice_Survey_PurpleFlower_Question": {
+      "et": "Mitu lillat lille saarel kasvab?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f18fc48bbe7e4602"
+    },
+    "IslandFieldOffice_Survey_PurpleFlower_Wrong": {
+      "et": "Hmm… See arv ei sobi mu mudelitega üldse… Võib-olla proovid homme uuesti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0d5c1cde022e7722"
+    },
+    "IslandFieldOffice_Survey_PurpleStarfish_Question": {
+      "et": "Mitu lillat meritähte saarel on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "53b9963c15ef7e46"
+    },
+    "IslandFieldOffice_Survey_Yes": {
+      "et": "Olen valmis aru andma",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd825e1ec2173b97"
+    },
+    "IslandFieldOffice_Welcome_0": {
+      "et": "Tervitus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "ecf34916932ddf0f"
+    },
+    "IslandFieldOffice_Welcome_1": {
+      "et": "Tere!",
+      "source": "claude-opus-5-5",
+      "en_hash": "334d016f755cd6dc"
+    },
+    "IslandFieldOffice_Welcome_2": {
+      "et": "Hei!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b57c370a0fcc7045"
+    },
+    "IslandFieldOffice_Welcome_3": {
+      "et": "Tere tulemast!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cc8fd9eb7f959b13"
+    },
+    "IslandHut_Event_ParrotBoyIntro#q0": {
+      "et": "Poiss vaatab sind uudishimulike silmadega…",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce12f2f9f0710652"
+    },
+    "IslandHut_Event_ParrotBoyIntro#q1": {
+      "et": "Tundub, et ta on papagoidega väga lähedane.",
+      "source": "claude-opus-5-5",
+      "en_hash": "da641c2b169972b1"
+    },
+    "IslandHut_Event_ParrotBoyIntro#q2": {
+      "et": "Aga ta on praegu liiga häbelik, et sinu juurde tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b7f5a486bcd72ae"
+    },
+    "IslandHut_Event_ParrotBoyIntro#q3": {
+      "et": "Võib-olla võidad tema usalduse, kui saad papagoidega sõbraks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d62d26732a7aae1"
+    },
+    "IslandNorth_CaveHelp_0": {
+      "et": "Appi!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd9b8e680471bd87"
+    },
+    "IslandNorth_CaveHelp_1": {
+      "et": "Kas keegi on seal?",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f129225ff8b2703"
+    },
+    "IslandNorth_CaveHelp_2": {
+      "et": "Ma olen kinni!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c911e5eb407fc8b"
+    },
+    "IslandNorth_CaveHelp_3": {
+      "et": "Siin!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9cef5641ca460407"
+    },
+    "IslandNorth_CaveTool_0": {
+      "et": "See ei aita.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d1aaa7723c31e976"
+    },
+    "IslandNorth_CaveTool_1": {
+      "et": "See on liiga nõrk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "27b286b5b8c74d8c"
+    },
+    "IslandNorth_CaveTool_3": {
+      "et": "Proovi midagi muud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9d54846b77748dc"
+    },
+    "IslandNorth_Event_SafariManAppear#q0": {
+      "et": "Aitäh! Arvasin juba, et minuga on kõik… $h#$b#Olen selles koopas kuude kaupa lõksus olnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "56988ab941f508e8"
+    },
+    "IslandNorth_Event_SafariManAppear#q1": {
+      "et": "…Veel üks koopaseenesalat ja ma oleksin hulluks läinud… *väriseb* …nii kummine…$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b458e4bd5141d16"
+    },
+    "IslandNorth_Event_SafariManAppear#q2": {
+      "et": "Igatahes… mina olen Professor Tigu.#$b#Olen terve viimase aasta uurinud selle saare taimi ja loomi. Tõeliselt tähelepanuväärne paik!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b72aba8afd170f4"
+    },
+    "IslandNorth_Event_SafariManAppear#q3": {
+      "et": "Noh, ma vist lähen tagasi oma telki ja värskendan end veidi. Kardan, et lõhnan seente järele…$s#$b#Kuule… astu kunagi mu telgist läbi! Sinusugune ettevõtlik inimene võiks mu projektidele suureks abiks olla… hihii! Head aega.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "739480d525d2f847"
+    },
+    "IslandSecret_Event_BirdieFinished#q0": {
+      "et": "See on tema oma…$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "374a8c74cbc5d2ca"
+    },
+    "IslandSecret_Event_BirdieFinished#q1": {
+      "et": "Heh… Sel on ikka veel tema lõhn, kõigi nende aastate järel…#$b#…see tuttav vänge hais…$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9a248b73079e10a"
+    },
+    "IslandSecret_Event_BirdieFinished#q2": {
+      "et": "Tead… Siin on olnud üksildane elu, lapsuke… aga ma ei kahetse seda üldse.#$b#Olen oma vanamehele truuks jäänud… ja ühel päeval varsti oleme jälle koos… hehe",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7008e51d60836d9"
+    },
+    "IslandSecret_Event_BirdieFinished#q3": {
+      "et": "#See on väärikas tegu.#Teda pole enam. Sa peaksid oma elu elama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b17363c43b48f01"
+    },
+    "IslandSecret_Event_BirdieFinished#q4": {
+      "et": "Sa oled väga tark, lapsuke.#$b#Ja sa tõid mulle suure rahu… see medaljon lohutab mind mu elupäevade lõpuni.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dbf58a36599a77f"
+    },
+    "IslandSecret_Event_BirdieFinished#q5": {
+      "et": "Minusugune vana naine? Ma arvan, et selleks on juba hilja, kullake…$s#$b#Pealegi… mulle meeldib siin! Siin on rahulik ja ilus. Ja mul on lõputult värsket kala, austreid ja ahviliha. Hehehe.$h#$b#…Ahviliha kohta tegin nalja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53db8a9ca20c6be3"
+    },
+    "IslandSecret_Event_BirdieFinished#q6": {
+      "et": "Nüüd… kuidas ma saaksin sulle selle eest tasuda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "99b2d032ff3f9818"
+    },
+    "IslandSecret_Event_BirdieFinished#q7": {
+      "et": "Oh… Mis siis, kui ma õpetan sulle ühe erilise retsepti… Midagi, mille ma avastasin nende paljude aastate jooksul, mis ma siin veetnud olen.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fca1d747e13b1956"
+    },
+    "IslandSecret_Event_BirdieFinished#q8": {
+      "et": "Õppisid valmistama: Haldjatolm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3823c0f0ca1b54dd"
+    },
+    "IslandSecret_Event_BirdieFinished#q9": {
+      "et": "Võid need ka endale võtta…",
+      "source": "claude-opus-5-5",
+      "en_hash": "88b25f89c2c8d710"
+    },
+    "IslandSecret_Event_BirdieFinished#q10": {
+      "et": "Kuigi sa oled võõras, nägid sa palju vaeva, et üht vana prouat aidata.#$b#Õnnistagu sind!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f460b17424930437"
+    },
+    "IslandSecret_Event_BirdieIntro#q0": {
+      "et": "Oh… külaline?#$b#Tule lähemale, lapsuke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "840012d3309216b2"
+    },
+    "IslandSecret_Event_BirdieIntro#q1": {
+      "et": "Mul pole juba ammu-ammu külalisi käinud…$s#$b#Olin peaaegu unustanud, kuidas teised inimesed välja näevad!",
+      "source": "claude-opus-5-5",
+      "en_hash": "43291b6923910037"
+    },
+    "IslandSecret_Event_BirdieIntro#q2": {
+      "et": "Noh, kui sa juba siin oled, võin sinult ühe teene paluda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "23d2c19b345b0926"
+    },
+    "IslandSecret_Event_BirdieIntro#q3": {
+      "et": "Tule…",
+      "source": "claude-opus-5-5",
+      "en_hash": "9847fd1ad77a50bf"
+    },
+    "IslandSecret_Event_BirdieIntro#q4": {
+      "et": "Kas oled näinud seda laevavrakki lõunarannikul?#$b# Mu mees oli selle kapten. Piraat oli ta.#$b#Ühel päeval läks ta merele ega tulnud enam tagasi. Mul kulus kolm aastat merel seilates, et ta säilmed leida.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "efc0c6bb58d888d9"
+    },
+    "IslandSecret_Event_BirdieIntro#q5": {
+      "et": "*ohh*…$s#$b#Sellest ajast peale olen siin olnud, kullake.$s#$b#…Valvan tema luid…",
+      "source": "claude-opus-5-5",
+      "en_hash": "88cec3d9e929a810"
+    },
+    "IslandSecret_Event_BirdieIntro#q6": {
+      "et": "Mu laps… Kui ma vaid leiaksin temast mõne mälestuseseme, annaks see mulle nii palju hingerahu.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "b245ac0e1a11aa61"
+    },
+    "IslandSecret_Event_BirdieIntro#q7": {
+      "et": "Oota siin…",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0526f391b63a110"
+    },
+    "IslandSecret_Event_BirdieIntro#q8": {
+      "et": "Näe, võta see. See on vana foto, mille meri kaldale uhtus.#$b#See on kõik, mis mul pakkuda on… aga millegipärast arvan, et see aitab sul leida seda, mida ma otsin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e6b1849b4c6f6bf"
+    },
+    "IslandSouth_ResortClosedSign": {
+      "et": "Rannakuurort on ajutiselt suletud. Kas avad selle homme uuesti?",
+      "source": "claude-opus-5-5",
+      "en_hash": "9dc5ac7cd4740d59"
+    },
+    "IslandSouth_ResortClosedWillOpenSign": {
+      "et": "Rannakuurort avatakse homme uuesti. Kas jätad selle suletuks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e78105ab9f977f6"
+    },
+    "IslandSouth_ResortOpenSign": {
+      "et": "Rannakuurort on avatud. Kas sulged selle homseks ajutiselt?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0811f6d590965cb2"
+    },
+    "IslandSouth_ResortOpenWillCloseSign": {
+      "et": "Rannakuurort suletakse homme ajutiselt. Kas jätad selle avatuks?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c889d3138237f7a6"
+    },
+    "IslandSouth_ResortWillCloseSign": {
+      "et": "Rannakuurort on homme suletud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "94d892c883aa3112"
+    },
+    "IslandSouth_ResortWillOpenSign": {
+      "et": "Rannakuurort on homme avatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3735821e64946bd"
+    },
+    "JojaMart_SignUp": {
+      "et": "Kui sinust saab Joja liige, muutub kogukonnakeskus Joja laoks ja sa ei saa seda enam korda teha. Aga Joja pakub teise võimaluse linna paremaks muuta. Kas oled kindel, et tahad liituda?",
+      "source": "claude-opus-5-5",
+      "en_hash": "77fc991ffd543bbe"
+    },
+    "JoshHouse_Alex_Trash": {
+      "et": "Siin on hunnik proteiinibatoonide pabereid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cb20c68468060db"
+    },
+    "Journal_Name": {
+      "et": "Päevikuleht",
+      "source": "claude-opus-5-5",
+      "en_hash": "ddb125c2c0170a0a"
+    },
+    "LockedDoor": {
+      "et": "Uks on lukus…",
+      "source": "real-spelling-punct",
+      "en_hash": "9f3d66bd6fa1c314"
+    },
+    "LockedDoor_FriendsOnly": {
+      "et": "Uks on lukus… Kutsumata võivad siia tulla ainult need, kellega {0} on sõber.",
+      "source": "real-spelling-punct",
+      "en_hash": "96bab1ecdb80f9ca"
+    },
+    "LockedDoor_OpenRange": {
+      "et": "Uks on lukus… (Avatud {0} - {1})",
+      "source": "real-spelling-punct",
+      "en_hash": "155b7e0adeca1860"
+    },
+    "ManorHouse_DivorceBook_CancelQuestion": {
+      "et": "Kas tühistad lahutuse?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a949495735219f5b"
+    },
+    "ManorHouse_DivorceBook_CancelQuestion_Krobus": {
+      "et": "Kas tühistad väljasaatmise?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d53c4bbd2cdff9d4"
+    },
+    "ManorHouse_DivorceBook_Cancelled": {
+      "et": "Su lahutustaotlus on tühistatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5893c18be622a72"
+    },
+    "ManorHouse_DivorceBook_Cancelled_Krobus": {
+      "et": "Sa muutsid meelt ja {0} võib jääda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "edb14d13b537807d"
+    },
+    "ManorHouse_DivorceBook_Filed": {
+      "et": "Su lahutuspaberid on esitatud, aga su abikaasa saab sellest teada alles homme hommikul. Kui meelt muudad, tule enne öö lõppu siia tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d9cc7257bcad4e0"
+    },
+    "ManorHouse_DivorceBook_Filed_Krobus": {
+      "et": "Sa otsustasid, et {0} peab majast lahkuma. Kui meelt muudad, tule enne öö lõppu siia tagasi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b2bfaeca39343c90"
+    },
+    "ManorHouse_DivorceBook_NoSpouse": {
+      "et": "Pelikanilinna abieluraamat… Pärast abiellumist saad siin lahutust taotleda. Loodame, et seda vaja ei lähe!",
+      "source": "owner-feedback",
+      "en_hash": "4e489ceac82139dc"
+    },
+    "ManorHouse_DivorceBook_Question": {
+      "et": "Kas taotled lahutust? See maksab 50 000g.",
+      "source": "claude-opus-5-5",
+      "en_hash": "05460647ee0cab53"
+    },
+    "ManorHouse_DivorceBook_Question_Krobus": {
+      "et": "Kas saadad {0} oma majast minema?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fe3754fb14458998"
+    },
+    "ManorHouse_LAF_Check": {
+      "et": "Linna kadunud asjade kast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25d3ce9754214547"
+    },
+    "ManorHouse_LAF_Check_OrdersUnlocked": {
+      "et": "Linna kadunud asjade kast. Siit saad kätte varasemate eritellimuste pooleli jäänud saadetised.",
+      "source": "claude-opus-5-5",
+      "en_hash": "46d4ca2d8c163175"
+    },
+    "ManorHouse_LAF_DonationItems": {
+      "et": "Võta kadunud asjad ja pooleli jäänud saadetised",
+      "source": "claude-opus-5-5",
+      "en_hash": "43368457aec179be"
+    },
+    "ManorHouse_LAF_FarmhandItems": {
+      "et": "Võta asjad abilistelt, kes pole mängus",
+      "source": "claude-opus-5-5",
+      "en_hash": "0230715ec004b8ed"
+    },
+    "ManorHouse_LAF_FarmhandItemsQuestion": {
+      "et": "Kellelt sa tahad asju võtta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b91638305f4908b"
+    },
+    "ManorHouse_LedgerBook_CancelMerge": {
+      "et": "Tühista raha ühendamine",
+      "source": "claude-opus-5-5",
+      "en_hash": "f781a23ad787491d"
+    },
+    "ManorHouse_LedgerBook_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "ManorHouse_LedgerBook_MergeWallets": {
+      "et": "Ühenda raha",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b29773b3e67b94f"
+    },
+    "ManorHouse_LedgerBook_NoFarmhands": {
+      "et": "Kui su taluga liitub abilisi, saate teineteisele raha saata.",
+      "source": "owner-feedback",
+      "en_hash": "3d4050c4da36a00c"
+    },
+    "ManorHouse_LedgerBook_SendMoney": {
+      "et": "Saada raha",
+      "source": "claude-opus-5-5",
+      "en_hash": "fae98174ea04bb56"
+    },
+    "ManorHouse_LedgerBook_SeparateWallets_CancelQuestion": {
+      "et": "Kas tühistad raha ühendamise?",
+      "source": "claude-opus-5-5",
+      "en_hash": "10fbeac60199aa60"
+    },
+    "ManorHouse_LedgerBook_SeparateWallets_HostQuestion": {
+      "et": "See on linnapea pearaamat. Mida sa teha tahad?",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d51cf6f258b996d"
+    },
+    "ManorHouse_LedgerBook_SeparateWallets_HowMuchQuestion": {
+      "et": "Kui palju raha sa tahad saata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "befbd4930597dbc4"
+    },
+    "ManorHouse_LedgerBook_SeparateWallets_MergeQuestion": {
+      "et": "Kas ühendad kõigi talunike raha? Täna öösel pannakse kõigi raha kokku. Kui meelt muudad, tule enne öö lõppu siia tagasi.",
+      "source": "owner-feedback",
+      "en_hash": "100311270134a764"
+    },
+    "ManorHouse_LedgerBook_SeparateWallets_TransferQuestion": {
+      "et": "Kellele sa tahad raha saata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "da3e3f97abab8bc7"
+    },
+    "ManorHouse_LedgerBook_SharedWallets_CancelQuestion": {
+      "et": "Kas tühistad raha jagamise?",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f3bd9b5ace41eeb"
+    },
+    "ManorHouse_LedgerBook_SharedWallets_Client": {
+      "et": "Pelikanilinna pearaamat… Talu omanik võib paluda linnapeal abiliste raha ära jagada.",
+      "source": "owner-feedback",
+      "en_hash": "305ef8ca1208c143"
+    },
+    "ManorHouse_LedgerBook_SharedWallets_SeparateQuestion": {
+      "et": "Kas jagad iga taluniku raha eraldi? Täna öösel jagatakse raha võrdselt. Kui meelt muudad, tule enne öö lõppu siia tagasi.",
+      "source": "owner-feedback",
+      "en_hash": "d13ee300ec0b1cad"
+    },
+    "ManorHouse_LedgerBook_Singleplayer": {
+      "et": "Pelikanilinna pearaamat… Paistab, et linnapea peab siin raha üle arvet.",
+      "source": "owner-feedback",
+      "en_hash": "bdd6460b7899e003"
+    },
+    "ManorHouse_LedgerBook_TransferCancel": {
+      "et": "Loobu",
+      "source": "claude-opus-5-5",
+      "en_hash": "19766ed6ccb2f4a3"
+    },
+    "ManorHouse_MayorFridge_ConsumeBeets": {
+      "et": "Sa paned peedid kiiresti külmkappi. Oot-oot… piima külge on teibitud kiri. See on sulle:",
+      "source": "real-spelling-punct",
+      "en_hash": "68a154caca7cef5a"
+    },
+    "ManorHouse_MayorFridge_Initial": {
+      "et": "See on linnapea külmkapp. Seal on peamiselt piim ja jäätee.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bda90ffc183a618c"
+    },
+    "ManorHouse_MayorFridge_MrQiNote": {
+      "et": "\"Tubli töö, noor. Su viimane ülesanne: anna liivadraakonile tema viimane eine. -Härra Qi\"",
+      "source": "owner-feedback",
+      "en_hash": "cae60afb427ba8dd"
+    },
+    "MensLocker_WrongGender": {
+      "et": "See on meeste riietusruum… sinna sa minna ei saa!",
+      "source": "real-spelling-punct",
+      "en_hash": "ccdb89e2e9ba5666"
+    },
+    "MineCart_ChooseDestination": {
+      "et": "Vali sihtkoht:",
+      "source": "claude-opus-5-5",
+      "en_hash": "345a8e6b474b5068"
+    },
+    "MineCart_Destination_BusStop": {
+      "et": "Bussipeatus",
+      "source": "claude-opus-5-5",
+      "en_hash": "026cdef0904d004f"
+    },
+    "MineCart_Destination_Cancel": {
+      "et": "Loobu",
+      "source": "claude-opus-5-5",
+      "en_hash": "19766ed6ccb2f4a3"
+    },
+    "MineCart_Destination_Mines": {
+      "et": "Kaevandus",
+      "source": "claude-opus-5-5",
+      "en_hash": "dd4add0cdd92f13c"
+    },
+    "MineCart_Destination_Quarry": {
+      "et": "Karjäär",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f42610cc5d51a3d"
+    },
+    "MineCart_Destination_Town": {
+      "et": "Linn",
+      "source": "claude-opus-5-5",
+      "en_hash": "390f25134ba04a8e"
+    },
+    "MineCart_OutOfOrder": {
+      "et": "Ei tööta",
+      "source": "claude-opus-5-5",
+      "en_hash": "24d8f84a780c7168"
+    },
+    "Mines_DoNothing": {
+      "et": "Ära tee midagi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e66b291192aa84ad"
+    },
+    "Mines_Fallen": {
+      "et": "Kukkusid alla mitu korrust: {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "556a8b04e0abc8c5"
+    },
+    "Mines_FallenFar": {
+      "et": "Kukkusid alla mitu korrust: {0}. Ai!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e20b3049c37b8dc6"
+    },
+    "Mines_GoUp": {
+      "et": "Mine üks korrus üles",
+      "source": "claude-opus-5-5",
+      "en_hash": "eefef6e14c95109c"
+    },
+    "Mines_Infested": {
+      "et": "Siin on koletisi täis…",
+      "source": "real-spelling-punct",
+      "en_hash": "d6d1c8b55db984b9"
+    },
+    "Mines_LeaveMine": {
+      "et": "Lahku kaevandusest",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d75408cf5d4f744"
+    },
+    "Mines_MineElevator_NotWorking": {
+      "et": "Paistab, et see ei tööta…",
+      "source": "real-spelling-punct",
+      "en_hash": "7acfc88d0159813c"
+    },
+    "Mines_Overrun": {
+      "et": "See ala kubiseb koletistest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06a202ff0c0a7690"
+    },
+    "Mines_ResetMine": {
+      "et": "Kas alustad kaevanduses otsast peale?\n(Oled jälle kaevanduse 1. korrusel.)",
+      "source": "claude-opus-5-5",
+      "en_hash": "8cb690edbe59ea64"
+    },
+    "Mines_Shaft": {
+      "et": "Siin on allapoole viiv auk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a75a10f32ddc1197"
+    },
+    "Mines_ShaftJumpIn": {
+      "et": "Hüppa sisse",
+      "source": "claude-opus-5-5",
+      "en_hash": "63bd1f8d0b312bb6"
+    },
+    "Mountain_AdventurersGuildNote": {
+      "et": "      * Seiklejate gild *\n\n    Ainult kogenud seiklejatele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8858e7f231611db6"
+    },
+    "NutHint_Arch": {
+      "et": "Aita meest telgis…",
+      "source": "real-spelling-punct",
+      "en_hash": "b997e731809f3794"
+    },
+    "NutHint_BuriedArch": {
+      "et": "Maetud luude lähedale…",
+      "source": "real-spelling-punct",
+      "en_hash": "44a7dacbf173f8dc"
+    },
+    "NutHint_Caldera": {
+      "et": "Tulemäe tipus…",
+      "source": "real-spelling-punct",
+      "en_hash": "55c983b571d04b95"
+    },
+    "NutHint_GoldenCoconut": {
+      "et": "Kõva kuldse asja sees…",
+      "source": "real-spelling-punct",
+      "en_hash": "4db2c0270d0cf980"
+    },
+    "NutHint_Gourmand": {
+      "et": "Krõbbit… Gurrrp…",
+      "source": "real-spelling-punct",
+      "en_hash": "92a2432251a3aef7"
+    },
+    "NutHint_HutTree": {
+      "et": "Punnis väga lähedal…",
+      "source": "real-spelling-punct",
+      "en_hash": "37f7d0904b787b81"
+    },
+    "NutHint_IslandFarming": {
+      "et": "{0} kasvab talus läänes…",
+      "source": "real-spelling-punct",
+      "en_hash": "0498a48c51fff0a0"
+    },
+    "NutHint_IslandFishing": {
+      "et": "{0} sügaval vees…",
+      "source": "real-spelling-punct",
+      "en_hash": "ca582a4fb6a8b76b"
+    },
+    "NutHint_IslandShrine": {
+      "et": "Peidetud pühamu vihmametsas…",
+      "source": "real-spelling-punct",
+      "en_hash": "52584f816f4edc66"
+    },
+    "NutHint_Journal": {
+      "et": "Peidus päeviku lehtedel…",
+      "source": "real-spelling-punct",
+      "en_hash": "af247b605010e4a7"
+    },
+    "NutHint_MusselStone": {
+      "et": "{0} kinni karbikivides kalda ääres…",
+      "source": "real-spelling-punct",
+      "en_hash": "362d0b22f9803168"
+    },
+    "NutHint_NorthBuried": {
+      "et": "{0} maetud põhjas…",
+      "source": "real-spelling-punct",
+      "en_hash": "6eb21c55241006fc"
+    },
+    "NutHint_NorthHidden": {
+      "et": "{0} peidetud põhjas…",
+      "source": "real-spelling-punct",
+      "en_hash": "66d31ae249eb987a"
+    },
+    "NutHint_SouthEastBuried": {
+      "et": "{0} maetud… Piraadilaht…",
+      "source": "real-spelling-punct",
+      "en_hash": "8fa4f45ed668b70d"
+    },
+    "NutHint_Squawk": {
+      "et": "*Kraak*",
+      "source": "claude-opus-5-5",
+      "en_hash": "2bc5398502de510b"
+    },
+    "NutHint_StardropPool": {
+      "et": "Suplemas tähe südames…",
+      "source": "real-spelling-punct",
+      "en_hash": "3f48861116628178"
+    },
+    "NutHint_TigerSlime": {
+      "et": "Triibulised limukad läänes…",
+      "source": "real-spelling-punct",
+      "en_hash": "71d397164daefab6"
+    },
+    "NutHint_VolcanoBarrel": {
+      "et": "{0} peidus tulemäe vidinates…",
+      "source": "real-spelling-punct",
+      "en_hash": "5bb793a62ae0bd72"
+    },
+    "NutHint_VolcanoLava": {
+      "et": "Tulemägi… Peidus tulejõe all…",
+      "source": "real-spelling-punct",
+      "en_hash": "be35ed30c5a64719"
+    },
+    "NutHint_VolcanoMining": {
+      "et": "{0} pähkliga kivi tulemäes…",
+      "source": "real-spelling-punct",
+      "en_hash": "92536a2bbecdad4c"
+    },
+    "NutHint_VolcanoMonsters": {
+      "et": "{0} koletiste käes tulemäes…",
+      "source": "real-spelling-punct",
+      "en_hash": "eb90670a924f97b9"
+    },
+    "NutHint_VolcanoTreasure": {
+      "et": "{0} peidus tulemäe aaretes…",
+      "source": "real-spelling-punct",
+      "en_hash": "5e6aa2fed82939d6"
+    },
+    "NutHint_WestBuried": {
+      "et": "{0} maetud läänes…",
+      "source": "real-spelling-punct",
+      "en_hash": "56ac7f073a5c16a0"
+    },
+    "NutHint_WestHidden": {
+      "et": "{0} peidetud läänes…",
+      "source": "real-spelling-punct",
+      "en_hash": "4c6ef2c0a82a7b25"
+    },
+    "Railroad_Box_ConsumeShell": {
+      "et": "Sa viskad merikarbi kasti. Kohe kukub ülevalt laetaladelt alla kiri:",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f8f4a96fcaf47f8"
+    },
+    "Railroad_Box_Initial": {
+      "et": "See on tühi kast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b7e5f6c13596fd6"
+    },
+    "Railroad_Box_MrQiNote": {
+      "et": "\"Hästi tehtud. Järgmine ülesanne: pane linnapea külmkappi 10 peeti. -Härra Qi\"",
+      "source": "owner-feedback",
+      "en_hash": "ea3dd014055d7c06"
+    },
+    "Railroad_TrainComing": {
+      "et": "Rong sõidab läbi Stardew Valley.",
+      "source": "claude-opus-5-5",
+      "en_hash": "050258d0bc84b079"
+    },
+    "Saloon_Arcade_Cowboy_Continue": {
+      "et": "Jätka teekonda",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f72465ed8eee5d7"
+    },
+    "Saloon_Arcade_Cowboy_Menu": {
+      "et": "= Preeria kuninga teekond =",
+      "source": "claude-opus-5-5",
+      "en_hash": "5315a89aec7a45b9"
+    },
+    "Saloon_Arcade_Cowboy_NewGame": {
+      "et": "Alusta uut teekonda",
+      "source": "claude-opus-5-5",
+      "en_hash": "00fdc639a458de6e"
+    },
+    "Saloon_Arcade_Minecart_EndlessMode": {
+      "et": "Lõputu režiim",
+      "source": "owner-feedback",
+      "en_hash": "28a7ddf39fda5237"
+    },
+    "Saloon_Arcade_Minecart_Exit": {
+      "et": "Välju",
+      "source": "claude-opus-5-5",
+      "en_hash": "d17d84a604994b72"
+    },
+    "Saloon_Arcade_Minecart_Inactive": {
+      "et": "Siin on koljukujuline lukuauk…",
+      "source": "real-spelling-punct",
+      "en_hash": "a2ec85534dba2a76"
+    },
+    "Saloon_Arcade_Minecart_ProgressMode": {
+      "et": "Tasemete režiim",
+      "source": "owner-feedback",
+      "en_hash": "d712e45d357026ee"
+    },
+    "Saloon_Arcade_PK_NewGame+": {
+      "et": "Vajuta nuppu, et teekond oleks raskem…",
+      "source": "real-spelling-punct",
+      "en_hash": "504c9b562fff26ce"
+    },
+    "Saloon_ColaMachine_Question": {
+      "et": "Kas ostad 75g eest Joja Cola?",
+      "source": "claude-opus-5-5",
+      "en_hash": "fffe87bc816411e2"
+    },
+    "Saloon_MoneyBox": {
+      "et": "Olen täna Ingverisaarel baaris tööl, aga sina võid ikka midagi osta!^     -Gus",
+      "source": "owner-feedback",
+      "en_hash": "d5a21995954c5025"
+    },
+    "SamHouse_Sam_Trash": {
+      "et": "Paistab, et Sam puhastab oma prügikasti korrapäraselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5933bc0dab6f66bd"
+    },
+    "ScienceHouse_CarpenterMenu": {
+      "et": "Kuidas saan aidata?",
+      "source": "claude-opus-5-5",
+      "en_hash": "12a109e734fbf8fc"
+    },
+    "ScienceHouse_CarpenterMenu_CommunityUpgrade": {
+      "et": "Linna uuendus",
+      "source": "claude-opus-5-5",
+      "en_hash": "9c48d58e550b2dbd"
+    },
+    "ScienceHouse_CarpenterMenu_Construct": {
+      "et": "Ehita taluhooneid",
+      "source": "claude-opus-5-5",
+      "en_hash": "b31569d9eaa247ae"
+    },
+    "ScienceHouse_CarpenterMenu_Leave": {
+      "et": "Lahku",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc6e4a408d56be96"
+    },
+    "ScienceHouse_CarpenterMenu_RenovateCabin": {
+      "et": "Tee majakeses ümberehitusi",
+      "source": "claude-opus-5-5",
+      "en_hash": "d9363252d3d576f5"
+    },
+    "ScienceHouse_CarpenterMenu_RenovateHouse": {
+      "et": "Tee majas ümberehitusi",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa7ca7024c3f546d"
+    },
+    "ScienceHouse_CarpenterMenu_Shop": {
+      "et": "Pood",
+      "source": "claude-opus-5-5",
+      "en_hash": "d00aae6b7fbf77a4"
+    },
+    "ScienceHouse_CarpenterMenu_UpgradeCabin": {
+      "et": "Suurenda majakest",
+      "source": "claude-opus-5-5",
+      "en_hash": "df22d40f9a3e6deb"
+    },
+    "ScienceHouse_CarpenterMenu_UpgradeHouse": {
+      "et": "Suurenda maja",
+      "source": "claude-opus-5-5",
+      "en_hash": "66472b74ba2ae545"
+    },
+    "ScienceHouse_Carpenter_CommunityUpgrade1": {
+      "et": "…Mis? Sa tahad Pamile maja ehitada? See on suurepärane mõte!^Mul on vaja ainult 950 puitu ja 500 000g…",
+      "source": "real-spelling-punct",
+      "en_hash": "28bf7c338ca50dbc"
+    },
+    "ScienceHouse_Carpenter_CommunityUpgrade2": {
+      "et": "…Mis? Sa tahad, et ma teeksin orus mõned otseteed? Muidugi, see käib mul!^Mul on vaja ainult 300 000g…",
+      "source": "real-spelling-punct",
+      "en_hash": "90a8366583383287"
+    },
+    "ScienceHouse_Carpenter_NotEnoughHardwood": {
+      "et": "Vabandust… Raha sul on, aga mul on vaja ka kõvapuitu, tükke: {0}.",
+      "source": "real-spelling-punct",
+      "en_hash": "a23f95b3fc3547fe"
+    },
+    "ScienceHouse_Carpenter_NotEnoughWood": {
+      "et": "Vabandust… Raha sul on, aga mul on vaja ka puitu, tükke: {0}.",
+      "source": "real-spelling-punct",
+      "en_hash": "22c39786a05e50f0"
+    },
+    "ScienceHouse_Carpenter_UpgradeHouse1": {
+      "et": "Ma saan su maja suuremaks teha ja lisada köögi. See maksab 10 000g ja pead mulle tooma ka 450 tükki puitu. Kas oled huvitatud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "85ebd383b89a0c75"
+    },
+    "ScienceHouse_Carpenter_UpgradeHouse2": {
+      "et": "Ma saan su maja suuremaks teha ja lisada lastetoa. Hind: {0}g ja lisaks vajan kõvapuitu, tükke: {1}. Kas oled huvitatud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "9543f968458ce7bd"
+    },
+    "ScienceHouse_Carpenter_UpgradeHouse3": {
+      "et": "Ma saan su majale keldri lisada. Keldris saab mõnda toodet laagerdada, näiteks veini ja juustu. See maksab 100 000g. Kas oled huvitatud?",
+      "source": "claude-opus-5-5",
+      "en_hash": "198fb571dddfe58f"
+    },
+    "ScienceHouse_MoneyBox": {
+      "et": "Olen täna saarel, aga sa saad ikka midagi osta. Usun sinu ausust!^     -Robin",
+      "source": "claude-opus-5-5",
+      "en_hash": "95f2a9217e02a29e"
+    },
+    "ScienceHouse_Renovation_AddCornerRoom": {
+      "et": "Lisa nurgatuba/Lisab toa maja kirdenurka./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "930f78bafc700f0c"
+    },
+    "ScienceHouse_Renovation_AddSouthernRoom": {
+      "et": "Lisa lõunatuba/Lisab toa su magamistoast lõuna poole./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "07bfff2993acbe71"
+    },
+    "ScienceHouse_Renovation_BuildCrib": {
+      "et": "Ehita võrevoodi/Ehitab võrevoodi su koju./Vali võrevoodile koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7441d64f7cf52bc3"
+    },
+    "ScienceHouse_Renovation_CloseBedroom": {
+      "et": "Sulge magamistuba/Ehitab seina magamistoa ja esiku vahele./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b97c9c52cc816d82"
+    },
+    "ScienceHouse_Renovation_OpenBedroom": {
+      "et": "Ava magamistuba/Eemaldab seina magamistoa ja esiku vahelt./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "15fd13a98b48810b"
+    },
+    "ScienceHouse_Renovation_RemoveCornerRoom": {
+      "et": "Eemalda nurgatuba/Eemaldab toa maja kirdenurgast./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "002a7e7f8e53e46e"
+    },
+    "ScienceHouse_Renovation_RemoveCrib": {
+      "et": "Eemalda võrevoodi/Eemaldab võrevoodi su kodust./Vali võrevoodi, mida eemaldada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f70a2a7ae238c88d"
+    },
+    "ScienceHouse_Renovation_RemoveSouthernRoom": {
+      "et": "Eemalda lõunatuba/Eemaldab toa su magamistoast lõuna pool./Vali ümberehituse koht.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a805799a7a42d3d9"
+    },
+    "ScienceHouse_RobinAbsent": {
+      "et": "Vabandust! Pood on täna kinni… Olen Caroline juures aeroobikaringis.\n\n-Robin",
+      "source": "real-spelling-punct",
+      "en_hash": "a20e862fc8b1d1ee"
+    },
+    "Secret_Note_Name": {
+      "et": "Salajane märge",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0ebf53395c1e816"
+    },
+    "SeedShop_Abigail_Drawers": {
+      "et": "See on riideid täis… oot. Riiete all on peidus mõõk.",
+      "source": "real-spelling-punct",
+      "en_hash": "4419c1044f0645d5"
+    },
+    "SeedShop_BuyBackpack_Question24": {
+      "et": "Suurem seljakott - 24 kohta",
+      "source": "claude-opus-5-5",
+      "en_hash": "2961063833f57a61"
+    },
+    "SeedShop_BuyBackpack_Question36": {
+      "et": "Suurem seljakott - 36 kohta",
+      "source": "claude-opus-5-5",
+      "en_hash": "1db5e6f55263f9be"
+    },
+    "SeedShop_BuyBackpack_Response2000": {
+      "et": "Osta (2000g)",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb809751df81ff3c"
+    },
+    "SeedShop_BuyBackpack_Response10000": {
+      "et": "Osta (10 000g)",
+      "source": "claude-opus-5-5",
+      "en_hash": "6acefcba234e26f6"
+    },
+    "SeedShop_BuyBackpack_ResponseNo": {
+      "et": "Mitte praegu",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0e63d7c7125d29a"
+    },
+    "SeedShop_LockedWed": {
+      "et": "Kolmapäeviti suletud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84560c844b4313f9"
+    },
+    "SeedShop_MoneyBox": {
+      "et": "Võtsin vaba päeva, et saarele minna. Palun pane raha kasti. Ära sohi!^     -Pierre",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ecfcccf7a469c0e"
+    },
+    "SeedShop_Yoba": {
+      "et": "Yoba altar",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d2013241c237e55"
+    },
+    "Sewer_DogStatue": {
+      "et": "-Ebakindluse kuju-^See kuju aitab sul ameteid vahetada.^Kas annad 10 000g?",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2727c3f0c2638dc"
+    },
+    "Sewer_DogStatueAlready": {
+      "et": "Seda oskust juba muudetakse täna öösel. Tule homme tagasi…",
+      "source": "real-spelling-punct",
+      "en_hash": "12f0c96755111989"
+    },
+    "Sewer_DogStatueCancel": {
+      "et": "Ei midagi, ma muutsin meelt…",
+      "source": "real-spelling-punct",
+      "en_hash": "cce863e36db244a1"
+    },
+    "Sewer_DogStatueFinished": {
+      "et": "*auh* *auh* (Valmis… mine nüüd magama…)",
+      "source": "real-spelling-punct",
+      "en_hash": "7c403ed83012b54d"
+    },
+    "Sewer_DogStatueQuestion": {
+      "et": "Millise oskuse ameteid sa tahad muuta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c5e258bc79827b9"
+    },
+    "Sewer_MagicSeal": {
+      "et": "Mingi jõuväli tõkestab su tee.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8460fc6db14162ac"
+    },
+    "SkullCave_SkullDoor_Locked": {
+      "et": "Uks on lukus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29cfe906692abdad"
+    },
+    "SkullCave_SkullDoor_Unlock": {
+      "et": "Sa paned koljuvõtme lukuauku. See sobib täpselt!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4ac1eaf5c541887f"
+    },
+    "Submarine_AscendQuestion": {
+      "et": "Kapten: Kas viin meid tagasi üles?",
+      "source": "claude-opus-5-5",
+      "en_hash": "99410cd5a7d505f2"
+    },
+    "Submarine_Done": {
+      "et": "Kapten: Oleme tagasi! Vaata, et sa ühtegi kala vedelema ei jäta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7d0d1b47d47c439"
+    },
+    "Submarine_SubmergeQuestion": {
+      "et": "Kapten: Ahoi! Kas tahad süvamere kalapüügiretkele tulla? See maksab sulle 1000g.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf9701f30dc817bb"
+    },
+    "SummitBoulder": {
+      "et": "Seda ei saa vist kuidagi liigutada…",
+      "source": "real-spelling-punct",
+      "en_hash": "871b60c748519966"
+    },
+    "Theater_MovieEnd": {
+      "et": "Tänane film on läbi. Loodame, et etendus meeldis!",
+      "source": "grok-review-auto",
+      "en_hash": "9035974eb6b20cc8"
+    },
+    "Theater_MovieEndReEntry": {
+      "et": "Film on läbi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ffda637a50c077bd"
+    },
+    "Theater_Poster_0": {
+      "et": "Praegu kinos: \"{0}.\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c3628cfdb1adf3e"
+    },
+    "Theater_Poster_Coming_Soon": {
+      "et": "Varsti tulemas: \"{0}.\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "905640fd2832d809"
+    },
+    "Town_DwarfGrave_Translated": {
+      "et": "       Sa tõlgid kääbuste kirja:\n\nSeisa kolme samba vahel\nkingiga, mis on kallis nagu taevas:\nvikerkaar, mis tehtud maast, mitte merest,\nsiis kuulevad galaktikad su hüüdu.\n",
+      "source": "grok-review-auto",
+      "en_hash": "f77a480cde496d11"
+    },
+    "Town_JojaSign_Destroyed": {
+      "et": "Tegevus lõpetatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4443c41b9ea4d978"
+    },
+    "Town_PickupTruck": {
+      "et": "See on lihtsalt Lewise vana pikapi kast…",
+      "source": "real-spelling-punct",
+      "en_hash": "b48e3af7998542ab"
+    },
+    "Town_SeedShopSign": {
+      "et": "- Pierre'i pood -\nNüüd avatud 7 päeva nädalas kell 9-17!",
+      "source": "claude-opus-5-5",
+      "en_hash": "012d78e004e880c1"
+    },
+    "Town_SpecialCharmQuestion": {
+      "et": "Juht: Kuule, noor… mul on õnne vaja… äkki tood mulle \"jänesekäpa\"? Ma teen selle sulle tasuvaks.",
+      "source": "real-spelling-punct",
+      "en_hash": "22cb6706e16efb87"
+    },
+    "Town_mgThiefMessage": {
+      "et": "Varjumees: Iiiik! Sa said mu kätte! Anna andeks! Võta see! Võta! See tundus nii väärtuslik, ma ei suutnud vastu panna…",
+      "source": "real-spelling-punct",
+      "en_hash": "122a54dca4d43074"
+    },
+    "Town_specialCharmNoFoot": {
+      "et": "Juht: Tule tagasi, kui sul on \"jänesekäpp\" kaasas, noor.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ccdc7b9adff870d1"
+    },
+    "Tunnel_TunnelSafe_ConsumeBattery": {
+      "et": "Töötas! Lukukast avaneb. Sees on kiri:",
+      "source": "claude-opus-5-5",
+      "en_hash": "c78c58c5d823ff40"
+    },
+    "Tunnel_TunnelSafe_Initial": {
+      "et": "See on patareiga töötav lukukast. Kahjuks pole selles patareid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c614ba11be9a1900"
+    },
+    "Tunnel_TunnelSafe_MrQiNote": {
+      "et": "\"Su esimene ülesanne: too vikerkaarekarp rongiperroonile. Jäta see kasti. -Härra Qi\"",
+      "source": "owner-feedback",
+      "en_hash": "4b719e946dad898f"
+    },
+    "Volcano_ShortcutOut": {
+      "et": "Kas lähed otseteed mööda vulkaanist välja?",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2d2c24b95b7c403"
+    },
+    "WitchHut_EvilShrineCenter": {
+      "et": "-Mälu tume pühamu-^Sinu ja su endiste abikaasade suhe kustutatakse mälust. See on nii, nagu poleks te kunagi kohtunud.^Kas annad 30 000g?",
+      "source": "claude-opus-5-5",
+      "en_hash": "eaedacef09225371"
+    },
+    "WitchHut_EvilShrineCenterInactive": {
+      "et": "-Mälu tume pühamu-^Kuju vaatab sinust läbi…",
+      "source": "real-spelling-punct",
+      "en_hash": "f716ba16bfaa38f6"
+    },
+    "WitchHut_EvilShrineLeft": {
+      "et": "-Isekuse tume pühamu-^Su lapsed muutuvad tuvideks ja lendavad minema…^Kas annad ühe prismaatilise killu?",
+      "source": "real-spelling-punct",
+      "en_hash": "3a9f353b91af2263"
+    },
+    "WitchHut_EvilShrineLeftInactive": {
+      "et": "-Isekuse tume pühamu-^Kuju vaatab sinust läbi…",
+      "source": "real-spelling-punct",
+      "en_hash": "416865bbc9df12b6"
+    },
+    "WitchHut_EvilShrineRightActivate": {
+      "et": "-Öiste õuduste tume pühamu-^Iidne kaitsev võlupitser tõstetakse, nii et öösiti võivad su tallu tulla koletised.^Kas annad ühe kummalise kukli?",
+      "source": "import-todo",
+      "en_hash": "8e01dfb0b2e232e9"
+    },
+    "WitchHut_EvilShrineRightDeActivate": {
+      "et": "\n        -Öiste õuduste tume pühamu-^Iidne kaitsev võlupitser taastatakse, nii et koletised ei saa enam öösiti su tallu tulla.^Kas annad ühe kummalise kukli?\n      ",
+      "source": "import-todo",
+      "en_hash": "74a754abcac1da7b"
+    },
+    "WitchHut_Goodbye": {
+      "et": "Head aega, {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56699807a5b7f222"
+    },
+    "WitchHut_NoOffering": {
+      "et": "Sul pole vajalikku annetust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f5710a6e1a2105e"
+    },
+    "WizardTower_WizardShrine": {
+      "et": "             Illusioonide pühamu\nKas annad 500g, et oma välimust muuta?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ee551593ae6c1de"
+    },
+    "WomensLocker_WrongGender": {
+      "et": "See on naiste riietusruum… sinna sa minna ei saa!",
+      "source": "real-spelling-punct",
+      "en_hash": "97315e94d301d488"
+    },
+    "Woods_Statue": {
+      "et": "--Vana meister Cannoli--\n…Otsib ikka veel kõige magusamat maitset…",
+      "source": "real-spelling-punct",
+      "en_hash": "89bc2f848e0eb64e"
+    },
+    "alreadyGotNuts#q0": {
+      "et": "Kuigi sa oled võõras, nägid sa palju vaeva, et üht vana prouat aidata.#$b#Õnnistagu sind!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "f460b17424930437"
+    },
+    "qiNutDoor": {
+      "et": "Sa kuuled ukse tagant kummalist häält…#\"Siia võivad tulla ainult kõige paremad pähklijahtijad.\"^    Sinu praegune tase: {0}/100",
+      "source": "real-spelling-punct",
+      "en_hash": "b48c4f1e3508322d"
+    }
+  },
+  "untranslated": {
+    "FarmHouse_SpouseAttacked2": "c15de7c4d3fb20d7",
+    "FarmHouse_SpouseAttacked4": "e37ee4bbcdda5839",
+    "IslandNorth_CaveTool_2": "6ebac8131d5267ac",
+    "MineCart_DestinationWithPrice": "699c2d11752d6907",
+    "Saloon_Arcade_Minecart_Menu": "a8536913bbea24a1"
+  }
+}

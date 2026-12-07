@@ -1,0 +1,714 @@
+{
+  "asset": "Data/Festivals/summer11",
+  "rows": {
+    "Abigail": {
+      "et": "Kõigiga suhtlemine on väsitav… Ma vaatan pigem merd.",
+      "source": "real-spelling-punct",
+      "en_hash": "dd3a0f1fe89201cc"
+    },
+    "Abigail_spouse": {
+      "et": "Ära lase mul end lõbutsemast segada. Mul on lihtsalt tuju üksi merd vaadata.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3effcf17f6d9d96"
+    },
+    "Abigail_spouse_y2": {
+      "et": "Pärast supi maitsmist lähme kaile, teistest eemale.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "29d089f17a074462"
+    },
+    "Abigail_y2": {
+      "et": "Mu isal on kuberneri külaskäik täiesti peas kinni. Kõik peab olema täiuslik!#$e#Ma arvan, et ta loodab kunagi ise linnapeaks saada…$9",
+      "source": "real-spelling-punct",
+      "en_hash": "82c614d118340970"
+    },
+    "Alex": {
+      "et": "Täiuslik ilm rannapeoks, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "424d9d93713af11e"
+    },
+    "Alex_spouse": {
+      "et": "Hei, ma kasutan iga võimalust, et rannas aega veeta. See ilm on imeline!",
+      "source": "claude-opus-5-5",
+      "en_hash": "9caf47f4cb0ee222"
+    },
+    "Alex_spouse_y2": {
+      "et": "Täna… söön ma nii palju, kui tahan. Homme teen lisaks kätekõverdusi!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "1cc0fe4346c2951c"
+    },
+    "Alex_y2": {
+      "et": "Kas sa arvad, et kui ma vette läheksin, tuleksid teised järele? Ma ei taha üksinda ujuda!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "69de2eab9f6ad5cf"
+    },
+    "Caroline": {
+      "et": "Panin ühisesse supipotti värskeid köögivilju oma aiast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43eae18d36b3578f"
+    },
+    "Caroline_y2": {
+      "et": "Gus tegi minu kartulitest puhvetisse mitu rooga.$0#$e#Nii, mis koostisosa sina supi sisse paned?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ee0661a1df90531"
+    },
+    "Clint": {
+      "et": "Kõht on täis, aga mida muud siin teha on kui süüa?",
+      "source": "claude-opus-5-5",
+      "en_hash": "3c56fee60234a6b6"
+    },
+    "Clint_y2": {
+      "et": "*mäluti* Sellel peol on alati parim toit.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f77d59c169f97c46"
+    },
+    "Demetrius": {
+      "et": "See on väsitav, kallis. Kas oled varsti valmis puhvetisse minema? *hingeldab*",
+      "source": "claude-opus-5-5",
+      "en_hash": "121d6c0ddc869352"
+    },
+    "Demetrius_y2": {
+      "et": "Miks inimestele meeldib tantsida? Võib-olla on see instinktiivne mehhanism, et me võimalikele paarilistele tahtmatult oma geenide kvaliteeti näitaksime?%noturn",
+      "source": "claude-opus-5-5",
+      "en_hash": "da5e9ffc53f1d513"
+    },
+    "Dwarf": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Dwarf_y2": {
+      "et": "Sa ütled, et seal üleval sajab vihma? *ahhetab*#$e#Vihm… See on meie jaoks peaaegu nagu müüt. Mõned meist elavad terve elu seda kordagi kogemata.",
+      "source": "real-spelling-punct",
+      "en_hash": "51ccf137304ca2db"
+    },
+    "Elliott": {
+      "et": "Ärkasin hilja, astusin uksest välja ja leidsin end keset seda melu!#$e#Ma unustasin, et täna on Rannapidu.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "39ce004babe2cdb4"
+    },
+    "Elliott_spouse": {
+      "et": "Vana onn paistab hästi vastu pidavat. Iga kord tagasi tulles ootan pooleldi, et see on ära mädanenud…",
+      "source": "real-spelling-punct",
+      "en_hash": "726856e9753154cd"
+    },
+    "Elliott_spouse_y2": {
+      "et": "Ma pakuksin, et leiaksime aega väikeseks \"kohtumiseks\" minu vanas onnis… aga kardan, et see on minu äraolekul üsna… kopitanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "e62a2687b8426b28"
+    },
+    "Elliott_y2": {
+      "et": "Ah, Rannapidu… kogu linna sagimine otse minu ukse ees!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "72ecd3226594912c"
+    },
+    "Emily": {
+      "et": "%Ta ei reageeri.",
+      "source": "claude-opus-5-5",
+      "en_hash": "600794cce08e2bcf"
+    },
+    "Emily_spouse_y2": {
+      "et": "*hingeldab* Varsti on vist aeg puhata.$0#$e#Tantsime hiljem koos, eks?$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "38a0775e1d8c2d2a"
+    },
+    "Emily_y2": {
+      "et": "*hingeldab* Kõik on puusades!$0#$e#Ma pean vist varsti puhkama. Mul hakkab palav!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "055867132bd0a98f"
+    },
+    "Evelyn": {
+      "et": "Ahh… Ookeani lõhn viib mind palju aastaid tagasi. Ammu enne sinu sündi.",
+      "source": "real-spelling-punct",
+      "en_hash": "ecead66052aaf915"
+    },
+    "Evelyn_y2": {
+      "et": "Ära nüüd liiga palju söö, kullake. Ma ei taha, et sul kõht valutama hakkaks.%noturn$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e3df4920c18deb0"
+    },
+    "George": {
+      "et": "See muusika! See on liiga vali.#$b#Kas ma ei võiks natuke rahu ja vaikust saada, et ookeani nautida?",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e4c14e3417af681"
+    },
+    "George_y2": {
+      "et": "Porru-küüslaugu kartulipuder? Hehe… kallis, ma vist suren ja lähen otse taevasse!%noturn$1",
+      "source": "real-spelling-punct",
+      "en_hash": "fa009a9f64e9bcfc"
+    },
+    "Governor": {
+      "et": "Milline tore sündmus… Stardew Valleysse on alati rõõm tulla.#$e#Pean prouaga rääkima, et me ostaksime siia suvekodu.",
+      "source": "real-spelling-punct",
+      "en_hash": "52efa277b4e86fb8"
+    },
+    "Governor_y2": {
+      "et": "Ma ootan igal aastal pikisilmi oma külaskäiku Stardew Valleysse. Õhus on tunda erilist võlu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "bef4d48b50c0717a"
+    },
+    "Gus": {
+      "et": "Need neetud liivakärbsed maanduvad kogu aeg toidu peale!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6adbac46522788f"
+    },
+    "Gus_y2": {
+      "et": "Üks halb koostisosa võib terve supi ära rikkuda…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "b35bb5a4c5b04129"
+    },
+    "Haley": {
+      "et": "Ma tantsiksin, aga ma ei taha higiseks minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fc05d9c8894b1f0e"
+    },
+    "Haley_spouse": {
+      "et": "Puhh… Ma kardan liigutada, muidu hakkan veel higistama.",
+      "source": "real-spelling-punct",
+      "en_hash": "a68a4a3244c0c7d7"
+    },
+    "Haley_spouse_y2": {
+      "et": "Mul on tahtmine koju joosta ja oma bikiinid tuua.$0#$b#Vesi on täiusliku temperatuuriga… Ma pistsin oma väikese varba sisse!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "d48b3e3b13e2cca4"
+    },
+    "Haley_y2": {
+      "et": "Ära päikest varja! Ma olen täpselt õiges kohas, et päevitusjooni ei tekiks.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "19f604506b119572"
+    },
+    "Harvey": {
+      "et": "Hea, et ma päikesekreemi kaasa võtsin.#$e#Huvitav, kas Maru õlad vajaksid ka natuke päikesekreemi?",
+      "source": "claude-opus-5-5",
+      "en_hash": "b4cbb60dcff585e9"
+    },
+    "Harvey_spouse": {
+      "et": "Oh sa poiss… mul on liiva sokkides…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "07e7e8434d9c6488"
+    },
+    "Harvey_spouse_y2": {
+      "et": "See muusika paneb mu jalad iseenesest liikuma… täpselt nagu aeroobikatunnis!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "e85492604436a39e"
+    },
+    "Harvey_y2": {
+      "et": "*hingeldab*… *hingeldab*… ahhhh, ma ootan juba kaussi tulikuuma suppi…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "eefdb4ae3c37f478"
+    },
+    "Jas": {
+      "et": "Vincent ei oska hästi tantsida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7fa77c6be52e8b5d"
+    },
+    "Jas_y2": {
+      "et": "A… Aga… Kas ma pean seda sööma?$2",
+      "source": "real-spelling-punct",
+      "en_hash": "67d1d0c57c485c8f"
+    },
+    "Jodi": {
+      "et": "Loodan, et supp on sel aastal hea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1022671a9fb8c345"
+    },
+    "Jodi_y2": {
+      "et": "Kuulsin, et suvel on talunikel väga kiire. Vaata, et sa end üle ei töötaks!$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e147418c35c5172"
+    },
+    "Kent": {
+      "et": "Hei, tore sind näha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19ec580752d3f109"
+    },
+    "Kent_y2": {
+      "et": "*nuuh* …lõhnad toovad mälestused väga tugevalt tagasi…$0#$e#See võib olla hea või halb…",
+      "source": "real-spelling-punct",
+      "en_hash": "9c8e0a656edb0990"
+    },
+    "Leah": {
+      "et": "Kuidas talutöö edeneb? Sul on praegu vist kiire aeg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f3142dbc4edfd4f5"
+    },
+    "Leah_spouse": {
+      "et": "Tore on kõiki aeg-ajalt näha, aga kõige rohkem tahan ma tagasi tallu minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "953d7c3d2c768955"
+    },
+    "Leah_spouse_y2": {
+      "et": "Haara parem taldrik, enne kui kõik otsa saab!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "8eb8b6fc019ca67b"
+    },
+    "Leah_y2": {
+      "et": "Ma ei suuda otsustada, mida süüa! Valikuid on liiga palju.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "24fb7197016cc858"
+    },
+    "Leo": {
+      "et": "Sss… Ma õpin täiusliku prae saladusi.",
+      "source": "real-spelling-punct",
+      "en_hash": "a71e10f96859d47c"
+    },
+    "Leo_y2": {
+      "et": "Minu kodu on seal pool, üle ookeani. See tundub nii lähedal, aga on nii kaugel.$0#$e#Loodan, et mu sõpradel läheb hästi.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e0f7b3f4481171d"
+    },
+    "Lewis": {
+      "et": "Ole valvel! Kuberner on siin oma iga-aastasel külaskäigul.#$b#Kui tõid midagi ühise supi jaoks, siis pane see kindlasti suurde supipatta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "edc5bd836075117b"
+    },
+    "Lewis_y2": {
+      "et": "Kuberner on täna meie auväärt külaline! Ootan, et kõik käituksid oma parimal moel.#$b#Kes tõi midagi ühise supi jaoks, pange oma koostisosad suurde supipatta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dc964f9dff2221d"
+    },
+    "Linus": {
+      "et": "Täiusliku prae saladus on aeglane ja ühtlane keeramine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a88f42ac91a222e"
+    },
+    "Linus_y2": {
+      "et": "Ah, kas tunned seda lõhna?$0#$b#See on märk, et praad on peaaegu valmis!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a76843b3a042122"
+    },
+    "Marlon": {
+      "et": "Ma olen siin taga puude juures… õhk on palju jahedam.",
+      "source": "real-spelling-punct",
+      "en_hash": "fbdd4982ec074fca"
+    },
+    "Marlon_y2": {
+      "et": "Tere.#$e#Supp? Tantsimine? Ei, aitäh. Mul on siin täiesti hea olla. Pealegi peab keegi valvama, kui juhtumisi koletis välja ilmub…$0",
+      "source": "real-spelling-punct",
+      "en_hash": "08b189bb246d52b4"
+    },
+    "Marnie": {
+      "et": "Kui tõid midagi supi jaoks, roni teisel pool trepist üles ja viska see potti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "85b68b9c9dd17837"
+    },
+    "Marnie_y2": {
+      "et": "Tere, @! Kas tõid ühise supi jaoks midagi? Roni lihtsalt trepist üles ja viska see otse potti!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "6bb6f2e4948c16b0"
+    },
+    "Maru": {
+      "et": "See, mida Linus seal küpsetab, lõhnab kohutavalt hästi… *lürp*",
+      "source": "real-spelling-punct",
+      "en_hash": "792977e201b219f0"
+    },
+    "Maru_spouse": {
+      "et": "Harvey üritab kogu aeg minuga rääkida, aga ma tahan ainult tükki seda praadi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "623b4c7328b20ebf"
+    },
+    "Maru_spouse_y2": {
+      "et": "Siin taga varjus on jahedam. Tulen varsti sinu juurde puhvetisse, eks?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "09cfbcc8e99b19d3"
+    },
+    "Maru_y2": {
+      "et": "Ai… see pink on terve päeva päikese käes küpsenud.$2",
+      "source": "real-spelling-punct",
+      "en_hash": "0b9625d479417583"
+    },
+    "Pam": {
+      "et": "Heh… tasuta puhvet. Üks siin elamise eeliseid. Naudi, lapsuke!",
+      "source": "real-spelling-punct",
+      "en_hash": "1f3045cc31d1cd15"
+    },
+    "Pam_y2": {
+      "et": "*lürp* Oh jaa! Seda on mul veel vaja!$1",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c0cf14e4c9c705f"
+    },
+    "Penny": {
+      "et": "Me peame seda pidu igal aastal, et kuberner saaks maitsta kõike, mida org pakub.#$e#Linnapea Lewis loodab, et nii jääb kuberner meiega rahule. Sellepärast ta supi maitse pärast nii närvis ongi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5367be4ba7d6ab80"
+    },
+    "Penny_spouse": {
+      "et": "Ma olen siin vanade sõprade pärast. Tegelikult tahan ma kaussi seda suppi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d7bdad6c61d045e8"
+    },
+    "Penny_spouse_y2": {
+      "et": "Kuulsin kuulujuttu, et kuberner kaalub siia suvekodu ostmist.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "05d556d1f1185f18"
+    },
+    "Penny_y2": {
+      "et": "Kas pole imeline näha, kuidas meie kogukond niimoodi kokku tuleb? Ma püüan neid hetki väga hinnata.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd26a41cc8306175"
+    },
+    "Pierre": {
+      "et": "Hmm… kui ma kuberneriga hästi läbi saan, annab ta mu poele ehk maksusoodustuse…#$b#Huvitav, kas talle meeldib laagerdunud viski?#$e#Kui ainult linnapea lõpetaks terve pärastlõuna tema ümber keerlemise.",
+      "source": "real-spelling-punct",
+      "en_hash": "f25673daf0c5da85"
+    },
+    "Pierre_y2": {
+      "et": "Niipea kui Lewis kubernerist eemale astub… on minu hetk temaga juttu ajada…$0#$e#Ah, ma ei näinud sind.$4#$e#Kui tahad midagi osta, räägi minuga leti teisel pool.$1",
+      "source": "real-spelling-punct",
+      "en_hash": "994dfea270b5d62a"
+    },
+    "Robin": {
+      "et": "Ai… sa astusid mulle varba peale, kullake.",
+      "source": "real-spelling-punct",
+      "en_hash": "04fffed65d992a99"
+    },
+    "Robin_y2": {
+      "et": "Demetrius… Sellepärast, et see on lõbus!%noturn$5",
+      "source": "real-spelling-punct",
+      "en_hash": "82aa952f76955a65"
+    },
+    "Sam": {
+      "et": "Kuberner? Keda see huvitab…#$e#Miks peaks mind mingi suvaline vanamees huvitama?",
+      "source": "real-spelling-punct",
+      "en_hash": "2093cba767b6ce09"
+    },
+    "Sam_spouse": {
+      "et": "Vist poleks eriti kena midagi vastikut supi sisse panna…",
+      "source": "real-spelling-punct",
+      "en_hash": "1715553bd5139060"
+    },
+    "Sam_spouse_y2": {
+      "et": "See supp lõhnab vürtsikalt…#$e#Kas sa panid sinna midagi head? Mul hakkab kõht tühjaks minema!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "b3ef471bea51d01d"
+    },
+    "Sam_y2": {
+      "et": "Järgmine aasta pean meeles pidama, et oma elektrikitarri kaasa võtan… Kujuta ette sooloosa laulu selles kohas!$0",
+      "source": "real-spelling-punct",
+      "en_hash": "51e65043d18fecae"
+    },
+    "Sandy": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sandy_y2": {
+      "et": "Kuulsin, et kodus sajab vihma. Kas sellepärast sa siia tulidki?$h#$e#Tegelikult igatsen ma natuke vihma taga…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5d4ca2d31c6f326b"
+    },
+    "Sebastian": {
+      "et": "Ühel aastal pani Sam ühise supi sisse pool kilo anšooviseid.#$e#Kas oled kunagi mõelnud, miks Sam linnas kõige rohkem ühiskondlikku tööd teeb?$h",
+      "source": "owner-feedback",
+      "en_hash": "1a02d6714364090e"
+    },
+    "Sebastian_spouse": {
+      "et": "Ma annan endast parima, et heas tujus püsida…",
+      "source": "real-spelling-punct",
+      "en_hash": "e91702777792d129"
+    },
+    "Sebastian_spouse_y2": {
+      "et": "Kas mäletad, kuidas sa mind sel vihmasel päeval siit leidsid?$0#$e#Kuigi see on minu üksioleku koht… oli mul tõesti hea meel, et sa tulid.$1",
+      "source": "real-spelling-punct",
+      "en_hash": "31b5297c04108a73"
+    },
+    "Sebastian_y2": {
+      "et": "Oh, hei. Tahad ka mürast eemale pääseda?$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "db762f1e4cd55171"
+    },
+    "Shane": {
+      "et": "Vau… suures linnas sellist tšillikastet ei saa…",
+      "source": "owner-feedback",
+      "en_hash": "78704322ada8fa66"
+    },
+    "Shane_spouse_y2": {
+      "et": "Mmm… see praad lõhnab hästi.$0",
+      "source": "real-spelling-punct",
+      "en_hash": "e45cd5b9747a95a3"
+    },
+    "Shane_y2": {
+      "et": "Tasuta toidust ma kunagi ei keeldu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab24d027c5c687c8"
+    },
+    "Vincent": {
+      "et": "Mul on igav…",
+      "source": "real-spelling-punct",
+      "en_hash": "42b003ce7271660c"
+    },
+    "Vincent_y2": {
+      "et": "Miks ma ei tohi rannalompide juurde mängima minna?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "86c20dffdff7e074"
+    },
+    "Willy": {
+      "et": "Tere, @. Teed väikest puhkepausi?#$e#Ausalt öeldes oleksin ma praegu pigem kalal.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc0802ee936d7713"
+    },
+    "Willy_y2": {
+      "et": "Ära muretse, ma tulen supi ajaks tagasi… Naudin lihtsalt üht õrna hetke oma piibuga!$3",
+      "source": "real-spelling-punct",
+      "en_hash": "7e57969fd32b44d6"
+    },
+    "Wizard": {
+      "et": "Merirahvas tunneb teie pidustuste vastu huvi.#$e#Nad pahandavad, kui ookeani prügi visatakse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c8feeeeb2db3a37"
+    },
+    "Wizard_y2": {
+      "et": "Mere pimedas sügavuses peitub palju saladusi, mis ootavad avastamist.$0",
+      "source": "claude-opus-5-5",
+      "en_hash": "e8897d3928cbbb52"
+    },
+    "governorReaction0#q0": {
+      "et": "Äkk! See on jälk! Mul hakkab vist halb… $u",
+      "source": "real-spelling-punct",
+      "en_hash": "4b01ad2d02f41f99"
+    },
+    "governorReaction0#q1": {
+      "et": "Ma pean pikali heitma…$u",
+      "source": "real-spelling-punct",
+      "en_hash": "b06241eca0c869df"
+    },
+    "governorReaction0#q2": {
+      "et": "Hästi tehtud, rahvas… Kes iganes selle rõveda koostisosa supi sisse pani, see ajas kuberneri minestama! Mul on häbi.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "bcae997148f025e4"
+    },
+    "governorReaction0#q3": {
+      "et": "Minge koju, pidu on läbi.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ca09f9628e36e87"
+    },
+    "governorReaction0#q4": {
+      "et": "Milline katastroof…",
+      "source": "real-spelling-punct",
+      "en_hash": "32f13847e5e1ceef"
+    },
+    "governorReaction0#q5": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction1#q0": {
+      "et": "Ööh… See on tegelikult päris vastik. Ma vist jätan sel aastal supi vahele.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0d1ff0772807c165"
+    },
+    "governorReaction1#q1": {
+      "et": "Äkk. Keegi rikkus selle mingi halva koostisosaga ära.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "f45c6ce537e53811"
+    },
+    "governorReaction1#q2": {
+      "et": "Noh… kas keegi tahab ka?",
+      "source": "real-spelling-punct",
+      "en_hash": "021ea6fdb7db867a"
+    },
+    "governorReaction1#q3": {
+      "et": "Supp polnud eriti hea, aga muidu oli Rannapidu edukas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "58f271daa9063204"
+    },
+    "governorReaction1#q4": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction2#q0": {
+      "et": "Hmm… Mul pole selle kohta palju öelda. See on täiesti tavaline supp.",
+      "source": "real-spelling-punct",
+      "en_hash": "a06fa1cc9048b43c"
+    },
+    "governorReaction2#q1": {
+      "et": "Tal on õigus… Midagi erilist see pole. Aga halb ka mitte.",
+      "source": "real-spelling-punct",
+      "en_hash": "f328e3ca9c3f8d41"
+    },
+    "governorReaction2#q2": {
+      "et": "Nii… kes veel suppi tahab?",
+      "source": "real-spelling-punct",
+      "en_hash": "ab71463dac9fcc60"
+    },
+    "governorReaction2#q3": {
+      "et": "Supp oli keskpärane, aga muidu oli Rannapidu edukas!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d273538ca599c5f1"
+    },
+    "governorReaction2#q4": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction3#q0": {
+      "et": "Ah… see on väga meeldiv supp. Selle oru saadused ei vea kunagi alt!",
+      "source": "real-spelling-punct",
+      "en_hash": "79c2ccddd49c7a73"
+    },
+    "governorReaction3#q1": {
+      "et": "Mmm… maitsev. Te kõik tegite täna väga head tööd.",
+      "source": "real-spelling-punct",
+      "en_hash": "9ffdcb65e02cf64e"
+    },
+    "governorReaction3#q2": {
+      "et": "Nii… kes veel suppi tahab?",
+      "source": "real-spelling-punct",
+      "en_hash": "2d48284bdcde68cc"
+    },
+    "governorReaction3#q3": {
+      "et": "Rannapidu oli edukas! Hea, et ma supi jaoks midagi maitsvat tõin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "20c62c961218ddb7"
+    },
+    "governorReaction3#q4": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction4#q0": {
+      "et": "Oi-oi… see on parim supp, mida ma iial maitsnud olen!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "47049370345c391d"
+    },
+    "governorReaction4#q1": {
+      "et": "Tõsi ta on… See on maitsev!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "79fe6562f0aee40e"
+    },
+    "governorReaction4#q2": {
+      "et": "Imeline töö, kõik! Nii… kes veel maitsta tahab?$h",
+      "source": "real-spelling-punct",
+      "en_hash": "34b4b1e52e88a7e2"
+    },
+    "governorReaction4#q3": {
+      "et": "Kuberner ei teinud nalja… supp oli lausa taevalik!",
+      "source": "real-spelling-punct",
+      "en_hash": "008ab90cfcea9805"
+    },
+    "governorReaction4#q4": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction5#q0": {
+      "et": "Hmmm… Noh, see pole halb, aga midagi on puudu…$s#$b#Kas kõik linnas panid supi sisse mõne koostisosa? Mulle tundub, et kellegi eriline maitse on puudu.",
+      "source": "real-spelling-punct",
+      "en_hash": "310a753cf09b8ba0"
+    },
+    "governorReaction5#q1": {
+      "et": "Tõsi ta on… See on natuke mage.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9d0fc75bd6f63731"
+    },
+    "governorReaction5#q2": {
+      "et": "Noh, aitäh, et kuberner sel aastal meiega oli. Kahju, et supp midagi erilist polnud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f874240052137ee7"
+    },
+    "governorReaction5#q3": {
+      "et": "Nii… kes veel suppi tahab?",
+      "source": "real-spelling-punct",
+      "en_hash": "2d48284bdcde68cc"
+    },
+    "governorReaction5#q4": {
+      "et": "Supp oli mage, aga Rannapidu oli ikkagi lõbus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cd01cc3fe3c923c"
+    },
+    "governorReaction5#q5": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "governorReaction6#q0": {
+      "et": "Hmm… Natuke hapukas… aga tegelikult on maitse päris hea!",
+      "source": "real-spelling-punct",
+      "en_hash": "1049ff4ef9f3113e"
+    },
+    "governorReaction6#q1": {
+      "et": "Üks hetk… mu kausis on midagi… mis see on?$2",
+      "source": "real-spelling-punct",
+      "en_hash": "5a3bb69fea5c658f"
+    },
+    "governorReaction6#q2": {
+      "et": "Miiiida?!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0878dd95e614747b"
+    },
+    "governorReaction6#q3": {
+      "et": "*ahhetab*",
+      "source": "claude-opus-5-5",
+      "en_hash": "f28df56bb48b91db"
+    },
+    "governorReaction6#q4": {
+      "et": "See… See on ennekuulmatu!$1#$b#Mind pole kogu elu jooksul nii solvatud!$1",
+      "source": "real-spelling-punct",
+      "en_hash": "77e0c38717cfff7e"
+    },
+    "governorReaction6#q5": {
+      "et": "Ööh… mu keel paistetab… Mul hakkab vist halb.$u",
+      "source": "real-spelling-punct",
+      "en_hash": "e73178c75be2970a"
+    },
+    "governorReaction6#q6": {
+      "et": "Kes iganes selles jubedas teos osales, on tõeliselt taunimisväärne. Kasutada minu väga isiklikku asja sellisel haigel eesmärgil!$4#$b#Ja rikkuda täiesti hea supp… andestamatu! Ma pole kunagi selle kogukonna pärast rohkem häbenenud… Tõeliselt vastik.$4",
+      "source": "real-spelling-punct",
+      "en_hash": "6d029ba672b414f7"
+    },
+    "governorReaction6#q7": {
+      "et": "Minge koju, pidu on läbi.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ca09f9628e36e87"
+    },
+    "governorReaction6#q8": {
+      "et": "Paistab, et see 'väike vemp' ei läinud eriti hästi…",
+      "source": "real-spelling-punct",
+      "en_hash": "076d0a645567f55b"
+    },
+    "governorReaction6#q9": {
+      "et": "On aeg koju minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b10c48ae48f75770"
+    },
+    "mainEvent#q0": {
+      "et": "Noh, rahvas, on jälle aeg ühise supi tseremooniaks.#$b#Loodan, et kõik panid sel aastal potti kvaliteetseid koostisosi. Me ei taha, et kuberner oma orukülastust kahetseks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "93788cf4febcb201"
+    },
+    "mainEvent#q1": {
+      "et": "Noh… härra kuberner! Meil oleks suur au, kui supi maitseks esimesena just kuberner.",
+      "source": "real-spelling-punct",
+      "en_hash": "ecdbff20198f6b20"
+    },
+    "mainEvent#q2": {
+      "et": "Muidugi! Ma olen seda terve aasta oodanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "09071f6ab4b8d8f7"
+    },
+    "mainEvent_y2#q0": {
+      "et": "Tere ja tere tulemast, kõik! Mul on hea meel teatada, et ühise supi tseremoonia on alanud.#$b#Ma väga loodan, et kõik panid potti kvaliteetseid koostisosi! Tahame ju, et kubernerile jääks hea mulje.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b6aedaf9c20883eb"
+    },
+    "mainEvent_y2#q1": {
+      "et": "Noh… härra kuberner? Kas kuberner teeks meile au ja maitseks esimesena?",
+      "source": "real-spelling-punct",
+      "en_hash": "422b580ad094bf4d"
+    },
+    "mainEvent_y2#q2": {
+      "et": "Hea meelega! Ma olen terve pärastlõuna seda suppi piilunud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "74dacaa3ee764ea6"
+    },
+    "name": {
+      "et": "Rannapidu",
+      "source": "claude-opus-5-5",
+      "en_hash": "be140fca8d99392d"
+    }
+  },
+  "untranslated": {
+    "mainEvent#q3": "4cca6daf8eba62fd",
+    "mainEvent_y2#q3": "4cca6daf8eba62fd"
+  }
+}

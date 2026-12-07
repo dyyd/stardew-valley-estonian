@@ -1,0 +1,51 @@
+{
+  "asset": "Strings/schedules/Shane",
+  "rows": {
+    "marriage_Fri.000": {
+      "et": "Ära muretse, see on ainult Joja Cola.",
+      "source": "claude-opus-5-5",
+      "en_hash": "93b84d02b86285f0"
+    },
+    "marriage_Fri.001": {
+      "et": "Hmm… Pean ütlema, et JojaMartis on külmutatud toitude valik palju parem.",
+      "source": "real-spelling-punct",
+      "en_hash": "06b5401280c25cc7"
+    },
+    "marriage_Fri.002": {
+      "et": "Kui ma vahel ühte külma ei telli, läheb Gusi äri põhja. Täidan lihtsalt oma kodanikukohust. Tulen koju umbes kell 10.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9407f863ce4c7b02"
+    },
+    "marriage_Fri.003": {
+      "et": "Mängin veel ainult ühe vooru…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "81331eaf57631099"
+    },
+    "marriage_Mon.000": {
+      "et": "Oh, hei, @. Juba igatsed mind?$6",
+      "source": "claude-opus-5-5",
+      "en_hash": "cba5aaf0bfe3e3ca"
+    },
+    "marriage_Mon.001": {
+      "et": "Olen nende metsadega seotud… palju mälestusi…",
+      "source": "real-spelling-punct",
+      "en_hash": "6b748e7cfac42ad0"
+    },
+    "marriage_Sun.000": {
+      "et": "Siin haiseb.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4967c80e5bf714d7"
+    },
+    "marriage_Sun.001": {
+      "et": "Ma ei suuda kolat valida… kas Joja Classic või Joja Bluu? Võin siin tükk aega olla…",
+      "source": "real-spelling-punct",
+      "en_hash": "83b0454559d4e8ec"
+    },
+    "winter_15.000": {
+      "et": "Võtan Jasi pärast kõrtsist ühe õhtu vabaks…",
+      "source": "owner-feedback",
+      "en_hash": "55c68209e474efe7"
+    }
+  },
+  "untranslated": {}
+}

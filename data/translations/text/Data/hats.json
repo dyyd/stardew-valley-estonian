@@ -1,0 +1,1204 @@
+{
+  "asset": "Data/hats",
+  "rows": {
+    "0#f1": {
+      "et": "Nahk on vana ja pragunenud, kuid üllatavalt nõtke. See lõhnab kopituse järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e14c4d989f2e217"
+    },
+    "0#f5": {
+      "et": "Kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "1544b94d86b41053"
+    },
+    "1#f1": {
+      "et": "Valmistatud siledast vildist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1bef356a64fad9ad"
+    },
+    "1#f5": {
+      "et": "Kõvakübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "5743bf08237d1872"
+    },
+    "2#f1": {
+      "et": "Härrasmehe klassika.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd26c1521d87ae1a"
+    },
+    "2#f5": {
+      "et": "Torukübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fa5abd9a38e682a"
+    },
+    "3#f1": {
+      "et": "Pidulikult kaunistatud kübar punutud õlgedest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "652b501cf3c36d2e"
+    },
+    "4#f1": {
+      "et": "Kerge ja jahe - taluniku rõõm.",
+      "source": "owner-feedback",
+      "en_hash": "7c4918b1a3bb214e"
+    },
+    "4#f5": {
+      "et": "Õlgkübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ec76a1cfdaf3c70"
+    },
+    "5#f1": {
+      "et": "Paistab, et see kuulus postiljonile või politseinikule. Igal juhul on see ikka väga pehme ja lõhnab täitsa normaalselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "31671bcf7c6249fb"
+    },
+    "5#f5": {
+      "et": "Vormimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f0da895dd8eb4ba"
+    },
+    "6#f1": {
+      "et": "Selle preeriatanuga meenuvad lihtsamad ajad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0bc0f9bb1c8dd71"
+    },
+    "6#f5": {
+      "et": "Sinine tanu",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae09ae7683c91cea"
+    },
+    "7#f1": {
+      "et": "Paistab täitsa korralik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1c7b15ea3978dfc"
+    },
+    "7#f5": {
+      "et": "Ploomililla kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "7cb32cb306972e19"
+    },
+    "8#f1": {
+      "et": "Punased silmad helendavad salapäraselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "43b78a70dad2e156"
+    },
+    "8#f5": {
+      "et": "Skeletimask",
+      "source": "claude-opus-5-5",
+      "en_hash": "c7609054652b6396"
+    },
+    "9#f1": {
+      "et": "Hirmuta selle jubeda maskiga terve naabruskond ära. Efekti pärast liikuvad kummikõrvad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "17cf63b955221fd8"
+    },
+    "9#f5": {
+      "et": "Goblinimask",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad3d2f6a782a5a0e"
+    },
+    "10#f1": {
+      "et": "Sellega paned nad kindlasti muigama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0751872cc1ce385c"
+    },
+    "10#f5": {
+      "et": "Kanamask",
+      "source": "claude-opus-5-5",
+      "en_hash": "40b02c389da88bde"
+    },
+    "11#f1": {
+      "et": "Hoia kõrvad mõnusalt soojas. Vooderdatud käsitöösametiga Lossikülast.",
+      "source": "owner-feedback",
+      "en_hash": "5b4372b8dc21ddf5"
+    },
+    "11#f5": {
+      "et": "Kõrvaklapid",
+      "source": "claude-opus-5-5",
+      "en_hash": "99b08be3aa113655"
+    },
+    "12#f1": {
+      "et": "Kui seda uurid, sätendavad väikesed roosad kalliskivid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c1f872d37a5459b"
+    },
+    "12#f5": {
+      "et": "Õrn lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "46f5bdf1cbc8deb5"
+    },
+    "13#f1": {
+      "et": "See on väikese palmi kujuline.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f838971e34c658f8"
+    },
+    "13#f5": {
+      "et": "Troopikaklamber",
+      "source": "claude-opus-5-5",
+      "en_hash": "280dac71a0480892"
+    },
+    "14#f1": {
+      "et": "See on väga pehme.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7e80f1a52bd21669"
+    },
+    "14#f5": {
+      "et": "Liblikalehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "297d1e8b4ac92162"
+    },
+    "15#f1": {
+      "et": "Villane vooder hoiab soojas ka sügaval metsas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "29ae8e6fa3d7b4a4"
+    },
+    "15#f5": {
+      "et": "Jahimehe müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "036880103ca4977f"
+    },
+    "16#f1": {
+      "et": "Taga on võrk, et pea jahedana püsiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "42fd9deceaec5aa4"
+    },
+    "16#f5": {
+      "et": "Rekkajuhi müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "b60f1d39a71a1a40"
+    },
+    "17#f1": {
+      "et": "See on värske ja tärgeldatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4b4f40e2d2807f7d"
+    },
+    "17#f5": {
+      "et": "Madrusemüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "f962ce29503e8246"
+    },
+    "18#f1": {
+      "et": "Lontis vana müts kortsus nokaga. Paistab, et on palju üle elanud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "59e7f6ce02320271"
+    },
+    "18#f5": {
+      "et": "Vana hea nokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "ad180b98dd4fc25b"
+    },
+    "19#f1": {
+      "et": "Linnamehe põhivarustus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7011a861c16883f4"
+    },
+    "20#f1": {
+      "et": "Paistab üsna pleekinud, aga kunagi oli see erksinine.",
+      "source": "claude-opus-5-5",
+      "en_hash": "79c61e17ef9493a7"
+    },
+    "20#f5": {
+      "et": "Lahe nokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "c22615906a2ee560"
+    },
+    "21#f1": {
+      "et": "Keskosa on puhtast kullast.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b46ea65debf44046"
+    },
+    "21#f5": {
+      "et": "Õnnelehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "0361098ce01e6a30"
+    },
+    "22#f1": {
+      "et": "Sellega pöörad kindlasti pilke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2998ea56d6e5ddc2"
+    },
+    "22#f5": {
+      "et": "Täpiline lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "715c227351b3f154"
+    },
+    "23#f1": {
+      "et": "Sellel gnoomil oli väga suur pea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "555fb308965bd309"
+    },
+    "23#f5": {
+      "et": "Gnoomimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "16f6070b98ec6bfc"
+    },
+    "24#f1": {
+      "et": "Raske öelda, kas see on päris või kostüümipoest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9208c5c61139d904"
+    },
+    "24#f5": {
+      "et": "Silmaklapp",
+      "source": "claude-opus-5-5",
+      "en_hash": "5bb599fa83bd75b8"
+    },
+    "25#f1": {
+      "et": "Tähista maagilist pühadeaega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6af6212c56bcaad"
+    },
+    "25#f5": {
+      "et": "Jõulumüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c27601319988bc4"
+    },
+    "26#f1": {
+      "et": "Sellel on suur kullaga ääristatud ametüst.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4bd075e5796d32c7"
+    },
+    "26#f5": {
+      "et": "Tiaara",
+      "source": "claude-opus-5-5",
+      "en_hash": "ddacd2a85fc3d42a"
+    },
+    "27#f1": {
+      "et": "Hoia oma pealagi tervena.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b7682d15985a07e"
+    },
+    "27#f5": {
+      "et": "Ehituskiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1ff71e1ba249bb1"
+    },
+    "28#f1": {
+      "et": "Selle kuju aitab meremeestel tormi ajal kuivana püsida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aff43d833fd0f1e4"
+    },
+    "28#f5": {
+      "et": "Meremehe vihmakübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "01cab006c80146e1"
+    },
+    "29#f1": {
+      "et": "Värske kevadine karikakar juustesse panemiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1972f62b6a013ae"
+    },
+    "29#f5": {
+      "et": "Karikakar",
+      "source": "claude-opus-5-5",
+      "en_hash": "3711c817270f4c16"
+    },
+    "30#f1": {
+      "et": "Värvilahenduse inspiratsiooniks oli kõigi armastatud suvine melon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "837c3834afd0aa1a"
+    },
+    "30#f5": {
+      "et": "Arbuusipeavõru",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce128d3ce040ef0a"
+    },
+    "31#f1": {
+      "et": "Valmistatud sünteetilisest kiust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "998fd0db5115239e"
+    },
+    "31#f5": {
+      "et": "Hiirekõrvad",
+      "source": "claude-opus-5-5",
+      "en_hash": "def81ee2939e4e3c"
+    },
+    "32#f1": {
+      "et": "Vurrud kaasa arvatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "11837a5b5a664db7"
+    },
+    "32#f5": {
+      "et": "Kassikõrvad",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4fdf3c8677fb0ba"
+    },
+    "33#f1": {
+      "et": "Lint on kaunistatud võltsteemantidega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf4adcb4531374c8"
+    },
+    "33#f5": {
+      "et": "Kauboitüdruku müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "5889c50265d1cdb1"
+    },
+    "34#f1": {
+      "et": "Piimanduse asjatundjatele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b94a48711d81d0e"
+    },
+    "34#f5": {
+      "et": "Karjasemüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "94603a3a65e315c2"
+    },
+    "35#f1": {
+      "et": "Moekas, olgu sa vibukütt või mitte.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f41ed3e123b183af"
+    },
+    "35#f5": {
+      "et": "Vibuküti müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "96b4a9f3fea683d5"
+    },
+    "36#f1": {
+      "et": "Armas pandamüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "93efcb198c3f35c6"
+    },
+    "36#f5": {
+      "et": "Pandamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "eedb45585a7b4571"
+    },
+    "37#f1": {
+      "et": "Teksariidest kauboimüts lahedas sinises toonis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff8ca3ade1377962"
+    },
+    "37#f5": {
+      "et": "Sinine kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa03cc42457b1fba"
+    },
+    "38#f1": {
+      "et": "Silmatorkav punasest seemisnahast kauboimüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "afa37986b8d454e8"
+    },
+    "38#f5": {
+      "et": "Punane kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "d217afc3b46bc436"
+    },
+    "39#f1": {
+      "et": "Kurioosum kaugelt maalt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b264e391db6037a9"
+    },
+    "39#f5": {
+      "et": "Koonusmüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "26b8bf5de4798dba"
+    },
+    "40#f1": {
+      "et": "See imeb niiskust sinu peanahast. Kastmist pole vaja!",
+      "source": "claude-opus-5-5",
+      "en_hash": "12b6c5d5b0ce6d30"
+    },
+    "40#f5": {
+      "et": "Elav müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "409de3577c916425"
+    },
+    "41#f1": {
+      "et": "Emily tegi selle armastusega. 100% mahe!",
+      "source": "claude-opus-5-5",
+      "en_hash": "abd8ef98ce107df6"
+    },
+    "41#f5": {
+      "et": "Emily võlumüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "634d162c43f5234a"
+    },
+    "42#f1": {
+      "et": "See lõhnab mulla järele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "44657d695a9e6f59"
+    },
+    "42#f5": {
+      "et": "Seenemüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8471ed2ce6d2a91"
+    },
+    "43#f1": {
+      "et": "Väikese dinosauruse moodi müts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "030da2fff418707f"
+    },
+    "43#f5": {
+      "et": "Dinosaurusemüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab7aa4362fefa809"
+    },
+    "44#f1": {
+      "et": "Ära muretse, see ei moonuta su nägu…",
+      "source": "real-spelling-punct",
+      "en_hash": "6828a9f8e6b7a369"
+    },
+    "44#f5": {
+      "et": "Totemimask",
+      "source": "claude-opus-5-5",
+      "en_hash": "f89ce17a025e21c8"
+    },
+    "45#f1": {
+      "et": "Voolujoonelise kujuga roosa nokamüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "483b90d559b337e7"
+    },
+    "45#f5": {
+      "et": "Logoga nokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "9d619f3135c26ad3"
+    },
+    "46#f1": {
+      "et": "Kääbuste kantavate kiivrite veidi suurem, inimese mõõtu versioon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0592ac2c4fd0009"
+    },
+    "46#f5": {
+      "et": "Kantav kääbuste kiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "23c32cf85e53d2c0"
+    },
+    "47#f1": {
+      "et": "Moekas kübar, mille serva on pistetud sulg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "33aa453f1015d1bd"
+    },
+    "47#f5": {
+      "et": "Moekübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "582357cd72e7afe1"
+    },
+    "48#f1": {
+      "et": "See pidi kunagi olema päris suur kõrvits…",
+      "source": "real-spelling-punct",
+      "en_hash": "3139cb868b8d832a"
+    },
+    "48#f5": {
+      "et": "Kõrvitsamask",
+      "source": "claude-opus-5-5",
+      "en_hash": "f8431bfe03921b4c"
+    },
+    "49#f1": {
+      "et": "Juukselehvi eelajalooline versioon.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c239fb5611e647d6"
+    },
+    "49#f5": {
+      "et": "Juukseluu",
+      "source": "claude-opus-5-5",
+      "en_hash": "1cde5f31c5fce632"
+    },
+    "50#f1": {
+      "et": "Näeb välja täpselt nagu päris!",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b1e07fe6474082c"
+    },
+    "50#f5": {
+      "et": "Rüütlikiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "bb9c2a2d446b87fc"
+    },
+    "51#f1": {
+      "et": "Nägu jääb vabaks, et õhk paremini liiguks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1404472c84401340"
+    },
+    "51#f5": {
+      "et": "Kannupoisi kiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "89dc6f7a39f5aa78"
+    },
+    "52#f1": {
+      "et": "Pea ümber seotud punane täpiline rätik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd470821a7959552"
+    },
+    "52#f5": {
+      "et": "Täpiline pearätik",
+      "source": "claude-opus-5-5",
+      "en_hash": "19480513979d4bae"
+    },
+    "53#f1": {
+      "et": "Soe ja üsna liibuv müts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bc439765f889e165"
+    },
+    "53#f5": {
+      "et": "Kootud müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b63d422a0fde5a8"
+    },
+    "54#f1": {
+      "et": "Soe ja vabama lõikega müts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ac85dde80a7bab9"
+    },
+    "54#f5": {
+      "et": "Lohmakas kootud müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "d6dd4d90dbd7ea99"
+    },
+    "55#f1": {
+      "et": "Lai serv hoiab sind varjus, kui jõekaldal kala püüad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a075d08408bc8620"
+    },
+    "55#f5": {
+      "et": "Kalamehe kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "a8d28da4f0578da4"
+    },
+    "56#f1": {
+      "et": "Sama käsnjas nagu päris!",
+      "source": "claude-opus-5-5",
+      "en_hash": "69df298bf21e82b5"
+    },
+    "56#f5": {
+      "et": "Tilkkala mask",
+      "source": "claude-opus-5-5",
+      "en_hash": "74be7b3f20684d41"
+    },
+    "57#f1": {
+      "et": "Naljakas punane müts, mis teeb iga peo lõbusamaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "131bae1a4485ac0f"
+    },
+    "57#f5": {
+      "et": "Peomüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "6663c7c2a5707c8f"
+    },
+    "58#f1": {
+      "et": "Naljakas sinine müts, mis teeb iga peo lõbusamaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "262bc00dfb4ca9df"
+    },
+    "58#f5": {
+      "et": "Peomüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "6663c7c2a5707c8f"
+    },
+    "59#f1": {
+      "et": "Naljakas roheline müts, mis teeb iga peo lõbusamaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa0e2793b28cb069"
+    },
+    "59#f5": {
+      "et": "Peomüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "6663c7c2a5707c8f"
+    },
+    "60#f1": {
+      "et": "Selline kauboimüts, mida kannab võlur.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d5614921f30c0d53"
+    },
+    "60#f5": {
+      "et": "Müstiline kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4bfbc38e3d7c4cd"
+    },
+    "61#f1": {
+      "et": "Traditsiooniline müts, mida kannab köögimeister.",
+      "source": "owner-feedback",
+      "en_hash": "982b64b02c9ea0df"
+    },
+    "61#f5": {
+      "et": "Köögimeistri müts",
+      "source": "owner-feedback",
+      "en_hash": "c88174c0267ff7b5"
+    },
+    "62#f1": {
+      "et": "Kaptenimüts, mille ees on jube pealuu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "bd1f81bf6ea9599b"
+    },
+    "62#f5": {
+      "et": "Piraadimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "545e7634b504437f"
+    },
+    "63#f1": {
+      "et": "Vanaaegne müts, mida kunagi peeti väga moekaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78f1ecce83b9e623"
+    },
+    "63#f5": {
+      "et": "Lameda pealsega kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "04c7850dd9792a11"
+    },
+    "64#f1": {
+      "et": "Peen must siidturban kuldse äärisega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ab148a7e8ab940b6"
+    },
+    "64#f5": {
+      "et": "Elegantne turban",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dfa7e2fd600d359"
+    },
+    "65#f1": {
+      "et": "Peen valge siidturban sinise äärisega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25b30e3e37143bb7"
+    },
+    "65#f5": {
+      "et": "Valge turban",
+      "source": "claude-opus-5-5",
+      "en_hash": "de26c74c1741f47f"
+    },
+    "66#f1": {
+      "et": "See on mütsiks \"uuskasutatud\" prügikasti kaas...",
+      "source": "owner-feedback",
+      "en_hash": "70c348dda12a5969"
+    },
+    "66#f5": {
+      "et": "Prügimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "1abd2707d98d516c"
+    },
+    "67#f1": {
+      "et": "Kirjukõrbe reliikvia truu koopia!",
+      "source": "owner-feedback",
+      "en_hash": "02936b9811d14c12"
+    },
+    "67#f5": {
+      "et": "Kuldne mask",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b60ead7f1f63358"
+    },
+    "68#f1": {
+      "et": "Naljakas müts, mille peal on propeller.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb37189cd4dcaf6d"
+    },
+    "68#f5": {
+      "et": "Propellermüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e318a1588644ec1"
+    },
+    "69#f1": {
+      "et": "Pruudi traditsiooniline peakate.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2968f4727262049"
+    },
+    "69#f5": {
+      "et": "Pruudiloor",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4d8164d113b44ec"
+    },
+    "70#f1": {
+      "et": "Nõidade seas populaarne teravatipuline kübar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "30527a2321f75094"
+    },
+    "70#f5": {
+      "et": "Nõiakübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "e0d13476ac66870b"
+    },
+    "71#f1": {
+      "et": "Paned vaskpanni endale pähe…",
+      "source": "real-spelling-punct",
+      "en_hash": "434830782de26be3"
+    },
+    "71#f5": {
+      "et": "Vaskpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "7c09ec3a56bc27d0"
+    },
+    "72#f1": {
+      "et": "Roheline siidturban, mille ees on kuldne ehe.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0cda9034ff9bf54e"
+    },
+    "72#f5": {
+      "et": "Roheline turban",
+      "source": "claude-opus-5-5",
+      "en_hash": "9e34f10184b97ab2"
+    },
+    "73#f1": {
+      "et": "See helgib prismaatilisest energiast",
+      "source": "claude-opus-5-5",
+      "en_hash": "70259d62a8ccebc9"
+    },
+    "73#f5": {
+      "et": "Maagiline kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae85ef7308bea9f2"
+    },
+    "74#f1": {
+      "et": "See helgib prismaatilisest energiast",
+      "source": "claude-opus-5-5",
+      "en_hash": "70259d62a8ccebc9"
+    },
+    "74#f5": {
+      "et": "Maagiline turban",
+      "source": "claude-opus-5-5",
+      "en_hash": "40b4c5b5dd132cc3"
+    },
+    "75#f1": {
+      "et": "See on pool kuldsest kookospähklist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "35cd9b27a08a96ce"
+    },
+    "75#f5": {
+      "et": "Kuldkiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "28f8304e7fc5ba3a"
+    },
+    "76#f1": {
+      "et": "Ainult kõige kurikuulsam piraat suudab sellist stiili kanda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e65479c861bc2c7"
+    },
+    "76#f5": {
+      "et": "Luksuslik piraadimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "3dc49e544c7ee3d6"
+    },
+    "77#f1": {
+      "et": "See hiiglaslik lehv ei jää kellelgi märkamata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2bf657c584cfd96"
+    },
+    "77#f5": {
+      "et": "Roosa lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "a964439979f27cf4"
+    },
+    "78#f1": {
+      "et": "Limane sõber, kes elab sul pealael.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a01d948eb7f5a539"
+    },
+    "78#f5": {
+      "et": "Konnamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "59d2f95b9276f203"
+    },
+    "79#f1": {
+      "et": "Aerodünaamilisema kujuga nokamüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b9496d60ab93aab"
+    },
+    "79#f5": {
+      "et": "Väike nokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "724dc64fccd25f35"
+    },
+    "80#f1": {
+      "et": "Kanna seda ja näed välja täpselt nagu su lemmik saarekaupmees.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca4d5fc58ff89d2e"
+    },
+    "80#f5": {
+      "et": "Sinilinnumask",
+      "source": "claude-opus-5-5",
+      "en_hash": "56287ab6af1c2e53"
+    },
+    "81#f1": {
+      "et": "Äärmuslikuma kujuga kauboimüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b1b77d3909eae7e"
+    },
+    "81#f5": {
+      "et": "Luksuslik kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "da6317c52bd07dea"
+    },
+    "82#f1": {
+      "et": "Härra Qi ikoonilise kübara koopia.",
+      "source": "owner-feedback",
+      "en_hash": "44070ff162a38be6"
+    },
+    "82#f5": {
+      "et": "Härra Qi kübar",
+      "source": "owner-feedback",
+      "en_hash": "263f9c927e0fe2ea"
+    },
+    "83#f1": {
+      "et": "Moekas must kauboimüts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d2c7b01489651805"
+    },
+    "83#f5": {
+      "et": "Tume kauboimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "e8c7444aac428dcc"
+    },
+    "84#f1": {
+      "et": "Tegelikult ei kaitse see kiirguse eest üldse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1edc426bb669d21e"
+    },
+    "84#f5": {
+      "et": "Radioaktiivsed kaitseprillid",
+      "source": "claude-opus-5-5",
+      "en_hash": "f20d1408d8dc323b"
+    },
+    "85#f1": {
+      "et": "Klassikaline vapra mõõgavõitleja stiil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a6ee6860f4a896a"
+    },
+    "85#f5": {
+      "et": "Mõõgavõitleja kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "6604b437c3aaf852"
+    },
+    "86#f5": {
+      "et": "Qi mask",
+      "source": "claude-opus-5-5",
+      "en_hash": "83873f92a3ffd387"
+    },
+    "87#f1": {
+      "et": "Punane müts, mille peal on tähed.",
+      "source": "claude-opus-5-5",
+      "en_hash": "895321f4b3fd02dd"
+    },
+    "87#f5": {
+      "et": "Tähekiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5afe97e134acc6c"
+    },
+    "88#f1": {
+      "et": "Nendega näed välja muretu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd1f7a7ea773fe2a"
+    },
+    "88#f5": {
+      "et": "Päikeseprillid",
+      "source": "claude-opus-5-5",
+      "en_hash": "38ff6e1760496b62"
+    },
+    "89#f1": {
+      "et": "Nendega paistad väga ettevaatlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "78279e34007d4721"
+    },
+    "89#f5": {
+      "et": "Kaitseprillid",
+      "source": "claude-opus-5-5",
+      "en_hash": "31a4730ecf0c5558"
+    },
+    "90#f1": {
+      "et": "Korilase rõõm.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5639708e95d19746"
+    },
+    "90#f5": {
+      "et": "Korilase kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "e3d7e62f0d2c2510"
+    },
+    "91#f1": {
+      "et": "Sellega näed välja nagu ilus tiiger.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e929f1eb9650ea14"
+    },
+    "91#f5": {
+      "et": "Tiigrimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f6a71662be1d8a5"
+    },
+    "93#f1": {
+      "et": "Kiivriks ümber tehtud jaanalinnu munakoor.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1119d600af854e2f"
+    },
+    "93#f5": {
+      "et": "Sõdalase kiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "85e7c11f8ace6be0"
+    },
+    "AbigailsBow#f1": {
+      "et": "Täpselt nagu Abbyl.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4dd036b507aec16a"
+    },
+    "AbigailsBow#f5": {
+      "et": "Abigaili lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "fcfee83f0dfee44a"
+    },
+    "BlueBow#f1": {
+      "et": "See hiiglaslik lehv ei jää kellelgi märkamata!",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2bf657c584cfd96"
+    },
+    "BlueBow#f5": {
+      "et": "Sinine lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "68f562792b33bbf0"
+    },
+    "BlueRibbon#f1": {
+      "et": "Armas lint, mis jääb pea taha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "52d0df6b90b1e89f"
+    },
+    "BlueRibbon#f5": {
+      "et": "Sinine lint",
+      "source": "claude-opus-5-5",
+      "en_hash": "88d31ee0a0b34eb0"
+    },
+    "BucketHat#f1": {
+      "et": "Lühikese servaga lihtne müts.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff48f6c1872c73ca"
+    },
+    "BucketHat#f5": {
+      "et": "Ämbermüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "9b5b2c7f2f2e6911"
+    },
+    "DarkBallcap#f1": {
+      "et": "See istub su peas ideaalselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "123ac14caecaae8a"
+    },
+    "DarkBallcap#f5": {
+      "et": "Tume nokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2764af3f4605a77"
+    },
+    "DarkVelvetBow#f1": {
+      "et": "Suur lontis lehv tumedast sametist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3e73536d93494d87"
+    },
+    "DarkVelvetBow#f5": {
+      "et": "Tume sametlehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "04b0ecea45e33409"
+    },
+    "GilsHat#f1": {
+      "et": "See on sama müts, mida kannab Gil.",
+      "source": "claude-opus-5-5",
+      "en_hash": "973d8ff13687512a"
+    },
+    "GilsHat#f5": {
+      "et": "Gili müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "78d1de1533e605b2"
+    },
+    "GoldPanHat#f1": {
+      "et": "Paned kuldpanni endale pähe…",
+      "source": "real-spelling-punct",
+      "en_hash": "2d8b39f28a665931"
+    },
+    "GoldPanHat#f5": {
+      "et": "Kuldpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "7de92701da75e5fd"
+    },
+    "GovernorsHat#f1": {
+      "et": "Kuberneri ikoonilise kübara koopia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c39bd21dc90d58a8"
+    },
+    "GovernorsHat#f5": {
+      "et": "Kuberneri kübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f581c3de8c6bcdb"
+    },
+    "InfinityCrown#f1": {
+      "et": "See on tehtud eksootilisest metallist, mida sa pole kunagi varem näinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fd3f9e04537432ec"
+    },
+    "InfinityCrown#f5": {
+      "et": "Lõpmatuse kroon",
+      "source": "claude-opus-5-5",
+      "en_hash": "d41ea3d94c888e66"
+    },
+    "IridiumPanHat#f1": {
+      "et": "Paned iriidiumpanni endale pähe…",
+      "source": "real-spelling-punct",
+      "en_hash": "51bbf7a2a665cd26"
+    },
+    "IridiumPanHat#f5": {
+      "et": "Iriidiumpann",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e7cfdf4b6bb5d39"
+    },
+    "JesterHat#f1": {
+      "et": "Näita oma sisemist klouni.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9aec6d41f776fcf4"
+    },
+    "JesterHat#f5": {
+      "et": "Narrimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "87eabb37b440dde8"
+    },
+    "JojaCap#f1": {
+      "et": "Ametlik Joja müts. 100% polüestrist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "132e5df71be3e6ae"
+    },
+    "JojaCap#f5": {
+      "et": "Joja müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "4eb67bcaf17ff127"
+    },
+    "JunimoHat#f1": {
+      "et": "Meie väikeste sõprade auks…",
+      "source": "real-spelling-punct",
+      "en_hash": "39fb47cae7786631"
+    },
+    "JunimoHat#f5": {
+      "et": "Junimo müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "6537786e8721442d"
+    },
+    "LaurelWreathCrown#f1": {
+      "et": "Armsaks krooniks punutud lehepärg.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f9c2d50251f25e9"
+    },
+    "LaurelWreathCrown#f5": {
+      "et": "Loorberipärg",
+      "source": "claude-opus-5-5",
+      "en_hash": "2f19ccad9ee1ff35"
+    },
+    "LeprechuanHat#f1": {
+      "et": "Eelmisel omanikul pidi leprekoni kohta päris suur pea olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4fe3c1a1ddab6703"
+    },
+    "LeprechuanHat#f5": {
+      "et": "Leprekonimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "24a62df485df4f57"
+    },
+    "MummyMask#f1": {
+      "et": "Suur muumiamask… hirmus!",
+      "source": "real-spelling-punct",
+      "en_hash": "aa59db4d26a9952a"
+    },
+    "MummyMask#f5": {
+      "et": "Muumiamask",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0095126039394db"
+    },
+    "MysteryHat#f1": {
+      "et": "Valmistatud saladuskasti jääkidest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3209f53b771e4f8"
+    },
+    "MysteryHat#f5": {
+      "et": "Salapärane müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "61cdeb40741465d4"
+    },
+    "PageboyCap#f1": {
+      "et": "Millegipärast tekib sellega tahtmine ajalehti müüa.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8235237b8f725617"
+    },
+    "PageboyCap#f5": {
+      "et": "Ajalehepoisi müts",
+      "source": "claude-opus-5-5",
+      "en_hash": "179a998ed96f3e32"
+    },
+    "PaperHat#f1": {
+      "et": "See on tehtud erilisest paberist, mis vihma käes ei lagune.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d4fed161715660b9"
+    },
+    "PaperHat#f5": {
+      "et": "Pabermüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "8537facff06887f0"
+    },
+    "RaccoonHat#f1": {
+      "et": "Klassikaline müts vanadest pioneeriaegadest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4be9b95c0fddbb28"
+    },
+    "RaccoonHat#f5": {
+      "et": "Pesukarumüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1af231640f8c6cc"
+    },
+    "RedFez#f1": {
+      "et": "Ainulaadne müts, mille tegi populaarseks kuulus kaupmehest siga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1482d1de818efb0a"
+    },
+    "RedFez#f5": {
+      "et": "Punane fess",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ca82c33519c803e"
+    },
+    "SpaceHelmet#f1": {
+      "et": "Hoiatus: seda kiivrit pole kosmoses tegelikult katsetatud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5a8c619c5459c2c"
+    },
+    "SpaceHelmet#f5": {
+      "et": "Kosmosekiiver",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c345ae6ff7b3641"
+    },
+    "SportsCap#f1": {
+      "et": "Nokamütsil on vana spordimeeskonna logo.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0ab185d9c02b9ca5"
+    },
+    "SportsCap#f5": {
+      "et": "Spordinokamüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "260f1f6d625fdc87"
+    },
+    "SquidHat#f1": {
+      "et": "Nüüd on sul võimalus kanda peas kalmaari.",
+      "source": "claude-opus-5-5",
+      "en_hash": "863033d26849ff89"
+    },
+    "SquidHat#f5": {
+      "et": "Kalmaarimüts",
+      "source": "claude-opus-5-5",
+      "en_hash": "f2b26a1997b842ae"
+    },
+    "SteelPanHat#f1": {
+      "et": "Paned teraspanni endale pähe…",
+      "source": "real-spelling-punct",
+      "en_hash": "2c6f90b514fc3315"
+    },
+    "SteelPanHat#f5": {
+      "et": "Teraspann",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b3c7328ba13dbff"
+    },
+    "TricornHat#f1": {
+      "et": "See on mereväeohvitseride traditsiooniline kübar.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8d9df012efe94610"
+    },
+    "TricornHat#f5": {
+      "et": "Kolmnurkkübar",
+      "source": "claude-opus-5-5",
+      "en_hash": "8f5260d46c57c666"
+    },
+    "WhiteBow#f1": {
+      "et": "Lumivalge lehv.",
+      "source": "claude-opus-5-5",
+      "en_hash": "10e47e8c10601e71"
+    },
+    "WhiteBow#f5": {
+      "et": "Valge lehv",
+      "source": "claude-opus-5-5",
+      "en_hash": "77eeb2397d0581d6"
+    }
+  },
+  "untranslated": {
+    "3#f5": "2b7822268905dbd0",
+    "19#f5": "cb04a6c13371c108"
+  }
+}

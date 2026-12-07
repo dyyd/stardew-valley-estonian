@@ -1,0 +1,371 @@
+{
+  "asset": "Characters/Dialogue/MarriageDialogueKrobus",
+  "rows": {
+    "Bad_0": {
+      "et": "…Kas ma meeldin sulle ikka?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0c1d212b11955340"
+    },
+    "Bad_1": {
+      "et": "*ohkab*… Võib-olla oleksin pidanud oma liigi juurde jääma.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fc8d5750598a0101"
+    },
+    "Bad_2": {
+      "et": "Kas sul on minuga koos elades ikka hea?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "98eea3480c3cba72"
+    },
+    "Bad_4": {
+      "et": "Ma arvan, et sa oleksid õnnelikum, kui elaksid koos mõne teise inimesega…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "5f4ee11dd7194e4c"
+    },
+    "Bad_5": {
+      "et": "Märkasin, et su käitumine on muutunud… mida see tähendab? *oigab*$s",
+      "source": "real-spelling-punct",
+      "en_hash": "0eb4c24d42844c65"
+    },
+    "Bad_6": {
+      "et": "Sul on ainult üks lühike elu… kas oled kindel, et tahad selle veeta sellise inetu olendiga nagu mina?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e0e4ee0f239d279e"
+    },
+    "Bad_7": {
+      "et": "Võib-olla on selline suhe määratud ebaõnnestuma…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "31d1fcecdb09ee74"
+    },
+    "Bad_8": {
+      "et": "Sa paistad viimasel ajal õnnetu olevat…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "b774b08f0e994051"
+    },
+    "Bad_9": {
+      "et": "Ma igatsen kanalisatsiooni.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "47e98cc68ff8d4b6"
+    },
+    "Good_0": {
+      "et": "Me edeneme ja ma olen väga lootusrikas.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "b74c4d4471f6c82c"
+    },
+    "Good_1": {
+      "et": "Tunnen kehas mingit tunnet… kas see on… „platooniline armastus“?$l#$b#… Oh, oota… ma lihtsalt ajan nahka.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "3a76a1ff152d9ceb"
+    },
+    "Good_2": {
+      "et": "Olen õppinud inimeste suhtes oma eelarvamustest üle saama… aga Kääbused ajavad mul ikka südame pahaks.$a",
+      "source": "real-spelling-punct",
+      "en_hash": "5b3b98b1ce2f63c8"
+    },
+    "Good_3": {
+      "et": "Sa hakkasid öösel mind näksima ja pomisesid midagi „musta laku ritsu“ kohta… mida sa sellega mõtlesid?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "0345be507ce694bc"
+    },
+    "Good_5": {
+      "et": "Imetlesin just seda armsat maja… milline imeline koht.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "55c97510c41814b0"
+    },
+    "Indoor_Day_0": {
+      "et": "Kui saaksin sind aidata, teeksin seda… aga annan endast parima, et maja korras hoida.",
+      "source": "real-spelling-punct",
+      "en_hash": "8be1360f5c7af382"
+    },
+    "Indoor_Day_1": {
+      "et": "Proovisin kõigest väest inimeste toitu teha… [203 204 651 225]#$e#Võid seda hiljem süüa, ära muretse…",
+      "source": "real-spelling-punct",
+      "en_hash": "adab7c9669cddd10"
+    },
+    "Indoor_Day_2": {
+      "et": "Mul on siin majas hea. Mulle meeldib veeta kogu aeg ühes heas kohas… Mul pole vaja „välja saada“ nagu inimestel.#$e#Aga ma mõistan, et sinul on vaja! Palun ära arva, et pead siin minuga olema.$3",
+      "source": "real-spelling-punct",
+      "en_hash": "83dc79b760ffa570"
+    },
+    "Indoor_Day_3": {
+      "et": "Mõtlen, kas veeta päev kerra tõmbunult ja nurka kiilutult…#$e#Mis? Kas sina siis nii ei tee?$3",
+      "source": "real-spelling-punct",
+      "en_hash": "8925b6c7f549ad10"
+    },
+    "Indoor_Day_4": {
+      "et": "Reedeti mulle meeldib Yoba austuseks vaikne olla. Loodan, et sa ei pahanda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "433059433841a564"
+    },
+    "Indoor_Day_Krobus": {
+      "et": "Tahaksin sind talus aidata, aga ma ei saa päikese kätte minna…",
+      "source": "real-spelling-punct",
+      "en_hash": "8f5eeef5af6c3708"
+    },
+    "Indoor_Night_0": {
+      "et": "Puhastasin täna maja kõigist putukatest… Vabandust, ma ei jätnud sulle ühtegi! *matsutab*$7",
+      "source": "real-spelling-punct",
+      "en_hash": "d7ff4016299ecc8b"
+    },
+    "Indoor_Night_1": {
+      "et": "Sa oled nii kindla kehaga… vahel tahaksin, et mul ka luud oleksid…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ea28c2d4dd803393"
+    },
+    "Indoor_Night_2": {
+      "et": "Vahel mõtlen, kas inimesed ja varjurahvas saaksid tõesti kunagi koos elada… See on armas mõte, aga kas see on ka võimalik?$s#$e#Loodan küll…",
+      "source": "real-spelling-punct",
+      "en_hash": "28e69455ba6af876"
+    },
+    "Indoor_Night_3": {
+      "et": "Vahel jään mõtlema kõigele, mida olen sinult inimeste kohta õppinud…#$b#Tahaksin, et kõik mu varjurahvast kaaslased saaksid seda tunnet tunda.",
+      "source": "real-spelling-punct",
+      "en_hash": "39a19c6f096912e1"
+    },
+    "Indoor_Night_4": {
+      "et": "Tahan olla sulle hea kaaslane, aga ma ei tea kunagi, kas mul läheb hästi… *oigab* $s#$e#Mul on raske inimeste ilmeid mõista. A… aga… sul on minuga koos elada hea?#$e#Olgu!$7",
+      "source": "real-spelling-punct",
+      "en_hash": "c9d4e9aad8a969b3"
+    },
+    "Indoor_Night_Krobus": {
+      "et": "Tere, @. Tere tulemast koju. Paistab, et oled seal väljas kõvasti tööd teinud!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "48bdc140db779a60"
+    },
+    "Neutral_0": {
+      "et": "Mina ei jää kunagi vanaks, aga sina jääd. Vahel teeb see mind kurvaks… aga see on okei.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "c8e1f92d250d2ca7"
+    },
+    "Neutral_1": {
+      "et": "Kas sa arvad, et su vanaisa oleks nõus, et tema majas elab koletis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "a721237a178ac791"
+    },
+    "Neutral_2": {
+      "et": "Kas sa arvad, et me võime koos elamise pärast pahandustesse sattuda?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "dac36af64f7bc574"
+    },
+    "Neutral_3": {
+      "et": "Siin on nii valge… Võib-olla panen paariks tunniks silmad kinni.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "77a861cc00103fb0"
+    },
+    "Neutral_4": {
+      "et": "Ma ei saa õue minna, saan süüa ainult teatud toitu, mul peab olema just õige temperatuur… Loodan, et minuga koos elada pole liiga tülikas, @.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ca81aafbbb9a28b2"
+    },
+    "Neutral_5": {
+      "et": "Welwick ütleb, et ma olen täna neetud.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "19e1e69dbb06f184"
+    },
+    "Neutral_6": {
+      "et": "Räägin sulle ühe saladuse… Ma tegelikult ei maga, vaid lihtsalt lebasin seal, silmad kinni…",
+      "source": "real-spelling-punct",
+      "en_hash": "e4c859ca59fd4027"
+    },
+    "Neutral_7": {
+      "et": "Sa oled imelik, kui tahad elada sellise olendiga nagu mina.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b5f70c1c217788f"
+    },
+    "Neutral_8": {
+      "et": "Koristan terve päeva maja! See on lõbus.$7",
+      "source": "claude-opus-5-5",
+      "en_hash": "02b7d43a31c3842b"
+    },
+    "Neutral_9": {
+      "et": "Huvitav, kas elame siin terve elu? Kolimine oleks mulle vist liiga ohtlik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c679f46d9bb1d8e"
+    },
+    "OneKid_3": {
+      "et": "Ma ei tea küll, kuidas, aga Yoba on seda maja „lapsega“ õnnistanud…",
+      "source": "real-spelling-punct",
+      "en_hash": "597806a7791e8748"
+    },
+    "Outdoor_0": {
+      "et": "Ma jään siia natukeseks, aga peame ettevaatlikud olema… kui keegi läheneb, pean peitu minema!",
+      "source": "real-spelling-punct",
+      "en_hash": "afa0e7c24590ea93"
+    },
+    "Outdoor_1": {
+      "et": "Harva saan õue astuda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b18288eb866b4b6a"
+    },
+    "Outdoor_2": {
+      "et": "Milline ilus päev!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "1723f37c14468108"
+    },
+    "Outdoor_3": {
+      "et": "Laiad lagedad kohad teevad mind närviliseks…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a6023fb2471a0214"
+    },
+    "Outdoor_4": {
+      "et": "Palun tee oma asju, mina jään siia ja valvan maja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5b4bf948e6d51933"
+    },
+    "Outdoor_Krobus": {
+      "et": "Ootan siin natuke ja vaatan, kas mõni putukas mu poole tuleb.#$e#Ma pole veel hommikust söönud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "90e35bf296cc1873"
+    },
+    "Rainy_Day_0": {
+      "et": "Kas sulle meeldivad vihmased päevad sama palju kui mulle, @?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ec91ef556c45bee"
+    },
+    "Rainy_Day_1": {
+      "et": "Me oleme nii paljus erinevad… aga see on okei.",
+      "source": "real-spelling-punct",
+      "en_hash": "efa884be849cd3e0"
+    },
+    "Rainy_Day_2": {
+      "et": "Tere hommikust, @. Käisin vara väljas ja leidsin selle sulle. [305 308 203 795 397]#$e#Loodan, et see pole liiga imelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0b8899f78abff1e6"
+    },
+    "Rainy_Day_3": {
+      "et": "Huvitav, kas Võlur teab sellest… meist? Loodan, et ta oskab saladust hoida.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "8fe269c8e1b8ec79"
+    },
+    "Rainy_Day_4": {
+      "et": "Kuigi ma püüan viisakas olla, tekib mul vahel tahtmine vallatust teha…$6#$e#Öeldakse, et see on meie rahva omadus.",
+      "source": "real-spelling-punct",
+      "en_hash": "575c9ad50d607a7f"
+    },
+    "Rainy_Day_Krobus": {
+      "et": "Ah, vihmaga on täna niiskem… Tunnen end palju mugavamalt.",
+      "source": "real-spelling-punct",
+      "en_hash": "cca13f4444008feb"
+    },
+    "Rainy_Night_0": {
+      "et": "Sellistel öödel näevad aknast välja vaatajad vahel varjulisi kujusid. Mõtle vaid… see võisin olla mina.$7",
+      "source": "real-spelling-punct",
+      "en_hash": "402246374b260830"
+    },
+    "Rainy_Night_1": {
+      "et": "Kui teised varjurahva liikmed meie kooselust teaksid, nad… „karistaksid“ mind.$s#$e#Enamik neist põlgab inimesi, tead.",
+      "source": "real-spelling-punct",
+      "en_hash": "2156dbdf6e463274"
+    },
+    "Rainy_Night_2": {
+      "et": "Sa oled läbimärg ja külm! Kas see pole sinu liigile ohtlik?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "8330395e58f18450"
+    },
+    "Rainy_Night_3": {
+      "et": "Ma juba sõin õhtust, aga see polnud midagi, mida sina süüa saaksid… vabandust.",
+      "source": "real-spelling-punct",
+      "en_hash": "0ea2d8c87fd2c12c"
+    },
+    "Rainy_Night_4": {
+      "et": "Sellest ajast, kui oma rahva juurest lahkusin, olen otsinud uut kodu… nüüd kuulun kuhugi. See tähendab mulle kõike.",
+      "source": "real-spelling-punct",
+      "en_hash": "029e4a1e09557967"
+    },
+    "Rainy_Night_5": {
+      "et": "Räägitakse, et minu rahvas tuli siia ammu-ammu, kui suur katastroof lubas tühjusest pärit vaimudel füüsilisse maailma tulla.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c21b033be713dc2"
+    },
+    "Rainy_Night_Krobus": {
+      "et": "Vihma sahin meenutab mulle kanalisatsiooni… see on rahustav.#$e#Kanalisatsioon oli mu pelgupaik… Seal tundsin end turvaliselt. Aga ära muretse… oma uues kodus tunnen end samamoodi.",
+      "source": "real-spelling-punct",
+      "en_hash": "5a941ac4925bc307"
+    },
+    "TwoKids_0": {
+      "et": "Ära muretse… %kid1 ja %kid2 said minult juba tühjusemunast omletti.",
+      "source": "real-spelling-punct",
+      "en_hash": "869e9f1c88c0a506"
+    },
+    "TwoKids_2": {
+      "et": "Muretsen laste tuleviku pärast… Aga usun, et Yobal on nende jaoks plaan.",
+      "source": "real-spelling-punct",
+      "en_hash": "d54f6e5b74ab31ad"
+    },
+    "TwoKids_3": {
+      "et": "Seda maja on nüüd õnnistatud kahe lapsega… Kas see tähendab, et Yoba kiidab meie ebatavalise kooselu heaks?",
+      "source": "real-spelling-punct",
+      "en_hash": "6c223ca3448dd210"
+    },
+    "fall_8": {
+      "et": "Mul pole täna tuju midagi teha.",
+      "source": "claude-opus-5-5",
+      "en_hash": "233b440767521426"
+    },
+    "fall_15": {
+      "et": "Kas oled välja mõelnud, mida homme oma laadaletti paned?",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d6e9d69628cb41f"
+    },
+    "fall_24": {
+      "et": "Kui ma Vaimude õhtule ilmuksin, pandaks mind puuri…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d25752a752fa2f90"
+    },
+    "fall_Krobus": {
+      "et": "Viimasel ajal on natuke jahedam ja lõhnab kopituse järele. Te nimetate seda aastaaega „sügiseks“, eks?",
+      "source": "real-spelling-punct",
+      "en_hash": "88c495ef9cfbc032"
+    },
+    "spouseRoom_Krobus": {
+      "et": "#$c .5#Meie kehad on nii erinevad, et koos elamine on paras katsumus, kas pole?#$e#Loodan, et siinne niiskus sind ei häiri. Koos elamiseks peame mõlemad järele andma!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c6ee7590a6dbe534"
+    },
+    "spring_1": {
+      "et": "Mis su plaan uueks aastaks on, @?",
+      "source": "claude-opus-5-5",
+      "en_hash": "e10ecd2086222537"
+    },
+    "spring_23": {
+      "et": "Sa peaksid homme Lilletantsule minema! Ära minu pärast muretse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7abbdb348d316a18"
+    },
+    "spring_Krobus": {
+      "et": "Nüüd on „kevad“, eks? Ma tunnen metsiku mädarõika pipraseid lõhnu.",
+      "source": "real-spelling-punct",
+      "en_hash": "981bec2d493c859f"
+    },
+    "summer_1": {
+      "et": "Saan väga kergesti päikesepõletuse, nii et pean sel aastaajal ettevaatlik olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "49a3966fbf1073e0"
+    },
+    "summer_8": {
+      "et": "Mmm… mis armas lõhn see on? Sa pead olema terve öö higistanud…$h",
+      "source": "real-spelling-punct",
+      "en_hash": "ae1d94c9c4288f5f"
+    },
+    "summer_15": {
+      "et": "On suvi… see tähendab, et maja on kärbseid täis.#$e#Ära muretse, ma hoolitsen nende eest. Need on hea valk!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "4da406c180669e49"
+    },
+    "summer_Krobus": {
+      "et": "Te nimetate seda aastaaega „suveks“, eks? Soojus ja niiskus on mõnusad, aga tahaksin, et päikest nii palju poleks.",
+      "source": "real-spelling-punct",
+      "en_hash": "d6a5bb8864845806"
+    },
+    "winter_28": {
+      "et": "Aitäh, et lubad mul siin elada, @. Ootan juba järgmist toredat aastat!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "eb52a12611aaa71e"
+    },
+    "winter_Krobus": {
+      "et": "Pimedus sel aastaajal on väga rahustav. Kui vaid soojem oleks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "34fe6bc5ca8d38eb"
+    }
+  },
+  "untranslated": {}
+}

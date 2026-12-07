@@ -1,0 +1,251 @@
+{
+  "asset": "Characters/Dialogue/Evelyn",
+  "rows": {
+    "AcceptGift_(O)170": {
+      "et": "Aitäh, kallis. Olen oma lugemisprille igalt poolt otsinud…#$b#Oi-oi! Need on päris mustaks läinud…",
+      "source": "real-spelling-punct",
+      "en_hash": "46f477509164de23"
+    },
+    "AcceptGift_(O)StardropTea": {
+      "et": "Oh, sa annad selle mulle? Suur aitäh, kallis. See on tõesti eriline kink!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6fd322b45fc5249d"
+    },
+    "AcceptGift_Positive_forage_item_beach": {
+      "et": "Aitäh, kallis. See toob meelde nii armsaid mälestusi…",
+      "source": "real-spelling-punct",
+      "en_hash": "bfba506eb64d2b3b"
+    },
+    "Event_cookies1": {
+      "et": "Aitäh!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "cec36f848e942cf7"
+    },
+    "Event_cookies2": {
+      "et": "Mis sa ütlesid, kallis? Võinuks vanduda, et sa ütlesid „hokilitter“. *ohe* Mu kõrvad pole enam need, mis vanasti.$s",
+      "source": "real-spelling-punct",
+      "en_hash": "d83f88030dd654a0"
+    },
+    "Fri": {
+      "et": "George veedab terve päeva selle neetud teleka ees.#$e#Tahaks, et ta käiks rohkem õues. Natuke värsket õhku teeks talle head.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d02b94c61e49d9e0"
+    },
+    "GreenRain": {
+      "et": "George, kallis… Kas see on lõpp? See on olnud hea elu, aga ma tahaksin enne lahkumist näha, kuidas Alex oma tee leiab…$s%noturn",
+      "source": "real-spelling-punct",
+      "en_hash": "672794ee34166330"
+    },
+    "GreenRainFinished": {
+      "et": "Oh, mu kallis… Mul on nii hea meel, et kõik lõppes hästi. Ja mu lilled näevad tervemad välja kui kunagi varem!",
+      "source": "real-spelling-punct",
+      "en_hash": "08a56419ca8c51a7"
+    },
+    "GreenRain_2": {
+      "et": "Lilledele paistab see vihm väga meeldivat…",
+      "source": "real-spelling-punct",
+      "en_hash": "127c8062c4034631"
+    },
+    "Introduction": {
+      "et": "Oh, tere ja tere tulemast meie väikesesse kogukonda, kallis! #$b#Võid mind „vanaemaks“ kutsuda, kui tahad.$h",
+      "source": "real-spelling-punct",
+      "en_hash": "526af42a10a0b8cc"
+    },
+    "Mon": {
+      "et": "Oi-oi! Milline armas päev.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "8c53e22bd571221e"
+    },
+    "MovieInvitation": {
+      "et": "Oi-oi! See on nii lahke sinust, kallis. Muidugi… ma läheksin väga hea meelega kinno!$h#$b#Mine sina ees, ma tulen kino juurde.",
+      "source": "real-spelling-punct",
+      "en_hash": "e83d37e39758f42c"
+    },
+    "Sat": {
+      "et": "Mulle meeldis varem pilvi vaadata, aga nüüd on mul raske neid näha.#$e# Mu silmad ei näe enam nii hästi kui vanasti.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "0de7d6da812a07a6"
+    },
+    "Sun": {
+      "et": "Tore on ookeanile nii lähedal olla. Mere kohin aitab palju kergemini uinuda.#$e#Lastena otsisime pärast mõõna merekarpe. Need olid ajad…",
+      "source": "real-spelling-punct",
+      "en_hash": "2e00015b3e767911"
+    },
+    "Thu": {
+      "et": "Täna küpsetan küpsiseid. Kevadel mulle meeldib teha lillekujulisi.$h#$e#Võib-olla räägin sulle kunagi oma retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dfd05ac0242a195a"
+    },
+    "Tue6": {
+      "et": "Kena sinust, et leiad aega meid, vanainimesi, vaatamas käia.#$e#Ilma noorteta ümberringi vananeksime palju kiiremini.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "4938b6ead478e86f"
+    },
+    "Tue": {
+      "et": "Ära mu mehest George'ist välja tee. Ta pole võõraste vastu eriti sõbralik.#$e#Kui sa teda paremini tundma õpid, muutub ta sinu vastu soojemaks.#$e#Olen kindel, et teist võivad kunagi head sõbrad saada!$h#$e#Kuna mu mees sind nii huvitab, räägin sulle väikese saladuse: talle meeldib väga porru! Seda leiab sel aastaajal mägedest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "01cf1f599367c4a7"
+    },
+    "Wed": {
+      "et": "#$1 evelynGarden1#Nägin eile linna aias kõige ilusamat liblikaperet päikese käes peesitamas.$k#$e#Meie tubli linnapea pani mind linna ühisaedade eest vastutama.#$e#Olen nädalaid linna lillepeenarde kallal töötanud, nii et ära neile peale astu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "725a401533cc9f1d"
+    },
+    "cc_Complete": {
+      "et": "Kui tore, et vana kogukonnakeskus on tagasi. Meil on vanast ajast nii palju mälestusi… See on eriline koht.",
+      "source": "real-spelling-punct",
+      "en_hash": "56b6ac36e7325a1c"
+    },
+    "cropMatured_591": {
+      "et": "Kodus kasvatatud tulbid on armas kevadine kink.",
+      "source": "claude-opus-5-5",
+      "en_hash": "07eeae1b1a5a9268"
+    },
+    "divorce": {
+      "et": "Järgmine kord, kui abiellud, vaata, et see oleks õige inimene…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "58e775a3e3f211ff"
+    },
+    "fall_Mon": {
+      "et": "Iga aastaga hindan aastaaegu üha rohkem. Noortel on lihtne lasta neil märkamatult mööda minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "675a575a7b314829"
+    },
+    "fall_Sat": {
+      "et": "Kas sa oled Alexiga sõber?#$e#Vahel teeb ta mulle hirmsasti muret.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a04da046e21defe3"
+    },
+    "fall_Sat_inlaw_Alex": {
+      "et": "Oh, tere, mu kallis. Nüüd pean sind oma ${lapselapseks^lapselapseks}$.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "8bb80b8ff434ba1d"
+    },
+    "fall_Sun": {
+      "et": "Mu silmad võivad nõrgad olla, aga nina pole mind veel alt vedanud!#$e#Tunnen langenud lehtede ja seente lõhna. See meenutab mulle metsi, kus ma tüdrukuna mängisin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5562ad3194dcab83"
+    },
+    "fall_Thu": {
+      "et": "Täna küpsetan küpsiseid. Need on väikeste kõrvitsate kujulised.$h#$e#Võib-olla räägin sulle kunagi oma retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdd1d23b5e09ad61"
+    },
+    "fall_Tue": {
+      "et": "Olen George'i kaerahelbepudrule rosinaid pannud… aga ta pole sõnagi öelnud. Huvitav, kas ta üldse selliseid asju märkab?",
+      "source": "real-spelling-punct",
+      "en_hash": "0c81de78b75ff993"
+    },
+    "fall_Wed": {
+      "et": "Meie tubli linnapea pani mind linna ühisaedade eest vastutama.#$e#Sügislilled on õrnad, nii et ära neile peale trambi! Ma tean, kuidas teile, lastele, see meeldib.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a6ef81a648f7c750"
+    },
+    "married": {
+      "et": "Mul on sinu üle väga hea meel, kallis.$h#$e#Armunud noori nähes läheb minusugusel vanaemal süda soojaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "25ac3bdc06604c29"
+    },
+    "pamHouseUpgrade": {
+      "et": "Oh, kullake… nii armas sinust, et andsid Pamile ilusa uue maja!$h#$e#Mul läheb süda soojaks, kui inimesed üksteise eest niimoodi hoolitsevad…",
+      "source": "real-spelling-punct",
+      "en_hash": "5da7c37d1f96a609"
+    },
+    "pamHouseUpgradeAnonymous": {
+      "et": "Ütle, et olen rumal vanamutt… aga mul on aimu, kes Pami uue maja eest maksis… *pilgutab silma*",
+      "source": "real-spelling-punct",
+      "en_hash": "d384828e1f97e570"
+    },
+    "reject_866": {
+      "et": "See on väga ilus roos, kallis. Kas sa oled seda Emilyle näidanud? See tuletab mulle teda meelde.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eedc8501862eb20a"
+    },
+    "reject_867": {
+      "et": "Oh, ma olen kindel, et George'i huvitaks see!",
+      "source": "claude-opus-5-5",
+      "en_hash": "67f14ac475345237"
+    },
+    "summer_Mon": {
+      "et": "Selle imelise ilmaga tunnen end energilisemana.$u",
+      "source": "claude-opus-5-5",
+      "en_hash": "26e0a2c6c9142562"
+    },
+    "summer_Mon_inlaw_Alex": {
+      "et": "Kuidas mu lapselapsel läheb? Kujutan ette, et ta on talus elades väga õnnelik.#$e#Ta väärib õnne… ta on hea poiss.",
+      "source": "real-spelling-punct",
+      "en_hash": "86de3be64383708a"
+    },
+    "summer_Sat": {
+      "et": "Ole õues ettevaatlik, kallis. Võid päikesepõletuse saada!",
+      "source": "claude-opus-5-5",
+      "en_hash": "4db787de4c9d1d6d"
+    },
+    "summer_Sun": {
+      "et": "Lõhnavad hiireherned õitsevad praegu.#$e#Neil on nii imeline lõhn, kas pole?",
+      "source": "claude-opus-5-5",
+      "en_hash": "796b778a32b2d442"
+    },
+    "summer_Thu4": {
+      "et": "Paistab, et kui ma küpsetama hakkan, on meil alati rohkem külalisi.#$e#Ema õpetas mulle selle retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d3c7f09a0388a2ed"
+    },
+    "summer_Thu": {
+      "et": "Täna küpsetan küpsiseid. Need on kookosimed, väikeste palmipuude kujulised! Hihii.$h#$e#Võib-olla räägin sulle kunagi oma retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a94b06802801df40"
+    },
+    "summer_Tue": {
+      "et": "George on suvel alati natuke vähem tõre. Soe ilm pehmendab ta konte.#$e#Sa ei pruugi seda märgata, aga mina märkan. Olen teda tundnud kuuskümmend aastat!",
+      "source": "claude-opus-5-5",
+      "en_hash": "310dfd030e4741cc"
+    },
+    "summer_Wed": {
+      "et": "Meie tubli linnapea pani mind linna ühisaedade eest vastutama.#$e#Olen kuid linna lillepeenarde kallal töötanud, nii et ära neile peale astu!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1de67d79f5f65fea"
+    },
+    "winter_Mon": {
+      "et": "Vaata, et sa jää peal ei libiseks, kallis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3e14a1462e8cdf2"
+    },
+    "winter_Sat6": {
+      "et": "Oh… mu kallis. Sul on vanaisa silmad…$s#$e#Jah… jah… Ma tundsin teda väga hästi.",
+      "source": "real-spelling-punct",
+      "en_hash": "944181343e15381a"
+    },
+    "winter_Sat8": {
+      "et": "@, kas ma olen sulle rääkinud, et George ja mina oleme oma majas elanud 30 aastat?#$e#Loodan, et sa jääd siia kauaks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e44f558cefaa73c"
+    },
+    "winter_Sat": {
+      "et": "Oleme siin elanud üle 30 aasta.#$e#Oleme näinud palju inimesi tulemas ja minemas. Näiteks sinu vanaisa. Jumal õnnistagu teda… *ohe*",
+      "source": "real-spelling-punct",
+      "en_hash": "3a091138d87b6803"
+    },
+    "winter_Sun": {
+      "et": "Sa peaksid sooja püsimiseks kuuma suppi tegema.#$e#Ja pane kindlasti jope selga!",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b7f4699cc528768"
+    },
+    "winter_Thu": {
+      "et": "Täna küpsetan küpsiseid. Need on väikeste talvetähtede kujulised.$h#$e#Võib-olla räägin sulle kunagi oma retsepti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "694801fdde122008"
+    },
+    "winter_Tue": {
+      "et": "Kas sul pole külm? Sa peaksid paksemat jopet kandma, mu kallis!#$e#See ilm ei tee mu liigestele head…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "19fea20988bcc761"
+    },
+    "winter_Wed": {
+      "et": "Tavaliselt hoolitsen aedade eest, aga need on lume all.#$e#Ikka meeldib mulle neid aeg-ajalt vaatamas käia.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c129a979be059098"
+    }
+  },
+  "untranslated": {}
+}

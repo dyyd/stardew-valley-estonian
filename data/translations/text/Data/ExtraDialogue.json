@@ -1,0 +1,821 @@
+{
+  "asset": "Data/ExtraDialogue",
+  "rows": {
+    "Birdie0": {
+      "et": "Ei arvanud kunagi, et näen sellel saarel uut nägu, kullake. Aga mul on hea meel, et sa siin oled!",
+      "source": "claude-opus-5-5",
+      "en_hash": "0f2b4616ad57d026"
+    },
+    "Birdie1": {
+      "et": "Räägitakse, et ammu aega tagasi elas just sellel saarel kääbuste suur tsivilisatsioon.#$e#Kas oled vulkaani sees käinud? See on täis nende imelike masinate varemeid…",
+      "source": "real-spelling-punct",
+      "en_hash": "11ad1eae35a64617"
+    },
+    "Birdie2": {
+      "et": "Kui sul kunagi kõht keerab, teeb tükike ingverit imesid, kullake…",
+      "source": "real-spelling-punct",
+      "en_hash": "5505c882c23af138"
+    },
+    "Birdie3": {
+      "et": "Kas oled džunglis salajases pühamus käinud? Lilled lõhnavad seal imeliselt… See on üks mu lemmikkohti saarel.$h",
+      "source": "owner-feedback",
+      "en_hash": "93b6fad30923e00f"
+    },
+    "Birdie4": {
+      "et": "Igal hommikul söön hommikusöögiks kausitäie poid ja joon klaasi värskelt pressitud mangomahla. See hoiab mind noorena!",
+      "source": "claude-opus-5-5",
+      "en_hash": "07ba40194cf1bb4d"
+    },
+    "Birdie5": {
+      "et": "Kõnnin iga päev mööda randa, et näha, kas meri on midagi uut kaldale uhtunud. Seal ujub ringi palju asju!",
+      "source": "claude-opus-5-5",
+      "en_hash": "710d4259726cdf66"
+    },
+    "Birdie6": {
+      "et": "Mu onn võib olla väike, aga see on mulle enam kui piisav. Ja kõige parem, ehitasin selle ise.",
+      "source": "claude-opus-5-5",
+      "en_hash": "afe131b18c8739a3"
+    },
+    "Birdie12": {
+      "et": "*ohh*… Kui elad maailmas, kus võimalusi on lõputult, ei saa kunagi teada, kas tegid õiged valikud.$s#$b#Vabandust, et sind tülitan, mu kallis. Vahel lähen mõtetega hoogu…",
+      "source": "real-spelling-punct",
+      "en_hash": "4ad011f07d0198bf"
+    },
+    "Birdie15": {
+      "et": "Puuviljad, kala ja korilusest leitud toit… See on hea toitumine! Tunnen end sama tervena kui alati.",
+      "source": "real-spelling-punct",
+      "en_hash": "cba5db20c9b2470e"
+    },
+    "Birdie17": {
+      "et": "Ilm on terve aasta soe ja mõnus, mu kallis… see on mu vanadele luudele täiuslik…",
+      "source": "real-spelling-punct",
+      "en_hash": "1fbdcd4819a6d14e"
+    },
+    "Birdie19": {
+      "et": "Kas oled džunglis väikest banaanialtarit näinud? Kui mul oleks banaan, paneksin selle sinna ja vaataksin, mis juhtub… hehee…$h",
+      "source": "owner-feedback",
+      "en_hash": "9c94892784643992"
+    },
+    "Birdie22": {
+      "et": "Tere, kullake… sa paistad täna terve ja heas tujus!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "6e5e069b4df605af"
+    },
+    "Birdie23": {
+      "et": "Olen siin nii kaua olnud, et ei kuule enam isegi ookeani…",
+      "source": "real-spelling-punct",
+      "en_hash": "aab902fc171bdcbb"
+    },
+    "Birdie28": {
+      "et": "Täna on täiskuu… Olgu su õnn hea või halb, ole valvel, mu kallis… Vaimud on rahutud.",
+      "source": "real-spelling-punct",
+      "en_hash": "721e4570e016aafc"
+    },
+    "Birdie_NoGift": {
+      "et": "Oh, ei-ei-ei… Mul pole kingitusi vaja, mu kallis. Jäta see endale.",
+      "source": "real-spelling-punct",
+      "en_hash": "3f0cee377a8a3651"
+    },
+    "Clint_NoInventorySpace": {
+      "et": "Hei. Su tööriist on valmis, aga sul pole seljakotis ruumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "df80537b4611f05f"
+    },
+    "Clint_StillWorking": {
+      "et": "Ee, ma alles töötan selle kallal. Su {0} ei saa täna valmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "40e1b5f3de6f9973"
+    },
+    "Farm_RobinWorking1": {
+      "et": "Sinu uus {0} saab valmis {1} päeva pärast. Tee lihtsalt nägu, et mind pole siin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "51e6eadf8575b1f1"
+    },
+    "Farm_RobinWorking2": {
+      "et": "Sinu uus {0} saab valmis {1} päeva pärast. Ma teen selle kallal tööd päeval ja öösel!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8fc2288507dc1fb2"
+    },
+    "Farm_RobinWorking_ReadyTomorrow": {
+      "et": "Sinu uus {0} saab homme valmis! Kas oled elevil?",
+      "source": "claude-opus-5-5",
+      "en_hash": "5379501e164dee82"
+    },
+    "Gunther_MuseumComplete": {
+      "et": "Muuseum näeb hämmastav välja! Veel kord aitäh kogu su abi eest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "06b4396043ef062c"
+    },
+    "Gunther_NoArtifactsFound": {
+      "et": "Tere! Tere tulemast Stardew Valley arheoloogiabüroosse.#$b#Ee… Piinlik küll, aga eelmine kuraator pani kogu kollektsiooniga plehku. Meil pole ühtegi eset, mida välja panna.#$b#Aga loodan seda varsti parandada! Kuule, kui leiad kuskilt esemeid või mineraale… kas annaksid mulle teada?",
+      "source": "real-spelling-punct",
+      "en_hash": "4cbae2cf0a5a2254"
+    },
+    "Gunther_NothingToDonate": {
+      "et": "Paistab, et sul pole midagi muuseumile annetada. Parem mine välja ja otsi aardeid, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "cfa9a27cbab37cf4"
+    },
+    "Island_leo_rescue": {
+      "et": "Paistab, et sa jääd ellu.$u#$b#Mu linnusõbrad nägid sind ja ütlesid mulle, et sa oled hädas, nii et ma vedasin sind kogu tee siia alla.$s#$b#Palun ole seal ettevaatlik. Ma ei taha enam kurb olla…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "fafedac2e71d2a69"
+    },
+    "Island_willy_rescue": {
+      "et": "Kas sinuga on kõik korras? Leidsin su kaldalt, kuhu lained su uhtusid, poiss.$s^Kas sinuga on kõik korras? Leidsin su kaldalt, kuhu lained su uhtusid, preili.$s#$b#Sa ajasid mind tõesti muretsema… Arvasin, et sinuga on lõpp! Ole seal natuke ettevaatlikum…$s#$b#Saar võib olla ohtlik koht.",
+      "source": "real-spelling-punct",
+      "en_hash": "c64ad2590b0c2acf"
+    },
+    "JoshHouse_Alex_Trash": {
+      "et": "Ee.. Mida sa teed?$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "233814e27b539028"
+    },
+    "LostItemQuest_DefaultThankYou": {
+      "et": "Sa leidsid selle! Aitäh.",
+      "source": "claude-opus-5-5",
+      "en_hash": "53496ae404e0628e"
+    },
+    "Mines_PlayerKilled_Clint": {
+      "et": "…Leidsin su kaevandusest teadvusetult. Vist tegin oma seljale liiga, kui sind kogu tee siia üles vedasin.#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7f192a308ccfb09a"
+    },
+    "Mines_PlayerKilled_Linus": {
+      "et": "…Leidsin su kaevandusest teadvusetult. Sul on vedanud, et ma juhtumisi mööda läksin!#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "7ea652b00e084ba3"
+    },
+    "Mines_PlayerKilled_Maru_NotSpouse": {
+      "et": "…Leidsin su kaevandusest teadvusetult. Otsisin mineraale ja astusin peaaegu sulle pähe!#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "ab876208a46ff86d"
+    },
+    "Mines_PlayerKilled_Maru_Spouse": {
+      "et": "…Leidsin su kaevandusest teadvusetult. Sind polnud nii kaua, et hakkasin sinu pärast muretsema!#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a9f9d768cfd0cd8d"
+    },
+    "Mines_PlayerKilled_Robin": {
+      "et": "…Leidsin su kaevandusest teadvusetult. Pidasin sind peaaegu mingiks eksootiliseks puutükiks!#$b#Ole järgmine kord natuke ettevaatlikum, eks?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "74df9e69fe2b48e7"
+    },
+    "Mines_PlayerKilled_Spouse_PlayerFemale": {
+      "et": "Sind polnud nii kaua, et hakkasin sinu pärast muretsema! Kui nägin sind lõdvalt maas lamamas, sain peaaegu infarkti…$a",
+      "source": "real-spelling-punct",
+      "en_hash": "3b0f77a880bd7b9a"
+    },
+    "Mines_PlayerKilled_Spouse_PlayerMale": {
+      "et": "Sind polnud nii kaua, et hakkasin sinu pärast muretsema! Kui nägin sind lõdvalt maas lamamas, hakkasin nutma…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "39c04486a16760b3"
+    },
+    "MisterQi_PlayerClubMember": {
+      "et": "Noh, noh, noh… Vaata, kes jõudis minu erilisse klubimajja.#$e#Sinus on „säde“… sellepärast ma sind välja valisingi.#$e#Mis säde? Ah… Saladuse ja kunsti juhe…#$b#Meiesugustel on kohustus maailma elus hoida, anda inimestele maitsta midagi erakordset.#$e#Näed, lapsuke… Maailm on nagu kauss riisi. Selles on sisu, aga ilma hea vürtsika kastmeta pole sel mingit väärtust. Ja siin tuleme mängu meie.#$b#Kas sa pole kunagi mõelnud, kes need aardekirstud vanasse kaevandusse pani? Mulle meeldib inimesi üllatada.#$e#Kunagi saad aru. Anna lihtsalt endast parim ja ära kunagi alla anna.",
+      "source": "real-spelling-punct",
+      "en_hash": "bab0b0aed2cf01a9"
+    },
+    "Morris_BuyMovieTheater": {
+      "et": "Ah, meie lemmikklient… Mul on sulle põnev uudis! Joja peakorter kiitis heaks uue Joja „meelelahutusvõimaluse“ ehitamise lähedal asuva Joja lao asemele. Meil on vaja ainult investorit, kes toetaks meie visiooni! Nii et loomulikult pöördun sinu poole… meie kõige pühendunuma ja heldema Joja liikme poole.#$b#$q -1 -1#Saaksime selle teoks teha väikese investeeringuga, mis on… *köh*… 500 000g…$h#$r -1 -1 Yes#Jah#$r -1 -1 No#Ei",
+      "source": "real-spelling-punct",
+      "en_hash": "15d02b3d6804cd3d"
+    },
+    "Morris_ComeBackLater": {
+      "et": "Tule homme tagasi, siis vaatame, kuidas mõne kogukonna parandusega pihta hakata… Too ainult palju raha kaasa. Hehe.",
+      "source": "real-spelling-punct",
+      "en_hash": "7b0235123b1532bb"
+    },
+    "Morris_CommunityDevelopmentForm_PlayerFemale": {
+      "et": "$q -1 -1#Mul on siin sinu jaoks Joja kogukonna arendamise vorm, preili. Kas tahad seda vaadata?#$r -1 -1 Yes#Jah#$r -1 -1 No#Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba4cdd5a2165ee60"
+    },
+    "Morris_CommunityDevelopmentForm_PlayerMale": {
+      "et": "$q -1 -1#Mul on siin sinu jaoks Joja kogukonna arendamise vorm, härra. Kas tahad seda vaadata?#$r -1 -1 Yes#Jah#$r -1 -1 No#Ei",
+      "source": "claude-opus-5-5",
+      "en_hash": "512fc11c474a3fb1"
+    },
+    "Morris_FirstGreeting": {
+      "et": "Tere tulemast JojaMarti! Kuidas sul täna läheb?#$b#Seame praegu oma klientidele sisse täiesti uut liikmesussüsteemi. Vaata varsti uuesti, et liituda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "73365f3e952bfbab"
+    },
+    "Morris_FirstGreeting_CommunityCenterComplete": {
+      "et": "Tere tulemast JojaMarti! Kuidas sul täna läheb?#$b#Kahjuks ei ole Joja liikmesuse pakkumine ootamatute asjaolude tõttu praegu saadaval. Olen kindel, et see laheneb varsti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b3b993cc732a90ed"
+    },
+    "Morris_FirstGreeting_MembershipAvailable": {
+      "et": "Tere tulemast JojaMarti! Kuidas sul täna läheb?#$b#Liikmesus on nüüd saadaval! Joja liikmena saad meie pühendunud töötajate abiga kogukonnas parandusi teha… muidugi tasu eest.#$b#Oh, ja veel üks asi… Linnapea Lewis lubas meile, et kui veel keegi liitub, laseb ta meil selle vana kogukonnakeskuse Joja laoks teha. Kas pole imeline?#$q -1 -1#Liikmesus maksab {0}g. Niisiis, kas tahad meiega liituda?#$r -1 -1 Yes#Jah.#$r -1 -1 No#Ei.",
+      "source": "real-spelling-punct",
+      "en_hash": "a383a5cc74c210e6"
+    },
+    "Morris_FirstGreeting_SecondPlayer": {
+      "et": "Tere tulemast JojaMarti! Kuidas sul täna läheb?#$b#Hmm… Meie andmetel elad sa talus koos teiste inimestega… Vabandust, aga saame liikmesust müüa ainult elukoha omanikule.",
+      "source": "real-spelling-punct",
+      "en_hash": "cc3bbd803ba4de95"
+    },
+    "Morris_Greeting": {
+      "et": "Tere tulemast JojaMarti! Kuidas sul täna läheb?#$b#Me pole vist kohtunud. Mina olen Morris, Joja klientide rahulolu esindaja.#$b#Kui otsustad Joja liikmeks hakata, aitan suure rõõmuga, et see oleks sulle rõõmus kogemus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "520333f02d3291b2"
+    },
+    "Morris_JojaCDConfirm": {
+      "et": "Suurepärane! Paneme töötajad sellega täna öösel tööle. See peaks homseks valmis olema.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ed0a04c5bee6403"
+    },
+    "Morris_NoMoreCD": {
+      "et": "Ah! Mu lemmikklient… Kahjuks pole mul praegu rohkem kogukonna arendusprojekte pakkuda.",
+      "source": "real-spelling-punct",
+      "en_hash": "8a345605dad28755"
+    },
+    "Morris_PlayerSignedUp": {
+      "et": "Suurepärane! Tere tulemast Joja korporatsiooni! Tule homme tagasi, siis vaatame, kuidas mõne kogukonna arendusprojektiga pihta hakata… Oh, ja ära rahakotti unusta! Hehe.#$b#Nüüd las ma helistan linnapea Lewisele ja vaatan, kuidas see vastik vana kogukonnakeskus tühjaks teha…",
+      "source": "real-spelling-punct",
+      "en_hash": "d5c4bf8a4de4c9cf"
+    },
+    "Morris_StillProcessingOrder": {
+      "et": "Töötleme praegu sinu eelmist kogukonna arendamise tellimust. Palun tule tagasi, kui töö on valmis.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f48cad74c66095f0"
+    },
+    "Morris_TheaterBought": {
+      "et": "Pool miljonit…!$2#$b#*Köhatab*… Ma mõtlen… Suurepärane! Meie Joja ehitusmeeskond hakkab täna öösel uue hoone kallal tööle! Aitäh, et toetad meie tööd.",
+      "source": "real-spelling-punct",
+      "en_hash": "6afe9abbd690ae5b"
+    },
+    "Morris_WeekendGreeting": {
+      "et": "Tere tulemast JojaMarti! Kuidas su nädalavahetus läheb?#$b#Seame praegu oma klientidele sisse täiesti uut liikmesussüsteemi. Vaata varsti uuesti, et liituda!",
+      "source": "claude-opus-5-5",
+      "en_hash": "badcc6b3b41bc386"
+    },
+    "Morris_WeekendGreeting_CommunityCenterComplete": {
+      "et": "Tere tulemast JojaMarti! Kuidas su nädalavahetus läheb?#$b#Kahjuks ei ole Joja liikmesuse pakkumine ootamatute asjaolude tõttu praegu saadaval. Olen kindel, et see laheneb varsti!",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a0c5efd09be406d"
+    },
+    "Morris_WeekendGreeting_MembershipAvailable": {
+      "et": "Tere tulemast JojaMarti! Kuidas su nädalavahetus läheb?#$b#Liikmesus on nüüd saadaval! Joja liikmena saad meie pühendunud töötajate abiga kogukonnas parandusi teha… muidugi tasu eest.#$b#Oh, ja veel üks asi… Linnapea Lewis lubas meile, et kui veel keegi liitub, laseb ta meil selle vana kogukonnakeskuse Joja laoks teha. Kas pole imeline?#$q -1 -1#Liikmesus maksab {0}g. Niisiis, kas tahad meiega liituda?#$r -1 -1 Yes#Jah.#$r -1 -1 No#Ei.",
+      "source": "real-spelling-punct",
+      "en_hash": "24298df347fd74e3"
+    },
+    "Morris_WeekendGreeting_SecondPlayer": {
+      "et": "Tere tulemast JojaMarti! Kuidas su nädalavahetus läheb?#$b#Hmm… Meie andmetel elad sa talus koos teiste inimestega… Vabandust, aga saame liikmesust müüa ainult elukoha omanikule.",
+      "source": "real-spelling-punct",
+      "en_hash": "3562b8d8542e472c"
+    },
+    "NewChild_Adoption": {
+      "et": "Nii imeline on võtta oma ellu vastu väike {0}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "684097e63340eff2"
+    },
+    "NewChild_FirstChild": {
+      "et": "Kõik läks hästi ja nüüd on väike {0} meie pere liige. Meil on suur õnn.",
+      "source": "claude-opus-5-5",
+      "en_hash": "741e51263742066e"
+    },
+    "NewChild_SecondChild1": {
+      "et": "Vaata ainult meie väikest perekonda… Oleme pika tee käinud, kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "efb6acaab1c355b7"
+    },
+    "NewChild_SecondChild2": {
+      "et": "Kaks ilusat last… Oleme pika tee käinud, kas pole?",
+      "source": "real-spelling-punct",
+      "en_hash": "91317f6aaf344973"
+    },
+    "ProfessorSnail_Hint_820": {
+      "et": "Kas oled saarelt kuldseid kookospähkleid leidnud? Räägitakse, et nende seest võib leida palju huvitavat…",
+      "source": "real-spelling-punct",
+      "en_hash": "6a2c6f890d591298"
+    },
+    "ProfessorSnail_Hint_821": {
+      "et": "Tead, sellel saarel on suurepärane kalapüük. Minu teada meeldib paljudele kaladele iidsete luude kallal näksida…",
+      "source": "real-spelling-punct",
+      "en_hash": "4ab9494c2e61b025"
+    },
+    "ProfessorSnail_Hint_822": {
+      "et": "Tead, vean kihla, et kui sa kulda uhaksid, võiksid lähedal olevast jõest huvitavaid asju leida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e05e427286e4739"
+    },
+    "ProfessorSnail_Hint_824": {
+      "et": "Enne kui ma sellesse koopasse kinni jäin, uurisin lähedal olevat väikest kuru. Sealsed kivid on fossiile täis! Ma oleksin sinu asemel neid lahti löönud ja luid otsinud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "dbb151fa9ba2fa80"
+    },
+    "ProfessorSnail_Hint_825": {
+      "et": "Kui näed mullas midagi vingerdamas, kaeva see kindlasti välja. Iial ei tea, mis seal all olla võib!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a406ba7f9a3e2f72"
+    },
+    "ProfessorSnail_Hint_826": {
+      "et": "Hmm… Mu nina ütleb mulle, et saare lääneosast võib leida mao selgroolülisid.",
+      "source": "real-spelling-punct",
+      "en_hash": "98dd5a83ee980013"
+    },
+    "ProfessorSnail_Hint_827": {
+      "et": "Ammu aega tagasi elas siin haruldane koopanahkhiire liik. Tõendite järgi olid nad kohanenud taluma suurt kuumust. Huvitav, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "48e3874950de454c"
+    },
+    "ProfessorSnail_Hint_828": {
+      "et": "Minu uuringute järgi elas sellel saarel kunagi üks konnaliik. Nad pidid elama pimedas ja niiskes kohas, kus on palju taimi…",
+      "source": "real-spelling-punct",
+      "en_hash": "99ebf42f57f1e3fe"
+    },
+    "PurchasedItem_1_QualityHigh": {
+      "et": "Hei, {0}.#$b# Käisin hiljuti Pierre'i poes ja ostsin sealt selle: {1}{2}. Ma polnud seal ammu sellist näinud… #$b#Tegin sellest eile õhtusöögi… Terve maja täitus lõhnaga, mis oli {3}.. Kõigile meeldis!$h#$b#Mul on hea meel, et Pierre'i kaubavalik jälle kasvab.#$e# Igatahes…",
+      "source": "real-spelling-punct",
+      "en_hash": "eb1b8972a4cc6916"
+    },
+    "PurchasedItem_1_QualityHigh_Willy": {
+      "et": "Hei, {0}.#$b# Käisin hiljuti Willy juures ja ostsin sealt selle: {1}{2}. Ma pole kunagi nii värsket näinud! #$b#Tegin sellest eile õhtusöögi ja terve maja täitus lõhnaga, mis oli {3}.. Kõigile meeldis!$h#$b#Ta ütles, et sa püüdsid selle ise… Olen vaimustuses!#$e# Igatahes…",
+      "source": "real-spelling-punct",
+      "en_hash": "ddd872ce93b1cd5e"
+    },
+    "PurchasedItem_1_QualityLow": {
+      "et": "Hei, {0}.#$b# Käisin hiljuti Pierre'i poes ja ostsin sealt selle: {1}{2}. Ma polnud seal ammu sellist näinud… #$b#Tegin sellest eile õhtusöögi… Terve maja täitus haisuga, mis oli {3}. Ma ei taha teadagi, kust Pierre selle asja leidis.$s#$e# Igatahes…",
+      "source": "real-spelling-punct",
+      "en_hash": "a53dc922fd158025"
+    },
+    "PurchasedItem_1_QualityLow_Willy": {
+      "et": "Hei, {0}.#$b# Käisin hiljuti Willy juures ja ostsin sealt selle: {1}{2}. Ta ütles, et sa püüdsid selle ise! #$b#Tegin sellest eile õhtusöögi… ja, ee… Terve maja täitus haisuga, mis oli {3}. Ma ei taha teadagi, kust sa selle asja leidsid…$s#$e#Igatahes…",
+      "source": "real-spelling-punct",
+      "en_hash": "2a76df2ac7e131ae"
+    },
+    "PurchasedItem_2_QualityHigh": {
+      "et": "Tere… kas sa müüsid hiljuti poodi selle: {1}{2}? Ma vist ostsin selle…#$e#See oli päris kvaliteetne kaup. Olen vaimustuses.",
+      "source": "real-spelling-punct",
+      "en_hash": "ed10f8b22ae4b70d"
+    },
+    "PurchasedItem_2_QualityHigh_Jodi": {
+      "et": "Tere… kas sa müüsid hiljuti poodi selle: {1}{2}? Ma vist ostsin selle…#$e#See oli päris kvaliteetne kaup. Niipea kui selle lõhna tundsin, olin jälle vanaema vanas majakeses…",
+      "source": "real-spelling-punct",
+      "en_hash": "ecb6d05da617a669"
+    },
+    "PurchasedItem_2_QualityHigh_Jodi_Willy": {
+      "et": "Tere… kas sa müüsid hiljuti kalapoodi selle: {1}{2}? Ma vist ostsin selle…#$e#See oli päris kvaliteetne kaup. Väga tugev liha.",
+      "source": "real-spelling-punct",
+      "en_hash": "193eb0d35308ee30"
+    },
+    "PurchasedItem_2_QualityHigh_Willy": {
+      "et": "Tere… kas sa müüsid hiljuti kalapoodi selle: {1}{2}? Ma vist ostsin selle…#$e#See oli päris kvaliteetne kaup. Olen vaimustuses.",
+      "source": "real-spelling-punct",
+      "en_hash": "e4fc403061a2d2b3"
+    },
+    "PurchasedItem_2_QualityLow": {
+      "et": "Tere… kas sa müüsid hiljuti poodi selle: {1}{2}? Ma vist ostsin selle…#$e#Kvaliteet oli täitsa korralik.",
+      "source": "real-spelling-punct",
+      "en_hash": "f60cd6654f3e1d3a"
+    },
+    "PurchasedItem_2_QualityLow_Willy": {
+      "et": "Tere… kas sa müüsid hiljuti poodi selle: {1}{2}? Ma vist ostsin selle…#$e#See haises natuke kala järele, aga oli täitsa okei.",
+      "source": "real-spelling-punct",
+      "en_hash": "521fbdb0b827dabd"
+    },
+    "PurchasedItem_3_NonRude": {
+      "et": "Käisin eile õhtul poes ja sain soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# Ma ei saanud nii head hinda kasutamata jätta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f931ae58e3512946"
+    },
+    "PurchasedItem_3_NonRude_Willy": {
+      "et": "Käisin eile õhtul poes ja sain soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# Ma ei saanud nii head hinda kasutamata jätta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f931ae58e3512946"
+    },
+    "PurchasedItem_3_QualityHigh_Rude": {
+      "et": "Käisin eile õhtul poes ja sain soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# See oli tegelikult päris {4}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8973bff6b2c08cb3"
+    },
+    "PurchasedItem_3_QualityHigh_Rude_Willy": {
+      "et": "Käisin eile õhtul poes ja sain soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# See oli tegelikult päris {4}.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8973bff6b2c08cb3"
+    },
+    "PurchasedItem_3_QualityLow_Rude": {
+      "et": "Käisin eile õhtul poes ja sain soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# See oli {4}! Pole ime, et Pierre seda müüs nii odavalt: {5}...",
+      "source": "claude-opus-5-5",
+      "en_hash": "7b39d1a600f427af"
+    },
+    "PurchasedItem_3_QualityLow_Rude_Willy": {
+      "et": "Käisin eile õhtul poes ja sain „söödaämbri“ soodukaga kätte selle: {1}{2}, ainult {3}g eest.#$e# See oli {4}! Pole ime, et Willy selle peaaegu tasuta ära andis: {5}...",
+      "source": "real-spelling-punct",
+      "en_hash": "eef9f15c26ba0d01"
+    },
+    "PurchasedItem_4_Willy": {
+      "et": "Olin hiljuti Willy juures ja ta näitas mulle seda, mille sina tõid: {1}{2}.#$e#Tegin sellest õhtusöögi sidruni ja riisipilaffiga. Päris hea!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "42308efb6a3b78ed"
+    },
+    "PurchasedItem_4": {
+      "et": "Olin hiljuti poes ja Pierre näitas mulle seda, mille sina tõid: {1}{2}.#$e#Ostsin selle ära.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "aa183f66b8826c2e"
+    },
+    "PurchasedItem_5_Cooking": {
+      "et": "Ostsin hiljuti Pierre'i poest kõige maitsvama asja: {2}. #$b#Ta ütles, et tegi selle ise kohalikest toiduainetest. Ma ei teadnud, et Pierre on kokk, ja veel {3}{4}!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd7b079e59bff1f5"
+    },
+    "PurchasedItem_5_Foraged": {
+      "et": "Ostsin hiljuti Pierre'i poest kõige maitsvama asja: {2}. Ta ütles, et leidis selle ise mägedes ringi uurides. Ma ei teadnud, et Pierre on nii andekas korilane!",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1480dcfe8f91755"
+    },
+    "PurchasedItem_5_VegetableOrFruit": {
+      "et": "Ostsin hiljuti Pierre'i poest kõige maitsvama asja: {2}. #$b#Ta ütles, et kasvatas selle ise oma tagaaias. Ma ei teadnud, et Pierre on nii andekas talunik!$h#$b#Paistab, et sul võib konkurent olla, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "076b663b030b2bcb"
+    },
+    "PurchasedItem_Abigail_QualityHigh": {
+      "et": "Hei. Sõime eile õhtul üht neist, mida sa poodi müüsid: {2}... See hakkas vist riknema ja isa ei raatsinud seda ära visata.$h#$b#Aga see oli ikka päris hea.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7521cf63e6e6d11a"
+    },
+    "PurchasedItem_Abigail_QualityLow": {
+      "et": "Hei. Sõime eile õhtul üht neist, mida sa poodi müüsid: {2}... See hakkas vist riknema ja isa ei raatsinud seda ära visata.$h#$b#Kahjuks maitses see nagu {3}.$s",
+      "source": "claude-opus-5-5",
+      "en_hash": "a2212a50aa1d5f70"
+    },
+    "PurchasedItem_Alex": {
+      "et": "Hei, ma ostsin eile õhtul poest selle: {1}{2}. Vanaema tegi oma erilist vormiroogu…",
+      "source": "real-spelling-punct",
+      "en_hash": "bc4f383d2ad3e20f"
+    },
+    "PurchasedItem_Caroline_QualityHigh": {
+      "et": "Oh, @... Piinlik küll. Viskasin ühe sinu müüdud asja kompostikasti: {2}.$s#$b#Aga hea külg on see, et vihmaussidele meeldib see väga! Nad pole kunagi õnnelikumad olnud!",
+      "source": "claude-opus-5-5",
+      "en_hash": "a17d460fcb6d8800"
+    },
+    "PurchasedItem_Caroline_QualityLow": {
+      "et": "Oh, @... Piinlik küll. Viskasin ühe sinu müüdud asja kompostikasti: {2}.$s#$b#Nüüd haiseb terve kast jubedalt. Kust sa selle asja jälle leidsid?",
+      "source": "claude-opus-5-5",
+      "en_hash": "25fb66ffc8348941"
+    },
+    "PurchasedItem_Elliott": {
+      "et": "Nägin, et Pierre'i poes oli hiljuti värske kaup: {2}! Imeline. See lõhnas täiuslikult… ja oli ka kõva ja värske!",
+      "source": "real-spelling-punct",
+      "en_hash": "45bdf6448f3a3296"
+    },
+    "PurchasedItem_Haley": {
+      "et": "Emily tahtis mulle eile õhtusöögiks pakkuda seda: {1}{2}... Viskasin selle ära, kui ta ei vaadanud.#$e#Mulle ei meeldi tervislik toit…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "247775fcd893d8d1"
+    },
+    "PurchasedItem_Leah": {
+      "et": "Ostsin hiljuti Pierre'i juurest selle: {1}{2}. See oli täiuslik salatilehtede peal ja natuke minu „erilist“ vinegretti peale.",
+      "source": "real-spelling-punct",
+      "en_hash": "a70a84345754d0a8"
+    },
+    "PurchasedItem_Pierre_QualityHigh": {
+      "et": "Hei, mäletad, mida sa mulle hiljuti müüsid? {2}. Pakkusin seda perele erilise õhtusöögi ajal.#$b#Mu naisele meeldis väga! …Ja isegi Abby hakkas õgima, kui ma selle hoisin-kastmega üle valasin. $h#$b#… noh,… tagasi töö juurde, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "595cfdc087bff0fa"
+    },
+    "PurchasedItem_Pierre_QualityHigh_Willy": {
+      "et": "Ahoi! Mäletad, mida sa hiljuti tõid? {2}. Noh, praadisin selle eile õhtul oma onnis…#$b#See oli parim kala, mida olen söönud sellest ajast, kui olin pisike poisike!$h",
+      "source": "real-spelling-punct",
+      "en_hash": "2c9c94c4b92ac2ce"
+    },
+    "PurchasedItem_Pierre_QualityLow": {
+      "et": "Hei, mäletad, mida sa mulle hiljuti müüsid? {2}. Pakkusin seda perele erilise õhtusöögi ajal.#$b#Ei saa öelda, et see väga meeldis… $s#$b#… noh,… tagasi töö juurde, mis?",
+      "source": "real-spelling-punct",
+      "en_hash": "f8223fcd1894d5bf"
+    },
+    "PurchasedItem_Pierre_QualityLow_Willy": {
+      "et": "Ahoi… mäletad, mida sa mulle hiljuti müüsid? {2}. Noh, praadisin selle eile õhtul oma onnis…#$b#See oli kõige jahusem kala, mida mu igemed kunagi tundnud on…$s",
+      "source": "real-spelling-punct",
+      "en_hash": "9dbad31b546a83df"
+    },
+    "PurchasedItem_Teen": {
+      "et": "Hei, ma ostsin eile õhtul poest selle: {2}. Ema tahtis õhtuks midagi head.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7f4de66b30482efa"
+    },
+    "Robin_HouseUpgrade_Accepted": {
+      "et": "Aitäh! Alustan homme. Peaksin umbes kolme päevaga valmis saama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "aaada28168d71e44"
+    },
+    "Robin_Instant": {
+      "et": "See on valmisehitis, nii et ehitamiseks aega ei kulu: {0}! Mugav, kas pole?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "449c76eb92720d44"
+    },
+    "Robin_NewConstruction": {
+      "et": "Olgu, hakkan sinu uut hoonet ehitama kohe homme hommikul: {0}!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c8351ec1b418de0"
+    },
+    "Robin_NewConstruction_Festival": {
+      "et": "Olgu, hakkan sinu uut hoonet ehitama ülehomme: {0}. Pidude ajal võtan alati vaba päeva.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "46cf3b340f58de4e"
+    },
+    "Robin_PamUpgrade_Accepted": {
+      "et": "See on sinust nii helde! Hakkan homme maja parandama. Selleks kulub umbes kolm päeva.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3bb38451daf24a74"
+    },
+    "Robin_UpgradeConstruction": {
+      "et": "Olgu, hakkan sinu hoonet suuremaks ehitama kohe homme hommikul: {1}!$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "927423a879ddefbc"
+    },
+    "Robin_UpgradeConstruction_Festival": {
+      "et": "Olgu, hakkan sinu hoonet suuremaks ehitama ülehomme: {1}. Pidude ajal võtan alati vaba päeva.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "11af78f3f0aa8928"
+    },
+    "SamHouse_Sam_Trash": {
+      "et": "Hei, ära sinna vaata!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "2b06790114f8e903"
+    },
+    "Sandy_PlayerClubMember": {
+      "et": "Mis juhtus? Sa oled klubi liige?!",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd29a64ed0d2ad89"
+    },
+    "SeedShop_Abigail_Drawers": {
+      "et": "Hei, ära mõtlegi! See on isiklik!$a",
+      "source": "claude-opus-5-5",
+      "en_hash": "f790d0b1fedc9d63"
+    },
+    "SkullCavern_100_event#q0": {
+      "et": "Vaata aga vaata… sa jõudsidki kohale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a216a0d4181e70a1"
+    },
+    "SkullCavern_100_event#q1": {
+      "et": "Tule nüüd lähemale… ära ole häbelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "97e52651f84e5958"
+    },
+    "SkullCavern_100_event#q2": {
+      "et": "Kuulsin, et proovid täna nendesse koobastesse sügavale laskuda…#$b#Pidin seda oma silmaga nägema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "403e6410e46b2fe4"
+    },
+    "SkullCavern_100_event#q3": {
+      "et": "Muljetavaldav… väga muljetavaldav. Siia alla välja jõuda on päris suur saavutus!#$b#…kuigi jätsid treppe meisterdades terve hulga korruseid vahele. Nutikas, muidugi… aga mitte eriti aus.$1#$b#Sellegipoolest oli kogu selle kivi kaevandamine kindlasti suur töö. Ja selline pühendumus väärib kiitust. Sinusuguseid on vähe, noor sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a9ebc941f1e6bfe"
+    },
+    "SkullCavern_100_event#q4": {
+      "et": "Nüüd… mine laua juurde ja joo seda erilist piima, mille ma sulle valmis panin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea7295c1c52ac658"
+    },
+    "SkullCavern_100_event#q5": {
+      "et": "Selle nimi on 'Iriidiumi maopiim'… üks korralik lonks ja sinust saab veel võimsam.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b0b97c3fb937c63"
+    },
+    "SkullCavern_100_event#q6": {
+      "et": "Maitse on kohutav ja tunne suus on veel hullem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb4d1bd4b649dc69"
+    },
+    "SkullCavern_100_event#q7": {
+      "et": "… Aga su tervis suureneb jäädavalt 25 võrra!",
+      "source": "claude-opus-5-5",
+      "en_hash": "922656d484c901b0"
+    },
+    "SkullCavern_100_event#q8": {
+      "et": "Edu sulle seal, noor sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84d7b79552ebc199"
+    },
+    "SkullCavern_100_event_honorable#q0": {
+      "et": "Vaata aga vaata… sa jõudsidki kohale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a216a0d4181e70a1"
+    },
+    "SkullCavern_100_event_honorable#q1": {
+      "et": "Tule nüüd lähemale… ära ole häbelik.",
+      "source": "claude-opus-5-5",
+      "en_hash": "97e52651f84e5958"
+    },
+    "SkullCavern_100_event_honorable#q2": {
+      "et": "Kuulsin, et proovid täna nendesse koobastesse sügavale laskuda…#$b#Pidin seda oma silmaga nägema!",
+      "source": "claude-opus-5-5",
+      "en_hash": "403e6410e46b2fe4"
+    },
+    "SkullCavern_100_event_honorable#q3": {
+      "et": "Muljetavaldav… väga muljetavaldav. Sa läbisid mu katse hiilgavalt, noor sõber.#$b#Mul on väga hea meel, et panid end proovile ja tulid siia alla ausal teel, selle asemel et treppe meisterdades kõik korrused vahele jätta.#$b#See näitab, et sinust on asja. Sul on põhimõtted.#$b#Sa mõistad, kui tähtis on end proovile panna ja endalt kõige rohkem nõuda, isegi kui keegi ei vaata.#$b#Sellepärast oledki sa eriline, noor sõber… näed? Sa näitad teistele eeskuju. See meeldib mulle.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0670339dce499c3f"
+    },
+    "SkullCavern_100_event_honorable#q4": {
+      "et": "Nüüd… mine laua juurde ja joo seda erilist piima, mille ma sulle valmis panin.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ea7295c1c52ac658"
+    },
+    "SkullCavern_100_event_honorable#q5": {
+      "et": "Selle nimi on 'Iriidiumi maopiim'… üks korralik lonks ja sinust saab veel võimsam.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b0b97c3fb937c63"
+    },
+    "SkullCavern_100_event_honorable#q6": {
+      "et": "Maitse on kohutav ja tunne suus on veel hullem.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb4d1bd4b649dc69"
+    },
+    "SkullCavern_100_event_honorable#q7": {
+      "et": "… Aga su tervis suureneb jäädavalt 25 võrra!",
+      "source": "claude-opus-5-5",
+      "en_hash": "922656d484c901b0"
+    },
+    "SkullCavern_100_event_honorable#q8": {
+      "et": "Edu sulle seal, noor sõber.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84d7b79552ebc199"
+    },
+    "Spouse_MonstersInHouse": {
+      "et": "Ee… Kullake? Miks majas koletised on?",
+      "source": "real-spelling-punct",
+      "en_hash": "f7275cda1751c5e4"
+    },
+    "SummitEvent_Dialogue1B_Spouse": {
+      "et": "Oleme koos palju läbi elanud, kas pole?$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "2963f8b2b82b1438"
+    },
+    "SummitEvent_Dialogue1_Lewis": {
+      "et": "Tead, @... Olen olnud Pelikanilinna linnapea juba pikka aega.#$b#Inimesi on tulnud ja läinud. Oleme üle elanud raskeid aegu ja külluse aegu.",
+      "source": "owner-feedback",
+      "en_hash": "4321ff8eeebef9b3"
+    },
+    "SummitEvent_Dialogue1_Morris": {
+      "et": "Tead, kui mind üle %year aasta tagasi siia määrati, pidasin seda oma karjääris sammuks tagasi.#$b#Milline endast lugupidav Joja juhataja tahaks juhtida pisikest kolkapoodi nagu Pelikanilinn?$h",
+      "source": "owner-feedback",
+      "en_hash": "33d284bbb708265c"
+    },
+    "SummitEvent_Dialogue1_Spouse": {
+      "et": "Ma just mõtlesin viimase %year aasta peale…",
+      "source": "real-spelling-punct",
+      "en_hash": "261abac1c712676a"
+    },
+    "SummitEvent_Dialogue2_Lewis": {
+      "et": "Aga pean ütlema, et kõigi nende aastate jooksul, mil olen linnapea olnud, pole miski teinud mind nii uhkeks kui see, kuidas %farm talu sinu hoole all õitsele puhkes.$h#$b#Oled viinud talu kaugemale, kui su vanaisa kõige julgemates unistustes.#$b#Ja seejuures oled sa orgu igaveseks muutnud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "19061c66953d7c33"
+    },
+    "SummitEvent_Dialogue2_Morris": {
+      "et": "Aga pean ütlema, et see org on mulle aastate jooksul tõesti südamelähedaseks saanud.#$b#Siin töötamine avas mu silmad teistsugusele eluviisile. Seda on raske öelda, aga… See on olnud… alandlikuks tegev kogemus.",
+      "source": "real-spelling-punct",
+      "en_hash": "c033df5565f5d7a9"
+    },
+    "SummitEvent_Dialogue2_Spouse": {
+      "et": "…Aga vaata, kui kaugele me oleme jõudnud.",
+      "source": "real-spelling-punct",
+      "en_hash": "cb3080b60a76e800"
+    },
+    "SummitEvent_Dialogue3_Abigail": {
+      "et": "Siin seistes ja silmapiiri vaadates tekib mul lõputute võimaluste tunne.#$b#Mul on lihtsalt hea meel, et saan seda maailma avastada, sina minu kõrval…$l",
+      "source": "real-spelling-punct",
+      "en_hash": "f08f25792ee3f961"
+    },
+    "SummitEvent_Dialogue3_Alex": {
+      "et": "Lõpuks ometi sain teada, kes ma olla tahan... ja olen tulevikus kindel.\"/pause 500/speak Alex \"Ma ei usu, et oleksin ilma sinuta siia jõudnud, @.\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "85b4b73ba0805e12"
+    },
+    "SummitEvent_Dialogue3_Elliott": {
+      "et": "Heh… mulle just koitis…$h#$b#Oleme jõudnud tippu, aga mitte ainult päriselt… ka ülekantud tähenduses.#$b#Kui poeetiline!$l",
+      "source": "real-spelling-punct",
+      "en_hash": "98ad7e3460420ff9"
+    },
+    "SummitEvent_Dialogue3_Emily": {
+      "et": "See on eriline hetk...#$b#Ma teadsin alati, et seisan kunagi siin koos sinuga. Tundsin seda alati oma südames.#$b#Nüüd on kõik tõeks saanud.\"/pause 500/speak Emily \"Maailm on salapärane ja eriline paik...$l\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "98e86793268439fd"
+    },
+    "SummitEvent_Dialogue3_Haley": {
+      "et": "*itsitab*... $h\"/faceDirection farmer 1 true/emote farmer 8/pause 1000/speak Haley \"Oh, lihtsalt...#$b#Väikese tüdrukuna unistasin alati, et ühel päeval ronin oma tõelise armastusega mäetippu ja me suudleme.$l\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "47b0c8c34752b498"
+    },
+    "SummitEvent_Dialogue3_Harvey": {
+      "et": "Kui olen sinu kõrval, ei karda ma isegi seda, et kukun sellelt kaljult alla teravatele kividele...$l\"/jump Harvey/shake Harvey 1000/pause 1000/speak Harvey \"...$8#$b#Ma... ma armastan ja imetlen sind väga, @...$l\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ef5e3021f416f01"
+    },
+    "SummitEvent_Dialogue3_Leah": {
+      "et": "Ma arvan, et oleme mõlemad siit leidnud selle, mida otsisime.#$b#Ma ei tahaks olla kusagil mujal kui siin, sinuga.$l",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf92f1498f11be7f"
+    },
+    "SummitEvent_Dialogue3_Maru": {
+      "et": "Sa oled siia kolimisest saadik tõesti palju saavutanud, @. See on uskumatu.\"/pause 300/faceDirection Maru 3/pause 400/speak Maru \"Võib julgelt öelda, et sinust pidigi saama talunik!$h\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "79637713471517cb"
+    },
+    "SummitEvent_Dialogue3_Penny": {
+      "et": "Meil on ilus kodu ja õitsev perekond… see on kõik, millest ma kunagi unistasin, ja veel rohkem.$l",
+      "source": "real-spelling-punct",
+      "en_hash": "38732183c1ce5c96"
+    },
+    "SummitEvent_Dialogue3_Sam": {
+      "et": "Mulle tundub, et olen meie esimesest kohtumisest peale palju muutunud… saad aru?#$b#…seda võiks nimetada 'küpsuseks'… hehe.$10#$b#Aga olen nüüd kohas, kus ootan tõesti põnevusega meie ühist tulevikku…$l#$b#Isegi kui see tähendab lihtsalt tavalisi asju, nagu… ee… toidupoes käimist ja mähkmete vahetamist… hah…$10",
+      "source": "real-spelling-punct",
+      "en_hash": "2699a88e93dfd299"
+    },
+    "SummitEvent_Dialogue3_Sebastian": {
+      "et": "Enne kui sind kohtasin, veetsin suurema osa ajast tegelikkusest eemale pöördunult... sest arvasin, et ma ei leia kunagi õnne.#$b#...aga sina näitasid mulle, et maailm polegi nii pime koht.$h\"/faceDirection Sebastian 3/pause 500/speak Sebastian \"...See on üks põhjus, miks ma sind armastan...\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "9f8b7e1e51debcbb"
+    },
+    "SummitEvent_Dialogue3_Shane": {
+      "et": "Kui ma poleks sind kohanud, @... ei oleks ma praegu võib-olla siin.#$b#Mis oleks kahju, sest siin üleval on linnuvaatlus fenomenaalne!$h\"/emote farmer 16/pause 1000/speak Shane \"Heh... Ma... ma teen palju nalja, sest...noh...$s#$b#Kui asjad on kerged, ei pea ma end avama ega haavatavaks tegema.\"/emote Shane 28/speak Shane \"Aga iga aastaajaga, mis sinuga möödub, tunnen end iseendaga natuke mugavamalt.#$b#Ee.. Ma tahan vist öelda...#$b#Ma ei kahetse üldse, et sinuga abiellusin!$h\"",
+      "source": "claude-opus-5-5",
+      "en_hash": "84221418a7f8ffe1"
+    },
+    "SummitEvent_Intro2_Spouse": {
+      "et": "Siin üleval on nii ilus…",
+      "source": "real-spelling-punct",
+      "en_hash": "3dc5fb323c5ca3b2"
+    },
+    "SummitEvent_Intro2_Spouse_Gruff": {
+      "et": "Lahe vaade, mis?",
+      "source": "claude-opus-5-5",
+      "en_hash": "26d3105756f894a8"
+    },
+    "SummitEvent_Intro_Lewis": {
+      "et": "Vau… Vaata seda vaadet.",
+      "source": "real-spelling-punct",
+      "en_hash": "fc25be48dfc695b1"
+    },
+    "SummitEvent_Intro_Morris": {
+      "et": "Ah, @... Mu lemmik Joja liige.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cf4dbe15649f2ebf"
+    },
+    "SummitEvent_Intro_Spouse": {
+      "et": "Hei, @.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f00fd9cd71355426"
+    },
+    "SummitEvent_Outro_Lewis": {
+      "et": "Sa ei pruugi seda märgata, aga ma hoolin sellest linnast väga, @.#$b#%year aastat tagasi muretsesin oru tuleviku pärast väga.$s#$b#Aga nüüd olen täiesti rahulik.#$b#Kes oleks arvanud, et üks tagasihoidlik talunik, kes linna kolib, muudab kõike?$h#$b#…Aitäh.",
+      "source": "real-spelling-punct",
+      "en_hash": "a02b8b2171b53c6e"
+    },
+    "SummitEvent_Outro_Morris": {
+      "et": "Tahan lihtsalt öelda, @... Hindan kogu rasket tööd, mida oled Joja Co. heaks teinud.#$b#Meie jõud tuleb meie liikmetest ja sina oled näidanud eeskujulikku tahet ja leidlikkust. Olen uhke, et töötan selle firma heaks.$h",
+      "source": "claude-opus-5-5",
+      "en_hash": "813006d5d8beaf99"
+    },
+    "SummitEvent_closingmessage2": {
+      "et": "Sa võtsid endale ülesandeks jõuda tippu",
+      "source": "claude-opus-5-5",
+      "en_hash": "11cd33579a883c90"
+    },
+    "SummitEvent_closingmessage3": {
+      "et": "Milline saavutus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1b371f0c78a979d"
+    },
+    "SummitEvent_closingmessage4": {
+      "et": "Oleme jälginud iga sinu sammu",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9623dbe4c0534e7"
+    },
+    "SummitEvent_closingmessage5": {
+      "et": "Ja sa oled teinud meid väga uhkeks!",
+      "source": "claude-opus-5-5",
+      "en_hash": "d73c258c59a2c593"
+    },
+    "SummitEvent_closingmessage": {
+      "et": "See on olnud pikk tee…",
+      "source": "real-spelling-punct",
+      "en_hash": "7cbe6e8ab14a3884"
+    },
+    "Town_DumpsterDiveComment_Adult": {
+      "et": "Hei, lõpeta! …Õäk!$s",
+      "source": "real-spelling-punct",
+      "en_hash": "e3046501e4f18530"
+    },
+    "Town_DumpsterDiveComment_Child": {
+      "et": "Iuu… Mida sa teed?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "6469884574dc53b0"
+    },
+    "Town_DumpsterDiveComment_Teen": {
+      "et": "Ee… Miks sa prügikastis sobrad?$s",
+      "source": "real-spelling-punct",
+      "en_hash": "a36d4a886328d9dd"
+    },
+    "Wizard_Hatch": {
+      "et": "Mida sa teed? Lasen sinna ainult neid, keda usaldan.",
+      "source": "claude-opus-5-5",
+      "en_hash": "efafc23e050605ca"
+    }
+  },
+  "untranslated": {}
+}

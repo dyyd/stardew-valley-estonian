@@ -1,0 +1,1538 @@
+{
+  "asset": "Strings/BigCraftables",
+  "rows": {
+    "AncientStool_Description": {
+      "et": "See lõhnab nagu vanaema korter.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b0e72cafd4909ea"
+    },
+    "AncientStool_Name": {
+      "et": "Iidne taburet",
+      "source": "claude-opus-5-5",
+      "en_hash": "d12041b8bfc8e225"
+    },
+    "AncientTable_Description": {
+      "et": "See on kaetud paksude ämblikuvõrkudega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0dad199b25fe3626"
+    },
+    "AncientTable_Name": {
+      "et": "Iidne laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "62d3d08b4a8e00de"
+    },
+    "Anvil_Description": {
+      "et": "Võimaldab talismane ümber sepistada, muutes juhuslikult nende omadusi. Iga kasutus maksab 3 iriidiumkangi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "48a55a04616337f7"
+    },
+    "Anvil_Name": {
+      "et": "Alasi",
+      "source": "claude-opus-5-5",
+      "en_hash": "297fa03ced0b0de4"
+    },
+    "AutoGrabber_Description": {
+      "et": "Korjab igal hommikul automaatselt su loomade saaduse. Tuleb paigutada kanalasse või lauta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "36fb77adca74494f"
+    },
+    "AutoGrabber_Name": {
+      "et": "Automaatkorjaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "812a09e833761455"
+    },
+    "AutoPetter_Description": {
+      "et": "Joja Co. patenteeritud tehnoloogia kanalatele ja laudadele. Hoiab su loomad rahulolevana, kuid ei asenda täielikult inimese puudutust. Lisaks võid neid ka ise paitada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5e98c5324a8c604a"
+    },
+    "AutoPetter_Name": {
+      "et": "Paitamisautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "690f1ad37ef65986"
+    },
+    "BaitMaker_Description": {
+      "et": "Pane sisse kala, et teha sihtsööta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "03eac50883afad34"
+    },
+    "BaitMaker_Name": {
+      "et": "Söödamasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "3fda100a92074548"
+    },
+    "BarrelBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "BarrelBrazier_Name": {
+      "et": "Tünnist tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "95150c36cf2b11f7"
+    },
+    "Barrel_Name": {
+      "et": "Tünn",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae8695893112e311"
+    },
+    "BasicLog_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "BasicLog_Name": {
+      "et": "Lihtne palk",
+      "source": "claude-opus-5-5",
+      "en_hash": "367dd4906ccb4ee8"
+    },
+    "BeeHouse_Description": {
+      "et": "Pane õue ja oota maitsvat mett! (Välja arvatud talvel).",
+      "source": "claude-opus-5-5",
+      "en_hash": "b00309031c421e31"
+    },
+    "BeeHouse_Name": {
+      "et": "Mesitaru",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a74e955f456248f"
+    },
+    "BigChest_Description": {
+      "et": "Sinna mahub peaaegu kaks korda rohkem kui tavalisse kirstu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1a034b63f42f9ad4"
+    },
+    "BigChest_Name": {
+      "et": "Suur kirst",
+      "source": "claude-opus-5-5",
+      "en_hash": "98a47f2ec894d86d"
+    },
+    "BigGreenCane_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "BigGreenCane_Name": {
+      "et": "Suur roheline kommikepp",
+      "source": "claude-opus-5-5",
+      "en_hash": "be1f4e44b936badf"
+    },
+    "BigRedCane_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "BigRedCane_Name": {
+      "et": "Suur punane kommikepp",
+      "source": "claude-opus-5-5",
+      "en_hash": "b9056dc1517275c4"
+    },
+    "BigStoneChest_Name": {
+      "et": "Suur kivikirst",
+      "source": "claude-opus-5-5",
+      "en_hash": "1e4e9dd3929073c5"
+    },
+    "BoneMill_Description": {
+      "et": "Muudab luuesemed väetiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a3550454ad71f7b"
+    },
+    "BoneMill_Name": {
+      "et": "Luuveski",
+      "source": "claude-opus-5-5",
+      "en_hash": "62bce1469be10738"
+    },
+    "Bonfire_Description": {
+      "et": "Punased söed hõõguvad pehmelt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "02dc50add30750a1"
+    },
+    "Bonfire_Name": {
+      "et": "Lõke",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5d1dce68f65817c"
+    },
+    "Bongo_Description": {
+      "et": "Rikkaliku kõlaga dekoratiivne löökpill.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c7ec14be8e12b2f"
+    },
+    "Bookcase_Description": {
+      "et": "Kodu raamatutele.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca2312b17f3c03cd"
+    },
+    "Bookcase_Name": {
+      "et": "Raamatukapp",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb16f903298665b2"
+    },
+    "Boulder_Description": {
+      "et": "Erakordselt tihe kivitükk.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0adf51a9d4f6f343"
+    },
+    "Boulder_Name": {
+      "et": "Rahn",
+      "source": "claude-opus-5-5",
+      "en_hash": "93fe3ac0ddb84974"
+    },
+    "Camera_Description": {
+      "et": "Statiivile paigaldatud vana kaamera.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7467012b04053616"
+    },
+    "Camera_Name": {
+      "et": "Kaamera",
+      "source": "claude-opus-5-5",
+      "en_hash": "03494b0d1f803522"
+    },
+    "Campfire_2_Description": {
+      "et": "Küpseta kus iganes!",
+      "source": "claude-opus-5-5",
+      "en_hash": "f655634ff4d99d41"
+    },
+    "Campfire_2_Name": {
+      "et": "Lõkkease",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf3fac40de1b75b9"
+    },
+    "Campfire_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "Campfire_Name": {
+      "et": "Lõkkease",
+      "source": "claude-opus-5-5",
+      "en_hash": "bf3fac40de1b75b9"
+    },
+    "CarvedBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "CarvedBrazier_Name": {
+      "et": "Nikerdatud tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "234b3b8950b3d765"
+    },
+    "Cask_Description": {
+      "et": "Kasuta keldris, et laagerdada tooteid nagu vein ja juust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "eadf1a49fbc35ab3"
+    },
+    "Cask_Name": {
+      "et": "Vaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebb6ec275cba2881"
+    },
+    "CharcoalKiln_Description": {
+      "et": "Muudab 10 tükki puitu üheks söetükiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "7bfd54cd4c470af1"
+    },
+    "CharcoalKiln_Name": {
+      "et": "Söepõletusahi",
+      "source": "claude-opus-5-5",
+      "en_hash": "82e0da97aaccc783"
+    },
+    "CheesePress_Description": {
+      "et": "Muudab piima juustuks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a36a6d60f126a781"
+    },
+    "CheesePress_Name": {
+      "et": "Juustupress",
+      "source": "claude-opus-5-5",
+      "en_hash": "8b765c733cc3dbf2"
+    },
+    "Chest_Description": {
+      "et": "Koht, kus oma esemeid hoida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b535f53cf799b4a"
+    },
+    "Chest_Name": {
+      "et": "Kirst",
+      "source": "claude-opus-5-5",
+      "en_hash": "378d83808237a445"
+    },
+    "ChickenStatue_Description": {
+      "et": "Puust kanakuju.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8115019188386210"
+    },
+    "ChickenStatue_Name": {
+      "et": "Kanakuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "57f6e2b5b2e4b9c8"
+    },
+    "CoffeeMaker_Description": {
+      "et": "Keedab igal hommikul automaatselt värske tassi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "140e33059459adba"
+    },
+    "CoffeeMaker_Name": {
+      "et": "Kohvimasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7c9ac52a64b790c"
+    },
+    "Crate_Name": {
+      "et": "Kast",
+      "source": "claude-opus-5-5",
+      "en_hash": "ef90fcddc4f05f01"
+    },
+    "Crystalarium_Description": {
+      "et": "Pane sisse vabalt valitud kalliskivi ja see kasvatab sellest koopiaid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "165759d893273e47"
+    },
+    "Crystalarium_Name": {
+      "et": "Kristallaarium",
+      "source": "claude-opus-5-5",
+      "en_hash": "f411ecea930f3dd1"
+    },
+    "CursedPKArcadeSystem_Description": {
+      "et": "Selle Preeriakuninga mänguautomaadiga on midagi valesti…",
+      "source": "real-spelling-punct",
+      "en_hash": "6fc7bf9838a6ffc5"
+    },
+    "CursedPKArcadeSystem_Name": {
+      "et": "Neetud P.K. mänguautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "e4e1d9dc6f317173"
+    },
+    "DarkSign_Description": {
+      "et": "Kasuta sellel mõnda eset, et muuta, mida see näitab. Ese ei kulu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ba61a287acafdbd"
+    },
+    "DarkSign_Name": {
+      "et": "Tume silt",
+      "source": "claude-opus-5-5",
+      "en_hash": "45a79a63c51a8821"
+    },
+    "DeadTree_Description": {
+      "et": "See on juba ammu kivistunud, vaeseke.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84f8754d63f22bdf"
+    },
+    "DeadTree_Name": {
+      "et": "Surnud puu",
+      "source": "claude-opus-5-5",
+      "en_hash": "ff7ecd83b836092b"
+    },
+    "Deconstructor_Description": {
+      "et": "Hävitab meisterdatud esemed, kuid päästab nende kõige väärtuslikuma materjali.",
+      "source": "claude-opus-5-5",
+      "en_hash": "8441dfe27d1d11a0"
+    },
+    "Deconstructor_Name": {
+      "et": "Dekonstruktor",
+      "source": "claude-opus-5-5",
+      "en_hash": "6c68be59ce4e27e8"
+    },
+    "DecorativePitcher_Description": {
+      "et": "Käsitsi valmistatud messingist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "413859f6e8997950"
+    },
+    "DecorativePitcher_Name": {
+      "et": "Dekoratiivne kann",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ad645ca84fb4abb"
+    },
+    "DecorativeSpears_Description": {
+      "et": "Mitte just kõige ohutum kaunistus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9e3ac2db32db66f"
+    },
+    "DecorativeSpears_Name": {
+      "et": "Dekoratiivsed odad",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7fb3e4a903bfe5e"
+    },
+    "Dehydrator_Description": {
+      "et": "Pane sisse 5 tükki puuvilju või söögiseeni, et neid kuivatada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2d1971f3916fbf12"
+    },
+    "Dehydrator_Name": {
+      "et": "Kuivati",
+      "source": "claude-opus-5-5",
+      "en_hash": "5231abb399e31502"
+    },
+    "DeluxeScarecrow_Description": {
+      "et": "Hoiab varesed su saagist eemal. Suure raadiusega (umbes 16 \"ruutu\").",
+      "source": "owner-feedback",
+      "en_hash": "3bf633149482bc9e"
+    },
+    "DeluxeScarecrow_Name": {
+      "et": "Luksuslik hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "91c9ded0b4f346ff"
+    },
+    "DeluxeWormBin_Description": {
+      "et": "Toodab regulaarselt luksussööta. Ussid saavad ise hakkama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0e28766ee2a6372"
+    },
+    "DeluxeWormBin_Name": {
+      "et": "Luksuslik ussikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "72d88c1f3d4ea88f"
+    },
+    "Door_Description": {
+      "et": "Peidetud mehhanism laseb sel maasse vajuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e23f2c347982bcf5"
+    },
+    "Door_Name": {
+      "et": "Uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "fbf247e43d3745e5"
+    },
+    "DriedSunflowers_Description": {
+      "et": "Erksavärviline kodukaunistus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ee2bccacd6060bd9"
+    },
+    "DriedSunflowers_Name": {
+      "et": "Kuivatatud päevalilled",
+      "source": "claude-opus-5-5",
+      "en_hash": "230552caa37742b7"
+    },
+    "EmptyCapsule_Description": {
+      "et": "Osa klaasist on purunenud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a3ef0ed7aafdb87a"
+    },
+    "EmptyCapsule_Name": {
+      "et": "Tühi kapsel",
+      "source": "claude-opus-5-5",
+      "en_hash": "931aad9c64f6f9d4"
+    },
+    "FancyTable_Description": {
+      "et": "Peenelt valmistatud ümmargune laud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "931f3d92e987ae41"
+    },
+    "FancyTable_Name": {
+      "et": "Uhke laud",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5211099e44774e9"
+    },
+    "FarmComputer_Description": {
+      "et": "Skaneerib talu ja kuvab kasulikku teavet.",
+      "source": "claude-opus-5-5",
+      "en_hash": "91742428493703fe"
+    },
+    "FarmComputer_Name": {
+      "et": "Taluarvuti",
+      "source": "claude-opus-5-5",
+      "en_hash": "2167b890e851ec8c"
+    },
+    "FeedHopper_Description": {
+      "et": "Võimaldab mugavalt silost sööta võtta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2898c42b75b9eb64"
+    },
+    "FeedHopper_Name": {
+      "et": "Söödalehter",
+      "source": "claude-opus-5-5",
+      "en_hash": "ce6d3a1193f8b378"
+    },
+    "FishSmoker_Description": {
+      "et": "Pane kala koos söetükiga sisse ja saad suitsukala, mis on kaks korda väärtuslikum. Kala kvaliteet säilib.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a7741db7397d37ef"
+    },
+    "FishSmoker_Name": {
+      "et": "Kalasuitsuahi",
+      "source": "claude-opus-5-5",
+      "en_hash": "162f11c08a87d62b"
+    },
+    "Furnace_Description": {
+      "et": "Muudab maagi ja söe metallikangideks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9250841c0dfcc15d"
+    },
+    "Furnace_Name": {
+      "et": "Sulatusahi",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c875539a5a72c9c"
+    },
+    "GardenPot_Description": {
+      "et": "Toas kasvatab mis tahes aastaaja taimi. Õues saab selles kasvatada ainult hooajale vastavaid taimi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "70b89b038b1feb80"
+    },
+    "GardenPot_Name": {
+      "et": "Aiapott",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e25a4e0b5d8964e"
+    },
+    "GeodeCrusher_Description": {
+      "et": "Avab geoodid automaatselt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ec8e79b064fb266d"
+    },
+    "GeodeCrusher_Name": {
+      "et": "Geoodipurustaja",
+      "source": "claude-opus-5-5",
+      "en_hash": "117491b390e6d337"
+    },
+    "GoldBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "GoldBrazier_Name": {
+      "et": "Kuldne tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "9a1d71ccaa7fa209"
+    },
+    "GrandfatherClock_Description": {
+      "et": "See on nii vana… paistab, et pendel on paigale roostetanud.",
+      "source": "real-spelling-punct",
+      "en_hash": "c1beba62c8cd8909"
+    },
+    "GrandfatherClock_Name": {
+      "et": "Seisukell",
+      "source": "claude-opus-5-5",
+      "en_hash": "2cd9c9dc100d8de2"
+    },
+    "GraveStone_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "GraveStone_Name": {
+      "et": "Hauakivi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e5e68c17669cdf5d"
+    },
+    "GreenCanes_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "GreenCanes_Name": {
+      "et": "Rohelised kommikepid",
+      "source": "claude-opus-5-5",
+      "en_hash": "32ee7e729881b70b"
+    },
+    "Heater_Description": {
+      "et": "Hoiab su loomad talvel soojemad ja õnnelikumad.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b78e34e36fd98051"
+    },
+    "Heater_Name": {
+      "et": "Soojendi",
+      "source": "claude-opus-5-5",
+      "en_hash": "e216d77d631614a4"
+    },
+    "HeavyFurnace_Description": {
+      "et": "See on tõhusam kui tavaline sulatusahi. Iga kasutus nõuab 25 tükki maaki ja 3 sütt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e41229fdb9b52577"
+    },
+    "HeavyFurnace_Name": {
+      "et": "Raske sulatusahi",
+      "source": "claude-opus-5-5",
+      "en_hash": "644688c3f8cffe43"
+    },
+    "HeavyTapper_Description": {
+      "et": "Pane vahtrale, tammele või männile ja oota, kuni mahuti tootega täitub! Töötab kaks korda kiiremini kui tavaline mahlakraan.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b17041961d7f9043"
+    },
+    "HeavyTapper_Name": {
+      "et": "Raske mahlakraan",
+      "source": "claude-opus-5-5",
+      "en_hash": "80524726249176fc"
+    },
+    "Hopper_Description": {
+      "et": "Sinna pandud esemed laaditakse automaatselt selle ees olevasse masinasse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6617a5a17b3633ab"
+    },
+    "Hopper_Name": {
+      "et": "Lehter",
+      "source": "claude-opus-5-5",
+      "en_hash": "4e61bf4653c3f91f"
+    },
+    "HousePlant_Description": {
+      "et": "Lisab su koju või tallu veidi isikupära.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a5a155b7df36a79c"
+    },
+    "HousePlant_Name": {
+      "et": "Toataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "751e965b4382dea8"
+    },
+    "Incubator_Description": {
+      "et": "Haub munadest välja tibusid ja pardipoegi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f61eca817467bc45"
+    },
+    "Incubator_Name": {
+      "et": "Inkubaator",
+      "source": "claude-opus-5-5",
+      "en_hash": "b7a34fb39f8a5daf"
+    },
+    "IronLamppost_Description": {
+      "et": "Annab rohkesti valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "780a4a8e79beaf8c"
+    },
+    "IronLamppost_Name": {
+      "et": "Raudlatern",
+      "source": "claude-opus-5-5",
+      "en_hash": "487f78358eb114de"
+    },
+    "ItemPedestal_Description": {
+      "et": "Koht, kus eset eksponeerida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "b95e18d2b1235ae8"
+    },
+    "ItemPedestal_Name": {
+      "et": "Esemealus",
+      "source": "claude-opus-5-5",
+      "en_hash": "aab66066a21feb36"
+    },
+    "JunimoChest_Description": {
+      "et": "Metsamaagia jõul on kõik junimo kirstud ühendatud sama varuga.",
+      "source": "owner-feedback",
+      "en_hash": "ac694c586005b6d6"
+    },
+    "JunimoChest_Name": {
+      "et": "Junimo kirst",
+      "source": "claude-opus-5-5",
+      "en_hash": "cb68c76be0214734"
+    },
+    "JunimoKartArcadeSystem_Description": {
+      "et": "Mängi kodus mängu \"Junimo Kart\"!",
+      "source": "owner-feedback",
+      "en_hash": "05259f8e9f870e77"
+    },
+    "JunimoKartArcadeSystem_Name": {
+      "et": "Junimo Kart mänguautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "8837050263ae7344"
+    },
+    "Keg_Description": {
+      "et": "Pane siia puu- või köögivili. Aja jooksul muutub see joogiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2ad227b5f01ad112"
+    },
+    "Keg_Name": {
+      "et": "Käärimisvaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "7776e3ccf0f758bc"
+    },
+    "LawnFlamingo_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "LawnFlamingo_Name": {
+      "et": "Muruflamingo",
+      "source": "claude-opus-5-5",
+      "en_hash": "4f8083c707845868"
+    },
+    "LightningRod_Description": {
+      "et": "Kogub äikesetormidest energiat ja muudab selle akupakkideks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1c842e23e8defec4"
+    },
+    "LightningRod_Name": {
+      "et": "Piksevarras",
+      "source": "claude-opus-5-5",
+      "en_hash": "5d907e09f9c22fec"
+    },
+    "LockedDoor_Description": {
+      "et": "Peidetud mehhanism laseb sel maasse vajuda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e23f2c347982bcf5"
+    },
+    "LockedDoor_Name": {
+      "et": "Lukus uks",
+      "source": "claude-opus-5-5",
+      "en_hash": "96671a67980ecb74"
+    },
+    "LogSection_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "LogSection_Name": {
+      "et": "Palgijupp",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e858bd886b39eca"
+    },
+    "Loom_Description": {
+      "et": "Muudab toorvilla peeneks kangaks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e9fbc277b5b353e0"
+    },
+    "Loom_Name": {
+      "et": "Kangastelg",
+      "source": "claude-opus-5-5",
+      "en_hash": "33d0fa882c35523c"
+    },
+    "MarbleBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "MarbleBrazier_Name": {
+      "et": "Marmorist tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "2a35245ceeaeeeb0"
+    },
+    "MayonnaiseMachine_Description": {
+      "et": "Muudab munad majoneesiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "22877e167ebe4299"
+    },
+    "MayonnaiseMachine_Name": {
+      "et": "Majoneesimasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f029a29885c2792"
+    },
+    "MiniForge_Description": {
+      "et": "Nüüd saad kääbuste ääsi kasutada mugavalt kodus.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3b2458786e742525"
+    },
+    "MiniForge_Name": {
+      "et": "Mini-ääs",
+      "source": "claude-opus-5-5",
+      "en_hash": "da40d1080db8cfff"
+    },
+    "MiniFridge_Description": {
+      "et": "Võimaldab hoida rohkem toiduaineid toiduvalmistamiseks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f33c1760ef31b4f6"
+    },
+    "MiniFridge_Name": {
+      "et": "Minikülmik",
+      "source": "claude-opus-5-5",
+      "en_hash": "995598a7c2751627"
+    },
+    "MiniJukebox_Description": {
+      "et": "Võimaldab mängida oma lemmiklugusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "67c5c44f291cfce6"
+    },
+    "MiniJukebox_Name": {
+      "et": "Mini-muusikaautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "182da5e6164b4fbd"
+    },
+    "MiniObelisk_Description": {
+      "et": "Pane talusse kaks tükki ja saad nende vahel teleporteeruda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3a24b03ddc163592"
+    },
+    "MiniObelisk_Name": {
+      "et": "Miniobelisk",
+      "source": "claude-opus-5-5",
+      "en_hash": "a0cab09a21a6e0d0"
+    },
+    "MiniShippingBin_Description": {
+      "et": "Sinna pandud esemed saadetakse ära koos öise saadetisega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0d37ca1b0e20fe04"
+    },
+    "MiniShippingBin_Name": {
+      "et": "Mini-müügikast",
+      "source": "grok-review-auto",
+      "en_hash": "3ab3f1720df9496b"
+    },
+    "MixedCane_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "MixedCane_Name": {
+      "et": "Kirjud kommikepid",
+      "source": "claude-opus-5-5",
+      "en_hash": "ca526f77901d1bb5"
+    },
+    "MushroomBox_Description": {
+      "et": "Seened kasvavad iga paari päeva tagant",
+      "source": "claude-opus-5-5",
+      "en_hash": "50489edb549a7603"
+    },
+    "MushroomBox_Name": {
+      "et": "Seenekast",
+      "source": "claude-opus-5-5",
+      "en_hash": "01aa89bad9f12f94"
+    },
+    "MushroomLog_Description": {
+      "et": "Kasvatab aeg-ajalt seeni. Mida rohkem metsikuid puid on läheduses, seda paremini see töötab.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0c9cf523ac38164e"
+    },
+    "MushroomLog_Name": {
+      "et": "Seenepakk",
+      "source": "claude-opus-5-5",
+      "en_hash": "6d2e3b1e7530f0d2"
+    },
+    "Obelisk_Description": {
+      "et": "Kurjakuulutava välimusega portaal, mis kiirgab kurja energiat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "adfd487f015c46b5"
+    },
+    "ObsidianVase_Description": {
+      "et": "Kaunilt valmistatud obsidiaanist ja kullast ehisvaas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a255e1cc81be2dd7"
+    },
+    "ObsidianVase_Name": {
+      "et": "Obsidiaanvaas",
+      "source": "claude-opus-5-5",
+      "en_hash": "c2729d7b8af931f1"
+    },
+    "OilMaker_Description": {
+      "et": "Valmistab gurmee-trühvliõli.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0e003f240977f580"
+    },
+    "OilMaker_Name": {
+      "et": "Õlipress",
+      "source": "claude-opus-5-5",
+      "en_hash": "6e68eeb1882a4bc3"
+    },
+    "OrnamentalHayBale_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "OrnamentalHayBale_Name": {
+      "et": "Dekoratiivne heinapall",
+      "source": "claude-opus-5-5",
+      "en_hash": "96906009a2279e28"
+    },
+    "OstrichIncubator_Description": {
+      "et": "Haub jaanalinnumunadest välja jaanalinnupojad. Pane lauta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e2633ee8c8c7a0a2"
+    },
+    "OstrichIncubator_Name": {
+      "et": "Jaanalinnu inkubaator",
+      "source": "claude-opus-5-5",
+      "en_hash": "643ddc4185a32229"
+    },
+    "PinkyLemon_Description": {
+      "et": "??Roosa sidrun??",
+      "source": "claude-opus-5-5",
+      "en_hash": "05a1239f19c85208"
+    },
+    "PinkyLemon_Name": {
+      "et": "??Roosa sidrun??",
+      "source": "claude-opus-5-5",
+      "en_hash": "05a1239f19c85208"
+    },
+    "PlushBunny_Description": {
+      "et": "See on suur, pehme ja armas.",
+      "source": "claude-opus-5-5",
+      "en_hash": "637be352caae4cc2"
+    },
+    "PlushBunny_Name": {
+      "et": "Plüüšjänes",
+      "source": "owner-feedback",
+      "en_hash": "7395e1969dd8300b"
+    },
+    "PrairieKingArcadeSystem_Description": {
+      "et": "Mängi kodus mängu \"Preeria kuninga teekond\"!",
+      "source": "owner-feedback",
+      "en_hash": "91ff353981251f4b"
+    },
+    "PrairieKingArcadeSystem_Name": {
+      "et": "Preeria kuninga mänguautomaat",
+      "source": "grok-review-auto",
+      "en_hash": "4245497836a3da23"
+    },
+    "PreservesJar_Description": {
+      "et": "Muudab köögiviljad marinaadiks ja puuviljad moosiks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa5637555d26273d"
+    },
+    "PreservesJar_Name": {
+      "et": "Hoidisepurk",
+      "source": "claude-opus-5-5",
+      "en_hash": "28cfd7721beec42f"
+    },
+    "RareCrow_1_Description": {
+      "et": "Korja kõik kokku! (1/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "ebac86133f2e3a41"
+    },
+    "RareCrow_1_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_2_Description": {
+      "et": "Korja kõik kokku! (2/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "cd5d53414b539e09"
+    },
+    "RareCrow_2_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_3_Description": {
+      "et": "Korja kõik kokku! (3/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "c28d6306e20ae39c"
+    },
+    "RareCrow_3_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_4_Description": {
+      "et": "Korja kõik kokku! (4/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "09de250d629fe0ce"
+    },
+    "RareCrow_4_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_5_Description": {
+      "et": "Korja kõik kokku! (5/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "1d7bfdaad31aba3b"
+    },
+    "RareCrow_5_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_6_Description": {
+      "et": "Korja kõik kokku! (6/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "65e42bd7b92f1bce"
+    },
+    "RareCrow_6_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_7_Description": {
+      "et": "Korja kõik kokku! (7/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "74aa413392ce7d31"
+    },
+    "RareCrow_7_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RareCrow_8_Description": {
+      "et": "Korja kõik kokku! (8/8)",
+      "source": "claude-opus-5-5",
+      "en_hash": "2e38879806a74f37"
+    },
+    "RareCrow_8_Name": {
+      "et": "Haruldane hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "3962f227de083540"
+    },
+    "RecyclingMachine_Description": {
+      "et": "Muudab püütud prügi toormaterjaliks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae755cfda530e4ef"
+    },
+    "RecyclingMachine_Name": {
+      "et": "Ümbertöötlusmasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a9b13dfcc04a27b"
+    },
+    "RedCanes_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "RedCanes_Name": {
+      "et": "Punased kommikepid",
+      "source": "claude-opus-5-5",
+      "en_hash": "81c43be568e8a861"
+    },
+    "RitualMask_Description": {
+      "et": "See on kandmiseks kaugelt liiga suur.",
+      "source": "claude-opus-5-5",
+      "en_hash": "55bf67a3d7adff06"
+    },
+    "RitualMask_Name": {
+      "et": "Rituaalne mask",
+      "source": "claude-opus-5-5",
+      "en_hash": "846e83b3ceaa7202"
+    },
+    "Scarecrow_Description": {
+      "et": "Hoiab varesed su saagist eemal. Piiratud raadiusega (umbes 8 \"ruutu\").",
+      "source": "owner-feedback",
+      "en_hash": "18cfbd028b8d70d0"
+    },
+    "Scarecrow_Name": {
+      "et": "Hernehirmutis",
+      "source": "claude-opus-5-5",
+      "en_hash": "5fbe71c7c3a432aa"
+    },
+    "SeasonalDecor_Description": {
+      "et": "See kaunistus muutub koos aastaaegadega.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5c96c60ba1db36e2"
+    },
+    "SeasonalDecor_Name": {
+      "et": "Hooajaline kaunistus",
+      "source": "claude-opus-5-5",
+      "en_hash": "98c57081dcc8ab00"
+    },
+    "SeasonalPlant_Description": {
+      "et": "Ilutaim, mis muutub iga aastaajaga. Seda pole vaja kasta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1f20d993460a1d42"
+    },
+    "SeasonalPlant_Name": {
+      "et": "Hooajataim",
+      "source": "claude-opus-5-5",
+      "en_hash": "6b72d2eea1102c45"
+    },
+    "SeedMaker_Description": {
+      "et": "Pane sisse saaki ja saad erineva koguse seemneid. Viljapuude saagiga ei tööta.",
+      "source": "claude-opus-5-5",
+      "en_hash": "0293268c86597a27"
+    },
+    "SeedMaker_Name": {
+      "et": "Seemnemasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "b1b0177cde7fb8e9"
+    },
+    "SewingMachine_Description": {
+      "et": "Kasuta riiete õmblemiseks mugavalt kodus!",
+      "source": "claude-opus-5-5",
+      "en_hash": "1506d556059ed517"
+    },
+    "SewingMachine_Name": {
+      "et": "Õmblusmasin",
+      "source": "claude-opus-5-5",
+      "en_hash": "12a193c2d8c05127"
+    },
+    "SignOfTheVessel_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "SignOfTheVessel_Name": {
+      "et": "Anuma märk",
+      "source": "claude-opus-5-5",
+      "en_hash": "2579645d824228c6"
+    },
+    "SingingStone_Description": {
+      "et": "Lüües kõlab see puhta tooniga.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e530e4d5eccbe8dc"
+    },
+    "SingingStone_Name": {
+      "et": "Laulev kivi",
+      "source": "claude-opus-5-5",
+      "en_hash": "a17fce83b94676fb"
+    },
+    "SkeletonModel_Description": {
+      "et": "Skeleti mudel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fa102694a340b4af"
+    },
+    "SkeletonModel_Name": {
+      "et": "Skeletimudel",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4181ac95d9cf06c"
+    },
+    "SkullBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "SkullBrazier_Name": {
+      "et": "Pealuust tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d31f48312e20af6"
+    },
+    "SlimeBall_Description": {
+      "et": "Täis lima.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f94a17f0fba9207a"
+    },
+    "SlimeBall_Name": {
+      "et": "Limapall",
+      "source": "claude-opus-5-5",
+      "en_hash": "c57840dabce7d0ab"
+    },
+    "SlimeEggPress_Description": {
+      "et": "Surub 100 tükki lima kokku üheks limukamunaks. Teaduse ime!",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a7aca6ee58103f1"
+    },
+    "SlimeEggPress_Name": {
+      "et": "Limukamunapress",
+      "source": "claude-opus-5-5",
+      "en_hash": "76a8911f4b8ce802"
+    },
+    "SlimeIncubator_Description": {
+      "et": "Haub limukamunadest välja limukad. Võimaldab limukaid õues kasvatada.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4a5e8cf89345b372"
+    },
+    "SlimeIncubator_Name": {
+      "et": "Limukainkubaator",
+      "source": "claude-opus-5-5",
+      "en_hash": "c1048a4ae9f40b3e"
+    },
+    "SlothSkeletonL_Description": {
+      "et": "See väljasurnud laiskloom rändas kunagi Stardew Valley lopsakates eelajaloolistes metsades. Selle võimsad lõuad purustasid ka kõige sitkemad taimekiud.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6ded63c5cf8a063d"
+    },
+    "SlothSkeletonL_Name": {
+      "et": "Laiskloomaskelett V",
+      "source": "claude-opus-5-5",
+      "en_hash": "16107b9b2e092693"
+    },
+    "SlothSkeletonM_Description": {
+      "et": "Eelajaloolise laisklooma roided. ",
+      "source": "claude-opus-5-5",
+      "en_hash": "660941dafd865f87"
+    },
+    "SlothSkeletonM_Name": {
+      "et": "Laiskloomaskelett K",
+      "source": "claude-opus-5-5",
+      "en_hash": "7ed1120c3792ba5d"
+    },
+    "SlothSkeletonR_Description": {
+      "et": "Eelajaloolise laisklooma tagajalad ja saba.",
+      "source": "claude-opus-5-5",
+      "en_hash": "2c783ff2964e40fa"
+    },
+    "SlothSkeletonR_Name": {
+      "et": "Laiskloomaskelett P",
+      "source": "claude-opus-5-5",
+      "en_hash": "8a48b77cc198a10b"
+    },
+    "SodaMachine_Description": {
+      "et": "Pumpab muudkui head kraami.",
+      "source": "claude-opus-5-5",
+      "en_hash": "209352fa232fba0d"
+    },
+    "SodaMachine_Name": {
+      "et": "Limonaadiautomaat",
+      "source": "claude-opus-5-5",
+      "en_hash": "ed0e4878bbb0058e"
+    },
+    "SolarPanel_Description": {
+      "et": "Päikese käes toodab aeglaselt akusid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3d34a00d3ba22e89"
+    },
+    "SolarPanel_Name": {
+      "et": "Päikesepaneel",
+      "source": "claude-opus-5-5",
+      "en_hash": "83e0098795815ea0"
+    },
+    "SolidGoldLewis_Description": {
+      "et": "Linnapea salaprojekt.",
+      "source": "claude-opus-5-5",
+      "en_hash": "4734620fc497dd4f"
+    },
+    "SolidGoldLewis_Name": {
+      "et": "Puhtast kullast Lewis",
+      "source": "claude-opus-5-5",
+      "en_hash": "a9c663f5bcf366df"
+    },
+    "Staircase_Description": {
+      "et": "Kasuta seda, et kaevanduses ühe korruse võrra allapoole minna.",
+      "source": "claude-opus-5-5",
+      "en_hash": "fdb547157b0daa80"
+    },
+    "Staircase_Name": {
+      "et": "Trepp",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d3d19523ec7c48c"
+    },
+    "StandingGeode_Description": {
+      "et": "See on alusele paigaldatud hiiglaslik geood. Selle sees helgivad sajad lillad kristallid.",
+      "source": "claude-opus-5-5",
+      "en_hash": "9458f8a9764ce4ea"
+    },
+    "StandingGeode_Name": {
+      "et": "Geood alusel",
+      "source": "claude-opus-5-5",
+      "en_hash": "f0da7a04e23a0b65"
+    },
+    "StardewHeroTrophy_Description": {
+      "et": "Kõige prestiižsem auhind, mida üks Stardew Valley elanik saada võib!",
+      "source": "owner-feedback",
+      "en_hash": "aefcb53cb7a529db"
+    },
+    "StardewHeroTrophy_Name": {
+      "et": "Stardew kangelase karikas",
+      "source": "claude-opus-5-5",
+      "en_hash": "13c3b60e0b7bce50"
+    },
+    "StatueOfBlessings_Description": {
+      "et": "Kuju puudutamine annab iga päev ainulaadse õnnistuse.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5a3dd8683a26faad"
+    },
+    "StatueOfBlessings_Name": {
+      "et": "Õnnistuste kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "5067a3a8ad2ad87b"
+    },
+    "StatueOfEndlessFortune_Description": {
+      "et": "See on puhtast kullast. Milleks see on?",
+      "source": "claude-opus-5-5",
+      "en_hash": "d927909095d301f3"
+    },
+    "StatueOfEndlessFortune_Name": {
+      "et": "Lõputu õnne kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "93f2d6513b93a067"
+    },
+    "StatueOfPerfection_Description": {
+      "et": "See on puhtast iriidiumist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56a277107556861f"
+    },
+    "StatueOfPerfection_Name": {
+      "et": "Täiuslikkuse kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "13e53e0f8a2e300c"
+    },
+    "StatueOfTheDwarfKing_Description": {
+      "et": "Vali iga päev üks kahest kaevamisega seotud võimest.",
+      "source": "owner-feedback",
+      "en_hash": "19adc4f76ccf2c25"
+    },
+    "StatueOfTheDwarfKing_Name": {
+      "et": "Kääbuste kuninga kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "60e7e07958534d6c"
+    },
+    "StatueOfTruePerfection_Description": {
+      "et": "See on puhtast iriidiumist.",
+      "source": "claude-opus-5-5",
+      "en_hash": "56a277107556861f"
+    },
+    "StatueOfTruePerfection_Name": {
+      "et": "Tõelise täiuslikkuse kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "ae47b31b15b37ee7"
+    },
+    "StoneBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "StoneBrazier_Name": {
+      "et": "Kivist tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6b633116c7ed197"
+    },
+    "StoneCairn_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "StoneCairn_Name": {
+      "et": "Kivikuhi",
+      "source": "claude-opus-5-5",
+      "en_hash": "c0d89541243c008a"
+    },
+    "StoneChest_Description": {
+      "et": "Koht, kus oma esemeid hoida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1b535f53cf799b4a"
+    },
+    "StoneChest_Name": {
+      "et": "Kivikirst",
+      "source": "claude-opus-5-5",
+      "en_hash": "ba3ff260a82a395d"
+    },
+    "StoneFrog_Description": {
+      "et": "Aiakunst sinu talule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80cb6e16a08899b7"
+    },
+    "StoneFrog_Name": {
+      "et": "Kivikonn",
+      "source": "claude-opus-5-5",
+      "en_hash": "afd7d7653346ff00"
+    },
+    "StoneJunimo_Description": {
+      "et": "Aiakunst sinu talule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80cb6e16a08899b7"
+    },
+    "StoneJunimo_Name": {
+      "et": "Kivist junimo",
+      "source": "owner-feedback",
+      "en_hash": "ed1110d31b194d79"
+    },
+    "StoneOwl_Decorative_Description": {
+      "et": "Aiakunst sinu talule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80cb6e16a08899b7"
+    },
+    "StoneOwl_Decorative_Name": {
+      "et": "Kivist öökull",
+      "source": "claude-opus-5-5",
+      "en_hash": "8131143fead876d4"
+    },
+    "StoneOwl_Secret_Description": {
+      "et": "Pole selge, kust see pärit on, aga see näeb väga peen välja.",
+      "source": "claude-opus-5-5",
+      "en_hash": "e10292588fa884f8"
+    },
+    "StoneOwl_Secret_Name": {
+      "et": "Kivist öökull",
+      "source": "claude-opus-5-5",
+      "en_hash": "8131143fead876d4"
+    },
+    "StoneParrot_Description": {
+      "et": "Aiakunst sinu talule.",
+      "source": "claude-opus-5-5",
+      "en_hash": "80cb6e16a08899b7"
+    },
+    "StoneParrot_Name": {
+      "et": "Kivist papagoi",
+      "source": "claude-opus-5-5",
+      "en_hash": "17ab2c5259e5efa7"
+    },
+    "StoneSign_Description": {
+      "et": "Kasuta sellel mõnda eset, et muuta, mida see näitab. Ese ei kulu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ba61a287acafdbd"
+    },
+    "StoneSign_Name": {
+      "et": "Kivisilt",
+      "source": "claude-opus-5-5",
+      "en_hash": "f6cc2fae51b00e6f"
+    },
+    "StrangeCapsule_Description": {
+      "et": "Vedelikus hõljub midagi lihast…",
+      "source": "real-spelling-punct",
+      "en_hash": "260274a7017a864d"
+    },
+    "StrangeCapsule_Name": {
+      "et": "Kummaline kapsel",
+      "source": "claude-opus-5-5",
+      "en_hash": "3ea4cabc4bb55b97"
+    },
+    "StumpBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "StumpBrazier_Name": {
+      "et": "Kännust tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "430d3658ee7dfea4"
+    },
+    "SuitOfArmor_Description": {
+      "et": "Dekoratsioon sinu talu jaoks.",
+      "source": "claude-opus-5-5",
+      "en_hash": "3f9da4fdb9a92891"
+    },
+    "SuitOfArmor_Name": {
+      "et": "Rüütlirüü",
+      "source": "claude-opus-5-5",
+      "en_hash": "64473cb433b1e77d"
+    },
+    "TablePieceL_Description": {
+      "et": "Suure laua vasak pool.",
+      "source": "claude-opus-5-5",
+      "en_hash": "224901fb2d29c96a"
+    },
+    "TablePieceL_Name": {
+      "et": "Lauatükk V",
+      "source": "claude-opus-5-5",
+      "en_hash": "ac9a2e3d25af3022"
+    },
+    "TablePieceR_Description": {
+      "et": "Suure laua parem pool",
+      "source": "claude-opus-5-5",
+      "en_hash": "76cc55f8c6914c8e"
+    },
+    "TablePieceR_Name": {
+      "et": "Lauatükk P",
+      "source": "claude-opus-5-5",
+      "en_hash": "270862332061e8c2"
+    },
+    "TallTorch_Description": {
+      "et": "Vars on bambusest.",
+      "source": "claude-opus-5-5",
+      "en_hash": "33aa3ec9fc76f300"
+    },
+    "TallTorch_Name": {
+      "et": "Kõrge tõrvik",
+      "source": "claude-opus-5-5",
+      "en_hash": "b47706bb5f7ce607"
+    },
+    "Tapper_Description": {
+      "et": "Pane vahtrale, tammele või männile ja oota, kuni mahuti tootega täitub!",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a27cf9bf7fc7e04"
+    },
+    "Tapper_Name": {
+      "et": "Mahlakraan",
+      "source": "claude-opus-5-5",
+      "en_hash": "926511578f164b06"
+    },
+    "TeddyTimer_Description": {
+      "et": "See on kaisukaru kujuline seisukell.",
+      "source": "claude-opus-5-5",
+      "en_hash": "02cb6599ffd8483d"
+    },
+    "TeddyTimer_Name": {
+      "et": "Mõmmikell",
+      "source": "claude-opus-5-5",
+      "en_hash": "4d0c89d59cce7a03"
+    },
+    "Telephone_Description": {
+      "et": "Sellega saad kontrollida poodide lahtiolekuaegu ja kaubavalikut.",
+      "source": "claude-opus-5-5",
+      "en_hash": "1832e46afc2dda36"
+    },
+    "Telephone_Name": {
+      "et": "Telefon",
+      "source": "claude-opus-5-5",
+      "en_hash": "84ecd6328b8064e6"
+    },
+    "TextSign_Description": {
+      "et": "Sellele sildile saad kirjutada oma sõnumi.",
+      "source": "claude-opus-5-5",
+      "en_hash": "6a562489adb925cb"
+    },
+    "TextSign_Name": {
+      "et": "Tekstisilt",
+      "source": "claude-opus-5-5",
+      "en_hash": "0532319b5291c123"
+    },
+    "TuboFlowers_Description": {
+      "et": "Tammetünni istutatud lilled. Õitsevad kevadel ja suvel.",
+      "source": "claude-opus-5-5",
+      "en_hash": "84a50ee467f4c36b"
+    },
+    "TuboFlowers_Name": {
+      "et": "Lilletünn",
+      "source": "claude-opus-5-5",
+      "en_hash": "40be317c2b439de8"
+    },
+    "WickedStatue_Description": {
+      "et": "Selle kuju välimuses on midagi rahutukstegevat.",
+      "source": "claude-opus-5-5",
+      "en_hash": "f81e8d6faaafe271"
+    },
+    "WickedStatue_LitEyes_Description": {
+      "et": "Selle kujuga on midagi valesti.",
+      "source": "claude-opus-5-5",
+      "en_hash": "a61a27688f139bf3"
+    },
+    "WickedStatue_LitEyes_Name": {
+      "et": "Kuri kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "36ab4f4935aae042"
+    },
+    "WickedStatue_Name": {
+      "et": "Kuri kuju",
+      "source": "claude-opus-5-5",
+      "en_hash": "36ab4f4935aae042"
+    },
+    "WoodChair_Description": {
+      "et": "Tool, mida saab pöörata 4 eri suunda.",
+      "source": "claude-opus-5-5",
+      "en_hash": "158f2793292b229f"
+    },
+    "WoodChair_Name": {
+      "et": "Puittool",
+      "source": "claude-opus-5-5",
+      "en_hash": "02936a4bb1eeeff1"
+    },
+    "WoodChipper_Description": {
+      "et": "Pane sisse tükk kõvapuitu, et see tavaliseks puiduks hakkida.",
+      "source": "claude-opus-5-5",
+      "en_hash": "c4374bc0270c2765"
+    },
+    "WoodChipper_Name": {
+      "et": "Puiduhakkur",
+      "source": "claude-opus-5-5",
+      "en_hash": "41a6cb7c4355e84e"
+    },
+    "WoodLamppost_Description": {
+      "et": "Annab rohkesti valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "780a4a8e79beaf8c"
+    },
+    "WoodLamppost_Name": {
+      "et": "Puidust latern",
+      "source": "claude-opus-5-5",
+      "en_hash": "f5f16ab660acc5bc"
+    },
+    "WoodSign_Description": {
+      "et": "Kasuta sellel mõnda eset, et muuta, mida see näitab. Ese ei kulu.",
+      "source": "claude-opus-5-5",
+      "en_hash": "5ba61a287acafdbd"
+    },
+    "WoodSign_Name": {
+      "et": "Puitsilt",
+      "source": "claude-opus-5-5",
+      "en_hash": "954d1353e7e6e3c2"
+    },
+    "WoodenBrazier_Description": {
+      "et": "Annab mõõdukalt valgust.",
+      "source": "claude-opus-5-5",
+      "en_hash": "347b291045e500e4"
+    },
+    "WoodenBrazier_Name": {
+      "et": "Puidust tuleaste",
+      "source": "claude-opus-5-5",
+      "en_hash": "c8f14b436a5a1548"
+    },
+    "Workbench_Description": {
+      "et": "Siin meisterdades saad kasutada kõigis kõrvalolevates kirstudes leiduvaid materjale.",
+      "source": "claude-opus-5-5",
+      "en_hash": "cccb4a064100facc"
+    },
+    "Workbench_Name": {
+      "et": "Tööpink",
+      "source": "claude-opus-5-5",
+      "en_hash": "a4e733eebdd37c3a"
+    },
+    "WormBin_Description": {
+      "et": "Toodab regulaarselt sööta. Ussid saavad ise hakkama.",
+      "source": "claude-opus-5-5",
+      "en_hash": "af6f7ecabfd89a01"
+    },
+    "WormBin_Name": {
+      "et": "Ussikast",
+      "source": "claude-opus-5-5",
+      "en_hash": "d0cf4a92808fbee3"
+    }
+  },
+  "untranslated": {
+    "Bongo_Name": "d60701e61d47abf9",
+    "Foroguemon_Description": "80b8816584fa7ca5",
+    "Foroguemon_Name": "80b8816584fa7ca5",
+    "HMTGF_Description": "dfe21115674bfc98",
+    "HMTGF_Name": "dfe21115674bfc98",
+    "Obelisk_Name": "f920bc59c1b471a2"
+  }
+}
