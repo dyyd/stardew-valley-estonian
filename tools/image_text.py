@@ -294,6 +294,12 @@ class TextArea:
     # where the background and ink colours are measured when the box reaches into frame highlights (same rows as
     # ``box``); default: the box itself
     bg_box: Rect | None = None
+    # absolute x of the first text column: left-aligned text (form lines) instead of centred
+    left: int | None = None
+    # a dotted leader after the word (form lines "Bus.......40000g"): (row, step, x of its last dot). Its dots
+    # are frame (every variant draws them) but may be cleared; they are redrawn every ``step`` columns from the
+    # last dot leftwards, up to ``LEADER_GAP`` columns from the word.
+    leader: tuple[int, int, int] | None = None
 
     @property
     def colour_box(self) -> Rect:
@@ -311,6 +317,9 @@ class TextArea:
     def boxes(self) -> list[Rect]:
         x0, y0, x1, y1 = self.box
         return [self.box] + [(x0 + dx, y0 + dy, x1 + dx, y1 + dy) for dx, dy in self.copies]
+
+
+LEADER_GAP = 4  # en: "Minecarts" ends 4 columns before its first leader dot
 
 
 def target_colours(cut: Cutter, area: TextArea) -> tuple[list[Colour], list[Colour]]:
@@ -389,14 +398,23 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
         prev = ch
     placed = [lt for lt in letters if lt is not None]
     total = x
-    centre = area.centre if area.centre is not None else english_centre(cut, area)
-    left = round(centre - total / 2)
+    if area.left is not None:
+        left = area.left
+    else:
+        centre = area.centre if area.centre is not None else english_centre(cut, area)
+        left = round(centre - total / 2)
     pixels: dict[tuple[int, int], Colour] = {}
     for letter, gx in zip(placed, xs):
         f = colour_fn(cut, area, letter, bg, ink)
         for (px_, py), c in letter.glyph.px.items():
             pixels[(left + gx + px_, area.base + py)] = f(c, py)
     x0, y0, x1, y1 = area.box
+    if area.leader is not None:
+        row, step, last = area.leader
+        dot = cut.content.image(area.asset, "en").getpixel((last, row))
+        right = max((p[0] for p in pixels), default=left - LEADER_GAP)
+        for lx in range(last, right + LEADER_GAP - 1, -step):
+            pixels.setdefault((lx, row), dot)
     outside = [p for p in pixels if not (x0 <= p[0] < x1 and y0 <= p[1] < y1)]
     if outside and strict:
         raise TextureError(f"{area.id}: {word!r} does not fit: {total}px wide in a {x1 - x0}px box, "
@@ -464,7 +482,8 @@ def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 
     pix = img.load()
     if area.clear == "box":
         frame = cut.frame(area.asset, area.box, area.langs)
-        kept = [p for p, c in frame.uni.items() if not near(c, bg[p[1] - y0])]
+        leader = area.leader[0] if area.leader else None
+        kept = [p for p, c in frame.uni.items() if not near(c, bg[p[1] - y0]) and p[1] != leader]
         if kept:
             raise TextureError(f"{area.id}: box {area.box} holds {len(kept)} frame pixels (e.g. {kept[0]}): "
                                f"shrink it or use clear='text'")
