@@ -586,7 +586,8 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
         groups.setdefault(r.asset, []).append(r)
     counts = {"areas": 0, "fits": 0, "shorter": 0, "owner": 0, "deferred": 0, "built": 0, "revised": 0,
               "no_recipe": len(missing)}
-    revised_list, ask_list = [], []
+    revised_list: list[str] = []
+    asks: dict[tuple, list[str]] = {}  # (question, recommendation) -> links (seasons share one question)
     report = []
     body, nav = [], []
     worst: dict[str, str] = {}  # region -> its worst status (a region with two texts, e.g. sign and label, needs both)
@@ -634,12 +635,15 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                 revised_list.append(f"<li>{link}: {html.escape(rv.revised)}</li>")
                 extra += f"<div><span class='badge st-revised'>revised</span> {html.escape(rv.revised)}</div>"
             if rv.deferred:
-                ask_list.append(f"<li>{link}: <b>deferred</b>: {html.escape(rv.deferred)}</li>")
+                asks.setdefault(("deferred: " + rv.deferred, ""), []).append(link)
                 extra += f"<div><span class='badge st-deferred'>deferred</span> {html.escape(rv.deferred)}</div>"
-            if rv.ask or (st == "owner" and not rv.deferred):
-                q = rv.ask or "no option fits: the owner has to give a text"
-                rec = f" <i>Recommendation: {html.escape(rv.recommend)}</i>" if rv.recommend else ""
-                ask_list.append(f"<li>{link}: {html.escape(q)}{rec}</li>")
+            fit_alt = next((x.label for x in results if x.fits and not kept(x.label)), "")
+            if rv.ask or (st in ("owner", "shorter") and not rv.deferred):
+                q = rv.ask or ("no option fits: the owner has to give a text" if st == "owner" else
+                               "the first text does not fit; only a shorter one does")
+                recommend = rv.recommend or (fit_alt if st == "shorter" else "")
+                rec = f" <i>Recommendation: {html.escape(recommend)}</i>" if recommend else ""
+                asks.setdefault((q, recommend), []).append(link)
                 extra += f"<div><b>Needs owner:</b> {html.escape(q)}{rec}</div>"
             cls = "area revised" if rv.revised else "area"
             body.append(f"<div class='{cls}' id='{html.escape(anchor)}'><b>{html.escape(entry.get('en') or '')}</b> "
@@ -656,8 +660,11 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     review = ""
     if revised_list:
         review += f"<h2>Revised after owner review ({len(revised_list)})</h2><ul class=review>{''.join(revised_list)}</ul>"
-    if ask_list:
-        review += f"<h2>Needs owner ({len(ask_list)})</h2><ul class=review>{''.join(ask_list)}</ul>"
+    if asks:
+        items = "".join(f"<li>{'; '.join(links)}: {html.escape(q)}"
+                        + (f" <i>Recommendation: {html.escape(rec)}</i>" if rec else "") + "</li>"
+                        for (q, rec), links in asks.items())
+        review += f"<h2>Needs owner ({len(asks)})</h2><ul class=review>{items}</ul>"
     head = ("<!doctype html><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'>"
             "<title>Images E2 text</title>"
             f"<style>{CSS}</style><h1>Phase E step 2: Estonian text on the clean bases</h1>"
