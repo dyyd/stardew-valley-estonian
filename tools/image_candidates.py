@@ -53,10 +53,21 @@ Rect = tuple[int, int, int, int]
 
 
 def text_pixels(content: it.Content, asset: str, box: Rect, lang: str) -> dict:
-    cut = it.Cutter(content)
-    frame = cut.frame(asset, box, it.SRC_LANGS)
-    en = content.image(asset, "en")
-    return frame.text(content.image(asset, lang), frame.bg(en))
+    """The text pixels of one variant in the box: pixels that some other variant draws differently and that are
+    not the background (the variant's most common colour in that row of the box). Unlike Frame.text this keeps
+    stroke pixels that every Latin variant happens to share (signs set in the same place)."""
+    imgs = [content.image(asset, lg).load() for lg in content.langs(asset, it.SRC_LANGS)]
+    img = content.image(asset, lang)
+    px = img.load()
+    out = {}
+    for y in range(box[1], box[3]):
+        bg = Counter(px[x, y] for x in range(box[0], box[2])).most_common(1)[0][0]
+        for x in range(box[0], box[2]):
+            c = px[x, y]
+            if it.near(c, bg) or all(o[x, y] == c for o in imgs):
+                continue
+            out[(x, y)] = c
+    return out
 
 
 def bands(px: dict) -> list[dict]:
@@ -464,7 +475,8 @@ def candidates(content: it.Content, asset: str, rect: Rect, entry: dict, pool: l
             for line in lines:
                 line.pool = [o for o in pool if o.glyphs is not line.glyphs and line.same_font(o)]
         if not lines:
-            out.append(Candidate(text, content.image(asset, "en"), False, "(no English lines found)"))
+            out.append(Candidate(text, content.image(asset, "en"), False, "",
+                                 "no automatic render: the English lines could not be matched to the text"))
             continue
         out.append(render_text(content, asset, box, lines, text))
     return out
@@ -521,7 +533,7 @@ def write_page(phase: str, content: it.Content, images: Path, out: Path, scale: 
         mod = importlib.import_module(f"image_areas_{phase.lower()}")
         areas = mod.AREAS
     except ModuleNotFoundError:
-        areas = []
+        mod, areas = None, []
     parts.append(f"<h2>Shipped: owner decided ({len(areas)})</h2>")
     for area in areas:
         en = content.image(area.asset, "en")
@@ -531,16 +543,27 @@ def write_page(phase: str, content: it.Content, images: Path, out: Path, scale: 
         magnify(et, box, scale).save(d / f"{area.id}.et.png")
         report["shipped"].append(area.id)
         parts.append(f"<div class=area><b>{html.escape(area.id)}</b> → <b>{html.escape(area.word)}</b>"
-                     f"<div class=muted>{html.escape(area.asset)} {list(area.rect)}; {html.escape(area.note)}</div>"
+                     f"<div class=muted>{html.escape(area.asset)} {list(area.box)}; {html.escape(area.note)}</div>"
                      f"<div class=row>{_fig(d, area.id + '.en.png', 'English')}"
                      f"{_fig(d, area.id + '.et.png', 'Estonian (shipped)')}</div></div>")
     inv = json.loads((images / "inventory.json").read_text(encoding="utf-8"))
     tx = json.loads((images / "transcriptions.json").read_text(encoding="utf-8"))
     dpath = images / "decisions.json"
     decisions = json.loads(dpath.read_text(encoding="utf-8"))["decisions"] if dpath.exists() else {}
-    rows = [r for r in image_sheet.build_rows(inv, tx)
-            if r["phase"] == phase and r["entry"]["kind"] == "text" and image_sheet.decision_for(r, decisions) is None]
-    parts.append(f"<h2>Waiting for the owner: candidates, not shipped ({len(rows)})</h2>")
+    not_fitting = getattr(mod, "NOT_FITTING", {})
+    rows = []
+    for r in image_sheet.build_rows(inv, tx):
+        if r["phase"] != phase or r["entry"]["kind"] != "text":
+            continue
+        dec = image_sheet.decision_for(r, decisions)
+        why = next((not_fitting[g["id"]] for g in r["regions"] if g["id"] in not_fitting), None)
+        if dec is None:
+            rows.append(r)
+        elif why is not None:  # decided, but it does not fit: its text first, then the alternatives
+            e = dict(r["entry"], et=dec.get("text"))
+            rows.append(dict(r, entry=e, why=why))
+    parts.append(f"<h2>Waiting for the owner: candidates, not shipped ({len(rows)})</h2>"
+                 "<p class=muted>Rows marked “owner decided, does not fit” show the decided text first.</p>")
     pools: dict[str, list[Line]] = {}
     text_rows = [r for r in image_sheet.build_rows(inv, tx) if r["entry"]["kind"] == "text"]
     for n, row in enumerate(rows):
@@ -566,10 +589,17 @@ def write_page(phase: str, content: it.Content, images: Path, out: Path, scale: 
             cap = html.escape(c.label) + (f" <span class=warn>({'; '.join(flags)})</span>" if flags else "")
             figs.append(_fig(d, f"{stem}.c{k}.png", cap))
             texts.append(c.label + (f" [{'; '.join(flags)}]" if flags else ""))
-        report["candidates"].append((f"{e['en']} ({len(row['regions'])}× {asset})", texts))
+        label = f"{e['en']} ({len(row['regions'])}× {asset})" + (" [owner decided, does not fit]" if "why" in row else "")
+        if any(c.failed for c in cands):  # show the official variants: the owner sees the font and the room
+            for lg in content.langs(asset, it.LATIN[1:]):
+                magnify(content.image(asset, lg), vb, scale).save(d / f"{stem}.{lg}.png")
+                figs.append(_fig(d, f"{stem}.{lg}.png", f"official {lg}"))
+        report["candidates"].append((label, texts))
         regions = ", ".join(r["id"] for r in row["regions"])
+        why = f"<div class=warn>Owner decided, does not fit: {html.escape(row['why'])}</div>" if "why" in row else ""
         parts.append(f"<div class=area><b>{html.escape(e['en'])}</b> <span class=muted>{html.escape(e['what'])}"
-                     f"</span><div class=muted>{html.escape(regions)}</div><div class=row>{''.join(figs)}</div></div>")
+                     f"</span><div class=muted>{html.escape(regions)}</div>{why}<div class=row>{''.join(figs)}</div>"
+                     "</div>")
     (d / "index.html").write_text("\n".join(parts), encoding="utf-8")
     return report
 

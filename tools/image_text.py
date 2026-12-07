@@ -126,6 +126,16 @@ class Src:
     tol: int = 4
     banded: bool = False
     ink_only: bool = False  # drop pixels far from the word's ink and shade (sparkles, snow, leaves)
+    # letters touch through their bevel or outline: cut at the empty columns of the ink (the most common text
+    # colour) and give every other pixel to the nearest ink glyph, the right one on a tie (a bevel sits left of
+    # the stroke it belongs to)
+    by_ink: bool = False
+    # the box holds only the word on a flat plate: its text is every pixel not of the plate colour (the most
+    # common one), without comparing variants (they share stroke pixels at the same places)
+    plain: bool = False
+    # the background is the colour of this pixel of the English image (a box mostly filled by letters would
+    # vote for the letter fill)
+    bg_at: tuple[int, int] | None = None
 
 
 @dataclass
@@ -147,10 +157,18 @@ class Cutter:
         return self._frames[key]
 
     def bg(self, src: Src) -> list[Colour]:
+        if src.bg_at is not None:
+            return [self.content.image(src.asset, "en").getpixel(src.bg_at)] * (src.box[3] - src.box[1])
         return self.frame(src.asset, src.box, src.langs).bg(self.content.image(src.asset, "en"), src.banded)
 
     def pixels(self, src: Src) -> dict[tuple[int, int], Colour]:
         img = self.content.image(src.asset, src.lang)
+        if src.plain:
+            plate = row_bg(img, src.box)[0]
+            pix = img.load()
+            x0, y0, x1, y1 = src.box
+            return {(x, y): pix[x, y] for y in range(y0, y1) for x in range(x0, x1)
+                    if not near(pix[x, y], plate, src.tol)}
         bg = self.bg(src)
         px = self.frame(src.asset, src.box, src.langs).text(img, bg, src.tol)
         return ink_pixels(px) if src.ink_only else px
@@ -161,7 +179,8 @@ class Cutter:
         if src not in self._words:
             px = self.pixels(src)
             rel = {(x - src.box[0], y - src.base): c for (x, y), c in px.items()}
-            gs = segment(rel, tuple(s - src.box[0] for s in src.splits))
+            splits = tuple(s - src.box[0] for s in src.splits)
+            gs = segment_by_ink(rel, splits) if src.by_ink else segment(rel, splits)
             want = [ch for ch in src.word if not ch.isspace()]
             if len(gs) != len(want):
                 widths = [g.w for g in gs]
@@ -185,6 +204,30 @@ class Cutter:
         if len(idx) <= nth:
             raise TextureError(f"{ch!r} not in {src.word!r}")
         return Letter(self.glyphs(src)[idx[nth]], src)
+
+
+def segment_by_ink(px: dict, splits: tuple[int, ...] = ()) -> list[Glyph]:
+    """Glyphs cut at the empty columns of the ink (the most common colour); the other pixels join the nearest
+    ink glyph, the right one on a tie."""
+    ink = palette(px, 1)[0]
+    cols = sorted({x for (x, _), c in px.items() if c == ink})
+    groups: list[list[int]] = []
+    for x in cols:
+        if groups and (x != groups[-1][-1] + 1 or x in splits):
+            groups.append([x])
+        elif groups:
+            groups[-1].append(x)
+        else:
+            groups.append([x])
+    ranges = [(g[0], g[-1]) for g in groups]
+    out: list[dict] = [{} for _ in ranges]
+
+    def dist(x, r):
+        return 0 if r[0] <= x <= r[1] else (r[0] - x if x < r[0] else x - r[1])
+    for (x, y), c in px.items():
+        best = min(range(len(ranges)), key=lambda i: (dist(x, ranges[i]), -i))
+        out[best][(x, y)] = c
+    return [Glyph(g) for g in out]
 
 
 # --- pieces --------------------------------------------------------------------------------------------------
@@ -261,7 +304,8 @@ def blend(c: Colour, bg: Colour, ink: Colour, bg2: Colour, ink2: Colour) -> Colo
 class TextArea:
     """One text area to replace. ``box`` is cleared (``clear="box"``: every pixel to its row background;
     ``"text"``: only the English text pixels; ``"ink"``: only English text pixels near the word's ink and shade,
-    so decorations in other colours stay) and the word is drawn centred in it on row
+    so decorations in other colours stay; ``"plate"``: every pixel to the box's most common colour, for a flat
+    sign whose variants share stroke pixels) and the word is drawn centred in it on row
     ``base``. ``letters`` builds the Letter for every character (a space is ``space`` pixels wide).
     ``recolour``: None (letters already have the target colours), "rank" (palette by frequency) or "blend"
     (two-colour text on an opaque, possibly banded background). ``copies``: (dx, dy) of identical copies of the
@@ -300,6 +344,9 @@ class TextArea:
     # are frame (every variant draws them) but may be cleared; they are redrawn every ``step`` columns from the
     # last dot leftwards, up to ``LEADER_GAP`` columns from the word.
     leader: tuple[int, int, int] | None = None
+    # exact colour swaps for letters from a variant that draws them in another shade (winter signs): (from, to)
+    remap: tuple[tuple[Colour, Colour], ...] = ()
+    bg_at: tuple[int, int] | None = None  # as Src.bg_at
 
     @property
     def colour_box(self) -> Rect:
@@ -322,11 +369,19 @@ class TextArea:
 LEADER_GAP = 4  # en: "Minecarts" ends 4 columns before its first leader dot
 
 
+def area_bg(cut: Cutter, area: TextArea) -> list[Colour]:
+    """Row backgrounds of the area (see Frame.bg), or the colour at ``area.bg_at``."""
+    en = cut.content.image(area.asset, "en")
+    if area.bg_at is not None:
+        return [en.getpixel(area.bg_at)] * (area.box[3] - area.box[1])
+    return cut.frame(area.asset, area.colour_box, area.langs).bg(en, area.banded)
+
+
 def target_colours(cut: Cutter, area: TextArea) -> tuple[list[Colour], list[Colour]]:
     """(row backgrounds, ink palette) of the English text in the area."""
     img = cut.content.image(area.asset, "en")
     frame = cut.frame(area.asset, area.colour_box, area.langs)
-    bg = frame.bg(img, area.banded)
+    bg = area_bg(cut, area)
     px = frame.text(img, bg)
     if area.clear == "ink":
         px = ink_pixels(px)
@@ -349,6 +404,7 @@ class DrawnArea:
     copies: tuple = ()
     owner: tuple = ()
     context: Rect | None = None
+    opaque: bool = False  # the pattern covers the box (no "."): painted over the sheet, nothing cleared first
 
     def boxes(self) -> list[Rect]:
         return [self.box]
@@ -359,7 +415,8 @@ class DrawnArea:
         palette = {ch: sheet.getpixel(xy) for ch, xy in self.colours.items()}
         for y in range(y0, y1):
             for x in range(x0, x1):
-                out.putpixel((x, y), (0, 0, 0, 0))
+                if not self.opaque:
+                    out.putpixel((x, y), (0, 0, 0, 0))
         for dy, row in enumerate(self.rows):
             for dx, ch in enumerate(row):
                 x, y = self.origin[0] + dx, self.origin[1] + dy
@@ -440,7 +497,7 @@ def english_centre(cut: Cutter, area: TextArea) -> float:
     """Centre column of the English text in the area (the box centre when there is none)."""
     img = cut.content.image(area.asset, "en")
     frame = cut.frame(area.asset, area.colour_box, area.langs)
-    px = frame.text(img, frame.bg(img, area.banded))
+    px = frame.text(img, area_bg(cut, area))
     if area.clear == "ink":
         px = ink_pixels(px)
     if not px:
@@ -450,6 +507,14 @@ def english_centre(cut: Cutter, area: TextArea) -> float:
 
 
 def colour_fn(cut: Cutter, area: TextArea, letter: Letter, bg: list[Colour], ink: list[Colour]):
+    f = _colour_fn(cut, area, letter, bg, ink)
+    if not area.remap:
+        return f
+    swap = dict(area.remap)
+    return lambda c, y: swap.get(f(c, y), f(c, y))
+
+
+def _colour_fn(cut: Cutter, area: TextArea, letter: Letter, bg: list[Colour], ink: list[Colour]):
     if letter.src is None or area.recolour is None:
         return lambda c, y: c
     src = letter.src
@@ -478,8 +543,14 @@ def colour_fn(cut: Cutter, area: TextArea, letter: Letter, bg: list[Colour], ink
 def clear(cut: Cutter, area: TextArea, img: Image.Image, dx: int = 0, dy: int = 0) -> None:
     x0, y0, x1, y1 = area.box
     en = cut.content.image(area.asset, "en")
-    bg = cut.frame(area.asset, area.colour_box, area.langs).bg(en, area.banded)
+    bg = area_bg(cut, area)
     pix = img.load()
+    if area.clear == "plate":  # a flat plate holding only the text: every pixel to the plate colour
+        plate = row_bg(en, area.colour_box)[0]
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                pix[x + dx, y + dy] = plate
+        return
     if area.clear == "box":
         frame = cut.frame(area.asset, area.box, area.langs)
         leader = area.leader[0] if area.leader else None
