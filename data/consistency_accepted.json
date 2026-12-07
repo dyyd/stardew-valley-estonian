@@ -1,0 +1,118 @@
+[
+  {
+    "term": "Me too",
+    "rows": [
+      "Data/Events/FarmHouse:3918603\\/e 3918602\\/O Sam\\/t 610 1700\\/A samJob3\\/p Sam\\/L#q4",
+      "Data/Events/Town:191393\\/Hn ccFishTank\\/Hn ccBulletin\\/Hn ccPantry\\/Hn ccVault\\/Hn ccBoilerRoom\\/Hn ccCraftsRoom\\/Hl jojaFishTank\\/Hl jojaPantry\\/Hl jojaVault\\/Hl jojaBoilerRoom\\/Hl jojaCraftsRoom\\/Hl JojaMember\\/w sunny\\/H#q31"
+    ],
+    "reason": "Two different replies: one agrees with the line before it, the other joins a boycott; Estonian needs a different case."
+  },
+  {
+    "term": "her",
+    "rows": [
+      "Strings/Lexicon:Pronoun_Female",
+      "Strings/Lexicon:Possessive_Pronoun_Female"
+    ],
+    "reason": "Object pronoun (teda) vs possessive (tema): different grammar."
+  },
+  {
+    "term": "Bats",
+    "rows": [
+      "Strings/Locations:AdventureGuild_KillList_Bats",
+      "Strings/SpecialOrderStrings:Clint_RE_Monster_0_LocalizedName",
+      "Strings/StringsFromCSFiles:Event.cs.1222",
+      "Strings/UI:EndCredit_Bats"
+    ],
+    "reason": "Kill-list and menu labels are capitalised; the special-order name is pasted mid-sentence, so lower case."
+  },
+  {
+    "term": "Skeletons",
+    "rows": [
+      "Strings/Locations:AdventureGuild_KillList_Skeletons",
+      "Strings/SpecialOrderStrings:Clint_RE_Monster_2_LocalizedName"
+    ],
+    "reason": "Kill-list and menu labels are capitalised; the special-order name is pasted mid-sentence, so lower case."
+  },
+  {
+    "term": "Dust Sprites",
+    "rows": [
+      "Strings/Locations:AdventureGuild_KillList_DustSprites",
+      "Strings/SpecialOrderStrings:Clint_RE_Monster_1_LocalizedName"
+    ],
+    "reason": "Kill-list and menu labels are capitalised; the special-order name is pasted mid-sentence, so lower case."
+  },
+  {
+    "term": "Mummies",
+    "rows": [
+      "Strings/Locations:AdventureGuild_KillList_Mummies",
+      "Strings/SpecialOrderStrings:Marlon_DF_Monster_2_LocalizedName"
+    ],
+    "reason": "Kill-list and menu labels are capitalised; the special-order name is pasted mid-sentence, so lower case."
+  },
+  {
+    "term": "Serpents",
+    "rows": [
+      "Strings/Locations:AdventureGuild_KillList_Serpent",
+      "Strings/SpecialOrderStrings:Marlon_DF_Monster_0_LocalizedName"
+    ],
+    "reason": "Kill-list and menu labels are capitalised; the special-order name is pasted mid-sentence, so lower case."
+  },
+  {
+    "term": "Play",
+    "rows": [
+      "Strings/Locations:Club_CalicoJack_Play",
+      "Strings/StringsFromCSFiles:Play"
+    ],
+    "reason": "CalicoJack button 'Mängi' vs the media key name 'Esita' (keyboard key list)."
+  },
+  {
+    "term": "Back",
+    "rows": [
+      "Strings/StringsFromCSFiles:TitleMenu.cs.11739",
+      "Strings/StringsFromCSFiles:Back"
+    ],
+    "reason": "Title-menu button 'Tagasi' vs the keyboard key name Backspace."
+  },
+  {
+    "term": "Sleep",
+    "rows": [
+      "Strings/StringsFromCSFiles:Sleep",
+      "Strings/UI:Emote_Sleep"
+    ],
+    "reason": "Keyboard Sleep key 'Uneolek' vs the emote 'Uni'."
+  },
+  {
+    "term": "Question",
+    "rows": [
+      "Strings/StringsFromCSFiles:Question",
+      "Strings/UI:Emote_Question"
+    ],
+    "reason": "Keyboard key 'Küsimärk' vs the emote 'Küsimus'."
+  },
+  {
+    "term": "Fish",
+    "rows": [
+      "Strings/StringsFromCSFiles:Object.cs.12852",
+      "Strings/UI:Collections_Fish",
+      "Strings/UI:Profile_Gift_Category_Fish",
+      "Strings/UI:EndCredit_Fish"
+    ],
+    "reason": "Item category is singular (Kala, like Köögivili); collection tab, gift list and credits are plural (Kalad)."
+  },
+  {
+    "term": "Blacksmith",
+    "rows": [
+      "Strings/StringsFromCSFiles:MapPage.cs.11081",
+      "Strings/UI:LevelUp_ProfessionName_Blacksmith"
+    ],
+    "reason": "Map label is the shop (Sepikoda); the profession is the person (Sepp)."
+  },
+  {
+    "term": "Normal",
+    "rows": [
+      "Strings/UI:Character_Normal",
+      "Strings/UI:AGO_CCB_Normal"
+    ],
+    "reason": "Profit margin 'Tavaline' vs the bundle option 'Tavalised (pakid)': agreement with different nouns."
+  }
+]

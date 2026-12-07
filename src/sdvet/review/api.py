@@ -4,7 +4,7 @@ Everything the page shows comes from here; ``server.py`` only maps URLs to these
 is ``sdvet.build.shipped_text`` (the same function the build uses), and a save is checked with ``sdvet.mask.check``
 plus the game fonts' character sets (``tools/font_audit.py``) before it is stored as an owner review.
 
-Identical lines (issue #30): rows whose masked English is the same (``sdvet.consistency.group_key``) are copies of one
+Identical lines (issue #30): rows whose masked English is the same (``sdvet.consistency.line_key``) are copies of one
 line. With ``grouped`` the list shows each such group once (``copies``, ``differ`` when the copies ship different
 Estonian), a row's details list its copies, and a save with ``ids`` (or ``apply_to_group``) stores the review on
 every listed copy, each as its own review row with its own checks; the Estonian is carried over to each copy with
@@ -355,8 +355,8 @@ class Review:
         stamp = self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:]
         if self._groups_cache is None or self._groups_cache[0] != stamp:
             key_of, members = {}, defaultdict(list)
-            for r in self.db.execute("SELECT id, en FROM strings ORDER BY id"):
-                key_of[r["id"]] = k = consistency.group_key(r["en"])
+            for r in self.db.execute("SELECT id, asset, key, en FROM strings ORDER BY id"):
+                key_of[r["id"]] = k = consistency.line_key(r["asset"], r["key"], r["en"])
                 members[k].append(r["id"])
             self._groups_cache = (stamp, key_of, dict(members))
         return self._groups_cache[1], self._groups_cache[2]

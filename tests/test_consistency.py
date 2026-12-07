@@ -39,6 +39,9 @@ def test_stems_match_inflected_forms():
     assert c.has_form("Pierre'i poest", "Pierre'i pood")
     assert c.has_form("Pierre'i poele", "Pierre'i pood")
     assert not c.has_form("Pierre'i kuulutus", "Pierre'i pood")
+    assert c.has_form("Tere tulemast Talvetähe peole!", "Talvetähe pidu")  # pidu -> peo (gradation)
+    assert c.has_form("Jääpeo teade", "Jääpidu") and c.has_form("Jääpeole", "Jääpidu")
+    assert not c.has_form("Talvetähe puu", "Talvetähe pidu")
 
 
 PIERRE = [
@@ -187,3 +190,28 @@ def test_real_glossary_enforces_loits_for_enchant():
     ), c.load_decisions())
     found = {(f.kind, i) for f in rep.findings for i in f.ids if f.kind != "identical"}
     assert found == {("rejected", 1), ("rejected", 3), ("rejected", 6)}
+
+
+def test_bundle_names_are_grouped_apart():
+    """A bundle's display name (Data/Bundles field 6) is a genitive attribute ("{0} pakk"), not the item."""
+    rows_ = [({"id": 1, "asset": "Data/Bundles", "key": "Fish Tank/11#f6", "en": "Crab Pot"}, "Krabimõrra"),
+             ({"id": 2, "asset": "Strings/Objects", "key": "CrabPot_Name", "en": "Crab Pot"}, "Krabimõrd"),
+             ({"id": 3, "asset": "Data/Bundles", "key": "Pantry/5#f6", "en": "Artisan"}, "Käsitöötoodete"),
+             ({"id": 4, "asset": "Data/Bundles", "key": "Pantry/9#f6", "en": "Artisan"}, "Käsitöö")]
+    assert kinds(c.check(rows_, [])) == [("identical", "Artisan", (3, 4))]
+    assert c.line_key("Data/Bundles", "x#f6", "Crab Pot") != c.line_key("Strings/Objects", "x", "Crab Pot")
+    assert c.line_key("Strings/UI", "a", "Hi.$h") == c.line_key("Strings/Objects", "b", "Hi.$s")
+
+
+def test_accepted_identical_groups():
+    lines = rows(("Back", "Tagasi"), ("Back", "Backspace"), ("Fish", "Kala"), ("Fish", "Kalad"), ("Fish", "Kalad"))
+    accepted = [{"rows": ["Strings/Test:k1", "Strings/Test:k2"], "reason": "button vs key name"},
+                {"rows": ["Strings/Test:k3", "Strings/Test:k4"], "reason": "a new copy (k5) is not covered"}]
+    rep = c.check(lines, [], accepted=accepted)
+    assert kinds(rep, explained=True) == [("identical", "Back", (1, 2))]
+    assert "button vs key name" in rep.findings[0].residual
+    assert kinds(rep) == [("identical", "Fish", (3, 4, 5))]
+
+
+def test_real_accepted_groups_load():
+    assert all(a["rows"] and a["reason"] for a in c.load_accepted())
