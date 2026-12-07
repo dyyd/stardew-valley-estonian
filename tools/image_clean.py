@@ -520,7 +520,10 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
     counts = {"areas": 0, "clean": 0, "uncertain": 0, "impossible": 0, "guessed_px": 0, "alternatives": 0,
               "revised": 0}
     report = []
-    body, nav, revised = [], [], []
+    body, nav, revised, needs = [], [], [], []
+    # Areas where something was guessed or can't be rebuilt (with their alternative bases) are shown together
+    # in one section at the top; their sheet keeps a link to them.
+    flagged = {r.region for r in rs if r.uncertain or r.impossible}
     problem = {**{k: "unusable" for k in ae.UNUSABLE}, **{k: "nothing fits" for k in ae.NOTHING_FITS}}
     for gi, (asset, grs) in enumerate(sorted(groups.items())):
         nav.append(f'<a href="#g{gi}">{html.escape(asset)} ({len(grs)})</a>')
@@ -559,10 +562,17 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
                 rev = f"<span class='badge rev'>revised: {html.escape(r.revised)}</span> "
             cls = "area" + (" revised" if r.revised else "") + (" alt" if r.variant else "")
             alt = f"<span class=badge>alternative base: {html.escape(r.variant)}</span> " if r.variant else ""
-            body.append(f"<div class='{cls}' id='{anchor}'><b>{html.escape(r.region)}</b> " + alt + rev
+            card = (f"<div class='{cls}' id='{anchor}'><b>{html.escape(r.region)}</b> " + alt + rev
                         + (f"<span class=badge>{why}</span> " if why and not r.variant else "")
                         + f"{flag}<div class=muted>{len(w.changed)} px changed, {len(w.guessed)} guessed"
                         + (f"; {html.escape(r.note)}" if r.note else "") + f"</div><div class=row>{figs}</div></div>")
+            if r.region in flagged:
+                needs.append(card)
+                body.append(f"<p class=muted><a href='#{anchor}'>{html.escape(r.region)}"
+                            + (f" ({html.escape(r.variant)})" if r.variant else "")
+                            + "</a>: in “Needs a closer look” at the top</p>")
+            else:
+                body.append(card)
             report.append({"region": r.region, "variant": r.variant, "revised": r.revised, "status": status, "uncertain": r.uncertain,
                            "impossible": r.impossible, "changed": len(w.changed), "guessed": len(w.guessed),
                            "box": list(box)})
@@ -575,9 +585,11 @@ def write_all(content: Content, images: Path, out: Path, scale: int = 4, only: l
             "the recipe changed (white) or had to guess from their neighbours (orange). The art under the letters "
             "comes from the official variants where any of them shows it, otherwise it is drawn by hand from the "
             "surrounding pattern; every colour is one the image already has.</p>"
-            f"<nav>{''.join(nav)}</nav>"
+            f"<nav>{'<a href=#needs>Needs a closer look</a>' if flagged else ''}{''.join(nav)}</nav>"
             + (f"<h2>Revised after the owner's review ({counts['revised']}, framed in amber)</h2><ul>{''.join(revised)}"
-               "</ul>" if revised else ""))
+               "</ul>" if revised else "")
+            + (f"<h2 id=needs>Needs a closer look ({len(flagged)} areas: uncertain or impossible)</h2>"
+               + "".join(needs) if needs else ""))
     (d / "index.html").write_text(head + "\n".join(body), encoding="utf-8")
     (d / "report.json").write_text(json.dumps({"counts": counts, "areas": report}, indent=1), encoding="utf-8")
     return {"counts": counts, "areas": report}
