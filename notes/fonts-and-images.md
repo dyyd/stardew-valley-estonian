@@ -64,3 +64,16 @@
 - Owner decisions on all image rows: `~/sdvet/work/images/decisions.json` (outside git), shown by
   `tools/image_sheet.py` as "owner decided".
 - ControllerMaps tr-TR redraws the hint frames, so tr-TR is left out of that asset's frame languages.
+
+## Phase B: bundle notes and the Joja form (2026-12-07)
+- Only owner-decided areas are shipped; each later phase has its own recipe module (`tools/image_areas_b.py`, ...)
+  appended to `image_areas.AREAS`.
+- Joja form Minecarts is "Rööpakärud": the owner wrote RÖÖPAKÄRUD, drawn in sentence case like the form's other
+  lines (owner rule: all caps only where the original is). One-colour font, 2 px letter gaps: R is en's P with
+  hu's k leg, ö and p from tr's Köprü, k is hu's with a 2-row taller stem, ä is en's a with tr's ö dots.
+  `TextArea.left` left-aligns a line; `TextArea.leader` clears the dotted leader (frame: every variant draws it)
+  and redraws it every 3rd column from the price back to 4 columns after the word.
+- Undecided areas: `tools/image_candidates.py <phase>` renders candidates automatically (letters harvested per
+  line from every variant with a transcription, plus same-font lines of the asset; accents borrowed; missing
+  letters as red boxes; no render when over 40 % is missing) into `~/sdvet/images/previews/<phase>/index.html`,
+  next to before/after of the shipped areas. Never shipped.

@@ -469,3 +469,8 @@ AREAS += HEALTH_T
 # source is a variant whose pixels show it ("en" = keep the English letter), a function returning the whole
 # sheet with the option drawn, or None when the letter would have to be drawn by hand (no preview).
 PENDING: dict[str, tuple] = {}
+
+# --- later phases (one module each; only owner-decided areas) ------------------------------------------------
+import image_areas_b  # noqa: E402
+
+AREAS += image_areas_b.AREAS

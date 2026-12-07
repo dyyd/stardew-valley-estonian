@@ -262,3 +262,54 @@ def test_bg_box_measures_colours_in_a_smaller_box_with_the_same_rows(content):
     assert all(out[(x, y)] in (BG, INK, SHADE) for y in range(4, 11) for x in range(6, 42))
     with pytest.raises(mt.TextureError, match="rows"):
         it.render(cut, area(bg_box=(6, 5, 42, 11)))
+
+
+# --- phase B: left-aligned form lines with a dotted leader -------------------------------------------------------
+
+
+@pytest.fixture
+def form(tmp_path):
+    """A form line: a word, then a leader (every 3rd column of the baseline, the same in every variant) up to a
+    price column at x 40."""
+    d = tmp_path / "Sprites"
+    d.mkdir()
+    for lang, word, x0 in (("en", "AB", 7), ("de-DE", "CAB", 8), ("fr-FR", "DC!", 9)):
+        img = draw(word, x0)
+        px = img.load()
+        for x in range(13 if lang == "en" else 19, 41, 3):  # leader: shared from x 19 on
+            if x >= 19 or lang == "en":
+                px[x, BASE] = INK
+        img.save(d / ("Sign.png" if lang == "en" else f"Sign.{lang}.png"))
+    return tmp_path
+
+
+def form_area(word, **kw):
+    args = {"id": "form", "asset": "Sprites/Sign", "box": (6, 4, 42, 11), "base": BASE, "word": word,
+            "letters": letters, "langs": ("en", "de-DE", "fr-FR"), "left": 7, "leader": (BASE, 3, 40)}
+    args.update(kw)
+    return it.TextArea(**args)
+
+
+def test_form_line_is_left_aligned_and_the_leader_follows_the_word(form):
+    cut = it.Cutter(it.Content(form))
+    out = it.render(cut, form_area("DABA"))  # 4 letters: 3*4 + 3 = 15 px, columns 7..21
+    b = pixels(out)
+    word_cols = sorted({x for (x, y), c in b.items() if c in (INK, SHADE) and 4 <= y < BASE})
+    assert word_cols[0] == 7 and word_cols[-1] == 21
+    dots = sorted(x for x in range(6, 42) if b[(x, BASE)] == INK and x > 21)
+    # every 3rd column from the last dot (40) back to LEADER_GAP columns after the word
+    assert dots == list(range(40, 21 + it.LEADER_GAP - 1, -3))[::-1]
+    assert dots[0] - 21 >= it.LEADER_GAP
+
+
+def test_form_line_shorter_word_gets_a_longer_leader(form):
+    cut = it.Cutter(it.Content(form))
+    b = pixels(it.render(cut, form_area("D")))  # 3 px, columns 7..9
+    dots = sorted(x for x in range(10, 42) if b[(x, BASE)] == INK)
+    assert dots[0] == 13 and dots[-1] == 40
+
+
+def test_leader_row_is_the_only_frame_a_box_may_clear(form):
+    cut = it.Cutter(it.Content(form))
+    with pytest.raises(mt.TextureError, match="frame pixels"):
+        it.render(cut, form_area("D", leader=None))
