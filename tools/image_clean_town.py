@@ -84,6 +84,26 @@ def saloon(asset: str) -> list:
                  SALOON_RULE | SALOON_DOTS_DOWN)]
 
 
+# The ticket tile by the cinema (Maps/<season>_town@134,1113): one dark capital on an orange ticket inside a pink
+# frame (x 130-142, y 1113-1117). The letter replaces the frame where it crosses it, so the gap in the frame has
+# a different length in every language (en: 5 px at the top, 1 px at the bottom; tr-TR: 4 and 4; ru-RU: two
+# 1 px gaps). The main base closes the frame (the letter pixels on its rows become frame, the rest ticket
+# orange); the alternatives keep the gaps of en, tr-TR and ru-RU, each taken from its variant with the letter
+# turned into ticket orange, so the text step can pick the gap that fits its letter.
+TICKET_BOX = (131, 1113, 142, 1118)
+TICKET_FRAME, TICKET_ORANGE, TICKET_INK = (131, 1113), (133, 1114), (136, 1114)
+TICKET_TILES = [f"Maps/{s}_town@134,1113,5,5" for s in ("fall", "spring", "summer", "winter")]
+TICKET_MAIN = [Hole(TICKET_BOX, (TICKET_INK,)),
+               Fill((131, 1113, 142, 1114), TICKET_FRAME, holes_only=True),
+               Fill((131, 1117, 142, 1118), TICKET_FRAME, holes_only=True),
+               Fill(TICKET_BOX, TICKET_ORANGE, holes_only=True)]
+
+
+def ticket_gaps(lang: str) -> list:
+    return [*([Copy(TICKET_BOX, TICKET_BOX[:2], lang=lang)] if lang != "en" else []),
+            Hole(TICKET_BOX, (TICKET_INK,)), Fill(TICKET_BOX, TICKET_ORANGE, holes_only=True)]
+
+
 DOG_NOTES = ["Maps/spring_town@226,30,30,24"] + [f"Maps/{s}_town@240,41,16,13" for s in ("summer", "fall", "winter")]
 
 RECIPES: list[Clean] = [
@@ -109,14 +129,21 @@ RECIPES: list[Clean] = [
     # (the yellow dot at 142,278 has a letter colour, so it is kept by hand).
     *seasonal(["Maps/fall_town@124,274,33,16", "Maps/spring_town@124,274,35,16", "Maps/summer_town@124,274,36,16",
                "Maps/winter_town@124,274,35,16"],
-              # the confetti dots in letter colours stay: the yellow one at (142, 278) and the orange one at
-              # (152, 277) right of the apostrophe (ja-JP has it there too)
+              # the confetti dots in letter colours stay: the yellow one at (142, 278), the orange one at
+              # (152, 277) right of the apostrophe (ja-JP has it there too) and the brown one at (133, 278) right
+              # of the P's bowl, above the i's dot (the P's shade colour)
               [Hole((126, 277, 156, 287), ((125, 276), (127, 277), (128, 277))), Keep((142, 278, 143, 279)),
-               Keep((152, 277, 153, 278)), Fill((126, 277, 156, 287), (127, 276), holes_only=True)],
-              revised="the orange confetti dot at (152, 277), in a letter colour, is restored"),
+               Keep((152, 277, 153, 278)), Keep((133, 278, 134, 279)),
+               Fill((126, 277, 156, 287), (127, 276), holes_only=True)],
+              revised="the confetti dot at (133, 278) right of the P is restored"),
     # PELICAN TOWN on the board over the north gate, and on the long board by the south path: flat boards.
     *seasonal(["Maps/fall_town@319,715,58,19"] + [f"Maps/{s}_town@319,715,57,19" for s in ("spring", "summer", "winter")],
               letters((324, 721, 371, 728), (327, 721), (325, 721))),
     *seasonal(["Maps/fall_town@127,721,55,12"] + [f"Maps/{s}_town@128,721,54,11" for s in ("spring", "summer", "winter")],
               letters((129, 723, 181, 731), (132, 723), (129, 723))),
+    *seasonal(TICKET_TILES, TICKET_MAIN, revised="new: the ticket's frame closed where the letter crossed it"),
+    *(r for lang, gaps in (("en", "5 px top, 1 px bottom"), ("tr-TR", "4 px top and bottom"),
+                            ("ru-RU", "two 1 px gaps top and bottom"))
+      for r in seasonal(TICKET_TILES, ticket_gaps(lang), variant=f"frame gap of {lang} ({gaps})",
+                        revised="new: frame gap as in an official variant")),
 ]
