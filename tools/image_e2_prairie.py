@@ -3,7 +3,7 @@ Journey of the Prairie King screens (pause board, title logo, end card, speech b
 
 from __future__ import annotations
 
-from image_e2 import Alphabet, Cols, Option, Recipe
+from image_e2 import Alphabet, Cols, Option, Recipe, Review
 from image_text import Letter, Src, TextArea, part, union
 from make_textures import Glyph
 
@@ -95,8 +95,20 @@ BUTTON_WORDS = [
 ]
 
 
+def _button_k(get) -> Letter:
+    """K: R's leg half (its middle bar and the stem and leg below) and that half mirrored upward for the arm."""
+    r = get("R")
+    low = {(x, y): c for (x, y), c in r.glyph.px.items() if y >= -3}
+    return Letter(Glyph({**{(x, -7 - y): c for (x, y), c in low.items() if y in (-2, -1)},
+                         **{(x, -4): c for (x, y), c in low.items() if y == -3}, **low}), r.src)
+
+
 def button_alphabet(inks) -> Alphabet:
-    return Alphabet(BUTTON_WORDS, swap=dict(zip(B1, inks)) if inks != B1 else None)
+    return Alphabet(BUTTON_WORDS, build={
+        "K": ("K: R (pt) below its bowl, mirrored upward for the arm", _button_k),
+        "L": ("L: pt VOLTAR's L without the corner of T's bar that touches it",
+              lambda g: px_letter(g("L"), {}, drop=[(3, -6)]))},
+                    swap=dict(zip(B1, inks)) if inks != B1 else None)
 
 
 def _title_u(get) -> Letter:
@@ -140,13 +152,18 @@ CALICO = Recipe(
     "LooseSprites/Cursors@441,385,66,52",
     TextArea("e2-calico", CURSORS, (442, 386, 507, 436), 394, "PANUS 10", button_alphabet(B1), spacing=1, space=5,
              context=(436, 381, 512, 440)),
-    [calico_option("PANUS 10 / PANUS 100 / VALMIS / KIRJUKETTAD"),
-     calico_option("PANE 10 / PANE 100 / VALMIS / KIRJUKETTAD",
-                   "PANE (put on): PANUS needs 30 px, the English buttons hold 28 and 33"),
-     calico_option("PANE 10 / PANE 100 / VALMIS / KALIKO",
-                   "the title as the machine's name only (CALICO in Estonian spelling)")],
+    [calico_option("PANE 10 / PANE 100 / VALMIS / KALIKO", "PANE: put (your stake) in, as ru Поставить"),
+     calico_option("PAKU 10 / PAKU 100 / VALMIS / KALIKO", "PAKU: offer, bid (K built from R)")],
     room=CALICO_ROOM,
-    note="The variants widen the buttons for longer words; the clean base keeps the English ones.",
+    note="The Calico Spin slot machine in the casino: the two top buttons spin the reels for a stake of 10 or "
+         "100 club coins (the game names them Bet10 / Bet100; de Einsatz, fr Miser, pt Apostar, ru Поставить), "
+         "DONE leaves. The title is one static image on the sheet, its colour gradient baked into the pixels: no "
+         "other frame or copy exists. The variants widen the buttons for longer words; the clean base keeps the "
+         "English ones.",
+    review=Review(revised="PANE first (PANUS dropped), PAKU rendered as the owner's alternative, title KALIKO",
+                  ask="PANE or PAKU on the stake buttons?",
+                  recommend="PANE: a slot machine takes a stake, nobody bids (PAKU is an auction or poker word); "
+                            "PANE is what ru (Поставить) and pt (Apostar) say"),
 )
 
 
@@ -249,15 +266,10 @@ BOSS = Recipe(
     "LooseSprites/Cursors@608,1730,32,28",
     TextArea("e2-boss", CURSORS, (610, 1729, 639, 1756), 1734, "SÜDA", BUBBLE, spacing=1, space=2,
              context=(602, 1724, 646, 1762)),
-    [boss("SEE PUHAS / SÜDA / PÄÄSTAB / MU!", (1733, 1741, 1749, 1755),
-          "SEE PUHAS is 30 px wide, the bubble 27"),
-     boss("SEE / PUHAS / SÜDA / PÄÄSTAB / MU!", (1733, 1739, 1747, 1755, 1761),
-          "five lines: 35 rows, the bubble has 27"),
-     boss("PUHAS / SÜDA / PÄÄSTAB / MU!", (1733, 1741, 1749, 1755),
-          "fits with no row to spare: the first and last lines touch the outline's curve"),
-     boss("SÜDA / PÄÄSTAB / MU!", (1738, 1746, 1752)),
-     boss("SEE PUHAS / SÜDA / HOIAB / MIND!", (1733, 1741, 1747, 1753), "SEE PUHAS is 30 px wide, the bubble 27")],
+    [boss("PUHAS / SÜDA / PÄÄSTAB / MU", (1733, 1741, 1749, 1755),
+          "owner's text: no row to spare, the first and last lines touch the outline's curve")],
     room=BOSS_ROOM,
+    review=Review(revised="owner's text PUHAS / SÜDA / PÄÄSTAB / MU, without the exclamation mark"),
 )
 
 LEFT_C, RIGHT_C = 592, 624
@@ -283,6 +295,10 @@ OUTLAW = Recipe(
      outlaw("SA MIND / KÄTTE / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI", (1801, 1809, 1815), SHORT_RIGHT,
             "left bubble: you won't catch me")],
     room=OUTLAW_ROOM,
+    review=Review(ask="the proposed text needs one row more than the right bubble has: which of the two fitting "
+                      "texts?",
+                  recommend="ELUSALT / SA MIND / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI: it keeps the outlaw's "
+                            "'alive' as the English does"),
 )
 
 # --- Prairie King pause board (353,1650,78,45) ------------------------------------------------------------------
@@ -350,10 +366,9 @@ BOARD = Recipe(
     "LooseSprites/Cursors@353,1650,78,45",
     TextArea("e2-board", CURSORS, (355, 1671, 431, 1690), 1677, "LIIGU", BOARD_WIDE, spacing=1, space=3,
              context=(350, 1648, 434, 1697)),
-    [board("LIIGU / TULISTA / TÜHIK / ESE"),
-     board("LIIGU / TULISTA / TÜHIK / ASI", note="ASI (thing) for the item"),
-     board("LIIGU / LASE / TÜHIK / ESE", note="LASE (shoot!), shorter under the arrow keys")],
+    [board("LIIGU / TULISTA / TÜHIK / ESE")],
     room=BOARD_ROOM,
+    review=Review(revised="owner chose LIIGU / TULISTA / ESE; the alternatives are dropped"),
 )
 
 # --- Prairie King title logo (129,1744,95,66) -------------------------------------------------------------------
@@ -410,13 +425,52 @@ def _logo_o(get) -> Letter:
     return px_letter(raw, {}, drop=[(x, y) for x in (0, 1) for y in (-1, 0)])
 
 
+def _stretch(letter: Letter, row: int, n: int) -> Letter:
+    """The letter ``n`` rows taller: its row ``row`` (a straight stretch of stem) repeated, the rows above moved up."""
+    px = {}
+    for (x, y), c in letter.glyph.px.items():
+        if y < row:
+            px[(x, y - n)] = c
+        elif y == row:
+            for k in range(n + 1):
+                px[(x, y - k)] = c
+        else:
+            px[(x, y)] = c
+    return Letter(Glyph(px), letter.src)
+
+
+def _outline_top(letter: Letter) -> Letter:
+    """The full-height font's top row: the purple outline over the top serifs, one column to the left (as K's)."""
+    top = letter.glyph.top
+    add = {(x - 1, top - 1): PURPLE for (x, y), c in letter.glyph.px.items() if y == top and c == RED}
+    px = {**add, **letter.glyph.px}
+    shift = -min(0, min(x for x, _ in px))
+    return Letter(Glyph({(x + shift, y): c for (x, y), c in px.items()}), letter.src)
+
+
+def _big_u(get) -> Letter:
+    """U: tr YOLCULUĞU's U (20 rows) with two more stem rows and the outline row over its serifs: 23 rows."""
+    return _outline_top(_stretch(get("u"), -10, 2))
+
+
+def _big_g(get) -> Letter:
+    """G: tr YOLCULUĞU's Ğ without its breve (18 rows), its straight left side five rows longer: 23 rows."""
+    g = get("ğ")
+    body = Letter(Glyph({p: c for p, c in g.glyph.px.items() if p[1] >= -17}), g.src)
+    return _stretch(body, -11, 5)
+
+
 LOGO_BIG = Alphabet([
     src("it-IT", (129, 1753, 224, 1776), "RE DELLA", 1775, (RED, PURPLE), by_ink=True),
     src("tr-TR", (129, 1753, 224, 1776), "KRALININ", 1775, (RED, PURPLE), by_ink=True),
     Cols("P", src("it-IT", (129, 1777, 224, 1800), "PRATERIA", 1799, (RED, PURPLE)), 131, 144),
     Cols("T", src("it-IT", (129, 1777, 224, 1800), "PRATERIA", 1799, (RED, PURPLE)), 168, 180),
     Cols("\x01", src("fr-FR", (129, 1752, 224, 1776), "ROI DE LA", 1775, (RED, PURPLE)), 143, 156),
+    # tr's second line (YOLCULUĞU, 20 rows) under lowercase names: only its U and Ğ are used, lengthened
+    src("tr-TR", (129, 1776, 224, 1802), "yolculuğu", 1798, (RED, PURPLE), by_ink=True),
 ], build={
+    "U": ("U: tr YOLCULUĞU's U, two stem rows longer, with the font's outline row on top", _big_u),
+    "G": ("G: tr YOLCULUĞU's Ğ without its breve, its straight left side five rows longer", _big_g),
     "O": ("O: fr ROI's O, cut free of the R leg that reaches under it", _logo_o),
     "T": ("T: it PRATERIA's T without the two pixels of A's foot in its first column",
           lambda g: _lone(g("T"), drop=[(0, -1), (0, 0)])),
@@ -478,18 +532,25 @@ def logo(text: str, bases, alphabets, note: str = "") -> Option:
     return Option(text, {"lines": lines, "letters": letters}, note=note)
 
 
+# The owner's layout: PREERIA KUNINGA big on the two big rows, TEEKOND small under them (the English order
+# turned round), the pale line last. The big rows move up to the top of the logo to make room: 23 + 1 + 23 rows,
+# 2 free, TEEKOND's 7, 3 free, the pale line's 7.
+LOGO_BASES = (1766, 1790, 1799, 1809)
+
 LOGO = Recipe(
     "LooseSprites/Cursors@129,1744,95,66",
-    TextArea("e2-logo", CURSORS, (129, 1743, 224, 1811), 1750, "PREERIA", LOGO_SMALL, spacing=1, space=4,
+    TextArea("e2-logo", CURSORS, (129, 1743, 224, 1811), 1766, "PREERIA", LOGO_BIG, spacing=1, space=4,
              context=(124, 1739, 229, 1815)),
-    [logo("PREERIA KUNINGA / TEEKOND / VAJUTA TÜHIKUT", (1750, 1786, 1809), [LOGO_SMALL, LOGO_BIG, LOGO_PALE],
-          "small line on top as in English; TEEKOND big between the two big rows"),
-     logo("PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT", (1750, 1774, 1798, 1809),
-          [LOGO_SMALL, LOGO_BIG, LOGO_BIG, LOGO_PALE],
-          "the English layout: the narrow big font has no U or G for KUNINGA"),
-     logo("PREERIA KUNINGA / TEEKOND / TÜHIK", (1750, 1786, 1809), [LOGO_SMALL, LOGO_BIG, LOGO_PALE],
+    [logo("PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT", LOGO_BASES, [LOGO_BIG, LOGO_BIG, LOGO_SMALL, LOGO_PALE],
+          "big lines in the narrow big font of it, fr and tr (the English one is too wide for KUNINGA)"),
+     logo("PREERIA / KUNINGA / TEEKOND / TÜHIK", LOGO_BASES, [LOGO_BIG, LOGO_BIG, LOGO_SMALL, LOGO_PALE],
           "the pale line as the key's name only (SPACE)")],
     room=LOGO_ROOM,
+    review=Review(revised="PREERIA KUNINGA big, TEEKOND small under it (owner); big U and G built from tr's "
+                          "second-line U and Ğ, lengthened by their straight stem rows",
+                  ask="the pale line: VAJUTA TÜHIKUT (its V, H and K are built: V close to U, K 3 px wide) or "
+                      "TÜHIK (the key's name only)?",
+                  recommend="VAJUTA TÜHIKUT: it says what to do, as the English does"),
 )
 
 RECIPES = [CALICO, BOARD, LOGO, THE_END, BOSS, OUTLAW]
