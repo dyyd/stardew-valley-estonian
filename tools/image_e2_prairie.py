@@ -153,17 +153,15 @@ CALICO = Recipe(
     TextArea("e2-calico", CURSORS, (442, 386, 507, 436), 394, "PANUS 10", button_alphabet(B1), spacing=1, space=5,
              context=(436, 381, 512, 440)),
     [calico_option("PANE 10 / PANE 100 / VALMIS / KALIKO", "PANE: put (your stake) in, as ru Поставить"),
-     calico_option("PAKU 10 / PAKU 100 / VALMIS / KALIKO", "PAKU: offer, bid (K built from R)")],
+     ],
     room=CALICO_ROOM,
     note="The Calico Spin slot machine in the casino: the two top buttons spin the reels for a stake of 10 or "
          "100 club coins (the game names them Bet10 / Bet100; de Einsatz, fr Miser, pt Apostar, ru Поставить), "
          "DONE leaves. The title is one static image on the sheet, its colour gradient baked into the pixels: no "
          "other frame or copy exists. The variants widen the buttons for longer words; the clean base keeps the "
          "English ones.",
-    review=Review(revised="PANE first (PANUS dropped), PAKU rendered as the owner's alternative, title KALIKO",
-                  ask="PANE or PAKU on the stake buttons?",
-                  recommend="PANE: a slot machine takes a stake, nobody bids (PAKU is an auction or poker word); "
-                            "PANE is what ru (Поставить) and pt (Apostar) say"),
+    review=Review(revised="owner approved PANE (PAKU dropped), title KALIKO",
+                  approved="PANE 10 / PANE 100 / VALMIS / KALIKO"),
 )
 
 
@@ -201,6 +199,7 @@ THE_END = Recipe(
              context=(234, 1755, 277, 1783)),
     [Option("LÕPP"), Option("LÕPP", {"base": 1776}, note="one row lower")],
     room=((244, 1759, 266, 1779),),
+    review=Review(approved="LÕPP"),
 )
 
 # --- the speech bubbles (boss 608,1730,32,28; outlaw 576,1793,62,30) ------------------------------------------
@@ -269,36 +268,55 @@ BOSS = Recipe(
     [boss("PUHAS / SÜDA / PÄÄSTAB / MU", (1733, 1741, 1749, 1755),
           "owner's text: no row to spare, the first and last lines touch the outline's curve")],
     room=BOSS_ROOM,
-    review=Review(revised="owner's text PUHAS / SÜDA / PÄÄSTAB / MU, without the exclamation mark"),
+    review=Review(revised="owner's text PUHAS / SÜDA / PÄÄSTAB / MU, without the exclamation mark",
+                  approved="PUHAS / SÜDA / PÄÄSTAB / MU"),
 )
 
 LEFT_C, RIGHT_C = 592, 624
-OUTLAW_ROOM = ((580, 1794, 605, 1820), (611, 1794, 638, 1820))
+# the pale insides as far as the English letters go (TAKE ME from x 578, ENDS from x 610), a pale column kept
+# next to the outline
+OUTLAW_ROOM = ((578, 1794, 606, 1820), (610, 1794, 638, 1820))
 
 
-def outlaw(text: str, left, right, note: str = "") -> Option:
-    return Option(text, {"lines": tuple((b, LEFT_C) for b in left) + tuple((b, RIGHT_C) for b in right)},
-                  note=note)
+def outlaw(text: str, left, right, note: str = "", shift=(), **over) -> Option:
+    """``shift``: per right-hand line, px to move it from the bubble's centre."""
+    rs = tuple((b, RIGHT_C + (shift[i] if i < len(shift) else 0)) for i, b in enumerate(right))
+    return Option(text, {"lines": tuple((b, LEFT_C) for b in left) + rs, **over}, note=note)
 
 
-# LÕPEB's tilde takes three rows over the second line and SIIN's comma two under the third: one row too many
-RIGHT_BASES = (1798, 1807, 1813, 1820)
-SHORT_RIGHT = (1798, 1804, 1810, 1818)  # SIIN ON / SU TEE / OTS, / KAUBOI: no accent
+def tilde_on(get, ch: str) -> Letter:
+    """``ch`` with the 4 px wave right on top of it (no empty row): for a line with no row to spare."""
+    g = get(ch)
+    top = min(y for _, y in g.glyph.px)
+    return px_letter(g, {(1, top - 2): INK, (3, top - 2): INK, (0, top - 1): INK, (2, top - 1): INK})
+
+
+OUTLAW_LETTERS = Alphabet(BUBBLE.words, build={
+    **BUBBLE.build,
+    "Õ": ("Õ: O (YOU'LL) with the 4 px tilde right on top of it", lambda g: tilde_on(g, "O")),
+    # HERE,'s comma hangs two rows under the line; one row up it leaves an empty row over the next line
+    ",": ("comma (HERE,) one row higher, starting on the baseline", lambda g: union((g(","), 0, -1))),
+}, derive=False)
+
+
+# The owner's text (round 3): ELUSALT / SA MIND / EI PÜÜA on the left bubble, SINU TEE / LÕPEB / SIIN, / KAUBOI on
+# the right, as the English splits its two sentences. Word spaces 4 px (the English 2-3 px read as one word with
+# these 1 px letter gaps). Right bubble: Õ's tilde needs three rows over LÕPEB and SIIN's comma two under it, so the
+# lines sit with no row to spare: the tilde sits right on the O, an empty row under SINU TEE.
+LEFT_BASES = (1799, 1806, 1815)  # PÜÜA's dots two rows over it, an empty row between them and SA MIND
+RIGHT_BASES = (1798, 1806, 1812, 1819)
 OUTLAW = Recipe(
     "LooseSprites/Cursors@576,1793,62,30",
-    TextArea("e2-outlaw", CURSORS, (578, 1793, 640, 1821), 1799, "SIIN", BUBBLE, spacing=1, space=2,
+    TextArea("e2-outlaw", CURSORS, (578, 1793, 640, 1821), 1799, "SIIN", OUTLAW_LETTERS, spacing=1, space=4,
              context=(570, 1788, 646, 1826)),
-    [outlaw("ELUSALT / SA MIND / EI SAA! / SINU TEE / LÕPEB / SIIN, / KAUBOI", (1802, 1808, 1814), RIGHT_BASES,
-            "right bubble: the tilde and the comma need one row more than the bubble has"),
-     outlaw("ELUSALT / SA MIND / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI", (1802, 1808, 1814), SHORT_RIGHT,
-            "right bubble: here is your road's end, cowboy (no Õ)"),
-     outlaw("SA MIND / KÄTTE / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI", (1801, 1809, 1815), SHORT_RIGHT,
-            "left bubble: you won't catch me")],
+    [outlaw("ELUSALT / SA MIND / EI PÜÜA / SINU TEE / LÕPEB / SIIN, / KAUBOI", LEFT_BASES, RIGHT_BASES,
+            "owner's text; word spaces 4 px; the comma starts on the baseline so a row stays free above KAUBOI"),
+     outlaw("ELUSALT / SA MIND / EI PÜÜA / SINU TEE / LÕPEB / SIIN, / KAUBOI", LEFT_BASES, RIGHT_BASES,
+            "the same with 3 px word spaces, for comparison", space=3),
+     outlaw("ELUSALT / SA MIND / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI", (1802, 1808, 1814),
+            (1798, 1804, 1810, 1818), "the earlier text with 4 px word spaces, for comparison")],
     room=OUTLAW_ROOM,
-    review=Review(ask="the proposed text needs one row more than the right bubble has: which of the two fitting "
-                      "texts?",
-                  recommend="ELUSALT / SA MIND / EI SAA! / SIIN ON / SU TEE / OTS, / KAUBOI: it keeps the outlaw's "
-                            "'alive' as the English does"),
+    review=Review(revised="owner's new text and wider word spaces (4 px; the English letters' 2 px merged words)"),
 )
 
 # --- Prairie King pause board (353,1650,78,45) ------------------------------------------------------------------
@@ -368,7 +386,8 @@ BOARD = Recipe(
              context=(350, 1648, 434, 1697)),
     [board("LIIGU / TULISTA / TÜHIK / ESE")],
     room=BOARD_ROOM,
-    review=Review(revised="owner chose LIIGU / TULISTA / ESE; the alternatives are dropped"),
+    review=Review(revised="owner chose LIIGU / TULISTA / ESE; the alternatives are dropped",
+                  approved="LIIGU / TULISTA / TÜHIK / ESE"),
 )
 
 # --- Prairie King title logo (129,1744,95,66) -------------------------------------------------------------------
@@ -543,14 +562,11 @@ LOGO = Recipe(
              context=(124, 1739, 229, 1815)),
     [logo("PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT", LOGO_BASES, [LOGO_BIG, LOGO_BIG, LOGO_SMALL, LOGO_PALE],
           "big lines in the narrow big font of it, fr and tr (the English one is too wide for KUNINGA)"),
-     logo("PREERIA / KUNINGA / TEEKOND / TÜHIK", LOGO_BASES, [LOGO_BIG, LOGO_BIG, LOGO_SMALL, LOGO_PALE],
-          "the pale line as the key's name only (SPACE)")],
+     ],
     room=LOGO_ROOM,
     review=Review(revised="PREERIA KUNINGA big, TEEKOND small under it (owner); big U and G built from tr's "
-                          "second-line U and Ğ, lengthened by their straight stem rows",
-                  ask="the pale line: VAJUTA TÜHIKUT (its V, H and K are built: V close to U, K 3 px wide) or "
-                      "TÜHIK (the key's name only)?",
-                  recommend="VAJUTA TÜHIKUT: it says what to do, as the English does"),
+                          "second-line U and Ğ, lengthened by their straight stem rows; owner approved VAJUTA TÜHIKUT",
+                  approved="PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT"),
 )
 
 RECIPES = [CALICO, BOARD, LOGO, THE_END, BOSS, OUTLAW]
