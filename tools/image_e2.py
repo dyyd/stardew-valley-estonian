@@ -29,8 +29,10 @@ Every area with a clean base (``tools/image_clean.py``) gets a recipe in a ``too
 from __future__ import annotations
 
 import argparse
+import hashlib
 import html
 import json
+import re
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field, replace
 from pathlib import Path
@@ -618,6 +620,25 @@ def entries(images: Path) -> tuple[dict, dict]:
     return out, dec
 
 
+def stable_stem(region: str, seen: dict[str, int]) -> str:
+    """The file stem of a recipe's renders, from its region (a second recipe of the same region gets ``_2``): file
+    names that do not move when areas are added or removed, so the owner's picks keep pointing at the same render."""
+    base = "r-" + re.sub(r"[^A-Za-z0-9]+", "_", region).strip("_")
+    seen[base] = seen.get(base, 0) + 1
+    return base if seen[base] == 1 else f"{base}_{seen[base]}"
+
+
+def option_file(stem: str, label: str, used: set[str]) -> str:
+    """An option's render file, from its text (another option with the same text gets ``_2``, ``_3``)."""
+    name = f"{stem}.o{hashlib.sha1(label.encode('utf-8')).hexdigest()[:8]}"
+    n, out = 1, name
+    while out in used:
+        n += 1
+        out = f"{name}_{n}"
+    used.add(out)
+    return out + ".png"
+
+
 def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, only: list[str] | None = None) -> dict:
     d = out / "E2"
     d.mkdir(parents=True, exist_ok=True)
@@ -644,6 +665,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     worst: dict[str, str] = {}  # region -> its worst status (a region with two texts, e.g. sign and label, needs both)
     built: set = set()
     anchors: set = set()
+    stems: dict[str, int] = {}
     for gi, (asset, grs) in enumerate(sorted(groups.items())):
         nav.append(f'<a href="#g{gi}">{html.escape(asset)} ({len(grs)})</a>')
         body.append(f"<h2 id=g{gi}>{html.escape(asset)}</h2>")
@@ -660,7 +682,8 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             worst[r.region] = max(worst.get(r.region, "fits"), st, key=ORDER.index)
             en = content.image(r.asset, "en")
             vb = view_box(r, results, en)
-            stem = f"g{gi:02d}a{k:02d}"
+            stem = stable_stem(r.region, stems)
+            used: set[str] = set()
             image_clean.magnify(en, vb, scale).save(d / f"{stem}.en.png")
             base0 = base_image(content, r.asset) if getattr(r, "clean", True) else (results[0].base if results else en)
             en_bands = bands(en, base0, _region_rect(r))
@@ -669,12 +692,13 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             figs.append(_fig(f"{stem}.clean.png", "clean base" if getattr(r, "clean", True) else "English cleared"))
             rep = []
             for j, res in enumerate(results):
-                image_clean.magnify(res.image, vb, scale).save(d / f"{stem}.c{j}.png")
-                figs.append(_fig(f"{stem}.c{j}.png", caption(res, en_bands)))
+                file = option_file(stem, res.label, used)
+                image_clean.magnify(res.image, vb, scale).save(d / file)
+                figs.append(_fig(file, caption(res, en_bands)))
                 built.update((r.region, ch) for ch, how in res.sources if how.startswith("built"))
                 rep.append({"text": res.label, "fits": res.fits, "outside": res.outside, "width": res.width,
                             "room": res.room_w, "missing": res.missing, "error": res.error,
-                            "sources": res.sources, "bands": res.bands, "file": f"{stem}.c{j}.png",
+                            "sources": res.sources, "bands": res.bands, "file": file,
                             "superseded": res.superseded, "blank": res.blank,
                             "fingerprints": fingerprints(r, res)})
             owner = r.decided or decided.get(r.region, "")

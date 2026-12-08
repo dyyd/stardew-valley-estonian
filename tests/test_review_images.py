@@ -2,6 +2,7 @@
 the feedback API and decisions.json sync. Invented areas and texts only (never game text or art)."""
 
 import json
+import re
 import threading
 import urllib.error
 import urllib.request
@@ -83,6 +84,8 @@ def imgdir(tmp_path, monkeypatch):
         (d / "previews" / page).mkdir(parents=True)
         (d / "previews" / page / "index.html").write_text(html)
         (d / "previews" / page / "g00a00.c0.png").write_bytes(b"\x89PNG fake")
+        for src in re.findall(r'src="([^"]+)"', html):  # every render the page names is on disk
+            (d / "previews" / page / src).write_bytes(b"\x89PNG fake")
     (d / "previews" / "E2" / "report.json").write_text(json.dumps(E2_REPORT))
     pack = tmp_path / "pack"
     pack.mkdir()
@@ -160,6 +163,7 @@ def test_manifest_json_wins_over_the_html(imgdir):
     (d / "previews" / "D" / "manifest.json").write_text(json.dumps({"version": 1, "areas": [
         {"anchor": "x", "regions": [f"{A}@40,40,10,5"], "images": [
             {"file": "m.png", "role": "candidate", "label": "VAIT", "fits": True}]}]}))
+    (d / "previews" / "D" / "m.png").write_bytes(b"\x89PNG fake")
     c = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@40,40,10,5"]
     assert c["status"] == "wip" and c["phases"] == ["D"]
     assert c["images"]["groups"][0]["images"][0]["src"] == "/img/page/D/m.png"
@@ -639,3 +643,34 @@ def test_options_their_recipe_replaced_are_superseded_and_a_pick_of_one_reopens_
     _report_with(imgdir, c0={"superseded": "owner: new lettering"})
     sign = by_id(im.build_cards(imageset(imgdir).load()))["Maps/spring_village@10,10,20,8"]
     assert sign["texts"]["approved"] is None
+
+
+def test_a_staged_rebuild_is_shown_and_approving_it_stores_its_fingerprint(imgdir, tmp_path):
+    """make_textures left a differing rebuild in its staging folder (the pack is unchanged): the card shows it next
+    to the approved pack image, and "Approve this rebuild" stores its fingerprint in the DB."""
+    from sdvet import image_fingerprints as fp
+    d, tex = imgdir
+    built_fps(tex.parent, "a" * 16)  # the pack: the approved pixels
+    staging = tex.parent.parent / ".pack.staging"
+    staging.mkdir()
+    (staging / "Text_go-label.png").write_bytes((tex.parent / "Text_go-label.png").read_bytes())
+    (staging / fp.BUILT).write_text(json.dumps({"version": 1, "areas": {GO: {
+        "card": f"{A}@0,0,10,5", "file": "Text_go-label.png", "fingerprint": "c" * 16, "recipe": "r2",
+        "status": "changed", "causes": ["recipe change (tools/x.py)"]}}}))
+    store = Store(tmp_path / "s.db")
+    fp.db_store(store.db, {GO: {"card": f"{A}@0,0,10,5", "fingerprint": "a" * 16, "approved": "2026-01-01",
+                                "by": "seed"}})
+    images = im.Images(store.db, imageset(imgdir), sync_decisions=False)
+    card = by_id(images.cards())[f"{A}@0,0,10,5"]
+    x = card["fingerprints"][0]
+    assert x["staged"] and x["status"] == "changed" and x["approved"] == "a" * 16 and x["fingerprint"] == "c" * 16
+    assert x["img"]["src"] == "/img/staging/Text_go-label.png" and x["approved_img"]["src"] == "/img/pack/Text_go-label.png"
+    assert card["status"] == "wip" and "rebuild differs" in card["why"][0]
+    assert images.static("staging/Text_go-label.png") is not None
+    st, res = images.save({"area": f"{A}@0,0,10,5", "action": "approve",
+                           "choice": {"page": "staging", "file": "Text_go-label.png", "label": "rebuild"}})
+    assert st == 200 and res["fingerprints_approved"] == [GO]
+    rec = fp.db_load(store.db)[GO]
+    assert rec["fingerprint"] == "c" * 16 and rec["recipe"] == "r2"
+    x = res["card"]["fingerprints"][0]
+    assert x["status"] == "approved" and x["pending_install"]  # until make_textures installs it

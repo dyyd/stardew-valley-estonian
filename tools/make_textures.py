@@ -1,7 +1,7 @@
 """Generate the Estonian button textures by cutting letters out of the vanilla language variants.
 
 Usage (from the repo root):
-    uv run python tools/make_textures.py [--content CONTENT_UNPACKED] [--out src/sdvet/pack_assets]
+    uv run python tools/make_textures.py [--content CONTENT_UNPACKED] [--out src/sdvet/pack_assets] [--db STRINGS_DB]
     uv run python tools/make_textures.py --dump de-DE      # print the glyph segmentation of one variant
 
 Needs the fully unpacked game content (StardewXnbHack output, PNG files). Writes:
@@ -15,12 +15,19 @@ rectangle the pixels that are identical in ALL variants are frame/background ("u
 that is not the button's background colour belongs to the text of that variant. Text pixels are cut into glyphs
 at empty columns, glyphs (with their own anti-aliasing, taken from the same normal/hover state) are laid out
 left to right and centred, and the English text pixels are reset to the background colour first.
+
+A run is atomic (``write_all``): it renders into ``.pack_assets.staging`` next to ``--out`` and replaces ``--out`` only
+when every piece matches its approved fingerprint (the committed file, plus the master DB's approvals with
+``--db``). On a difference ``--out`` stays as it was and the rebuild stays in the staging folder, where the Images
+tab shows it next to the approved image with "Approve this rebuild"; approving stores the fingerprint in the DB and
+the next run (with ``--db``) passes.
 """
 
 from __future__ import annotations
 
 import argparse
 import json
+import shutil
 from collections import Counter
 from pathlib import Path
 
@@ -534,6 +541,8 @@ def main(argv: list[str] | None = None) -> None:
                     help="write the textures even when an area differs from its approved fingerprint "
                          "(local testing only: sdvet.build and releases refuse them)")
     ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
+    ap.add_argument("--db", type=Path, help="master DB: its approved fingerprints (the Images tab's) count too, the "
+                                            "newer approval of a piece winning over the committed file")
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
     if a.dump_lang:
@@ -543,7 +552,7 @@ def main(argv: list[str] | None = None) -> None:
         dump(a.content, a.dump, a.buttons)
         return
     try:
-        write_all(a.content, a.out, a.allow_changed)
+        write_all(a.content, a.out, a.allow_changed, approved_fingerprints(a.db))
     except TextureError as e:
         raise SystemExit(f"error: {e}")
 
@@ -571,45 +580,91 @@ def write_text_areas(content: Path, out: Path, areas: list | None = None) -> lis
     return entries
 
 
-def write_all(content: Path, out: Path, allow_changed: bool = False) -> list[dict]:
+def staging_dir(out: Path) -> Path:
+    """Where a rebuild is made before it replaces ``out``: ``.<out name>.staging`` next to it (the Images tab shows a
+    rebuild left there, sdvet.review.images)."""
+    return out.parent / f".{out.name}.staging"
+
+
+def write_all(content: Path, out: Path, allow_changed: bool = False, approved: dict | None = None,
+              staging: Path | None = None) -> list[dict]:
     """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
     ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
-    ``target`` None = the custom language button (its asset name is chosen by the build)."""
-    out.mkdir(parents=True, exist_ok=True)
-    old = out / "textures.json"
-    if old.exists():  # every run starts empty: nothing of an earlier run is shipped again
-        for t in json.loads(old.read_text(encoding="utf-8")):
-            (out / t["file"]).unlink(missing_ok=True)
-        old.unlink()
-    (out / "fingerprints.json").unlink(missing_ok=True)
+    ``target`` None = the custom language button (its asset name is chosen by the build).
+
+    Atomic: everything is rendered into ``staging`` (default ``staging_dir(out)``) and checked against the approved
+    fingerprints (``approved``, default the committed file); only when they all match (or ``allow_changed``) does it
+    replace the textures in ``out``. On a difference ``out`` is left exactly as it was and the rebuild stays in
+    ``staging`` with its ``fingerprints.json``, so the Images tab can show it for approval."""
+    staging = staging or staging_dir(out)
+    if staging.exists():
+        shutil.rmtree(staging)
+    staging.mkdir(parents=True)
     entries = []
 
     def save(img: Image.Image, name: str, target: str | None, action: str, area: Rect | None = None):
-        img.save(out / name)
+        img.save(staging / name)
         entries.append({"file": name, "target": target, "action": action,
                         "area": None if area is None else [area[0], area[1], area[2] - area[0], area[3] - area[1]],
                         "size": list(img.size)})
-        print(f"wrote {out / name} {img.size}")
+        print(f"rendered {name} {img.size}")
 
     save(make_language_button(content), "LanguageButton.png", None, "Load")
     save(make_title_buttons(content), "TitleButtons.png", "Minigames/TitleButtons", "Load")
     for name, asset, variant, window in VARIANT_PATCHES:
         img, area = variant_patch(content, asset, variant, window)
         save(img, name, asset, "EditImage", area)
-    entries += write_text_areas(content, out)
-    (out / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
-    check_fingerprints(content, out, entries, allow_changed)
+    entries += write_text_areas(content, staging)
+    (staging / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    try:
+        check_fingerprints(content, staging, entries, allow_changed, approved)
+    except TextureError as e:
+        raise TextureError(f"{e}\n{out} is unchanged; the rebuild is kept in {staging} (the Images tab shows it next "
+                           "to the approved image: approve it there, then run this again)") from e
+    install(staging, out)
     return entries
 
 
-def check_fingerprints(content: Path, out: Path, entries: list[dict], allow_changed: bool = False) -> list:
+def install(staging: Path, out: Path) -> None:
+    """Replace the textures in ``out`` by the checked rebuild in ``staging`` (nothing of an earlier run stays)."""
+    out.mkdir(parents=True, exist_ok=True)
+    old = out / "textures.json"
+    if old.exists():
+        for t in json.loads(old.read_text(encoding="utf-8")):
+            (out / t["file"]).unlink(missing_ok=True)
+        old.unlink()
+    (out / "fingerprints.json").unlink(missing_ok=True)
+    for f in sorted(staging.iterdir()):
+        if f.name not in ("textures.json", "fingerprints.json"):
+            shutil.copy2(f, out / f.name)
+    for f in ("fingerprints.json", "textures.json"):  # the index last: a half-installed pack has none
+        shutil.copy2(staging / f, out / f)
+    shutil.rmtree(staging)
+    print(f"installed {len(json.loads((out / 'textures.json').read_text(encoding='utf-8')))} textures in {out}")
+
+
+def approved_fingerprints(db: Path | None) -> dict:
+    """The approved fingerprints: the committed file, merged with the master DB's when ``db`` has any (the Images
+    tab stores approvals there; the newer approval of a key wins)."""
+    from sdvet import image_fingerprints as fp
+
+    committed = fp.load()
+    if db is None or not db.expanduser().is_file():
+        return committed
+    from sdvet.db import Store
+
+    return fp.merge(committed, fp.db_load(Store(db.expanduser(), readonly=True).db))
+
+
+def check_fingerprints(content: Path, out: Path, entries: list[dict], allow_changed: bool = False,
+                       approved: dict | None = None) -> list:
     """Fingerprint every packaged piece (sdvet.image_fingerprints), write ``fingerprints.json`` and compare with the
-    approved fingerprints in git: a difference raises (listing the pieces and the likely causes) unless
-    ``allow_changed`` (local testing only)."""
+    approved fingerprints (default: the committed file): a difference raises (listing the pieces and the likely
+    causes) unless ``allow_changed`` (local testing only)."""
     from sdvet import image_fingerprints as fp
 
     records = fp.built_records(entries, out, content)
-    mismatches = fp.compare(records, fp.load(), content)
+    mismatches = fp.compare(records, fp.load() if approved is None else approved, content)
     fp.write_built(out, records, mismatches)
     if mismatches:
         if not allow_changed:

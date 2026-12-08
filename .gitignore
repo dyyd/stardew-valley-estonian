@@ -22,5 +22,6 @@ pack/
 *.zip
 # Generated from vanilla game art by tools/make_textures.py and tools/make_glyphs.py (glyphs/); regenerate locally.
 src/sdvet/pack_assets/
+src/sdvet/.pack_assets.staging/
 # Release builds (zip, checksum, notes): uploaded to GitHub Releases, not committed.
 dist/
