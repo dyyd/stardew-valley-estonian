@@ -377,12 +377,16 @@ IMAGE_BREAK = re.compile(r"\s*/\s*")
 
 def image_joined(et: str) -> str:
     """An image text with its line breaks removed: "ZUZU / LINNA" -> "ZUZULINNA" (a compound split over lines)."""
-    return IMAGE_BREAK.sub("", et)
+    return IMAGE_BREAK.sub("", IMAGE_HYPHEN_BREAK.sub("", et))
+
+
+IMAGE_HYPHEN_BREAK = re.compile(r"-\s*/\s*")  # "Kal- / maar": a word hyphenated over two lines
 
 
 def image_loose(et: str) -> str:
-    """An image text for comparing with copies of its line: line breaks as spaces, lower case, no end stop."""
-    return norm(re.sub(r"\s+", " ", IMAGE_BREAK.sub(" ", et)).lower())
+    """An image text for comparing with copies of its line: hyphenated words joined, other line breaks as spaces,
+    lower case, no end stop."""
+    return norm(re.sub(r"\s+", " ", IMAGE_BREAK.sub(" ", IMAGE_HYPHEN_BREAK.sub("", et))).lower())
 
 
 def unmasked(v: str) -> str:

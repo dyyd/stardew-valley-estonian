@@ -68,7 +68,11 @@ TEXTURES = [{"file": "Text_go-label.png", "target": A, "action": "EditImage", "a
 
 
 @pytest.fixture
-def imgdir(tmp_path):
+def imgdir(tmp_path, monkeypatch):
+    # what ships comes from the recipes (never textures.json): the fixture's recipes are TEXTURES
+    monkeypatch.setattr(im, "recipe_patches", lambda: ([dict(t) for t in TEXTURES], "from the recipes"))
+    monkeypatch.delenv(im.PAGES_ENV, raising=False)
+    monkeypatch.setattr(im, "DEFAULT_PAGES", ())
     d = tmp_path / "images"
     (d / "crops").mkdir(parents=True)
     (d / "inventory.json").write_text(json.dumps(INVENTORY))
@@ -184,13 +188,41 @@ def test_cards_group_copies_and_derive_status_from_the_sources(imgdir):
                                                "todo": 1}
 
 
-def test_recipes_are_the_fallback_without_textures_json(imgdir, monkeypatch):
+def test_status_comes_from_the_recipes_and_a_stale_textures_json_is_only_noted(imgdir):
     d, tex = imgdir
-    tex.unlink()
-    monkeypatch.setattr(im, "recipe_patches", lambda: (TEXTURES, "from the recipes"))
+    tex.write_text(json.dumps([]))  # made before the go-label recipe: the status must not depend on it
     data = im.ImageSet(d, textures=tex).load()
     assert "from the recipes" in data["notes"]
+    assert any("stale" in n and "Text_go-label.png" in n for n in data["notes"])
     assert by_id(im.build_cards(data))[f"{A}@0,0,10,5"]["status"] == "in_pack"
+    tex.unlink()  # a machine without textures.json derives the same
+    assert by_id(im.build_cards(im.ImageSet(d, textures=tex).load()))[f"{A}@0,0,10,5"]["status"] == "in_pack"
+
+
+def test_a_whole_sheet_load_ships_no_particular_area(imgdir, monkeypatch):
+    d, tex = imgdir
+    monkeypatch.setattr(im, "recipe_patches", lambda: ([{"file": "Sheet.png", "target": A, "action": "Load",
+                                                         "area": None}], "from the recipes"))
+    cards = by_id(im.build_cards(im.ImageSet(d, textures=tex).load()))
+    assert cards[f"{A}@80,0,10,5"]["status"] == "keep"  # the brand mark on that sheet stays as drawn
+    assert cards[f"{A}@0,0,10,5"]["status"] != "in_pack"
+
+
+def test_pages_default_to_the_newest_copy_and_the_env(imgdir, tmp_path, monkeypatch):
+    import os
+    import time
+
+    d, tex = imgdir
+    export = tmp_path / "export" / "previews" / "E2"
+    export.mkdir(parents=True)
+    (export / "index.html").write_text("<div class=area id=x><b>new</b></div>")
+    later = time.time() + 60
+    os.utime(export / "index.html", (later, later))
+    monkeypatch.setattr(im, "DEFAULT_PAGES", (tmp_path / "export" / "previews",))
+    assert im.ImageSet(d, textures=tex).page_paths()["E2"] == export / "index.html"
+    assert im.ImageSet(d, textures=tex).page_paths()["D"] == d / "previews" / "D" / "index.html"
+    monkeypatch.setenv(im.PAGES_ENV, str(tmp_path / "export" / "previews"))
+    assert set(im.ImageSet(d, textures=tex).page_paths()) == {"E2"}
 
 
 def test_tool_lists_are_read_without_importing():
