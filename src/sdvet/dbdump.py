@@ -14,6 +14,8 @@ translations) that any copy of the game has and ``sdvet.extract`` reads again:
   asset path or the event command): dropped; ``en_hash`` stays, so the restore can tell whether the game changed.
 - ``glossary.term_en``, ``glossary.de``, ``glossary.ru``: the English term and the official translations of it (the same
   values as the row's ``en`` and ``sources``): dropped, restored from the strings row of the same asset and key.
+- ``image_feedback.text``, ``.choice``, ``.meta``, ``.resolution`` (image review, issue #73): comments and texts that
+  can quote the text drawn in the game's images: dropped (restored empty); who did what on which area, and when, stays.
 - Any text we keep (``candidates.text``, ``reviews.text``, ``glossary.et_final`` and the ``text`` of each
   ``glossary.et_candidates`` entry) that *is* a game line or *contains* one: a machine draft identical to the
   English or the German (names, "OK", untranslated lines), or a draft that echoes the English sentence. That line is
@@ -47,6 +49,9 @@ FORMAT = 1
 STRIPPED = {
     "strings": ("en", "sources", "speaker"),
     "glossary": ("term_en", "de", "ru"),
+    # image review (sdvet.review.images): comments, chosen texts and imported decisions.json notes can quote the text
+    # drawn in the game's images; only the master database keeps them
+    "image_feedback": ("text", "choice", "meta", "resolution"),
 }
 # Columns of our own text that may contain a game line: such a line becomes a {"ref": lang} part.
 REF_TEXT = {"candidates": ("text",), "reviews": ("text",), "glossary": ("et_final", "et_candidates")}
@@ -59,6 +64,8 @@ KNOWN = {
     "reviews": {"id", "string_id", "action", "text", "needed_edit", "naturalness", "created", "reviewer"},
     "glossary": {"id", "term_en", "asset", "key", "de", "ru", "et_candidates", "et_final", "status"},
     "calibration_sample": {"name", "pos", "string_id", "grp", "bin", "proofread_before", "signals", "created"},
+    "image_feedback": {"id", "area", "action", "choice", "text", "parent", "reviewer", "meta", "created", "resolved",
+                       "resolved_by", "resolution"},
 }
 LANGS = ("en", "de", "ru", "fr")
 MIN_EMBED = 15
@@ -69,6 +76,10 @@ WHY = {
     "glossary.term_en": "the English term (the row's strings.en)",
     "glossary.de": "the official German term (the row's strings.sources)",
     "glossary.ru": "the official Russian term (the row's strings.sources)",
+    "image_feedback.text": "image review comment or chosen text (may quote text drawn in the game's images)",
+    "image_feedback.choice": "the chosen render's label (may quote text drawn in the game's images)",
+    "image_feedback.meta": "an imported decisions.json entry (its notes quote the images' text)",
+    "image_feedback.resolution": "an agent's closing note (may quote the images' text)",
 }
 
 

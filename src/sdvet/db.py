@@ -50,6 +50,24 @@ CREATE TABLE IF NOT EXISTS reviews (
 );
 CREATE INDEX IF NOT EXISTS reviews_string ON reviews(string_id);
 CREATE INDEX IF NOT EXISTS candidates_string ON candidates(string_id);
+-- Image review (issue #73, sdvet.review.images): one row per reviewer action or comment on an image area. ``area``
+-- is the area's card id (the inventory id of its first region, "Asset/Name@x,y,w,h"). Rows are never deleted;
+-- an agent closes one by setting resolved_*.
+CREATE TABLE IF NOT EXISTS image_feedback (
+    id INTEGER PRIMARY KEY,
+    area TEXT NOT NULL,
+    action TEXT NOT NULL,      -- approve | changes | keep | defer | pending | comment | reply
+    choice TEXT,               -- approve: JSON {"page", "file", "label"} of the chosen candidate (null: a text only)
+    text TEXT,                 -- approve: the Estonian text chosen; others: the comment
+    parent INTEGER REFERENCES image_feedback(id),
+    reviewer TEXT,             -- owner-review (the tool), decisions.json (imported), or an agent's name
+    meta TEXT,                 -- JSON: e.g. the original decisions.json entry and its key
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    resolved TEXT,             -- when it was closed (NULL: open)
+    resolved_by TEXT,
+    resolution TEXT
+);
+CREATE INDEX IF NOT EXISTS image_feedback_area ON image_feedback(area);
 """
 
 

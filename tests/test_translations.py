@@ -206,14 +206,20 @@ def test_dump_strips_game_text_and_restore_rebuilds_the_database(tmp_path):
             status TEXT NOT NULL DEFAULT 'candidate', UNIQUE (asset, key));
         INSERT INTO glossary (term_en, asset, key, de, et_candidates, et_final)
             VALUES ('Date', 'Strings/UI', 'D', 'Dattel', '[{"text": "Dattel", "sources": ["ger"]}]', 'Datlid');
+        INSERT INTO image_feedback (area, action, text, choice, meta, reviewer, resolution)
+            VALUES ('Maps/Lake@1,2,3,4', 'changes', 'the GLOOMY POND sign', '{"label": "SOMBER TIIK"}',
+                    '{"note": "GLOOMY"}', 'owner-review', 'GLOOMY fixed');
     """)
     store.db.commit()
     dump = tmp_path / "dump"
     manifest = dbdump.dump(tmp_path / "live.db", dump)
     assert set(manifest["stripped"]) == {"strings.en", "strings.sources", "strings.speaker", "glossary.term_en",
-                                         "glossary.de", "glossary.ru"}
+                                         "glossary.de", "glossary.ru", "image_feedback.text", "image_feedback.choice",
+                                         "image_feedback.meta", "image_feedback.resolution"}
     blob = "".join(p.read_text(encoding="utf-8") for p in dump.rglob("*.jsonl"))
-    for line in ("Apple", "Banana", "Apfel", "Flimsy shoes", "Hello there", "Bye now", "Dattel", "Sneakers"):
+    assert "Maps/Lake@1,2,3,4" in blob  # who did what where stays
+    for line in ("Apple", "Banana", "Apfel", "Flimsy shoes", "Hello there", "Bye now", "Dattel", "Sneakers", "GLOOMY",
+                 "SOMBER"):
         assert line not in blob, line
     cand = [json.loads(x) for x in (dump / "tables" / "candidates.jsonl").read_text(encoding="utf-8").splitlines()]
     echo = next(c for c in cand if c["string_id"] == sid_ev and c["engine"] == "translategemma")
