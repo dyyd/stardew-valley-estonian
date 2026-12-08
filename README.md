@@ -8,7 +8,9 @@ requests. `tools/backup_db_branch.py` on main refreshes it from the master datab
 
 - `tables/<table>.jsonl`: every row of every table, one JSON object per line, ordered by primary key. All engine
   drafts (`candidates`), every review with reviewer, time and calibration labels (`reviews`), every quality score and
-  confidence (`scores`), the glossary decisions (`glossary`) and the calibration sample when there is one.
+  confidence (`scores`), the glossary decisions (`glossary`), the calibration sample when there is one, and the image
+  review: who decided what on which image area (`image_feedback`, without its texts), the image rows' status
+  (`image_texts`) and the approved image fingerprints (`image_fingerprints`).
 - `schema.sql`: the database's `CREATE` statements.
 - `manifest.json`: row counts, the stripped columns and why, and how many values hold references.
 - `restore.py`: rebuilds the database (standard-library Python only).

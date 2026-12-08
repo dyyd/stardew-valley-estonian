@@ -50,3 +50,48 @@ CREATE TABLE glossary (
 );
 CREATE INDEX reviews_string ON reviews(string_id);
 CREATE INDEX candidates_string ON candidates(string_id);
+CREATE TABLE image_feedback (
+    id INTEGER PRIMARY KEY,
+    area TEXT NOT NULL,
+    action TEXT NOT NULL,      -- approve | changes | keep | defer | pending | comment | reply
+    choice TEXT,               -- approve: JSON {"page", "file", "label"} of the chosen candidate (null: a text only)
+    text TEXT,                 -- approve: the Estonian text chosen; others: the comment
+    parent INTEGER REFERENCES image_feedback(id),
+    reviewer TEXT,             -- owner-review (the tool), decisions.json (imported), or an agent's name
+    meta TEXT,                 -- JSON: e.g. the original decisions.json entry and its key
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    resolved TEXT,             -- when it was closed (NULL: open)
+    resolved_by TEXT,
+    resolution TEXT
+);
+CREATE INDEX image_feedback_area ON image_feedback(area);
+CREATE TABLE image_texts (
+    string_id INTEGER PRIMARY KEY REFERENCES strings(id) ON DELETE CASCADE,
+    status TEXT NOT NULL,      -- in_pack | approved | wip | deferred | keep | todo (sdvet.review.images.STATUSES)
+    source TEXT,               -- where the Estonian comes from: recipe | transcription | review-tool | e2-recipe | ...
+    regions TEXT NOT NULL DEFAULT '[]',  -- JSON list of the inventory region ids of the area
+    why TEXT NOT NULL DEFAULT '[]',      -- JSON list: the Images tab's reasons for the status
+    synced TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE TABLE image_fingerprints (
+    key TEXT PRIMARY KEY,      -- the piece: "<target>@x,y,w,h" or "LanguageButton"
+    card TEXT,                 -- the Images tab card (images.json area id) it belongs to
+    file TEXT,                 -- the packaged PNG (Text_<id>.png, ...)
+    fingerprint TEXT NOT NULL, -- update_check.pixel_hash of its pixels
+    recipe TEXT, engine TEXT, fonts TEXT, source TEXT,  -- what it was built from (hashes)
+    approved TEXT,             -- YYYY-MM-DD
+    approved_by TEXT           -- owner-review, an agent, or "seed: ..."
+);
+CREATE TABLE consistency_decisions (
+    id INTEGER PRIMARY KEY,
+    group_key TEXT NOT NULL,   -- "seg:<en_key>" (sdvet.segments) or "line:<line_key>" (identical lines)
+    action TEXT NOT NULL,      -- canonical | accept | phrase | reopen
+    text TEXT,                 -- canonical/phrase: the Estonian chosen
+    en TEXT,                   -- the English segment, as shown
+    rows TEXT NOT NULL DEFAULT '[]',     -- JSON list of "asset:key" of the members when decided
+    reason TEXT,
+    applied TEXT,              -- JSON {"edited": [row ids], "image_requests": [image_feedback ids]}
+    reviewer TEXT,
+    created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+CREATE INDEX consistency_decisions_key ON consistency_decisions(group_key);

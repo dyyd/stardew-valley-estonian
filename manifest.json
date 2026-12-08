@@ -2,15 +2,25 @@
   "format": 1,
   "tables": {
     "candidates": 108664,
+    "consistency_decisions": 2,
     "glossary": 2010,
-    "reviews": 5220,
+    "image_feedback": 94,
+    "image_fingerprints": 92,
+    "image_texts": 147,
+    "reviews": 5361,
     "scores": 173906,
-    "strings": 15860
+    "strings": 16007
   },
   "stripped": {
+    "consistency_decisions.group_key": "the normalised English segment or line the decision is about",
+    "consistency_decisions.en": "the English segment as shown in the Consistency tab",
     "glossary.term_en": "the English term (the row's strings.en)",
     "glossary.de": "the official German term (the row's strings.sources)",
     "glossary.ru": "the official Russian term (the row's strings.sources)",
+    "image_feedback.choice": "the chosen render's label (may quote text drawn in the game's images)",
+    "image_feedback.text": "image review comment or chosen text (may quote text drawn in the game's images)",
+    "image_feedback.meta": "an imported decisions.json entry (its notes quote the images' text)",
+    "image_feedback.resolution": "an agent's closing note (may quote the images' text)",
     "strings.en": "the game's English line (copyrighted); en_hash is kept",
     "strings.sources": "the official de/ru/fr translations of the line (copyrighted)",
     "strings.speaker": "a character name read from the game files; sdvet.extract sets it again"
@@ -18,6 +28,6 @@
   "referenced": {
     "candidates": 2605,
     "glossary": 389,
-    "reviews": 1
+    "reviews": 2
   }
 }

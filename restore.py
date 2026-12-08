@@ -14,12 +14,21 @@ translations) that any copy of the game has and ``sdvet.extract`` reads again:
   asset path or the event command): dropped; ``en_hash`` stays, so the restore can tell whether the game changed.
 - ``glossary.term_en``, ``glossary.de``, ``glossary.ru``: the English term and the official translations of it (the same
   values as the row's ``en`` and ``sources``): dropped, restored from the strings row of the same asset and key.
+- ``image_feedback.text``, ``.choice``, ``.meta``, ``.resolution`` (image review, issue #73): comments and texts that
+  can quote the text drawn in the game's images: dropped (restored empty); who did what on which area, and when, stays.
+- ``consistency_decisions.group_key``, ``.en`` (Consistency tab, issue #90): the normalised English the decision is
+  about: dropped (restored empty); the decisions reach git through ``sdvet.segments export-decisions``.
 - Any text we keep (``candidates.text``, ``reviews.text``, ``glossary.et_final`` and the ``text`` of each
   ``glossary.et_candidates`` entry) that *is* a game line or *contains* one: a machine draft identical to the
   English or the German (names, "OK", untranslated lines), or a draft that echoes the English sentence. That line is
   replaced by a reference: the value becomes a list of strings and ``{"ref": "en"|"de"|"ru"|"fr"}`` parts, which the
   restore resolves against the same row's game text. Lines under ``MIN_EMBED`` characters are only replaced when the
   whole value equals them.
+
+- The image rows (group ``image``, ``sdvet.images_sync``): their ``strings.en`` is the transcription of the English
+  drawn in the image, so it is dropped like any other ``en``; their Estonian (``image-sync`` reviews) and
+  ``image_texts`` are kept. ``sdvet.extract`` does not make these rows, so the restore counts them under "not in
+  the game files" with empty English: run ``python -m sdvet.images_sync`` on the restored database to fill it again.
 
 Everything we made is kept: ids, asset, key, ``en_hash``, group, length limit, status, every candidate of every engine
 with its problems and time, every score (quality signals, confidence, agreement), every review with its action,
@@ -47,6 +56,13 @@ FORMAT = 1
 STRIPPED = {
     "strings": ("en", "sources", "speaker"),
     "glossary": ("term_en", "de", "ru"),
+    # image review (sdvet.review.images): comments, chosen texts and imported decisions.json notes can quote the text
+    # drawn in the game's images; only the master database keeps them
+    "image_feedback": ("text", "choice", "meta", "resolution"),
+    # Consistency tab decisions (sdvet.segments): the group key and the shown segment are the normalised English;
+    # the decisions themselves reach git through `sdvet.segments export-decisions` (data/consistency_accepted.json,
+    # data/phrases.json)
+    "consistency_decisions": ("group_key", "en"),
 }
 # Columns of our own text that may contain a game line: such a line becomes a {"ref": lang} part.
 REF_TEXT = {"candidates": ("text",), "reviews": ("text",), "glossary": ("et_final", "et_candidates")}
@@ -59,6 +75,18 @@ KNOWN = {
     "reviews": {"id", "string_id", "action", "text", "needed_edit", "naturalness", "created", "reviewer"},
     "glossary": {"id", "term_en", "asset", "key", "de", "ru", "et_candidates", "et_final", "status"},
     "calibration_sample": {"name", "pos", "string_id", "grp", "bin", "proofread_before", "signals", "created"},
+    "image_feedback": {"id", "area", "action", "choice", "text", "parent", "reviewer", "meta", "created", "resolved",
+                       "resolved_by", "resolution"},
+    # image rows (issue #76, sdvet.images_sync): the Images tab's status, sources, region ids and reasons; no game text
+    "image_texts": {"string_id", "status", "source", "regions", "why", "synced"},
+    # approved image fingerprints (issue #83, sdvet.image_fingerprints): piece keys, card ids, file names, hashes,
+    # dates and who approved; no game text (the same values are committed in data/translations/image-fingerprints.json)
+    "image_fingerprints": {"key", "card", "file", "fingerprint", "recipe", "engine", "fonts", "source", "approved",
+                           "approved_by"},
+    # Consistency tab decisions (issue #90): the chosen Estonian, member rows as asset:key, the owner's reason and what
+    # was applied; group_key and en (English) are stripped
+    "consistency_decisions": {"id", "group_key", "action", "text", "en", "rows", "reason", "applied", "reviewer",
+                              "created"},
 }
 LANGS = ("en", "de", "ru", "fr")
 MIN_EMBED = 15
@@ -69,6 +97,12 @@ WHY = {
     "glossary.term_en": "the English term (the row's strings.en)",
     "glossary.de": "the official German term (the row's strings.sources)",
     "glossary.ru": "the official Russian term (the row's strings.sources)",
+    "image_feedback.text": "image review comment or chosen text (may quote text drawn in the game's images)",
+    "image_feedback.choice": "the chosen render's label (may quote text drawn in the game's images)",
+    "image_feedback.meta": "an imported decisions.json entry (its notes quote the images' text)",
+    "image_feedback.resolution": "an agent's closing note (may quote the images' text)",
+    "consistency_decisions.group_key": "the normalised English segment or line the decision is about",
+    "consistency_decisions.en": "the English segment as shown in the Consistency tab",
 }
 
 

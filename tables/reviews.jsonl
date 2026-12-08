@@ -5218,3 +5218,144 @@
 {"id":5218,"string_id":9437,"action":"edit","text":"Kas jagad iga taluniku raha eraldi? Täna öösel jagatakse raha võrdselt. Kui meelt muudad, tule enne öö lõppu siia tagasi.","needed_edit":1,"naturalness":null,"created":"2026-12-07 07:08:40","reviewer":"owner-feedback"}
 {"id":5219,"string_id":9445,"action":"edit","text":"Kas ühendad kõigi talunike raha? Täna öösel pannakse kõigi raha kokku. Kui meelt muudad, tule enne öö lõppu siia tagasi.","needed_edit":1,"naturalness":null,"created":"2026-12-07 07:08:40","reviewer":"owner-feedback"}
 {"id":5220,"string_id":12683,"action":"edit","text":"Talunik","needed_edit":1,"naturalness":null,"created":"2026-12-07 07:08:40","reviewer":"owner-feedback"}
+{"id":5221,"string_id":15910,"action":"edit","text":"K","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5222,"string_id":15911,"action":"edit","text":"N","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5223,"string_id":15912,"action":"edit","text":"R","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5224,"string_id":15913,"action":"edit","text":"L","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5225,"string_id":15914,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5226,"string_id":15915,"action":"edit","text":"Kvaliteetsed seemned! Ainult Pierre'is","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5227,"string_id":15916,"action":"edit","text":"E","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5228,"string_id":15917,"action":"edit","text":[{"ref":"en"}],"needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5229,"string_id":15918,"action":"edit","text":"Otsitakse abilist","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5230,"string_id":15919,"action":"edit","text":"Päevik / Menüü / Vaheta / tööriista / Vaheta / tööriista / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Liigu / Tühista/ / Menüü / Liiguta / kursorit / menüüs / Kasuta / tööriista / Vaata / Emotsioonid / Liigu / Liiguta kursorit / Keri / menüüd | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Tühista/ / Menüü / Liigu / Kasuta / tööriista / Vaata / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs | Vaheta tööriista / Päevik / Keri / tööriistariba / Liigu / Liiguta / kursorit / menüüs | Menüü / Vaheta tööriista / Keri / tööriistariba / Meisterda / Vaata / Loobu/Menüü / Kasuta / Kursor / Keri menüüd / Emotsioonid | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Vaata / Liigu / Kasuta / tööriista / Tühista/ / Menüü / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5231,"string_id":15920,"action":"edit","text":"LIIGU: | VAATA:","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5232,"string_id":15921,"action":"edit","text":"KASUTA: | MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5233,"string_id":15922,"action":"edit","text":"V / P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5234,"string_id":15925,"action":"edit","text":"T","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5235,"string_id":15926,"action":"edit","text":"Pakk valmis!","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5236,"string_id":15927,"action":"edit","text":"PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5237,"string_id":15929,"action":"edit","text":"T","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5238,"string_id":15930,"action":"edit","text":"Kevad | Suvi | Sügis | Talv","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5239,"string_id":15932,"action":"edit","text":">>>","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5240,"string_id":15933,"action":"edit","text":"LÕPP","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5241,"string_id":15934,"action":"edit","text":"TUBLI!","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5242,"string_id":15935,"action":"edit","text":"T","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5243,"string_id":15936,"action":"edit","text":"LIIGU: | JOOKSE: | VAATA:","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5244,"string_id":15938,"action":"edit","text":"SEA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5245,"string_id":15939,"action":"edit","text":"KASUTA: | MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5246,"string_id":15940,"action":"edit","text":"UUS! | VALMIS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5247,"string_id":15942,"action":"edit","text":"LIIGU / TULISTA / TÜHIK / ESE","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5248,"string_id":15943,"action":"edit","text":"Uus tase","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5250,"string_id":15946,"action":"edit","text":"PANE 10 / PANE 100 / VALMIS / KALIKO","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5251,"string_id":15949,"action":"edit","text":"ELUSALT / SA MIND / EI PÜÜA / SINU TEE / LÕPEB / SIIN, / KAUBOI","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5252,"string_id":15950,"action":"edit","text":"KÜBARAD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5253,"string_id":15951,"action":"edit","text":"PUHAS / SÜDA / PÄÄSTAB / MU","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5254,"string_id":15952,"action":"edit","text":"NÄKKAB!","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5255,"string_id":15953,"action":"edit","text":"Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5256,"string_id":15955,"action":"edit","text":"Koostanud: x Morris","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5257,"string_id":15956,"action":"edit","text":"Rööpakärud","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5258,"string_id":15957,"action":"edit","text":"Kasvuhoone","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5259,"string_id":15958,"action":"edit","text":"Kullapesu","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5260,"string_id":15959,"action":"edit","text":"Buss","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5261,"string_id":15960,"action":"edit","text":"Sild","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5262,"string_id":15962,"action":"edit","text":"Liitu meiega. Õitse. / Kogukonna arendusprojektid / Pelikanilinn","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5263,"string_id":15963,"action":"edit","text":"OSTA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5264,"string_id":15964,"action":"edit","text":"Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5265,"string_id":15967,"action":"edit","text":"SEE ULUB / VIHMAS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5266,"string_id":15968,"action":"edit","text":"ZUZU / LINNA / EKSPRESS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5267,"string_id":15969,"action":"edit","text":"Ime / Coldstari / rantšos","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5268,"string_id":15970,"action":"edit","text":"Müsteerium","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5269,"string_id":15971,"action":"edit","text":"PREERIA / KUNINGA / TEEKOND / film","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5270,"string_id":15973,"action":"edit","text":"Väike / vapper / idu","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5271,"string_id":15974,"action":"edit","text":"Looduse / imed","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5272,"string_id":15975,"action":"edit","text":"MÜRIN","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5273,"string_id":15977,"action":"edit","text":"LIRTS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5274,"string_id":15978,"action":"edit","text":"Avastame / kirjut maailma","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5275,"string_id":15979,"action":"edit","text":"LÕPP","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5276,"string_id":15981,"action":"edit","text":"KRÄÄÄ","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5278,"string_id":15984,"action":"edit","text":"OAAS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5279,"string_id":15985,"action":"edit","text":"QI MÜNDID","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5280,"string_id":15986,"action":"edit","text":"POOD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5281,"string_id":15987,"action":"edit","text":"laat","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5282,"string_id":15988,"action":"edit","text":"PIERRE'I","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5283,"string_id":15989,"action":"edit","text":"JÕUD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5284,"string_id":15990,"action":"edit","text":"POOD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5285,"string_id":15991,"action":"edit","text":"pidu","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5286,"string_id":15992,"action":"edit","text":"Kal- / maar","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5287,"string_id":15993,"action":"edit","text":"FORELLI / PÜÜK","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5288,"string_id":15994,"action":"edit","text":"Liitu meiega. Õitse.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5289,"string_id":15995,"action":"edit","text":"N","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5290,"string_id":15997,"action":"edit","text":"VÄRSKED MUNAD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5291,"string_id":15998,"action":"edit","text":"ÜLES POOLE / sarbah","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5292,"string_id":15999,"action":"edit","text":"VÄLJAKUTSE","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5293,"string_id":16000,"action":"edit","text":"Tasuta / kaktus","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5294,"string_id":16001,"action":"edit","text":"KALA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5295,"string_id":16002,"action":"edit","text":"RT","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5296,"string_id":16003,"action":"edit","text":"SPAA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5297,"string_id":16004,"action":"edit","text":"Liitu. / Õitse.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5298,"string_id":16005,"action":"edit","text":"Pierre'i","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5299,"string_id":16006,"action":"edit","text":"PELIKANILINN","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5300,"string_id":16007,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5301,"string_id":16008,"action":"edit","text":"PILETID","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5302,"string_id":16009,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5303,"string_id":16011,"action":"edit","text":"KOER","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5304,"string_id":16012,"action":"edit","text":"RENTSEL","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5305,"string_id":16013,"action":"edit","text":"LAE / ELU / TÄIS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5306,"string_id":16014,"action":"edit","text":"TÄHEPIISA / KÕRTS | SÖÖK / JOOK","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5307,"string_id":16015,"action":"edit","text":"PELIKANILINN","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5308,"string_id":16016,"action":"edit","text":"Elu on  parem.    Joja. / otsas","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5309,"string_id":16017,"action":"edit","text":"SULETUD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5310,"string_id":16018,"action":"edit","text":"Elu on parem. Joja.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5311,"string_id":16019,"action":"edit","text":"KINO","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5312,"string_id":16020,"action":"edit","text":"AUK","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5313,"string_id":16021,"action":"edit","text":"K","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5314,"string_id":16022,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5315,"string_id":16023,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5316,"string_id":16024,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5317,"string_id":16025,"action":"edit","text":"P","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5318,"string_id":16027,"action":"edit","text":"K","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5319,"string_id":16028,"action":"edit","text":"JÄÄTIS","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5320,"string_id":16029,"action":"edit","text":"VÄRSKE JA ODAV","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5321,"string_id":16030,"action":"edit","text":"NOHU","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5322,"string_id":16031,"action":"edit","text":"ALE","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5323,"string_id":16032,"action":"edit","text":"MÄNGUD","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5324,"string_id":16033,"action":"edit","text":"KALA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5325,"string_id":16034,"action":"edit","text":"PIIM","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5326,"string_id":16035,"action":"edit","text":"LIHA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5327,"string_id":16036,"action":"edit","text":"ALE","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5328,"string_id":16037,"action":"edit","text":"SÜSI","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5329,"string_id":16038,"action":"edit","text":"Liitu meiega. / Õitse.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5330,"string_id":16039,"action":"edit","text":"MÜÜA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5331,"string_id":16041,"action":"edit","text":"TEATED","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5332,"string_id":16042,"action":"edit","text":"STARDEW VALLEY 0,8 km","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5333,"string_id":16044,"action":"edit","text":"Arendanud ConcernedApe","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5334,"string_id":16045,"action":"edit","text":"UUS / LAADI / KOOS / VÄLJU / TAGASI","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5335,"string_id":16046,"action":"edit","text":"VAHETA / PROFIILI / vaheta / profiili","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5336,"string_id":16048,"action":"edit","text":"MEMO","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5337,"string_id":16049,"action":"edit","text":"töö / paus","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5338,"string_id":16050,"action":"edit","text":"AJUT","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5339,"string_id":16051,"action":"edit","text":"Naerata. / Sa oled ｊga.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5340,"string_id":16052,"action":"edit","text":"t","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5341,"string_id":16053,"action":"edit","text":"koondatud","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5342,"string_id":16054,"action":"edit","text":"ｊga on elu parem.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
+{"id":5343,"string_id":16051,"action":"edit","text":"Naerata. / Sa oled Jojaga.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:12:28","reviewer":"image-sync"}
+{"id":5344,"string_id":16054,"action":"edit","text":"Jojaga on elu parem.","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:12:28","reviewer":"image-sync"}
+{"id":5345,"string_id":15919,"action":"edit","text":"Päevik / Menüü / Vaheta / tööriista / Vaheta / tööriista / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Liigu / Tühista/ / Menüü / Liiguta / kursorit / menüüs / Kasuta / tööriista / Vaata / Emotsioonid / Liigu / Liiguta kursorit / Keri / menüüd","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:53:08","reviewer":"image-sync"}
+{"id":5346,"string_id":15919,"action":"edit","text":"Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Tühista/ / Menüü / Liigu / Kasuta / tööriista / Vaata / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:53:16","reviewer":"image-sync"}
+{"id":5347,"string_id":15919,"action":"edit","text":"Vaheta tööriista / Päevik / Keri / tööriistariba / Liigu / Liiguta / kursorit / menüüs","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:53:38","reviewer":"image-sync"}
+{"id":5348,"string_id":15919,"action":"edit","text":"Menüü / Vaheta tööriista / Keri / tööriistariba / Meisterda / Vaata / Loobu/Menüü / Kasuta / Kursor / Keri menüüd / Emotsioonid","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:53:54","reviewer":"image-sync"}
+{"id":5349,"string_id":15919,"action":"edit","text":"Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Vaata / Liigu / Kasuta / tööriista / Tühista/ / Menüü / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:54:15","reviewer":"image-sync"}
+{"id":5350,"string_id":15978,"action":"edit","text":"Avastame meie elurikast maailma","needed_edit":null,"naturalness":null,"created":"2026-12-08 16:58:24","reviewer":"image-sync"}
+{"id":5351,"string_id":15993,"action":"edit","text":"FORELLI- / VÕISTLUS","needed_edit":null,"naturalness":null,"created":"2026-12-08 17:00:51","reviewer":"image-sync"}
+{"id":5352,"string_id":16030,"action":"edit","text":"KÖHA","needed_edit":null,"naturalness":null,"created":"2026-12-08 17:04:18","reviewer":"image-sync"}
+{"id":5353,"string_id":16049,"action":"edit","text":"Liitu meiega. Õitse. | töö / paus","needed_edit":null,"naturalness":null,"created":"2026-12-08 17:04:50","reviewer":"image-sync"}
+{"id":5354,"string_id":16053,"action":"edit","text":"VALLANDATUD","needed_edit":null,"naturalness":null,"created":"2026-12-08 17:05:15","reviewer":"image-sync"}
+{"id":5355,"string_id":15923,"action":"edit","text":"KREDIIT","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:17:31","reviewer":"image-sync"}
+{"id":5356,"string_id":15924,"action":"edit","text":"AEG","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:17:31","reviewer":"image-sync"}
+{"id":5357,"string_id":15955,"action":"edit","text":"Koostanud:","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:17:31","reviewer":"image-sync"}
+{"id":5358,"string_id":15962,"action":"edit","text":"Liitu. Õitse. / Kogukonna arendusprojektid / Pelikanilinn","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:17:31","reviewer":"image-sync"}
+{"id":5359,"string_id":7970,"action":"edit","text":"Kasutustingimused:^^Selle eseme aktiveerimisega nõustub kasutaja mitte pidama Joja Co.-d vastutavaks mis tahes elu- või varakahju eest, mis tuleneb Joja ÕITSE mööbli kasutamisest.^^Kasutaja on teadlik, et ühes või mitmes ÕITSE mööblieses võib leiduda testimata plastmaterjale, ning loobub igasugusest õigusest nõuda Joja Co.-lt vastutust tervisekahjude eest, mis on seotud kokkupuutega nimetatud plastmaterjalidega.^^Kasutaja loobub käesolevaga igasugusest õigusest nõuda Joja Co.-lt vastutust nn \"kehva töö\" eest ning nõustub, et kõik kehavigastused, mis tulenevad Joja ÕITSE mööbli purunemisest, pragunemisest, pulbristumisest, paindumisest, kinnikiilumisest, näpistamisest, läbitorkamisest või muust kasutamise soovimatust mõjust, on üksnes kasutaja vabatahtliku tegevuse tagajärg.^^   --Liitu. Õitse.--","needed_edit":1,"naturalness":null,"created":"2026-12-08 20:40:04","reviewer":"owner-decision"}
+{"id":5360,"string_id":15921,"action":"edit","text":"KASUTA: / MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
+{"id":5361,"string_id":15930,"action":"edit","text":"Kevad Suvi Sügis Talv","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
+{"id":5362,"string_id":15939,"action":"edit","text":"KASUTA: / MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
+{"id":5363,"string_id":15940,"action":"edit","text":"UUS! / VALMIS","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
