@@ -8,6 +8,7 @@ Coordinates are absolute pixels of the vanilla asset; boxes are (x0, y0, x1, y1)
 from __future__ import annotations
 
 from image_text import LATIN, Cutter, DrawnArea, Letter, Src, TextArea, mirror, part, union
+from make_textures import Glyph
 
 BILLBOARD = "LooseSprites/Billboard"
 CURSORS = "LooseSprites/Cursors"
@@ -164,8 +165,9 @@ def hint_letter(cut: Cutter, ch: str, src: dict[str, Src] | None = None) -> Lett
         "N": lambda: c("fr_menu", "N"),
         # J: the U's right stem and its two bottom rows
         "J": lambda: union((part(U, cols=(U.glyph.w - 1, U.glyph.w)), 0, 0), (part(U, rows=(-1, 1)), 0, 0)),
-        # Ü: the U with the dots of the tr Ü (YÜRÜME), one row above the capitals as in tr
-        "Ü": lambda: accent(U, part(c("tr_run", "Ü"), rows=(-9, -5))),
+        # Ü: as tr draws it (YÜRÜME): the U one row shorter than the capitals, an empty row, then tr's two dots
+        # (owner, 2026-12-08: a full-height U ran its left side up into the dots)
+        "Ü": lambda: union((part(U, rows=(-4, 1)), 0, 0), (part(c("tr_run", "Ü"), rows=(-6, -5)), 0, 0)),
     }
     return need(table, ch)()
 
@@ -227,9 +229,36 @@ def gamepad_letter(cut: Cutter, ch: str) -> Letter:
     return need(table, ch)()
 
 
-def _gp(id_, box, base, word, centre, langs=CM_LANGS):
-    return TextArea(id_, CONTROLLER, box, base, word, gamepad_letter, spacing=2, recolour="rank", langs=langs,
+def _gp(id_, box, base, word, centre, langs=CM_LANGS, letters=gamepad_letter):
+    return TextArea(id_, CONTROLLER, box, base, word, letters, spacing=2, recolour="rank", langs=langs,
                     copies=CM_COPIES, centre=centre, context=(505, 0, 725, 150))
+
+
+def shortened(letter: Letter, rows: tuple[int, int]) -> Letter:
+    """The letter without baseline rows rows[0]..rows[1]-1, the rows above them moved down to close the gap."""
+    n = rows[1] - rows[0]
+    return Letter(Glyph({(x, y + n if y < rows[0] else y): c for (x, y), c in letter.glyph.px.items()
+                         if not rows[0] <= y < rows[1]}), letter.src)
+
+
+def gamepad_menu_letter(cut: Cutter, ch: str) -> Letter:
+    """MENÜÜ (owner, Images tab 2026-12-08: the Ü looked shorter than the rest): hu's Ü draws its U a unit (2 rows)
+    shorter than the capitals to make room for the dots. Here every letter is 5 units: M, E and N lose one plain
+    unit (M and E a stem unit low down, N the unit where its diagonal repeats a column), the U part of Ü gains one
+    (its sides carried up), and the dots go one unit above the letters, with one empty unit between."""
+    g = gamepad_letter(cut, ch)
+    if ch in "ME":
+        return shortened(g, (-3, -1))
+    if ch == "N":
+        n = dict(g.glyph.px)
+        n.setdefault((7, -3), n.get((7, -2)))  # the diagonal pixel every variant shares (it counts as frame)
+        return shortened(Letter(Glyph({p: c for p, c in n.items() if c is not None}), g.src), (-5, -3))
+    if ch == "Ü":
+        acc, body, _gap = g.glyph.split_accent()
+        u = Letter(Glyph(dict(body.px)), g.src)
+        taller = union((u, 0, 0), (part(u, rows=(body.top, body.top + 2)), 0, -2))
+        return Letter(taller.glyph.with_accent(acc, 2), g.src)
+    return g
 
 
 GAMEPAD_HINTS = [
@@ -237,7 +266,7 @@ GAMEPAD_HINTS = [
     _gp("gamepad-hint-a-check", (513, 76, 587, 91), 89, "VAATA:", 550),
     _gp("gamepad-hint-b-tool", (598, 10, 672, 25), 23, "KASUTA:", 635),
     # every Latin variant (and ru-RU) draws a letter pixel at (642, 86): ja-JP shows it is text
-    _gp("gamepad-hint-b-menu", (598, 76, 672, 91), 89, "MENÜÜ:", 635, CM_LANGS + ("ja-JP",)),
+    _gp("gamepad-hint-b-menu", (598, 76, 672, 91), 89, "MENÜÜ:", 635, CM_LANGS + ("ja-JP",), gamepad_menu_letter),
 ]
 
 
@@ -287,9 +316,10 @@ def done_letter(cut: Cutter, ch: str) -> Letter:
     M = journal_letter(cut, "M")
     stem = part(M, cols=(3, 4))  # tr's right stem, solid ink
     # M: tr's 4 px M (a shaded pixel breaks its left stem) redrawn from its own ink pixels: two solid stems and
-    # the one-pixel V from the top of the left stem down to row 2 and up to the peak beside the right stem
-    return union((stem, -3, 0), (stem, 0, 0), (part(M, cols=(1, 2), rows=(-3, -2)), 0, 0),
-                 (part(M, cols=(2, 3), rows=(-4, -3)), 0, 0))
+    # a V of two diagonals, one pixel each, from the tops of the stems down to the second row, where they meet
+    # (owner, 2026-12-08: the old V went back up beside the right stem, so the M had only a left diagonal)
+    v = part(M, cols=(1, 2), rows=(-3, -2))
+    return union((stem, -3, 0), (stem, 0, 0), (v, 0, 0), (v, 1, 0))
 
 
 JOURNAL = [
@@ -372,7 +402,10 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
         "u": lambda: u,
         "e": lambda: cut.columns(summer, 241, 246),
         "i": lambda: cut.columns(invierno, 232, 234),
-        "g": lambda: cut.columns(spring, 213, 218),
+        # g: Spring's, without its faint shadow pixels (alpha under 50): ranked onto the autumn colours they came
+        # out as leaf orange under the g
+        "g": lambda: Letter(Glyph({p: c for p, c in cut.columns(spring, 213, 218).glyph.px.items() if c[3] >= 50}),
+                            cut.columns(spring, 213, 218).src),
         "s": lambda: cut.columns(herbst, 207, 211),
         "v": lambda: cut.columns(invierno, 228, 232),
         # T: hu's Tél; the end of its bar shares columns with the é
@@ -396,9 +429,14 @@ def season_letter(cut: Cutter, ch: str) -> Letter:
 # (210, 442) in spring); without it they count as frame and an English pixel stays next to the Estonian word.
 SEASON_LANGS = LATIN + ("zh-CN",)
 SUMMER_PAIR, SUMMER_SINGLE = (233, 438, 240, 440), (243, 438, 246, 440)
+# Fall's two big leaves (2x2, a dark and a light orange) lose their dark pixels to the ink clear (the dark orange
+# counts as ink); Sügis paints them back from the English art where they are (owner, 2026-12-08: the leaves
+# around Sügis should look like the original's). Its small one-pixel leaves stay on the clean base.
+FALL_LEAVES = (((189, 447, 191, 449), 0, 0), ((214, 450, 216, 452), 0, 0))
 SEASONS = [
     TextArea(f"season-names-{season}", CURSORS, SEASON_BOXES[season], SEASON_BASE[season], et, season_letter,
-             clear="ink", recolour="rank", spacing=0, langs=SEASON_LANGS, context=(184, 434, 256, 460))
+             clear="ink", recolour="rank", spacing=0, langs=SEASON_LANGS, context=(184, 434, 256, 460),
+             moves=FALL_LEAVES if season == "fall" else ())
     for season, et in (("spring", "Kevad"), ("fall", "Sügis"), ("winter", "Talv"))
 ]
 SEASONS.insert(1, TextArea(

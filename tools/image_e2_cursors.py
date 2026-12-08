@@ -250,8 +250,10 @@ def fish_alphabet(asset: str, dx: int, dy: int, first_en: str) -> Alphabet:
         "õ": ("õ: o with a 1 px zigzag tilde in its ink",
               lambda g: union((g("o"), 0, 0), (Letter(Glyph({(0, -5): FISH_W, (1, -6): FISH_W, (2, -5): FISH_W,
                                                              (3, -6): FISH_W}), None), 0, 0))),
-        "j": ("j: i's dot and stem going down into g's descender hook",
-              lambda g: union((part(g("g"), rows=(1, 4)), 0, 0), (g("i"), 2, 0))),
+        # j: a short hook (the i's stem one row below the baseline, then one pixel left): g's deep descender reached
+        # into the next instruction and sat over its letters like two dots (Vajuta over "riba")
+        "j": ("j: i's dot and stem, one row longer, with a one-pixel foot to the left",
+              lambda g: union((g("i"), 1, 0), (part(g("i"), rows=(0, 1)), 1, 1), (part(g("i"), rows=(0, 1)), 0, 2))),
     })
     alpha.g_src = g_src
     return alpha
@@ -273,7 +275,7 @@ class FishAlphabet(Alphabet):
 
 
 def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts: list[str],
-                review: Review | None = None) -> Recipe:
+                review: Review | None = None, superseded: dict | None = None) -> Recipe:
     alpha = FishAlphabet(asset, dx, dy, first_en)
     bases = (1342, 1350, 1362, 1370, 1381, 1389)
     lines = tuple((b + dy, 668 + dx) for b in bases)
@@ -284,21 +286,26 @@ def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts:
 
     def opt(t):
         white = sum(1 for line in t.split(" / ")[:4] for ch in line if ch != " ")
-        return Option(t, {"letters": Staged(alpha, t, white)})
+        return Option(t, {"letters": Staged(alpha, t, white)}, superseded=(superseded or {}).get(t, ""))
     return Recipe(region, area, [opt(t) for t in texts],
                   note="two rows per instruction as in English; the rules under them drawn back from the English art",
                   review=review)
 
 
+# One text for every copy of the board (owner, 2026-12-08: the action is holding the button, so "Vajuta", and all
+# similar images use the same translation). The game has two copies: the PC board in Cursors and the mobile one
+# in MobileAtlas; no controller variant of it exists (gamepads use the same Cursors board).
+FISH_TEXT = "Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"
+FISH_OLD = "Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"
 FISHING = [
     fish_recipe("LooseSprites/Cursors@645,1331,46,67", "LooseSprites/Cursors", 0, 0, "Click to",
-                ["Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"],
-                Review(approved="Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga")),
+                [FISH_OLD, FISH_TEXT],
+                Review(revised="owner: Vajuta, not Klõpsa (the button is held); the same text as the mobile board",
+                       approved=FISH_TEXT),
+                superseded={FISH_OLD: "owner (2026-12-08): Vajuta, the button is held"}),
     fish_recipe("LooseSprites/MobileAtlas_manually_made@181,2,45,65", "LooseSprites/MobileAtlas_manually_made",
-                -465, -1330, "Press to",
-                ["Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"],
-                Review(revised="owner: vajuta (Puuduta dropped)",
-                       approved="Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga")),
+                -465, -1330, "Press to", [FISH_TEXT],
+                Review(revised="owner: vajuta (Puuduta dropped); the same text as the PC board", approved=FISH_TEXT)),
 ]
 
 
@@ -411,21 +418,166 @@ HIT_LETTERS = Alphabet(
                                                (8, -29), (9, -29), (8, -28), (9, -28)})),
     }, derive=False)
 
+# --- HIT round 4 (owner, Images tab 2026-12-08, on NÄKKAB!): every letter as tall as Ä's body (25 rows: the cut
+# letters lose 5 of their straight rows, the drawn ones are drawn on 25 rows), Ä's dots one column right so they
+# sit centred over it, and the line slanted like the English italic. VÕTAB! the same, with Õ's tilde redrawn: its
+# left end now curves down (low, up over a hump, down, then up at the right end) where the old one rose from the
+# left like an upturned wave.
+HIT_TOP = -24  # core rows of the shorter letters: HIT_TOP..BOT (the outline adds one row above and below)
+
+
+def _row_map(y: int) -> int:
+    """A core row of the 30-row face on the 25-row one (the bottom row stays)."""
+    return BOT - round((BOT - y) * (BOT - HIT_TOP) / (BOT - TOP))
+
+
+def _squashed(letter: Letter, by: int = 5) -> Letter:
+    """The letter ``by`` rows shorter: one row at a time is taken out of the longest run of identical rows (straight
+    stems), the rows above it moved down."""
+    px = dict(letter.glyph.px)
+    for _ in range(by):
+        ys = sorted({y for _, y in px})
+        rows = {y: tuple(sorted((x, c) for (x, yy), c in px.items() if yy == y)) for y in ys}
+        best, run, start = (0, None), 1, ys[0]
+        for a, b in zip(ys, ys[1:]):
+            if b == a + 1 and rows[a] == rows[b]:
+                run += 1
+            else:
+                run, start = 1, b
+            if run > best[0]:
+                best = (run, b)  # (length, its lowest row)
+        if best[1] is None:
+            raise ValueError("no straight rows to take out")
+        cut = best[1]
+        px = {(x, y + 1 if y < cut else y): c for (x, y), c in px.items() if y != cut}
+    return Letter(Glyph(px), letter.src)
+
+
+def _drawn_short(ch: str) -> set:
+    f = _row_map
+    t = HIT_TOP
+    mid = f(-15)
+    return {
+        "I": _stem(1, t),
+        "H": _stem(1, t) | _stem(9, t) | _bar(1, 10, mid),
+        "N": _stem(1, t) | _stem(9, t) | _diag(2, t, 8, BOT),
+        "K": _stem(1, t) | _diag(3, mid, 9, t) | _diag(3, mid, 9, BOT),
+        "V": _diag(1, t, 5, BOT) | _diag(9, t, 5, BOT),
+        "B": (_stem(1, t) | _bar(1, 7, t) | _bar(1, 7, f(-16)) | _bar(1, 7, BOT - 1) | _stem(8, f(-27), f(-18))
+              | _stem(9, f(-14), f(-4))),
+        "S": (_bar(3, 9, t) | _stem(9, f(-27), f(-25)) | _stem(1, f(-27), f(-18)) | {(2, f(-28)), (2, f(-17))}
+              | _bar(3, 8, f(-16)) | _stem(9, f(-14), f(-5)) | {(8, f(-14)), (8, f(-4))} | _bar(2, 8, BOT - 1)
+              | _stem(1, f(-6), f(-4))),
+        "R": (_stem(1, t) | _bar(1, 7, t) | _bar(1, 7, f(-16)) | _stem(8, f(-27), f(-18)) | _diag(4, f(-14), 9, BOT)),
+        "!": _stem(1, t, f(-9)) | _bar(1, 2, -4) | {(1, -2), (2, -2)},
+    }[ch]
+
+
+def _hit_short(g, ch: str) -> Letter:
+    if ch in "IHNKVBSR!":
+        return _painted(_drawn_short(ch))
+    if ch == "Ä":  # HIT_LETTERS' Ä (already 5 rows shorter) with its dots one column right
+        a = g("Ä")
+        acc, body, _ = a.glyph.split_accent()
+        return Letter(Glyph({**body.px, **{(x + 1, y): c for (x, y), c in acc.px.items()}}), a.src)
+    if ch == "Õ":  # O 5 rows shorter, the tilde: left end low, a hump, a dip, the right end high
+        # (one row higher than the old tilde: an empty row between it and the O, as over Ä)
+        return _with(_shorter(g("O")), {(x, y - 1) for x, y in (
+            (2, -27), (3, -28), (3, -27), (4, -29), (4, -28), (5, -29), (6, -29), (6, -28), (7, -28), (7, -27),
+            (8, -27), (8, -28), (9, -28), (10, -29), (10, -28), (11, -29))})
+    return _squashed(g(ch))
+
+
+class HitShort(Alphabet):
+    """HIT_LETTERS on 25 rows (see above)."""
+
+    def __init__(self):
+        super().__init__([], derive=False)
+
+    def get(self, cut, ch, _stack=()):
+        try:
+            return _hit_short(lambda c: HIT_LETTERS(cut, c), ch), "25 rows: " + HIT_LETTERS.source(cut, ch)
+        except Exception as e:  # noqa: BLE001
+            raise it.TextureError(str(e)) from e
+
+
+@dataclass
+class Slanted(TextArea):
+    """The text set upright, then slanted: a row ``k`` rows above the baseline moves one column right (the English
+    HIT! leans one column every 3 rows); the line stays centred."""
+    slant: int = 0  # 0: upright (the options before round 4)
+    outline: tuple | None = None  # the letters' outline colour: redrawn round the slanted cores
+
+    def draw(self, cut, word=None, img=None, strict=True):
+        if not self.slant:
+            return it.render(cut, self, word, img, strict)
+        base = img.copy() if img is not None else None
+        up = it.render(cut, self, word, img, strict=False)
+        ref = base if base is not None else it.render(cut, self, "", None, strict=False)
+        a, b = up.load(), ref.load()
+        x0, y0, x1, y1 = self.box
+        pad = 20
+        text = {(x, y): a[x, y] for y in range(max(0, y0 - pad), min(up.height, y1 + pad))
+                for x in range(max(0, x0 - pad), min(up.width, x1 + pad)) if a[x, y] != b[x, y]}
+        if not text:
+            return up
+        top = min(y for _, y in text)
+        shift = (self.base - top) // self.slant // 2
+        if self.outline:  # slant the letters' cores, then draw the outline round them again (no broken steps)
+            core = {(x + (self.base - y) // self.slant - shift, y): c for (x, y), c in text.items()
+                    if c != self.outline}
+            moved = dict(core)
+            for x, y in core:
+                for dx in (-1, 0, 1):
+                    for dy in (-1, 0, 1):
+                        moved.setdefault((x + dx, y + dy), self.outline)
+        else:
+            moved = {(x + (self.base - y) // self.slant - shift, y): c for (x, y), c in text.items()}
+        out = ref.copy()
+        px = out.load()
+        for (x, y), c in moved.items():
+            if 0 <= x < out.width and 0 <= y < out.height:
+                px[x, y] = c
+        if strict and any(not (x0 <= x < x1 and y0 <= y < y1) for x, y in moved):
+            raise it.TextureError(f"{self.id}: {word!r} does not fit slanted")
+        return out
+
+
+HIT_SHORT = HitShort()
+
 HIT_WORDS = {  # word -> its drawn letters (the rest are cut from tr-TR); the owner picks between the two
     "NÄKKAB!": "N, K, B, ! and Ä's dots drawn", "VÕTAB!": "V, B, ! and Õ's tilde drawn",
 }
+HIT_REDO = "owner (2026-12-08): letters as tall as Ä, Ä's dots centred, slanted like HIT! (round 4 below)"
+
+
+def _hit4(word: str, spacing: int, slant: int, note: str) -> Option:
+    return Option(word, {"letters": HIT_SHORT, "spacing": spacing, "slant": slant, "outline": HIT_A},
+                  note=f"round 4: {HIT_WORDS[word]}; 25-row letters, " + note)
+
+
+HIT_ROUND4 = [
+    _hit4("NÄKKAB!", -1, 4, "outlines shared (each letter's outline column overlaps the next one's), slanted one "
+                            "column per 4 rows (the English leans one per 3: that is 2 px too wide)"),
+    _hit4("NÄKKAB!", -1, 3, "outlines shared, slanted as steeply as the English (one column per 3 rows)"),
+    _hit4("VÕTAB!", 0, 3, "outlines touching, slanted as steeply as the English; õ's tilde redrawn (left end "
+                          "curving down)"),
+    _hit4("VÕTAB!", 1, 3, "1 px gaps as in tr-TR, slanted as the English; õ's tilde redrawn"),
+]
 HIT_RECIPE = Recipe("LooseSprites/Cursors@610,1912,76,32",
-                    TextArea("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "NÄKKAB!", HIT_LETTERS, spacing=1,
+                    Slanted("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "NÄKKAB!", HIT_LETTERS, spacing=1,
                              centre=648, context=(600, 1906, 696, 1948)),
                     [Option("NÄKKAB!", {"spacing": 0}, note=HIT_WORDS["NÄKKAB!"] + "; letters' outlines touching "
-                                                                "(82 px at tr's 1 px gap, room 76)"),
-                     Option("VÕTAB!", note=HIT_WORDS["VÕTAB!"])],
+                                                                "(82 px at tr's 1 px gap, room 76)",
+                            superseded=HIT_REDO),
+                     Option("VÕTAB!", note=HIT_WORDS["VÕTAB!"], superseded=HIT_REDO),
+                     *HIT_ROUND4],
                     note="tr-TR's upright face (as tall as en's italic); O L T A D cut, the rest drawn in its stroke "
                          "(the drawn letters approved as a style)",
-                    review=Review(revised="round 3: only the owner's two words, side by side",
-                                  ask="NÄKKAB! or VÕTAB!?",
-                                  recommend="NÄKKAB!: it is what an angler says when a fish takes the bait, the "
-                                            "same moment as the English HIT!"))
+                    review=Review(revised="round 4 (owner picked NÄKKAB!): letters as tall as Ä's body, Ä's dots "
+                                          "centred, slanted like the English; VÕTAB! the same with a new õ tilde",
+                                  ask="which slant and spacing (NÄKKAB! picked; VÕTAB! for comparison)?",
+                                  recommend="NÄKKAB!, slanted one column per 3 rows as the English"))
 
 # --- hat shop banner HATS -------------------------------------------------------------------------------------
 # Tiny 3 px wide capitals (red, pale red stroke ends) on a curved paper banner: each letter stands straight, the

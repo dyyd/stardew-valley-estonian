@@ -576,3 +576,66 @@ def test_since_last_release_shows_the_previous_image_next_to_the_new_one(imgdir)
     (d / "releases" / "0.1.0" / "Text_go-label.png").write_bytes(b"\x89PNG old")
     rel = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@0,0,10,5"]["release"]
     assert rel["pieces"][0]["before_img"]["src"] == "/img/release/0.1.0/Text_go-label.png"
+
+
+def _report_with(imgdir, **opts):
+    """The fixture's E2 report with the files named and extra fields on its first area's options."""
+    d, _ = imgdir
+    rep = json.loads((d / "previews" / "E2" / "report.json").read_text())
+    o0, o1 = rep["areas"][0]["options"]
+    o0.update(file="g00a00.c0.png", **opts.get("c0", {}))
+    o1.update(file="g00a00.c1.png", **opts.get("c1", {}))
+    (d / "previews" / "E2" / "report.json").write_text(json.dumps(rep))
+    return d
+
+
+def test_a_blank_render_is_never_marked_approved_or_picked(imgdir, tmp_path):
+    # the approved option's render drew no letters (it errored when the page was made, e.g. Mysterium after #82)
+    _report_with(imgdir, c0={"error": "box holds frame pixels", "blank": True})
+    sign = by_id(im.build_cards(imageset(imgdir).load()))["Maps/spring_village@10,10,20,8"]
+    spring = sign["areas"][0]
+    assert [(a["label"], a["state"], a["blank"]) for a in spring["alternatives"]] == [
+        ("LAUD", "", True), ("PLANKUD", "", False)]
+    assert spring["active"] == [] and sign["texts"]["approved"] is None
+    assert "E2 report: owner approved a render" not in sign["why"]  # (the text decision in decisions.json stays)
+    # it cannot be picked either
+    images = im.Images(Store(tmp_path / "s.db").db, imageset(imgdir), sync_decisions=False)
+    st, res = images.save({"area": "Maps/spring_village@10,10,20,8", "action": "approve",
+                           "choice": {"page": "E2", "file": "g00a00.c0.png", "label": "LAUD"}})
+    assert st == 400 and "blank" in res["error"]
+
+
+def test_a_pick_of_a_render_that_later_came_out_blank_shows_nothing(imgdir, tmp_path):
+    images = im.Images(Store(tmp_path / "s.db").db, imageset(imgdir), sync_decisions=False)
+    _report_with(imgdir)
+    st, _ = images.save({"area": "Maps/spring_village@10,10,20,8", "action": "approve",
+                         "choice": {"page": "E2", "file": "g00a00.c1.png", "label": "PLANKUD"}})
+    assert st == 200
+    _report_with(imgdir, c1={"error": "broke", "blank": True})  # the page is made again and the render fails
+    sign = by_id(images.cards())["Maps/spring_village@10,10,20,8"]
+    assert sign["status"] == "wip" and any("blank" in w for w in sign["why"])
+    assert sign["images"]["current"] == [] and not any(a["picked"] for a in sign["areas"][0]["alternatives"])
+
+
+def test_options_their_recipe_replaced_are_superseded_and_a_pick_of_one_reopens_the_card(imgdir, tmp_path):
+    # the fixture's area is approved on E2 (LAUD): the unpicked PLANKUD is superseded as a settled card's option
+    _report_with(imgdir)
+    spring = by_id(im.build_cards(imageset(imgdir).load()))["Maps/spring_village@10,10,20,8"]["areas"][0]
+    assert [(a["label"], a["state"], a["superseded"]) for a in spring["alternatives"]] == [
+        ("LAUD", "approved on E2", False), ("PLANKUD", "", True)]
+    # the owner picked PLANKUD, then asked for a change: the recipe replaced it, the new option LAUD is shown again
+    images = im.Images(Store(tmp_path / "s.db").db, imageset(imgdir), sync_decisions=False)
+    assert images.save({"area": "Maps/spring_village@10,10,20,8", "action": "approve",
+                        "choice": {"page": "E2", "file": "g00a00.c1.png", "label": "PLANKUD"}})[0] == 200
+    d = _report_with(imgdir, c1={"superseded": "owner: try another"})
+    rep = json.loads((d / "previews" / "E2" / "report.json").read_text())
+    rep["areas"][0]["approved"] = ""  # (only the pick settles it now)
+    (d / "previews" / "E2" / "report.json").write_text(json.dumps(rep))
+    sign = by_id(images.cards())["Maps/spring_village@10,10,20,8"]
+    assert [(a["label"], a["picked"], a["superseded"], a["replaced"]) for a in sign["areas"][0]["alternatives"]] == [
+        ("LAUD", False, False, ""), ("PLANKUD", True, False, "owner: try another")]
+    assert any("replaced" in w for w in sign["why"])
+    # the approved text's option replaced by its recipe no longer counts as approved on E2
+    _report_with(imgdir, c0={"superseded": "owner: new lettering"})
+    sign = by_id(im.build_cards(imageset(imgdir).load()))["Maps/spring_village@10,10,20,8"]
+    assert sign["texts"]["approved"] is None

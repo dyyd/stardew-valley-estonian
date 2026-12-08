@@ -693,11 +693,19 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                     old = e2_status.get(cid, "fits")
                     e2_status[cid] = max(old, a["status"], key=worst.index)
                 if cid and a.get("approved"):
-                    e2_approved.setdefault(cid, []).append(a["approved"])
-                    idx = [k for k, o in enumerate(a.get("options", [])) if o.get("text") == a["approved"]]
-                    idx = idx or [k for k, o in enumerate(a.get("options", []))
-                                  if _norm(o.get("text"), True) == _norm(a["approved"], True)]
+                    # the approved text's render; one that drew nothing is never "approved" (no render to show)
+                    opts = list(enumerate(a.get("options", [])))
+                    idx = [k for k, o in opts if o.get("text") == a["approved"]]
+                    idx = idx or [k for k, o in opts if _norm(o.get("text"), True) == _norm(a["approved"], True)]
+                    idx = [k for k in idx if not _blank(opts[k][1]) and not _replaced(opts[k][1])]
+                    if idx or not opts:
+                        e2_approved.setdefault(cid, []).append(a["approved"])
                     e2_pick.setdefault(cid, {})["r-" + a["region"]] = idx[:1]
+    # the options of every page report by file: superseded options and blank renders (issue: a render that failed
+    # drew no letters but was still marked approved / picked)
+    report_options = {name: {o["file"]: o for a in (pg.get("report") or {}).get("areas", [])
+                             for o in a.get("options", []) if o.get("file")}
+                      for name, pg in data["pages"].items()}
     not_fitting = set(data["lists"].get("DECIDED_NOT_FITTING", {}))
     unusable = set(data["lists"].get("UNUSABLE", {}))
     nothing = set(data["lists"].get("NOTHING_FITS", {}))
@@ -759,9 +767,14 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         for p in [*PAGE_ORDER, *sorted(pages)]:
             if p not in pages or any(gr["page"] == p for gr in groups):
                 continue
+            opts = report_options.get(p, {})
             for a in pages[p]:
                 imgs = [_img(f"page/{p}", i["file"], i.get("label") or i.get("role"), role=i["role"],
-                             fits=i.get("fits"), caption=i.get("caption", "")) for i in a.get("images", [])]
+                             fits=False if _blank(opts.get(i["file"])) else i.get("fits"),
+                             caption=i.get("caption", ""),
+                             replaced=_replaced(opts.get(i["file"])),
+                             blank=_blank(opts.get(i["file"])))
+                        for i in a.get("images", [])]
                 groups.append({"page": p, "anchor": a.get("anchor") or "", "title": a.get("title") or "",
                                "status": a.get("status") or "", "images": imgs,
                                "regions": [g for g in rids if g in page_regions.get((p, id(a)), ())],
@@ -777,7 +790,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                             if i["role"] == "shipped"]
         elif dec and dec.get("choice") and dec.get("reviewer") != IMPORTED:
             ch = dec["choice"]
-            current.append(_img(f"page/{ch.get('page')}", ch.get("file"), ch.get("label") or "approved"))
+            if not _blank(report_options.get(ch.get("page"), {}).get(ch.get("file"))):
+                current.append(_img(f"page/{ch.get('page')}", ch.get("file"), ch.get("label") or "approved"))
         elif facts["e2_approved"]:
             picks = e2_pick.get(cid, {})
             for gr in groups:
@@ -789,11 +803,21 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                         cands[k]["approved"] = True
                         current.append(dict(cands[k], label=f"approved on E2: {cands[k]['label']}"))
         choice = dec.get("choice") if dec and dec.get("reviewer") != IMPORTED else None
+        if choice and _blank(report_options.get(choice.get("page"), {}).get(choice.get("file"))):
+            choice = None  # a pick of a render that drew nothing (it errored when the page was made) shows nothing
+            why = why + ["the picked render is blank (no letters drawn): pick again"]
+            status = "wip" if status == "approved" else status
+        elif choice and _replaced(report_options.get(choice.get("page"), {}).get(choice.get("file"))):
+            # the owner asked for a change after this pick: its recipe now marks it replaced, so the card is open
+            # again and its new options are shown (the old pick stays, marked picked)
+            why = why + ["the picked render was replaced by newer options after the owner's review: pick again"]
+            status = "wip" if status == "approved" else status
         areas = source_areas(r["regions"], groups, in_pack=status == "in_pack", pack=data.get("pack"),
                              clean_dir=data.get("clean"), region_patch=region_patch, sheet_load=sheet_load,
                              choice=choice)
-        mark_superseded(areas, settled=bool(choice) or status == "in_pack" or bool(facts["e2_approved"]),
-                        restarted=restarted)
+        reopened = bool(choice) and _replaced(report_options.get(choice.get("page"), {}).get(choice.get("file")))
+        mark_superseded(areas, settled=(bool(choice) and not reopened) or status == "in_pack"
+                        or bool(facts["e2_approved"]), restarted=restarted)
         texts = {"en": e.get("en"), "proposal": e.get("et"), "alternatives": e.get("alternatives") or [],
                  "decided": dec.get("text") if dec and dec["action"] != "keep" else None,
                  "decision": dec["action"] if dec else None, "note": e.get("note"),
@@ -855,6 +879,18 @@ def card_release(cid: str, data: dict) -> dict | None:
     return {"previous": pv, "category": cat, "pieces": pieces}
 
 
+def _replaced(option: dict | None) -> str:
+    """Why an E2 option was replaced by its recipe (``Option.superseded``: the owner asked for a change and newer
+    options follow), else ""."""
+    return (option or {}).get("superseded") or ""
+
+
+def _blank(option: dict | None) -> bool:
+    """A page report option that drew no letters: the render errored or equals its base (tools/image_e2.py marks
+    it ``blank``; older reports only carry the ``error``)."""
+    return bool(option) and bool(option.get("blank") or option.get("error"))
+
+
 def png_size(path: Path) -> tuple[int, int] | None:
     """Width and height from a PNG's header (no Pillow: the review tool runs without it)."""
     try:
@@ -911,7 +947,8 @@ def source_areas(regs: list[dict], groups: list[dict], *, in_pack: bool, pack: P
             for i in gr["images"]:
                 if i["role"] not in PICK_ROLES or any(a["src"] == i["src"] for a in alts):
                     continue
-                picked = bool(choice) and choice.get("page") == gr["page"] and choice.get("file") == i["file"]
+                picked = (bool(choice) and choice.get("page") == gr["page"] and choice.get("file") == i["file"]
+                          and not i.get("blank"))
                 state = ("picked" if picked else "approved on E2" if i.get("approved") else
                          "shipped render" if i["role"] == "shipped" else "")
                 alts.append(dict(i, page=gr["page"], anchor=gr["anchor"], state=state, picked=picked))
@@ -961,16 +998,18 @@ def mark_superseded(areas: list[dict], settled: bool, restarted: tuple = ()) -> 
     """Set ``superseded`` on every alternative of a card's source areas (the Images tab hides them unless "Include
     old rounds" is on; ``sdvet.images_prune`` archives their files). An option is superseded when it belongs to an
     older round (page) than the newest round with a render of that source area, or when the card is already
-    settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one. Pages not in
-    ``PAGE_ORDER`` are never superseded by round. For a card the owner restarted, every option on the ``restarted``
-    pages is superseded too, and those pages do not count as the newest round."""
+    settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one, or when its
+    recipe replaced it (``replaced``: the owner asked for a change; a pick of a replaced option does not settle the
+    card). Pages not in ``PAGE_ORDER`` are never superseded by round. For a card the owner restarted, every option on
+    the ``restarted`` pages is superseded too, and those pages do not count as the newest round. Blank renders are
+    never pickable either way."""
     for a in areas:
         ranks = [page_rank(i["page"]) for i in a["alternatives"]]
         newest = min((r for i, r in zip(a["alternatives"], ranks) if r is not None and i["page"] not in restarted),
                      default=None)
         for i, r in zip(a["alternatives"], ranks):
             older = i["page"] in restarted or (r is not None and newest is not None and r > newest)
-            i["superseded"] = (older or settled) and not i.get("state")
+            i["superseded"] = (older or settled or bool(i.get("replaced"))) and not i.get("state")
 
 
 def family_key(label: str) -> str:
@@ -1180,6 +1219,11 @@ class Images:
         choice = body.get("choice")
         if choice is not None and not (isinstance(choice, dict) and choice.get("file")):
             return 400, {"error": "choice must be {page, file, label}"}
+        if choice and action == "approve":
+            rep = (self.set.load()["pages"].get(str(choice.get("page") or "")) or {}).get("report") or {}
+            if any(_blank(o) for a in rep.get("areas", []) for o in a.get("options", [])
+                   if o.get("file") == choice.get("file")):
+                return 400, {"error": "that render drew no letters (blank): it cannot be picked"}
         if action == "changes" and not text:
             return 400, {"error": "say what to change"}
         if action == "comment" and not text:

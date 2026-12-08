@@ -498,8 +498,12 @@ def exploring() -> Recipe:
         Option("Avastame / elurikast maailma"),
         Option("Avastame / elurikast maailma", {"spacing": 0, "space": 3}, note="letters close together"),
         Option("Elurikas / maailm"),
+        Option("Avastame / kirevat maailma", note="owner (2026-12-08): try kirevat"),
+        Option("Avastame / kirevat maailma", {"spacing": 0, "space": 3},
+               note="owner (2026-12-08): try kirevat; letters close together (1 px gaps do not fit)"),
     ], clean=False, decided="Avastame kirjut maailma", room=((33, 804, 90, 824),),
-        review=Review(approved="Avastame / kirjut maailma"),
+        review=Review(approved="Avastame / kirjut maailma", revised="owner: try Avastame kirevat maailma (last option)",
+                      ask="kirjut or kirevat?"),
         note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
 
 

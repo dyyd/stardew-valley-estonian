@@ -236,3 +236,22 @@
   - Clinic FLU poster: it had no clean base (the cleared English left anti-alias pixels and the F's stem). New base:
     plain paper rows, the picture's top row voted. Renders: the approved NOHU, and NOHU, KÖHA, GRIPP in a 3x4 hand on
     the paper only. Four 3 px letters fill the 12 px paper only with no gaps, so the small letters touch.
+
+## Lettering and text round (2026-12-08)
+- Moved decorations: `image_text.render` lifts a `moves` decoration off the clean base only when the clean base still
+  holds every pixel of that move's rect unchanged. Before, #82 cleared the English area unconditionally to lift them,
+  which raised for the mystery poster (`clear="box"` over drawn frame pixels); the option errored, the page showed the
+  bare clean base, and the card still counted as approved. That was the Müsteerium regression.
+- Blank renders: an E2 option that errored or drew no letter bands is `blank` in `report.json`. A blank render never
+  fits, is never "approved on E2" or "picked", has no Pick button, and the server refuses to save a pick of one. A
+  pick whose render later comes out blank shows nothing and puts the card back to WIP with the reason.
+- Replaced options: options are only ever appended (page files are by position, so picks stay valid). An option the
+  owner asked to change is marked `superseded` in its recipe (`report.json` carries the reason; the Images tab calls
+  it `replaced`). It folds into #84's `mark_superseded`: hidden unless "Include old rounds", "Pick anyway" there, and
+  it no longer counts for status, for "approved on E2" or for the text mirrored into `phrases.json`. A pick of a
+  replaced option does not settle the card: it goes back to WIP so the new options show.
+- New drawn hands: slanted HIT words (`Slanted`, sheared cores with the outline redrawn), curved text along a sticker
+  (`Curved`), a small Qi-coin hand cut from the es-ES coin label plus English Q and i, a wide round D for the fair
+  shop, and the strength-game hand (English narrow letters plus drawn U, V, A, M).
+- In-pack glyph fixes change these fingerprints and wait for owner approval: the gamepad MENÜÜ hints (4 regions), the
+  fall season name decorations, the Ü in the Cursors hint, and the M in VALMIS.

@@ -52,8 +52,9 @@ def image_text(recipe) -> str:
     review = getattr(recipe, "review", None)
     if review is not None and review.approved:
         return review.approved
-    if hasattr(recipe, "options"):
-        return recipe.options[0].text if recipe.options else ""
+    if hasattr(recipe, "options"):  # the first option not superseded by a later owner request
+        current = [o for o in recipe.options if not getattr(o, "superseded", "")] or recipe.options
+        return current[0].text if current else ""
     return recipe.texts[0] if recipe.texts else ""
 
 
