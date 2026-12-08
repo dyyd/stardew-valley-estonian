@@ -423,12 +423,36 @@ NOHU = _FluAlphabet([FLU_EN], build={"N": ("fr M's left half, its middle stroke 
                                            _flu_n)}, derive=False)
 
 
+# A smaller hand for the poster (owner review 2026-12-08: "a smaller font so they fit better"): 3x4 capitals in
+# the poster's ink on the paper rows only (435-438), so nothing runs onto the picture; Ö's dots on the paper's top
+# row. Four 3 px letters fill the 12 px of paper only with no gap between them; I is one column, so GRIPP needs
+# its two Ps 2 columns wide.
+FLU_SMALL = {
+    "N": ["##.", "#.#", "#.#", "#.#"], "O": [".#.", "#.#", "#.#", ".#."], "H": ["#.#", "###", "#.#", "#.#"],
+    "U": ["#.#", "#.#", "#.#", "###"], "K": ["#.#", "##.", "#.#", "#.#"], "Ö": ["#.#", ".#.", "#.#", "#.#", ".#."],
+    "A": [".#.", "#.#", "###", "#.#"], "G": [".##", "#..", "#.#", ".##"], "R": ["##.", "#.#", "##.", "#.#"],
+    "I": ["#", "#", "#", "#"], "P": ["##", "##", "#.", "#."],
+}
+
+
+def flu_small(cut, ch: str) -> Letter:
+    rows = FLU_SMALL[ch]
+    h = len(rows)
+    return Letter(Glyph({(x, y - h + 1): FLU_INK for y, row in enumerate(rows) for x, c in enumerate(row)
+                         if c == "#"}), None)
+
+
+FLU_NOTE = ("New clean base: the paper without letter pixels (owner review 2026-12-08). First the approved NOHU in "
+            "the poster's own hand (U en, O es, H ru, N from fr's M), then the smaller 3x4 hand on the paper only.")
+
 RECIPES = RECIPES_BOARDS + [
     Recipe(FLU.region, replace(FLU.area, word="NOHU", letters=NOHU),
-           [Option("NOHU"), Option("NOHU", {"spacing": 1})], room=(FLU.area.box,),
-           note="The poster's hand mixes letter heights as en FLU does: U is en's, O es's, H ru's; N is built "
-                "from fr's M.", decided="NOHU", clean=False,
-           review=Review(revised="owner changed KÖHA to NOHU", approved="NOHU")),
+           [Option("NOHU"), Option("NOHU", {"spacing": 1}),
+            Option("NOHU", {"letters": flu_small, "base": 438}, note="smaller hand (3x4) on the paper only"),
+            Option("KÖHA", {"letters": flu_small, "base": 438}, note="smaller hand (3x4)"),
+            Option("GRIPP", {"letters": flu_small, "base": 438}, note="smaller hand (3x4), Ps 2 columns wide")],
+           room=(FLU.area.box,), note=FLU_NOTE, decided="NOHU",
+           review=Review(revised="new clean base, smaller-hand renders (owner review 2026-12-08)", approved="NOHU")),
     Recipe("Maps/springobjects@294,121,5,5",
            TextArea("e2-pot", SPRING, (294, 121, 299, 125), 124, "P", POT, centre=296.5,
                     context=(288, 112, 304, 128)),

@@ -29,6 +29,9 @@ hidden unless "Include old rounds" is on, and archived by ``sdvet.images_prune``
 Pages. The phase pages are looked for in ``--pages``, else ``$SDVET_IMAGE_PAGES`` (folders separated by ``:``),
 else ``<images>/previews`` and ``~/sdvet/work/export/images/previews``; a page found in several folders is read from
 the newest ``index.html``. ``sdvet.images_sync`` and this module's CLI use the same defaults as the server.
+Cards the owner restarted (``tools/image_superseded.py``): every option on the pages listed there
+(``SUPERSEDED_PAGES``) is superseded like an older round's (hidden unless "Include old rounds" is on, archived by
+``sdvet.images_prune``), those pages never count as the card's current round, and the card is flagged.
 
 Pages. A page's areas are read from ``manifest.json`` next to its ``index.html`` when there is one, else parsed
 from the HTML (``<div class=area>`` blocks with ``<figure><img><figcaption>``). Manifest format (version 1)::
@@ -575,6 +578,7 @@ class ImageSet:
         if isinstance(tex, list) and patches:
             notes += textures_drift(patches, tex, self.textures)
         lists = module_dicts(TOOLS / "image_areas_e.py", ("UNUSABLE", "NOTHING_FITS", "DECIDED_NOT_FITTING"))
+        sup = module_dicts(TOOLS / "image_superseded.py", ("SUPERSEDED", "SUPERSEDED_PAGES"))
         pages = {}
         for name, path in self.page_paths().items():
             try:
@@ -592,6 +596,7 @@ class ImageSet:
         prev_dir = (self.images / "releases" / since["previous"]) if self.images and since["previous"] else None
         data = {"pack": self.pack, "clean": self.images / "clean" if self.images else None, "inventory": inv,
                 "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
+                "superseded": sup,
                 "pages": pages, "notes": notes, "built_fps": built, "approved_fps": image_fingerprints.load(self.approved),
                 "since": since, "release_dir": prev_dir}
         self._cache = {"stamp": stamp, "data": data}
@@ -608,6 +613,13 @@ def _img(root: str, file: str, label: str, scale: int = 1, **kw) -> dict:
     from urllib.parse import quote  # noqa: PLC0415
 
     return {"src": f"/img/{root}/{quote(file or '', safe='/')}", "file": file, "label": label, "scale": scale, **kw}
+
+
+def superseded_by(region_ids, sup: dict | None) -> tuple[str, tuple] | None:
+    """(why, the pages whose options it supersedes) when a card with these regions was restarted (tools/image_superseded.py), else None."""
+    table = (sup or {}).get("SUPERSEDED") or {}
+    why = next((table[r] for r in region_ids if r in table), "")
+    return (why, tuple((sup or {}).get("SUPERSEDED_PAGES") or ())) if why else None
 
 
 def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> list[dict]:
@@ -704,6 +716,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                 dec = {"action": act, "text": fd.get("text"), "choice": None, "reviewer": IMPORTED,
                        "created": fd.get("decided"), "text_note": fd.get("note")}
         pages = on_page.get(cid, {})
+        gone = superseded_by(rids, data.get("superseded"))
+        restarted = gone[1] if gone else ()  # restarted by the owner: these pages are old rounds of the card
         cand_pages = [p for p in PAGE_ORDER if any(i["role"] == "candidate" for a in pages.get(p, [])
                                                    for i in a.get("images", []))]
         cand_pages += sorted(p for p in pages if p not in PAGE_ORDER and any(
@@ -724,6 +738,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             flags.append("nothing fits")
         if facts["not_fitting"]:
             flags.append("decided text does not fit")
+        if gone:
+            flags.append(f"earlier renders superseded: {gone[0]}")
 
         # images
         en = []
@@ -776,7 +792,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         areas = source_areas(r["regions"], groups, in_pack=status == "in_pack", pack=data.get("pack"),
                              clean_dir=data.get("clean"), region_patch=region_patch, sheet_load=sheet_load,
                              choice=choice)
-        mark_superseded(areas, settled=bool(choice) or status == "in_pack" or bool(facts["e2_approved"]))
+        mark_superseded(areas, settled=bool(choice) or status == "in_pack" or bool(facts["e2_approved"]),
+                        restarted=restarted)
         texts = {"en": e.get("en"), "proposal": e.get("et"), "alternatives": e.get("alternatives") or [],
                  "decided": dec.get("text") if dec and dec["action"] != "keep" else None,
                  "decision": dec["action"] if dec else None, "note": e.get("note"),
@@ -791,7 +808,7 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "images": {"en": en, "official": official, "current": current, "groups": groups},
             "areas": areas, "clean_missing": not any(a["clean"] for a in areas),
             "superseded": sum(1 for a in areas for i in a["alternatives"] if i["superseded"]),
-            "current_page": current_page(groups),
+            "current_page": current_page(groups, restarted),
             "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
             "fingerprints": fps, "release": card_release(cid, data),
         })
@@ -929,28 +946,30 @@ def page_rank(page: str) -> int | None:
     return PAGE_ORDER.index(page) if page in PAGE_ORDER else None
 
 
-def current_page(groups: list[dict]) -> str | None:
+def current_page(groups: list[dict], restarted: tuple = ()) -> str | None:
     """The newest round of a card: the newest known page with an Estonian render of it, else the newest page that
-    shows it at all."""
+    shows it at all. The ``restarted`` pages (a card the owner restarted, see ``superseded_by``) never count."""
     for want in (lambda g: any(i.get("role") in PICK_ROLES for i in g["images"]), lambda g: True):
         ranked = sorted((page_rank(g["page"]), g["page"]) for g in groups
-                        if page_rank(g["page"]) is not None and want(g))
+                        if page_rank(g["page"]) is not None and g["page"] not in restarted and want(g))
         if ranked:
             return ranked[0][1]
     return None
 
 
-def mark_superseded(areas: list[dict], settled: bool) -> None:
+def mark_superseded(areas: list[dict], settled: bool, restarted: tuple = ()) -> None:
     """Set ``superseded`` on every alternative of a card's source areas (the Images tab hides them unless "Include
     old rounds" is on; ``sdvet.images_prune`` archives their files). An option is superseded when it belongs to an
     older round (page) than the newest round with a render of that source area, or when the card is already
     settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one. Pages not in
-    ``PAGE_ORDER`` are never superseded by round."""
+    ``PAGE_ORDER`` are never superseded by round. For a card the owner restarted, every option on the ``restarted``
+    pages is superseded too, and those pages do not count as the newest round."""
     for a in areas:
         ranks = [page_rank(i["page"]) for i in a["alternatives"]]
-        newest = min((r for r in ranks if r is not None), default=None)
+        newest = min((r for i, r in zip(a["alternatives"], ranks) if r is not None and i["page"] not in restarted),
+                     default=None)
         for i, r in zip(a["alternatives"], ranks):
-            older = r is not None and newest is not None and r > newest
+            older = i["page"] in restarted or (r is not None and newest is not None and r > newest)
             i["superseded"] = (older or settled) and not i.get("state")
 
 

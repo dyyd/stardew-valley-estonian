@@ -188,6 +188,14 @@ def test_phase_e_rows_are_undecided_rows_and_decided_ones_that_do_not_fit():
     assert flu["entry"]["alternatives"][-1] == "X" and "GRIPP" in flu["entry"]["alternatives"]
 
 
+
+def test_phase_e_leaves_out_the_cards_the_owner_restarted():
+    rid = "LooseSprites/JunimoNote@519,288,60,15"  # tools/image_superseded.py
+    row = {"entry": {"kind": "text", "en": "PURCHASE", "what": "button"}, "phase": "B",
+           "regions": [{"id": rid, "asset": rid.split("@")[0], "rect": [0, 0, 1, 1]}]}
+    assert ic.e_rows([row], {}) == []
+
+
 def test_wrap_balances_rows_by_width():
     assert ic._wrap("Liiguta kursorit menüüs", 3) == ["Liiguta", "kursorit", "menüüs"]
     assert ic._wrap("Kasuta tööriista", 2) == ["Kasuta", "tööriista"]

@@ -28,7 +28,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass, replace
 
-from image_clean import Clean, Inpaint, Vote, Work, pixels_of
+from image_clean import Clean, Fill, Hole, Inpaint, Tile, Vote, Work, pixels_of
 
 CURSORS = "LooseSprites/Cursors"
 BILLBOARD = "LooseSprites/Billboard"
@@ -142,6 +142,37 @@ def _seasons(fmt: str, area_fmt: str, seasons=("spring", "summer", "fall", "wint
     return [_cleared(fmt.format(s), area_fmt.format(s), **kw) for s in seasons]
 
 
+LEFTOVERS = ("owner review 2026-12-08: the earlier base kept pixels of the letters (leftovers, not background); "
+             "they are removed")
+
+# TICKETS -> PILETID: the shipped recipe clears the pixels where the variants disagree, so outline pixels that
+# every variant's letters happen to cover stayed on the plate (dark dots and one yellow one). The plate is one
+# purple in every variant around its own word: those pixels become plate too.
+TIX_PLATE, TIX_YELLOW = (89, 46, 145, 255), (255, 180, 24, 255)
+TIX_OUTLINE = {"winter": (37, 16, 23, 255)}  # the other seasons: (49, 10, 17)
+
+
+def _tickets(region: str, season: str) -> Clean:
+    box = (194, 998, 254, 1010)
+    c = _cleared(region, f"sign-cinema-tickets-{season}", revised=LEFTOVERS)
+    c.ops += [Hole(box, (TIX_OUTLINE.get(season, (49, 10, 17, 255)), TIX_YELLOW)), Fill(box, TIX_PLATE, holes_only=True)]
+    return c
+
+
+# Intro road sign: the vote of the variants kept most of STARDEW VALLEY (most languages write it) and bits of the
+# digits. Every letter is the pale sign colour on the green plate: the words left of the arrow (rows 183-199) and
+# the distance (rows 205-213) become plate. The bottom rows of the plate are a dither (every 4th pixel darker in
+# rows 210-213), continued under the digits from 4 px away; the arrow and the frame stay.
+INTRO_PALE = (234, 255, 224, 255)
+INTRO_GREEN = (31, 128, 0, 255)
+INTRO_SIGN = [
+    Hole((51, 183, 93, 200), (INTRO_PALE,)),
+    Hole((51, 204, 109, 214), (INTRO_PALE,)),
+    Tile((51, 204, 109, 214), 4, 0),
+    Tile((51, 204, 109, 214), -4, 0),
+    Fill((51, 183, 109, 214), INTRO_GREEN, holes_only=True),
+]
+
 RECIPES: list[Clean] = [
     # Billboard: calendar weekday tiles and the help-wanted header
     _cleared("LooseSprites/Billboard@45,233,17,13", "calendar-weekdays-0"),
@@ -178,20 +209,24 @@ RECIPES: list[Clean] = [
     _cleared("LooseSprites/Movies@17,514,88,54", "poster-zuzu", uncertain=ONE_VARIANT),
     _cleared("LooseSprites/Movies@17,640,88,50", "poster-coldstar", uncertain=ONE_VARIANT),
     # Maps
-    _voted("Maps/desert_festival_tilesheet_text@4,2,39,11", (4, 1, 43, 12), uncertain=DRAWN),
+    # the sign's letters are the only thing on this part of the transparent sheet: the vote kept pixels of zh-CN's
+    # characters (the only variant), so the base is the box made transparent (owner review 2026-12-08)
+    Clean("Maps/desert_festival_tilesheet_text@4,2,39,11", [Fill((4, 1, 43, 12), (0, 0, 0, 0))],
+          note="the letters sit alone on the transparent sheet", uncertain=DRAWN, revised=LEFTOVERS),
     *[_voted(f"Maps/{s}_outdoorsTileSheet@176,288,16,{31 if s == 'winter' else 30}", (187, 294, 190, 298),
              uncertain=DRAWN) for s in ("spring", "summer", "fall", "winter")],
     *_seasons("Maps/{}_town@94,1055,85,17", "sign-cinema-movies-{}"),
-    _cleared("Maps/spring_town@194,997,60,35", "sign-cinema-tickets-spring"),
-    _cleared("Maps/summer_town@194,997,60,35", "sign-cinema-tickets-summer"),
-    _cleared("Maps/fall_town@194,997,60,35", "sign-cinema-tickets-fall"),
-    _cleared("Maps/winter_town@194,996,60,41", "sign-cinema-tickets-winter"),
+    *[_tickets(r, s) for r, s in (("Maps/spring_town@194,997,60,35", "spring"),
+                                   ("Maps/summer_town@194,997,60,35", "summer"),
+                                   ("Maps/fall_town@194,997,60,35", "fall"),
+                                   ("Maps/winter_town@194,996,60,41", "winter"))],
     _cleared("Maps/spring_town@258,8,29,12", "sign-sewer-spring"),
     _cleared("Maps/summer_town@258,8,29,12", "sign-sewer-summer"),
     _cleared("Maps/fall_town@258,8,29,15", "sign-sewer-fall"),
     # Intro road sign
-    Clean("Minigames/Intro@53,181,54,35", [VariantVote("IntroSign.png"), Inpaint()],
-          note="art under the letters from the official variants", uncertain=COPY),
+    Clean("Minigames/Intro@53,181,54,35", INTRO_SIGN,
+          note="every letter of the sign removed; the plate's dither rows continued under the digits",
+          uncertain=COPY, revised=LEFTOVERS),
     # TitleButtons: New/Load/Co-op/Exit (normal and hover), Back, and the splash's "Developed by"
     *[Clean(region, [TitleCleared(button, hover)], note="label removed as make_textures removes it")
       for region, button, hover in (
@@ -215,7 +250,7 @@ AUDIT: dict[str, str] = {
     'LooseSprites/JojaCDForm@172,54,66,23': "11 px removed that every official variant draws the same: the dotted leader after the word, which the recipe redraws to the Estonian word's length",
     'LooseSprites/Movies@17,514,88,54': '1100 px removed that every official variant draws the same (ru-RU keeps this poster as English draws it)',
     'LooseSprites/Movies@17,640,88,50': '194 px removed that every official variant draws the same (ru-RU keeps this poster as English draws it)',
-    'Maps/desert_festival_tilesheet_text@4,2,39,11': '50 px removed that every official variant draws the same (the sign text is on a transparent sheet)',
+    'Maps/desert_festival_tilesheet_text@4,2,39,11': 'the whole box is made transparent (the sign text is alone on a transparent sheet; zh-CN, the only variant, draws its own characters there)',
     'Maps/spring_outdoorsTileSheet@176,288,16,30': '1 px removed that every official variant draws the same',
     'Maps/summer_outdoorsTileSheet@176,288,16,30': '1 px removed that every official variant draws the same',
     'Maps/fall_outdoorsTileSheet@176,288,16,30': '1 px removed that every official variant draws the same',

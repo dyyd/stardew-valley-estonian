@@ -275,6 +275,18 @@ def recipes(strict: bool = True) -> list:
     return out
 
 
+def covered(rs) -> set[str]:
+    """The regions the recipes ``rs`` set text in: each recipe's region and its area's copies elsewhere on the
+    sheet (``TextArea.copies``: the same text, e.g. the four controller copies)."""
+    out = set()
+    for r in rs:
+        out.add(r.region)
+        asset, rect = r.region.split("@")
+        x, y, w, h = (int(v) for v in rect.split(","))
+        out |= {f"{asset}@{x + dx},{y + dy},{w},{h}" for dx, dy in getattr(getattr(r, "area", None), "copies", ())}
+    return out
+
+
 # --- rendering ---------------------------------------------------------------------------------------------------
 
 
@@ -590,7 +602,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     cut = it.Cutter(content)
     ents, decided = entries(images)
     rs = [r for r in recipes(strict=False) if not only or r.region in only]
-    have = {r.region for r in rs}
+    have = covered(rs)
     if not only:  # every clean region must have a recipe; list the ones still without
         missing = [c.region for c in image_clean.recipes() if not c.variant and c.region not in have]
     else:
