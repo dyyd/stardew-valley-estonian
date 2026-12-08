@@ -171,3 +171,106 @@ def test_backfill_fills_the_open_picks_and_is_idempotent(world, tmp_path, capsys
     im.main(["backfill-fingerprints", "--db", str(db), "--images", str(imageset.images), "--textures",
              str(imageset.textures), "--content", str(content)])
     assert json.loads(capsys.readouterr().out)["changed"] == {}  # nothing left to do
+
+
+# --- picks survive a page rebuild (VM run of #86) ----------------------------------------------------------------
+
+FALL_NEW = "g00a03.c0.png"  # the fall render after the rebuild: one area inserted before it
+
+
+def rebuild_e2(d):
+    """E2 rebuilt with an extra area first and positional names (as E2 named them before): every season's render
+    moves one number up, so the old fall file name is now summer's. The old page is kept in ``old-previews``."""
+    import shutil
+    e2 = d / "previews" / "E2"
+    shutil.copytree(e2, d.parent / "old-previews" / "E2")
+    html, rep = (e2 / "index.html").read_text(), (e2 / "report.json").read_text()
+    for k in reversed(range(4)):
+        for suf in ("en", "c0"):
+            (e2 / f"g00a{k:02d}.{suf}.png").rename(e2 / f"g00a{k + 1:02d}.{suf}.png")
+        html, rep = html.replace(f"g00a{k:02d}.", f"g00a{k + 1:02d}."), rep.replace(f"g00a{k:02d}.", f"g00a{k + 1:02d}.")
+    shutil.copy(e2 / "g00a01.c0.png", e2 / "g00a00.c0.png")
+    extra = "Maps/other_x@1,1,4,4"
+    html = area_html(f"r-{extra}", extra, [("g00a00.c0.png", "<b>SILT</b>")]) + html
+    rep = json.loads(rep)
+    rep["areas"].insert(0, {"region": extra, "options": [{"text": "SILT", "file": "g00a00.c0.png",
+                                                          "fingerprints": {f"{extra}": "e" * 16}}]})
+    (e2 / "index.html").write_text(html)
+    (e2 / "report.json").write_text(json.dumps(rep))
+
+
+def fall_fp(world):
+    return world[2][SEASON_PIECE.format("fall")]
+
+
+def test_a_pick_made_now_survives_a_rebuild_that_renumbers_the_page(world, tmp_path):
+    imageset, content, expected = world
+    store = Store(tmp_path / "s.db")
+    images = im.Images(store.db, imageset, sync_decisions=False, content=content)
+    images.save({"area": SIGN_CARD, "action": "approve", "choice": FALL_PICK})
+    stored = im.Feedback(store.db).by_area()[SIGN_CARD][-1]["choice"]
+    assert stored["region"] == SEASON_REGION.format("fall") and stored["fingerprints"] == {
+        SEASON_PIECE.format("fall"): expected[SEASON_PIECE.format("fall")]}
+    rebuild_e2(imageset.images)
+    card = {c["id"]: c for c in im.Images(store.db, imageset, sync_decisions=False).cards()}[SIGN_CARD]
+    assert card["choice"]["file"] == FALL_NEW and not card["pick_lost"]
+    fall = next(a for a in card["areas"] if a["region"] == SEASON_REGION.format("fall"))
+    assert [i["file"] for i in fall["alternatives"] if i["picked"]] == [FALL_NEW]
+    assert not any(i["picked"] for a in card["areas"] if a is not fall for i in a["alternatives"])
+
+
+def test_resolve_picks_moves_an_old_pick_to_the_same_render(world, tmp_path, capsys):
+    imageset, content, expected = world
+    db = tmp_path / "s.db"
+    fb = im.Feedback(Store(db).db)
+    fb.add(SIGN_CARD, "approve", text="SILT", choice=FALL_PICK)  # stored before #89: page, file and label only
+    fb.add(FORM, "approve", text="VORM", choice=FORM_PICK)
+    rebuild_e2(imageset.images)
+    args = ["resolve-picks", "--db", str(db), "--images", str(imageset.images), "--textures", str(imageset.textures),
+            "--old-pages", str(imageset.images.parent / "old-previews")]
+    im.main([*args, "--dry-run"])
+    rows = {r["card"]: r for r in json.loads(capsys.readouterr().out)}
+    assert rows[SIGN_CARD]["old"] == FALL_PICK["file"] and rows[SIGN_CARD]["new"] == FALL_NEW
+    assert rows[SIGN_CARD]["check"] == "same" and not rows[SIGN_CARD]["stored"]
+    assert rows[FORM]["new"] == FORM_PICK["file"]  # page B was not rebuilt
+    im.main(args)
+    capsys.readouterr()
+    ch = im.Feedback(Store(db).db).by_area()[SIGN_CARD][-1]["choice"]
+    assert ch["file"] == FALL_NEW and ch["region"] == SEASON_REGION.format("fall")
+    assert ch["fingerprints"] == {SEASON_PIECE.format("fall"): expected[SEASON_PIECE.format("fall")]}
+    card = {c["id"]: c for c in im.Images(Store(db).db, imageset, sync_decisions=False).cards()}[SIGN_CARD]
+    assert card["choice"]["file"] == FALL_NEW and card["current_page"] == "E2"
+    im.main(args)  # again: nothing to change
+    assert not any(r["stored"] for r in json.loads(capsys.readouterr().out))
+
+
+def test_a_pick_whose_render_is_gone_is_flagged(world, tmp_path):
+    imageset, _, _ = world
+    db = tmp_path / "s.db"
+    im.Feedback(Store(db).db).add(SIGN_CARD, "approve", text="GONE",
+                                  choice={"page": "E2", "file": "zz.png", "label": "GONE"})
+    card = {c["id"]: c for c in im.Images(Store(db).db, imageset, sync_decisions=False).cards()}[SIGN_CARD]
+    assert card["pick_lost"] and any(f.startswith("pick lost") for f in card["flags"])
+
+
+def test_e2_file_names_do_not_move_when_an_area_is_added():
+    import sys
+    from pathlib import Path
+    sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
+    import image_e2
+
+    def names(regions):
+        seen, out = {}, {}
+        for r in regions:
+            stem = image_e2.stable_stem(r, seen)
+            used: set = set()
+            out[(r, stem)] = [image_e2.option_file(stem, t, used) for t in ("SILT", "SILD", "SILT")]
+        return out
+
+    before = names(["Maps/fall_x@5,5,10,4", "Maps/spring_x@5,5,10,4"])
+    after = names(["Maps/aaa@1,1,1,1", "Maps/fall_x@5,5,10,4", "Maps/spring_x@5,5,10,4"])
+    assert all(after[k] == v for k, v in before.items())
+    files = before[("Maps/fall_x@5,5,10,4", "r-Maps_fall_x_5_5_10_4")]
+    assert len(set(files)) == 3 and files[2].endswith("_2.png")  # a repeated text gets its own file
+    seen = {}
+    assert [image_e2.stable_stem("A/b@1,1,1,1", seen) for _ in range(2)] == ["r-A_b_1_1_1_1", "r-A_b_1_1_1_1_2"]

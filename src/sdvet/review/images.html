@@ -359,9 +359,14 @@ function cardHtml(c) {
 const RELEASE_TEXT = {new: "new", changed: "changed", upstream: "game art changed", removed: "removed", unchanged: "unchanged"};
 function fpHtml(c, bad) {  // packaged pieces whose rebuild is not the approved image: approve the rebuild here
   if (!bad.length) return "";
-  const files = [...new Set(bad.map(x => x.file))];
-  return `<div class="since"><b>Rebuild differs from the approved image</b>
+  const staged = bad.filter(x => x.staged), packed = bad.filter(x => !x.staged);
+  const files = [...new Set(packed.map(x => x.file))], sfiles = [...new Set(staged.map(x => x.file))];
+  const pics = staged.filter(x => x.img).map(x => `<div class="row">${x.approved_img ? fig(x.approved_img, {head: "approved (in the pack)", label: x.key}) : empty("approved", "not in the pack on this machine")}
+      <span class="arrow">→</span>${fig(x.img, {head: "staged rebuild", label: x.key})}</div>`).join("");
+  return `<div class="since"><b>Rebuild differs from the approved image</b>${staged.length ? " (make_textures kept it in its staging folder; the pack is unchanged)" : ""}
     ${bad.map(x => `<div class="small"><code>${esc(x.key)}</code> ${x.approved ? `${esc(x.approved)} → ` : "new "}${esc(x.fingerprint)}: ${esc(x.causes.join("; "))}</div>`).join("")}
+    ${pics}
+    ${sfiles.map(f => `<button class="small pick" data-act="pick" data-page="staging" data-file="${esc(f)}" data-label="rebuild ${esc(f)}">Approve this rebuild (${esc(f)})</button>`).join(" ")}
     ${files.map(f => `<button class="small pick" data-act="pick" data-page="pack" data-file="${esc(f)}" data-label="rebuild ${esc(f)}">Approve this rebuild (${esc(f)})</button>`).join(" ")}</div>`;
 }
 function sinceHtml(c) {  // previous release next to this build (when the release's PNGs are kept on this machine)

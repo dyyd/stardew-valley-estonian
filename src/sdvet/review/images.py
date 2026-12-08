@@ -8,6 +8,7 @@ pack, every render made for it, and the owner's feedback, stored in the master D
     uv run python -m sdvet.review.images import-decisions --images ~/sdvet/images --db ...
     uv run python -m sdvet.review.images decisions-json --images ~/sdvet/images --db ...
     uv run python -m sdvet.review.images backfill-fingerprints --db ... [--content DIR] [--dry-run]
+    uv run python -m sdvet.review.images resolve-picks --db ... [--old-pages DIR] [--dry-run]
 
 Cards. Every row of ``tools/image_sheet.build_rows`` (inventory regions with identical transcriptions: the same
 sign on the four seasonal sheets, the same panel for each controller) that is not decorative is one card; its id
@@ -535,11 +536,14 @@ class ImageSet:
         self.page_roots = roots or default_page_roots(self.images)
         self.textures = (textures or ROOT / "src" / "sdvet" / "pack_assets" / "textures.json").expanduser()
         self.pack = (pack or self.textures.parent).expanduser()
+        # a rebuild tools/make_textures.py did not install (it differs from an approved fingerprint): make_textures.
+        # staging_dir
+        self.staging = self.pack.parent / f".{self.pack.name}.staging"
         self._cache: dict = {}
 
     # files the page may load: root name -> folder
     def roots(self) -> dict[str, Path]:
-        out = {"pack": self.pack}
+        out = {"pack": self.pack, "staging": self.staging}
         if self.images:
             out["crops"] = self.images / "crops"
             out["clean"] = self.images / "clean"
@@ -553,7 +557,8 @@ class ImageSet:
         files = []
         if self.images:
             files += [self.images / n for n in ("inventory.json", "transcriptions.json", "decisions.json")]
-        files += [self.textures, TOOLS / "image_areas_e.py", self.pack / "fingerprints.json", self.approved]
+        files += [self.textures, TOOLS / "image_areas_e.py", self.pack / "fingerprints.json", self.approved,
+                  self.staging / "fingerprints.json"]
         if self.releases.is_dir():
             files += sorted(self.releases.iterdir())
         pages = self.page_paths()
@@ -602,7 +607,8 @@ class ImageSet:
                 "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
                 "superseded": sup,
                 "pages": pages, "notes": notes, "built_fps": built, "approved_fps": image_fingerprints.load(self.approved),
-                "since": since, "release_dir": prev_dir}
+                "since": since, "release_dir": prev_dir, "staging": self.staging,
+                "staged_fps": image_fingerprints.load(self.staging / image_fingerprints.BUILT)}
         self._cache = {"stamp": stamp, "data": data}
         return data
 
@@ -825,6 +831,10 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                                "status": a.get("status") or "", "images": imgs,
                                "regions": [g for g in rids if g in page_regions.get((p, id(a)), ())],
                                "alt": "alt" in (a.get("classes") or [])})
+        raw = dec.get("choice") if dec and dec.get("reviewer") != IMPORTED else None
+        choice, pick_note = resolve_choice(raw, groups, data) if raw else (None, None)
+        if pick_note:
+            flags.append(pick_note)
         current = []
         if status == "in_pack":
             pack = data.get("pack")
@@ -834,8 +844,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             for gr in groups:
                 current += [dict(i, label=f"{gr['page']}: {i['label']}") for i in gr["images"]
                             if i["role"] == "shipped" and i["src"]]
-        elif dec and dec.get("choice") and dec.get("reviewer") != IMPORTED:
-            ch = dec["choice"]
+        elif choice:
+            ch = choice
             if not _blank(report_options.get(ch.get("page"), {}).get(ch.get("file"))):
                 img = page_img(files, ch.get("page"), ch.get("file"), ch.get("label") or "approved")
                 if img["src"]:
@@ -854,7 +864,6 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                     i["approved"] = True
                     if i["src"]:
                         current.append(dict(i, label=f"approved on E2: {i['label']}"))
-        choice = dec.get("choice") if dec and dec.get("reviewer") != IMPORTED else None
         if choice and _blank(report_options.get(choice.get("page"), {}).get(choice.get("file"))):
             choice = None  # a pick of a render that drew nothing (it errored when the page was made) shows nothing
             why = why + ["the picked render is blank (no letters drawn): pick again"]
@@ -880,6 +889,7 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "assets": sorted({g["asset"] for g in r["regions"]}),
             "sheet": r["regions"][0]["asset"], "phases": sorted({*([e["phase"]] if e.get("phase") else []), *pages}),
             "status": status, "why": why, "flags": flags, "texts": texts, "decision": dec,
+            "choice": choice, "pick_lost": bool(pick_note),
             "patches": list(dict.fromkeys(shipped.get(cid, []))),
             "images": {"en": en, "official": official, "current": current, "groups": groups},
             "areas": areas, "clean_missing": not any(a["clean"] for a in areas),
@@ -897,18 +907,42 @@ RELEASE_ORDER = ("changed", "upstream", "new", "removed", "unchanged")  # the ca
 # of its pieces has
 
 
+def _piece_img(root: str, base: Path | None, file: str | None, key: str, label: str) -> dict | None:
+    """A packaged piece's image: the patch file, or its region of a sheet loaded whole (``crop``)."""
+    if not base or not file or not (base / file).is_file():
+        return None
+    size = png_size(base / file)
+    pr = parse_region(key)
+    if size and pr and size != (pr[1][2] - pr[1][0], pr[1][3] - pr[1][1]):
+        x0, y0, x1, y1 = pr[1]
+        return _img(root, file, label, scale=4, native=True, crop=[x0, y0, x1 - x0, y1 - y0], sheet=list(size))
+    return _img(root, file, label, scale=4, native=True)
+
+
 def card_fingerprints(cid: str, data: dict) -> list[dict]:
     """The packaged pieces of a card (pack_assets/fingerprints.json, sdvet.image_fingerprints) with their built and
-    approved fingerprints: ``status`` approved | changed | new, ``causes`` from make_textures' check."""
+    approved fingerprints: ``status`` approved | changed | new, ``causes`` from make_textures' check. A rebuild that
+    make_textures left in its staging folder (it differed, so the pack was not replaced) wins for its pieces:
+    ``staged``, with ``img`` (the rebuild) and ``approved_img`` (the pack's, when it is the approved one)."""
     built, approved = data.get("built_fps") or {}, data.get("approved_fps") or {}
+    staged = data.get("staged_fps") or {}
     out = []
-    for k, b in built.items():
+    for k, b in {**built, **{k: v for k, v in staged.items() if v.get("card") == cid}}.items():
         if b.get("card") != cid:
             continue
         a = approved.get(k, {}).get("fingerprint")
         status = "approved" if a == b["fingerprint"] else ("new" if a is None else "changed")
-        out.append({"key": k, "file": b.get("file"), "fingerprint": b["fingerprint"], "approved": a,
-                    "status": status, "causes": b.get("causes", []) if status != "approved" else []})
+        x = {"key": k, "file": b.get("file"), "fingerprint": b["fingerprint"], "approved": a,
+             "status": status, "causes": b.get("causes", []) if status != "approved" else []}
+        if k in staged and staged[k] is b:
+            if status == "approved":  # approved, waiting for the next make_textures run to install it
+                out.append(dict(x, pending_install=True))
+                continue
+            x["staged"] = True
+            x["img"] = _piece_img("staging", data.get("staging"), b.get("file"), k, "staged rebuild")
+            ok = built.get(k, {}).get("fingerprint") == a and a is not None
+            x["approved_img"] = _piece_img("pack", data.get("pack"), b.get("file"), k, "approved") if ok else None
+        out.append(x)
     return out
 
 
@@ -941,6 +975,70 @@ def _blank(option: dict | None) -> bool:
     """A page report option that drew no letters: the render errored or equals its base (tools/image_e2.py marks
     it ``blank``; older reports only carry the ``error``)."""
     return bool(option) and bool(option.get("blank") or option.get("error"))
+
+
+# --- picks: a stable identity (VM run of #86) --------------------------------------------------------------------
+
+
+def report_fps(data: dict, page: str | None) -> dict[str, dict]:
+    """{option file: its fingerprints} of a page's report.json (E2: every option's pieces)."""
+    rep = (data["pages"].get(page or "") or {}).get("report") or {}
+    return {o["file"]: o.get("fingerprints") or {} for a in rep.get("areas", []) for o in a.get("options", [])
+            if isinstance(o, dict) and o.get("file")}
+
+
+def resolve_choice(choice: dict, groups: list[dict], data: dict) -> tuple[dict, str | None]:
+    """The render a pick means on the page as it is now: (the choice with its current ``file``, ``anchor`` and
+    ``region``; a note when it cannot be found). A page's file names can change when it is rebuilt (E2 named its
+    renders by position until the VM run of #86), so a pick is its identity, not its file: the option whose report
+    fingerprints are the pick's (``fingerprints``), else the same file if it still shows the same text (``label``)
+    on the same source area (``region``) of this card, else the option of this card with that text on that source
+    area (exactly, then ignoring case, spaces and line breaks). Picks of the pack or a staged rebuild are kept."""
+    page = choice.get("page")
+    if page in ("pack", "staging") or not page:
+        return choice, None
+    cands = [(gr, i) for gr in groups if gr["page"] == page for i in gr["images"] if i.get("role") in PICK_ROLES]
+    fps = report_fps(data, page)
+    want_fp, region, label = choice.get("fingerprints") or None, choice.get("region"), choice.get("label") or ""
+
+    def here(gr) -> bool:
+        return not region or region in gr["regions"] or not gr["regions"]
+
+    tests = [
+        lambda gr, i: bool(want_fp) and fps.get(i["file"]) == want_fp,
+        lambda gr, i: i["file"] == choice.get("file") and here(gr) and (not label or i.get("label") == label),
+        lambda gr, i: bool(label) and here(gr) and i.get("label") == label,
+        lambda gr, i: bool(label) and here(gr) and _norm(i.get("label"), True) == _norm(label, True),
+    ]
+    for t in tests:
+        hit = next(((gr, i) for gr, i in cands if t(gr, i)), None)
+        if hit:
+            gr, i = hit
+            out = dict(choice, file=i["file"], anchor=gr["anchor"],
+                       region=region if region and region in gr["regions"] else (gr["regions"] or [region])[0])
+            if out.get("region") is None:
+                out.pop("region")
+            if i["file"] != choice.get("file"):
+                out["was"] = choice.get("file")
+            return out, None
+    return choice, f"pick lost: the picked render is no longer on the {page} page (pick again)"
+
+
+def choice_identity(card: dict, choice: dict, data: dict) -> dict:
+    """A new pick with what identifies it beyond its file name: the source area (``region``), the page area
+    (``anchor``) and the report's fingerprints of the option (``fingerprints``, E2)."""
+    out = dict(choice)
+    for a in card.get("areas") or []:
+        for i in a["alternatives"]:
+            if i["page"] == choice.get("page") and i["file"] == choice.get("file"):
+                out.update(region=a["region"], anchor=i.get("anchor") or "")
+                break
+        if "region" in out:
+            break
+    f = report_fps(data, choice.get("page")).get(choice.get("file") or "")
+    if f:
+        out["fingerprints"] = f
+    return out
 
 
 # --- the fingerprints of a pick (issue #81, #83) ----------------------------------------------------------------
@@ -1452,7 +1550,8 @@ class Images:
         meta = None
         if action == "approve":
             if choice:
-                choice = {k: str(choice.get(k) or "") for k in ("page", "file", "label")}
+                choice = choice_identity(card, {k: str(choice.get(k) or "") for k in ("page", "file", "label")},
+                                         self.data())
                 meta = {"comment": text} if text else None
                 text = choice["label"] or text
             elif not text and not card["texts"].get("decided"):
@@ -1499,7 +1598,12 @@ class Images:
             old = approved.get(k)
             return not only_missing or old is None or (day is not None and str(old.get("approved") or "") < day)
 
-        if choice is None or choice.get("file") in files or choice.get("page") == "pack":
+        if choice is not None and choice.get("page") == "staging":  # approve the staged rebuild (make_textures)
+            staged = data.get("staged_fps") or {}
+            keys = [x["key"] for x in card.get("fingerprints") or [] if x.get("staged") and x["key"] in staged
+                    and (not choice.get("file") or x["file"] == choice["file"]) and newer(x["key"])]
+            changed = fp.approve(approved, staged, keys, by, day)
+        elif choice is None or choice.get("file") in files or choice.get("page") == "pack":
             keys = [x["key"] for x in card.get("fingerprints") or [] if x["key"] in built and newer(x["key"])]
             changed = fp.approve(approved, built, keys, by, day)
         elif choice.get("page"):
@@ -1537,6 +1641,66 @@ class Images:
             if res["missing"]:
                 out["missing"][c["id"]] = res["missing"]
         return out
+
+    def resolve_picks(self, old_pages: Path | None = None, dry_run: bool = False) -> list[dict]:
+        """Re-resolve every card's newest pick against the pages as they are now and store what it resolves to
+        (``resolve_choice``), with its identity (source area, page area, the report's fingerprints), so later page
+        rebuilds cannot move it. ``old_pages``: the folder of the pages the picks were made on (the previews folder
+        holding ``<page>/index.html``, or that page folder itself); the old file's page area gives the true source
+        area and text, and its report the fingerprints, of a pick stored with a file name only. Returns one row per
+        pick: card, page, old and new file, ``check`` (same | differs: the new render's fingerprints against the old
+        one's; unknown without them), ``stored`` (the DB row was updated)."""
+        data = self.data()
+        rows = []
+        for c in self.cards():
+            d = latest_decision(c["feedback"])
+            ch = d.get("choice") if d and d.get("reviewer") != IMPORTED else None
+            if not ch or ch.get("page") in ("pack", "staging") or not ch.get("page"):
+                continue
+            ident, note = dict(ch), ""
+            old_fp = ch.get("fingerprints")
+            if old_pages is not None:
+                root = old_pages.expanduser()
+                html_path = root / "index.html" if (root / "index.html").is_file() else root / ch["page"] / "index.html"
+                if html_path.is_file():
+                    man = page_manifest(ch["page"], html_path)
+                    area = next((a for a in man["areas"] if any(i.get("file") == ch.get("file")
+                                                               for i in a.get("images", []))), None)
+                    if area is None:
+                        note = f"{ch.get('file')} is not on the old page"
+                    else:
+                        img = next(i for i in area["images"] if i.get("file") == ch.get("file"))
+                        regs = [g for g in area.get("regions", []) if g in c["regions"]]
+                        if area.get("regions") and not regs:
+                            note = "the old file belonged to another card"
+                        ident["label"] = img.get("label") or ident.get("label")
+                        if regs:
+                            ident["region"] = regs[0]
+                    rep = _load_json(html_path.parent / "report.json", {}) or {}
+                    old_fp = next((o.get("fingerprints") for a in rep.get("areas", []) for o in a.get("options", [])
+                                   if isinstance(o, dict) and o.get("file") == ch.get("file")), None) or old_fp
+                    if old_fp:
+                        ident["fingerprints"] = old_fp
+                else:
+                    note = f"no old page at {html_path}"
+            if ident.get("region"):  # known source area: resolve by fingerprints, then its text there (a file name
+                ident.pop("file", None)  # from an older numbering may now be another option)
+            new, lost = resolve_choice(ident, c["images"]["groups"], data)
+            new.pop("was", None)
+            new_fp = report_fps(data, ch["page"]).get(new.get("file") or "") or None
+            check = ("unknown" if not (old_fp and new_fp) else "same" if old_fp == new_fp else "differs")
+            if new_fp:
+                new["fingerprints"] = new_fp
+            row = {"card": c["id"], "feedback": d["id"], "page": ch["page"], "old": ch.get("file"),
+                   "new": None if lost else new.get("file"), "region": new.get("region"), "label": new.get("label"),
+                   "check": check, "note": lost or note, "stored": False}
+            if not lost and new != ch and not dry_run:
+                with self.fb.db:
+                    self.fb.db.execute("UPDATE image_feedback SET choice=? WHERE id=?",
+                                       (json.dumps(new, ensure_ascii=False), d["id"]))
+                row["stored"] = True
+            rows.append(row)
+        return rows
 
     def resolve(self, body: dict) -> tuple[int, dict]:
         try:
@@ -1640,6 +1804,9 @@ def main(argv=None) -> None:
     rp.add_argument("--by", required=True)
     common(sub.add_parser("import-decisions", help="copy decisions.json into the DB"))
     common(sub.add_parser("decisions-json", help="write the DB's decisions into decisions.json"))
+    rp2 = common(sub.add_parser("resolve-picks", help="re-resolve the picks after a page rebuild and store them"))
+    rp2.add_argument("--old-pages", type=Path, help="the pages the picks were made on (previews folder or page folder)")
+    rp2.add_argument("--dry-run", action="store_true", help="only list what each pick resolves to")
     bf = common(sub.add_parser("backfill-fingerprints", help="store the fingerprints the open picks lack"))
     bf.add_argument("--content", type=Path, help="unpacked game content (default $SDVET_CONTENT or a usual place)")
     bf.add_argument("--dry-run", action="store_true", help="only list what would be stored")
@@ -1677,6 +1844,8 @@ def main(argv=None) -> None:
         res = imgs.resolve({"id": a.id, "by": a.by, "note": a.note})[1]
     elif a.cmd == "reply":
         res = imgs.reply({"area": a.area, "text": a.text, "by": a.by})[1]
+    elif a.cmd == "resolve-picks":
+        res = imgs.resolve_picks(a.old_pages, dry_run=a.dry_run)
     elif a.cmd == "backfill-fingerprints":
         res = imgs.backfill_fingerprints(dry_run=a.dry_run)
         res["content"] = str(imgs.content()) if imgs.content() else None

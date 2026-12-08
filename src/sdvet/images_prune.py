@@ -83,9 +83,12 @@ def referenced(data: dict, cards: list[dict], feedback: dict[str, list[dict]]) -
                 if not i["superseded"]:
                     add(i["page"], i["file"])
         dec = im.latest_decision(feedback.get(c["id"], []))  # only the newest decision of a card counts
-        ch = dec.get("choice") if dec else None
-        if ch and ch.get("page") != "pack":
-            add(ch.get("page"), ch.get("file"))
+        raw = dec.get("choice") if dec else None
+        # the pick as it resolves on the page now (im.resolve_choice: a rebuilt page may have renamed it); a pick
+        # that no longer resolves keeps its file
+        for ch in (c.get("choice"), raw if c.get("pick_lost") else None):
+            if ch and ch.get("page") not in ("pack", "staging"):
+                add(ch.get("page"), ch.get("file"))
     clean_regions = set()
     if "clean" in data["pages"]:  # the clean page is one current round (tools/image_clean.py writes it whole)
         for a in data["pages"]["clean"]["manifest"]["areas"]:
