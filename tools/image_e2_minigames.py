@@ -95,21 +95,14 @@ TERMINATED = Recipe(
     "Minigames/jojacorps@509,743,82,25",
     TextArea("e2-terminated", JOJA, (514, 750, 552, 761), 759, "lõpetatud", NOTE_LETTERS, spacing=1,
              centre=533, context=(503, 741, 594, 770)),
-    [Option("lõpetatud", note="ended, as a contract or an account: the cold, final ring of the English"),
-     Option("koondatud", note="the owner's suggestion: made redundant, the corporate euphemism"),
+    [Option("koondatud", note="made redundant: the corporate euphemism (owner's choice)"),
+     Option("lõpetatud", note="ended, as a contract or an account: the cold, final ring of the English"),
      Option("lahkunud", note="left: the company, or this world (the scene's dark joke)"),
      Option("otsas", note="used up, done for: ru-RU's burnt out"),
      Option("vallandatud", note="the first proposal: fired")],
     room=NOTE_ROOM,
-    review=Review(
-        revised="new options after researching the scene: lõpetatud, koondatud, lahkunud, otsas",
-        ask="Which word for the sticker on the empty desk? The scene: the game's opening, the player's Joja "
-            "cubicle; the desk next to it is empty, its worker gone, the sticker says what became of them. The "
-            "variants: fired (fr viré, es despedido, ja), ended/ceased (pt terminado, hu megszűnt), burnt out "
-            "(ru), removed (ko), left vacant (zh). The English is cold and system-like and hints at something "
-            "darker than a firing.",
-        recommend="lõpetatud: like the English it is what a system says when it ends a contract or an account, "
-                  "with the same chill; koondatud is a good second (Joja's euphemism)."),
+    review=Review(approved="koondatud",
+                  revised="owner approved koondatud (the scene: the empty desk next to the player's at Joja)"),
     note="Scrawled lowercase: letters from en Terminated, fr viré (v), es despedido (s, p), pt Terminado (o); "
          "l, u, h, ä, k, õ built from them.")
 
@@ -163,7 +156,7 @@ LAMP_LABELS = Recipe(
     TextArea("e2-lamp-labels", JOJA, (203, 83, 269, 93), 91, "töö / paus", LABEL_LETTERS, spacing=1, space=3,
              lines=((91, 213), (90, 256)), context=(180, 78, 272, 96)),
     [labels("paus", 256)],
-    room=LABELS_ROOM, review=Review(revised="owner chose paus"),
+    room=LABELS_ROOM, review=Review(approved="töö / paus", revised="owner chose paus"),
     note="The lamp labels of the wall panel (its slogan is the next row): work -> töö (white), rest -> puhkus "
          "(dark). The dark label has 24 px between the red lamp and the panel's edge.")
 
@@ -202,7 +195,7 @@ TMP = Recipe(
              context=(230, 250, 262, 264)),
     [Option("AJUT", note="short for ajutine (temporary)"), Option("keep TMP")],
     room=((236, 255, 256, 261),),
-    review=Review(revised="J built by cutting the built U, as the owner said: AJUT now fits"),
+    review=Review(approved="AJUT", revised="J built by cutting the built U, as the owner said: AJUT fits"),
     note="A 3x4 pixel font with only T, M and P in the art (ru-RU's label is a taller font); A and U are put "
          "together from rows of T and P.")
 
@@ -224,10 +217,7 @@ NOTE_TAB = Recipe(
     [Option("MEMO", note="memo: a short note (M from the TMP label's M, its top three rows)"),
      Option("MÄRGE", note="Ä, R and G are drawn by no variant of this 3-row font: red boxes"),
      Option("keep NOTE")],
-    review=Review(revised="MEMO: a word this tab can set (M from the TMP label)",
-                  ask="NOTE tab: MEMO (fits), or keep NOTE? The owner's hint (J from U, A built) gives AJUT for TMP; "
-                      "for NOTE no Estonian word for a note uses only N O T E A J U, and MÄRGE needs R and G.",
-                  recommend="MEMO"),
+    review=Review(approved="MEMO", revised="MEMO: a word this tab can set (M from the TMP label)"),
     room=((120, 266, 140, 270),),
     note="A 3-row pixel font: the art has N, O, T, E only (ru-RU's Блокнот adds Cyrillic letters, none of M Ä R G).")
 
@@ -412,7 +402,25 @@ def _n(g) -> Letter:
     return union((part(m, cols=(0, 5)), 0, 0), (part(m, cols=(8, 9)), -3, 0))
 
 
+def _wall_px(g, base: str, pts) -> Letter:
+    ink = next(iter(g(base).glyph.px.values()))
+    return Letter(Glyph({p: ink for p in pts}), g(base).src)
+
+
+def _wall_E(g) -> Letter:  # en L with a top bar as long as its foot and a shorter middle bar
+    return union((g("L"), 0, 0), (_wall_px(g, "L", [(x, -8) for x in range(1, 5)] + [(x, -4) for x in range(1, 4)]),
+                                  0, 0))
+
+
+def _wall_k(g) -> Letter:  # en h's stem, an arm up to the x-height and a leg down to the line
+    h = g("h")
+    return union((part(h, cols=(0, 1)), 0, 0),
+                 (_wall_px(g, "h", [(4, -6), (3, -5), (2, -4), (1, -3), (2, -2), (3, -1), (4, 0)]), 0, 0))
+
+
 WALL_LETTERS = LitAlphabet(WALL_WORDS, WALL_MARKS, build={
+    "E": ("E: en L with a top bar and a middle bar", _wall_E),
+    "k": ("k: en h's stem with an arm and a leg", _wall_k),
     "p": ("p: ru ярче's р (the same shape as a Latin p)", lambda g: g("р")),
     "N": ("N: hu Mosolyogj's M, its left stem and diagonal with its right stem moved in", _n),
 })
@@ -430,26 +438,94 @@ LIFE = Recipe(
     "Minigames/jojacorps@779,617,187,18",
     LitArea("e2-life", JOJA, (779, 617, 966, 635), 628, "", WALL_LETTERS, spacing=1, space=4, centre=870,
             context=(775, 612, 970, 638)),
-    [Option("ｊga on elu parem.", note="ｊ = the Joja wordmark without its full stop")],
+    [Option("ｊga on elu parem.", note="ｊ = the Joja wordmark without its full stop"),
+     Option("Elu on parem. Ｊ", note="A: the JojaMart slogan 'Elu on parem. Joja.' (Ｊ = the whole wordmark)"),
+     Option("Elu teeb paremaks Ｊ", note="B: 'Elu teeb paremaks Joja.' (Ｊ = the whole wordmark)")],
     room=((779, 612, 966, 640),),
+    review=Review(ask="Office wall slogan: A 'Elu on parem. Joja.' or B 'Elu teeb paremaks Joja.' (the same pick as the "
+                      "JojaMart sign and its closed notice), or the earlier 'Jojaga on elu parem.'?",
+                  recommend="the same as the JojaMart pick, so the slogan reads the same everywhere"),
     note="Letters brighten the lit wall as the English ones do; the Joja wordmark is the English one, kept.")
 
 # the panel's slogan under the wordmark (smaller x-height, tinted (4, 23, 54) brighter)
 PANEL_WORDS = [
     Lit("en", (182, 68, 264, 78), "Join us. Thrive.", 76, ch=2, thr=20, skip_blue=False, max0=15, splits=(189, 218)),
 ]
-PANEL_LETTERS = LitAlphabet(PANEL_WORDS, build={})
+def _panel_ink(g):
+    return next(iter(g("T").glyph.px.values()))
+
+
+def _panel_px(g, pts) -> Letter:
+    ink = _panel_ink(g)
+    return Letter(Glyph({p: ink for p in pts}), g("T").src)
+
+
+def _clean(ch, rows=None, drop=()):
+    """The cut letter without the pixels of the art above the slogan (row -8 over o, s and .) or a tail."""
+    def f(g):
+        px = {p: c for p, c in g(ch).glyph.px.items() if (rows is None or rows[0] <= p[1] <= rows[1]) and p not in drop}
+        return Letter(Glyph(px), g(ch).src)
+    return f
+
+
+def _panel_L(g):  # T's stem with a foot as long as J's top bar
+    return _panel_px(g, [(0, y) for y in range(-8, 1)] + [(x, 0) for x in range(1, 5)])
+
+
+def _panel_t(g):  # i's stem, as tall as h's ascender is not: the i's height with a bar and a turned foot
+    return _panel_px(g, [(1, y) for y in range(-6, 0)] + [(0, -4), (2, -4), (2, 0)])
+
+
+def _panel_m(g):  # n with its arch repeated
+    n = g("n")
+    return union((n, 0, 0), (part(n, cols=(1, 5)), 4, 0))
+
+
+def _panel_a(g):  # o's bowl with the right stem of u and its top row of e
+    return _panel_px(g, [(1, -4), (2, -4), (3, -4), (4, -3), (1, -2), (2, -2), (3, -2), (4, -2), (0, -1), (4, -1),
+                         (1, 0), (2, 0), (3, 0), (4, 0)])
+
+
+def _panel_g(g):  # o's bowl, its right side carried down below the line and turned back (2 rows of descender)
+    o = g("o")
+    return union((o, 0, 0), _panel_px_t(g, [(4, 1), (4, 2), (3, 3), (2, 3), (1, 3), (0, 2)]))
+
+
+def _panel_px_t(g, pts):
+    return (_panel_px(g, pts), 0, 0)
+
+
+def _panel_O_tilde(g):  # a capital O two rows shorter than T (7 rows), a 4-pixel tilde above a free row
+    ring = [(1, -6), (2, -6), (3, -6), (1, 0), (2, 0), (3, 0)] + [(x, y) for x in (0, 4) for y in range(-5, 0)]
+    return _panel_px(g, ring + [(0, -8), (1, -9), (2, -9), (3, -8), (4, -9)])  # a wave: down, up, down, up
+
+
+PANEL_LETTERS = LitAlphabet(PANEL_WORDS, build={
+    "o": ("en o without the art above it", _clean("o", rows=(-4, 0))),
+    "s": ("en s without the art above it", _clean("s", rows=(-4, 0))),
+    ".": ("en full stop without the art above it", lambda g: Letter(Glyph({(0, 0): _panel_ink(g)}), g("T").src)),
+    "u": ("en u without its joining tail", _clean("u", drop=((5, 0),))),
+    "L": ("T's stem with a foot as long as J's top bar", _panel_L),
+    "t": ("i's stem with a bar and a turned foot", _panel_t),
+    "m": ("en n with its arch repeated", _panel_m),
+    "a": ("o's bowl with a stem, e's top row as its shoulder", _panel_a),
+    "g": ("en o with its right side carried below the line", _panel_g),
+    "Õ": ("an O 7 rows tall (2 shorter than T) with a 5-pixel tilde over a free row", _panel_O_tilde),
+})
 PANEL = Recipe(
     "Minigames/jojacorps@182,38,87,70",
-    LitArea("e2-panel", JOJA, (182, 67, 269, 79), 76, "", PANEL_LETTERS, spacing=1, space=4, lit=(4, 23, 54),
-            context=(178, 34, 272, 96)),
-    [Option("Liitu meiega. Õitse.", note="the panel's own lettering has only en's letters: red boxes"),
-     Option("Liitu! Õitse!"),
-     Option("Liitu meiega. Õitse.", over={"letters": WALL_LETTERS},
-            note="in the lettering of the big wall slogans (same capitals, x-height 2 rows taller); no capital O"),
-     Option("Liitu meiega.", over={"letters": WALL_LETTERS},
-            note="in the lettering of the big wall slogans (same capitals, x-height 2 rows taller)")],
-    room=((182, 67, 269, 81),),
-    note="The slogan under the Joja wordmark (which stays); the lamp labels are the previous row.")
+    LitArea("e2-panel", JOJA, (182, 67, 269, 79), 76, "", PANEL_LETTERS, spacing=1, space=3, lit=(4, 23, 54),
+            centre=225.5, context=(178, 34, 272, 96)),
+    [Option("Liitu meiega. Õitse.",
+            note="the game text's tagline (data/phrases.json joja-tagline), centred, word spaces 3 px: edge to edge"),
+     Option("Liitu. Õitse.", note="the owner's shorter form")],
+    room=((182, 66, 269, 81),),
+    review=Review(revised="the game text's tagline Liitu meiega. Õitse. fits on one line: L, t, m, a, g and Õ built "
+                          "in the panel's hand (the owner's Liitu. Õitse. also shown)",
+                  ask="Tagline: the text has 'Liitu meiega. Õitse.' (Joja catalogue terms) and it fits here; "
+                      "keep it everywhere, or shorten text and images to 'Liitu. Õitse.'?",
+                  recommend="Liitu meiega. Õitse.: it matches the text and fits the panel"),
+    note="The slogan under the Joja wordmark (which stays); the lamp labels are the previous row. Letters are "
+         "en's Join us. Thrive. with the art above it trimmed away; L, t, m, a, g and Õ are built in that hand.")
 
 RECIPES = [PANEL, LAMP_LABELS, TMP, NOTE_TAB, LAMP_TILES, SMILE, LIFE, TERMINATED, XB]
