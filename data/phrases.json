@@ -23,7 +23,7 @@
   {"id": "fishing-tutorial", "en": "Press to raise bar", "also_en": ["Click to raise bar"], "et": "Vajuta: riba üles", "decided": "owner 2026-12-08", "note": "Owner decision 2026-12-08: the fishing tutorial says Vajuta (the button is held, not clicked), and every copy of the tutorial image (mouse, touch, controller) uses the same translation. Applied with python -m sdvet.segments apply-phrases: the mouse copy gets a change request.",
    "images": [
     {"region": "LooseSprites/MobileAtlas_manually_made@181,2,45,65"},
-    {"region": "LooseSprites/Cursors@645,1331,46,67", "open": "owner decided Vajuta (2026-12-08): change requested, the approved render says Klõpsa."}
+    {"region": "LooseSprites/Cursors@645,1331,46,67", "open": "owner decided Vajuta (2026-12-08): the approved render says Klõpsa; the new Vajuta option (#88) waits for approval in the Images tab."}
    ]},
   {"id": "saloon", "en": "Stardrop Saloon", "et": "Tähepiisa kõrts",
    "images": [
