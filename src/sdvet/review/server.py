@@ -51,6 +51,9 @@ Images tab (issue #73, ``sdvet.review.images``; page ``/images``, ``--images`` f
 - ``POST /api/images/feedback`` ``{"area", "action": "approve"|"changes"|"keep"|"defer"|"comment", "text"?,
   "choice"?: {"page", "file", "label"}, "parent"?}``: stored as ``owner-review``; approve/keep rewrite decisions.json.
 - ``POST /api/images/resolve`` ``{"id", "by", "note"?}`` and ``POST /api/images/reply`` ``{"area", "text", "by"}``.
+- Image rows (issue #76): at start, and after every saved Images-tab decision, the image areas' texts are synced
+  into the DB as read-only rows of group ``image`` (``sdvet.images_sync``; ``--no-image-sync`` skips it). The
+  review API refuses every save on them (403).
 - ``GET /img/crops/<file>``, ``/img/pack/<file>``, ``/img/page/<page>/<file>``: the PNGs (and the old pages'
   HTML) from those folders; nothing outside them is served.
 """
@@ -186,11 +189,28 @@ def make_handler(review: Review, images: Images | None = None):
     return Handler
 
 
+def start_image_sync(store: Store, images: Images) -> dict:
+    """Sync the image rows (``sdvet.images_sync``) now and after every Images-tab decision; returns the first
+    sync's summary (or {"error": ...}: the server still starts, with the rows as they were)."""
+    from sdvet import images_sync
+
+    def run():
+        return images_sync.sync(store, images).summary()
+
+    images.after_save = run
+    try:
+        return run()
+    except (Exception, SystemExit) as e:  # noqa: BLE001 - an image tool mid-edit must not keep the server down
+        return {"error": str(e)}
+
+
 def make_server(db: str | Path, host: str = "127.0.0.1", port: int = 8770, content: Path | None = None,
-                imageset: ImageSet | None = None) -> HTTPServer:
+                imageset: ImageSet | None = None, image_sync: bool = False) -> HTTPServer:
     # One thread: the SQLite connection is not shared between threads, and one person uses the tool.
     store = Store(db)
     images = Images(store.db, imageset) if imageset is not None else None
+    if images is not None and image_sync:
+        start_image_sync(store, images)
     return HTTPServer((host, port), make_handler(Review(store, content), images))
 
 
@@ -206,6 +226,8 @@ def main(argv=None):
                                                 "(default ~/sdvet/images or ~/sdvet/work/images)")
     ap.add_argument("--pages", type=Path, nargs="*", help="folders holding the phase pages (default <images>/previews)")
     ap.add_argument("--textures", type=Path, help="the pack's textures.json (default src/sdvet/pack_assets)")
+    ap.add_argument("--no-image-sync", action="store_true",
+                    help="don't sync the image texts into the DB (sdvet.images_sync) at start and after decisions")
     a = ap.parse_args(argv)
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
@@ -218,6 +240,10 @@ def main(argv=None):
     if images:
         print(f"Images tab: {imageset.images}, pages {[str(p) for p in imageset.page_roots]}, "
               f"{images.imported} decisions imported")
+        if not a.no_image_sync:
+            res = start_image_sync(store, images)
+            print("image rows:", res.get("error") or f"{res['rows']} synced {res['by_status']} (added "
+                  f"{res['added']}, text changed {res['text_changed']}, removed {res['removed']})")
     else:
         print("Images tab off: no image folder (give --images)")
     print("font check:", review.meta()["fonts"] or review.meta()["fonts_note"],

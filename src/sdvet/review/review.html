@@ -291,7 +291,7 @@ function rowHtml(r, i) {
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
     <div class="k"><span class="dot ${st}"></span>${esc(r.asset)} · ${esc(r.key)}${r.speaker ? " · " + esc(r.speaker) : ""}
       ${r.copies > 1 ? `<span class="pill" title="identical English in ${r.copies} rows">×${r.copies}</span>` : ""}${r.differ ? '<span class="pill bad" title="the copies ship different Estonian">differs</span>' : ""}
-      ${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}${r.stale ? '<span class="pill bad" title="imported translation: the English changed since, see its import-stale draft">stale</span>' : ""}
+      ${r.image ? '<span class="pill" title="image text: read-only, changed in the Images tab">🔒 image</span>' : ""}${r.grok ? '<span class="pill warn">Grok</span>' : ""}${r.grok_auto ? '<span class="pill warn" title="the shipped text is an automatic Grok edit">Grok auto</span>' : ""}${r.priority >= 10 ? '<span class="pill bad">check</span>' : ""}${r.stale ? '<span class="pill bad" title="imported translation: the English changed since, see its import-stale draft">stale</span>' : ""}
       ${r.proofread_before ? '<span class="pill" title="a person had proofread this line before the sample was drawn">proofread before</span>' : ""}
       ${r.rating ? `<span class="pill ok" title="naturalness ${r.rating.naturalness}, ${r.rating.needed_edit ? "edited" : "approved"}">${r.rating.naturalness}${r.rating.needed_edit ? " · edited" : ""}</span>` : ""}</div>
     <div class="en">${esc(r.en)}</div>
@@ -340,16 +340,17 @@ function renderDetail(check) {
       ${d.warnings.length ? `<ul class="warns">${d.warnings.map(e => `<li>${esc(e)}</li>`).join("")}</ul>` : ""}</div>` : ""}
     ${d.grok.map(g => `<div class="box"><h3>Grok suggestion${g.severity ? " · " + esc(g.severity) : ""}</h3>
       <div>${chipHtml(g.chips)}</div>${g.problems.length ? `<div class="errs small">${esc(g.problems.join(", "))}</div>` : ""}</div>`).join("")}
+    ${d.image ? imageHtml(d) : ""}
     ${d.consistency?.length ? `<div class="box"><h3>Consistency check</h3><ul class="warns">${d.consistency.map(e => `<li>${esc(e)}</li>`).join("")}</ul></div>` : ""}
     ${d.copies.length ? copiesHtml(d) : ""}
     ${S.mode === "rate" ? rateHtml(d) : ""}
     ${scores.length && S.mode !== "rate" ? `<div class="box scores"><h3>Scores</h3>${scores.map(([k, v]) => `<span>${esc(k)} <b>${(+v).toFixed(3)}</b></span>`).join("")}</div>` : ""}
-    <div class="acts">
+    ${d.image ? "" : `<div class="acts">
       <button class="primary" onclick="send('approve')" ${d.chosen == null ? "disabled" : ""}>Approve <kbd>a</kbd></button>
       <button onclick="startEdit()">Edit <kbd>e</kbd></button>
       <button onclick="startFlag()">Flag <kbd>f</kbd></button>
       ${d.grok.length ? `<button onclick="send('grok')">Use Grok's suggestion <kbd>g</kbd></button>` : ""}
-    </div>
+    </div>`}
     <div id="editor"></div>
     ${d.history?.length ? versionsHtml(d) : ""}
     <h2>In context</h2>
@@ -420,7 +421,23 @@ async function openId(id) {
   if (data.id) { S.cur = data; renderDetail(); }
 }
 
+// Image rows (issue #76): the text of an image area, mirrored from the image pipeline (sdvet.images_sync). Read-only
+// here (the API refuses saves): the link opens the area in the Images tab, where changes are asked for.
+const IMAGE_STATUS = {in_pack: "in the pack", approved: "approved, not shipped", wip: "WIP / needs owner",
+  deferred: "deferred", keep: "keep English", todo: "not started"};
+function imageHtml(d) {
+  const im = d.image;
+  return `<div class="box"><h3>🔒 Image text · read-only</h3>
+    <div><span class="pill ok">${esc(IMAGE_STATUS[im.status] || im.status || "?")}</span>
+      ${im.source ? `<span class="pill">from ${esc(im.source)}</span>` : ""}
+      <a href="${esc(im.link)}" target="_blank">open in the Images tab</a> to ask for a change</div>
+    <div class="muted small">${esc((im.why || []).join(" · "))}${im.regions?.length > 1 ? ` · ${im.regions.length} regions` : ""}
+      ${im.synced ? ` · synced ${esc(im.synced)}` : ""}</div></div>`;
+}
+function locked() { if (S.cur?.image) { toast("Image text: read-only here, change it in the Images tab"); return true; } return false; }
+
 function startEdit() {
+  if (locked()) return;
   const d = S.cur; S.editing = "edit";
   $("editor").innerHTML = `<div class="box"><h3>Edit Estonian</h3>
     <textarea id="ed">${esc(d.et ?? d.chosen ?? "")}</textarea>
@@ -443,6 +460,7 @@ async function liveCheck() {
     (data.error && !data.errors ? `<span class="errs">${esc(data.error)}</span>` : "") + `<span class="muted">${max}</span>`;
 }
 function startFlag() {
+  if (locked()) return;
   S.editing = "flag";
   $("editor").innerHTML = `<div class="box"><h3>Flag with a note</h3>
     <input id="note" type="text" style="width:100%" placeholder="What is wrong?">
@@ -455,7 +473,7 @@ function cancel() { S.editing = null; $("editor").innerHTML = ""; }
 function saveEdit() { return send("edit", $("ed").value); }
 
 async function send(action, text) {
-  const d = S.cur; if (!d) return;
+  const d = S.cur; if (!d || locked()) return;
   const body = {id: d.id, action};
   if (action === "edit") body.text = text;
   if (action === "flag") body.note = $("note")?.value || "";

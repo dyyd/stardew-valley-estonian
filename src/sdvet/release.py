@@ -9,7 +9,8 @@ Usage (repo root):
 ``build`` builds the pack fresh from the DB (needs the unpacked game text, so it only runs on a machine that has
 it), or with ``--reuse`` takes an existing build after checking it is newer than the DB. It then writes the
 release manifest, zips ``[CP] Eesti keel/`` as ``dist/EestiKeel-<version>.zip``, validates the zip, and writes
-``EestiKeel-<version>.sha256`` and ``release-notes-<version>.md`` next to it. The consistency check
+``EestiKeel-<version>.sha256`` and ``release-notes-<version>.md`` next to it. The image rows
+(``sdvet.images_sync``) are synced from the image pipeline (``--images``) and the consistency check
 (``sdvet.consistency``) runs on the DB first: a warning, or with ``--strict-consistency`` an error that stops the
 release.
 
@@ -369,9 +370,27 @@ def check_consistency(db: Path, strict: bool = False, groups=GROUPS) -> None:
     print(f"warning: {rep.summary()}")
 
 
+def sync_images(db: Path, images: Path | None = None) -> None:
+    """Bring the image rows (``sdvet.images_sync``) in step with the image pipeline before the consistency check, so
+    it checks the image texts that ship. Without an image folder they are left as they are (a note)."""
+    from sdvet import images_sync
+    from sdvet.db import Store
+    from sdvet.review.images import ImageSet, Images
+
+    if images is None:
+        print("note: no image folder (--images): image rows not synced")
+        return
+    imageset = ImageSet(images)
+    store = Store(db)
+    res = images_sync.sync(store, Images(store.db, imageset, sync_decisions=False))
+    print(f"image rows: {sum(res.counts.values())} {res.counts}, {len(res.text)} texts changed")
+    store.db.close()
+
+
 def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse: Path | None = None,
                  update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
-                 require_glyphs: bool = False, strict_consistency: bool = False) -> dict[str, Path]:
+                 require_glyphs: bool = False, strict_consistency: bool = False,
+                 images: Path | None = None) -> dict[str, Path]:
     check_version(version)
     manifest = release_manifest(version, update_keys)
     if not licence.is_file():
@@ -385,6 +404,7 @@ def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse
         shutil.copytree(reuse, stage)
     else:
         fresh_pack(stage, db, content, require_glyphs=require_glyphs)
+    sync_images(db, images)
     check_consistency(db, strict_consistency)
     (stage / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     shutil.copyfile(licence, stage / LICENSE_FILE)
@@ -415,17 +435,21 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--update-key", action="append", default=[], help="SMAPI update key, e.g. GitHub:owner/repo")
     b.add_argument("--require-glyphs", action="store_true",
                    help="fail when the glyph bundle (tools/make_glyphs.py) is missing instead of shipping sh/zh only")
+    b.add_argument("--images", type=Path, help="image folder (inventory.json) for the image rows' sync "
+                                               "(default ~/sdvet/images or ~/sdvet/work/images)")
     b.add_argument("--strict-consistency", action="store_true",
                    help="fail when the consistency check (python -m sdvet.consistency) finds unexplained problems")
     v = sub.add_parser("validate", help="check a release zip (no game files needed)")
     v.add_argument("zip", type=Path)
     v.add_argument("--version")
     a = ap.parse_args(argv)
+    from sdvet.review.images import find_images
+
     try:
         if a.cmd == "build":
             out = make_release(a.version, a.db.expanduser(), paths.find_content(a.content), a.dist.expanduser(),
                                a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs,
-                               strict_consistency=a.strict_consistency)
+                               strict_consistency=a.strict_consistency, images=find_images(a.images))
             for kind, path in out.items():
                 print(f"{kind:<7}{path}  ({path.stat().st_size:,} bytes)")
             print("sha256", out["sha256"].read_text(encoding="utf-8").split()[0])

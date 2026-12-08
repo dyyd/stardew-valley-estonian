@@ -697,7 +697,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "fit": e.get("fit"), "phase": e.get("phase"), "regions": rids,
             "assets": sorted({g["asset"] for g in r["regions"]}),
             "sheet": r["regions"][0]["asset"], "phases": sorted({*([e["phase"]] if e.get("phase") else []), *pages}),
-            "status": status, "why": why, "flags": flags, "texts": texts,
+            "status": status, "why": why, "flags": flags, "texts": texts, "decision": dec,
+            "patches": list(dict.fromkeys(shipped.get(cid, []))),
             "images": {"en": en, "official": official, "current": current, "groups": groups},
             "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
         })
@@ -795,6 +796,9 @@ class Images:
         self.set = imageset
         self.sync = sync_decisions and imageset.images is not None
         self.imported = 0
+        # called after every saved feedback that can change an area's status (the server re-syncs the image rows of
+        # the translations DB, sdvet.images_sync); its result is returned as ``synced``
+        self.after_save = None
         if self.sync:
             try:
                 self.imported = import_decisions(self.fb, imageset.images / "decisions.json", self.cards(raw=True))
@@ -875,8 +879,14 @@ class Images:
         written = 0
         if self.sync and action in ("approve", "keep"):
             written = write_decisions(self.fb, self.set.images / "decisions.json", self.cards())
+        synced = None
+        if self.after_save is not None and action != "comment":
+            try:
+                synced = self.after_save()
+            except Exception as e:  # noqa: BLE001 - the feedback is saved; the mirror catches up at the next sync
+                synced = {"error": f"image rows not synced: {e}"}
         card = next(c for c in self.cards() if c["id"] == area)
-        return 200, {"saved": fid, "decisions_written": written, "card": card}
+        return 200, {"saved": fid, "decisions_written": written, "card": card, "synced": synced}
 
     def resolve(self, body: dict) -> tuple[int, dict]:
         try:

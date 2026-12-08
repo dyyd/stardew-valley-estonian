@@ -174,22 +174,6 @@ def test_changed_english_imports_as_stale_and_is_not_shipped(tmp_path):
     assert review.list(stale=1)["rows"] == []
 
 
-def test_image_decisions_keep_only_the_estonian():
-    dec = {"_doc": "...", "decisions": {
-        "LooseSprites/Billboard@82,31,173,27": {"label": "Help Wanted", "text": "Otsitakse abilist",
-                                                "action": "translate", "note": "quotes Help Wanted", "decided": "2026-12-06"},
-        "LooseSprites/Cursors@1,2,3,4": {"label": "NEW", "text": None, "action": "keep", "decided": "2026-12-06"},
-        "Some row label": {"text": "x", "action": "translate"},
-    }}
-    out = translations.image_data(dec)
-    assert out == {"areas": {
-        "LooseSprites/Billboard@82,31,173,27": {"action": "translate", "et": "Otsitakse abilist",
-                                                "source": "owner-decision", "decided": "2026-12-06"},
-        "LooseSprites/Cursors@1,2,3,4": {"action": "keep", "source": "owner-decision", "decided": "2026-12-06"},
-    }}
-    assert "Help Wanted" not in json.dumps(out)
-
-
 # --- DB dump and restore ---------------------------------------------------------------------------------------
 
 

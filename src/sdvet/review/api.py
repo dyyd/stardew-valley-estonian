@@ -19,6 +19,12 @@ marked ``grok_auto`` and can be listed with the ``grok_auto`` filter. Rows whose
 after the game's English changed (``sdvet.translations``, issue #64) are marked ``stale`` and listed by the ``stale``
 filter until a person saves them; the old Estonian is the ``import-stale`` draft in their history.
 
+Image rows (issue #76): the image areas' texts (group ``image``) are a read-only mirror of the image pipeline
+(``sdvet.images_sync``). They are listed like any row (the "image" group), with ``image`` set and, in a row's
+details, ``image`` = {status, source, regions, why, link}: the link opens the area in the Images tab, where changes
+are asked for. Every save on them (approve, edit, Grok, revert, flag, also as a copy) is refused with 403; they are
+never copies of a game line, not in the review queue and not "unreviewed".
+
 Calibration (issue #12): mode ``rate`` lists the fixed calibration sample (``sdvet.review.calibration``) in rating
 order, each row with its newest rating. A save with ``naturalness`` (1-5, approve/edit/Grok/revert only) stores the
 rating on the row's owner review together with ``needed_edit`` (approve 0, any change 1); ``calibration()`` is the
@@ -36,7 +42,7 @@ from pathlib import Path
 from sdvet import consistency
 from sdvet.review import calibration
 from sdvet.build import ENGINE, choose, shipped_text, split_key
-from sdvet.db import DECISION_SQL, PEOPLE, PERSON_SQL, Store, is_person
+from sdvet.db import DECISION_SQL, IMAGE_GROUP, PEOPLE, PERSON_SQL, Store, is_person
 from sdvet.extract import GROUPS, group_of
 from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
@@ -226,7 +232,9 @@ class Review:
         speakers = [r[0] for r in self.db.execute(
             "SELECT speaker FROM strings WHERE speaker IS NOT NULL GROUP BY speaker ORDER BY speaker")]
         signals = [r[0] for r in self.db.execute("SELECT DISTINCT signal FROM scores ORDER BY signal")]
-        return {"groups": GROUPS, "speakers": speakers, "signals": signals, "shown_signals": SIGNALS,
+        images = self.db.execute("SELECT 1 FROM strings WHERE grp = ? LIMIT 1", (IMAGE_GROUP,)).fetchone()
+        return {"groups": [*GROUPS, *([IMAGE_GROUP] if images else [])], "speakers": speakers, "signals": signals,
+                "shown_signals": SIGNALS,
                 "fonts": self.font_source if self.fonts is not None else None,
                 "full_mode": self.full_mode,
                 "fonts_note": None if self.fonts is not None else
@@ -272,8 +280,8 @@ class Review:
         if f.get("speaker"):
             cond.append("s.speaker = ?")
             args.append(f["speaker"])
-        if f.get("unreviewed"):
-            cond.append(f"NOT {_PROOFREAD}")
+        if f.get("unreviewed"):  # image rows are never reviewed here (read-only)
+            cond.append(f"NOT {_PROOFREAD} AND COALESCE(s.grp, '') != '{IMAGE_GROUP}'")
         if f.get("flagged"):  # a person's newest review is a flag
             cond.append(_FLAGGED)
         if f.get("inconsistent"):  # in a finding of the consistency check
@@ -320,7 +328,7 @@ class Review:
                         "group": r["grp"] or group_of(r["asset"]), "en": r["en"], "et": text,
                         "ship": reason, "done": bool(r["done"]), "grok": i in grok, "flagged": bool(r["flagged"]),
                         "grok_auto": bool(r["grok_auto"]), "stale": bool(r["stale"]),
-                        **(extra or {}).get(i, {})})
+                        "image": r["grp"] == IMAGE_GROUP, **(extra or {}).get(i, {})})
         return out
 
     def list(self, mode: str = "browse", offset: int = 0, limit: int = PAGE, grouped: bool = False, **f) -> dict:
@@ -365,7 +373,8 @@ class Review:
         stamp = self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:]
         if self._groups_cache is None or self._groups_cache[0] != stamp:
             key_of, members = {}, defaultdict(list)
-            for r in self.db.execute("SELECT id, asset, key, en FROM strings ORDER BY id"):
+            for r in self.db.execute("SELECT id, asset, key, en FROM strings WHERE COALESCE(grp, '') != ? "
+                                     "ORDER BY id", (IMAGE_GROUP,)):  # an image row is never a copy of a line
                 key_of[r["id"]] = k = consistency.line_key(r["asset"], r["key"], r["en"])
                 members[k].append(r["id"])
             self._groups_cache = (stamp, key_of, dict(members))
@@ -428,7 +437,8 @@ class Review:
                  self.db.execute("SELECT MAX(id), COUNT(*) FROM candidates").fetchone()[:],
                  self.db.execute("SELECT COUNT(*), SUM(value) FROM scores").fetchone()[:])
         if self._queue_cache is None or self._queue_cache[0] != stamp:
-            self._queue_cache = (stamp, self.store.queue(limit=10 ** 9))
+            images = {r[0] for r in self.db.execute("SELECT id FROM strings WHERE grp = ?", (IMAGE_GROUP,))}
+            self._queue_cache = (stamp, [r for r in self.store.queue(limit=10 ** 9) if r["id"] not in images])
         return self._queue_cache[1]
 
     # --- one row --------------------------------------------------------------------------------------------
@@ -501,7 +511,27 @@ class Review:
                 "rating": calibration.ratings(self.store, [string_id]).get(string_id),
                 "copies": self.group(string_id) if len(self.copies(string_id)) > 1 else [],
                 # findings of the last consistency run (made by the "inconsistent" filter), if any
-                "consistency": self._consistency_cache[2].get(string_id, []) if self._consistency_cache else None}
+                "consistency": self._consistency_cache[2].get(string_id, []) if self._consistency_cache else None,
+                "image": self.image_info(d) if d["grp"] == IMAGE_GROUP else None}
+
+    def image_info(self, d) -> dict:
+        """What the Images tab says about an image row (``image_texts``) and the link to the area there."""
+        from urllib.parse import quote  # noqa: PLC0415
+
+        t = self.db.execute("SELECT status, source, regions, why, synced FROM image_texts WHERE string_id = ?",
+                            (d["id"],)).fetchone()
+        info = dict(t) if t else {"status": None, "source": None, "regions": "[]", "why": "[]", "synced": None}
+        info["regions"] = json.loads(info["regions"] or "[]")
+        info["why"] = json.loads(info["why"] or "[]")
+        info["link"] = "/images#card=" + quote(d["key"], safe="")
+        return info
+
+    def read_only(self, ids: list[int]) -> list[int]:
+        """The image rows among ``ids``: read-only, never saved here."""
+        if not ids:
+            return []
+        return [r[0] for r in self.db.execute(
+            f"SELECT id FROM strings WHERE grp = ? AND id IN ({','.join('?' * len(ids))})", [IMAGE_GROUP, *ids])]
 
     # --- saving ---------------------------------------------------------------------------------------------
     def save(self, data: dict) -> tuple[int, dict]:
@@ -521,6 +551,9 @@ class Review:
         r = self.db.execute("SELECT id, asset, key, en, max_len FROM strings WHERE id = ?", (sid,)).fetchone()
         if r is None:
             return 404, {"error": f"row {sid} not found"}
+        if self.read_only([sid]):
+            return 403, {"error": "read-only image row: its text comes from the image pipeline; ask for a change in "
+                                  "the Images tab", "image": self.image_info(r)}
         targets = [sid]
         if data.get("apply_to_group") or data.get("ids"):
             copies = self.copies(sid)
@@ -530,6 +563,8 @@ class Review:
                 return 400, {"error": "ids must be a list of row ids"}
             if strays := sorted(set(wanted) - set(copies)):
                 return 422, {"error": f"not copies of row {sid}'s line: {strays}"}
+            if locked := self.read_only(wanted):
+                return 403, {"error": f"read-only image rows: {locked}"}
             targets += [i for i in dict.fromkeys(wanted) if i != sid]
         action = data.get("action")
         naturalness = data.get("naturalness")

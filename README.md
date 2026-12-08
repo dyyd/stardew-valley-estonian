@@ -361,7 +361,8 @@ game can rebuild the same pack and keep improving it:
 - `text/<asset>.json`: per shipped row its key, the Estonian (`et`), who made it (`source`: `claude-opus-5-5`,
   `owner-review`, `owner-feedback`, `grok-review-auto`, ...) and `en_hash`, a hash of the English line it translates;
   `untranslated` holds the hashes of the asset's other rows. No English or official-translation text.
-- `images.json`: the owner's image text decisions (area → Estonian, action, date), without the English labels.
+- `images.json`: the image areas' texts, exported from the database's image rows (area → action, status, Estonian,
+  source; `python -m sdvet.images_sync` first), without the English.
 - `source-hashes.json`: pixel hashes of every image area the pack draws over or has a decision for, of the patched
   sheets and the font files, and the row count of every English asset (for `sdvet.update_check`).
 
@@ -427,6 +428,21 @@ database, threaded per area with times. The database is the source of truth for 
 first), so `image_sheet.py`, `image_candidates.py` and `image_e2.py` keep reading it. Image agents read the open
 feedback with `python -m sdvet.review.images export --open` (`--url` of the running tool, or `--db` with the
 database), answer with `reply AREA "text" --by NAME` and close items with `resolve ID --by NAME --note ...`.
+
+**Image texts in the database** (issue #76): the text of every image area is mirrored into the master database as a
+read-only row of group `image` (asset = the sheet, key = the area id), so the consistency check, `tools/phrases.py
+--db` and `tools/term_consistency.py` see it next to the game text. The image pipeline stays the source of truth:
+the Estonian is what the shipped recipe draws (`tools/image_areas*.py`), else the approved, decided or proposed text,
+and the status is the Images tab's. The server syncs the rows at start and after every Images-tab decision, the
+release build before its consistency check, or by hand:
+
+```
+uv run python -m sdvet.images_sync --db ~/sdvet/work/strings.db [--images ~/sdvet/images] [--dry-run | --check]
+```
+
+In the review tool they are the "image" group, marked 🔒, with a link to the area in the Images tab; approve, edit,
+revert and flag are refused for them (ask for the change in the Images tab). The build never makes a text patch from
+them. Consistency findings on them say "image row": fix the text, or ask for a new render in the Images tab.
 
 ### Releasing
 
