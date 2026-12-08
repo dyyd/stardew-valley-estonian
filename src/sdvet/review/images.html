@@ -123,6 +123,7 @@
     <label class="f"><input id="f-open" type="checkbox"> Open feedback</label>
     <label class="f" title="Only areas that are new, changed, changed upstream or removed since the last release"><input id="f-since" type="checkbox"> Since last release</label>
     <label class="f" title="Show the originals and every Estonian alternative on all cards"><input id="f-alts" type="checkbox"> Show alternatives</label>
+    <label class="f" title="Also show the options of older rounds and the unpicked options of areas that are already picked (hidden by default; sdvet.images_prune archives their files)"><input id="f-old" type="checkbox"> Include old rounds</label>
   </div>
   <div id="notes" class="small muted"></div>
 </header>
@@ -131,7 +132,7 @@
 <div id="toast"></div>
 <script>
 "use strict";
-const S = { data: null, status: "", shown: [], rendered: 0, expanded: new Set(), all: false };
+const S = { data: null, status: "", shown: [], rendered: 0, expanded: new Set(), all: false, old: false };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ACT = {approve: "approved", changes: "requested changes", keep: "keep English", defer: "deferred",
@@ -157,6 +158,7 @@ function readHash() {
   $("f-since").checked = h.get("since") === "1";
   S.sheet = h.get("sheet") || ""; S.phase = h.get("phase") || "";
   S.all = h.get("alts") === "1"; $("f-alts").checked = S.all;
+  S.old = h.get("old") === "1"; $("f-old").checked = S.old;
   return h.get("card");
 }
 function writeHash(card) {
@@ -168,6 +170,7 @@ function writeHash(card) {
   if ($("f-open").checked) h.set("open", "1");
   if ($("f-since").checked) h.set("since", "1");
   if ($("f-alts").checked) h.set("alts", "1");
+  if ($("f-old").checked) h.set("old", "1");
   if (card) h.set("card", card);
   history.replaceState(null, "", "#" + h.toString());
 }
@@ -184,6 +187,7 @@ async function init() {
   $("f-sheet").value = S.sheet; $("f-phase").value = S.phase;
   $("notes").textContent = data.notes.join(" · ");
   for (const id of ["f-sheet", "f-phase", "f-open", "f-since"]) $(id).addEventListener("change", () => { writeHash(); show(); });
+  $("f-old").addEventListener("change", () => { S.old = $("f-old").checked; writeHash(); show(); });
   $("f-alts").addEventListener("change", () => { S.all = $("f-alts").checked; if (!S.all) S.expanded.clear(); writeHash(); show(); });
   $("cards").addEventListener("toggle", e => {
     const d = e.target; if (!d.matches || !d.matches("details.more")) return;
@@ -292,7 +296,7 @@ function mainRow(c) {
   return `<div class="row main">${clean}<span class="arrow">→</span>${act}</div>`;
 }
 function areaHtml(c, a) {
-  const alts = a.alternatives.map(i => fig(i, {state: i.state, pick: !i.picked, pickLabel: c.status === "in_pack" ? "Pick instead" : "Pick",
+  const alts = shownAlts(a).map(i => fig(i, {state: i.superseded ? "old round" : i.state, pick: !i.picked, pickLabel: c.status === "in_pack" ? "Pick instead" : "Pick",
                                               label: `${i.label} · ${i.page}`})).join("");
   const clean = a.clean.length ? a.clean.map(i => fig(i, {head: "clean base", kind: "clean", label: i.label === "clean base" ? "" : i.label})).join("") : empty("clean base", "no clean base yet");
   const packed = a.active.filter(i => i.state === "in pack" && !a.alternatives.some(x => x.src === i.src))
@@ -309,12 +313,14 @@ function pageLink(p, g) {
   return `<a href="/img/page/${encodeURIComponent(p)}/${encodeURIComponent(f)}${g && g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
      target="_blank" rel="noopener">${esc(p)} page</a>`;
 }
+function shownAlts(a) { return a.alternatives.filter(i => S.old || !i.superseded); }
 function moreHtml(c) {
-  const n = c.areas.reduce((k, a) => k + a.alternatives.length, 0);
+  const n = c.areas.reduce((k, a) => k + shownAlts(a).length, 0);
+  const hidden = S.old ? 0 : (c.superseded || 0);
   const official = c.images.official.length ? `<details class="sub"><summary>${c.images.official.length} official translations</summary>
       <div class="row">${c.images.official.map(i => fig(i)).join("")}</div></details>` : "";
   return `<details class="more" data-card="${esc(c.id)}" ${S.expanded.has(c.id) || S.all ? "open" : ""}>
-    <summary>Original${c.areas.length > 1 ? "s" : ""} and alternatives (${n})${c.areas.length > 1 ? ` · ${c.areas.length} source areas` : ""}</summary>
+    <summary>Original${c.areas.length > 1 ? "s" : ""} and alternatives (${n})${hidden ? ` · ${hidden} of older rounds hidden` : ""}${c.areas.length > 1 ? ` · ${c.areas.length} source areas` : ""}</summary>
     ${c.areas.map(a => areaHtml(c, a)).join("")}${official}</details>`;
 }
 function cardHtml(c) {

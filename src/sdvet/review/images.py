@@ -22,7 +22,9 @@ tools/image_clean.py; ``clean_missing`` when no region has one) → ``alternativ
 pickable) with ``active``: what is in the pack (the patch PNG; for a whole-sheet load such as TitleButtons.png,
 the region cut from the sheet with ``crop``/``sheet``; without a built pack, the newest shipped render), else
 what the owner picked. The page shows only the clean base and the active image until the card is expanded;
-"Pick" is an ``approve`` with a ``choice``, so it is stored in the DB and written to decisions.json.
+"Pick" is an ``approve`` with a ``choice``, so it is stored in the DB and written to decisions.json. Options of an
+older round, and the unpicked options of a card that is already settled, are ``superseded`` (``mark_superseded``):
+hidden unless "Include old rounds" is on, and archived by ``sdvet.images_prune``.
 
 Pages. The phase pages are looked for in ``--pages``, else ``$SDVET_IMAGE_PAGES`` (folders separated by ``:``),
 else ``<images>/previews`` and ``~/sdvet/work/export/images/previews``; a page found in several folders is read from
@@ -774,6 +776,7 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         areas = source_areas(r["regions"], groups, in_pack=status == "in_pack", pack=data.get("pack"),
                              clean_dir=data.get("clean"), region_patch=region_patch, sheet_load=sheet_load,
                              choice=choice)
+        mark_superseded(areas, settled=bool(choice) or status == "in_pack" or bool(facts["e2_approved"]))
         texts = {"en": e.get("en"), "proposal": e.get("et"), "alternatives": e.get("alternatives") or [],
                  "decided": dec.get("text") if dec and dec["action"] != "keep" else None,
                  "decision": dec["action"] if dec else None, "note": e.get("note"),
@@ -787,6 +790,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "patches": list(dict.fromkeys(shipped.get(cid, []))),
             "images": {"en": en, "official": official, "current": current, "groups": groups},
             "areas": areas, "clean_missing": not any(a["clean"] for a in areas),
+            "superseded": sum(1 for a in areas for i in a["alternatives"] if i["superseded"]),
+            "current_page": current_page(groups),
             "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
             "fingerprints": fps, "release": card_release(cid, data),
         })
@@ -916,6 +921,37 @@ def source_areas(regs: list[dict], groups: list[dict], *, in_pack: bool, pack: P
         out.append({"region": gid, "asset": g["asset"], "label": region_label(g, regs), "original": original,
                     "clean": clean, "active": active, "alternatives": alts})
     return out
+
+
+def page_rank(page: str) -> int | None:
+    """How old a phase page's round is (0: the newest, ``PAGE_ORDER``); None for a page not in the list (never
+    superseded by, and never superseding, another page)."""
+    return PAGE_ORDER.index(page) if page in PAGE_ORDER else None
+
+
+def current_page(groups: list[dict]) -> str | None:
+    """The newest round of a card: the newest known page with an Estonian render of it, else the newest page that
+    shows it at all."""
+    for want in (lambda g: any(i.get("role") in PICK_ROLES for i in g["images"]), lambda g: True):
+        ranked = sorted((page_rank(g["page"]), g["page"]) for g in groups
+                        if page_rank(g["page"]) is not None and want(g))
+        if ranked:
+            return ranked[0][1]
+    return None
+
+
+def mark_superseded(areas: list[dict], settled: bool) -> None:
+    """Set ``superseded`` on every alternative of a card's source areas (the Images tab hides them unless "Include
+    old rounds" is on; ``sdvet.images_prune`` archives their files). An option is superseded when it belongs to an
+    older round (page) than the newest round with a render of that source area, or when the card is already
+    settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one. Pages not in
+    ``PAGE_ORDER`` are never superseded by round."""
+    for a in areas:
+        ranks = [page_rank(i["page"]) for i in a["alternatives"]]
+        newest = min((r for r in ranks if r is not None), default=None)
+        for i, r in zip(a["alternatives"], ranks):
+            older = r is not None and newest is not None and r > newest
+            i["superseded"] = (older or settled) and not i.get("state")
 
 
 def family_key(label: str) -> str:
@@ -1052,17 +1088,30 @@ class Images:
         # called after every saved feedback that can change an area's status (the server re-syncs the image rows of
         # the translations DB, sdvet.images_sync); its result is returned as ``synced``
         self.after_save = None
+        # approved fingerprints live in the DB (issue #83); a DB without them is seeded once from the committed file,
+        # so the first approval does not drop the rest from the next export
+        from sdvet import image_fingerprints as fp  # noqa: PLC0415
+
+        self.fps_imported = 0
+        if not fp.db_load(db) and imageset.approved.is_file():
+            self.fps_imported = fp.import_json(db, imageset.approved)["added"]
         if self.sync:
             try:
                 self.imported = import_decisions(self.fb, imageset.images / "decisions.json", self.cards(raw=True))
             except OSError:
                 pass
 
+    def data(self) -> dict:
+        """The image set's files with the approved fingerprints from the DB (never the repo's file)."""
+        from sdvet import image_fingerprints as fp  # noqa: PLC0415
+
+        return dict(self.set.load(), approved_fps=fp.db_load(self.fb.db))
+
     def cards(self, raw: bool = False) -> list[dict]:
-        return build_cards(self.set.load(), {} if raw else self.fb.by_area())
+        return build_cards(self.data(), {} if raw else self.fb.by_area())
 
     def listing(self, **filters) -> dict:
-        data = self.set.load()
+        data = self.data()
         cards = self.cards()
         out = filter_cards(cards, **filters)
         return {"counts": counts(cards), "total": len(cards), "status_text": STATUS_TEXT, "notes": data["notes"],
@@ -1145,14 +1194,14 @@ class Images:
                      "fingerprints_approved": fingerprinted}
 
     def record_fingerprints(self, card: dict, choice: dict | None, by: str) -> list[str]:
-        """Store the approved fingerprints of what the owner approved or picked (issue #81) in
-        data/translations/image-fingerprints.json: the card's packaged pieces when the approval is of the image in
-        the pack (no choice, or a pick of a packaged file), else the picked E2 render's own fingerprints (its
-        report.json). Returns the piece keys whose approved fingerprint changed."""
+        """Store the approved fingerprints of what the owner approved or picked (issue #81) in the DB (table
+        ``image_fingerprints``, issue #83; ``sdvet.export_translations`` writes the file): the card's packaged pieces
+        when the approval is of the image in the pack (no choice, or a pick of a packaged file), else the picked E2
+        render's own fingerprints (its report.json). Returns the piece keys whose approved fingerprint changed."""
         from sdvet import image_fingerprints as fp  # noqa: PLC0415
 
         data = self.set.load()
-        approved = fp.load(self.set.approved)
+        approved = fp.db_load(self.fb.db)
         built = data.get("built_fps") or {}
         files = {x["file"] for x in card.get("fingerprints") or []}
         changed: list[str] = []
@@ -1168,7 +1217,7 @@ class Images:
                             if fp.approve_fingerprint(approved, k, v, by, card=card["id"]):
                                 changed.append(k)
         if changed:
-            fp.save(approved, self.set.approved)
+            fp.db_store(self.fb.db, approved, changed)
         return changed
 
     def resolve(self, body: dict) -> tuple[int, dict]:

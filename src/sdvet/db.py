@@ -79,6 +79,18 @@ CREATE TABLE IF NOT EXISTS image_texts (
     why TEXT NOT NULL DEFAULT '[]',      -- JSON list: the Images tab's reasons for the status
     synced TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+-- Approved fingerprints of the packaged images (issue #83, sdvet.image_fingerprints): the source of truth for what the
+-- owner approved or picked in the Images tab. ``sdvet.export_translations`` writes them to
+-- data/translations/image-fingerprints.json, which packaging (tools/make_textures.py, sdvet.build) reads.
+CREATE TABLE IF NOT EXISTS image_fingerprints (
+    key TEXT PRIMARY KEY,      -- the piece: "<target>@x,y,w,h" or "LanguageButton"
+    card TEXT,                 -- the Images tab card (images.json area id) it belongs to
+    file TEXT,                 -- the packaged PNG (Text_<id>.png, ...)
+    fingerprint TEXT NOT NULL, -- update_check.pixel_hash of its pixels
+    recipe TEXT, engine TEXT, fonts TEXT, source TEXT,  -- what it was built from (hashes)
+    approved TEXT,             -- YYYY-MM-DD
+    approved_by TEXT           -- owner-review, an agent, or "seed: ..."
+);
 """
 
 

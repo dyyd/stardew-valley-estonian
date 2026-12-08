@@ -2,7 +2,10 @@
 
     uv run python -m sdvet.image_fingerprints check   [--assets src/sdvet/pack_assets] [--content ...]
     uv run python -m sdvet.image_fingerprints approve (--all | --card CARD ... | KEY ...) --by NAME [--assets ...]
+                                                      [--db ~/sdvet/work/strings.db]
     uv run python -m sdvet.image_fingerprints show    [--assets ...]
+    uv run python -m sdvet.image_fingerprints import  --db ~/sdvet/work/strings.db [--repo CHECKOUT | --approved FILE ...]
+                                                      [--replace] [--dry-run]
 
 A **piece** is one packaged image area: an ``EditImage`` patch (key ``<target>@x,y,w,h``, the patch's ``ToArea``), a
 region of a whole-sheet ``Load`` (the regions of the images.json cards on that sheet, cropped from the loaded sheet:
@@ -15,8 +18,14 @@ was built from: ``recipe`` (the area's recipe module and tools/image_clean_inpac
 code and the Pillow version), ``fonts`` (the glyph and font code and the game font sheets) and ``source`` (the
 pixels of the target sheet and its official language variants).
 
-The approved fingerprints are in git: ``data/translations/image-fingerprints.json`` (``approved``), written when the
-owner approves or picks an image in the Images tab (``sdvet.review.images``) or with ``approve`` here. Packaging
+The approved fingerprints live in the master DB (table ``image_fingerprints``, issue #83): the Images tab
+(``sdvet.review.images``) stores them there when the owner approves or picks an image, and never writes a file in the
+repo. ``sdvet.export_translations`` writes them to ``data/translations/image-fingerprints.json`` (``approved``) with the
+text, and the coordinator commits that file, like the text export. ``import`` loads a file into the DB (once, and for a
+copy holding approvals made before #83; keys the DB already has are kept unless ``--replace``). Without
+``--approved`` it reads a checkout (``--repo``, default this one): the committed file (``git show HEAD:``) merged
+with the working-tree file, which may hold uncommitted Images-tab approvals; the newer approval of a key wins. ``approve`` here writes
+the DB with ``--db``, else the file (a machine without the DB). Packaging
 (make_textures, ``sdvet.build``, ``sdvet.release``) compares every built piece with its approved fingerprint
 (``compare``): a match ships; a difference fails the run with the pieces listed and the likely cause (``causes``:
 the recipe, the fonts, the game art (cross-checked with ``source-hashes.json``), the rendering code, or nothing
@@ -250,6 +259,92 @@ def save(areas: dict[str, dict], path: Path = APPROVED) -> bool:
     return True
 
 
+# --- the database (the source of truth, issue #83) --------------------------------------------------------------
+
+DB_COLUMNS = ("card", "file", "fingerprint", "recipe", "engine", "fonts", "source", "approved", "approved_by")
+
+
+def db_has_table(db) -> bool:
+    return db.execute("SELECT 1 FROM sqlite_master WHERE type='table' AND name='image_fingerprints'").fetchone() \
+        is not None
+
+
+def db_load(db) -> dict[str, dict]:
+    """The approved fingerprints in the DB, in the file's record format (``by`` for ``approved_by``); {} when the
+    table is missing or empty."""
+    if not db_has_table(db):
+        return {}
+    out = {}
+    for r in db.execute(f"SELECT key, {', '.join(DB_COLUMNS)} FROM image_fingerprints"):
+        rec = {}
+        for i, c in enumerate(DB_COLUMNS):
+            v = r[i + 1]
+            if c == "card" or v is not None:  # card null = the language button, kept as in the file
+                rec["by" if c == "approved_by" else c] = v
+        out[r[0]] = rec
+    return out
+
+
+def db_store(db, areas: dict[str, dict], keys=None) -> int:
+    """Upsert the records of ``keys`` (default: all of ``areas``) into the DB; returns how many were written."""
+    keys = list(areas) if keys is None else list(keys)
+    with db:
+        for k in keys:
+            a = areas[k]
+            vals = [a.get("by") if c == "approved_by" else a.get(c) for c in DB_COLUMNS]
+            db.execute(f"INSERT INTO image_fingerprints (key, {', '.join(DB_COLUMNS)}) VALUES "
+                       f"(?{', ?' * len(DB_COLUMNS)}) ON CONFLICT(key) DO UPDATE SET "
+                       + ", ".join(f"{c}=excluded.{c}" for c in DB_COLUMNS), (k, *vals))
+    return len(keys)
+
+
+def merge(*sources: dict[str, dict]) -> dict[str, dict]:
+    """Approved-fingerprint records from several files merged per key: the newest ``approved`` date wins, a tie goes
+    to the later source (list the committed file first and a working-tree copy with newer approvals after it)."""
+    out: dict[str, dict] = {}
+    for src in sources:
+        for k, rec in src.items():
+            if k not in out or str(rec.get("approved") or "") >= str(out[k].get("approved") or ""):
+                out[k] = rec
+    return out
+
+
+def git_file(repo: Path, rev: str = "HEAD", rel: str | None = None) -> dict[str, dict]:
+    """The ``areas`` of the approved-fingerprints file as committed at ``rev`` in ``repo`` ({} when not there)."""
+    import subprocess
+
+    rel = rel or f"data/translations/{FILE}"
+    r = subprocess.run(["git", "-C", str(repo), "show", f"{rev}:{rel}"], capture_output=True, text=True, check=False)
+    if r.returncode != 0:
+        return {}
+    try:
+        d = json.loads(r.stdout)
+    except ValueError:
+        return {}
+    return d.get("areas", {}) if isinstance(d, dict) else {}
+
+
+def import_json(db, path: Path | dict = APPROVED, replace: bool = False) -> dict[str, int]:
+    """Load approved fingerprints (a file, or records already merged with ``merge``) into the DB. A key already in
+    the DB keeps the DB's record unless ``replace``; idempotent. Returns counts."""
+    areas = path if isinstance(path, dict) else load(path)
+    have = db_load(db)
+    add = [k for k in areas if k not in have]
+    rep = [k for k in areas if k in have and replace and have[k] != areas[k]]
+    db_store(db, areas, add + rep)
+    return {"in_file": len(areas), "added": len(add), "replaced": len(rep),
+            "kept": len([k for k in areas if k in have]) - len(rep)}
+
+
+def export_json(db, path: Path = APPROVED) -> bool | None:
+    """Write the DB's approved fingerprints to ``path`` (canonical form); None when the DB has none (the file is
+    left as it is), else whether the file changed."""
+    areas = db_load(db)
+    if not areas:
+        return None
+    return save(areas, path)
+
+
 def validate(path: Path) -> list[str]:
     """Problems in a committed fingerprint file (format and canonical form)."""
     import re
@@ -428,20 +523,60 @@ def main(argv: list[str] | None = None) -> None:
 
     ap = argparse.ArgumentParser(prog="python -m sdvet.image_fingerprints")
     sub = ap.add_subparsers(dest="cmd", required=True)
-    for name in ("check", "approve", "show"):
+    for name in ("check", "approve", "show", "import"):
         p = sub.add_parser(name)
         p.add_argument("--assets", type=Path, default=PACK_ASSETS, help="textures made by tools/make_textures.py")
-        p.add_argument("--approved", type=Path, default=APPROVED)
+        p.add_argument("--approved", type=Path, nargs="*" if name == "import" else None,
+                       default=None if name == "import" else APPROVED)
+        if name in ("approve", "import"):
+            p.add_argument("--db", type=Path, required=name == "import",
+                           help="master DB (table image_fingerprints); approve: write here instead of --approved")
+        if name == "import":
+            p.add_argument("--replace", action="store_true", help="the file wins over the DB for keys in both")
+            p.add_argument("--repo", type=Path, default=ROOT,
+                           help="checkout whose committed and working-tree files are merged (default: this one)")
+            p.add_argument("--dry-run", action="store_true", help="only print what would be imported")
         if name == "approve":
             p.add_argument("keys", nargs="*", help="piece keys (<target>@x,y,w,h or LanguageButton)")
             p.add_argument("--card", action="append", default=[], help="every piece of this images.json card")
             p.add_argument("--all", action="store_true", help="every built piece (seeding)")
             p.add_argument("--by", required=True)
     a = ap.parse_args(argv)
+    if a.cmd == "import":
+        from sdvet.db import Store
+
+        if a.approved:
+            missing = [p for p in a.approved if not p.is_file()]
+            if missing:
+                raise SystemExit(f"error: no {missing}")
+            parts = [(str(p), load(p)) for p in a.approved]
+        else:
+            repo = a.repo.expanduser().resolve()
+            parts = [(f"{repo} HEAD", git_file(repo)), (f"{repo} working tree", load(repo / "data" / "translations" / FILE))]
+        for name, recs in parts:
+            print(f"{name}: {len(recs)} fingerprints")
+        merged = merge(*(recs for _, recs in parts))
+        if not merged:
+            raise SystemExit("error: nothing to import")
+        if a.dry_run:
+            from sdvet.db import Store
+
+            have = db_load(Store(a.db.expanduser(), readonly=True).db) if a.db.expanduser().is_file() else {}
+            print(f"dry run: {len(merged)} merged; {len([k for k in merged if k not in have])} not in {a.db} yet")
+            return
+        res = import_json(Store(a.db.expanduser()).db, merged, a.replace)
+        print(f"{res['in_file']} merged fingerprints: added {res['added']}, replaced {res['replaced']}, "
+              f"kept the DB's {res['kept']} (in {a.db})")
+        return
     built = load(a.assets / BUILT)
     if not built:
         raise SystemExit(f"error: no {a.assets / BUILT}: run tools/make_textures.py first")
-    approved = load(a.approved)
+    store = None
+    if getattr(a, "db", None):
+        from sdvet.db import Store
+
+        store = Store(a.db.expanduser())
+    approved = db_load(store.db) if store else load(a.approved)
     if a.cmd == "show":
         for k, r in built.items():
             print(f"{r.get('status', '?'):<9}{k}  {r['fingerprint']}  card={r.get('card')}")
@@ -458,8 +593,12 @@ def main(argv: list[str] | None = None) -> None:
     if unknown:
         raise SystemExit(f"error: not built: {unknown}")
     changed = approve(approved, built, keys, a.by)
-    save(approved, a.approved)
-    print(f"approved {len(keys)} pieces ({len(changed)} changed) in {a.approved}")
+    if store:
+        db_store(store.db, approved, changed)
+    else:
+        save(approved, a.approved)
+    print(f"approved {len(keys)} pieces ({len(changed)} changed) in {a.db or a.approved}"
+          + (" (run sdvet.export_translations to write the file)" if store else ""))
 
 
 if __name__ == "__main__":

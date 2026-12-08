@@ -73,6 +73,10 @@ KNOWN = {
                        "resolved_by", "resolution"},
     # image rows (issue #76, sdvet.images_sync): the Images tab's status, sources, region ids and reasons; no game text
     "image_texts": {"string_id", "status", "source", "regions", "why", "synced"},
+    # approved image fingerprints (issue #83, sdvet.image_fingerprints): piece keys, card ids, file names, hashes,
+    # dates and who approved; no game text (the same values are committed in data/translations/image-fingerprints.json)
+    "image_fingerprints": {"key", "card", "file", "fingerprint", "recipe", "engine", "fonts", "source", "approved",
+                           "approved_by"},
 }
 LANGS = ("en", "de", "ru", "fr")
 MIN_EMBED = 15
