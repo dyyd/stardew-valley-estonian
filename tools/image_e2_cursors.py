@@ -157,7 +157,7 @@ CONTROLLER = [
     ], {}, hole=(349, 514, 380, 530)),  # the right grip beside the middle labels
     # Switch: left Joy-Con
     cm_recipe("LooseSprites/ControllerMaps@13,583,233,249", (20, 586, 246, 832), [
-        C([SWAP], [597], 137), C([JOURNAL], [611], 210), C(["Keri", "tööriistariba"], [614, 628], 63),
+        C([SWAP], [597], 137), C([JOURNAL], [611], 210), C(["Keri", "tööriistariba"], [612, 626], 61),
         C([MOVE], [665], 50.5), C(["Liiguta", "kursorit", "menüüs"], [685, 699, 714], 50),
     ], {}),
     # Switch: right Joy-Con (its menu scroll label is "Menu Scroll")
