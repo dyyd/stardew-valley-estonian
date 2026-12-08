@@ -438,12 +438,12 @@ def _squashed(letter: Letter, by: int = 5) -> Letter:
     for _ in range(by):
         ys = sorted({y for _, y in px})
         rows = {y: tuple(sorted((x, c) for (x, yy), c in px.items() if yy == y)) for y in ys}
-        best, run, start = (0, None), 1, ys[0]
+        best, run = (0, None), 1
         for a, b in zip(ys, ys[1:]):
             if b == a + 1 and rows[a] == rows[b]:
                 run += 1
             else:
-                run, start = 1, b
+                run = 1
             if run > best[0]:
                 best = (run, b)  # (length, its lowest row)
         if best[1] is None:

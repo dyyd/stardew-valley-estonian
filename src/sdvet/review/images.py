@@ -670,7 +670,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
     page_regions: dict[tuple[str, int], set[str]] = {}  # (page, id of the area dict) -> the card regions it shows
     e2_status: dict[str, str] = {}
     e2_approved: dict[str, list[str]] = {}
-    e2_pick: dict[str, dict[str, list[int]]] = {}  # card -> E2 anchor -> index of the approved option
+    # card -> E2 anchor -> the approved option: its page file (two areas of one region share an anchor), else its index
+    e2_pick: dict[str, dict[str, list]] = {}
     worst = ("fits", "shorter", "owner", "deferred")
     for name, pg in data["pages"].items():
         for a in pg["manifest"]["areas"]:
@@ -700,7 +701,8 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                     idx = [k for k in idx if not _blank(opts[k][1]) and not _replaced(opts[k][1])]
                     if idx or not opts:
                         e2_approved.setdefault(cid, []).append(a["approved"])
-                    e2_pick.setdefault(cid, {})["r-" + a["region"]] = idx[:1]
+                    e2_pick.setdefault(cid, {}).setdefault("r-" + a["region"], []).extend(
+                        opts[k][1].get("file") or k for k in idx[:1])
     # the options of every page report by file: superseded options and blank renders (issue: a render that failed
     # drew no letters but was still marked approved / picked)
     report_options = {name: {o["file"]: o for a in (pg.get("report") or {}).get("areas", [])
@@ -794,14 +796,17 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                 current.append(_img(f"page/{ch.get('page')}", ch.get("file"), ch.get("label") or "approved"))
         elif facts["e2_approved"]:
             picks = e2_pick.get(cid, {})
+            files = {k for ks in picks.values() for k in ks if isinstance(k, str)}
             for gr in groups:
-                if gr["page"] != "E2" or gr["anchor"] not in picks:
+                if gr["page"] != "E2":
                     continue
                 cands = [i for i in gr["images"] if i["role"] == "candidate"]
-                for k in picks[gr["anchor"]]:
-                    if k < len(cands):
-                        cands[k]["approved"] = True
-                        current.append(dict(cands[k], label=f"approved on E2: {cands[k]['label']}"))
+                # by file (a second area of one region has the anchor "<region>-2"), else by index (old reports)
+                hit = [i for i in cands if i["file"] in files]
+                hit += [cands[k] for k in picks.get(gr["anchor"], []) if isinstance(k, int) and k < len(cands)]
+                for i in hit:
+                    i["approved"] = True
+                    current.append(dict(i, label=f"approved on E2: {i['label']}"))
         choice = dec.get("choice") if dec and dec.get("reviewer") != IMPORTED else None
         if choice and _blank(report_options.get(choice.get("page"), {}).get(choice.get("file"))):
             choice = None  # a pick of a render that drew nothing (it errored when the page was made) shows nothing

@@ -255,3 +255,8 @@
   shop, and the strength-game hand (English narrow letters plus drawn U, V, A, M).
 - In-pack glyph fixes change these fingerprints and wait for owner approval: the gamepad MENÜÜ hints (4 regions), the
   fall season name decorations, the Ü in the Cursors hint, and the M in VALMIS.
+- Joja tagline: every Joja image now offers the agreed "Liitu. Õitse." (owner); the longer and earlier texts are
+  replaced (`JOJA_TAGLINE`) on the movie theatre board, the townInterior poster and the town boards. The game text
+  is the consistency work's (the DB is not edited here).
+- "Approved on E2" marks the approved option by its page file: two areas of one region (anchors `r-<region>` and
+  `r-<region>-2`) used to overwrite each other's index, so the wrong render was marked.

@@ -11,6 +11,8 @@ English art (``TextArea.moves``; the clean bases removed them with the rest of t
 
 from __future__ import annotations
 
+from dataclasses import replace
+
 from image_e2 import Alphabet, Cols, Option, Recipe, Review, base_image
 from image_text import Letter, Src, TextArea, mirror, union
 from make_textures import Glyph
@@ -778,6 +780,7 @@ JOIN_BIG = Alphabet(
      "Õ": ("that O with a tilde wave in its stroke right on top", _o_tilde)})
 JOIN_GAP = Alphabet(JOIN_BIG.words, {**JOIN_BIG.build, "Õ": ("that O with a tilde wave in its stroke, a row above "
                                                                 "it", _o_tilde_gap)})
+JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 JOIN_TEXT = "Liitu. / Õitse."  # owner round 3 ("Liitu. Õitse."); the game text has "Liitu meiega. Õitse."
 
 
@@ -797,17 +800,13 @@ def join_us(season: str, rect: str) -> Recipe:
     return Recipe(region(season, rect), area, [
         opt(JOIN_TEXT, "the owner's 'Liitu. Õitse.'; lines set apart (line 1 right, line 2 left), Õ's tilde with "
                        "a gap row; the full stops are en's (Join us. / Thrive.)", apart, gap),
-        opt("Liitu meiega. / Õitse.", "the game text's tagline: 'Liitu meiega.' is about 42 px in line 1's hand "
-                                      "for the paper's 23, and the hand has no m, e, g or a: it doesn't fit",
-            apart, gap),
-        opt("Liitu! / Õitse!", "round 2's text, for comparison", apart, gap)],
+        replace(opt("Liitu meiega. / Õitse.", "the game text's tagline: 'Liitu meiega.' is about 42 px in line 1's "
+                                              "hand for the paper's 23, and the hand has no m, e, g or a: it doesn't "
+                                              "fit", apart, gap), superseded=JOJA_TAGLINE),
+        replace(opt("Liitu! / Õitse!", "round 2's text, for comparison", apart, gap), superseded=JOJA_TAGLINE)],
                   room=((118, 974, 141, 985),),  # the paper inside its corner pins
-                  review=Review(revised="round 3: the owner's 'Liitu. Õitse.' (lines set apart as asked in round 2)",
-                                ask="Joja tagline: the game text (Joja catalogue) has 'Liitu meiega. Õitse.', which "
-                                    "can't fit this board; the board says 'Liitu. Õitse.'. Change the text's tagline "
-                                    "to 'Liitu. Õitse.' so text and images match?",
-                                recommend="yes: 'Liitu. Õitse.' everywhere (text and images); it is as short as the "
-                                          "English and fits every Joja image"))
+                  review=Review(revised="round 3: the owner's 'Liitu. Õitse.' (lines set apart as asked in round 2); "
+                                        "owner (2026-12-08): Liitu. Õitse. everywhere, the longer texts superseded"))
 
 
 RECIPES: list = [

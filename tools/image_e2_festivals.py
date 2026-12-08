@@ -112,10 +112,11 @@ def qi_options(dx: int) -> list[Option]:
 
 RECIPES: list = [qi_recipe(0, 186), qi_recipe(48, 186), qi_recipe(96, 187)]
 for _r, _dx in zip(RECIPES, (0, 48, 96)):
+    _r.options[0].superseded = "owner (2026-12-08): osta Qi Münte, osta and Münte smaller (options after it)"
     _r.options += qi_options(_dx)
-    _r.review = Review(approved="QI MÜNDID", revised="owner: try osta Qi Münte with osta and Münte smaller "
-                                                     "(options after QI MÜNDID)",
-                       ask="QI MÜNDID or osta Qi Münte (it is wider than the plate)?")
+    _r.review = Review(revised="owner: osta Qi Münte with osta and Münte smaller (options after QI MÜNDID)",
+                       ask="osta Qi Münte is wider than the plate (47-49 px for 40): Qi Münte, or a smaller osta?",
+                       recommend="Qi Münte")
 
 
 # --- OASIS -> OAAS (DesertTiles): slanted blue capitals with pale green corners on the striped plate; the palm
@@ -392,7 +393,7 @@ RECIPES.append(Recipe(
              space=4, lines=DERBY_LINES, context=(64, 128, 126, 168)),
     [Option("FORELLI / PÜÜK", {"spacing": 1}, note="owner: OK at 1 column apart, as ru-RU sets its letters",
             superseded=DERBY_UP),
-     Option("FORELLI / PÜÜK"),
+     Option("FORELLI / PÜÜK", superseded=DERBY_UP),
      Option("FORELLI- / VÕISTLUS"),
      Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
      Option("FORELLI / VÕISTLUS", {"spacing": 1}),
@@ -404,7 +405,7 @@ RECIPES.append(Recipe(
             note="FORELLI up a line, PÜÜK under it (the two lines kept together)")],
     room=((71, 133, 120, 166),),
     note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)",
-    review=Review(approved="FORELLI / PÜÜK", revised="owner: move FORELLI up a line, off the side stripes "
+    review=Review(revised="owner: move FORELLI up a line, off the side stripes "
                                                      "(the last two options)",
                   ask="PÜÜK on the bottom line or right under FORELLI?")))
 
@@ -457,6 +458,7 @@ RECIPES.append(Recipe(
 # as i with its dot, crossed by 3 px of T's bar; ! = en's i upside down; Õ = an O of T's stem (both sides) and 3 px
 # of T's bar (top and bottom), with a one-pixel ~ a row above it.
 JOJA_SHEET = "Maps/MovieTheaterJoja_TileSheet"
+JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 SLOGAN_INK = (145, 154, 247, 255)
 
 
@@ -536,18 +538,15 @@ RECIPES.append(Recipe(
     "Maps/MovieTheaterJoja_TileSheet@27,138,90,39",
     TextArea("e2-joja-slogan", JOJA_SHEET, (27, 165, 118, 178), 176, "Liitu! Õitse!", slogan_alphabet(),
              spacing=1, space=4, context=(22, 133, 122, 181)),
-    [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o"),
-     Option("Liitu. Õitse.", note="the owner's shorter tagline"),
-     Option("Liitu! Õitse!", note="the earlier render")],
+    [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o",
+            superseded=JOJA_TAGLINE),
+     Option("Liitu. Õitse.", note="the agreed tagline (data/phrases.json joja-tagline)"),
+     Option("Liitu! Õitse!", note="the earlier render", superseded=JOJA_TAGLINE)],
     room=((27, 168, 118, 180), (27, 165, 60, 168), (72, 165, 118, 168)),
     note="the Joja wordmark and sparkle stay (a brand); only the slogan is new. g's tail takes two rows of the flat "
          "blue under the line (the board goes on below the inventory rect)",
-    review=Review(revised="the game text's tagline Liitu meiega. Õitse. now fits (m, g, a built) and is first; "
-                          "the owner's Liitu. Õitse. second",
-                  ask="the tagline: the game text says Liitu meiega. Õitse. (fits here); the owner asked for "
-                      "Liitu. Õitse. Which one everywhere?",
-                  recommend="Liitu meiega. Õitse. if it fits every Joja board (it is the text's), else Liitu. Õitse. "
-                            "in text and images alike")))
+    review=Review(revised="owner (2026-12-08): the agreed Joja tagline Liitu. Õitse. everywhere, as on the other "
+                          "Joja images")))
 
 
 # --- Crate THIS SIDE UP / FRAGILE -> SEE POOL ÜLES / HABRAS (desert_festival_tilesheet): tiny stamped capitals
