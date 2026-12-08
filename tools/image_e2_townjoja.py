@@ -209,7 +209,7 @@ SLOGAN_WORDS = [Cols("L", _EN_S, 58, 61), Cols("\x01", _EN_S, 114, 118), Cols("~
                 Cols("j", _EN_S, 125, 128), Cols("a", _EN_S, 129, 134), Cols(".", _EN_S, 136, 137),
                 Cols("e", _EN_S, 81, 84), Cols("r", _EN_S, 93, 96), Cols("b", _EN_S, 77, 80),
                 Cols("m", _PT_S, 82, 87), Cols("l", _PT_S, 92, 93), Cols("n", _ES_S, 120, 123),
-                Cols("g", _IT_S, 121, 125)]
+                Cols("g", _IT_S, 121, 125), Cols("t", _EN_S, 84, 87), Cols("s", _EN_S, 71, 75)]
 def _cap_e(g) -> Letter:
     l_ = g("L")  # en's capital L of "Life's": a 6-row stem and a 3 px foot
     top = l_.glyph.top
@@ -223,15 +223,30 @@ SLOGAN_BUILD = {
           lambda g: union((g("\x01"), 0, 0), (g("~"), 9, 0))),
     "p": ("en b upside down (its bowl stays on the x-height)", lambda g: flip_v(g("b"), -3)),
     "u": ("es n turned half round", lambda g: rot180(g("n"), -4)),
+    "k": ("pt-BR l's stem with a 1 px arm and leg off its x-height", lambda g: _slogan_k(g)),
 }
+
+
+def _slogan_k(g) -> Letter:
+    l_ = g("l")  # a 1 px stem as tall as the ascenders
+    ink = next(iter(l_.glyph.px.values()))
+    return Letter(Glyph({**l_.glyph.px, (2, -3): ink, (1, -2): ink, (2, -1): ink, (2, 0): ink}), l_.src)
+
+
 SLOGAN_KERN = {("J", "o"): -11}  # the J's glyph is 15 px wide with the swoosh: the o goes 1 px after the J itself
 # Owner review: the closed mart's notice is a pun on the slogan (it covers the middle, so the slogan's start, the
 # notice and "Joja." read as one sentence). Every official variant keeps the brand whole right of the notice (en,
 # fr, es, pt-BR: "... Joja."): only 23 px of slogan show there, room for "Joja." (21 px) but not "Jojaga." (32). So
 # the slogan ends in the brand as a signature: "Elu on parem. Joja.", and the closed mart reads
 # "Elu on" + notice + "Joja.".
-SLOGAN_TEXT = "Elu on parem. Joja."
-SLOGAN_ALT = "Elu on parem Jojaga."
+SLOGAN_TEXT = "Elu on parem. Joja."  # pairs A and C (owner round 3)
+SLOGAN_B = "Elu teeb paremaks Joja."  # pair B: the notice covers "b paremaks"
+PAIR_ASK = ("JojaMart slogan and closed notice, which pair? A: 'Elu on parem. Joja.' / notice 'otsas' or 'läbi'; "
+            "B: 'Elu teeb paremaks Joja.' / 'suletud' over 'b paremaks' (reads 'Elu tee suletud Joja'); "
+            "C: 'Elu on parem. Joja.' / 'suletud' (reads 'Elu on suletud Joja')")
+PAIR_RECOMMEND = ("A with 'otsas': both signs fit and 'Elu on otsas' is the everyday 'life is over', the English "
+                  "pun; B doesn't fit (the open slogan is 91 px for 86, and 'Elu tee' runs 2 px under the notice); "
+                  "C fits but 'suletud' says only that the shop is shut")
 
 
 def slogan_alphabet(season: str) -> Alphabet:
@@ -243,16 +258,16 @@ def mart(season: str, rect: str) -> Recipe:
                     slogan_alphabet(season), spacing=1, space=3, centre=97.5, kern=SLOGAN_KERN,
                     moves=(((68, 910, 124, 920), 0, 0),), context=(50, 902, 145, 945))
     return Recipe(region(season, rect), area,
-                  [Option(SLOGAN_TEXT, note="the brand as a signature, so the closed mart's notice can make the pun"),
-                   Option(SLOGAN_ALT, note="the owner's word order; the closed mart can't show 'Jojaga.' whole")],
+                  [Option(SLOGAN_TEXT, note="pairs A and C: the brand as a signature, so the closed mart's notice "
+                                            "can make the pun"),
+                   Option(SLOGAN_B, note="pair B: 91 px for the slogan's 86 (en's letters, 1 px apart, 3 px "
+                                         "spaces): it doesn't fit")],
                   room=((54, 927, 140, 941), (68, 910, 124, 920)),
                   note="JOJAMART (the brand) is painted back as drawn; only the slogan is Estonian. The swoosh "
                        "under 'Joja' stays under the J.",
-                  review=Review(revised="slogan redone after the owner review: 'Elu on parem. Joja.' (was 'Jojaga on "
-                                        "elu parem.'), to match the closed mart's pun",
-                                ask="JojaMart slogan: 'Elu on parem. Joja.' (works with the closed mart's notice) or "
-                                    "'Elu on parem Jojaga.' (open mart only)?",
-                                recommend="'Elu on parem. Joja.': one slogan for both marts, and the pun works"))
+                  review=Review(revised="round 3: the slogans of pairs A/C and B (t and s cut from en's 'better' and "
+                                        "'Life's', k built) side by side with the closed mart's notices",
+                                ask=PAIR_ASK, recommend=PAIR_RECOMMEND))
 
 
 # --- the closed JojaMart: the red notice pinned over the slogan ----------------------------------------------------
@@ -300,16 +315,20 @@ DX = 320  # the closed mart is the open one 320 px to the right
 # the hidden middle "parem." gets two spaces before it and four after, so the brand lands right of the notice.
 CLOSED_SLOGAN = "Elu on  parem.    Joja."
 CLOSED_CENTRE = 416.0  # the line is 84 px wide: it starts at x 374
+# pair B: "Elu tee" (23 px) from x 374, then the hidden "b paremaks" (not set: it would be under the notice), then
+# "Joja." from x 439: 14 spaces of 3 px; the line is 86 px wide
+CLOSED_B = "Elu tee" + " " * 14 + "Joja."
+CLOSED_B_CENTRE = 417.0
 
 
 def terminated(season: str) -> Recipe:
     asset = f"Maps/{season}_town"
     slogan = slogan_alphabet("spring")  # the closed mart's slogan has spring's blue in every season
-    clip = {0: (asset, (395, 924, 438, 938), CLOSED_CENTRE, 935, 1, 3, SLOGAN_KERN)}
-
-    def opt(word: str, note: str = "") -> Option:
-        text = f"{CLOSED_SLOGAN} / {word}"
-        return Option(text, {"letters": Lines(text, [slogan, NOTICE_ALPHABET], clip=clip)}, note=note)
+    def opt(word: str, note: str = "", line: str = CLOSED_SLOGAN, centre: float = CLOSED_CENTRE) -> Option:
+        text = f"{line} / {word}"
+        cl = {0: (asset, (395, 924, 438, 938), centre, 935, 1, 3, SLOGAN_KERN)}
+        return Option(text, {"letters": Lines(text, [slogan, NOTICE_ALPHABET], clip=cl),
+                             "lines": ((935, centre), (934, 416.0))}, note=note)
     area = TextArea(f"e2-terminated-{season}", asset, (374, 909, 460, 941), 935, CLOSED_SLOGAN, slogan, spacing=1,
                     space=3, kern=SLOGAN_KERN, lines=((935, CLOSED_CENTRE), (934, 416.0)),
                     moves=(((68 + DX, 910, 124 + DX, 920), 0, 0),), context=(370, 902, 465, 945))
@@ -317,19 +336,19 @@ def terminated(season: str) -> Recipe:
     room = ((374, 927, 395, 941), (437, 927, 460, 941), (395, 938, 437, 941), *NOTICE_PAPER,
             (68 + DX, 910, 124 + DX, 920))
     return Recipe(region(season, "373,906,88,34"), area,
-                  [opt("otsas", "reads 'Elu on otsas Joja.' (life is over)"),
-                   opt("läbi", "reads 'Elu on läbi Joja.' (life is done)"),
-                   opt("pankrotis", "reads 'Elu on pankrotis Joja.' (life is bankrupt; es and pt-BR's word)")],
+                  [opt("otsas", "A: reads 'Elu on otsas Joja.' (life is over)"),
+                   opt("läbi", "A: reads 'Elu on läbi Joja.' (life is done)"),
+                   opt("suletud", "B: reads 'Elu tee suletud Joja.'; 'b paremaks' is under the notice. 'Elu tee' is "
+                       "23 px for the 21 left of the notice: its last e runs 2 px under the notice's edge (the fit "
+                       "check can't see hidden letters): it doesn't fit", CLOSED_B, CLOSED_B_CENTRE),
+                   opt("suletud", "C: reads 'Elu on suletud Joja.'")],
                   room=room,
                   note="JOJAMART is painted back; behind the notice the mart's slogan 'Elu on parem. Joja.' with "
                        "'parem.' hidden, as the English hides 'better with'. The English notice is written uphill; "
                        "the Estonian word sits on one row.",
-                  review=Review(revised="pun kept as the official variants do (slogan start, notice, 'Joja.'): "
-                                        "slogan 'Elu on parem. Joja.', notice over 'parem.'",
-                                ask="Closed JojaMart notice: otsas, läbi or pankrotis (each reads with 'Elu on' "
-                                    "before and 'Joja.' after)?",
-                                recommend="otsas: 'Elu on otsas' is the everyday 'life is over', closest to the "
-                                          "English pun"))
+                  review=Review(revised="round 3: the pairs A (otsas, läbi), B (suletud over 'b paremaks') and C "
+                                        "(suletud) side by side",
+                                ask=PAIR_ASK, recommend=PAIR_RECOMMEND))
 
 
 # --- CLOSED sandwich board: 1 px capitals, 9 rows, letters 1 px apart, pink anti-alias at the corners --------------
@@ -403,15 +422,11 @@ def closed(season: str) -> Recipe:
                     CLOSED_SMALL, spacing=1, centre=449.5, context=(432, 968, 467, 990))
     small = "8 rows (the English 9): every letter one straight stem row shorter"
     return Recipe(region(season, "432,968,31,24"), area,
-                  [Option("KINNI", note=small),
-                   Option("SULETUD", note=small + "; edge to edge on the paper (no margin; en has 1 px each side)"),
-                   Option("KINNI", {"letters": CLOSED_ALPHABET}, note="the English 9 rows, for comparison"),
+                  [Option("SULETUD", note=small + "; edge to edge on the paper (no margin; en has 1 px each side)"),
+                   Option("KINNI", note=small),
                    Option("SULETUD", {"letters": CLOSED_ALPHABET}, note="the English 9 rows, for comparison")],
-                  review=Review(revised="letters one row lower (8 of the English 9 rows, ~11 %), as the owner asked; "
-                                        "KINNI first, SULETUD shown too",
-                                ask="CLOSED board: KINNI (fits) or SULETUD (7 letters edge to edge, 1 px over)?",
-                                recommend="KINNI: it fits with the English margins; SULETUD only fits by touching "
-                                          "the paper's edges"))
+                  review=Review(approved="SULETUD",
+                                revised="owner approved SULETUD (round 3), in the 8-row letters (the English 9)"))
 
 
 # --- Joja Cola billboard: three lines in three styles ---------------------------------------------------------
@@ -555,6 +570,33 @@ COLA_3 = Alphabet(
     derive=False)
 
 
+# For the comparison text TANGI / OMA / ELU (owner round 3): the cream O and A come from tr-TR (DOLU) and pt-BR
+# (À SUA); the cream M is tr U upside down with a third stem down its gap; the pink L is en's (LIFE) and the pink U
+# that L with a second stem as slanted, at the foot's right end.
+def _cream_m(g) -> Letter:
+    u = g("U")
+    top, bottom = u.glyph.top, max(y for _, y in u.glyph.px)
+    arch = flip_v(u, top + bottom)
+    face = u.glyph.px[(1, -2)]
+    mid = {(3, y): face for y in range(top, top + 4)}
+    return Letter(Glyph({**arch.glyph.px, **mid}), u.src)
+
+
+def _pink_u(g) -> Letter:
+    l_ = g("L")
+    foot = max(y for _, y in l_.glyph.px)
+    stem = {(x + 3, y): c for (x, y), c in l_.glyph.px.items() if y < foot}
+    return Letter(Glyph({**stem, **l_.glyph.px}), l_.src)
+
+
+COLA_2C = Alphabet(COLA_2.words + [Cols("O", _l2("tr-TR"), 273, 279), Cols("A", _l2("pt-BR"), 286, 293)],
+                   {**COLA_2.build, "M": ("tr-TR U upside down with a third stem down its gap", _cream_m)},
+                   derive=False)
+COLA_3C = Alphabet(COLA_3.words + [Cols("L", _l3("en"), 264, 270)],
+                   {**COLA_3.build, "U": ("en L (LIFE) with a second stem as slanted at its foot's right end",
+                                          _pink_u)}, derive=False)
+
+
 def _flank(side: str, gap: int = 1):
     ch = "<" if side == "left" else ">"
     return lambda cut, st, letter: attach(letter, st(cut, ch), side, gap)
@@ -577,12 +619,13 @@ def cola(season: str, rect: str) -> Recipe:
     def sw(a: Alphabet) -> Alphabet:
         return Alphabet(a.words, a.build, derive=False, swap=swap)
     caps, small, caps_l, cream, pink = (sw(a) for a in (COLA_1, COLA_1S, COLA_1L, COLA_2, COLA_3))
+    cream_c, pink_c = sw(COLA_2C), sw(COLA_3C)
     # line 3 a row lower than en's: Ä's dots get a free row above them and one below line 2
     lines = ((937, 278.0), (946, 278.0), (956, 278.0))
 
     def opt(text: str, line1: Alphabet, note: str = "", base1: int = 937, bubbles: bool = True,
-            spacing1: bool = False) -> Option:
-        styles = [line1, cream, pink]
+            spacing1: bool = False, more: bool = False) -> Option:
+        styles = [line1, cream_c, pink_c] if more else [line1, cream, pink]
         over = {"letters": Lines(text, styles, deco=COLA_DECO),
                 "lines": ((base1, 277.5 if bubbles else 278.0),) + lines[1:],
                 "moves": (COLA_BRAND, *(COLA_BUBBLES if bubbles else ()))}
@@ -593,20 +636,16 @@ def cola(season: str, rect: str) -> Recipe:
                     spacing=1, space=3, kern=COLA_KERN, lines=lines,
                     moves=(COLA_BRAND,), context=(254, 910, 304, 961))
     return Recipe(region(season, rect), area, [
-        opt("tangi / ELU / TÄIS", small, "line 1 in es's smaller lowercase of the same style (x-height 5 rows): "
-            "en's bubbles fit beside it again", base1=936, spacing1=True),
-        opt("LAE / END / TÄIS", caps_l, "'charge yourself up': L E en (FUEL), A tr-TR; line 2 D tr-TR, N built"),
-        opt("LAE / ELU / TÄIS", caps_l, "'charge life full'"),
-        opt(COLA_TEXT, caps, "before the review: TANGI in the capitals fills line 1, no room for the bubbles",
-            bubbles=False)],
+        opt("LAE / ELU / TÄIS", caps_l, "owner approved: 'charge life full'. L E en (FUEL), A tr-TR"),
+        opt("TANGI / OMA / ELU", caps, "for comparison: 'fuel your life', the English order; TANGI fills line 1 "
+            "(no room for the bubbles). Cream O tr-TR, A pt-BR, M built; pink L en, U built", bubbles=False,
+            more=True),
+        opt("tangi / OMA / ELU", small, "for comparison, line 1 in es's smaller lowercase so the bubbles fit",
+            base1=936, spacing1=True, more=True)],
                   room=((258, 930, 299, 957), (258, 914, 299, 930)),
-                  review=Review(revised="line 1 smaller (es's lowercase) so en's bubbles fit on both sides; two "
-                                        "other texts proposed",
-                                ask="Joja Cola billboard: 'tangi / ELU / TÄIS', 'LAE / END / TÄIS' or 'LAE / ELU / "
-                                    "TÄIS'?",
-                                recommend="LAE / END / TÄIS: 'lae end täis' is the everyday 'charge yourself up', "
-                                          "fitting a cola as the English 'fuel your life' does, and all three lines "
-                                          "stay capitals at the English size"))
+                  review=Review(approved="LAE / ELU / TÄIS",
+                                revised="owner approved LAE / ELU / TÄIS (round 3); TANGI OMA ELU rendered for "
+                                        "comparison"))
 
 
 # --- ICE (summer): red capitals on a plank, 6 rows, 1 px strokes ------------------------------------------------
@@ -705,7 +744,7 @@ JOIN_SMALL = Alphabet(
     [Cols("i", _j("en", 977), 126, 127), Cols("u", _j("en", 977), 133, 136), Cols("s", _j("en", 977), 137, 139),
      Cols("o", _j("en", 977), 122, 125), Cols("n", _j("en", 977), 128, 131), Cols("J", _j("en", 977), 118, 121),
      Cols("L", _j("tr-TR", 982), 131, 133), Cols("T", _j("tr-TR", 982), 125, 128),
-     Cols("!", _j("pt-BR", 983), 137, 138)],
+     Cols("!", _j("pt-BR", 983), 137, 138), Cols(".", _j("en", 977), 140, 141)],
     {"t": ("tr-TR T with its bar a row lower", _t_from_T),
      "!": ("pt-BR ! a row shorter", lambda g: _shorter(g("!"), -3))},
     derive=False)
@@ -739,7 +778,7 @@ JOIN_BIG = Alphabet(
      "Õ": ("that O with a tilde wave in its stroke right on top", _o_tilde)})
 JOIN_GAP = Alphabet(JOIN_BIG.words, {**JOIN_BIG.build, "Õ": ("that O with a tilde wave in its stroke, a row above "
                                                                 "it", _o_tilde_gap)})
-JOIN_TEXT = "Liitu! / Õitse!"
+JOIN_TEXT = "Liitu. / Õitse."  # owner round 3 ("Liitu. Õitse."); the game text has "Liitu meiega. Õitse."
 
 
 def join_us(season: str, rect: str) -> Recipe:
@@ -756,13 +795,19 @@ def join_us(season: str, rect: str) -> Recipe:
     # (x 118-121) is clear of line 1, so its tilde goes beside line 1's last row with a gap row under it
     apart = ((977, 133.0), (983, 127.5))
     return Recipe(region(season, rect), area, [
-        opt(JOIN_TEXT, "lines set apart (line 1 right, line 2 left); line 2 on the English baseline, Õ's tilde "
-                       "with a gap row, left of line 1", apart, gap),
-        opt(JOIN_TEXT, "lines set apart; tilde right on the O, line 2 a row lower", ((977, 133.0), (984, 127.5))),
-        opt(JOIN_TEXT, "before the review: both centred, the tilde touching line 1")],
+        opt(JOIN_TEXT, "the owner's 'Liitu. Õitse.'; lines set apart (line 1 right, line 2 left), Õ's tilde with "
+                       "a gap row; the full stops are en's (Join us. / Thrive.)", apart, gap),
+        opt("Liitu meiega. / Õitse.", "the game text's tagline: 'Liitu meiega.' is about 42 px in line 1's hand "
+                                      "for the paper's 23, and the hand has no m, e, g or a: it doesn't fit",
+            apart, gap),
+        opt("Liitu! / Õitse!", "round 2's text, for comparison", apart, gap)],
                   room=((118, 974, 141, 985),),  # the paper inside its corner pins
-                  review=Review(revised="lines set apart as the owner asked (line 1 right, line 2 left): Õ's tilde "
-                                        "now has room, with a gap row, and line 2 keeps the English baseline"))
+                  review=Review(revised="round 3: the owner's 'Liitu. Õitse.' (lines set apart as asked in round 2)",
+                                ask="Joja tagline: the game text (Joja catalogue) has 'Liitu meiega. Õitse.', which "
+                                    "can't fit this board; the board says 'Liitu. Õitse.'. Change the text's tagline "
+                                    "to 'Liitu. Õitse.' so text and images match?",
+                                recommend="yes: 'Liitu. Õitse.' everywhere (text and images); it is as short as the "
+                                          "English and fits every Joja image"))
 
 
 RECIPES: list = [

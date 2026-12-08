@@ -88,7 +88,8 @@ def sapling() -> Recipe:
                     left=19, lines=((18, None), (36, None), (54, None)), context=(12, 0, 110, 64))
     return Recipe("LooseSprites/Movies@18,4,87,57", area, [Option("Väike / vapper / idu")],
                   room=((18, 3, 106, 22), (18, 22, 77, 41), (18, 41, 87, 62)),
-                  note="three left-aligned lines as in English; the sprout keeps its place (letters stay left of it)")
+                  note="three left-aligned lines as in English; the sprout keeps its place (letters stay left of it)",
+                  review=Review(approved="Väike / vapper / idu"))
 
 
 
@@ -135,7 +136,8 @@ def mysterium() -> Recipe:
     return Recipe("LooseSprites/Movies@18,166,85,22", area, [Option("Müsteerium")],
                   room=((18, 164, 104, 187),),
                   note="each letter keeps the height it has in the English wave; one more e than Mysterium, so the "
-                       "word starts 4 px further left")
+                       "word starts 4 px further left",
+                  review=Review(approved="Müsteerium"))
 
 
 
@@ -217,7 +219,8 @@ def prairie_poster() -> Recipe:
         Option("PREERIA / KUNINGA / TEEKOND", {"lines": three}, note="without the small line"),
     ], room=((18, 256, 106, 294), (31, 294, 91, 305), (18, 305, 106, 317)),
         note="the title in PRAIRIE's serif capitals on three lines above the stars (the big JOURNEY letters have "
-             "no P, A or I to build from); TEEKOND is too wide to sit between the stars as KING does")
+             "no P, A or I to build from); TEEKOND is too wide to sit between the stars as KING does",
+        review=Review(approved="PREERIA / KUNINGA / TEEKOND / film"))
 
 
 
@@ -250,7 +253,8 @@ RUMBLE_ABC = MovieAlphabet([], derive=False, given={
 def rumble() -> Recipe:
     area = TextArea("e2-rumble", MOVIES, (19, 333, 44, 343), 339, "MÜRIN", RUMBLE_ABC, spacing=1, left=20,
                     context=(14, 328, 52, 348))
-    return Recipe("LooseSprites/Movies@21,334,23,9", area, [Option("MÜRIN")], room=((19, 333, 44, 343),))
+    return Recipe("LooseSprites/Movies@21,334,23,9", area, [Option("MÜRIN")], room=((19, 333, 44, 343),),
+                  review=Review(approved="MÜRIN"))
 
 
 
@@ -309,7 +313,7 @@ def the_end() -> Recipe:
     return Recipe("LooseSprites/Movies@404,335,82,28", area, [
         Option("LÕPP", note="one line on the stars' row, as ru КОНЕЦ"),
         Option("LÕPP", {"base": 361}, note="on END's row"),
-    ], room=((426, 334, 466, 364),))
+    ], room=((426, 334, 466, 364),), review=Review(approved="LÕPP"))
 
 
 
@@ -339,7 +343,8 @@ def cry() -> Recipe:
     return Recipe("LooseSprites/Movies@428,393,14,6", area,
                   [Option("KRÄÄÄ"), Option("KRAAA", note="the English AAA kept, no dots")],
                   room=((426, 390, 456, 401),),
-                  note="the whole cry is replaced (the clean base removes SQWAAA); a crow's KRÄÄÄ")
+                  note="the whole cry is replaced (the clean base removes SQWAAA); a crow's KRÄÄÄ",
+                  review=Review(approved="KRÄÄÄ"))
 
 
 
@@ -386,7 +391,7 @@ def wonders() -> Recipe:
                     lines=((781, 42), (795, 78)), context=(12, 766, 110, 802))
     return Recipe("LooseSprites/Movies@19,773,85,25", area, [
         Option("Looduse / imed", note="each word centred in the free part of its line"),
-    ], room=((18, 771, 74, 785), (50, 785, 106, 799)), review=Review(revised="owner approved Looduse / imed"),
+    ], room=((18, 771, 74, 785), (50, 785, 106, 799)), review=Review(approved="Looduse / imed"),
         note="Looduseimed is split into its two words (Looduse imed, the same meaning); the swirls stay")
 
 
@@ -494,8 +499,7 @@ def exploring() -> Recipe:
         Option("Avastame / elurikast maailma", {"spacing": 0, "space": 3}, note="letters close together"),
         Option("Elurikas / maailm"),
     ], clean=False, decided="Avastame kirjut maailma", room=((33, 804, 90, 824),),
-        review=Review(revised="first option now the owner's Avastame / kirjut maailma (j built from en i and g's "
-                              "descender)"),
+        review=Review(approved="Avastame / kirjut maailma"),
         note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
 
 
@@ -680,7 +684,7 @@ def rain() -> Recipe:
         Option("ULUB / VIHMAS"),
         Option("SEE ULUB / VIHMA KÄES", note="the earlier text: line 2 is too wide"),
     ], room=((16, 893, 106, 958),), decided="SEE ULUB VIHMAS",
-        review=Review(revised="owner decided SEE ULUB / VIHMAS (was SEE ULUB / VIHMA KÄES, which does not fit)"),
+        review=Review(approved="SEE ULUB / VIHMAS"),
         note="letters keep their own heights and hang from a level top line, as in the poster")
 
 

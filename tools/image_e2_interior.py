@@ -292,9 +292,9 @@ def _arcade_n(g):
 
 
 def _arcade_u(g):
-    a = g("A")  # round top, two stems, its bar on row -6: without the bar, upside down
-    legs = union((part(a, rows=(-10, -6)), 0, 0), (part(a, rows=(-5, -4)), 0, -1), (part(a, rows=(-5, 1)), 0, 0))
-    return _flip(legs, -10)
+    # two tubes 4 px apart (as ja M's), joined by a foot rounded at both corners, as ja's G foot is
+    tube = {(x, y) for x in (1, 5) for y in range(-10, 0)} | {(x, 0) for x in (2, 3, 4)}
+    return _led(tube, g("A").src)
 
 
 def _arcade_d(g):
@@ -316,8 +316,40 @@ ARCADE = Alphabet(
     [Cols(ch, ARCADE_JA, a, b) for ch, (a, b) in {"G": (43, 50), "A": (50, 57), "M": (57, 64), "E": (64, 71)}.items()],
     build={"N": ("tubes as ja M's (5 px apart), a diagonal from top left to foot right, painted as ja's tubes",
                  _arcade_n),
-           "U": ("ja A without its bar, upside down", _arcade_u),
+           "U": ("ja's tube shape: two stems and a foot rounded at the corners", _arcade_u),
            "D": ("ja's tube shape: stem, bars and a right side rounded at the corners as ja G's", _arcade_d)})
+def _drop_row(letter, y: int):
+    """The letter one row shorter: row ``y`` (a straight stretch of every tube) taken out, the rows above moved down."""
+    px = {(x, yy + (1 if yy < y else 0)): c for (x, yy), c in letter.glyph.px.items() if yy != y}
+    return Letter(Glyph(px), letter.src)
+
+
+def _arcade_dot(x: int, y: int) -> dict:
+    """One bright LED pixel with its halo (a smaller umlaut dot than a whole tube cell)."""
+    px = {(x + dx, y + dy): ARC_HALO_LIT if dx == 0 or dy == 0 else ARC_HALO for dx in (-1, 0, 1) for dy in (-1, 0, 1)}
+    px[(x, y)] = ARC_LIT
+    return px
+
+
+def _short(fn):
+    return lambda g: _drop_row(fn(g), -2)
+
+
+def _arcade_a_dots_small(g):
+    a = _drop_row(_drop_row(g("A"), -2), -3)  # two rows shorter than A: 9 rows, room for one-pixel dots above
+    px = {**_arcade_dot(1, -10), **_arcade_dot(5, -10), **a.glyph.px}
+    return Letter(Glyph(px), a.src)
+
+
+# MÄNGUD with every letter one row shorter (10 rows) and Ä 9 rows under one-pixel dots: an even word
+ARCADE_EVEN = Alphabet(ARCADE.words, build={
+    "M": ("ja M one straight row shorter", _short(lambda g: g("M"))),
+    "G": ("ja G one straight row shorter", _short(lambda g: g("G"))),
+    "A": ("ja A one straight row shorter", _short(lambda g: g("A"))),
+    "N": ("the built N one straight row shorter", _short(_arcade_n)),
+    "U": ("the built U one straight row shorter", _short(_arcade_u)),
+    "D": ("the built D one straight row shorter", _short(_arcade_d)),
+    "Ä": ("ja A two straight rows shorter, one bright LED pixel with its halo for each dot", _arcade_a_dots_small)})
 ARCADE_SHORT_Ä = Alphabet(ARCADE.words, build={**ARCADE.build, "Ä": (
     "ja A one LED cell shorter, two of its stem cells as dots", _arcade_a_dots)})
 
@@ -396,7 +428,7 @@ RECIPES = RECIPES_BOARDS + [
            [Option("NOHU"), Option("NOHU", {"spacing": 1})], room=(FLU.area.box,),
            note="The poster's hand mixes letter heights as en FLU does: U is en's, O es's, H ru's; N is built "
                 "from fr's M.", decided="NOHU", clean=False,
-           review=Review(revised="owner changed KÖHA to NOHU")),
+           review=Review(revised="owner changed KÖHA to NOHU", approved="NOHU")),
     Recipe("Maps/springobjects@294,121,5,5",
            TextArea("e2-pot", SPRING, (294, 121, 299, 125), 124, "P", POT, centre=296.5,
                     context=(288, 112, 304, 128)),
@@ -435,9 +467,22 @@ RECIPES = RECIPES_BOARDS + [
     Recipe("Maps/townInterior@10,1010,86,23",
            TextArea("e2-cheap", TOWN_INTERIOR, (8, 1006, 98, 1034), 1019, "VÄRSKE JA ODAV", CHEAP, spacing=2, space=5,
                     centre=56, moves=(((10, 1023, 96, 1033), 0, 0),), context=(4, 1002, 100, 1036)),
-           [Option("VÄRSKE JA ODAV"), Option("VÄRSKE & ODAV"), Option("ODAV JA HEA"), Option("ODAV")],
+           [Option("VÄRSKE JA ODAV"), Option("VÄRSKE & ODAV"),
+            Option("VÄRSKE & ODAV", {"spacing": 1}, note="letters 1 px apart instead of en's 2"),
+            Option("VÄRSKE&ODAV", note="no spaces around the &"),
+            Option("VÄRSKE&ODAV", {"spacing": 1}, note="no spaces, letters 1 px apart"),
+            Option("VÄRSKE & ODAV", {"spacing": 1, "space": 3}, note="letters 1 px apart, narrower spaces"),
+            Option("VÄRSKE & ODAV", {"spacing": 1, "space": 2}, note="letters 1 px apart, spaces of 2 px"),
+            Option("ODAV JA HEA"), Option("ODAV")],
            room=((14, 1008, 95, 1021),),
-           note="The aisle letters on the six tags below are put back as en draws them (they name the aisles)."),
+           note="The aisle letters on the six tags below are put back as en draws them (they name the aisles). "
+                "Smaller letters: fr-FR sets its text in a smaller hand and it-IT in narrow capitals, but each lacks "
+                "several of V, Ä, K, O, D, so they would need building (a follow-up if none of these is liked).",
+           review=Review(revised="tighter and & alternatives rendered (owner, round 3)",
+                         ask="FRESH 'n CHEAP: which of the alternatives (VÄRSKE & ODAV tighter, VÄRSKE&ODAV, ODAV JA "
+                             "HEA, ODAV)?",
+                         recommend="VÄRSKE&ODAV with the letters 1 px apart: the only full text that fits (79 px of "
+                                   "81). Its built V is close to U at this size; ODAV JA HEA if that bothers")),
     Recipe("Maps/townInterior@368,1042,48,13",
            TextArea("e2-slogan", TOWN_INTERIOR, (367, 1042, 417, 1055), 1051, "Liitu meiega. / Õitse.", SLOGAN,
                     spacing=1, space=3, lines=((1047, None), (1053, None)), context=(362, 1036, 422, 1060)),
@@ -448,13 +493,15 @@ RECIPES = RECIPES_BOARDS + [
     Recipe("Maps/townInterior@17,672,158,32",
            TextArea("e2-arcade", TOWN_INTERIOR, (36, 689, 77, 701), 700, "MÄNGUD", ARCADE, spacing=0,
                     copies=((48, 0), (96, 0)), context=(17, 672, 175, 704)),
-           [Option("MÄNGUD"), Option("MÄNGUD", {"spacing": -1}, note="halos of neighbouring letters merged"),
+           [Option("MÄNGUD", {"spacing": -1, "letters": ARCADE_EVEN},
+                   note="letters one row shorter, Ä one row shorter still under one-pixel dots (owner: smaller dots, "
+                        "a taller Ä, an even word)"),
             Option("MÄNGUD", {"spacing": -1, "letters": ARCADE_SHORT_Ä},
-                   note="Ä one LED cell shorter so its dots stay inside the sign"),
-            Option("keep ARCADE")],
+                   note="before: Ä one LED cell shorter under whole-cell dots"),
+            Option("MÄNGUD"), Option("keep ARCADE")],
            room=tuple((x0, 689, x0 + 41, 701) for x0 in (36, 84, 132)),
            note="three identical neon signs. Letters are ja-JP's GAME (the sign unlit, as the clean base); "
                 "they fill the 12 rows inside the frame, so Ä's dots have no room",
-           review=Review(revised="N and D redrawn as ja's neon tubes: N with a stepped diagonal, D with rounded "
-                                 "corners (the owner found both wrong)")),
+           review=Review(revised="smaller Ä dots and a taller Ä, the other letters one row shorter so the word is "
+                                 "even (owner, round 3); N and D drawn as ja's neon tubes (round 2)")),
 ]

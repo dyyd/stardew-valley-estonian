@@ -3,6 +3,10 @@ mobile fishing board and the controller maps."""
 
 from __future__ import annotations
 
+from dataclasses import dataclass
+
+import image_text as it
+
 from image_clean_cursors import HAT_INKS
 from image_e2 import Alphabet, Auto, Cols, Option, Recipe, Review, accent, recoloured, without
 from image_text import Letter, Src, TextArea, part, union
@@ -72,28 +76,57 @@ def without_box(room, hole) -> tuple:
     return ((x0, y0, x1, hy0), (x0, hy1, x1, y1), (x0, hy0, hx0, hy1), (hx1, hy0, x1, hy1))
 
 
-def cm_recipe(region: str, room, labels: list, shorter: dict, hole=None) -> Recipe:
+CM_PAPER = (237, 187, 122, 255)
+CM_BAND_LANGS = ("de-DE", "fr-FR", "ru-RU")  # variants whose labels leave the border decoration whole
+
+
+@dataclass
+class BorderFilled(TextArea):
+    """A controller map whose English label ran into the border decoration (the speckled band inside the frame):
+    the clean base left a blank gap there. ``fill`` rects are drawn back from the variants that keep the band whole
+    (where they all agree), before the labels."""
+    fill: tuple = ()
+
+    def draw(self, cut, word=None, img=None, strict=True):
+        out = it.render(cut, self, word, img, strict)
+        donors = [cut.content.image(self.asset, lang) for lang in CM_BAND_LANGS]
+        px = out.load()
+        for x0, y0, x1, y1 in self.fill:
+            for y in range(y0, y1):
+                for x in range(x0, x1):
+                    got = {d.getpixel((x, y)) for d in donors}
+                    if px[x, y] == CM_PAPER and len(got) == 1 and CM_PAPER not in got:
+                        px[x, y] = got.pop()
+        return out
+
+
+def cm_recipe(region: str, room, labels: list, shorter: dict, hole=None, fill=(), shorter_first=False) -> Recipe:
     """``labels``: lists of (row, base, centre) per label; ``shorter``: label index -> the label in the shorter
-    option (labels that don't fit their place in full)."""
+    wording (labels that don't fit their place in full); ``shorter_first``: the owner approved that wording, it is
+    the first option; ``fill``: rects of the border decoration to draw back (BorderFilled)."""
     def option(labs):
         rows = [r for lab in labs for r in lab]
         return " / ".join(r for r, _, _ in rows), tuple((b, c) for _, b, c in rows)
-    text, lines = option(labels)
-    area = TextArea("e2-controller", CM, room, lines[0][0], text, CM_LETTERS, spacing=CM_SPACING, space=CM_SPACE,
-                    lines=lines)
+    full = option(labels)
+    short = option([shorter.get(i, lab) for i, lab in enumerate(labels)]) if shorter else None
+    text, lines = short if shorter_first else full
+    kw = dict(spacing=CM_SPACING, space=CM_SPACE, lines=lines)
+    area = (BorderFilled("e2-controller", CM, room, lines[0][0], text, CM_LETTERS, fill=fill, **kw) if fill
+            else TextArea("e2-controller", CM, room, lines[0][0], text, CM_LETTERS, **kw))
     opts = [Option(text)]
     if shorter:
-        t2, l2 = option([shorter.get(i, lab) for i, lab in enumerate(labels)])
-        opts.append(Option(t2, {"lines": l2}, note="shorter wording for the labels that don't fit: "
-                                                   + ", ".join(r for i in shorter for r, _, _ in shorter[i])))
-    ask = recommend = ""
-    if shorter:
-        ask = "the shorter labels " + ", ".join(r for i in shorter for r, _, _ in shorter[i]) + " (the full ones don't fit)"
-        recommend = "take them: Loobu/Menüü, Kasuta and Kursor say the same as the long labels"
+        other = full if shorter_first else short
+        names = ", ".join(r for i in shorter for r, _, _ in shorter[i])
+        opts.append(Option(other[0], {"lines": other[1]},
+                           note="the full labels (they don't fit)" if shorter_first else
+                           "shorter wording for the labels that don't fit: " + names))
+    revised = ("round 3: labels kept apart (each centred on its own leader line), Keri tööriistariba moved up and "
+               "right off its leader" + ("; the border decoration drawn back where the English label cut it"
+                                         if fill else "")
+               + ("; the owner's shorter labels Loobu/Menüü, Kasuta, Kursor first" if shorter_first else ""))
     return Recipe(region, area, opts, room=without_box(room, hole) if hole else (room,),
                   note="labels set in SmallFont, each placed by hand at its English label",
-                  review=Review(revised="owner approved Meisterda (now in the first option)", ask=ask,
-                                recommend=recommend))
+                  review=Review(revised=revised, approved=text))
 
 
 SWAP, SHIFT, JOURNAL, MENU = "Vaheta tööriista", "Keri tööriistariba", "Päevik", "Menüü"
@@ -105,18 +138,18 @@ CONTROLLER = [
     # Xbox controller
     cm_recipe("LooseSprites/ControllerMaps@17,10,477,269", (25, 14, 488, 279), [
         C([JOURNAL], [28], 217.5), C([MENU], [30], 294.5),
-        C(["Vaheta", "tööriista"], [33, 47], 64.5), L(["Vaheta", "tööriista"], [33, 47], 421),
-        L(["Keri", "tööriistariba"], [64, 78], 401), C(["Keri", "tööriistariba"], [66, 80], 71),
-        L([CRAFT], [90], 422), C([MOVE], [105], 63), L(["Tühista/", "Menüü"], [109, 123], 405),
+        C(["Vaheta", "tööriista"], [33, 47], 64.5), L(["Vaheta", "tööriista"], [31, 45], 421),
+        L(["Keri", "tööriistariba"], [61, 75], 405), C(["Keri", "tööriistariba"], [67, 81], 71),
+        L([CRAFT], [92], 422), C([MOVE], [105], 63), L(["Tühista/", "Menüü"], [111, 125], 405),
         C(["Liiguta", "kursorit", "menüüs"], [126, 140, 154], 63), L(["Kasuta", "tööriista"], [154, 168], 424),
         L([CHECK], [191], 425), C([EMOTE], [219], 298), C([MOVE], [238], 208), C([CURSOR], [239], 300),
         C(["Keri", "menüüd"], [260, 274], 300),
     ], {}),
     # PlayStation controller
     cm_recipe("LooseSprites/ControllerMaps@21,298,479,269", (26, 302, 490, 567), [
-        C(["Vaheta", "tööriista"], [317, 331], 68.5), L(["Vaheta", "tööriista"], [317, 331], 411),
+        C(["Vaheta", "tööriista"], [316, 330], 68.5), L(["Vaheta", "tööriista"], [317, 331], 411),
         C([JOURNAL], [325], 216.5), C([MENU], [327], 293.5),
-        C(["Keri", "tööriistariba"], [347, 361], 72), L(["Keri", "tööriistariba"], [358, 372], 398),
+        C(["Keri", "tööriistariba"], [348, 362], 72), L(["Keri", "tööriistariba"], [355, 369], 402),
         L([CRAFT], [392], 423), L(["Tühista/", "Menüü"], [413, 427], 407), C([MOVE], [414], 62),
         L(["Kasuta", "tööriista"], [454, 468], 427), L([CHECK], [491], 428), C([EMOTE], [507], 301),
         C([CURSOR], [526], 298), C([MOVE], [527], 197), C(["Keri", "menüüd"], [547, 561], 304),
@@ -124,26 +157,26 @@ CONTROLLER = [
     ], {}, hole=(349, 514, 380, 530)),  # the right grip beside the middle labels
     # Switch: left Joy-Con
     cm_recipe("LooseSprites/ControllerMaps@13,583,233,249", (20, 586, 246, 832), [
-        C([SWAP], [597], 139.5), C([JOURNAL], [611], 207.5), C(["Keri", "tööriistariba"], [607, 621], 68),
+        C([SWAP], [597], 137), C([JOURNAL], [611], 210), C(["Keri", "tööriistariba"], [612, 626], 61),
         C([MOVE], [665], 50.5), C(["Liiguta", "kursorit", "menüüs"], [685, 699, 714], 50),
     ], {}),
     # Switch: right Joy-Con (its menu scroll label is "Menu Scroll")
     cm_recipe("LooseSprites/ControllerMaps@248,583,250,249", (248, 586, 488, 832), [
-        C([MENU], [611], 278.5), C([SWAP], [597], 344.5), L(["Keri", "tööriistariba"], [621, 635], 391),
+        C([MENU], [611], 274), C([SWAP], [597], 348), L(["Keri", "tööriistariba"], [619, 633], 395),
         L([CRAFT], [658], 407), L([CHECK], [678], 393), L([CANCEL], [703], 404), L([USE], [719], 405),
         L([CURSOR], [744], 401), L([SCROLL], [765], 406), L([EMOTE], [785], 404),
     ], {5: L(["Loobu/Menüü"], [703], 404), 6: L(["Kasuta"], [719], 405),
-        7: L(["Kursor"], [744], 401)}),
+        7: L(["Kursor"], [744], 401)}, shorter_first=True),
     # Xbox controller, second style
     cm_recipe("LooseSprites/ControllerMaps@21,874,481,269", (26, 878, 501, 1143), [
-        C(["Vaheta", "tööriista"], [893, 907], 68.5), L(["Vaheta", "tööriista"], [893, 907], 411),
+        C(["Vaheta", "tööriista"], [892, 906], 68.5), L(["Vaheta", "tööriista"], [893, 907], 411),
         C([JOURNAL], [901], 216.5), C([MENU], [903], 293.5),
-        C(["Keri", "tööriistariba"], [923, 937], 72), L(["Keri", "tööriistariba"], [934, 948], 398),
+        C(["Keri", "tööriistariba"], [924, 938], 72), L(["Keri", "tööriistariba"], [931, 945], 402),
         L([CRAFT], [968], 423), L([CHECK], [988], 411), C([MOVE], [990], 62),
         L(["Kasuta", "tööriista"], [1030, 1044], 427), L(["Tühista/", "Menüü"], [1066, 1080], 420),
         C([EMOTE], [1083], 299), C([CURSOR], [1102], 298), C([MOVE], [1103], 197),
         C(["Keri", "menüüd"], [1123, 1137], 304), C(["Liiguta kursorit", "menüüs"], [1124, 1138], 200),
-    ], {}, hole=(349, 1090, 380, 1106)),
+    ], {}, hole=(349, 1090, 380, 1106), fill=((488, 1052, 502, 1076),)),  # "Cancel/Menu" ran into the border
 ]
 
 
@@ -259,11 +292,13 @@ def fish_recipe(region: str, asset: str, dx: int, dy: int, first_en: str, texts:
 
 FISHING = [
     fish_recipe("LooseSprites/Cursors@645,1331,46,67", "LooseSprites/Cursors", 0, 0, "Click to",
-                ["Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"]),
+                ["Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"],
+                Review(approved="Klõpsa: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga")),
     fish_recipe("LooseSprites/MobileAtlas_manually_made@181,2,45,65", "LooseSprites/MobileAtlas_manually_made",
                 -465, -1330, "Press to",
                 ["Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga"],
-                Review(revised="owner: vajuta (Puuduta dropped)")),
+                Review(revised="owner: vajuta (Puuduta dropped)",
+                       approved="Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga")),
 ]
 
 
@@ -376,24 +411,21 @@ HIT_LETTERS = Alphabet(
                                                (8, -29), (9, -29), (8, -28), (9, -28)})),
     }, derive=False)
 
-HIT_WORDS = {  # word -> its drawn letters (the rest are cut from tr-TR)
-    "VÕTAB!": "V, B, ! and Õ's tilde drawn", "NOKIB": "N, K, I, B drawn", "HAARAB": "H, R, B drawn",
-    "NÄKSIB": "N, K, S, I, B and Ä's dots drawn", "OTSAS": "S drawn", "KONKSUL": "K, N, S drawn, U from O",
+HIT_WORDS = {  # word -> its drawn letters (the rest are cut from tr-TR); the owner picks between the two
+    "NÄKKAB!": "N, K, B, ! and Ä's dots drawn", "VÕTAB!": "V, B, ! and Õ's tilde drawn",
 }
 HIT_RECIPE = Recipe("LooseSprites/Cursors@610,1912,76,32",
-                    TextArea("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "VÕTAB!", HIT_LETTERS, spacing=1,
+                    TextArea("e2-hit", HIT, (610, 1912, 686, 1944), 1943, "NÄKKAB!", HIT_LETTERS, spacing=1,
                              centre=648, context=(600, 1906, 696, 1948)),
-                    [Option(w, note=n) for w, n in HIT_WORDS.items()]
-                    + [Option(w, {"spacing": 0}, note="letters' outlines touching (tr sets them 1 px apart)")
-                       for w in ("HAARAB", "KONKSUL")],
-                    note="tr-TR's upright face (as tall as en's italic); O L T A D cut, the rest drawn in its stroke",
-                    review=Review(revised="owner's word ideas set in tr's upright face (as tall as the English), "
-                                          "missing letters drawn in its stroke: VÕTAB!, NOKIB, NÄKSIB, OTSAS fit; "
-                                          "HAARAB only with outlines touching; KONKSUL doesn't (85 px for 76)",
-                                  ask="which word? (and are the drawn N, K, B, V, S, H, R, I, ! and the Õ tilde / "
-                                      "Ä dots good enough?)",
-                                  recommend="VÕTAB!: it says what happens (the fish takes the bait) and keeps "
-                                            "the English exclamation; NOKIB as the calmer second"))
+                    [Option("NÄKKAB!", {"spacing": 0}, note=HIT_WORDS["NÄKKAB!"] + "; letters' outlines touching "
+                                                                "(82 px at tr's 1 px gap, room 76)"),
+                     Option("VÕTAB!", note=HIT_WORDS["VÕTAB!"])],
+                    note="tr-TR's upright face (as tall as en's italic); O L T A D cut, the rest drawn in its stroke "
+                         "(the drawn letters approved as a style)",
+                    review=Review(revised="round 3: only the owner's two words, side by side",
+                                  ask="NÄKKAB! or VÕTAB!?",
+                                  recommend="NÄKKAB!: it is what an angler says when a fish takes the bait, the "
+                                            "same moment as the English HIT!"))
 
 # --- hat shop banner HATS -------------------------------------------------------------------------------------
 # Tiny 3 px wide capitals (red, pale red stroke ends) on a curved paper banner: each letter stands straight, the
@@ -473,7 +505,8 @@ HATS_RECIPE = Recipe(
      hat_option("KÜBARAD", "", "the main banner: too short")],
     room=(HAT_BANNERS[""][3],),
     note="letters ride the banner's curve one by one; KÜBARAD needs the tr-TR banner",
-    review=Review(revised="owner: KÜBARAD on the wider tr-TR banner (first option); the other banners dropped"))
+    review=Review(revised="owner: KÜBARAD on the wider tr-TR banner (first option); the other banners dropped",
+                  approved="KÜBARAD"))
 
 
 RECIPES = [

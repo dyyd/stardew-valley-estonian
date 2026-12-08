@@ -86,7 +86,8 @@ def beach_recipe(season: str) -> Recipe:
                     context=(36, 423, 78, 443))
     region = f"Maps/{season}_beach@37,426,43,15"
     return Recipe(region, area, [Option("KALA")], room=((44, 429, 69, 438),),
-                  note="the sign's lettering has no K anywhere: it is built (see the letter notes)")
+                  note="the sign's lettering has no K anywhere: it is built (see the letter notes)",
+                  review=Review(approved="KALA"))
 
 
 # --- Bathhouse BATH -> SPAA (Maps/<season>_outdoorsTileSheet) ----------------------------------------------------
@@ -105,7 +106,8 @@ def bath_recipe(season: str) -> Recipe:
     area = TextArea(f"e2-spaa-{season}", asset, (70, 978, 90, 987), 985, "SPAA", Seasonal(words), spacing=1,
                     centre=79.5, context=(52, 975, 92, 996))
     return Recipe(f"Maps/{season}_outdoorsTileSheet@53,978,37,16", area,
-                  [Option("SPAA"), Option("SPA", note="as pt-BR and es-ES")], room=((70, 978, 90, 987),))
+                  [Option("SPAA"), Option("SPA", note="as pt-BR and es-ES")], room=((70, 978, 90, 987),),
+                  review=Review(approved="SPAA"))
 
 
 # --- DOG note by the trash cans -> KOER (Maps/<season>_town) -----------------------------------------------------
@@ -147,16 +149,9 @@ def dog_recipe(season: str) -> Recipe:
     return Recipe(DOG_REGIONS[season], area, [
         Option("KOER", note="the pack's text. 14 px: the whole width of the paper"),
         Option("KOER", base="without the dots and drips", note="the same, on the base without the dots and drips"),
-        Option("PENI", note="the easter egg (not shipped): fits"),
-        Option("PENI", base="without the dots and drips"),
-    ], room=room, note="the red dots above and the paint running down stay on the main base",
-        review=Review(
-            revised="both built: KOER is the pack's text, PENI an optional easter egg (not enabled)",
-            ask="PENI easter egg: enable it, and under which condition?",
-            recommend="a separate EditImage of the PENI note on the same area, gated on Language et and a rainy "
-                      "day ('Weather': 'Rain': a wet dog is a 'peni'), off until the owner says so; a config "
-                      "switch (default off) or a 1-in-20 random day are the alternatives "
-                      "(notes/easter-egg-peni.md)"))
+    ], room=room, note="the red dots above and the paint running down stay on the main base (the PENI easter egg "
+                       "is issue #71)",
+        review=Review(approved="KOER"))
 
 
 # --- Stardrop Saloon (Maps/<season>_town): two lit signs -----------------------------------------------------------
@@ -261,10 +256,9 @@ def saloon_recipes(season: str) -> list[Recipe]:
             Option("TÄHE- / PIISA", over={"letters": up.letters, "lines": up.lines, "kern": up.kern},
                    note="the earlier render: 10-row letters as the English's big lines"),
         ], room=UPPER_ROOM, note="upper sign (the lower sign is the next card)",
-            review=Review(revised="smaller letters: 8-row capitals (the size the variants use for a long name) "
-                                  "instead of the English's 10-row ones; the whole name now fits as "
-                                  "TÄHEPIISA / KÕRTS")),
-        Recipe(region, low, [Option("SÖÖK / JOOK")], room=LOWER_ROOM, note="lower sign"),
+            review=Review(approved="TÄHEPIISA / KÕRTS")),
+        Recipe(region, low, [Option("SÖÖK / JOOK")], room=LOWER_ROOM, note="lower sign",
+               review=Review(approved="SÖÖK / JOOK")),
     ]
 
 
@@ -312,8 +306,7 @@ def pierre_recipe(season: str) -> Recipe:
                note="owner's choice. Pierre's (shop), as the English: same length, set where the English starts "
                     "(centred, the P's bowl would cover a confetti dot)"),
         Option("Pierre", note="the earlier first option"),
-    ], review=Review(revised="Pierre'i (owner's choice) is now the text; Pierre'i pood dropped (no p, o or d in "
-                             "this script)"), room=((126, 276, 133, 287), (133, 276, 134, 278), (133, 279, 134, 287), (134, 276, 156, 287)),
+    ], review=Review(approved="Pierre'i"), room=((126, 276, 133, 287), (133, 276, 134, 278), (133, 279, 134, 287), (134, 276, 156, 287)),
         note="the confetti dots above the letters stay (also the one right of the P's bowl)")
 
 
@@ -338,7 +331,7 @@ def pelican_recipe(season: str, small: bool) -> Recipe:
 
     area = TextArea(f"e2-pelican-{'small' if small else 'big'}-{season}", asset, room, base, "PELIKANILINN",
                     Seasonal(words), spacing=1, centre=(room[0] + room[2]) / 2, context=ctx)
-    return Recipe(region, area, [Option("PELIKANILINN")], room=(room,))
+    return Recipe(region, area, [Option("PELIKANILINN")], room=(room,), review=Review(approved="PELIKANILINN"))
 
 
 # --- Ticket tile T -> P (Maps/<season>_town@134,1113,5,5) ------------------------------------------------------------
@@ -361,7 +354,7 @@ def ticket_recipe(season: str) -> Recipe:
         Option("P", base="frame gap of en (5 px top, 1 px bottom)", note="on en's frame gaps (wide top, 1 px stem)"),
         Option("P", note="on the closed frame"),
         Option("P", base="frame gap of tr-TR (4 px top and bottom)", note="on tr-TR's frame gaps"),
-    ], room=((133, 1113, 139, 1118),), note="alternative: keep T (no patch)")
+    ], room=((133, 1113, 139, 1118),), note="alternative: keep T (no patch)", review=Review(approved="P"))
 
 
 RECIPES: list = []
