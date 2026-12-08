@@ -188,6 +188,108 @@ def test_cards_group_copies_and_derive_status_from_the_sources(imgdir):
                                                "todo": 1}
 
 
+def _png(w: int, h: int) -> bytes:
+    """A PNG header with the given size (enough for png_size; the review tool never decodes the image)."""
+    return b"\x89PNG\r\n\x1a\n" + b"\x00\x00\x00\rIHDR" + w.to_bytes(4, "big") + h.to_bytes(4, "big") + b"\x08\x06\x00\x00\x00"
+
+
+def test_png_size_reads_the_header(tmp_path):
+    (tmp_path / "a.png").write_bytes(_png(400, 655))
+    (tmp_path / "b.png").write_bytes(b"\x89PNG fake")
+    assert im.png_size(tmp_path / "a.png") == (400, 655)
+    assert im.png_size(tmp_path / "b.png") is None and im.png_size(tmp_path / "nope.png") is None
+
+
+def test_source_areas_go_original_clean_alternatives_with_the_active_one_marked(imgdir):
+    d, _ = imgdir
+    (d / "clean").mkdir()
+    (d / "clean" / "Maps_fall_village@10,10,20,8.png").write_bytes(b"\x89PNG fake")  # tools/image_clean.py
+    cards = by_id(im.build_cards(imageset(imgdir).load()))
+    sign = cards["Maps/spring_village@10,10,20,8"]
+    spring, fall = sign["areas"]
+    assert (spring["label"], fall["label"]) == ("spring", "fall")
+    assert spring["original"]["src"] == "/img/crops/spring.en.png" and spring["original"]["scale"] == 4
+    # the clean base of the page that shows it, else the file tools/image_clean.py wrote
+    assert [c["src"] for c in spring["clean"]] == ["/img/page/E2/g00a00.clean.png"]
+    assert [(c["src"].split("/")[2], c["file"], c["scale"]) for c in fall["clean"]] == [
+        ("clean", "Maps_fall_village@10,10,20,8.png", 4)]
+    assert imageset(imgdir).roots()["clean"] == d / "clean"  # served under /img/clean/
+    assert not sign["clean_missing"]
+    assert [(a["label"], a["state"]) for a in spring["alternatives"]] == [("LAUD", "approved on E2"), ("PLANKUD", "")]
+    assert [a["label"] for a in spring["active"]] == ["approved on E2"]
+    assert fall["alternatives"] == [] and fall["active"] == []
+    # in pack: the pack's patch is what is shown; the shipped page render is one of the alternatives
+    shipped = cards[f"{A}@0,0,10,5"]
+    (a,) = shipped["areas"]
+    assert [(i["src"], i["state"]) for i in a["active"]] == [("/img/pack/Text_go-label.png", "in pack")]
+    assert [(i["page"], i["state"]) for i in a["alternatives"]] == [("D", "shipped render")]
+    assert shipped["clean_missing"] and a["clean"] == []
+    assert cards[f"{A}@40,40,10,5"]["areas"][0]["original"] is None  # no crop
+
+
+def test_in_pack_without_a_built_pack_shows_the_shipped_render(imgdir):
+    _, tex = imgdir
+    (tex.parent / "Text_go-label.png").unlink()  # the pack is not built on this machine
+    (a,) = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@0,0,10,5"]["areas"]
+    assert [(i["src"], i["state"]) for i in a["active"]] == [("/img/page/D/go-label.et.png", "in pack")]
+    assert a["alternatives"][0]["state"] == "in pack"
+
+
+def test_a_whole_sheet_load_shows_the_region_cut_from_the_packs_sheet(imgdir, monkeypatch):
+    """Minigames/TitleButtons ships as one whole-sheet PNG (no area), so its cards had no Estonian image."""
+    d, tex = imgdir
+    inv = json.loads((d / "inventory.json").read_text())
+    inv["regions"].append({"id": "Minigames/Buttons@20,30,10,6", "asset": "Minigames/Buttons", "rect": [20, 30, 10, 6],
+                           "crops": {"en": "btn.en.png"}})
+    (d / "inventory.json").write_text(json.dumps(inv))
+    tx = json.loads((d / "transcriptions.json").read_text())
+    tx["Minigames/Buttons@20,30,10,6"] = {"kind": "done", "what": "buttons", "en": "GO", "et": "MINE"}
+    (d / "transcriptions.json").write_text(json.dumps(tx))
+    (tex.parent / "Buttons.png").write_bytes(_png(100, 80))
+    patches = [*TEXTURES, {"file": "Buttons.png", "target": "Minigames/Buttons", "action": "Load", "area": None}]
+    monkeypatch.setattr(im, "recipe_patches", lambda: ([dict(t) for t in patches], "from the recipes"))
+    card = by_id(im.build_cards(imageset(imgdir).load()))["Minigames/Buttons@20,30,10,6"]
+    assert card["status"] == "in_pack"
+    (act,) = card["areas"][0]["active"]
+    assert act["src"] == "/img/pack/Buttons.png" and act["crop"] == [20, 30, 10, 6] and act["sheet"] == [100, 80]
+
+
+def test_recipe_patches_include_the_whole_sheet_loads():
+    from sdvet.update_check import WHOLE_SHEETS
+
+    patches, _ = im.recipe_patches()
+    if not patches:
+        pytest.skip("tools need Pillow")
+    loads = {p["target"]: p["file"] for p in patches if p["action"] == "Load"}
+    assert loads == {s: s.split("/")[-1] + ".png" for s in WHOLE_SHEETS}
+    assert loads["Minigames/TitleButtons"] == "TitleButtons.png"
+
+
+@pytest.mark.parametrize("a, b, same", [
+    ("Gold letter on coin icon (small)", "Gold letter on coin icon (MobileAtlas)", True),
+    ("SquidFest sign, word 1", "SquidFest sign, word 2", True),
+    ("day1-hint-a", "day1-hint-b", True),
+    ("Movie poster", "Movie poster subtitle", False),
+    ("Shop SALE tag", "Shop shelf tag", False),
+])
+def test_family_key(a, b, same):
+    assert (im.family_key(a) == im.family_key(b)) is same
+
+
+def test_families_join_variants_and_seasonal_copies():
+    def card(cid, label, regions=None):
+        return {"id": cid, "label": label, "title": label, "regions": regions or [cid]}
+
+    cards = [card("S/a@0,0,1,1", "Coin letter (small)"), card("S/b@0,0,1,1", "Coin letter (large)"),
+             card("Maps/fall_x@1,1,4,4", "sign", ["Maps/fall_x@1,1,4,4", "Maps/spring_x@1,1,4,4"]),
+             card("Maps/winter_x@1,1,4,4", "sign (winter has snow)"), card("S/c@5,5,1,1", "lonely")]
+    im.assign_families(cards)
+    fam = {c["id"]: (c["family"], c["family_label"], c["family_size"]) for c in cards}
+    assert fam["S/a@0,0,1,1"] == fam["S/b@0,0,1,1"] == ("S/a@0,0,1,1", "Coin letter", 2)
+    assert fam["Maps/winter_x@1,1,4,4"][0] == "Maps/fall_x@1,1,4,4"
+    assert fam["S/c@5,5,1,1"] == ("S/c@5,5,1,1", "lonely", 1)
+
+
 def test_status_comes_from_the_recipes_and_a_stale_textures_json_is_only_noted(imgdir):
     d, tex = imgdir
     tex.write_text(json.dumps([]))  # made before the go-label recipe: the status must not depend on it
@@ -323,6 +425,13 @@ def test_feedback_actions_thread_and_export(srv):
     st, res = call("/api/images/feedback", {"area": stop, "action": "approve", "choice": choice})
     card = res["card"]
     assert card["status"] == "approved" and card["images"]["current"][0]["src"] == "/img/page/D/cand00.c0.png"
+    (area_,) = card["areas"]
+    assert [(a["file"], a["state"]) for a in area_["alternatives"]] == [("cand00.c0.png", "picked")]
+    assert area_["active"][0]["src"] == "/img/page/D/cand00.c0.png"
+    # the pick is a decision in the DB: a restarted tool shows it again
+    fresh = by_id(im.Images(Store(db).db, im.ImageSet(d, textures=d.parent / "pack" / "textures.json"),
+                            sync_decisions=False).cards())[stop]
+    assert fresh["areas"][0]["alternatives"][0]["state"] == "picked"
     assert res["decisions_written"] == 1
     thread = card["feedback"]
     assert [f["action"] for f in thread] == ["changes", "comment", "approve"]
