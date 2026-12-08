@@ -215,11 +215,12 @@ class Option:
 class Review:
     """The owner's review of an area: ``revised``: what changed after it (the page lists and marks these);
     ``ask``: a question still open, with ``recommend``ation (listed under "Needs owner"); ``deferred``: the area
-    waits for a later phase (why)."""
+    waits for a later phase (why); ``approved``: the owner's final text, shipped in the next step."""
     revised: str = ""
     ask: str = ""
     recommend: str = ""
     deferred: str = ""
+    approved: str = ""  # the owner's final text (ships in the next step); the first option renders it
 
 
 @dataclass
@@ -483,6 +484,7 @@ CSS = image_clean.CSS + """
 .st-fits{background:#2a7a2a;color:#fff} .st-shorter{background:#e0a000;color:#000} .st-owner{background:#b03000;color:#fff}
 .src{font-size:12px;color:var(--muted);max-width:420px}
 .st-deferred{background:#666;color:#fff} .st-revised{background:#2050c0;color:#fff}
+.st-approved{background:#106030;color:#fff;font-weight:bold}
 .area.revised{border-left:4px solid #2050c0;padding-left:8px}
 .review li{margin:2px 0}
 """
@@ -587,6 +589,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
     counts = {"areas": 0, "fits": 0, "shorter": 0, "owner": 0, "deferred": 0, "built": 0, "revised": 0,
               "no_recipe": len(missing)}
     revised_list: list[str] = []
+    approved_list: list[str] = []
     asks: dict[tuple, list[str]] = {}  # (question, recommendation) -> links (seasons share one question)
     report = []
     body, nav = [], []
@@ -631,6 +634,9 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             label = html.escape(entry.get("en") or r.region)
             link = f"<a href='#{html.escape(anchor)}'>{label}</a> <span class=muted>{html.escape(r.region)}</span>"
             extra = ""
+            if rv.approved:
+                approved_list.append(f"<li>{link}: <b>{html.escape(rv.approved)}</b></li>")
+                extra += f"<div><span class='badge st-approved'>APPROVED</span> {html.escape(rv.approved)}</div>"
             if rv.revised:
                 revised_list.append(f"<li>{link}: {html.escape(rv.revised)}</li>")
                 extra += f"<div><span class='badge st-revised'>revised</span> {html.escape(rv.revised)}</div>"
@@ -638,10 +644,9 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                 asks.setdefault(("deferred: " + rv.deferred, ""), []).append(link)
                 extra += f"<div><span class='badge st-deferred'>deferred</span> {html.escape(rv.deferred)}</div>"
             fit_alt = next((x.label for x in results if x.fits and not kept(x.label)), "")
-            if rv.ask or (st in ("owner", "shorter") and not rv.deferred):
-                q = rv.ask or ("no option fits: the owner has to give a text" if st == "owner" else
-                               "the first text does not fit; only a shorter one does")
-                recommend = rv.recommend or (fit_alt if st == "shorter" else "")
+            if rv.ask or (st == "owner" and not rv.deferred and not rv.approved):
+                q = rv.ask or "no option fits: the owner has to give a text"
+                recommend = rv.recommend or fit_alt
                 rec = f" <i>Recommendation: {html.escape(recommend)}</i>" if recommend else ""
                 asks.setdefault((q, recommend), []).append(link)
                 extra += f"<div><b>Needs owner:</b> {html.escape(q)}{rec}</div>"
@@ -650,6 +655,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                         f"<span class='badge st-{st}'>{STATUS_TEXT[st]}</span> <span class=muted>"
                         f"{html.escape(r.region)} · {dec}</span>{extra}{note}<div class=row>{''.join(figs)}</div></div>")
             report.append({"region": r.region, "status": st, "decided": owner, "revised": rv.revised,
+                           "approved": rv.approved,
                            "ask": rv.ask, "recommend": rv.recommend, "deferred": rv.deferred,
                            "en_bands": en_bands, "options": rep})
     counts["areas"] = len(worst)
@@ -657,7 +663,11 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
         counts[st] += 1
     counts["built"] = len(built)
     counts["revised"] = len(revised_list)
+    counts["approved"] = len(approved_list)
     review = ""
+    if approved_list:
+        review += (f"<h2>APPROVED by the owner: ships in the next step ({len(approved_list)})</h2>"
+                   f"<ul class=review>{''.join(approved_list)}</ul>")
     if revised_list:
         review += f"<h2>Revised after owner review ({len(revised_list)})</h2><ul class=review>{''.join(revised_list)}</ul>"
     if asks:

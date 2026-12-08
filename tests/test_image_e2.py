@@ -195,3 +195,38 @@ def test_every_recipe_has_a_first_option_and_a_region_id():
         assert "@" in r.region
         texts = [o.text for o in r.options] if isinstance(r, e2.Recipe) else r.texts
         assert texts, r.region
+
+
+# --- repeated phrases (data/phrases.json, tools/phrases.py) -------------------------------------------------------
+
+
+def test_phrase_check_matches_letters_and_parts():
+    import phrases
+    assert phrases.matches("TÄHEPIISA / KÕRTS", "Tähepiisa kõrts")
+    assert phrases.matches("Pierre'i", "Pierre'i pood")              # part of the name
+    assert phrases.matches("PREERIA / KUNINGA / TEEKOND / film", "Preeria kuninga teekond")
+    assert not phrases.matches("SEE ULUB / VIHMAS", "See ulub vihma käes")
+
+
+def test_phrase_check_flags_glossary_and_image_differences():
+    import phrases
+    ps = [{"id": "x", "en": "Stardrop Saloon", "et": "Tähepiisa kõrts",
+           "images": [{"region": "A@1,1,1,1"}, {"region": "B@1,1,1,1", "open": "owner"}, {"region": "C@1,1,1,1"}]}]
+    rs = [e2.Auto("A@1,1,1,1", ["KÕRTS"]), e2.Auto("B@1,1,1,1", ["BAAR"])]
+    diffs = phrases.check(ps, rs, [{"en": "Stardrop Saloon", "et": "Tähetilga kõrts"}])
+    assert [(d.where, bool(d.open)) for d in diffs] == [("glossary", False), ("B@1,1,1,1", True), ("C@1,1,1,1", False)]
+
+
+def test_every_image_phrase_matches_or_waits_for_the_owner():
+    import json
+
+    import phrases
+    glossary = json.loads(phrases.GLOSSARY.read_text(encoding="utf-8"))
+    bad = [str(d) for d in phrases.check(phrases.load(), e2.recipes(), glossary) if not d.open]
+    assert bad == []
+
+
+def test_approved_text_is_the_first_option():
+    for r in e2.recipes():
+        if r.review and r.review.approved and isinstance(r, e2.Recipe):
+            assert e2.words_of(r.options[0].text).lower() == e2.words_of(r.review.approved).lower(), r.region
