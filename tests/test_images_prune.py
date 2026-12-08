@@ -82,6 +82,27 @@ def test_older_rounds_and_unpicked_options_of_a_settled_card_are_superseded(imgd
     assert "previews/C/index.html" not in gone  # the page keeps its picked image, so it keeps its files
 
 
+def test_the_old_renders_of_a_card_the_owner_restarted_are_archived(imgdir, tmp_path, monkeypatch):  # noqa: F811
+    d, _ = imgdir
+    fill(d)
+    db = tmp_path / "s.db"
+    Store(db).db.close()
+    real = im.module_dicts
+
+    def dicts(path, names):
+        if path.name == "image_superseded.py":  # tools/image_superseded.py, for the invented STOP card
+            return {"SUPERSEDED": {STOP: "restarted"}, "SUPERSEDED_PAGES": ("E", "D", "C")}
+        return real(path, names)
+
+    monkeypatch.setattr(im, "module_dicts", dicts)
+    cards, pl = run(d, db)
+    stop = by_id(cards)[STOP]
+    assert all(i["superseded"] for i in stop["areas"][0]["alternatives"]) and stop["current_page"] is None
+    gone = names(pl["archive"], d)
+    assert {"previews/D/cand00.c0.png", "previews/C/old00.c0.png", "previews/C/index.html"} <= gone
+    assert "previews/E2/g00a00.c0.png" not in gone  # the sign was not restarted: its approved option stays
+
+
 def test_dry_run_summary_apply_and_delete(imgdir, tmp_path, capsys):  # noqa: F811
     d, _ = imgdir
     fill(d)

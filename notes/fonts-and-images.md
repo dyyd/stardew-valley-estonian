@@ -206,3 +206,33 @@
   pick; the page files of every page that keeps an image. Everything else under the page folders and `<images>`
   (except crops/, tx/, releases/, archive/) is moved to `<images>/archive/<date>/` with a manifest. After a prune,
   "Include old rounds" shows the archived options as missing images.
+
+## Owner change requests: restarted cards and leftover pixels (2026-12-08)
+- Restarted cards (owner: clear the alternatives made so far, new clean base, new alternatives): the Prairie King
+  stick letters (ControllerMaps, 4 copies), crane game CREDITS and TIME, the level-up banner, the Joja form header
+  and signature line, the vault PURCHASE button, the SHLORP sound effect (2 copies). `tools/image_superseded.py`
+  lists them: every option of theirs on the older pages (E, D, C, B, phase-a) is superseded (the same
+  `mark_superseded` as above: hidden unless "Include old rounds", archived by `sdvet.images_prune`), those pages never
+  count as the card's current round, the card is flagged, and the E page leaves them out. Nothing is deleted. Their clean bases are in `image_clean_cursors.RESTART_RECIPES`
+  and `image_clean_movies`, the new alternatives in `tools/image_e2_restart.py`.
+  - Crane game: `CraneGame_international.png` does draw a coin stack and a clock (a diff must compare RGB, not only
+    alpha). The "(icon)" option copies them; KREDIIT, MÜNDID and AEG are set in en's condensed face with K, N, Ü,
+    A, G drawn in its strokes.
+  - Level up: every variant draws the two bars to its own word with gaps for its own descenders, so the clean base
+    closes English's bars (right end mirrored from the left; uncertain).
+  - Joja header: three faces. Tagline from en's letters with L, t, Õ drawn (Õ's O is a row short so its tilde
+    clears the wordmark's j; an option puts "Õitse." after the j); title from en's SmallFont letters plus SmallFont
+    itself; town from de-DE's face (en's has no k). Signature: K hu, o it, s (ş without cedilla), t, n tr, u = n
+    turned half round, a d : en; the x and Morris stay.
+  - SHLORP: owner rule keeps the drips, so only the letter rows are cleared and LIRTS hangs over the old drips.
+- Leftover pixels (owner asked: leftovers or background?): all were leftovers of letters, now removed.
+  - Desert festival sign: the variant vote kept zh-CN's character pixels; the base is the box made transparent.
+    The shipped VÄLJAKUTSE clears its box itself, so its pixels do not change.
+  - PILETID (4 seasons): outline pixels every variant's letters cover stayed on the plate; they become plate. The
+    shipped spring, summer and fall signs change (fingerprints need owner approval); winter is unchanged.
+  - Intro road sign: the vote kept STARDEW VALLEY and bits of the digits (most variants write the name). The base is
+    the plain plate with its bottom dither continued; E2 renders the es-ES words on it (as es-ES, and "0,8 km"). The
+    shipped image is still the es-ES copy.
+  - Clinic FLU poster: it had no clean base (the cleared English left anti-alias pixels and the F's stem). New base:
+    plain paper rows, the picture's top row voted. Renders: the approved NOHU, and NOHU, KÖHA, GRIPP in a 3x4 hand on
+    the paper only. Four 3 px letters fill the 12 px paper only with no gaps, so the small letters touch.

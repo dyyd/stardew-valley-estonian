@@ -981,13 +981,17 @@ def write_page(phase: str, content: it.Content, images: Path, out: Path, scale: 
 def e_rows(rows: list[dict], decisions: dict) -> list[dict]:
     """The phase E rows of the sheet (image_sheet.build_rows): every text row of phases B-D the owner has not
     decided, and the decided ones that don't fit (image_areas_e.DECIDED_NOT_FITTING), those with the owner's text
-    first and shorter alternatives after it. Each row gets ``old_phase`` and, when decided, ``decided``."""
+    first and shorter alternatives after it. Each row gets ``old_phase`` and, when decided, ``decided``. Cards the
+    owner restarted (image_superseded.SUPERSEDED) are left out: their renders are on the E2 page."""
     import image_areas_e as ae
     import image_sheet
+    import image_superseded
 
     out = []
     for r in rows:
         if r["phase"] not in "BCD" or r["entry"]["kind"] != "text":
+            continue
+        if image_superseded.superseded(g["id"] for g in r["regions"]):  # restarted on the E2 page
             continue
         dec = image_sheet.decision_for(r, decisions)
         rid = next((g["id"] for g in r["regions"] if g["id"] in ae.DECIDED_NOT_FITTING), None)

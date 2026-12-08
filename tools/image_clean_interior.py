@@ -66,3 +66,17 @@ RECIPES: list[Clean] = [
           revised="the whole middle (letter, highlight and shade) is the ticket's plain yellow; the tr-TR and "
                   "ru-RU alternatives are gone (they would be the same)"),
 ]
+
+# The clinic's FLU poster (owner review 2026-12-08: pixels and a line were left in the text area): the letters
+# (dark ink, tan anti-alias pixels) fill the cream paper's rows 435-438 and the F's stem reaches the picture's top
+# row (439). The paper rows become plain cream; the picture row takes what the variants draw there without a
+# letter on it.
+FLU_INK, FLU_PAPER = (36, 11, 32, 255), (255, 248, 193, 255)
+RECIPES += [
+    Clean("Maps/townInterior@145,434,12,6", [
+        Fill((145, 435, 157, 439), FLU_PAPER),
+        Vote((145, 439, 157, 440), inks=(FLU_INK,)),
+        Inpaint((145, 439, 157, 440)),
+    ], revised="new clean base (owner review 2026-12-08): no letter pixels left on the paper"),
+]
+

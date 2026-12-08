@@ -330,6 +330,21 @@ def test_pages_default_to_the_newest_copy_and_the_env(imgdir, tmp_path, monkeypa
 def test_tool_lists_are_read_without_importing():
     lists = im.module_dicts(im.TOOLS / "image_areas_e.py", ("UNUSABLE", "NOTHING_FITS", "DECIDED_NOT_FITTING"))
     assert all(isinstance(v, dict) and v for v in lists.values())
+    sup = im.module_dicts(im.TOOLS / "image_superseded.py", ("SUPERSEDED", "SUPERSEDED_PAGES"))
+    assert sup["SUPERSEDED"] and "E2" not in sup["SUPERSEDED_PAGES"] and "clean" not in sup["SUPERSEDED_PAGES"]
+
+
+def test_a_restarted_card_supersedes_the_options_of_the_older_pages(imgdir):
+    data = imageset(imgdir).load()
+    card = by_id(im.build_cards(data))[f"{A}@40,0,10,5"]
+    assert card["status"] == "wip" and card["current_page"] == "D" and card["superseded"] == 0
+    data["superseded"] = {"SUPERSEDED": {f"{A}@40,0,10,5": "restarted"}, "SUPERSEDED_PAGES": ("E", "D")}
+    card = by_id(im.build_cards(data))[f"{A}@40,0,10,5"]
+    # one concept: the D options are superseded like an older round's (shown only with "Include old rounds")
+    alts = card["areas"][0]["alternatives"]
+    assert alts and all(i["superseded"] for i in alts if i["page"] == "D") and card["superseded"] == len(alts)
+    assert card["current_page"] is None  # D is not the card's current round any more
+    assert "earlier renders superseded: restarted" in card["flags"]
 
 
 # --- decisions.json -------------------------------------------------------------------------------------------

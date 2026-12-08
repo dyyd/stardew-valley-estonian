@@ -4,7 +4,8 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 
-from image_clean import Clean, Cols, Copy, Fill, Hole, Inpaint, Keep, Line, Pixels, Rows, Tile, Vote, seasonal  # noqa: F401
+from image_clean import (Clean, Cols, Copy, Fill, Hole, Inpaint, Keep, Line, Pixels, Rows, Tile, Unshared,  # noqa: F401
+                         Vote, seasonal)
 
 CLEAR = (0, 0, 0, 0)
 
@@ -122,6 +123,72 @@ def hats_from(lang: str, box) -> list:
     return [Copy(box, box[:2], lang=lang), Hole(box, HAT_INKS), Inpaint(box)]
 
 
+# --- cards the owner asked to restart (2026-12-08): new clean bases, see tools/image_superseded.py -------------------
+RESTART = "restarted on the owner's request (2026-12-08): the earlier renders are superseded"
+
+# Prairie King gamepad card (ControllerMaps, once per controller, 288 px apart): the stick letters L and R are 2x
+# pixel art (3x5 cells of 2x2 px) in the dark grey with tan corner pixels, on the flat gold card. Only the letter
+# cells become card; the sticks next to them stay.
+PK_CARD = (242, 188, 82, 255)
+PK_LETTERS = ((695, 183, 707, 193), (777, 183, 787, 193))
+
+
+def pk_card(k: int) -> Clean:
+    dy = 288 * k
+    return Clean(f"LooseSprites/ControllerMaps@680,{156 + dy},161,97",
+                 [Fill((x0, y0 + dy, x1, y1 + dy), PK_CARD) for x0, y0, x1, y1 in PK_LETTERS], revised=RESTART)
+
+
+# Crane game: CREDITS and TIME in one light rust colour on the flat rust panel (the digit windows stay).
+CRANE_PANEL, CRANE_INK = (151, 59, 26, 255), (212, 128, 97, 255)
+
+# Level-up banner: letters on the transparent sheet over two bars. English breaks both bars for the p's
+# descender (every variant draws its bars to its own word, with gaps for its own descenders): the letters and the
+# descender go, and the bars are closed to English's length, the right end drawn as the mirror of the left.
+LVL_BAR_TOP, LVL_BAR_LOW = (183, 100, 5, 255), (107, 48, 7, 255)
+LVL_CAP, LVL_DARK, LVL_EDGE = (61, 26, 8, 255), (107, 48, 7, 255), (177, 78, 5, 255)
+LEVEL_UP = [
+    Fill((363, 87, 421, 104), CLEAR),
+    *[Fill((414, y, 417, y + 1), CLEAR) for y in (104, 106, 108)],
+    # upper bar: f c c g g d g d ... d g d g g c c f (x 363-420)
+    Line((370, 105), (413, 105), LVL_BAR_TOP),
+    Pixels({(414, 105): LVL_EDGE, (415, 105): LVL_BAR_TOP, (416, 105): LVL_EDGE, (417, 105): LVL_EDGE,
+            (418, 105): LVL_DARK, (419, 105): LVL_DARK, (420, 105): LVL_CAP}),
+    # lower bar: f f c ... c f f (x 365-418)
+    Line((367, 107), (416, 107), LVL_BAR_LOW),
+    Pixels({(417, 107): LVL_CAP, (418, 107): LVL_CAP}),
+]
+
+# Joja form header: the slogan under the wordmark (pale blue), the title (blue) and the town (grey with a paler
+# anti-alias) become paper. The wordmark, its sparkle, the underline and the wrench (partly in the title's blue)
+# stay: only pixels some variant draws differently are letters.
+JOJA_PAPER = (255, 255, 255, 255)
+JOJA_TITLE, JOJA_SLOGAN = (137, 182, 255, 255), (201, 221, 255, 255)
+JOJA_TOWN = ((176, 184, 196, 255), (222, 232, 247, 255))
+
+# Vault bundle PURCHASE button: the letters (outlined, with a highlight and shade) fill the button's flat face
+# (x 519-580, rows 290-301); the face is one colour in every variant around its own word.
+PURCHASE_FACE = (244, 183, 68, 255)
+
+RESTART_RECIPES: list[Clean] = [
+    *[pk_card(k) for k in range(4)],
+    Clean("LooseSprites/CraneGame@195,127,37,15", recolour((195, 127, 234, 138), [CRANE_INK], CRANE_PANEL),
+          revised=RESTART),
+    Clean("LooseSprites/CraneGame@253,127,20,12", recolour((253, 127, 273, 138), [CRANE_INK], CRANE_PANEL),
+          revised=RESTART),
+    Clean("LooseSprites/Cursors@363,87,58,23", LEVEL_UP, revised=RESTART,
+          uncertain="the bars under the word are closed where English breaks them for the p (drawn, not voted)"),
+    Clean("LooseSprites/JojaCDForm@5,6,302,44", [
+        Unshared((5, 36, 90, 45), (JOJA_SLOGAN,), JOJA_PAPER),
+        Unshared((90, 8, 310, 30), (JOJA_TITLE,), JOJA_PAPER),
+        Unshared((120, 30, 280, 43), JOJA_TOWN, JOJA_PAPER),
+    ], revised=RESTART),
+    # "Prepared by:" in the title blue; the x and Morris's signature (dark ink) and the line under them stay
+    Clean("LooseSprites/JojaCDForm@152,117,159,25", [Unshared((150, 118, 215, 142), (JOJA_TITLE,), JOJA_PAPER)],
+          revised=RESTART),
+    Clean("LooseSprites/JunimoNote@519,288,60,15", [Fill((519, 290, 581, 302), PURCHASE_FACE)], revised=RESTART),
+]
+
 RECIPES: list[Clean] = [
     # Pierre's poster on the billboard: the paper is flat with a darker right edge; letters (grey, the coloured
     # PIERRE'S, the tan anti-alias pixels) become paper, the right edge column is drawn back over the S.
@@ -185,3 +252,5 @@ RECIPES: list[Clean] = [
     Clean("LooseSprites/MobileAtlas_manually_made@181,2,45,65", [Fill((183, 4, 223, 65), (0, 10, 29, 255))],
           note="the separator lines under the instructions go with the letters (they move in every variant)"),
 ]
+
+RECIPES += RESTART_RECIPES

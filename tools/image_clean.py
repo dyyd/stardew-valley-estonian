@@ -165,6 +165,26 @@ class Hole:
 
 
 @dataclass
+class Unshared:
+    """Pixels of the colours ``inks`` in ``box`` that some official variant draws differently (letters: every
+    variant writes its own words there) take ``colour``; ink pixels every variant draws the same (art in the
+    letters' colour, such as a wrench or an underline) stay."""
+    box: Rect
+    inks: tuple
+    colour: ColourRef
+    langs: tuple[str, ...] = ALL_LANGS
+
+    def apply(self, w: Work) -> None:
+        inks = {w.colour(c) for c in self.inks}
+        c = w.colour(self.colour)
+        vs = [px for lg, px in w.variants(self.langs) if lg != "en"]
+        en = w.en.load()
+        for p in pixels_of(self.box):
+            if en[p] in inks and any(v[p] != en[p] for v in vs):
+                w.set(p, c)
+
+
+@dataclass
 class Keep:
     """Pixels that are art after all: the holes in the box (or of these colours there) keep their value."""
     box: Rect
@@ -617,5 +637,5 @@ if __name__ == "__main__":
     main()
 
 
-__all__ = ["Clean", "Vote", "Hole", "Keep", "Fill", "Pixels", "Line", "Rows", "Cols", "Copy", "Tile", "Inpaint",
+__all__ = ["Clean", "Vote", "Hole", "Unshared", "Keep", "Fill", "Pixels", "Line", "Rows", "Cols", "Copy", "Tile", "Inpaint",
            "seasonal", "clean", "clean_sheet", "has_clean", "recipes", "by_region"]
