@@ -41,6 +41,18 @@ API (all JSON; the page in ``review.html`` is the only client):
   its own review row, the text carried over by placeholder id and checked per copy (``copies`` in the answer).
   ``naturalness`` (1-5, not with ``flag``) is a calibration rating, stored on row ``id``'s review with
   ``needed_edit`` (approve 0, edit/Grok/revert 1).
+
+Images tab (issue #73, ``sdvet.review.images``; page ``/images``, ``--images`` folder with inventory.json,
+``--pages`` folders with the phase pages, ``--textures`` the pack's textures.json):
+
+- ``GET /api/images?status=&sheet=&phase=&open=1&q=``: ``counts`` per status (all cards), ``cards`` (filtered).
+- ``GET /api/images/feedback[?open=1]``: feedback per area (open items only with ``open``), for the image agents.
+- ``GET /api/images/decisions``: the decisions.json the image tools read, as the DB has it.
+- ``POST /api/images/feedback`` ``{"area", "action": "approve"|"changes"|"keep"|"defer"|"comment", "text"?,
+  "choice"?: {"page", "file", "label"}, "parent"?}``: stored as ``owner-review``; approve/keep rewrite decisions.json.
+- ``POST /api/images/resolve`` ``{"id", "by", "note"?}`` and ``POST /api/images/reply`` ``{"area", "text", "by"}``.
+- ``GET /img/crops/<file>``, ``/img/pack/<file>``, ``/img/page/<page>/<file>``: the PNGs (and the old pages'
+  HTML) from those folders; nothing outside them is served.
 """
 
 from __future__ import annotations
@@ -56,20 +68,25 @@ from sdvet import paths
 from sdvet.build import GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
+from sdvet.review.images import ImageSet, Images
+
+STATIC = {".png": "image/png", ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
+IMAGE_FILTERS = ("status", "sheet", "phase", "open", "q")
 
 FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent", "grok_auto",
            "stale")
 
 
-def make_handler(review: Review):
+def make_handler(review: Review, images: Images | None = None):
     page = resources.files("sdvet.review").joinpath("review.html").read_bytes()
+    images_page = resources.files("sdvet.review").joinpath("images.html").read_bytes()
 
     class Handler(BaseHTTPRequestHandler):
-        def _send(self, body: bytes, ctype: str, status: int = 200):
+        def _send(self, body: bytes, ctype: str, status: int = 200, cache: str = "no-store"):
             self.send_response(status)
             self.send_header("Content-Type", ctype)
             self.send_header("Content-Length", str(len(body)))
-            self.send_header("Cache-Control", "no-store")
+            self.send_header("Cache-Control", cache)
             self.end_headers()
             self.wfile.write(body)
 
@@ -83,6 +100,10 @@ def make_handler(review: Review):
             try:
                 if path in ("/", "/index.html"):
                     self._send(page, "text/html; charset=utf-8")
+                elif path in ("/images", "/images/"):
+                    self._send(images_page, "text/html; charset=utf-8")
+                elif path.startswith("/api/images") or path.startswith("/img/"):
+                    self._images_get(path, qs)
                 elif path == "/favicon.ico":
                     self._send(b"", "image/x-icon", 204)
                 elif path == "/api/meta":
@@ -110,8 +131,45 @@ def make_handler(review: Review):
             except ValueError as e:
                 self._json({"error": str(e)}, 400)
 
+        def _images_get(self, path, qs):
+            if images is None:
+                return self._json({"error": "no Images tab: the server has no image folder"}, 404)
+            if path == "/api/images":
+                f = {k: qs[k] for k in IMAGE_FILTERS if qs.get(k) not in (None, "", "0")}
+                res = images.listing(**f)
+                if qs.get("limit") == "0":
+                    res["cards"] = []
+                return self._json(res)
+            if path == "/api/images/feedback":
+                if qs.get("open") not in (None, "", "0"):
+                    return self._json({"areas": images.open_feedback()})
+                return self._json({"areas": [{"area": c["id"], "status": c["status"], "feedback": c["feedback"]}
+                                             for c in images.cards() if c["feedback"]]})
+            if path == "/api/images/decisions":
+                return self._json(images.decisions())
+            if path.startswith("/img/"):
+                file = images.static(path[5:])
+                if file is None:
+                    return self._json({"error": "not found"}, 404)
+                return self._send(file.read_bytes(), STATIC[file.suffix], cache="max-age=60")
+            return self._json({"error": "not found"}, 404)
+
         def do_POST(self):
-            if urlsplit(self.path).path != "/api/review":
+            url = urlsplit(self.path).path
+            if url in ("/api/images/feedback", "/api/images/resolve", "/api/images/reply"):
+                if images is None:
+                    return self._json({"error": "no Images tab"}, 404)
+                try:
+                    data = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                except ValueError:
+                    return self._json({"error": "bad JSON"}, 400)
+                if not isinstance(data, dict):
+                    return self._json({"error": "bad JSON"}, 400)
+                fn = {"/api/images/feedback": images.save, "/api/images/resolve": images.resolve,
+                      "/api/images/reply": images.reply}[url]
+                status, body = fn(data)
+                return self._json(body, status)
+            if url != "/api/review":
                 return self._json({"error": "not found"}, 404)
             try:
                 data = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
@@ -128,9 +186,12 @@ def make_handler(review: Review):
     return Handler
 
 
-def make_server(db: str | Path, host: str = "127.0.0.1", port: int = 8770, content: Path | None = None) -> HTTPServer:
+def make_server(db: str | Path, host: str = "127.0.0.1", port: int = 8770, content: Path | None = None,
+                imageset: ImageSet | None = None) -> HTTPServer:
     # One thread: the SQLite connection is not shared between threads, and one person uses the tool.
-    return HTTPServer((host, port), make_handler(Review(Store(db), content)))
+    store = Store(db)
+    images = Images(store.db, imageset) if imageset is not None else None
+    return HTTPServer((host, port), make_handler(Review(store, content), images))
 
 
 def main(argv=None):
@@ -141,12 +202,24 @@ def main(argv=None):
     ap.add_argument("--content", type=Path,
                     help=f"unpacked game content with Fonts/ (default: ${paths.ENV} or ~/sdvet/content-unpacked, ...)")
     ap.add_argument("--glyphs", type=Path, default=GLYPHS, help="glyph bundle made by tools/make_glyphs.py")
+    ap.add_argument("--images", type=Path, help="image folder with inventory.json, crops/ and decisions.json "
+                                                "(default ~/sdvet/images or ~/sdvet/work/images)")
+    ap.add_argument("--pages", type=Path, nargs="*", help="folders holding the phase pages (default <images>/previews)")
+    ap.add_argument("--textures", type=Path, help="the pack's textures.json (default src/sdvet/pack_assets)")
     a = ap.parse_args(argv)
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
     full_mode = (a.glyphs.expanduser() / GLYPHS_FILE).exists()
-    review = Review(Store(a.db.expanduser()), paths.find_content(a.content), full_mode)
-    server = HTTPServer((a.host, a.port), make_handler(review))
+    store = Store(a.db.expanduser())
+    review = Review(store, paths.find_content(a.content), full_mode)
+    imageset = ImageSet(a.images, a.pages, a.textures)
+    images = Images(store.db, imageset) if imageset.images else None
+    server = HTTPServer((a.host, a.port), make_handler(review, images))
+    if images:
+        print(f"Images tab: {imageset.images}, pages {[str(p) for p in imageset.page_roots]}, "
+              f"{images.imported} decisions imported")
+    else:
+        print("Images tab off: no image folder (give --images)")
     print("font check:", review.meta()["fonts"] or review.meta()["fonts_note"],
           "(š ž „ “ ” … – allowed: glyph bundle found)" if full_mode else "(sh/zh only: no glyph bundle)")
     print(f"Review tool on http://{a.host}:{a.port}  (Ctrl+C to stop)")

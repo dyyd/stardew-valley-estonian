@@ -1,0 +1,1024 @@
+"""Images tab of the review tool (issue #73, part of #8): one card per text-bearing image area, its status in the
+pack, every render made for it, and the owner's feedback, stored in the master DB.
+
+    uv run python -m sdvet.review.images export --open [--db ~/sdvet/work/strings.db | --url http://HOST:8770]
+    uv run python -m sdvet.review.images status          [--db ... | --url ...]   # counts per status
+    uv run python -m sdvet.review.images resolve ID --by AGENT [--note "done in #NN"] [--db ... | --url ...]
+    uv run python -m sdvet.review.images reply AREA "text" --by AGENT [--db ... | --url ...]
+    uv run python -m sdvet.review.images import-decisions --images ~/sdvet/images --db ...
+    uv run python -m sdvet.review.images decisions-json --images ~/sdvet/images --db ...
+
+Cards. Every row of ``tools/image_sheet.build_rows`` (inventory regions with identical transcriptions: the same
+sign on the four seasonal sheets, the same panel for each controller) that is not decorative is one card; its id
+is the inventory id of its first region (``Asset/Name@x,y,w,h``, the key decisions.json and the phase E reports
+use). Every render on the phase pages (``<previews>/<page>/index.html``) of any of the card's regions joins it, so
+alternative bases and option renders are side by side.
+
+Pages. A page's areas are read from ``manifest.json`` next to its ``index.html`` when there is one, else parsed
+from the HTML (``<div class=area>`` blocks with ``<figure><img><figcaption>``). Manifest format (version 1)::
+
+    {"version": 1, "page": "E2", "areas": [
+      {"anchor": "r-Maps/fall_town@279,249,39,68", "regions": ["Maps/fall_town@279,249,39,68"],
+       "boxes": [], "title": "...", "status": "fits", "classes": ["st-fits"],
+       "images": [{"file": "g05a00.en.png", "role": "en", "label": "English", "fits": null},
+                  {"file": "g05a00.c0.png", "role": "candidate", "label": "<the option text>", "fits": true}]}]}
+
+``role`` is en | clean | candidate | official | shipped | before | diff; ``boxes`` are ``[asset, x0, y0, x1, y1]``
+for areas named without a region id; ``file`` is relative to the page. A manifest older than its ``index.html`` is
+ignored. ``tools/image_manifest.py`` writes the file for any page (from its HTML); a page writer can instead write
+it directly in this format.
+
+Status (``derive_status``), from the real sources, in this order:
+
+1. ``in_pack``: a shipped patch (``pack_assets/textures.json``, made by tools/make_textures.py; without it the
+   recipes of ``tools/image_areas.py`` and ``make_textures.VARIANT_PATCHES``) covers one of the card's regions, or
+   the transcription says ``done``;
+2. ``keep``: the newest decision is "keep English", or the area is a brand / marked keep;
+3. ``deferred``: the newest decision is "defer", or the E2 report defers it;
+4. ``approved``: the newest decision approves a candidate or a text that fits (not shipped yet);
+5. ``wip``: candidates wait for a pick, the decided text does not fit (image_areas_e ``DECIDED_NOT_FITTING``, E2
+   "owner"/"shorter"), the decision is pending, or a change request is open;
+6. ``todo``: nothing yet.
+
+Feedback (table ``image_feedback``, ``sdvet.db``). Actions: approve (a candidate, or a text), changes (a comment),
+keep, defer, comment; agents add ``reply`` rows and close items with ``resolve``. A new decision (approve, keep,
+defer) closes the area's earlier open decisions ("superseded"). Open feedback is every unresolved row except
+replies; ``export --open`` lists it per area as JSON for the image agents.
+
+Decisions. The DB is the source of truth. ``decisions.json`` (read by tools/image_sheet.py, image_candidates.py,
+image_e2.py) stays a file those tools read: ``import_decisions`` copies its entries into the DB (idempotent; the
+server does it at start, so hand edits are not lost) and ``write_decisions`` writes it back from the DB after every
+approve or keep in the tool (keys and fields as before; entries are never dropped; a dated backup first).
+"""
+
+from __future__ import annotations
+
+import argparse
+import ast
+import html.parser
+import json
+import os
+import re
+import shutil
+import sys
+import time
+import urllib.request
+from collections import Counter
+from datetime import datetime, timezone
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[3]
+TOOLS = ROOT / "tools"
+DEFAULT_IMAGES = (Path("~/sdvet/images"), Path("~/sdvet/work/images"))
+REVIEWER = "owner-review"
+IMPORTED = "decisions.json"
+STATUSES = ("in_pack", "approved", "wip", "deferred", "keep", "todo")
+STATUS_TEXT = {"in_pack": "in pack", "approved": "approved, not shipped", "wip": "WIP / needs owner",
+               "deferred": "deferred", "keep": "keep English", "todo": "not started"}
+ACTIONS = ("approve", "changes", "keep", "defer", "comment")  # what the page may post
+DECISIONS = ("approve", "keep", "defer", "pending")
+# page precedence for "the current candidates": newest page first
+PAGE_ORDER = ("E2", "E", "clean", "D", "C", "B", "phase-a")
+SKIP_KINDS = ("decorative",)
+REGION_RE = re.compile(r"((?:[A-Za-z0-9_]+/)+[A-Za-z0-9_.\-]+)@(\d+),(\d+),(\d+),(\d+)")
+BOX_RE = re.compile(r"((?:[A-Za-z0-9_]+/)+[A-Za-z0-9_.\-]+) \[(\d+), (\d+), (\d+), (\d+)\]")
+LANG_FILE = re.compile(r"\.([a-z]{2}-[A-Z]{2}|international)\.png$")
+Rect = tuple[int, int, int, int]  # x0, y0, x1, y1
+
+
+def now() -> str:
+    return datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M:%S")
+
+
+def parse_region(rid: str) -> tuple[str, Rect] | None:
+    m = REGION_RE.fullmatch(rid)
+    if not m:
+        return None
+    x, y, w, h = (int(v) for v in m.groups()[1:])
+    return m[1], (x, y, x + w, y + h)
+
+
+def overlap(a: Rect, b: Rect) -> int:
+    w = min(a[2], b[2]) - max(a[0], b[0])
+    h = min(a[3], b[3]) - max(a[1], b[1])
+    return w * h if w > 0 and h > 0 else 0
+
+
+def _load_json(path: Path, default=None):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+# --- phase pages ---------------------------------------------------------------------------------------------
+
+
+class _PageParser(html.parser.HTMLParser):
+    """The ``<div class=area>`` blocks of a phase page: id, text, span classes and figures."""
+
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.areas: list[dict] = []
+        self.cur: dict | None = None
+        self.depth = 0
+        self.h2 = ""
+        self.fig: dict | None = None
+        self.cap = False
+        self.bold: list[str] | None = None  # text of the current <b>
+
+    def handle_starttag(self, tag, attrs):
+        a = dict(attrs)
+        cls = (a.get("class") or "").split()
+        if tag in ("h2", "h3", "section") and a.get("id") and self.cur is None:
+            self.h2 = a["id"]
+        if self.cur is not None:
+            self.cur["text"].append(" ")
+        if self.cur is None:
+            if tag == "div" and "area" in cls:
+                self.cur = {"anchor": a.get("id") or "", "section": self.h2, "text": [], "classes": [],
+                            "bolds": [], "figures": []}
+                self.depth = 1
+            return
+        if tag == "div":
+            self.depth += 1
+        if cls and tag == "span":
+            self.cur["classes"].extend(cls)
+            if self.fig is not None and self.cap:
+                self.fig["classes"].extend(cls)
+        if tag == "figure":
+            self.fig = {"file": "", "caption": [], "bold": "", "classes": []}
+        elif tag == "img" and self.fig is not None:
+            self.fig["file"] = a.get("src") or ""
+        elif tag == "figcaption":
+            self.cap = True
+        elif tag == "br" and self.fig is not None and self.cap:
+            self.fig["caption"].append("\n")
+        elif tag == "b":
+            self.bold = []
+
+    def handle_endtag(self, tag):
+        if self.cur is None:
+            return
+        self.cur["text"].append(" ")
+        if tag == "b" and self.bold is not None:
+            text = "".join(self.bold).strip()
+            if self.fig is not None and self.cap:
+                self.fig["bold"] = self.fig["bold"] or text
+            else:
+                self.cur["bolds"].append(text)
+            self.bold = None
+        elif tag == "figcaption":
+            self.cap = False
+        elif tag == "figure" and self.fig is not None:
+            self.cur["figures"].append(self.fig)
+            self.fig = None
+        elif tag == "div":
+            self.depth -= 1
+            if self.depth == 0:
+                self.areas.append(self.cur)
+                self.cur = None
+
+    def handle_data(self, data):
+        if self.cur is None:
+            return
+        self.cur["text"].append(data)
+        if self.bold is not None:
+            self.bold.append(data)
+        if self.fig is not None and self.cap:
+            self.fig["caption"].append(data)
+
+
+def image_role(file: str, caption: str) -> str:
+    c = caption.strip().lower()
+    if file.endswith(".diff.png") or c.startswith("changed"):
+        return "diff"
+    if file.endswith(".clean.png") or c.startswith("clean base") or c.startswith("english cleared"):
+        return "clean"
+    if file.endswith(".en.png") or c.startswith("english"):
+        return "en"
+    if c.startswith("official") or LANG_FILE.search(file):
+        return "official"
+    if file.endswith(".before.png") or c.startswith("before"):
+        return "before"
+    if file.endswith((".et.png", ".after.png")) or "shipped" in c or c.startswith("after"):
+        return "shipped"
+    return "candidate"
+
+
+def parse_page(text: str, page: str = "") -> dict:
+    """A page manifest (see the module doc) parsed from a phase page's HTML."""
+    p = _PageParser()
+    p.feed(text)
+    areas = []
+    for a in p.areas:
+        body = "".join(a["text"])
+        regions = list(dict.fromkeys(m[0] for m in REGION_RE.finditer(body)))
+        boxes = [[m[1], *(int(v) for v in m.groups()[1:])] for m in BOX_RE.finditer(body)]
+        status = next((c[3:] for c in a["classes"] if c.startswith("st-") and c != "st-revised"), "")
+        images = []
+        for f in a["figures"]:
+            if not f["file"]:
+                continue
+            cap = "".join(f["caption"]).strip()
+            role = image_role(f["file"], cap)
+            label = f["bold"] or re.split(r"\n| \(| — ", cap)[0].strip()
+            low = cap.lower()
+            fits = (False if ("does not fit" in low or "doesn't fit" in low) else
+                    True if "ok" in f["classes"] or re.search(r"(^|\W)fits(\W|$)", low) else None)
+            images.append({"file": f["file"], "role": role, "label": label, "caption": cap, "fits": fits})
+        areas.append({"anchor": a["anchor"] or a["section"], "regions": regions, "boxes": boxes,
+                      "title": a["bolds"][0] if a["bolds"] else "", "status": status,
+                      "classes": sorted(set(a["classes"])), "images": images})
+    return {"version": 1, "page": page, "areas": areas}
+
+
+def find_pages(roots: list[Path]) -> dict[str, Path]:
+    """Phase pages: ``<root>/<name>/index.html`` and ``<root>/<name>.html`` (its PNGs in ``<root>/<name>/``)."""
+    pages: dict[str, Path] = {}
+    for root in roots:
+        if not root.is_dir():
+            continue
+        for d in sorted(root.iterdir()):
+            if d.is_dir() and (d / "index.html").exists():
+                pages.setdefault(d.name, d / "index.html")
+            elif d.suffix == ".html" and d.stem != "index":
+                pages.setdefault(d.stem, d)
+    return pages
+
+
+def page_dir(html_path: Path) -> Path:
+    """Where a page's image paths are relative to."""
+    return html_path.parent
+
+
+def page_manifest(name: str, html_path: Path) -> dict:
+    """The page's manifest.json when present, readable and not older than the page, else the parsed HTML."""
+    mpath = html_path.parent / "manifest.json"
+    fresh = html_path.name == "index.html" and mpath.exists() and mpath.stat().st_mtime >= html_path.stat().st_mtime
+    m = _load_json(mpath) if fresh else None
+    if isinstance(m, dict) and isinstance(m.get("areas"), list):
+        return {"version": m.get("version", 1), "page": name, "areas": m["areas"]}
+    return parse_page(html_path.read_text(encoding="utf-8", errors="replace"), name)
+
+
+# --- the tools' lists ---------------------------------------------------------------------------------------
+
+
+def module_dicts(path: Path, names: tuple[str, ...]) -> dict[str, dict]:
+    """Module-level literal dicts of a tool, read without importing it (the tools need Pillow and game content)."""
+    out: dict[str, dict] = {n: {} for n in names}
+    try:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+    except (OSError, SyntaxError):
+        return out
+    for node in tree.body:
+        if isinstance(node, (ast.Assign, ast.AnnAssign)):
+            targets = node.targets if isinstance(node, ast.Assign) else [node.target]
+            for t in targets:
+                if isinstance(t, ast.Name) and t.id in names and node.value is not None:
+                    try:
+                        out[t.id] = ast.literal_eval(node.value)
+                    except ValueError:
+                        pass
+    return out
+
+
+def _tool_modules():
+    if str(TOOLS) not in sys.path:
+        sys.path.insert(0, str(TOOLS))
+
+
+def recipe_patches() -> tuple[list[dict], str]:
+    """Patches the build would make, from the recipes, when there is no textures.json: (entries, note)."""
+    try:
+        _tool_modules()
+        import image_areas  # noqa: PLC0415
+        import make_textures  # noqa: PLC0415
+    except Exception as e:  # noqa: BLE001 - a tool mid-edit must not take the review tool down
+        return [], f"cannot read the image recipes: {e}"
+    out = []
+    for area in image_areas.AREAS:
+        if getattr(area, "owner", ()):
+            continue
+        for b in area.boxes():
+            out.append({"file": f"Text_{area.id}.png", "target": area.asset, "action": "EditImage",
+                        "area": [b[0], b[1], b[2] - b[0], b[3] - b[1]], "id": area.id})
+    for name, asset, _variant, w in make_textures.VARIANT_PATCHES:
+        out.append({"file": name, "target": asset, "action": "EditImage", "area": [w[0], w[1], w[2] - w[0], w[3] - w[1]]})
+    return out, "shipped patches from the recipes (no pack_assets/textures.json)"
+
+
+def sheet_rows(inventory: dict, transcriptions: dict) -> list[dict]:
+    """tools/image_sheet.build_rows without importing it: regions with identical entries form one row."""
+    rows: dict[str, dict] = {}
+    for r in inventory.get("regions", []):
+        e = transcriptions.get(r["id"])
+        if e is None:
+            continue
+        key = json.dumps(e, sort_keys=True, ensure_ascii=False)
+        rows.setdefault(key, {"entry": e, "regions": []})["regions"].append(r)
+    return list(rows.values())
+
+
+def row_label(e: dict) -> str:
+    return (e.get("what") or "").split(":")[0].strip()
+
+
+# --- status ---------------------------------------------------------------------------------------------------
+
+
+def derive_status(f: dict) -> tuple[str, list[str]]:
+    """(status, reasons) of one card from its facts: ``shipped`` (patch files), ``kind``, ``fit``, ``decision``
+    (newest decision row: action, text, choice, reviewer, created; or None), ``e2`` (worst E2 report status of its
+    regions), ``e2_approved`` (the text the E2 report says the owner approved), ``not_fitting`` (image_areas_e
+    DECIDED_NOT_FITTING), ``candidates`` (pages with candidates), ``open_changes`` (open change requests).
+
+    Precedence: what ships; then the review tool's own decisions (the newest source); then the E2 report (owner
+    review rounds on that page); then decisions.json; then the transcription and the pages."""
+    d = f.get("decision") or None
+    act = d["action"] if d else None
+    by = f" ({d.get('reviewer') or 'review tool'}, {str(d.get('created') or '')[:10]})" if d else ""
+    if f.get("shipped"):
+        return "in_pack", ["shipped patch: " + ", ".join(sorted(set(f["shipped"])))]
+    if f.get("kind") == "done":
+        return "in_pack", ["transcriptions: done (translated in the pack)"]
+    tool = bool(d) and d.get("reviewer") != IMPORTED
+    if tool:
+        if act == "keep":
+            return "keep", ["decision: keep English" + by]
+        if act == "defer":
+            return "deferred", ["decision: deferred" + by]
+        if f.get("open_changes"):
+            return "wip", ["changes requested"]
+        if act == "approve" and d.get("choice"):
+            return "approved", ["approved render" + by]
+        if act == "approve" and not f.get("not_fitting") and f.get("e2") not in ("owner", "shorter"):
+            return "approved", ["approved text" + by]
+        if act == "approve":
+            return "wip", ["approved text" + by, "that text does not fit yet"]
+        return "wip", ["decision pending" + by]
+    if act == "keep":
+        return "keep", ["decision: keep English" + by]
+    if f.get("open_changes"):
+        return "wip", ["changes requested"]
+    if f.get("e2") == "deferred":
+        return "deferred", ["E2 report: deferred"]
+    if f.get("e2_approved"):
+        return "approved", ["E2 report: owner approved a render"]
+    if act == "defer":
+        return "deferred", ["decision: deferred" + by]
+    if act == "approve":
+        if f.get("not_fitting") or f.get("e2") in ("owner", "shorter"):
+            why = "image_areas_e: decided text does not fit" if f.get("not_fitting") else f"E2 report: {f['e2']}"
+            return "wip", ["decided text" + by, why]
+        return "approved", ["decided text" + by]
+    if act == "pending":
+        return "wip", ["decision pending a confirmation" + by]
+    if f.get("kind") in ("keep", "brand"):
+        return "keep", [f"transcriptions: {f['kind']}"]
+    if f.get("candidates"):
+        return "wip", ["candidates on " + ", ".join(f["candidates"])]
+    if f.get("fit") == "owner":
+        return "wip", ["transcriptions: needs the owner's choice"]
+    return "todo", ["no candidate, decision or patch"]
+
+
+# --- feedback store -------------------------------------------------------------------------------------------
+
+
+def _row(r) -> dict:
+    d = dict(r)
+    d["choice"] = json.loads(d["choice"]) if d.get("choice") else None
+    d["meta"] = json.loads(d["meta"]) if d.get("meta") else None
+    d["open"] = d["resolved"] is None and d["action"] != "reply"
+    return d
+
+
+class Feedback:
+    """The ``image_feedback`` table of the master DB (``sdvet.db.SCHEMA`` creates it)."""
+
+    def __init__(self, db):
+        self.db = db
+
+    def all(self) -> list[dict]:
+        return [_row(r) for r in self.db.execute("SELECT * FROM image_feedback ORDER BY id")]
+
+    def by_area(self) -> dict[str, list[dict]]:
+        out: dict[str, list[dict]] = {}
+        for r in self.all():
+            out.setdefault(r["area"], []).append(r)
+        return out
+
+    def add(self, area: str, action: str, text: str | None = None, choice: dict | None = None,
+            reviewer: str | None = REVIEWER, parent: int | None = None, meta: dict | None = None,
+            created: str | None = None, resolved: str | None = None, resolved_by: str | None = None,
+            resolution: str | None = None) -> int:
+        with self.db:
+            if action in ("approve", "keep", "defer") and resolved is None:
+                # a new decision answers the area's earlier decisions and change requests
+                self.db.execute(
+                    "UPDATE image_feedback SET resolved=?, resolved_by=?, resolution=? WHERE area=? AND "
+                    "resolved IS NULL AND action IN ('approve','keep','defer','pending','changes')",
+                    (now(), reviewer, f"superseded by {action}", area))
+            cur = self.db.execute(
+                "INSERT INTO image_feedback (area, action, choice, text, parent, reviewer, meta, created, resolved, "
+                "resolved_by, resolution) VALUES (?,?,?,?,?,?,?,?,?,?,?)",
+                (area, action, json.dumps(choice, ensure_ascii=False) if choice else None, text, parent, reviewer,
+                 json.dumps(meta, ensure_ascii=False) if meta else None, created or now(), resolved, resolved_by,
+                 resolution))
+        return cur.lastrowid
+
+    def get(self, fid: int) -> dict | None:
+        r = self.db.execute("SELECT * FROM image_feedback WHERE id=?", (fid,)).fetchone()
+        return _row(r) if r else None
+
+    def resolve(self, fid: int, by: str, note: str | None = None) -> bool:
+        with self.db:
+            cur = self.db.execute("UPDATE image_feedback SET resolved=?, resolved_by=?, resolution=? "
+                                  "WHERE id=? AND resolved IS NULL", (now(), by, note, fid))
+        return cur.rowcount > 0
+
+
+def latest_decision(rows: list[dict]) -> dict | None:
+    """The newest decision row (approve, keep, defer, pending) of an area, by time then id."""
+    ds = [r for r in rows if r["action"] in DECISIONS]
+    return max(ds, key=lambda r: (str(r["created"]), r["id"])) if ds else None
+
+
+# --- sources and cards ----------------------------------------------------------------------------------------
+
+
+def find_images(images: Path | None) -> Path | None:
+    if images:
+        return images.expanduser()
+    for p in DEFAULT_IMAGES:
+        if (p.expanduser() / "inventory.json").exists():
+            return p.expanduser()
+    return None
+
+
+class ImageSet:
+    """Everything the Images tab reads from disk, re-read when a file changes. ``images``: the folder with
+    inventory.json, transcriptions.json, decisions.json and crops/ (tools/image_inventory.py); ``pages``: folders
+    holding the phase pages (default ``<images>/previews``); ``textures``: pack_assets/textures.json."""
+
+    def __init__(self, images: Path | None, pages: list[Path] | None = None, textures: Path | None = None,
+                 pack: Path | None = None):
+        self.images = find_images(images)
+        roots = [p.expanduser() for p in pages or []]
+        if not roots and self.images:
+            roots = [self.images / "previews"]
+        self.page_roots = roots
+        self.textures = (textures or ROOT / "src" / "sdvet" / "pack_assets" / "textures.json").expanduser()
+        self.pack = (pack or self.textures.parent).expanduser()
+        self._cache: dict = {}
+
+    # files the page may load: root name -> folder
+    def roots(self) -> dict[str, Path]:
+        out = {"pack": self.pack}
+        if self.images:
+            out["crops"] = self.images / "crops"
+        return out
+
+    def page_paths(self) -> dict[str, Path]:
+        return find_pages(self.page_roots)
+
+    def _stamp(self) -> tuple:
+        files = []
+        if self.images:
+            files += [self.images / n for n in ("inventory.json", "transcriptions.json", "decisions.json")]
+        files += [self.textures, TOOLS / "image_areas_e.py"]
+        pages = self.page_paths()
+        for p in pages.values():
+            files += [p, p.parent / "manifest.json", p.parent / "report.json"]
+        return tuple((str(f), f.stat().st_mtime if f.exists() else 0) for f in files)
+
+    def load(self) -> dict:
+        stamp = self._stamp()
+        if self._cache.get("stamp") == stamp:
+            return self._cache["data"]
+        notes = []
+        inv = tx = {}
+        decisions = {}
+        if self.images is None:
+            notes.append("no image folder (inventory.json) found: give --images")
+        else:
+            inv = _load_json(self.images / "inventory.json", {}) or {}
+            tx = _load_json(self.images / "transcriptions.json", {}) or {}
+            decisions = (_load_json(self.images / "decisions.json", {}) or {}).get("decisions", {})
+            if not inv:
+                notes.append(f"no inventory.json in {self.images}")
+        tex = _load_json(self.textures)
+        if isinstance(tex, list):
+            patches = [t for t in tex if t.get("target")]
+            notes.append(f"shipped patches: {self.textures}")
+        else:
+            patches, note = recipe_patches()
+            notes.append(note)
+        lists = module_dicts(TOOLS / "image_areas_e.py", ("UNUSABLE", "NOTHING_FITS", "DECIDED_NOT_FITTING"))
+        pages = {}
+        for name, path in self.page_paths().items():
+            try:
+                pages[name] = {"path": path, "manifest": page_manifest(name, path),
+                               "report": _load_json(path.parent / "report.json") if path.name == "index.html" else None}
+            except OSError as e:
+                notes.append(f"cannot read page {name}: {e}")
+        data = {"pack": self.pack, "inventory": inv, "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
+                "pages": pages, "notes": notes}
+        self._cache = {"stamp": stamp, "data": data}
+        return data
+
+
+def _norm(t: str | None, loose: bool = False) -> str:
+    """Text compared case- and space-insensitively; ``loose`` also ignores the line breaks (" / ")."""
+    t = (t or "").lower()
+    return re.sub(r"[\s/]+", "", t) if loose else re.sub(r"\s+", " ", t).strip()
+
+
+def _img(root: str, file: str, label: str, scale: int = 1, **kw) -> dict:
+    from urllib.parse import quote  # noqa: PLC0415
+
+    return {"src": f"/img/{root}/{quote(file or '', safe='/')}", "file": file, "label": label, "scale": scale, **kw}
+
+
+def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> list[dict]:
+    """One card per text-bearing area (see the module doc), with its status and feedback."""
+    feedback = feedback or {}
+    rows = [r for r in sheet_rows(data["inventory"], data["transcriptions"])
+            if r["entry"].get("kind") not in SKIP_KINDS]
+    region_card: dict[str, str] = {}
+    by_asset: dict[str, list[tuple[Rect, str, str]]] = {}  # asset -> (rect, region id, card id)
+    for r in rows:
+        cid = r["regions"][0]["id"]
+        for g in r["regions"]:
+            region_card[g["id"]] = cid
+            pr = parse_region(g["id"])
+            if pr:
+                by_asset.setdefault(pr[0], []).append((pr[1], g["id"], cid))
+
+    def cards_at(asset: str, rect: Rect) -> set[str]:
+        return {cid for rr, _g, cid in by_asset.get(asset, []) if overlap(rr, rect)}
+
+    # shipped patches per card; patch id -> (asset, rect) for pages naming areas by recipe id
+    shipped: dict[str, list[str]] = {}
+    patch_at: dict[str, list[tuple[str, Rect]]] = {}
+    for p in data["patches"]:
+        if p.get("action") not in ("EditImage", "Load"):
+            continue
+        asset = p["target"]
+        if p.get("area"):
+            x, y, w, h = p["area"]
+            rect = (x, y, x + w, y + h)
+        else:
+            rect = (0, 0, 1 << 20, 1 << 20)
+        for cid in cards_at(asset, rect):
+            shipped.setdefault(cid, []).append(p["file"])
+        pid = p.get("id") or re.sub(r"^Text_|\.png$", "", p["file"])
+        patch_at.setdefault(pid, []).append((asset, rect))
+
+    # page areas per card
+    on_page: dict[str, dict[str, list[dict]]] = {}  # card -> page -> areas
+    e2_status: dict[str, str] = {}
+    e2_approved: dict[str, list[str]] = {}
+    e2_pick: dict[str, dict[str, list[int]]] = {}  # card -> E2 anchor -> index of the approved option
+    worst = ("fits", "shorter", "owner", "deferred")
+    for name, pg in data["pages"].items():
+        for a in pg["manifest"]["areas"]:
+            cids = {region_card[g] for g in a.get("regions", []) if g in region_card}
+            if not cids:
+                for b in a.get("boxes", []):
+                    cids |= cards_at(b[0], tuple(b[1:5]))
+            if not cids and a.get("title") in patch_at:
+                for asset, rect in patch_at[a["title"]]:
+                    cids |= cards_at(asset, rect)
+            for cid in cids:
+                on_page.setdefault(cid, {}).setdefault(name, []).append(a)
+        rep = pg.get("report") or {}
+        if name == "E2":
+            for a in rep.get("areas", []):
+                cid = region_card.get(a.get("region"))
+                if cid and a.get("status") in worst:
+                    old = e2_status.get(cid, "fits")
+                    e2_status[cid] = max(old, a["status"], key=worst.index)
+                if cid and a.get("approved"):
+                    e2_approved.setdefault(cid, []).append(a["approved"])
+                    idx = [k for k, o in enumerate(a.get("options", [])) if o.get("text") == a["approved"]]
+                    idx = idx or [k for k, o in enumerate(a.get("options", []))
+                                  if _norm(o.get("text"), True) == _norm(a["approved"], True)]
+                    e2_pick.setdefault(cid, {})["r-" + a["region"]] = idx[:1]
+    not_fitting = set(data["lists"].get("DECIDED_NOT_FITTING", {}))
+    unusable = set(data["lists"].get("UNUSABLE", {}))
+    nothing = set(data["lists"].get("NOTHING_FITS", {}))
+
+    cards = []
+    for r in rows:
+        e = r["entry"]
+        cid = r["regions"][0]["id"]
+        rids = [g["id"] for g in r["regions"]]
+        fb = feedback.get(cid, [])
+        dec = latest_decision(fb)
+        if dec is None:  # decisions.json not imported yet (no DB, or a new entry): read it directly
+            fd = next((data["decisions"][k] for k in [*rids, row_label(e)] if k in data["decisions"]), None)
+            if fd:
+                act = {"translate": "approve", "keep": "keep", "pending": "pending"}.get(fd.get("action"), "approve")
+                dec = {"action": act, "text": fd.get("text"), "choice": None, "reviewer": IMPORTED,
+                       "created": fd.get("decided"), "text_note": fd.get("note")}
+        pages = on_page.get(cid, {})
+        cand_pages = [p for p in PAGE_ORDER if any(i["role"] == "candidate" for a in pages.get(p, [])
+                                                   for i in a.get("images", []))]
+        cand_pages += sorted(p for p in pages if p not in PAGE_ORDER and any(
+            i["role"] == "candidate" for a in pages[p] for i in a.get("images", [])))
+        open_rows = [x for x in fb if x["open"]]
+        facts = {"shipped": shipped.get(cid, []), "kind": e.get("kind"), "fit": e.get("fit"), "decision": dec,
+                 "e2": e2_status.get(cid),
+                 "e2_approved": e2_approved.get(cid, []), "not_fitting": any(g in not_fitting for g in rids),
+                 "candidates": cand_pages, "open_changes": any(x["action"] == "changes" for x in open_rows)}
+        status, why = derive_status(facts)
+        flags = []
+        if any(g in unusable for g in rids):
+            flags.append("automatic render unusable")
+        if any(g in nothing for g in rids):
+            flags.append("nothing fits")
+        if facts["not_fitting"]:
+            flags.append("decided text does not fit")
+
+        # images
+        en = []
+        official = []
+        one_asset = len({g["asset"] for g in r["regions"]}) == 1
+        for g in r["regions"]:
+            if "en" not in g.get("crops", {}):
+                continue
+            label = ("English" if len(r["regions"]) == 1 else
+                     f"at {g['rect'][0]},{g['rect'][1]}" if one_asset else g["asset"].split("/")[-1])
+            en.append(_img("crops", g["crops"]["en"], label, region=g["id"]))
+        g0 = r["regions"][0]
+        for lang, f in g0.get("crops", {}).items():
+            if lang != "en":
+                official.append(_img("crops", f, lang))
+        groups = []  # every page area of the card: page, anchor, images by role
+        for p in [*PAGE_ORDER, *sorted(pages)]:
+            if p not in pages or any(gr["page"] == p for gr in groups):
+                continue
+            for a in pages[p]:
+                imgs = [_img(f"page/{p}", i["file"], i.get("label") or i.get("role"), role=i["role"],
+                             fits=i.get("fits"), caption=i.get("caption", "")) for i in a.get("images", [])]
+                groups.append({"page": p, "anchor": a.get("anchor") or "", "title": a.get("title") or "",
+                               "status": a.get("status") or "", "images": imgs})
+        current = []
+        if status == "in_pack":
+            pack = data.get("pack")
+            for f in dict.fromkeys(shipped.get(cid, [])):
+                if pack and (pack / f).is_file():
+                    current.append(_img("pack", f, f"in the pack: {f}", scale=4, native=True))
+            for gr in groups:
+                current += [dict(i, label=f"{gr['page']}: {i['label']}") for i in gr["images"]
+                            if i["role"] == "shipped"]
+        elif dec and dec.get("choice") and dec.get("reviewer") != IMPORTED:
+            ch = dec["choice"]
+            current.append(_img(f"page/{ch.get('page')}", ch.get("file"), ch.get("label") or "approved"))
+        elif facts["e2_approved"]:
+            picks = e2_pick.get(cid, {})
+            for gr in groups:
+                if gr["page"] != "E2" or gr["anchor"] not in picks:
+                    continue
+                cands = [i for i in gr["images"] if i["role"] == "candidate"]
+                for k in picks[gr["anchor"]]:
+                    if k < len(cands):
+                        cands[k]["approved"] = True
+                        current.append(dict(cands[k], label=f"approved on E2: {cands[k]['label']}"))
+        texts = {"en": e.get("en"), "proposal": e.get("et"), "alternatives": e.get("alternatives") or [],
+                 "decided": dec.get("text") if dec and dec["action"] != "keep" else None,
+                 "decision": dec["action"] if dec else None, "note": e.get("note"),
+                 "approved": " | ".join(dict.fromkeys(facts["e2_approved"])) or None}
+        cards.append({
+            "id": cid, "title": e.get("what") or cid, "label": row_label(e), "kind": e.get("kind"),
+            "fit": e.get("fit"), "phase": e.get("phase"), "regions": rids,
+            "assets": sorted({g["asset"] for g in r["regions"]}),
+            "sheet": r["regions"][0]["asset"], "phases": sorted({*([e["phase"]] if e.get("phase") else []), *pages}),
+            "status": status, "why": why, "flags": flags, "texts": texts,
+            "images": {"en": en, "official": official, "current": current, "groups": groups},
+            "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
+        })
+    cards.sort(key=lambda c: (c["sheet"], c["id"]))
+    return cards
+
+
+def counts(cards: list[dict]) -> dict:
+    c = Counter(card["status"] for card in cards)
+    return {s: c.get(s, 0) for s in STATUSES}
+
+
+# --- decisions.json -------------------------------------------------------------------------------------------
+
+
+def _card_for_key(key: str, cards: list[dict]) -> str | None:
+    for c in cards:
+        if key == c["id"] or key in c["regions"] or (c["label"] and key == c["label"]):
+            return c["id"]
+    return None
+
+
+def import_decisions(fb: Feedback, path: Path, cards: list[dict]) -> int:
+    """Copy decisions.json entries into the DB as closed decision rows (reviewer ``decisions.json``); an entry
+    already imported with the same content, or written by ``write_decisions``, is skipped. Returns how many."""
+    data = _load_json(path, {}) or {}
+    seen = {json.dumps(r["meta"], sort_keys=True, ensure_ascii=False) for r in fb.all()
+            if r["reviewer"] == IMPORTED and r["meta"]}
+    n = 0
+    for key, d in (data.get("decisions") or {}).items():
+        if not isinstance(d, dict) or d.get("feedback_id"):
+            continue
+        meta = {"key": key, "entry": d}
+        if json.dumps(meta, sort_keys=True, ensure_ascii=False) in seen:
+            continue
+        area = _card_for_key(key, cards)
+        if area is None:
+            continue
+        action = {"translate": "approve", "keep": "keep", "pending": "pending"}.get(d.get("action"), "approve")
+        created = str(d.get("decided") or "")[:10] or now()
+        fb.add(area, action, text=d.get("text") if action != "keep" else d.get("note"), reviewer=IMPORTED,
+               meta=meta, created=created, resolved=now(), resolved_by=IMPORTED, resolution="in decisions.json")
+        n += 1
+    return n
+
+
+def write_decisions(fb: Feedback, path: Path, cards: list[dict]) -> int:
+    """Write the review tool's newest approve/keep per area into decisions.json (the image tools read it): keyed
+    like the area's existing entry (else its card id), with label, text, action (translate|keep), note, decided,
+    and ``feedback_id``. Entries are never removed; a backup ``decisions.json.bak-<date>`` is made first each day.
+    Returns the number of entries changed."""
+    data = _load_json(path, None)
+    if data is None:
+        data = {"_doc": "Owner decisions per image area (see tools/image_sheet.py); written by sdvet.review.images "
+                        "from the review tool's DB.", "decisions": {}}
+    decs = data.setdefault("decisions", {})
+    by_area = fb.by_area()
+    changed = 0
+    for c in cards:
+        d = latest_decision(by_area.get(c["id"], []))
+        if not d or d["reviewer"] == IMPORTED or d["action"] not in ("approve", "keep"):
+            continue
+        key = next((k for k in [c["id"], *c["regions"], c["label"]] if k in decs), c["id"])
+        old = decs.get(key) or {}
+        if old.get("feedback_id") == d["id"]:
+            continue
+        entry = {"label": old.get("label") or c["label"] or c["title"],
+                 "text": (d["text"] or "") if d["action"] == "approve" else old.get("text", ""),
+                 "action": "translate" if d["action"] == "approve" else "keep",
+                 "note": ("review tool" + (f": approved {d['choice'].get('page')} {d['choice'].get('file')}"
+                                           if d.get("choice") else "")
+                          + (f"; {d['meta'].get('comment')}" if d.get("meta") and d["meta"].get("comment") else "")),
+                 "decided": str(d["created"])[:10], "feedback_id": d["id"]}
+        decs[key] = entry
+        changed += 1
+    if changed:
+        if path.exists():
+            bak = path.with_name(f"{path.name}.bak-{time.strftime('%Y%m%d')}")
+            if not bak.exists():
+                shutil.copy2(path, bak)
+        tmp = path.with_name(path.name + ".tmp")
+        tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+        os.replace(tmp, path)
+    return changed
+
+
+# --- the service the server calls -----------------------------------------------------------------------------
+
+
+class Images:
+    """The Images tab's API over one DB connection (``sdvet.db.Store.db``) and an ``ImageSet``."""
+
+    def __init__(self, db, imageset: ImageSet, sync_decisions: bool = True):
+        self.fb = Feedback(db)
+        self.set = imageset
+        self.sync = sync_decisions and imageset.images is not None
+        self.imported = 0
+        if self.sync:
+            try:
+                self.imported = import_decisions(self.fb, imageset.images / "decisions.json", self.cards(raw=True))
+            except OSError:
+                pass
+
+    def cards(self, raw: bool = False) -> list[dict]:
+        return build_cards(self.set.load(), {} if raw else self.fb.by_area())
+
+    def listing(self, **filters) -> dict:
+        data = self.set.load()
+        cards = self.cards()
+        out = filter_cards(cards, **filters)
+        return {"counts": counts(cards), "total": len(cards), "status_text": STATUS_TEXT, "notes": data["notes"],
+                "pages": sorted(data["pages"], key=lambda p: (PAGE_ORDER.index(p) if p in PAGE_ORDER else 99, p)),
+                "page_files": {n: pg["path"].name for n, pg in data["pages"].items()},
+                "cards": out}
+
+    def open_feedback(self) -> list[dict]:
+        return open_items(self.cards())
+
+    def decisions(self) -> dict:
+        """decisions.json as the image tools read it (the server keeps it in step with the DB)."""
+        if self.set.images is None:
+            return {"decisions": {}}
+        return _load_json(self.set.images / "decisions.json", {"decisions": {}})
+
+    def static(self, rel: str) -> Path | None:
+        """The file under ``/img/<rel>``: ``crops/<f>``, ``pack/<f>`` or ``page/<page>/<f>``; None when it is
+        not a PNG/HTML/JSON file inside one of those folders."""
+        parts = rel.split("/", 2)
+        if parts[0] == "page" and len(parts) == 3:
+            html_path = self.set.page_paths().get(parts[1])
+            base, name = (page_dir(html_path) if html_path else None), parts[2]
+        elif len(parts) >= 2 and parts[0] in self.set.roots():
+            base, name = self.set.roots()[parts[0]], rel.split("/", 1)[1]
+        else:
+            return None
+        if base is None or Path(name).suffix not in (".png", ".html", ".json"):
+            return None
+        from urllib.parse import unquote  # noqa: PLC0415
+
+        path = (base / unquote(name)).resolve()
+        try:
+            path.relative_to(base.resolve())
+        except ValueError:
+            return None
+        return path if path.is_file() else None
+
+    def save(self, body: dict) -> tuple[int, dict]:
+        area, action = body.get("area"), body.get("action")
+        if action not in ACTIONS:
+            return 400, {"error": f"action must be one of {', '.join(ACTIONS)}"}
+        card = next((c for c in self.cards() if c["id"] == area), None)
+        if card is None:
+            return 404, {"error": f"no image area {area!r}"}
+        text = (body.get("text") or "").strip() or None
+        choice = body.get("choice")
+        if choice is not None and not (isinstance(choice, dict) and choice.get("file")):
+            return 400, {"error": "choice must be {page, file, label}"}
+        if action == "changes" and not text:
+            return 400, {"error": "say what to change"}
+        if action == "comment" and not text:
+            return 400, {"error": "empty comment"}
+        meta = None
+        if action == "approve":
+            if choice:
+                choice = {k: str(choice.get(k) or "") for k in ("page", "file", "label")}
+                meta = {"comment": text} if text else None
+                text = choice["label"] or text
+            elif not text and not card["texts"].get("decided"):
+                return 400, {"error": "approve a candidate or give the text"}
+            elif not text:
+                text = card["texts"]["decided"]
+        parent = body.get("parent")
+        fid = self.fb.add(area, action, text=text, choice=choice, parent=int(parent) if parent else None,
+                          meta=meta, reviewer=str(body.get("reviewer") or REVIEWER))
+        written = 0
+        if self.sync and action in ("approve", "keep"):
+            written = write_decisions(self.fb, self.set.images / "decisions.json", self.cards())
+        card = next(c for c in self.cards() if c["id"] == area)
+        return 200, {"saved": fid, "decisions_written": written, "card": card}
+
+    def resolve(self, body: dict) -> tuple[int, dict]:
+        try:
+            fid = int(body.get("id"))
+        except (TypeError, ValueError):
+            return 400, {"error": "id must be a number"}
+        by = str(body.get("by") or "").strip()
+        if not by:
+            return 400, {"error": "by: who resolves it"}
+        if not self.fb.resolve(fid, by, body.get("note")):
+            return 404, {"error": f"no open feedback {fid}"}
+        return 200, {"resolved": fid}
+
+    def reply(self, body: dict) -> tuple[int, dict]:
+        area, text, by = body.get("area"), (body.get("text") or "").strip(), str(body.get("by") or "").strip()
+        if not text or not by:
+            return 400, {"error": "text and by are needed"}
+        if not any(c["id"] == area for c in self.cards()):
+            return 404, {"error": f"no image area {area!r}"}
+        fid = self.fb.add(area, "reply", text=text, reviewer=by, parent=body.get("parent"))
+        return 200, {"saved": fid}
+
+
+def filter_cards(cards: list[dict], status: str = "", sheet: str = "", phase: str = "", open: str = "",
+                 q: str = "") -> list[dict]:
+    q = q.lower().strip()
+    out = []
+    for c in cards:
+        if status and c["status"] not in status.split(","):
+            continue
+        if sheet and sheet not in c["assets"]:
+            continue
+        if phase and phase not in c["phases"]:
+            continue
+        if open and not c["open"]:
+            continue
+        if q:
+            hay = " ".join([c["id"], c["title"], *c["regions"], *(str(v) for v in c["texts"].values() if v),
+                            *(str(a) for a in c["texts"]["alternatives"]),
+                            *(x.get("text") or "" for x in c["feedback"])]).lower()
+            if q not in hay:
+                continue
+        out.append(c)
+    return out
+
+
+def open_items(cards: list[dict]) -> list[dict]:
+    """Open feedback per area, for the image agents."""
+    out = []
+    for c in cards:
+        items = [x for x in c["feedback"] if x["open"] and x["reviewer"] != IMPORTED]
+        if not items:
+            continue
+        out.append({"area": c["id"], "title": c["title"], "regions": c["regions"], "status": c["status"],
+                    "texts": c["texts"],
+                    "pages": [{"page": g["page"], "anchor": g["anchor"]} for g in c["images"]["groups"]],
+                    "items": [{k: x[k] for k in ("id", "action", "text", "choice", "reviewer", "created", "parent")}
+                              for x in items],
+                    "thread": [{k: x[k] for k in ("id", "action", "text", "reviewer", "created", "resolved",
+                                                  "resolution")} for x in c["feedback"]]})
+    return out
+
+
+# --- CLI ------------------------------------------------------------------------------------------------------
+
+
+def _remote(url: str, path: str, body: dict | None = None):
+    req = urllib.request.Request(url.rstrip("/") + path, json.dumps(body).encode() if body is not None else None,
+                                 {"Content-Type": "application/json"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        return json.loads(r.read())
+
+
+def main(argv=None) -> None:
+    ap = argparse.ArgumentParser(prog="python -m sdvet.review.images", description=__doc__.split("\n")[0])
+    sub = ap.add_subparsers(dest="cmd", required=True)
+
+    def common(p):
+        p.add_argument("--db", type=Path, help="master DB (default: ask the server at --url)")
+        p.add_argument("--url", default=os.environ.get("SDVET_REVIEW_URL"),
+                       help="review tool URL (default $SDVET_REVIEW_URL)")
+        p.add_argument("--images", type=Path, help="image folder with inventory.json (default ~/sdvet/images or "
+                                                   "~/sdvet/work/images)")
+        p.add_argument("--pages", type=Path, nargs="*", help="folders with the phase pages (default <images>/previews)")
+        p.add_argument("--textures", type=Path, help="pack_assets/textures.json")
+        return p
+
+    ex = common(sub.add_parser("export", help="feedback per area as JSON"))
+    ex.add_argument("--open", action="store_true", help="only areas with open feedback (default: every card)")
+    common(sub.add_parser("status", help="counts per status"))
+    rs = common(sub.add_parser("resolve", help="close a feedback item"))
+    rs.add_argument("id", type=int)
+    rs.add_argument("--by", required=True)
+    rs.add_argument("--note")
+    rp = common(sub.add_parser("reply", help="answer in an area's thread"))
+    rp.add_argument("area")
+    rp.add_argument("text")
+    rp.add_argument("--by", required=True)
+    common(sub.add_parser("import-decisions", help="copy decisions.json into the DB"))
+    common(sub.add_parser("decisions-json", help="write the DB's decisions into decisions.json"))
+    a = ap.parse_args(argv)
+
+    if a.db is None:
+        if not a.url:
+            raise SystemExit("give --db or --url (or set SDVET_REVIEW_URL)")
+        if a.cmd == "export":
+            res = _remote(a.url, "/api/images/feedback" + ("?open=1" if a.open else ""))
+        elif a.cmd == "status":
+            res = _remote(a.url, "/api/images?limit=0")["counts"]
+        elif a.cmd == "resolve":
+            res = _remote(a.url, "/api/images/resolve", {"id": a.id, "by": a.by, "note": a.note})
+        elif a.cmd == "reply":
+            res = _remote(a.url, "/api/images/reply", {"area": a.area, "text": a.text, "by": a.by})
+        else:
+            raise SystemExit(f"{a.cmd} needs --db")
+        print(json.dumps(res, ensure_ascii=False, indent=1))
+        return
+
+    from sdvet.db import Store  # noqa: PLC0415
+
+    store = Store(a.db.expanduser())
+    imgs = Images(store.db, ImageSet(a.images, a.pages, a.textures), sync_decisions=False)
+    cards = imgs.cards()
+    dpath = imgs.set.images / "decisions.json" if imgs.set.images else None
+    if a.cmd == "export":
+        res = open_items(cards) if a.open else [
+            {k: c[k] for k in ("id", "title", "regions", "status", "why", "texts", "feedback")} for c in cards]
+    elif a.cmd == "status":
+        res = counts(cards)
+    elif a.cmd == "resolve":
+        res = imgs.resolve({"id": a.id, "by": a.by, "note": a.note})[1]
+    elif a.cmd == "reply":
+        res = imgs.reply({"area": a.area, "text": a.text, "by": a.by})[1]
+    elif dpath is None:
+        raise SystemExit("no image folder: give --images")
+    elif a.cmd == "import-decisions":
+        res = {"imported": import_decisions(imgs.fb, dpath, imgs.cards(raw=True))}
+    else:
+        import_decisions(imgs.fb, dpath, imgs.cards(raw=True))
+        res = {"written": write_decisions(imgs.fb, dpath, imgs.cards()), "file": str(dpath)}
+    print(json.dumps(res, ensure_ascii=False, indent=1, default=str))
+
+
+if __name__ == "__main__":
+    main()

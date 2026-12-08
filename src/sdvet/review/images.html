@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eesti keel: images</title>
+<style>
+  :root { --bg:#faf9f6; --panel:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#2f6f4e;
+          --warn:#b45309; --bad:#b42318; --sel:#eef5f1; --chip:#efede6;
+          --s-in_pack:#2f6f4e; --s-approved:#2563a8; --s-wip:#b45309; --s-deferred:#7c5aa6; --s-keep:#6b6a65;
+          --s-todo:#b42318; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --panel:#1f1f1c; --ink:#ecebe6; --muted:#9c9a92;
+          --line:#34332f; --accent:#6fbf94; --warn:#f0a35c; --bad:#f2836f; --sel:#22302a; --chip:#2a2925;
+          --s-in_pack:#6fbf94; --s-approved:#7fb0ea; --s-wip:#f0a35c; --s-deferred:#b99be0; --s-keep:#9c9a92;
+          --s-todo:#f2836f; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); }
+  header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line);
+           padding:8px 16px; }
+  .top { display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
+  h1 { font-size:15px; margin:0; }
+  a { color:var(--accent); }
+  .muted { color:var(--muted); }
+  .small { font-size:12px; }
+  .counts { display:flex; gap:6px; flex-wrap:wrap; margin:8px 0 6px; }
+  .count { border:1px solid var(--line); background:var(--panel); border-radius:16px; padding:2px 10px; cursor:pointer;
+           font:inherit; color:var(--ink); display:flex; gap:6px; align-items:center; }
+  .count b { font-variant-numeric:tabular-nums; }
+  .count.on { background:var(--sel); border-color:var(--accent); }
+  .dot { width:9px; height:9px; border-radius:50%; display:inline-block; }
+  .filters { display:flex; gap:8px; flex-wrap:wrap; align-items:center; }
+  .filters input[type=search] { flex:1 1 200px; min-width:0; }
+  input, select, textarea { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line);
+                            border-radius:6px; padding:4px 6px; max-width:100%; }
+  label.f { display:flex; gap:4px; align-items:center; font-size:13px; white-space:nowrap; }
+  button { font:inherit; padding:4px 10px; border-radius:6px; border:1px solid var(--line); background:var(--panel);
+           color:var(--ink); cursor:pointer; }
+  button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  button:disabled { opacity:.45; cursor:default; }
+  main { padding:12px 16px 80px; max-width:1300px; margin:0 auto; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:10px 12px; margin:0 0 14px;
+          border-left:4px solid var(--line); scroll-margin-top:140px; }
+  .card.hl { box-shadow:0 0 0 2px var(--accent); }
+  .head { display:flex; gap:8px; align-items:baseline; flex-wrap:wrap; }
+  .head .t { font-weight:600; font-size:15px; }
+  .id { font:11.5px ui-monospace, monospace; color:var(--muted); word-break:break-all; }
+  .badge { font-size:11.5px; padding:1px 8px; border-radius:10px; color:#fff; white-space:nowrap; }
+  .pill { font-size:11px; padding:0 7px; border-radius:9px; border:1px solid var(--line); white-space:nowrap; }
+  .pill.warn { color:var(--warn); border-color:var(--warn); }
+  .pill.open { color:#fff; background:var(--warn); border-color:var(--warn); }
+  .why { font-size:12px; color:var(--muted); margin:2px 0 6px; }
+  .texts { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; font-size:13.5px; margin:4px 0 8px; }
+  .texts b { color:var(--muted); font-weight:600; font-size:11.5px; padding-top:2px; }
+  .sec { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:10px 0 4px; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; overflow-x:auto; padding-bottom:4px; }
+  figure { margin:0; max-width:100%; }
+  figure.cand { border:1px solid var(--line); border-radius:6px; padding:4px; }
+  figure.cand.ok { border-color:var(--accent); }
+  figure.chosen { box-shadow:0 0 0 2px var(--s-approved); }
+  figcaption { font-size:12px; color:var(--muted); max-width:420px; }
+  figcaption .lbl { color:var(--ink); font-weight:600; }
+  figcaption .fit { color:var(--accent); } figcaption .nofit { color:var(--warn); }
+  img.px { image-rendering:pixelated; image-rendering:crisp-edges; display:block; max-width:100%; max-height:440px;
+           width:auto; height:auto; object-fit:contain; object-position:left top;
+           cursor:zoom-in; background:repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/16px 16px; }
+  .grp { border-top:1px dashed var(--line); padding-top:6px; margin-top:6px; }
+  .grp .gh { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  details > summary { cursor:pointer; color:var(--muted); font-size:12.5px; margin:6px 0; }
+  .acts { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 4px; }
+  .acts textarea { flex:1 1 100%; min-height:60px; }
+  .thread { margin-top:6px; border-top:1px solid var(--line); }
+  .fb { padding:5px 0; border-bottom:1px solid var(--line); font-size:13px; }
+  .fb .who { font-size:11.5px; color:var(--muted); display:flex; gap:6px; flex-wrap:wrap; }
+  .fb.closed { opacity:.6; }
+  .fb.reply { margin-left:18px; }
+  #zoom { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:20; display:none; overflow:auto;
+          cursor:zoom-out; }
+  #zoom.on { display:block; }
+  #zoom img { image-rendering:pixelated; image-rendering:crisp-edges; display:block; margin:40px auto; }
+  #zoom .cap { position:fixed; top:8px; left:12px; right:12px; color:#fff; font-size:13px; }
+  #toast { position:fixed; bottom:14px; right:14px; background:var(--ink); color:var(--bg); padding:6px 12px;
+           border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:30; }
+  #toast.show { opacity:.92; }
+  .note { font-size:12px; color:var(--warn); }
+  @media (max-width:640px) {
+    header { padding:6px 10px; position:static; } main { padding:10px 8px 60px; }
+    .card { padding:8px; } .texts { grid-template-columns:1fr; } .texts b { padding-top:4px; }
+    figcaption { max-width:100%; }
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="top">
+    <h1>Eesti keel: images</h1>
+    <a href="/" class="small">← text proofreading</a>
+    <span id="total" class="small muted"></span>
+  </div>
+  <div id="counts" class="counts"></div>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search area id, English, Estonian, comments  (/)">
+    <label class="f">Sheet <select id="f-sheet"><option value="">all</option></select></label>
+    <label class="f">Phase <select id="f-phase"><option value="">all</option></select></label>
+    <label class="f"><input id="f-open" type="checkbox"> Open feedback</label>
+  </div>
+  <div id="notes" class="small muted"></div>
+</header>
+<main id="cards"><p class="muted">Loading…</p></main>
+<div id="zoom"><div class="cap" id="zcap"></div><img id="zimg" alt=""></div>
+<div id="toast"></div>
+<script>
+"use strict";
+const S = { data: null, status: "", shown: [], rendered: 0 };
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
+const ACT = {approve: "approved", changes: "requested changes", keep: "keep English", defer: "deferred",
+             comment: "comment", reply: "reply", pending: "pending"};
+const BATCH = 20;
+
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify(body)} : {});
+  const data = await r.json().catch(() => ({error: "bad response"}));
+  return {status: r.status, data};
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
+function sc(s) { return `var(--s-${s})`; }
+
+// --- state in the URL hash: #status=wip&sheet=...&card=<id>
+function readHash() {
+  const h = new URLSearchParams(location.hash.slice(1));
+  S.status = h.get("status") || "";
+  $("q").value = h.get("q") || "";
+  $("f-open").checked = h.get("open") === "1";
+  S.sheet = h.get("sheet") || ""; S.phase = h.get("phase") || "";
+  return h.get("card");
+}
+function writeHash(card) {
+  const h = new URLSearchParams();
+  if (S.status) h.set("status", S.status);
+  if ($("q").value.trim()) h.set("q", $("q").value.trim());
+  if ($("f-sheet").value) h.set("sheet", $("f-sheet").value);
+  if ($("f-phase").value) h.set("phase", $("f-phase").value);
+  if ($("f-open").checked) h.set("open", "1");
+  if (card) h.set("card", card);
+  history.replaceState(null, "", "#" + h.toString());
+}
+
+async function init() {
+  const card = readHash();
+  const {status, data} = await api("/api/images");
+  if (status !== 200) { $("cards").innerHTML = `<p class="note">${esc(data.error)}</p>`; return; }
+  S.data = data;
+  const sheets = [...new Set(data.cards.flatMap(c => c.assets))].sort();
+  $("f-sheet").innerHTML += sheets.map(s => `<option>${esc(s)}</option>`).join("");
+  $("f-phase").innerHTML += data.pages.concat(["A", "B", "C", "D"].filter(p => !data.pages.includes(p)))
+    .map(p => `<option>${esc(p)}</option>`).join("");
+  $("f-sheet").value = S.sheet; $("f-phase").value = S.phase;
+  $("notes").textContent = data.notes.join(" · ");
+  for (const id of ["f-sheet", "f-phase", "f-open"]) $(id).addEventListener("change", () => { writeHash(); show(); });
+  let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { writeHash(); show(); }, 200); });
+  document.addEventListener("keydown", e => {
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
+    if (e.key === "Escape") $("zoom").classList.remove("on");
+  });
+  $("zoom").addEventListener("click", () => $("zoom").classList.remove("on"));
+  $("cards").addEventListener("click", onClick);
+  new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, {rootMargin: "800px"}).observe(sentinel());
+  show(card);
+}
+function sentinel() { let s = $("sentinel"); if (!s) { s = document.createElement("div"); s.id = "sentinel";
+  document.body.appendChild(s); } return s; }
+
+function renderCounts() {
+  const d = S.data;
+  $("total").textContent = `${d.total} image areas`;
+  $("counts").innerHTML = `<button class="count ${S.status ? "" : "on"}" data-s="">all <b>${d.total}</b></button>` +
+    Object.entries(d.counts).map(([s, n]) => `<button class="count ${S.status === s ? "on" : ""}" data-s="${s}">
+      <span class="dot" style="background:${sc(s)}"></span>${esc(d.status_text[s])} <b>${n}</b></button>`).join("");
+  for (const b of $("counts").querySelectorAll("button"))
+    b.onclick = () => { S.status = b.dataset.s; writeHash(); show(); };
+}
+
+function matches(c) {
+  if (S.status && c.status !== S.status) return false;
+  const sheet = $("f-sheet").value, phase = $("f-phase").value, q = $("q").value.trim().toLowerCase();
+  if (sheet && !c.assets.includes(sheet)) return false;
+  if (phase && !c.phases.includes(phase)) return false;
+  if ($("f-open").checked && !c.open) return false;
+  if (q) {
+    const t = c.texts;
+    const hay = [c.id, c.title, ...c.regions, t.en, t.proposal, t.decided, t.note, ...(t.alternatives || []),
+                 ...c.feedback.map(f => f.text)].join(" ").toLowerCase();
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
+
+function show(focus) {
+  renderCounts();
+  S.shown = S.data.cards.filter(matches);
+  S.rendered = 0;
+  $("cards").innerHTML = S.shown.length ? "" : `<p class="muted">No image area matches.</p>`;
+  if (focus) {
+    const i = S.shown.findIndex(c => c.id === focus);
+    if (i >= 0) { while (S.rendered <= i) more();
+      const el = document.getElementById("c-" + focus);
+      if (el) { el.classList.add("hl"); el.scrollIntoView(); } return; }
+  }
+  more();
+}
+function more() {
+  if (!S.data || S.rendered >= S.shown.length) return;
+  const html = S.shown.slice(S.rendered, S.rendered + BATCH).map(cardHtml).join("");
+  $("cards").insertAdjacentHTML("beforeend", html);
+  S.rendered += BATCH;
+}
+
+// --- one card
+function fig(img, opts = {}) {
+  const chosen = opts.chosen ? " chosen" : "";
+  const cls = img.role === "candidate" ? `cand${img.fits ? " ok" : ""}${chosen}` : chosen.trim();
+  const fit = img.fits === true ? ` <span class="fit">fits</span>` : img.fits === false ? ` <span class="nofit">does not fit</span>` : "";
+  const scale = img.scale && img.scale !== 1 ? ` data-scale="${img.scale}"` : "";
+  const btn = opts.approve ? `<br><button class="small" data-act="approve-choice" data-page="${esc(opts.page)}"
+      data-file="${esc(img.file)}" data-label="${esc(img.label)}">Approve this</button>` : "";
+  return `<figure class="${cls}"><img class="px" loading="lazy" src="${esc(img.src)}"${scale} alt=""
+      data-cap="${esc(img.label)}"><figcaption><span class="lbl">${esc(img.label)}</span>${fit}${btn}</figcaption></figure>`;
+}
+function pageLink(c, g) {
+  const f = S.data.page_files[g.page];
+  if (!f) return esc(g.page);
+  return `<a href="/img/page/${encodeURIComponent(g.page)}/${encodeURIComponent(f)}${g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
+     target="_blank" rel="noopener">${esc(g.page)} page</a>`;
+}
+function groupHtml(c, g) {
+  const order = {en: 0, clean: 1, shipped: 2, before: 3, candidate: 4, diff: 5, official: 6};
+  const imgs = [...g.images].sort((a, b) => (order[a.role] ?? 9) - (order[b.role] ?? 9));
+  const choice = latestChoice(c);
+  const figs = imgs.filter(i => i.role !== "official").map(i => fig(i, {
+    approve: i.role === "candidate", page: g.page,
+    chosen: choice && choice.page === g.page && choice.file === i.file})).join("");
+  const official = imgs.filter(i => i.role === "official");
+  return `<div class="grp"><div class="gh">${pageLink(c, g)} · ${esc(g.title)}${g.status ? " · " + esc(g.status) : ""}
+      <span class="id">${esc(g.anchor)}</span></div><div class="row">${figs}</div>
+      ${official.length ? `<details><summary>${official.length} official variants</summary><div class="row">${official.map(i => fig(i)).join("")}</div></details>` : ""}</div>`;
+}
+function latestChoice(c) {
+  const d = [...c.feedback].reverse().find(f => ["approve", "keep", "defer", "pending"].includes(f.action));
+  return d && d.choice;
+}
+function cardHtml(c) {
+  const t = c.texts, im = c.images;
+  const st = `<span class="badge" style="background:${sc(c.status)}">${esc(S.data.status_text[c.status])}</span>`;
+  const flags = c.flags.map(f => `<span class="pill warn">${esc(f)}</span>`).join("");
+  const open = c.open ? `<span class="pill open">${c.open} open</span>` : "";
+  const rows = [["English", t.en], ["Decided", t.decision === "keep" ? "keep English" : t.decided],
+                ["Proposal", t.proposal], ["Alternatives", (t.alternatives || []).join(" · ")], ["Note", t.note]]
+    .filter(([, v]) => v).map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join("");
+  const en = im.en.length ? `<div class="sec">English ${im.en.length > 1 ? `(${im.en.length} copies)` : ""}</div>
+      <div class="row">${im.en.map(i => fig(i)).join("")}</div>` : "";
+  const cur = im.current.length ? `<div class="sec">Current Estonian</div><div class="row">${im.current.map(i => fig(i)).join("")}</div>` : "";
+  // newest page with renders first, open; the rest collapsed (rendered on open)
+  const pages = [...new Set(im.groups.map(g => g.page))];
+  const first = pages.find(p => im.groups.some(g => g.page === p && g.images.some(i => i.role === "candidate"))) || pages[0];
+  const firstGroups = im.groups.filter(g => g.page === first);
+  const rest = pages.filter(p => p !== first);
+  const cand = first ? `<div class="sec">Renders: ${esc(first)}${firstGroups.length > 1 ? ` (${firstGroups.length} bases / copies)` : ""}</div>
+      ${firstGroups.map(g => groupHtml(c, g)).join("")}` : "";
+  const older = rest.map(p => `<details data-lazy="${esc(c.id)}" data-page="${esc(p)}"><summary>${esc(p)} page
+      (${im.groups.filter(g => g.page === p).length})</summary></details>`).join("");
+  const official = im.official.length ? `<details><summary>${im.official.length} official variants</summary>
+      <div class="row">${im.official.map(i => fig(i)).join("")}</div></details>` : "";
+  return `<article class="card" id="c-${esc(c.id)}" style="border-left-color:${sc(c.status)}">
+    <div class="head">${st}<span class="t">${esc(c.title)}</span>${open}${flags}</div>
+    <div class="id"><a href="#card=${encodeURIComponent(c.id)}" data-act="link">${esc(c.id)}</a>${c.regions.length > 1 ? ` + ${c.regions.length - 1} more` : ""} · phases ${esc(c.phases.join(", "))}</div>
+    <div class="why">${esc(c.why.join(" · "))}</div>
+    <div class="texts">${rows}</div>
+    ${en}${cur}${cand}${older}${official}
+    <div class="acts">
+      <button data-act="approve" ${t.decided ? "" : "disabled"} title="approve the decided text">Approve text</button>
+      <button data-act="changes">Request changes…</button>
+      <button data-act="keep">Keep English</button>
+      <button data-act="defer">Defer</button>
+      <button data-act="comment">Comment…</button>
+    </div>
+    <div class="thread">${threadHtml(c)}</div>
+  </article>`;
+}
+function threadHtml(c) {
+  if (!c.feedback.length) return `<div class="small muted">No feedback yet.</div>`;
+  return c.feedback.map(f => {
+    const closed = f.resolved ? ` · closed ${esc(f.resolved.slice(0, 16))} by ${esc(f.resolved_by)}${f.resolution ? ": " + esc(f.resolution) : ""}` : "";
+    const choice = f.choice ? ` <i>(${esc(f.choice.page)} ${esc(f.choice.file)})</i>` : "";
+    return `<div class="fb ${f.resolved ? "closed" : ""} ${f.action === "reply" ? "reply" : ""}">
+      <div class="who"><b>${esc(ACT[f.action] || f.action)}</b><span>${esc(f.reviewer || "")}</span>
+        <span>${esc(String(f.created).slice(0, 16))}</span><span>#${f.id}${closed}</span></div>
+      ${f.text ? `<div>${esc(f.text)}${choice}</div>` : choice}</div>`;
+  }).join("");
+}
+
+// --- events
+async function onClick(e) {
+  const img = e.target.closest("img.px");
+  if (img) return zoom(img);
+  const sum = e.target.closest("details[data-lazy] > summary");
+  if (sum) {
+    const d = sum.parentElement;
+    if (!d.dataset.done) {
+      const c = S.data.cards.find(x => x.id === d.dataset.lazy);
+      d.insertAdjacentHTML("beforeend", c.images.groups.filter(g => g.page === d.dataset.page).map(g => groupHtml(c, g)).join(""));
+      d.dataset.done = 1;
+    }
+    return;
+  }
+  const b = e.target.closest("[data-act]");
+  if (!b) return;
+  const el = b.closest(".card"), id = el.id.slice(2), c = S.data.cards.find(x => x.id === id);
+  const act = b.dataset.act;
+  if (act === "link") { e.preventDefault(); writeHash(id); el.classList.add("hl"); return; }
+  if (act === "changes" || act === "comment") return askText(el, c, act);
+  if (act === "approve-choice") {
+    return send(c, {action: "approve", choice: {page: b.dataset.page, file: b.dataset.file, label: b.dataset.label}});
+  }
+  if (act === "approve" || act === "keep" || act === "defer") return send(c, {action: act});
+  if (act === "send") {
+    const ta = el.querySelector(".acts textarea");
+    return send(c, {action: b.dataset.kind, text: ta.value});
+  }
+  if (act === "cancel") { el.querySelector(".acts .ask")?.remove(); }
+}
+function askText(el, c, kind) {
+  el.querySelector(".acts .ask")?.remove();
+  el.querySelector(".acts").insertAdjacentHTML("beforeend", `<div class="ask" style="flex:1 1 100%;display:flex;gap:6px;flex-wrap:wrap">
+    <textarea placeholder="${kind === "changes" ? "What should change? (which render, which letter…)" : "Comment"}"></textarea>
+    <button class="primary" data-act="send" data-kind="${kind}">${kind === "changes" ? "Request changes" : "Add comment"}</button>
+    <button data-act="cancel">Cancel</button></div>`);
+  const ta = el.querySelector(".acts textarea");
+  ta.focus();
+  ta.addEventListener("keydown", e => { if (e.key === "Enter" && (e.ctrlKey || e.metaKey))
+    el.querySelector('[data-act="send"]').click(); });
+}
+async function send(c, body) {
+  const {status, data} = await api("/api/images/feedback", {area: c.id, ...body});
+  if (status !== 200) { toast(data.error || "not saved"); return; }
+  const i = S.data.cards.findIndex(x => x.id === c.id);
+  S.data.cards[i] = data.card;
+  const counts = (await api("/api/images?limit=0")).data;
+  S.data.counts = counts.counts;
+  renderCounts();
+  const el = document.getElementById("c-" + c.id);
+  el.outerHTML = cardHtml(data.card);
+  toast(`saved: ${ACT[body.action]}` + (data.decisions_written ? " · decisions.json updated" : ""));
+}
+function zoom(img) {
+  const z = $("zimg");
+  const scale = Number(img.dataset.scale || 1);
+  const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+  const fit = Math.max(1, Math.floor(Math.min((innerWidth - 24) / w, (innerHeight - 80) / h)));
+  z.src = img.src; z.style.width = (w * fit) + "px"; z.style.height = (h * fit) + "px";
+  $("zcap").textContent = `${img.dataset.cap || ""} · ${fit * scale}× of the shown size`;
+  $("zoom").classList.add("on");
+}
+// native-size images (the pack's patches) are shown at their scale (4x), nearest neighbour
+document.addEventListener("load", e => {
+  const img = e.target;
+  if (img.tagName === "IMG" && img.dataset.scale && !img.dataset.sized) {
+    img.style.width = img.naturalWidth * Number(img.dataset.scale) + "px"; img.dataset.sized = 1;
+  }
+}, true);
+init();
+</script>
+</body>
+</html>

@@ -330,6 +330,9 @@ uv run python tools/progress.py --db ~/sdvet/work/strings.db     # refresh the p
 uv run python tools/merge_worker_db.py --from WORKER.db.gz --into ~/sdvet/work/strings.db --engines tartunlp,translategemma [--dry-run]
                                                                  # take a GPU worker's drafts (snapshot.sh first)
 uv run python -m sdvet.review.server ~/sdvet/work/strings.db [--host 0.0.0.0] [--port 8770]  # proofreading tool
+                                                                 # [--images DIR] [--pages DIR ...] [--textures FILE]: Images tab
+uv run python -m sdvet.review.images export --open --url http://HOST:8770   # open image feedback per area (JSON)
+uv run python tools/image_manifest.py                           # optional: manifest.json next to each phase page
 ```
 
 Quality signals (issue #3), one GPU job at a time; each scorer resumes from its results file in
@@ -409,6 +412,20 @@ attention: the line keeps shipping its current Estonian and doesn't count as pro
 Identical lines (same English, codes aligned) are listed once with "×N" and a mark when the copies' Estonian
 differs; a save applies to every ticked copy, each stored and checked as its own row. The "inconsistent" filter
 shows what `python -m sdvet.consistency` reports (glossary terms, identical lines, leftover English names).
+
+**Images tab** (`/images`, issue #73): one card per text-bearing image area of the inventory (`--images`, the folder
+with `inventory.json`, `transcriptions.json`, `decisions.json` and `crops/`), with the copies of the same area
+(seasons, controllers) and every render from the phase pages (`--pages`, default `<images>/previews`) side by side
+at 4× nearest neighbour; click a picture to zoom. Each card has a status worked out from the sources, never by
+hand: *in pack* (a shipped EditImage patch from `pack_assets/textures.json`, or the recipes without it),
+*approved, not shipped*, *WIP / needs owner*, *deferred*, *keep English* or *not started*, with counts and filters
+(status, sheet, phase, open feedback, search). The reviewer can approve a render (or the decided text), request
+changes, keep English, defer or comment; every action is a row in the `image_feedback` table of the master
+database, threaded per area with times. The database is the source of truth for decisions: the server imports
+`decisions.json` at start and rewrites it after every approve or keep (keys and fields as before, a dated backup
+first), so `image_sheet.py`, `image_candidates.py` and `image_e2.py` keep reading it. Image agents read the open
+feedback with `python -m sdvet.review.images export --open` (`--url` of the running tool, or `--db` with the
+database), answer with `reply AREA "text" --by NAME` and close items with `resolve ID --by NAME --note ...`.
 
 ### Releasing
 

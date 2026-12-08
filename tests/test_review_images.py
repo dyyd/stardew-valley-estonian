@@ -1,0 +1,357 @@
+"""Images tab of the review tool (sdvet.review.images, issue #73): status derivation, phase page parsing, cards,
+the feedback API and decisions.json sync. Invented areas and texts only (never game text or art)."""
+
+import json
+import threading
+import urllib.error
+import urllib.request
+
+import pytest
+
+from sdvet.db import Store
+from sdvet.review import images as im
+from sdvet.review.server import make_server
+
+A = "Sheets/Signs"
+INVENTORY = {"regions": [
+    # one sign on two seasonal sheets (identical transcriptions: one card)
+    {"id": "Maps/spring_village@10,10,20,8", "asset": "Maps/spring_village", "rect": [10, 10, 20, 8],
+     "crops": {"en": "spring.en.png", "de-DE": "spring.de-DE.png"}},
+    {"id": "Maps/fall_village@10,10,20,8", "asset": "Maps/fall_village", "rect": [10, 10, 20, 8],
+     "crops": {"en": "fall.en.png"}},
+    {"id": f"{A}@0,0,10,5", "asset": A, "rect": [0, 0, 10, 5], "crops": {"en": "a.en.png"}},
+    {"id": f"{A}@40,0,10,5", "asset": A, "rect": [40, 0, 10, 5], "crops": {"en": "b.en.png"}},
+    {"id": f"{A}@80,0,10,5", "asset": A, "rect": [80, 0, 10, 5], "crops": {"en": "c.en.png"}},
+    {"id": f"{A}@0,40,10,5", "asset": A, "rect": [0, 40, 10, 5], "crops": {}},
+    {"id": f"{A}@40,40,10,5", "asset": A, "rect": [40, 40, 10, 5], "crops": {}},
+    {"id": f"{A}@80,40,10,5", "asset": A, "rect": [80, 40, 10, 5], "crops": {}},
+]}
+SIGN = {"kind": "text", "phase": "C", "what": "village sign: plank", "en": "PLANK", "et": "LAUD", "fit": "fits"}
+TX = {
+    "Maps/spring_village@10,10,20,8": SIGN, "Maps/fall_village@10,10,20,8": SIGN,
+    f"{A}@0,0,10,5": {"kind": "text", "phase": "A", "what": "shipped label", "en": "GO", "et": "MINE"},
+    f"{A}@40,0,10,5": {"kind": "text", "phase": "D", "what": "candidate label", "en": "STOP", "et": "SEIS",
+                       "fit": "owner", "alternatives": ["PEATU"]},
+    f"{A}@80,0,10,5": {"kind": "brand", "phase": "D", "what": "brand mark", "en": "ZED"},
+    f"{A}@0,40,10,5": {"kind": "decorative", "phase": "D", "what": "flowers", "en": ""},
+    f"{A}@40,40,10,5": {"kind": "text", "phase": "D", "what": "lonely label", "en": "HUSH", "et": "VAIT"},
+    f"{A}@80,40,10,5": {"kind": "text", "phase": "D", "what": "deferred label", "en": "WAIT", "et": "OOTA"},
+}
+DECISIONS = {"_doc": "test", "decisions": {
+    "Maps/fall_village@10,10,20,8": {"label": "Plank", "text": "LAUD", "action": "translate", "decided": "2026-01-02"},
+    "brand mark": {"label": "brand mark", "text": "", "action": "keep", "decided": "2026-01-03"},
+}}
+E2_HTML = f"""<h2 id=g0>{A}</h2>
+<div class='area' id='r-Maps/spring_village@10,10,20,8'><b>PLANK</b> <span class='badge st-fits'>fits</span>
+ <span class=muted>Maps/spring_village@10,10,20,8 · proposed</span><div class=row>
+ <figure><img src="g00a00.en.png" alt=""><figcaption>English<br>line heights 5 px</figcaption></figure>
+ <figure><img src="g00a00.clean.png" alt=""><figcaption>clean base</figcaption></figure>
+ <figure><img src="g00a00.c0.png" alt=""><figcaption><b>LAUD</b> — <span class=ok>fits</span><br>x</figcaption></figure>
+ <figure><img src="g00a00.c1.png" alt=""><figcaption><b>PLANKUD</b> — <span class=warn>does not fit: 3 px outside</span>
+ </figcaption></figure></div></div>
+<div class='area' id='r-{A}@80,40,10,5'><b>WAIT</b> <span class='badge st-deferred'>deferred</span>
+ <span class=muted>{A}@80,40,10,5</span><div class=row>
+ <figure><img src="g00a01.c0.png" alt=""><figcaption><b>OOTA</b></figcaption></figure></div></div>"""
+E2_REPORT = {"areas": [
+    {"region": "Maps/spring_village@10,10,20,8", "status": "fits", "approved": "LAUD",
+     "options": [{"text": "LAUD", "fits": True}, {"text": "PLANKUD", "fits": False}]},
+    {"region": f"{A}@80,40,10,5", "status": "deferred", "options": [{"text": "OOTA"}]},
+]}
+D_HTML = f"""<h2>Waiting</h2><div class=area><b>STOP</b><div class=muted>{A}@40,0,10,5</div><div class=row>
+<figure><img src="cand00.en.png" alt=""><figcaption>English</figcaption></figure>
+<figure><img src="cand00.c0.png" alt=""><figcaption>SEIS <span class=warn>(no letter for S (red box))</span></figcaption></figure>
+<figure><img src="cand00.de-DE.png" alt=""><figcaption>official de-DE</figcaption></figure></div></div>
+<div class=area><b>go-label</b> → <b>MINE</b><div class=muted>{A} [0, 0, 10, 5]; shipped</div><div class=row>
+<figure><img src="go-label.et.png" alt=""><figcaption>Estonian (shipped)</figcaption></figure></div></div>"""
+TEXTURES = [{"file": "Text_go-label.png", "target": A, "action": "EditImage", "area": [1, 1, 8, 3]},
+            {"file": "LanguageButton.png", "target": None, "action": "Load", "area": None}]
+
+
+@pytest.fixture
+def imgdir(tmp_path):
+    d = tmp_path / "images"
+    (d / "crops").mkdir(parents=True)
+    (d / "inventory.json").write_text(json.dumps(INVENTORY))
+    (d / "transcriptions.json").write_text(json.dumps(TX))
+    (d / "decisions.json").write_text(json.dumps(DECISIONS))
+    (d / "crops" / "spring.en.png").write_bytes(b"\x89PNG fake")
+    for page, html in (("E2", E2_HTML), ("D", D_HTML)):
+        (d / "previews" / page).mkdir(parents=True)
+        (d / "previews" / page / "index.html").write_text(html)
+        (d / "previews" / page / "g00a00.c0.png").write_bytes(b"\x89PNG fake")
+    (d / "previews" / "E2" / "report.json").write_text(json.dumps(E2_REPORT))
+    pack = tmp_path / "pack"
+    pack.mkdir()
+    (pack / "textures.json").write_text(json.dumps(TEXTURES))
+    (pack / "Text_go-label.png").write_bytes(b"\x89PNG fake")
+    (tmp_path / "secret.png").write_bytes(b"no")
+    return d, pack / "textures.json"
+
+
+def imageset(imgdir):
+    d, tex = imgdir
+    return im.ImageSet(d, textures=tex)
+
+
+def by_id(cards):
+    return {c["id"]: c for c in cards}
+
+
+# --- status ---------------------------------------------------------------------------------------------------
+
+
+def dec(action, reviewer="owner-review", choice=None, text="X"):
+    return {"action": action, "reviewer": reviewer, "choice": choice, "text": text, "created": "2026-01-01"}
+
+
+@pytest.mark.parametrize("facts, status", [
+    ({}, "todo"),
+    ({"shipped": ["Text_a.png"], "decision": dec("defer")}, "in_pack"),  # what ships wins
+    ({"kind": "done"}, "in_pack"),
+    ({"kind": "brand"}, "keep"),
+    ({"kind": "keep", "candidates": ["E2"]}, "keep"),
+    ({"decision": dec("keep", reviewer="decisions.json")}, "keep"),
+    ({"decision": dec("keep")}, "keep"),
+    ({"decision": dec("defer")}, "deferred"),
+    ({"e2": "deferred", "candidates": ["E2"]}, "deferred"),
+    ({"e2": "deferred", "decision": dec("approve", reviewer="decisions.json")}, "deferred"),  # E2 is newer
+    ({"e2": "deferred", "decision": dec("approve", choice={"file": "c0.png"})}, "approved"),  # the tool is newest
+    ({"e2_approved": ["LAUD"], "candidates": ["E2"]}, "approved"),
+    ({"decision": dec("approve", reviewer="decisions.json")}, "approved"),
+    ({"decision": dec("approve", reviewer="decisions.json"), "not_fitting": True}, "wip"),
+    ({"decision": dec("approve", reviewer="decisions.json"), "e2": "shorter"}, "wip"),
+    ({"decision": dec("approve"), "e2": "owner"}, "wip"),
+    ({"decision": dec("pending", reviewer="decisions.json")}, "wip"),
+    ({"decision": dec("approve", choice={"file": "c0.png"}), "open_changes": True}, "wip"),
+    ({"e2_approved": ["LAUD"], "open_changes": True}, "wip"),
+    ({"candidates": ["D"]}, "wip"),
+    ({"fit": "owner"}, "wip"),
+])
+def test_derive_status(facts, status):
+    got, why = im.derive_status(facts)
+    assert got == status
+    assert why and all(isinstance(w, str) for w in why)
+
+
+# --- pages and cards ------------------------------------------------------------------------------------------
+
+
+def test_parse_page_reads_areas_figures_and_fit():
+    m = im.parse_page(E2_HTML, "E2")
+    a, b = m["areas"]
+    assert a["anchor"] == "r-Maps/spring_village@10,10,20,8"
+    assert a["regions"] == ["Maps/spring_village@10,10,20,8"]
+    assert a["status"] == "fits"
+    assert [(i["role"], i["label"], i["fits"]) for i in a["images"]] == [
+        ("en", "English", None), ("clean", "clean base", None), ("candidate", "LAUD", True),
+        ("candidate", "PLANKUD", False)]
+    assert b["status"] == "deferred"
+    d = im.parse_page(D_HTML, "D")["areas"]
+    assert d[0]["anchor"] == "" and [i["role"] for i in d[0]["images"]] == ["en", "candidate", "official"]
+    assert d[1]["boxes"] == [[A, 0, 0, 10, 5]] and d[1]["images"][0]["role"] == "shipped"
+
+
+def test_manifest_json_wins_over_the_html(imgdir):
+    d, _ = imgdir
+    (d / "previews" / "D" / "manifest.json").write_text(json.dumps({"version": 1, "areas": [
+        {"anchor": "x", "regions": [f"{A}@40,40,10,5"], "images": [
+            {"file": "m.png", "role": "candidate", "label": "VAIT", "fits": True}]}]}))
+    c = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@40,40,10,5"]
+    assert c["status"] == "wip" and c["phases"] == ["D"]
+    assert c["images"]["groups"][0]["images"][0]["src"] == "/img/page/D/m.png"
+
+
+def test_cards_group_copies_and_derive_status_from_the_sources(imgdir):
+    cards = by_id(im.build_cards(imageset(imgdir).load()))
+    assert f"{A}@0,40,10,5" not in cards  # decorative
+    assert len(cards) == 6
+    sign = cards["Maps/spring_village@10,10,20,8"]
+    assert sign["regions"] == ["Maps/spring_village@10,10,20,8", "Maps/fall_village@10,10,20,8"]
+    assert [i["src"] for i in sign["images"]["en"]] == ["/img/crops/spring.en.png", "/img/crops/fall.en.png"]
+    assert sign["status"] == "approved" and sign["why"] == ["E2 report: owner approved a render"]
+    assert [i["label"] for i in sign["images"]["current"]] == ["approved on E2: LAUD"]
+    assert "E2" in sign["phases"] and "C" in sign["phases"]
+    shipped = cards[f"{A}@0,0,10,5"]
+    assert shipped["status"] == "in_pack" and "Text_go-label.png" in shipped["why"][0]
+    assert shipped["images"]["current"][0]["src"] == "/img/pack/Text_go-label.png"
+    assert shipped["images"]["current"][0]["scale"] == 4
+    assert any(i["role"] == "shipped" for g in shipped["images"]["groups"] for i in g["images"])  # by its box
+    assert cards[f"{A}@40,0,10,5"]["status"] == "wip"  # candidates on D
+    assert cards[f"{A}@80,0,10,5"]["status"] == "keep"
+    assert cards[f"{A}@40,40,10,5"]["status"] == "todo"
+    assert cards[f"{A}@80,40,10,5"]["status"] == "deferred"
+    assert im.counts(list(cards.values())) == {"in_pack": 1, "approved": 1, "wip": 1, "deferred": 1, "keep": 1,
+                                               "todo": 1}
+
+
+def test_recipes_are_the_fallback_without_textures_json(imgdir, monkeypatch):
+    d, tex = imgdir
+    tex.unlink()
+    monkeypatch.setattr(im, "recipe_patches", lambda: (TEXTURES, "from the recipes"))
+    data = im.ImageSet(d, textures=tex).load()
+    assert "from the recipes" in data["notes"]
+    assert by_id(im.build_cards(data))[f"{A}@0,0,10,5"]["status"] == "in_pack"
+
+
+def test_tool_lists_are_read_without_importing():
+    lists = im.module_dicts(im.TOOLS / "image_areas_e.py", ("UNUSABLE", "NOTHING_FITS", "DECIDED_NOT_FITTING"))
+    assert all(isinstance(v, dict) and v for v in lists.values())
+
+
+# --- decisions.json -------------------------------------------------------------------------------------------
+
+
+def test_import_decisions_is_idempotent_and_maps_labels(imgdir, tmp_path):
+    d, _ = imgdir
+    store = Store(tmp_path / "s.db")
+    fb = im.Feedback(store.db)
+    cards = im.build_cards(imageset(imgdir).load())
+    assert im.import_decisions(fb, d / "decisions.json", cards) == 2
+    assert im.import_decisions(fb, d / "decisions.json", cards) == 0
+    rows = fb.by_area()
+    assert rows["Maps/spring_village@10,10,20,8"][0]["action"] == "approve"
+    assert rows[f"{A}@80,0,10,5"][0]["action"] == "keep"  # keyed by its label
+    assert all(not r["open"] for rs in rows.values() for r in rs)  # imported decisions are not open feedback
+
+
+# --- the server -----------------------------------------------------------------------------------------------
+
+
+@pytest.fixture
+def srv(imgdir, tmp_path):
+    db = tmp_path / "strings.db"
+    Store(db).db.close()
+    box, ready = {}, threading.Event()
+
+    def run():
+        box["server"] = make_server(db, port=0, imageset=imageset(imgdir))
+        ready.set()
+        box["server"].serve_forever()
+
+    threading.Thread(target=run, daemon=True).start()
+    assert ready.wait(10)
+    base = f"http://127.0.0.1:{box['server'].server_address[1]}"
+
+    def call(path, body=None):
+        req = urllib.request.Request(base + path, json.dumps(body).encode() if body is not None else None,
+                                     {"Content-Type": "application/json"})
+        try:
+            with urllib.request.urlopen(req) as r:
+                raw = r.read()
+                return r.status, json.loads(raw) if r.headers["Content-Type"].startswith("application/json") else raw
+        except urllib.error.HTTPError as e:
+            return e.code, json.loads(e.read())
+
+    yield call, imgdir[0], db
+    box["server"].shutdown()
+    box["server"].server_close()
+
+
+def test_listing_page_and_images(srv):
+    call, d, _ = srv
+    st, page = call("/images")
+    assert st == 200 and b"Eesti keel: images" in page
+    st, res = call("/api/images")
+    assert st == 200 and res["total"] == 6 and sum(res["counts"].values()) == 6
+    assert res["pages"] == ["E2", "D"]
+    st, res = call("/api/images?status=wip")
+    assert [c["id"] for c in res["cards"]] == [f"{A}@40,0,10,5"]
+    assert call("/api/images?q=peatu")[1]["cards"][0]["id"] == f"{A}@40,0,10,5"  # alternatives are searched
+    assert call("/api/images?sheet=Maps/fall_village")[1]["cards"][0]["id"] == "Maps/spring_village@10,10,20,8"
+    assert call("/api/images?phase=E2&limit=0")[1]["cards"] == []
+    assert len(call("/api/images?phase=E2")[1]["cards"]) == 2
+    assert call("/img/crops/spring.en.png") == (200, b"\x89PNG fake")
+    assert call("/img/page/E2/g00a00.c0.png")[0] == 200
+    assert call("/img/page/E2/index.html")[0] == 200  # the old page, for the card's link
+    assert call("/img/pack/Text_go-label.png")[0] == 200
+    for bad in ("/img/crops/../../secret.png", "/img/crops/..%2F..%2Fsecret.png", "/img/page/E2/../../../secret.png",
+                "/img/page/Z/x.png", "/img/crops/x.txt", "/img/other/x.png", "/img/pack/textures.jsonx"):
+        assert call(bad)[0] == 404, bad
+
+
+def test_feedback_actions_thread_and_export(srv):
+    call, d, db = srv
+    stop = f"{A}@40,0,10,5"
+    assert call("/api/images/feedback", {"area": stop, "action": "explode"})[0] == 400
+    assert call("/api/images/feedback", {"area": "Nope@1,1,1,1", "action": "keep"})[0] == 404
+    assert call("/api/images/feedback", {"area": stop, "action": "changes", "text": " "})[0] == 400
+    assert call("/api/images/feedback", {"area": stop, "action": "approve"})[0] == 400  # nothing to approve
+    assert call("/api/images/feedback", {"area": stop, "action": "approve", "choice": "c0"})[0] == 400
+
+    st, res = call("/api/images/feedback", {"area": stop, "action": "changes", "text": "the S is too thin"})
+    assert st == 200 and res["card"]["status"] == "wip" and res["card"]["open"] == 1
+    assert res["decisions_written"] == 0
+    call("/api/images/feedback", {"area": stop, "action": "comment", "text": "or use PEATU"})
+    st, res = call("/api/images/feedback?open=1")
+    (area,) = res["areas"]
+    assert area["area"] == stop and [i["action"] for i in area["items"]] == ["changes", "comment"]
+    assert area["pages"][0]["page"] == "D"
+
+    choice = {"page": "D", "file": "cand00.c0.png", "label": "SEIS"}
+    st, res = call("/api/images/feedback", {"area": stop, "action": "approve", "choice": choice})
+    card = res["card"]
+    assert card["status"] == "approved" and card["images"]["current"][0]["src"] == "/img/page/D/cand00.c0.png"
+    assert res["decisions_written"] == 1
+    thread = card["feedback"]
+    assert [f["action"] for f in thread] == ["changes", "comment", "approve"]
+    assert thread[0]["resolution"] == "superseded by approve" and not thread[0]["open"]
+    assert thread[1]["open"] and thread[2]["open"]  # comments stay open; the approval waits for an agent
+    assert all(f["created"] for f in thread)
+
+    written = json.loads((d / "decisions.json").read_text())["decisions"]
+    assert written[stop]["text"] == "SEIS" and written[stop]["action"] == "translate"
+    assert written[stop]["feedback_id"] == thread[2]["id"]
+    assert written["brand mark"]["action"] == "keep"  # existing entries are kept
+    assert list(d.glob("decisions.json.bak-*"))
+
+    # keep English replaces the approval (also in decisions.json, under the same key)
+    st, res = call("/api/images/feedback", {"area": stop, "action": "keep"})
+    assert res["card"]["status"] == "keep"
+    assert json.loads((d / "decisions.json").read_text())["decisions"][stop]["action"] == "keep"
+    st, res = call("/api/images/feedback", {"area": stop, "action": "defer"})
+    assert res["card"]["status"] == "deferred" and res["decisions_written"] == 0
+
+    # agents: reply and resolve
+    comment = thread[1]["id"]
+    assert call("/api/images/reply", {"area": stop, "text": "drew a thicker S", "by": "agent-x"})[0] == 200
+    assert call("/api/images/resolve", {"id": comment, "by": ""})[0] == 400
+    assert call("/api/images/resolve", {"id": comment, "by": "agent-x", "note": "done"}) == (200, {"resolved": comment})
+    assert call("/api/images/resolve", {"id": comment, "by": "agent-x"})[0] == 404  # already closed
+    items = call("/api/images/feedback?open=1")[1]["areas"][0]["items"]
+    assert [i["action"] for i in items] == ["defer"]  # replies are never open items
+    assert call("/api/images/decisions")[1]["decisions"][stop]["action"] == "keep"
+
+
+def test_cli_export_resolve_and_decisions(srv, imgdir, capsys):
+    call, d, db = srv
+    call("/api/images/feedback", {"area": f"{A}@40,40,10,5", "action": "changes", "text": "bigger"})
+    tex = str(imgdir[1])
+    im.main(["export", "--open", "--db", str(db), "--images", str(d), "--textures", tex])
+    out = json.loads(capsys.readouterr().out)
+    assert [a["area"] for a in out] == [f"{A}@40,40,10,5"]
+    fid = out[0]["items"][0]["id"]
+    im.main(["resolve", str(fid), "--by", "agent-y", "--db", str(db), "--images", str(d), "--textures", tex])
+    assert json.loads(capsys.readouterr().out) == {"resolved": fid}
+    im.main(["export", "--open", "--db", str(db), "--images", str(d), "--textures", tex])
+    assert json.loads(capsys.readouterr().out) == []
+    im.main(["status", "--db", str(db), "--images", str(d), "--textures", tex])
+    assert sum(json.loads(capsys.readouterr().out).values()) == 6
+    im.main(["decisions-json", "--db", str(db), "--images", str(d), "--textures", tex])
+    assert json.loads(capsys.readouterr().out)["written"] == 0
+
+
+def test_manifest_tool_round_trips_and_a_stale_manifest_is_ignored(imgdir):
+    import importlib.util
+    import os
+
+    d, _ = imgdir
+    spec = importlib.util.spec_from_file_location("image_manifest", im.TOOLS / "image_manifest.py")
+    tool = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(tool)
+    assert tool.write(d / "previews" / "E2") == 2
+    page = d / "previews" / "E2" / "index.html"
+    assert im.page_manifest("E2", page)["areas"] == im.parse_page(E2_HTML, "E2")["areas"]
+    (d / "previews" / "E2" / "manifest.json").write_text(json.dumps({"areas": []}))
+    st = page.stat()
+    os.utime(page, (st.st_atime, st.st_mtime + 10))  # the page was rewritten after the manifest
+    assert len(im.page_manifest("E2", page)["areas"]) == 2
