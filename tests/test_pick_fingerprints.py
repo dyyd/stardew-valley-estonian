@@ -274,3 +274,19 @@ def test_e2_file_names_do_not_move_when_an_area_is_added():
     assert len(set(files)) == 3 and files[2].endswith("_2.png")  # a repeated text gets its own file
     seen = {}
     assert [image_e2.stable_stem("A/b@1,1,1,1", seen) for _ in range(2)] == ["r-A_b_1_1_1_1", "r-A_b_1_1_1_1_2"]
+
+
+def test_vm_sequence_resolve_before_the_rebuild_then_after(world, tmp_path, capsys):
+    """The VM: picks made on the old E2 (positional names, file and label only). resolve-picks on the old page stores
+    each pick's source area and fingerprints; after E2 is rebuilt, resolve-picks moves them to the same renders."""
+    imageset, _, expected = world
+    db = tmp_path / "s.db"
+    im.Feedback(Store(db).db).add(SIGN_CARD, "approve", text="SILT", choice=FALL_PICK)
+    args = ["resolve-picks", "--db", str(db), "--images", str(imageset.images), "--textures", str(imageset.textures)]
+    im.main(args)
+    row = json.loads(capsys.readouterr().out)[0]
+    assert row["new"] == FALL_PICK["file"] and row["region"] == SEASON_REGION.format("fall") and row["stored"]
+    rebuild_e2(imageset.images)
+    im.main(args)
+    row = json.loads(capsys.readouterr().out)[0]
+    assert row["old"] == FALL_PICK["file"] and row["new"] == FALL_NEW and row["check"] == "same" and row["stored"]
