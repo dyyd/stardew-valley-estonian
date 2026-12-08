@@ -506,7 +506,7 @@ HATS_RECIPE = Recipe(
     room=(HAT_BANNERS[""][3],),
     note="letters ride the banner's curve one by one; KÜBARAD needs the tr-TR banner",
     review=Review(revised="owner: KÜBARAD on the wider tr-TR banner (first option); the other banners dropped",
-                  approved=" / ".join("KÜBARAD")))  # one line per letter, as the option
+                  approved="KÜBARAD"))
 
 
 RECIPES = [
