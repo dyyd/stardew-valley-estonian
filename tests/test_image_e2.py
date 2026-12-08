@@ -227,6 +227,7 @@ def test_every_image_phrase_matches_or_waits_for_the_owner():
 
 
 def test_approved_text_is_the_first_option():
+    import phrases
     for r in e2.recipes():
         if r.review and r.review.approved and isinstance(r, e2.Recipe):
-            assert e2.words_of(r.options[0].text).lower() == e2.words_of(r.review.approved).lower(), r.region
+            assert phrases.letters(r.options[0].text) == phrases.letters(r.review.approved), r.region
