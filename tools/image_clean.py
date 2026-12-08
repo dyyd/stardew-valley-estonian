@@ -422,7 +422,7 @@ def out_box(recipe: Clean, w: Work) -> Rect:
     return (x0, y0, x1, y1)
 
 
-GROUPS = ("cursors", "movies", "minigames", "interior", "town", "townjoja", "festivals")
+GROUPS = ("cursors", "movies", "minigames", "interior", "town", "townjoja", "festivals", "inpack")
 
 
 def recipes() -> list[Clean]:

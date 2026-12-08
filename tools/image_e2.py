@@ -385,6 +385,18 @@ def render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Re
     return res
 
 
+def fingerprints(recipe, res: Result) -> dict[str, str]:
+    """{piece key: fingerprint} of a render at 1x (issue #81): the pixels of every box the patch would cover (the
+    area and its copies), as sdvet.image_fingerprints hashes a packaged patch. Picking the render in the Images tab
+    stores them as the approved fingerprints."""
+    from sdvet.image_fingerprints import piece_key, pixel_hash
+
+    area = getattr(recipe, "area", None)
+    boxes = area.boxes() if area is not None and hasattr(area, "boxes") else [_region_rect(recipe)]
+    return {piece_key(recipe.asset, (b[0], b[1], b[2] - b[0], b[3] - b[1])): pixel_hash(res.image.crop(b))
+            for b in boxes}
+
+
 def _union(rects) -> Rect:
     return (min(r[0] for r in rects), min(r[1] for r in rects), max(r[2] for r in rects), max(r[3] for r in rects))
 
@@ -625,7 +637,8 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                 built.update((r.region, ch) for ch, how in res.sources if how.startswith("built"))
                 rep.append({"text": res.label, "fits": res.fits, "outside": res.outside, "width": res.width,
                             "room": res.room_w, "missing": res.missing, "error": res.error,
-                            "sources": res.sources, "bands": res.bands})
+                            "sources": res.sources, "bands": res.bands, "file": f"{stem}.c{j}.png",
+                            "fingerprints": fingerprints(r, res)})
             owner = r.decided or decided.get(r.region, "")
             dec = f"owner decided: {html.escape(owner)}" if owner else "proposed text (no owner decision yet)"
             note = f"<div class=muted>{html.escape(r.note)}</div>" if r.note else ""

@@ -74,7 +74,7 @@ from sdvet.review.api import PAGE, Review, dumps
 from sdvet.review.images import ImageSet, Images
 
 STATIC = {".png": "image/png", ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
-IMAGE_FILTERS = ("status", "sheet", "phase", "open", "q")
+IMAGE_FILTERS = ("status", "sheet", "phase", "open", "q", "since")
 
 FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "low", "inconsistent", "grok_auto",
            "stale")

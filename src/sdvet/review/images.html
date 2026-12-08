@@ -48,6 +48,9 @@
   .pill { font-size:11px; padding:0 7px; border-radius:9px; border:1px solid var(--line); white-space:nowrap; }
   .pill.warn { color:var(--warn); border-color:var(--warn); }
   .pill.open { color:#fff; background:var(--warn); border-color:var(--warn); }
+  .pill.bad { color:var(--bad); border-color:var(--bad); }
+  .since { border:1px dashed var(--line); border-radius:6px; padding:6px 8px; margin:6px 0; }
+  .since code { font-size:11px; }
   .why { font-size:12px; color:var(--muted); margin:2px 0 6px; }
   .texts { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; font-size:13.5px; margin:4px 0 8px; }
   .texts b { color:var(--muted); font-weight:600; font-size:11.5px; padding-top:2px; }
@@ -118,6 +121,7 @@
     <label class="f">Sheet <select id="f-sheet"><option value="">all</option></select></label>
     <label class="f">Phase <select id="f-phase"><option value="">all</option></select></label>
     <label class="f"><input id="f-open" type="checkbox"> Open feedback</label>
+    <label class="f" title="Only areas that are new, changed, changed upstream or removed since the last release"><input id="f-since" type="checkbox"> Since last release</label>
     <label class="f" title="Show the originals and every Estonian alternative on all cards"><input id="f-alts" type="checkbox"> Show alternatives</label>
   </div>
   <div id="notes" class="small muted"></div>
@@ -150,6 +154,7 @@ function readHash() {
   S.status = h.get("status") || "";
   $("q").value = h.get("q") || "";
   $("f-open").checked = h.get("open") === "1";
+  $("f-since").checked = h.get("since") === "1";
   S.sheet = h.get("sheet") || ""; S.phase = h.get("phase") || "";
   S.all = h.get("alts") === "1"; $("f-alts").checked = S.all;
   return h.get("card");
@@ -161,6 +166,7 @@ function writeHash(card) {
   if ($("f-sheet").value) h.set("sheet", $("f-sheet").value);
   if ($("f-phase").value) h.set("phase", $("f-phase").value);
   if ($("f-open").checked) h.set("open", "1");
+  if ($("f-since").checked) h.set("since", "1");
   if ($("f-alts").checked) h.set("alts", "1");
   if (card) h.set("card", card);
   history.replaceState(null, "", "#" + h.toString());
@@ -177,7 +183,7 @@ async function init() {
     .map(p => `<option>${esc(p)}</option>`).join("");
   $("f-sheet").value = S.sheet; $("f-phase").value = S.phase;
   $("notes").textContent = data.notes.join(" · ");
-  for (const id of ["f-sheet", "f-phase", "f-open"]) $(id).addEventListener("change", () => { writeHash(); show(); });
+  for (const id of ["f-sheet", "f-phase", "f-open", "f-since"]) $(id).addEventListener("change", () => { writeHash(); show(); });
   $("f-alts").addEventListener("change", () => { S.all = $("f-alts").checked; if (!S.all) S.expanded.clear(); writeHash(); show(); });
   $("cards").addEventListener("toggle", e => {
     const d = e.target; if (!d.matches || !d.matches("details.more")) return;
@@ -212,6 +218,7 @@ function matches(c) {
   if (sheet && !c.assets.includes(sheet)) return false;
   if (phase && !c.phases.includes(phase)) return false;
   if ($("f-open").checked && !c.open) return false;
+  if ($("f-since").checked && (!c.release || c.release.category === "unchanged")) return false;
   if (q) {
     const t = c.texts;
     const hay = [c.id, c.title, ...c.regions, t.en, t.proposal, t.decided, t.note, ...(t.alternatives || []),
@@ -316,14 +323,18 @@ function cardHtml(c) {
   const flags = c.flags.map(f => `<span class="pill warn">${esc(f)}</span>`).join("");
   const open = c.open ? `<span class="pill open">${c.open} open</span>` : "";
   const noclean = c.clean_missing ? `<span class="pill">no clean base yet</span>` : "";
+  const fpBad = (c.fingerprints || []).filter(x => x.status !== "approved");
+  const fpPill = fpBad.length ? `<span class="pill bad" title="${esc(fpBad.map(x => x.key + ": " + x.causes.join("; ")).join("\n"))}">rebuild differs from the approved image</span>` : "";
+  const rel = c.release && c.release.category !== "unchanged"
+    ? `<span class="pill warn">${esc(RELEASE_TEXT[c.release.category])} since ${esc(c.release.previous || "no release yet")}</span>` : "";
   const rows = [["English", t.en], ["Decided", t.decision === "keep" ? "keep English" : t.decided],
                 ["Proposal", t.proposal !== t.decided ? t.proposal : ""], ["Alternatives", (t.alternatives || []).join(" · ")], ["Note", t.note]]
     .filter(([, v]) => v).map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join("");
   return `<article class="card" id="c-${esc(c.id)}" style="border-left-color:${sc(c.status)}">
-    <div class="head">${st}<span class="t">${esc(c.title)}</span>${open}${noclean}${flags}</div>
+    <div class="head">${st}<span class="t">${esc(c.title)}</span>${open}${noclean}${fpPill}${rel}${flags}</div>
     <div class="id"><a href="#card=${encodeURIComponent(c.id)}" data-act="link">${esc(c.id)}</a>${c.regions.length > 1 ? ` + ${c.regions.length - 1} copies` : ""} · ${esc(c.why.join(" · "))}</div>
     <div class="texts">${rows}</div>
-    ${mainRow(c)}${moreHtml(c)}
+    ${mainRow(c)}${fpHtml(c, fpBad)}${sinceHtml(c)}${moreHtml(c)}
     <div class="acts">
       <button data-act="approve" ${t.decided ? "" : "disabled"} title="approve the decided text">Approve text</button>
       <button data-act="changes">Request changes…</button>
@@ -333,6 +344,22 @@ function cardHtml(c) {
     </div>
     <div class="thread">${threadHtml(c)}</div>
   </article>`;
+}
+const RELEASE_TEXT = {new: "new", changed: "changed", upstream: "game art changed", removed: "removed", unchanged: "unchanged"};
+function fpHtml(c, bad) {  // packaged pieces whose rebuild is not the approved image: approve the rebuild here
+  if (!bad.length) return "";
+  const files = [...new Set(bad.map(x => x.file))];
+  return `<div class="since"><b>Rebuild differs from the approved image</b>
+    ${bad.map(x => `<div class="small"><code>${esc(x.key)}</code> ${x.approved ? `${esc(x.approved)} → ` : "new "}${esc(x.fingerprint)}: ${esc(x.causes.join("; "))}</div>`).join("")}
+    ${files.map(f => `<button class="small pick" data-act="pick" data-page="pack" data-file="${esc(f)}" data-label="rebuild ${esc(f)}">Approve this rebuild (${esc(f)})</button>`).join(" ")}</div>`;
+}
+function sinceHtml(c) {  // previous release next to this build (when the release's PNGs are kept on this machine)
+  const r = c.release;
+  if (!r || r.category === "unchanged" || !$("f-since").checked) return "";
+  return `<div class="since"><b>Since ${esc(r.previous || "the first release")}</b>${r.pieces.filter(p => p.category !== "unchanged").map(p => `
+    <div class="small"><code>${esc(p.key)}</code> ${esc(RELEASE_TEXT[p.category])}: ${esc(p.before || "–")} → ${esc(p.after || "–")}</div>
+    <div class="row">${p.before_img ? fig(p.before_img, {head: "previous release", label: ""}) : (p.before ? empty("previous release", "not kept on this machine: fingerprint " + p.before) : "")}
+      ${p.after_img ? fig(p.after_img, {head: "this build", label: ""}) : (p.after ? "" : empty("this build", "removed"))}</div>`).join("")}</div>`;
 }
 function familyHtml(f) {
   if (f.size === 1) return cardHtml(f.cards[0]);

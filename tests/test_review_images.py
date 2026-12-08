@@ -94,7 +94,7 @@ def imgdir(tmp_path, monkeypatch):
 
 def imageset(imgdir):
     d, tex = imgdir
-    return im.ImageSet(d, textures=tex)
+    return im.ImageSet(d, textures=tex, approved=d.parent / "fps.json", releases=d.parent / "releases")
 
 
 def by_id(cards):
@@ -496,3 +496,65 @@ def test_manifest_tool_round_trips_and_a_stale_manifest_is_ignored(imgdir):
     st = page.stat()
     os.utime(page, (st.st_atime, st.st_mtime + 10))  # the page was rewritten after the manifest
     assert len(im.page_manifest("E2", page)["areas"]) == 2
+
+
+# --- fingerprints and the last release (issue #81) ---------------------------------------------------------------
+
+GO = f"{A}@1,1,8,3"  # the piece key of Text_go-label.png
+
+
+def built_fps(pack, fingerprint="b" * 16):
+    from sdvet import image_fingerprints as fp
+    (pack / fp.BUILT).write_text(json.dumps({"version": 1, "areas": {GO: {
+        "card": f"{A}@0,0,10,5", "file": "Text_go-label.png", "fingerprint": fingerprint, "recipe": "r",
+        "engine": "e", "fonts": "f", "source": "s", "status": "changed", "causes": ["recipe change (tools/x.py)"]}}}))
+
+
+def test_a_rebuild_that_differs_needs_review_and_approving_it_stores_the_fingerprint(imgdir, tmp_path):
+    from sdvet import image_fingerprints as fp
+    d, tex = imgdir
+    built_fps(tex.parent)
+    fp.save({GO: {"card": f"{A}@0,0,10,5", "fingerprint": "a" * 16}}, d.parent / "fps.json")
+    store = Store(tmp_path / "s.db")
+    images = im.Images(store.db, imageset(imgdir), sync_decisions=False)
+    card = by_id(images.cards())[f"{A}@0,0,10,5"]
+    assert card["status"] == "wip" and "rebuild differs" in card["why"][0] and "recipe change" in card["why"][0]
+    assert card["fingerprints"][0]["status"] == "changed"
+    st, res = images.save({"area": f"{A}@0,0,10,5", "action": "approve",
+                           "choice": {"page": "pack", "file": "Text_go-label.png", "label": "rebuild"}})
+    assert st == 200 and res["fingerprints_approved"] == [GO]
+    assert fp.load(d.parent / "fps.json")[GO]["fingerprint"] == "b" * 16
+    assert res["card"]["status"] == "in_pack"
+
+
+def test_picking_an_e2_render_stores_its_fingerprints(imgdir, tmp_path):
+    from sdvet import image_fingerprints as fp
+    d, _ = imgdir
+    rep = json.loads((d / "previews" / "E2" / "report.json").read_text())
+    rep["areas"][0]["options"][0].update(file="g00a00.c0.png", fingerprints={"Maps/spring_village@10,10,20,8": "c" * 16})
+    (d / "previews" / "E2" / "report.json").write_text(json.dumps(rep))
+    images = im.Images(Store(tmp_path / "s.db").db, imageset(imgdir), sync_decisions=False)
+    st, res = images.save({"area": "Maps/spring_village@10,10,20,8", "action": "approve",
+                           "choice": {"page": "E2", "file": "g00a00.c0.png", "label": "LAUD"}})
+    assert st == 200 and res["fingerprints_approved"] == ["Maps/spring_village@10,10,20,8"]
+    rec = fp.load(d.parent / "fps.json")["Maps/spring_village@10,10,20,8"]
+    assert rec["fingerprint"] == "c" * 16 and rec["card"] == "Maps/spring_village@10,10,20,8"
+
+
+def test_since_last_release_shows_the_previous_image_next_to_the_new_one(imgdir):
+    from sdvet import image_release as ir
+    d, tex = imgdir
+    built_fps(tex.parent)
+    ir.write_manifest("0.1.0", {GO: {"card": f"{A}@0,0,10,5", "file": "Text_go-label.png", "fingerprint": "a" * 16,
+                                     "source": "s", "recipe": "r"}}, d.parent / "releases")
+    cards = im.build_cards(imageset(imgdir).load())
+    rel = by_id(cards)[f"{A}@0,0,10,5"]["release"]
+    assert rel["previous"] == "0.1.0" and rel["category"] == "changed"
+    p = rel["pieces"][0]
+    assert (p["before"], p["after"]) == ("a" * 16, "b" * 16)
+    assert p["before_img"] is None and p["after_img"]["src"] == "/img/pack/Text_go-label.png"
+    assert [c["id"] for c in im.filter_cards(cards, since="1")] == [f"{A}@0,0,10,5"]
+    (d / "releases" / "0.1.0").mkdir(parents=True)
+    (d / "releases" / "0.1.0" / "Text_go-label.png").write_bytes(b"\x89PNG old")
+    rel = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@0,0,10,5"]["release"]
+    assert rel["pieces"][0]["before_img"]["src"] == "/img/release/0.1.0/Text_go-label.png"

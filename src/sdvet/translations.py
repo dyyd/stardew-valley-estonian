@@ -53,6 +53,7 @@ EXPORT_DIR = ROOT / "data" / "translations"
 TEXT = "text"
 IMAGES_FILE = "images.json"
 HASHES_FILE = "source-hashes.json"  # sdvet.update_check
+FINGERPRINTS_FILE = "image-fingerprints.json"  # sdvet.image_fingerprints: approved pixels of the packaged images
 ENGINE = "claude-opus-5-5"  # same as build.ENGINE (not imported: build imports the whole pipeline)
 STALE_ENGINE = "import-stale"
 STALE_PROBLEM = "stale-source"
@@ -273,10 +274,14 @@ def validate(out: Path = EXPORT_DIR) -> list[str]:
     for path in files:
         errs += validate_file(path, out)
     extra = [p for p in out.rglob("*") if p.is_file() and p.parent != out / TEXT and TEXT not in p.relative_to(out).parts
-             and p.name not in (IMAGES_FILE, HASHES_FILE)]
+             and p.name not in (IMAGES_FILE, HASHES_FILE, FINGERPRINTS_FILE)]
     errs += [f"{p.relative_to(out).as_posix()}: unexpected file in the export" for p in extra]
     if (out / IMAGES_FILE).exists():
         errs += validate_images(out / IMAGES_FILE)
+    if (out / FINGERPRINTS_FILE).exists():
+        from sdvet import image_fingerprints  # noqa: PLC0415
+
+        errs += image_fingerprints.validate(out / FINGERPRINTS_FILE)
     return errs
 
 

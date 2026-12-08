@@ -178,8 +178,10 @@ def test_columns_reads_rows_below_999(tmp_path):
 
 
 def test_every_clean_region_has_a_recipe():
+    import image_clean_inpack
     have = {r.region for r in e2.recipes()}
-    assert sorted(set(image_clean.by_region()) - have) == []
+    shipped = {r.region for r in image_clean_inpack.RECIPES}  # drawn by the shipped recipes (issue #81)
+    assert sorted(set(image_clean.by_region()) - have - shipped) == []
 
 
 def test_option_bases_are_alternative_clean_bases():

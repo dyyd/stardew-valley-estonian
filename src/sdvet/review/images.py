@@ -388,6 +388,9 @@ def derive_status(f: dict) -> tuple[str, list[str]]:
     d = f.get("decision") or None
     act = d["action"] if d else None
     by = f" ({d.get('reviewer') or 'review tool'}, {str(d.get('created') or '')[:10]})" if d else ""
+    if f.get("shipped") and f.get("fp_changed"):
+        return "wip", ["rebuild differs from the approved image (needs review: approve or pick again): "
+                       + "; ".join(f["fp_changed"])]
     if f.get("shipped"):
         return "in_pack", ["shipped patch: " + ", ".join(sorted(set(f["shipped"])))]
     if f.get("kind") == "done":
@@ -513,7 +516,11 @@ class ImageSet:
     holding the phase pages (default ``<images>/previews``); ``textures``: pack_assets/textures.json."""
 
     def __init__(self, images: Path | None, pages: list[Path] | None = None, textures: Path | None = None,
-                 pack: Path | None = None):
+                 pack: Path | None = None, approved: Path | None = None, releases: Path | None = None):
+        from sdvet import image_fingerprints, image_release  # noqa: PLC0415
+
+        self.approved = (approved or image_fingerprints.APPROVED).expanduser()
+        self.releases = (releases or image_release.RELEASES).expanduser()
         self.images = find_images(images)
         roots = [p.expanduser() for p in pages or []]
         self.page_roots = roots or default_page_roots(self.images)
@@ -527,6 +534,7 @@ class ImageSet:
         if self.images:
             out["crops"] = self.images / "crops"
             out["clean"] = self.images / "clean"
+            out["release"] = self.images / "releases"  # the PNGs of earlier releases (sdvet.image_release.archive)
         return out
 
     def page_paths(self) -> dict[str, Path]:
@@ -536,7 +544,9 @@ class ImageSet:
         files = []
         if self.images:
             files += [self.images / n for n in ("inventory.json", "transcriptions.json", "decisions.json")]
-        files += [self.textures, TOOLS / "image_areas_e.py"]
+        files += [self.textures, TOOLS / "image_areas_e.py", self.pack / "fingerprints.json", self.approved]
+        if self.releases.is_dir():
+            files += sorted(self.releases.iterdir())
         pages = self.page_paths()
         for p in pages.values():
             files += [p, p.parent / "manifest.json", p.parent / "report.json"]
@@ -570,8 +580,18 @@ class ImageSet:
                                "report": _load_json(path.parent / "report.json") if path.name == "index.html" else None}
             except OSError as e:
                 notes.append(f"cannot read page {name}: {e}")
-        data = {"pack": self.pack, "clean": self.images / "clean" if self.images else None, "inventory": inv, "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
-                "pages": pages, "notes": notes}
+        from sdvet import image_fingerprints, image_release  # noqa: PLC0415
+
+        built = image_fingerprints.load(self.pack / image_fingerprints.BUILT)
+        if not built:
+            notes.append(f"no {self.pack / image_fingerprints.BUILT}: run tools/make_textures.py to check the packaged "
+                         "images against their approved fingerprints")
+        since = image_release.since_last_release(built, self.releases) if built else {"previous": None, "areas": {}}
+        prev_dir = (self.images / "releases" / since["previous"]) if self.images and since["previous"] else None
+        data = {"pack": self.pack, "clean": self.images / "clean" if self.images else None, "inventory": inv,
+                "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
+                "pages": pages, "notes": notes, "built_fps": built, "approved_fps": image_fingerprints.load(self.approved),
+                "since": since, "release_dir": prev_dir}
         self._cache = {"stamp": stamp, "data": data}
         return data
 
@@ -687,7 +707,10 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         cand_pages += sorted(p for p in pages if p not in PAGE_ORDER and any(
             i["role"] == "candidate" for a in pages[p] for i in a.get("images", [])))
         open_rows = [x for x in fb if x["open"]]
-        facts = {"shipped": shipped.get(cid, []), "kind": e.get("kind"), "fit": e.get("fit"), "decision": dec,
+        fps = card_fingerprints(cid, data)
+        facts = {"fp_changed": [f"{x['key']}: {'; '.join(x['causes']) or 'differs'}" for x in fps
+                                if x["status"] != "approved"],
+                 "shipped": shipped.get(cid, []) or [x["file"] for x in fps if x.get("file")], "kind": e.get("kind"), "fit": e.get("fit"), "decision": dec,
                  "e2": e2_status.get(cid),
                  "e2_approved": e2_approved.get(cid, []), "not_fitting": any(g in not_fitting for g in rids),
                  "candidates": cand_pages, "open_changes": any(x["action"] == "changes" for x in open_rows)}
@@ -765,10 +788,49 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "images": {"en": en, "official": official, "current": current, "groups": groups},
             "areas": areas, "clean_missing": not any(a["clean"] for a in areas),
             "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
+            "fingerprints": fps, "release": card_release(cid, data),
         })
     cards.sort(key=lambda c: (c["sheet"], c["id"]))
     assign_families(cards)
     return cards
+
+
+RELEASE_ORDER = ("changed", "upstream", "new", "removed", "unchanged")  # the card's category: the first one any
+# of its pieces has
+
+
+def card_fingerprints(cid: str, data: dict) -> list[dict]:
+    """The packaged pieces of a card (pack_assets/fingerprints.json, sdvet.image_fingerprints) with their built and
+    approved fingerprints: ``status`` approved | changed | new, ``causes`` from make_textures' check."""
+    built, approved = data.get("built_fps") or {}, data.get("approved_fps") or {}
+    out = []
+    for k, b in built.items():
+        if b.get("card") != cid:
+            continue
+        a = approved.get(k, {}).get("fingerprint")
+        status = "approved" if a == b["fingerprint"] else ("new" if a is None else "changed")
+        out.append({"key": k, "file": b.get("file"), "fingerprint": b["fingerprint"], "approved": a,
+                    "status": status, "causes": b.get("causes", []) if status != "approved" else []})
+    return out
+
+
+def card_release(cid: str, data: dict) -> dict | None:
+    """The card against the last release (sdvet.image_release.since_last_release): its category and, per piece,
+    the fingerprints before and after, the previous image when the release's PNGs are kept locally
+    (``<images>/releases/<version>/``) and the current one."""
+    since = data.get("since") or {}
+    pieces = [dict(v, key=k) for k, v in (since.get("areas") or {}).items() if v.get("card") == cid]
+    if not pieces:
+        return None
+    prev_dir, pack, pv = data.get("release_dir"), data.get("pack"), since.get("previous")
+    for x in pieces:
+        f = x.get("file")
+        x["before_img"] = (_img("release", f"{pv}/{f}", f"release {pv}", scale=4, native=True)
+                           if f and prev_dir and (prev_dir / f).is_file() else None)
+        x["after_img"] = (_img("pack", f, "this build", scale=4, native=True)
+                          if f and pack and (pack / f).is_file() else None)
+    cat = next(c for c in RELEASE_ORDER if any(x["category"] == c for x in pieces))
+    return {"previous": pv, "category": cat, "pieces": pieces}
 
 
 def png_size(path: Path) -> tuple[int, int] | None:
@@ -1067,6 +1129,8 @@ class Images:
         parent = body.get("parent")
         fid = self.fb.add(area, action, text=text, choice=choice, parent=int(parent) if parent else None,
                           meta=meta, reviewer=str(body.get("reviewer") or REVIEWER))
+        fingerprinted = self.record_fingerprints(card, choice, str(body.get("reviewer") or REVIEWER)) \
+            if action == "approve" else []
         written = 0
         if self.sync and action in ("approve", "keep"):
             written = write_decisions(self.fb, self.set.images / "decisions.json", self.cards())
@@ -1077,7 +1141,35 @@ class Images:
             except Exception as e:  # noqa: BLE001 - the feedback is saved; the mirror catches up at the next sync
                 synced = {"error": f"image rows not synced: {e}"}
         card = next(c for c in self.cards() if c["id"] == area)
-        return 200, {"saved": fid, "decisions_written": written, "card": card, "synced": synced}
+        return 200, {"saved": fid, "decisions_written": written, "card": card, "synced": synced,
+                     "fingerprints_approved": fingerprinted}
+
+    def record_fingerprints(self, card: dict, choice: dict | None, by: str) -> list[str]:
+        """Store the approved fingerprints of what the owner approved or picked (issue #81) in
+        data/translations/image-fingerprints.json: the card's packaged pieces when the approval is of the image in
+        the pack (no choice, or a pick of a packaged file), else the picked E2 render's own fingerprints (its
+        report.json). Returns the piece keys whose approved fingerprint changed."""
+        from sdvet import image_fingerprints as fp  # noqa: PLC0415
+
+        data = self.set.load()
+        approved = fp.load(self.set.approved)
+        built = data.get("built_fps") or {}
+        files = {x["file"] for x in card.get("fingerprints") or []}
+        changed: list[str] = []
+        if choice is None or choice.get("file") in files or choice.get("page") == "pack":
+            keys = [x["key"] for x in card.get("fingerprints") or []]
+            changed = fp.approve(approved, built, keys, by)
+        elif choice.get("page"):
+            rep = (data["pages"].get(choice["page"]) or {}).get("report") or {}
+            for a in rep.get("areas", []):
+                for o in a.get("options", []):
+                    if o.get("file") == choice.get("file"):
+                        for k, v in (o.get("fingerprints") or {}).items():
+                            if fp.approve_fingerprint(approved, k, v, by, card=card["id"]):
+                                changed.append(k)
+        if changed:
+            fp.save(approved, self.set.approved)
+        return changed
 
     def resolve(self, body: dict) -> tuple[int, dict]:
         try:
@@ -1102,10 +1194,13 @@ class Images:
 
 
 def filter_cards(cards: list[dict], status: str = "", sheet: str = "", phase: str = "", open: str = "",
-                 q: str = "") -> list[dict]:
+                 q: str = "", since: str = "") -> list[dict]:
+    """``since``: only cards that are new, changed, changed upstream or removed since the last release."""
     q = q.lower().strip()
     out = []
     for c in cards:
+        if since and (not c.get("release") or c["release"]["category"] == "unchanged"):
+            continue
         if status and c["status"] not in status.split(","):
             continue
         if sheet and sheet not in c["assets"]:

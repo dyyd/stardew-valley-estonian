@@ -162,7 +162,8 @@ def test_pack_with_glyph_bundle_ships_both_modes_and_the_glyphs(tmp_path, capsys
     glyphs = glyph_bundle(tmp_path)
     out = tmp_path / "pack"
     main(["--groups", "ui,items,events", "--out", str(out), "--db", str(tmp_path / "s.db"),
-          "--content", str(content), "--assets", str(assets), "--images", str(images), "--glyphs", str(glyphs)])
+          "--content", str(content), "--assets", str(assets), "--images", str(images), "--glyphs", str(glyphs),
+          "--allow-changed-images"])
     log = capsys.readouterr().out
     assert "validation OK" in log and "warning: no glyph bundle" not in log
     changes, files = read_pack(out)
@@ -196,7 +197,8 @@ def test_missing_glyph_bundle_builds_a_fallback_only_pack(tmp_path, capsys):
     assets, images = fake_assets(tmp_path)
     out = tmp_path / "pack"
     args = ["--groups", "ui,items,events", "--out", str(out), "--db", str(tmp_path / "s.db"), "--content",
-            str(content), "--assets", str(assets), "--images", str(images), "--glyphs", str(tmp_path / "none")]
+            str(content), "--assets", str(assets), "--images", str(images), "--glyphs", str(tmp_path / "none"),
+            "--allow-changed-images"]
     main(args)
     log = capsys.readouterr().out
     assert "warning: no glyph bundle" in log and "fallback-only" in log and "validation OK" in log

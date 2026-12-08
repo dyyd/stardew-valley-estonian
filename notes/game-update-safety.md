@@ -125,7 +125,10 @@ nearby change shifts or orphans the mapping), **dangerous** (an old pack can dam
   changed" and "sheet pixels changed". A changed area means: redo that area; a changed sheet with unchanged areas is
   usually harmless (another sprite was edited).
 - **Do**: re-run `tools/make_textures.py` (recipes cut from the new art), look at every changed area before
-  releasing.
+  releasing. Since issue #81 this is enforced: every packaging run rebuilds the images and compares them with their
+  approved fingerprints (`data/translations/image-fingerprints.json`); an area drawn on changed art fails with
+  "new game art" and must be approved again in the Images tab, and the release lists it as "game art changed
+  upstream".
 
 ### Custom font glyphs (š ž „ “ ” … –) and font sheets: fairly safe
 

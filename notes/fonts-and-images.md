@@ -162,3 +162,31 @@
   takes art for text, and big hand-lettered titles come out as blobs. The page marks those and shows the official
   variants; they need hand recipes. The usable ones are mostly the game-font areas (ControllerMaps, the Joja form
   lines in SmallFont), small single letters and simple labels.
+
+## Reproducible rebuilds, fingerprints and release review (issue #81, 2026-12-08)
+- Every packaged image is rebuilt on every packaging run from its clean base plus its recipe: `tools/make_textures.py`
+  empties its output first, `sdvet.build` runs it before every build (`build.prepare_textures`), and a release always
+  builds fresh or checks a reused pack's images. Nothing from an earlier run ships again.
+- The 32 in-pack cards (59 regions, also the winter KINO sign that has no card) have clean bases in
+  `tools/image_clean_inpack.py`. Text areas: the English letters removed exactly as the shipped recipe cleared them,
+  with the decorations kept in place (birds, flowers, stars, leaf and snow dots); the recipe moves decorations itself
+  (`TextArea.moves` lifts them off the clean base). Title buttons: `make_textures`' own label clearing. Drawn letters
+  (health T, railroad T, desert festival sign) and the official-variant copies (intro sign, skip button, mail marker)
+  overwrite their whole box, so their base is a `Vote` of the variants, for a later text only. All shipped areas
+  now draw on the clean base (`on_clean`), and the rebuild gives the shipped pixels exactly: all 52 PNGs were
+  byte-identical before and after. 14 bases are marked uncertain ("Needs a closer look"); the owner reviews them.
+- Fingerprint = `update_check.pixel_hash` of the decoded RGBA pixels and size, per piece: an `EditImage` patch
+  (`<target>@x,y,w,h`), a card region of a whole-sheet `Load` (title buttons), or `LanguageButton`. Approved ones are
+  in `data/translations/image-fingerprints.json` (seeded with what shipped before #81), with what each was built from:
+  `recipe`, `engine`, `fonts` and `source` (the target sheet and its variants). `make_textures` writes the built ones
+  to `pack_assets/fingerprints.json` and fails on any difference, naming the cause (recipe, font, game art checked
+  against `source-hashes.json`, rendering code, or unknown). `--allow-changed` / `--allow-changed-images`: local
+  testing only.
+- The Images tab: a shipped card whose rebuild differs is "WIP" with the cause and an "Approve this rebuild" button.
+  Approving or picking stores the fingerprint: the packaged pieces, or the picked E2 render's own fingerprints
+  (`report.json` options carry `fingerprints` at 1x).
+- Releases write `data/releases/images-<version>.json` (hashes only: commit it) and print the comparison with the
+  previous one (new, changed, game art changed upstream, removed, unchanged). They refuse while a new or changed area
+  isn't approved. The release PNGs are kept in `<images>/releases/<version>/` so the Images tab's "Since last release"
+  filter can show the previous image next to the new one; otherwise it shows the fingerprints and the current image.
+  `python -m sdvet.image_release compare` runs the comparison without releasing.

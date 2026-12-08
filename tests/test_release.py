@@ -10,7 +10,16 @@ import pytest
 
 from sdvet import build, release
 
-PNG = b"\x89PNG\r\n\x1a\n" + b"\0" * 16
+Image = pytest.importorskip("PIL.Image")
+
+
+def _png() -> bytes:
+    buf = io.BytesIO()
+    Image.new("RGBA", (174, 78), (10, 20, 30, 255)).save(buf, "PNG")
+    return buf.getvalue()
+
+
+PNG = _png()
 
 
 def make_pack(path, version="0.1.0-alpha.1"):
@@ -149,8 +158,19 @@ def test_release_from_a_reused_build_writes_zip_checksum_and_notes(tmp_path, mon
     db.write_bytes(b"")
     os.utime(pack / "content.json", (time.time() + 100, time.time() + 100))
     monkeypatch.setattr(release, "progress_table", lambda db: "| | Translated |\n|---|---|")
+    approved, releases = tmp_path / "fps.json", tmp_path / "releases"
+    with pytest.raises(release.ReleaseError, match="LanguageButton"):  # no approved fingerprint yet
+        release.make_release("0.1.0-alpha.1", db, tmp_path / "content", tmp_path / "dist", reuse=pack,
+                             licence=licence, approved=approved, releases=releases)
+    from sdvet import image_fingerprints as fp
+    fp.save({"LanguageButton": {"card": None, "file": "LanguageButton.png",
+                                "fingerprint": fp.pixel_hash(Image.open(pack / "assets" / "LanguageButton.png"))}},
+            approved)
     out = release.make_release("0.1.0-alpha.1", db, tmp_path / "content", tmp_path / "dist", reuse=pack,
-                               licence=licence)
+                               licence=licence, approved=approved, releases=releases)
+    manifest = json.loads(out["images"].read_text())
+    assert out["images"] == releases / "images-0.1.0-alpha.1.json"
+    assert list(manifest["areas"]) == ["LanguageButton"] and manifest["version"] == "0.1.0-alpha.1"
     assert out["zip"].name == "EestiKeel-0.1.0-alpha.1.zip"
     zf = zipfile.ZipFile(out["zip"])
     m = json.loads(zf.read("[CP] Eesti keel/manifest.json"))
@@ -167,7 +187,7 @@ def test_release_from_a_reused_build_writes_zip_checksum_and_notes(tmp_path, mon
     assert json.loads((pack / "manifest.json").read_text())["Version"] == "0.0.1"  # the reused build is untouched
     with pytest.raises(release.ReleaseError, match="licence"):
         release.make_release("0.1.0", db, tmp_path / "content", tmp_path / "dist", reuse=pack,
-                             licence=tmp_path / "missing.md")
+                             licence=tmp_path / "missing.md", approved=approved, releases=releases)
 
 
 def test_leftover_placeholder_in_fields_edit(tmp_path):
