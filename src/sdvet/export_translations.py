@@ -58,12 +58,12 @@ def main(argv: list[str] | None = None) -> None:
     content = paths.find_content(a.content)
     from sdvet import update_check
 
-    if paths.has_images(content) and update_check.textures_available():
+    if paths.has_images(content):
         hashes = update_check.source_hashes(content, images or update_check.load_images(a.out))
         if update_check.write_hashes(a.out, hashes):
             print(f"source hashes refreshed: {a.out / update_check.HASHES_FILE}")
     else:
-        print("note: game images or textures.json not found: source-hashes.json left as it is")
+        print("note: game images not found (--content): source-hashes.json left as it is")
     errs = translations.validate(a.out)
     if errs:
         sys.exit(f"export is not well-formed: {errs[:5]}")

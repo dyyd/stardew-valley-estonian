@@ -318,3 +318,43 @@ def test_phrases_leave_a_region_listed_by_area_to_the_recipe_check():
     row = {"key": "S/p@0,0,9,9", "regions": ["S/p@0,0,9,9"], "en": "Join in / work", "et": "töö", "status": "approved"}
     assert phrases.check_rows(ps, [row]) == []
     assert len(phrases.check_rows([{**ps[0], "images": []}], [row])) == 1
+
+
+# --- source hashes: the same complete set on every machine ---------------------------------------------------------
+
+
+def test_images_json_lists_every_region_and_update_check_tracks_them(tmp_path):
+    from sdvet import update_check
+
+    store = Store(tmp_path / "s.db")
+    images_sync.sync_rows(store, {("Maps/fall_x", "Maps/fall_x@1,1,4,4"): {
+        "asset": "Maps/fall_x", "key": "Maps/fall_x@1,1,4,4", "en": "SIGN", "et": "SILT", "status": "in_pack",
+        "source": "recipe", "regions": json.dumps(["Maps/fall_x@1,1,4,4", "Maps/winter_x@1,1,4,5"]), "why": "[]"}})
+    images = translations.image_data(store)
+    assert images["areas"]["Maps/fall_x@1,1,4,4"]["regions"] == ["Maps/winter_x@1,1,4,5"]
+    areas, sheets = update_check.tracked([{"action": "Load", "target": "Minigames/Whole", "area": None}], images)
+    assert areas == {"Maps/fall_x@1,1,4,4", "Maps/winter_x@1,1,4,5"}
+    assert {"Maps/fall_x", "Maps/winter_x", "Minigames/Whole"} <= sheets
+
+
+def test_whole_sheet_loads_match_make_textures():
+    import re
+
+    from sdvet import update_check
+
+    src = (ROOT / "tools" / "make_textures.py").read_text(encoding="utf-8")
+    loads = set(re.findall(r'save\([^\n]*"(\w+/\w+)", "Load"\)', src))
+    assert loads and loads == set(update_check.WHOLE_SHEETS)
+
+
+def test_committed_source_hashes_cover_every_area():
+    """The committed hashes have every region images.json lists and every area a shipped text recipe draws over
+    (made from the recipes, not from a machine's generated textures.json)."""
+    from sdvet import update_check
+
+    hashes = json.loads((ROOT / "data" / "translations" / "source-hashes.json").read_text(encoding="utf-8"))
+    images = json.loads((ROOT / "data" / "translations" / "images.json").read_text(encoding="utf-8"))
+    want = {r for k, a in images["areas"].items() for r in [k, *a.get("regions", [])]}
+    want |= {update_check.area_id(p["target"], p["area"]) for p in im.recipe_patches()[0] if p.get("id")}
+    assert want - set(hashes["areas"]) == set()
+    assert {update_check.parse_area(a)[0] for a in want} | set(update_check.WHOLE_SHEETS) <= set(hashes["images"])

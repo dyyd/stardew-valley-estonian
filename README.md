@@ -363,8 +363,10 @@ game can rebuild the same pack and keep improving it:
   `untranslated` holds the hashes of the asset's other rows. No English or official-translation text.
 - `images.json`: the image areas' texts, exported from the database's image rows (area → action, status, Estonian,
   source; `python -m sdvet.images_sync` first), without the English.
-- `source-hashes.json`: pixel hashes of every image area the pack draws over or has a decision for, of the patched
-  sheets and the font files, and the row count of every English asset (for `sdvet.update_check`).
+- `source-hashes.json`: pixel hashes of every image area the pack draws over (from the recipes in git) and of every
+  region of every area in `images.json` (seasonal copies included), of those sheets with their official variants and
+  of the font files, and the row count of every English asset (for `sdvet.update_check`). Any machine with the
+  unpacked game (`--content`) writes the same file; `textures.json` is not needed.
 
 **After every review round** the coordinator runs the export and commits the diff (git history is the changelog):
 

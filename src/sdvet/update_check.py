@@ -15,7 +15,8 @@ without touching any database,
   language variants), and the font files the glyph bundle is made from.
 
 Exit status 0 when nothing differs, 1 otherwise. ``source-hashes.json`` holds hashes only (no pixels, no text); it is
-refreshed by ``sdvet.export_translations`` (or ``--write``) from the current game files and ``textures.json``.
+refreshed by ``sdvet.export_translations`` (or ``--write``) from the current game files, the recipes in git
+(``recipe_textures``, never the generated textures.json) and images.json, so every machine writes the same file.
 See ``notes/game-update-safety.md`` for what each kind of change means and what to do.
 """
 
@@ -37,6 +38,8 @@ FONT_IMAGES = ("Fonts/SpriteFont1", "Fonts/SmallFont", "Fonts/tinyFont", "LooseS
 FONT_DATA = ("Fonts/SpriteFont1", "Fonts/SmallFont", "Fonts/tinyFont")
 # Sheets make_textures.py cuts letters or buttons from besides the patched targets.
 EXTRA_IMAGES = ("LooseSprites/LanguageButtons",)
+# Sheets tools/make_textures.py replaces as a whole ("Load" in write_all; the language button has no target).
+WHOLE_SHEETS = ("Minigames/TitleButtons",)
 
 
 def _h(data: bytes) -> str:
@@ -67,16 +70,28 @@ def area_id(asset: str, area) -> str:
 # --- what to hash ----------------------------------------------------------------------------------------------
 
 
-def textures_available() -> bool:
-    from sdvet.build import PACK_ASSETS
+def recipe_textures(content: Path) -> list[dict]:
+    """What the pack patches, from the recipes in git: the text areas of tools/image_areas*.py
+    (``sdvet.review.images.recipe_patches``), the official-variant copies of make_textures.VARIANT_PATCHES (their
+    areas worked out from ``content`` exactly as make_textures does) and the whole-sheet loads. The same on every
+    machine, unlike the generated textures.json (issue #76). Raises when the recipes can't be read (Pillow
+    missing, a tool mid-edit): the hashes must not silently lose areas."""
+    from sdvet.review.images import _tool_modules, recipe_patches
 
-    return (PACK_ASSETS / "textures.json").is_file()
+    patches, note = recipe_patches()
+    if not patches:
+        raise RuntimeError(note)
+    _tool_modules()
+    import make_textures
 
-
-def load_textures() -> list[dict]:
-    from sdvet.build import load_textures as _load
-
-    return _load()
+    out = [p for p in patches if p.get("id")]  # the text areas; variant copies below, with their real areas
+    for name, asset, variant, window in make_textures.VARIANT_PATCHES:
+        try:
+            _, (x0, y0, x1, y1) = make_textures.variant_patch(content, asset, variant, window)
+        except (OSError, make_textures.TextureError):
+            continue  # the sheet or its variant is gone: the sheet hashes report it
+        out.append({"file": name, "target": asset, "action": "EditImage", "area": [x0, y0, x1 - x0, y1 - y0]})
+    return [*out, *({"action": "Load", "target": s, "area": None} for s in WHOLE_SHEETS)]
 
 
 def load_images(out: Path) -> dict:
@@ -85,8 +100,9 @@ def load_images(out: Path) -> dict:
 
 
 def tracked(textures: list[dict], images: dict) -> tuple[set[str], set[str]]:
-    """(area ids, sheet assets) to hash: every EditImage area and decided image area; every patched or decided sheet
-    (whole-image Loads included), the extra letter sources and the font sheets."""
+    """(area ids, sheet assets) to hash: every EditImage area the pack draws over and every region of every image
+    area in images.json (the area id and its ``regions``: the seasonal copies, the same icon elsewhere); every
+    patched or listed sheet (whole-sheet Loads included), the extra letter sources and the font sheets."""
     areas, sheets = set(), set(EXTRA_IMAGES) | set(FONT_IMAGES)
     for t in textures:
         if not t.get("target"):
@@ -94,9 +110,10 @@ def tracked(textures: list[dict], images: dict) -> tuple[set[str], set[str]]:
         sheets.add(t["target"])
         if t["action"] == "EditImage" and t.get("area"):
             areas.add(area_id(t["target"], t["area"]))
-    for a in images.get("areas", {}):
-        areas.add(a)
-        sheets.add(parse_area(a)[0])
+    for a, entry in images.get("areas", {}).items():
+        for r in [a, *((entry or {}).get("regions") or [])]:
+            areas.add(r)
+            sheets.add(parse_area(r)[0])
     return areas, sheets
 
 
@@ -121,7 +138,7 @@ def source_hashes(content: Path, images: dict, textures: list[dict] | None = Non
     for the current game."""
     from PIL import Image
 
-    textures = load_textures() if textures is None else textures
+    textures = recipe_textures(content) if textures is None else textures
     areas, sheets = tracked(textures, images)
     cache = {}
 
