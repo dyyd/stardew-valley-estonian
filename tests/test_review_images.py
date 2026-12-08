@@ -2,6 +2,7 @@
 the feedback API and decisions.json sync. Invented areas and texts only (never game text or art)."""
 
 import json
+import re
 import threading
 import urllib.error
 import urllib.request
@@ -83,6 +84,8 @@ def imgdir(tmp_path, monkeypatch):
         (d / "previews" / page).mkdir(parents=True)
         (d / "previews" / page / "index.html").write_text(html)
         (d / "previews" / page / "g00a00.c0.png").write_bytes(b"\x89PNG fake")
+        for src in re.findall(r'src="([^"]+)"', html):  # every render the page names is on disk
+            (d / "previews" / page / src).write_bytes(b"\x89PNG fake")
     (d / "previews" / "E2" / "report.json").write_text(json.dumps(E2_REPORT))
     pack = tmp_path / "pack"
     pack.mkdir()
@@ -160,6 +163,7 @@ def test_manifest_json_wins_over_the_html(imgdir):
     (d / "previews" / "D" / "manifest.json").write_text(json.dumps({"version": 1, "areas": [
         {"anchor": "x", "regions": [f"{A}@40,40,10,5"], "images": [
             {"file": "m.png", "role": "candidate", "label": "VAIT", "fits": True}]}]}))
+    (d / "previews" / "D" / "m.png").write_bytes(b"\x89PNG fake")
     c = by_id(im.build_cards(imageset(imgdir).load()))[f"{A}@40,40,10,5"]
     assert c["status"] == "wip" and c["phases"] == ["D"]
     assert c["images"]["groups"][0]["images"][0]["src"] == "/img/page/D/m.png"

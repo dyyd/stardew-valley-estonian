@@ -6,6 +6,8 @@ Usage:
     uv run python -m sdvet.export_translations --check [--out data/translations]
 
 Run it after a review round and commit the result: ``git diff data/`` shows exactly which shipped lines changed.
+On a machine without the master database (the VM's checkout is pull-only), ``python -m sdvet.sync_from_db`` runs it
+on the database restored from the ``db-backup`` branch (notes/db-sync.md).
 The format is described in ``sdvet.translations``. Only Estonian text, sources and hashes of the English are written;
 the database is read, never changed.
 

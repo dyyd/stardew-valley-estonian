@@ -137,3 +137,36 @@ def test_dry_run_summary_apply_and_delete(imgdir, tmp_path, capsys):  # noqa: F8
     pr.main(["--db", str(db), "--images", str(d), "--apply", "--delete"])
     assert not (d / "previews" / "E2" / "stray.c8.png").exists()
     assert len(json.loads((arch / "manifest.json").read_text())) == 9
+
+
+def test_after_archiving_the_api_links_no_missing_file(imgdir, tmp_path):  # noqa: F811
+    """The older pages keep listing the archived renders; the cards must not link them (issue: VM run of #83)."""
+    d, _ = imgdir
+    fill(d)
+    db = tmp_path / "s.db"
+    Store(db).db.close()
+    pr.main(["--db", str(db), "--images", str(d), "--apply"])
+    assert (d / "previews" / "E2" / "index.html").exists() and not (d / "previews" / "E2" / "g00a00.c1.png").exists()
+    imageset = im.ImageSet(d, textures=d.parent / "pack" / "textures.json", approved=d.parent / "fps.json",
+                           releases=d.parent / "releases")
+    imgs = im.Images(Store(db).db, imageset, sync_decisions=False)
+    cards = imgs.listing()["cards"]
+
+    def srcs(x):
+        if isinstance(x, dict):
+            if isinstance(x.get("src"), str):
+                yield x["src"]
+            for v in x.values():
+                yield from srcs(v)
+        elif isinstance(x, list):
+            for v in x:
+                yield from srcs(v)
+
+    links = [s for s in srcs(cards) if s.startswith("/img/page/")]
+    assert links and all(imgs.static(s[len("/img/"):]) is not None for s in links)
+    sign = {i["file"]: i for i in by_id(cards)[SIGN]["areas"][0]["alternatives"]}
+    gone = sign["g00a00.c1.png"]
+    assert gone["src"] is None and gone["archived"] and gone["superseded"] and gone["state"] == "archived"
+    assert sign["g00a00.c0.png"]["src"] and not sign["g00a00.c0.png"].get("archived")
+    hist = [i for g in by_id(cards)[SIGN]["images"]["groups"] for i in g["images"] if i["file"] == "g00a00.c1.png"]
+    assert hist and all(i["src"] is None and i["archived"] for i in hist)  # the history keeps it, unlinked
