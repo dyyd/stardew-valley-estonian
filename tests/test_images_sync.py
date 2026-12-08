@@ -284,3 +284,37 @@ def test_phrases_check_sees_image_rows():
     diffs = phrases.check_rows(ps, rows_)
     assert [(d.where, d.open) for d in diffs] == [("image row S/b@1,1,1,1 (wip)", "later"),
                                                   ("image row S/c@2,2,1,1 (approved)", "")]
+
+
+def test_art_tokens_are_stored_as_shown_and_other_characters_are_rejected(imgdir, tmp_path, monkeypatch, capsys):  # noqa: F811
+    assert images_sync.readable("ｊga on elu parem. / Elu on parem. Ｊ") == "Jojaga on elu parem. / Elu on parem. Joja."
+    assert images_sync.bad_chars("Õun „hea“ – …") == [] and images_sync.bad_chars("ｊx Ж") == ["Ж", "ｊ"]
+    rec = images_sync.Recipes(words={"Text_go-label.png": "ｊ MINE"})
+    store, res = synced(imgdir, tmp_path / "s.db", rec=rec)
+    assert rows(store)[GO]["et"] == "Joja MINE" and res.bad_chars == []
+    monkeypatch.setattr(images_sync, "load_recipes", lambda e2=True: images_sync.Recipes(words={"Text_go-label.png": "MÏNЕ"}))
+    args = ["--db", str(tmp_path / "s.db"), "--images", str(imgdir[0]), "--textures", str(imgdir[1])]
+    images_sync.main(args)  # written (the mirror shows what the recipe draws) but reported
+    assert "bad characters" in capsys.readouterr().err
+    with pytest.raises(SystemExit):
+        images_sync.main([*args, "--check"])
+
+
+def test_committed_image_texts_have_only_estonian_characters():
+    areas = json.loads((ROOT / "data" / "translations" / "images.json").read_text(encoding="utf-8"))["areas"]
+    assert {k: images_sync.bad_chars(a.get("et")) for k, a in areas.items() if images_sync.bad_chars(a.get("et"))} == {}
+
+
+def test_hyphenated_line_breaks_are_one_word():
+    assert consistency.image_loose("Kal- / maar") == consistency.image_loose("Kalmaar") == "kalmaar"
+    assert consistency.image_joined("ZUZU / LINNA") == "ZUZULINNA"
+
+
+def test_phrases_leave_a_region_listed_by_area_to_the_recipe_check():
+    sys.path.insert(0, str(ROOT / "tools"))
+    import phrases  # noqa: PLC0415
+
+    ps = [{"id": "motto", "en": "Join in", "et": "Liitu", "images": [{"region": "S/p@0,0,9,9", "area": "e2-panel"}]}]
+    row = {"key": "S/p@0,0,9,9", "regions": ["S/p@0,0,9,9"], "en": "Join in / work", "et": "töö", "status": "approved"}
+    assert phrases.check_rows(ps, [row]) == []
+    assert len(phrases.check_rows([{**ps[0], "images": []}], [row])) == 1

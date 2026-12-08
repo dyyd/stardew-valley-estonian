@@ -10,7 +10,8 @@ Checks, without game files:
   breaks, hyphens and punctuation ignored (a sign may split a name over lines or show part of a title).
 - with ``--db``: the image rows of the translations DB (``sdvet.images_sync``, issue #76) too: every image area
   whose English has the phrase (letters only) has its Estonian, whether phrases.json lists the area or not (areas
-  kept in English and areas without a text are skipped). A listed area's ``open`` note applies here as well.
+  kept in English and areas without a text are skipped). A listed area's ``open`` note applies here as well; a
+  region listed with an ``area`` (one of several texts there) is left to the recipe check.
 A difference marked ``open`` in phrases.json waits for the owner: listed, not an error.
 """
 
@@ -92,8 +93,13 @@ def check_rows(phrases: list[dict], rows: list[dict]) -> list[Difference]:
         if not p["et"] or len(en) < 4:
             continue
         open_note = {i["region"]: i.get("open", "") for i in p.get("images", [])}
+        # a region listed with an ``area`` has several texts: the recipe check above compares that one TextArea, so
+        # the row (all the region's texts) is not compared as a whole
+        by_area = {i["region"] for i in p.get("images", []) if i.get("area")}
         for r in rows:
             if not r["et"] or r["status"] == "keep" or en not in letters(r["en"] or ""):
+                continue
+            if by_area & {r["key"], *r["regions"]}:
                 continue
             if not matches(r["et"], p["et"]):
                 note = next((open_note[g] for g in [r["key"], *r["regions"]] if open_note.get(g)), "")

@@ -33,7 +33,9 @@ Sync. Upserts every card's row, adds an ``image-sync`` edit when the Estonian ch
 has one), drops any other review, draft or score on an image row (nothing else may write them) and deletes the rows
 of areas that are gone. Idempotent: a second run changes nothing. It refuses to run without image cards (no
 inventory), so a server started without ``--images`` never empties the mirror. ``--dry-run`` lists the changes;
-``--check`` exits 1 when the DB differs from the pipeline (a shipped area's text first).
+``--check`` exits 1 when the DB differs from the pipeline (a shipped area's text first) or an image text has a
+character outside ``ALLOWED`` (a full-width letter, another script). The E2 recipes' art tokens (``Ｊ``/``ｊ``: the
+Joja wordmark kept as drawn) are stored as what they show, "Joja." / "Joja".
 
 Runs at the review server's start (with the Images tab), after every Images-tab decision, and in
 ``sdvet.release build``.
@@ -49,6 +51,28 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 from sdvet.db import IMAGE_GROUP, IMAGE_REVIEWER, Store, _hash
+
+# Letter-like tokens of the E2 recipes for art that is kept as drawn (tools/image_e2_minigames.py): the Joja
+# wordmark with its full stop (Ｊ) and without it, before a case ending (ｊ). The mirror stores what the player reads.
+ART_TOKENS = {"Ｊ": "Joja.", "ｊ": "Joja"}
+# Characters an image text may have: printable ASCII, the Estonian letters and the typographic marks the texts use.
+# Anything else (a full-width letter, a token the mirror does not know) is a problem: --check fails on it.
+ALLOWED = set(chr(c) for c in range(0x20, 0x7F)) | set("ÕÄÖÜŠŽõäöüšž„“”’–—…")
+
+
+def readable(text: str | None) -> str | None:
+    """An image text with the recipes' art tokens replaced by what they show (``ART_TOKENS``)."""
+    if text is None:
+        return None
+    for tok, shown in ART_TOKENS.items():
+        text = text.replace(tok, shown)
+    return text
+
+
+def bad_chars(text: str | None) -> list[str]:
+    """Characters of an image text outside ``ALLOWED`` (full-width letters, other scripts, control characters)."""
+    return sorted({c for c in text or "" if c not in ALLOWED})
+
 
 SOURCES = ("recipe", "transcription", "review-tool", "e2-recipe", "e2-report", "decisions-json", "decision",
            "e2-option", "proposal")
@@ -156,6 +180,7 @@ def expected_rows(cards: list[dict], rec: Recipes) -> dict[tuple[str, str], dict
     out = {}
     for c in cards:
         et, source = area_text(c, rec)
+        et = readable(et)
         en = c["texts"].get("en")
         out[c["sheet"], c["id"]] = {
             "asset": c["sheet"], "key": c["id"], "en": en if isinstance(en, str) else "", "et": et,
@@ -197,6 +222,7 @@ class SyncResult:
     removed: list[str] = field(default_factory=list)
     foreign: list[str] = field(default_factory=list)  # other reviews/drafts/scores dropped
     shipped_differs: list[str] = field(default_factory=list)  # in_pack areas whose DB text differs (before sync)
+    bad_chars: list[str] = field(default_factory=list)  # areas whose text has characters outside ALLOWED
     counts: dict[str, int] = field(default_factory=dict)  # rows by status after the sync
     notes: list[str] = field(default_factory=list)
     dry_run: bool = False
@@ -209,7 +235,8 @@ class SyncResult:
         return {"dry_run": self.dry_run, "added": len(self.added), "text_changed": len(self.text),
                 "status_changed": len(self.status), "english_changed": len(self.english),
                 "removed": len(self.removed), "foreign_dropped": len(self.foreign),
-                "shipped_differs": len(self.shipped_differs), "rows": sum(self.counts.values()),
+                "shipped_differs": len(self.shipped_differs), "bad_chars": self.bad_chars,
+                "rows": sum(self.counts.values()),
                 "by_status": self.counts, "notes": self.notes}
 
 
@@ -246,6 +273,8 @@ def sync_rows(store: Store, want: dict[tuple[str, str], dict], dry_run: bool = F
             res.removed.append(f"{ak[0]}:{ak[1]}")
             plan.append(("remove", None, h))
     res.counts = dict(sorted(Counter(w["status"] for w in want.values()).items()))
+    res.bad_chars = [f"{w['asset']}:{w['key']}: {' '.join(repr(c) for c in bad)}" for w in want.values()
+                     if (bad := bad_chars(w["et"]))]
     if dry_run or not res.changed:
         return res
     with db:
@@ -291,6 +320,8 @@ def sync(store: Store, images, dry_run: bool = False, rec: Recipes | None = None
     rec = rec or load_recipes()
     res = sync_rows(store, expected_rows(cards, rec), dry_run)
     res.notes += rec.notes
+    # textures.json older than the recipes: the status follows the recipes, the pack needs tools/make_textures.py
+    res.notes += [n for n in images.set.load()["notes"] if "textures.json" in n and "make_textures" in n]
     return res
 
 
@@ -335,8 +366,13 @@ def main(argv: list[str] | None = None) -> None:
                              ("remove", res.removed), ("foreign reviews/drafts", res.foreign)):
             for x in items:
                 print(f"{title}: {x}")
+    for x in res.bad_chars:
+        print(f"bad characters: {x}", file=sys.stderr)
     if a.check and res.changed:
         print("image rows differ from the image pipeline: run python -m sdvet.images_sync --db ...", file=sys.stderr)
+        raise SystemExit(1)
+    if a.check and res.bad_chars:
+        print("image texts with characters that are not Estonian text (see ALLOWED)", file=sys.stderr)
         raise SystemExit(1)
 
 

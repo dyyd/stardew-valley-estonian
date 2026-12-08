@@ -14,6 +14,10 @@ is the inventory id of its first region (``Asset/Name@x,y,w,h``, the key decisio
 use). Every render on the phase pages (``<previews>/<page>/index.html``) of any of the card's regions joins it, so
 alternative bases and option renders are side by side.
 
+Pages. The phase pages are looked for in ``--pages``, else ``$SDVET_IMAGE_PAGES`` (folders separated by ``:``),
+else ``<images>/previews`` and ``~/sdvet/work/export/images/previews``; a page found in several folders is read from
+the newest ``index.html``. ``sdvet.images_sync`` and this module's CLI use the same defaults as the server.
+
 Pages. A page's areas are read from ``manifest.json`` next to its ``index.html`` when there is one, else parsed
 from the HTML (``<div class=area>`` blocks with ``<figure><img><figcaption>``). Manifest format (version 1)::
 
@@ -30,9 +34,13 @@ it directly in this format.
 
 Status (``derive_status``), from the real sources, in this order:
 
-1. ``in_pack``: a shipped patch (``pack_assets/textures.json``, made by tools/make_textures.py; without it the
-   recipes of ``tools/image_areas.py`` and ``make_textures.VARIANT_PATCHES``) covers one of the card's regions, or
-   the transcription says ``done``;
+1. ``in_pack``: a patch the build ships covers one of the card's regions, or the transcription says ``done``.
+   The patches are always worked out from the recipes in git (``tools/image_areas.py`` and
+   ``make_textures.VARIANT_PATCHES``: what ``tools/make_textures.py`` writes), never from the generated
+   ``pack_assets/textures.json``, which exists on some machines only and can be older than the recipes, so every
+   machine derives the same status (issue #76). A textures.json that differs from the recipes is reported in the
+   notes ("stale: run tools/make_textures.py"). Whole-sheet loads (the title buttons) cover no particular area:
+   their areas are ``done`` in the transcriptions, and the rest of the sheet (the logo) stays as drawn;
 2. ``keep``: the newest decision is "keep English", or the area is a brand / marked keep;
 3. ``deferred``: the newest decision is "defer", or the E2 report defers it;
 4. ``approved``: the newest decision approves a candidate or a text that fits (not shipped yet);
@@ -70,6 +78,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
 TOOLS = ROOT / "tools"
 DEFAULT_IMAGES = (Path("~/sdvet/images"), Path("~/sdvet/work/images"))
+PAGES_ENV = "SDVET_IMAGE_PAGES"
+DEFAULT_PAGES = (Path("~/sdvet/work/export/images/previews"),)  # besides <images>/previews
 REVIEWER = "owner-review"
 IMPORTED = "decisions.json"
 STATUSES = ("in_pack", "approved", "wip", "deferred", "keep", "todo")
@@ -234,17 +244,30 @@ def parse_page(text: str, page: str = "") -> dict:
 
 
 def find_pages(roots: list[Path]) -> dict[str, Path]:
-    """Phase pages: ``<root>/<name>/index.html`` and ``<root>/<name>.html`` (its PNGs in ``<root>/<name>/``)."""
+    """Phase pages: ``<root>/<name>/index.html`` and ``<root>/<name>.html`` (its PNGs in ``<root>/<name>/``). A page
+    found under several roots is taken from the newest file (an old copy of the previews must not hide a new one)."""
     pages: dict[str, Path] = {}
     for root in roots:
         if not root.is_dir():
             continue
         for d in sorted(root.iterdir()):
             if d.is_dir() and (d / "index.html").exists():
-                pages.setdefault(d.name, d / "index.html")
+                name, path = d.name, d / "index.html"
             elif d.suffix == ".html" and d.stem != "index":
-                pages.setdefault(d.stem, d)
+                name, path = d.stem, d
+            else:
+                continue
+            if name not in pages or path.stat().st_mtime > pages[name].stat().st_mtime:
+                pages[name] = path
     return pages
+
+
+def default_page_roots(images: Path | None) -> list[Path]:
+    """Where the phase pages are when ``--pages`` is not given (see the module doc)."""
+    env = os.environ.get(PAGES_ENV)
+    if env:
+        return [Path(p).expanduser() for p in env.split(os.pathsep) if p]
+    return [*([images / "previews"] if images else []), *(p.expanduser() for p in DEFAULT_PAGES)]
 
 
 def page_dir(html_path: Path) -> Path:
@@ -306,7 +329,19 @@ def recipe_patches() -> tuple[list[dict], str]:
                         "area": [b[0], b[1], b[2] - b[0], b[3] - b[1]], "id": area.id})
     for name, asset, _variant, w in make_textures.VARIANT_PATCHES:
         out.append({"file": name, "target": asset, "action": "EditImage", "area": [w[0], w[1], w[2] - w[0], w[3] - w[1]]})
-    return out, "shipped patches from the recipes (no pack_assets/textures.json)"
+    return out, "shipped patches from the recipes (tools/image_areas*.py, make_textures.VARIANT_PATCHES)"
+
+
+def textures_drift(patches: list[dict], textures: list[dict], path: Path) -> list[str]:
+    """Notes when the generated textures.json does not ship what the recipes say (made before a recipe changed)."""
+    want = {(p["file"], p["target"]) for p in patches if p.get("area")}
+    have = {(t["file"], t["target"]) for t in textures if t.get("target") and t.get("area")}
+    out = []
+    if missing := sorted(f for f, _ in want - have):
+        out.append(f"{path} is stale: it lacks {', '.join(missing)} (run tools/make_textures.py before building)")
+    if extra := sorted(f for f, _ in have - want):
+        out.append(f"{path} ships patches no recipe makes: {', '.join(extra)} (run tools/make_textures.py)")
+    return out
 
 
 def sheet_rows(inventory: dict, transcriptions: dict) -> list[dict]:
@@ -467,9 +502,7 @@ class ImageSet:
                  pack: Path | None = None):
         self.images = find_images(images)
         roots = [p.expanduser() for p in pages or []]
-        if not roots and self.images:
-            roots = [self.images / "previews"]
-        self.page_roots = roots
+        self.page_roots = roots or default_page_roots(self.images)
         self.textures = (textures or ROOT / "src" / "sdvet" / "pack_assets" / "textures.json").expanduser()
         self.pack = (pack or self.textures.parent).expanduser()
         self._cache: dict = {}
@@ -509,13 +542,11 @@ class ImageSet:
             decisions = (_load_json(self.images / "decisions.json", {}) or {}).get("decisions", {})
             if not inv:
                 notes.append(f"no inventory.json in {self.images}")
+        patches, note = recipe_patches()
+        notes.append(note)
         tex = _load_json(self.textures)
-        if isinstance(tex, list):
-            patches = [t for t in tex if t.get("target")]
-            notes.append(f"shipped patches: {self.textures}")
-        else:
-            patches, note = recipe_patches()
-            notes.append(note)
+        if isinstance(tex, list) and patches:
+            notes += textures_drift(patches, tex, self.textures)
         lists = module_dicts(TOOLS / "image_areas_e.py", ("UNUSABLE", "NOTHING_FITS", "DECIDED_NOT_FITTING"))
         pages = {}
         for name, path in self.page_paths().items():
@@ -567,11 +598,10 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         if p.get("action") not in ("EditImage", "Load"):
             continue
         asset = p["target"]
-        if p.get("area"):
-            x, y, w, h = p["area"]
-            rect = (x, y, x + w, y + h)
-        else:
-            rect = (0, 0, 1 << 20, 1 << 20)
+        if not p.get("area"):  # a whole-sheet load: its areas are "done" in the transcriptions (module doc)
+            continue
+        x, y, w, h = p["area"]
+        rect = (x, y, x + w, y + h)
         for cid in cards_at(asset, rect):
             shipped.setdefault(cid, []).append(p["file"])
         pid = p.get("id") or re.sub(r"^Text_|\.png$", "", p["file"])
