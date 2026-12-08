@@ -63,7 +63,7 @@ def qi_recipe(dx: int, star_top: int) -> Recipe:
     area = TextArea(f"e2-qi-{dx}", DESERT, (x0, 177, x1, 189), 186, "QI MÜNDID", QI, spacing=1, space=2,
                     centre=56 + dx, context=(32 + dx, 172, 82 + dx, 194))
     return Recipe(region, area, [Option("QI MÜNDID")], room=room,
-                  note="the star under the text stays: letters keep off it")
+                  note="the star under the text stays: letters keep off it", review=Review(approved="QI MÜNDID"))
 
 
 RECIPES: list = [qi_recipe(0, 186), qi_recipe(48, 186), qi_recipe(96, 187)]
@@ -79,7 +79,7 @@ RECIPES.append(Recipe(
     "Maps/DesertTiles@35,318,45,12",
     TextArea("e2-oasis", DESERT, (38, 320, 64, 328), 327, "OAAS", OASIS, spacing=0,
              kern={("A", "A"): 1, ("A", "S"): 1}, context=(32, 314, 83, 333)),
-    [Option("OAAS")], note="the palm on the right stays"))
+    [Option("OAAS")], note="the palm on the right stays", review=Review(approved="OAAS")))
 
 
 # --- Fair booth SHOP -> POOD (Festivals): 3x5 square capitals in one dark brown, 1 px apart, on the green plate ---
@@ -100,7 +100,7 @@ RECIPES.append(Recipe(
     "Maps/Festivals@181,65,39,14",
     TextArea("e2-fair-shop", FESTIVALS, (188, 70, 204, 75), 74, "POOD", FAIR_SHOP, spacing=1, centre=196,
              context=(178, 62, 222, 82)),
-    [Option("POOD")]))
+    [Option("POOD")], review=Review(approved="POOD")))
 
 
 # --- Planter board PIERRE'S -> PIERRE (Festivals): orange capitals 4 rows lit (two oranges) over a dark orange
@@ -127,7 +127,7 @@ RECIPES.append(Recipe(
     TextArea("e2-pierre", FESTIVALS, (374, 101, 409, 107), 106, "PIERRE", PIERRE, spacing=1,
              context=(365, 93, 419, 112)),
     [Option("PIERRE'I"), Option("PIERRE"), Option("PIERRE'I POOD")], room=((374, 101, 409, 107),),
-    review=Review(revised="owner chose Pierre'i (over Pierre): PIERRE'I first")))
+    review=Review(approved="PIERRE'I")))
 
 
 # --- Strength game STRENGTH -> JÕUD (Festivals): hand-lettered red capitals 7 rows tall on the flat brown plate -----
@@ -188,7 +188,7 @@ RECIPES.append(Recipe(
     "Maps/Festivals@428,227,38,17",
     TextArea("e2-strength", FESTIVALS, (434, 230, 465, 239), 237, "JÕUD", strength_alphabet(), spacing=1,
              context=(424, 223, 470, 246)),
-    [Option("JÕUD")], room=((434, 230, 465, 239),)))
+    [Option("JÕUD")], room=((434, 230, 465, 239),), review=Review(approved="JÕUD")))
 
 
 # --- Small booth SHOP -> POOD (Festivals): slanted yellow capitals with a dark shadow down-left, on the brown board.
@@ -210,7 +210,7 @@ RECIPES.append(Recipe(
     TextArea("e2-small-shop", FESTIVALS, (482, 247, 510, 253), 252, "POOD", SMALL_SHOP, spacing=0,
              centre=495.5, context=(476, 241, 515, 256)),
     [Option("POOD")],
-    review=Review(revised="centred on the board (x 481-510), as SHOP is")))
+    review=Review(approved="POOD")))
 
 
 # --- Fair banner Stardew Valley Fair -> Stardew Valley laat (Festivals): peach script with a pink edge on the purple
@@ -233,7 +233,8 @@ RECIPES.append(Recipe(
              moves=(((355, 180, 443, 206), 0, 0),), context=(350, 175, 481, 210)),
     [Option("laat", note="Stardew Valley kept as drawn; Fair -> laat")],
     room=((355, 180, 476, 206),),
-    note="the name Stardew Valley is kept as drawn (en's pixels); the room for laat is right of it"))
+    note="the name Stardew Valley is kept as drawn (en's pixels); the room for laat is right of it",
+    review=Review(approved="laat")))
 
 
 # --- Trout derby board The Annual / TROUT / DERBY (FishingDerbyTiles) -------------------------------------------
@@ -296,7 +297,7 @@ RECIPES.append(Recipe(
      Option("KALA / VÕISTLUS", {"spacing": 1})],
     room=((71, 133, 120, 166),),
     note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)",
-    review=Review(revised="owner: FORELLI / PÜÜK at 1 column tighter spacing is OK: now the first option")))
+    review=Review(approved="FORELLI / PÜÜK")))
 
 
 # --- Squid / Fest posters (FishingDerbyTiles): thin lilac script on the paper. Letters cut at their columns (the
@@ -325,27 +326,19 @@ RECIPES.append(Recipe(
     "Maps/FishingDerbyTiles@40,131,19,19",
     TextArea("e2-fest", DERBY, (40, 131, 59, 147), 143, "pidu", POSTER, spacing=1, context=(35, 127, 62, 152)),
     [Option("pidu")], room=((40, 134, 59, 147), (40, 131, 51, 134), (56, 131, 59, 134)),
-    note="the ring ornament above and the underline stay; p's descender crosses the underline as en's q does"))
+    note="the ring ornament above and the underline stay; p's descender crosses the underline as en's q does",
+    review=Review(approved="pidu")))
 RECIPES.append(Recipe(
     "Maps/FishingDerbyTiles@5,131,23,25",
     TextArea("e2-squid", DERBY, (4, 131, 26, 147), 143, "Kalmaari", POSTER, spacing=1,
              context=(0, 127, 30, 152)),
-    [Option("Kalmaari"), Option("Kal- / maari", {"lines": ((138, None), (144, None))},
-                                note="two lines, as fr-FR sets its poster"),
-     Option("Kalmaar", note="the animal's name, without the genitive"),
-     Option("Kal- / maar", {"lines": ((138, None), (144, None)), "left": 4},
-            note="two lines, as fr-FR, from the paper's left edge"),
-     Option("Kala", {"left": 4}, note="'fish': the poster pair reads Kala / pidu; from the paper's left edge"),
-     Option("Kalmaar", {"spacing": 0}, note="letters touching")],
+    [Option("keep Squid"), Option("Kal- / maar", {"lines": ((138, None), (144, None)), "left": 4},
+                                  note="two lines, as fr-FR, from the paper's left edge"),
+     Option("Kala", {"left": 4}, note="'fish': the poster pair reads Kala / pidu")],
     room=((4, 134, 25, 147), (4, 131, 12, 134), (17, 131, 25, 134)),
     note="K from ru-RU, a l m r - from fr-FR (Calamar), i from en; the ring ornament and the tentacle stay",
-    review=Review(
-        revised="alternatives for Kalmaari: Kalmaar, Kal- / maar, Kala (Kal- / maar and Kala fit)",
-        ask="the squid word: Kalmaari (genitive, as in Kalmaari / pidu) needs 36 px of 21, Kalmaar 34. Only Kal- / "
-            "maar (two lines, as fr-FR) and Kala ('fish') fit. The clean paper keeps speckles just above the a's, "
-            "which read like Ä dots on these renders",
-        recommend="Kal- / maar (the animal's name, hyphenated as fr-FR does); drop the paper speckles in the text "
-                  "rows of the clean base")))
+    review=Review(deferred="keep the English for now: tilted Kalmaar lettering in a later phase, with the seed "
+                           "poster")))
 
 
 # --- Joja poster slogan Join us. Thrive. -> Liitu! Õitse! (MovieTheaterJoja_TileSheet): thin one-colour letters,
@@ -396,12 +389,37 @@ def slogan_alphabet() -> Alphabet:
             px[(x, top - dy)] = SLOGAN_INK
         return Letter(Glyph(px), None)
 
+    def m(g):
+        # en's u upside down (its stems and round), twice: three stems, two arches, 1 px strokes as u
+        px = {(x, y): SLOGAN_INK for x in (0, 3, 6) for y in range(-3, 1)}
+        px.update({(x, -4): SLOGAN_INK for x in (0, 1, 2, 4, 5)})
+        return Letter(Glyph(px), None)
+
+    def a(g):
+        # en's o closed on the right by a full stem with u's foot tail: the single-storey a of the wordmark
+        o = g("o").glyph
+        px = dict(o.px)
+        px.update({(o.w - 1, y): SLOGAN_INK for y in range(-4, 1)})
+        px[(o.w, 0)] = SLOGAN_INK
+        return Letter(Glyph(px), None)
+
+    def gee(g):
+        # en's o with its right side run down two rows below the line and turned back under it
+        o = g("o").glyph
+        px = dict(o.px)
+        px.update({(o.w - 1, y): SLOGAN_INK for y in range(-4, 2)})
+        px.update({(x, 2): SLOGAN_INK for x in range(1, o.w - 1)})
+        return Letter(Glyph(px), None)
+
     return Alphabet([c("i", 44, 45), c("u", 55, 61), c("s", 62, 67), c("T", 74, 81, 168), c("e", 102, 107),
                      c("o", 38, 43, 170), c(".", 68, 69)],
                     build={"L": ("en's T's stem with 4 px of its bar at the foot", L),
                            "t": ("en's T's stem as tall as en's i, crossed by 3 px of T's bar", t),
                            "!": ("en's i upside down", bang),
-                           "Õ": ("an O of en's T's stem and bar pieces, with a one-pixel ~ above", O_tilde)},
+                           "Õ": ("an O of en's T's stem and bar pieces, with a one-pixel ~ above", O_tilde),
+                           "m": ("en's u upside down, twice: three stems and two arches", m),
+                           "a": ("en's o closed by a full right stem with u's foot tail", a),
+                           "g": ("en's o with its right side run two rows below the line and turned under", gee)},
                     derive=False)
 
 
@@ -409,10 +427,18 @@ RECIPES.append(Recipe(
     "Maps/MovieTheaterJoja_TileSheet@27,138,90,39",
     TextArea("e2-joja-slogan", JOJA_SHEET, (27, 165, 118, 178), 176, "Liitu! Õitse!", slogan_alphabet(),
              spacing=1, space=4, context=(22, 133, 122, 181)),
-    [Option("Liitu! Õitse!")],
-    room=((27, 168, 118, 178), (27, 165, 60, 168), (72, 165, 118, 168)),
-    note="the Joja wordmark and sparkle stay (a brand); only the slogan is new. Liitu meiega. Õitse. is not offered: "
-         "it needs m g a, which no variant draws in this lettering, and about 100 px for 90"))
+    [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o"),
+     Option("Liitu. Õitse.", note="the owner's shorter tagline"),
+     Option("Liitu! Õitse!", note="the earlier render")],
+    room=((27, 168, 118, 180), (27, 165, 60, 168), (72, 165, 118, 168)),
+    note="the Joja wordmark and sparkle stay (a brand); only the slogan is new. g's tail takes two rows of the flat "
+         "blue under the line (the board goes on below the inventory rect)",
+    review=Review(revised="the game text's tagline Liitu meiega. Õitse. now fits (m, g, a built) and is first; "
+                          "the owner's Liitu. Õitse. second",
+                  ask="the tagline: the game text says Liitu meiega. Õitse. (fits here); the owner asked for "
+                      "Liitu. Õitse. Which one everywhere?",
+                  recommend="Liitu meiega. Õitse. if it fits every Joja board (it is the text's), else Liitu. Õitse. "
+                            "in text and images alike")))
 
 
 # --- Crate THIS SIDE UP / FRAGILE -> SEE POOL ÜLES / HABRAS (desert_festival_tilesheet): tiny stamped capitals
@@ -497,10 +523,13 @@ RECIPES.append(Recipe(
     "Maps/desert_festival_tilesheet@171,308,34,16",
     TextArea("e2-crate", CRATE_SHEET, (169, 306, 207, 324), 311, "SEE POOL ÜLES / sarbah", CrateAlphabet(),
              spacing=1, space=2, lines=CRATE_LINES, context=(164, 301, 211, 328)),
-    [Option("SEE POOL ÜLES / sarbah", note="label: HABRAS in mirror writing (typed backwards in lower case)"),
-     Option("ÜLES / sarbah", note="UP alone; label: HABRAS in mirror writing")],
+    [Option("ÜLES POOLE / sarbah", note="owner's text; label: HABRAS in mirror writing (typed backwards in lower "
+                                        "case)"),
+     Option("ÜLES / sarbah", note="UP alone; label: HABRAS in mirror writing"),
+     Option("SEE POOL ÜLES / sarbah", note="the earlier proposal")],
     room=((171, 306, 207, 314), (180, 317, 205, 323)),
-    note="the arrow left of the top line stays; the top line has the 36 columns right of it"))
+    note="the arrow left of the top line stays; the top line has the 36 columns right of it",
+    review=Review(revised="owner asked for ÜLES POOLE: now the first option")))
 
 
 # --- Free / Cactus -> Tasuta / kaktus (desert_festival_tilesheet_text): a thin hand-lettered green (with a grey-
@@ -553,4 +582,5 @@ RECIPES.append(Recipe(
     TextArea("e2-cactus", CACTUS_SHEET, (48, 0, 80, 30), 21, "Tasuta / kaktus", cactus_alphabet(), spacing=1,
              lines=((12, 62), (21, 63)), context=(44, 0, 84, 30)),
     [Option("Tasuta / kaktus")],
-    note="two lines as en; the owner's other option is the international picture sheet (no text)"))
+    note="two lines as en; the owner's other option is the international picture sheet (no text)",
+    review=Review(approved="Tasuta / kaktus")))
