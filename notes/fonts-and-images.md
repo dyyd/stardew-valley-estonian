@@ -190,3 +190,19 @@
   isn't approved. The release PNGs are kept in `<images>/releases/<version>/` so the Images tab's "Since last release"
   filter can show the previous image next to the new one; otherwise it shows the fingerprints and the current image.
   `python -m sdvet.image_release compare` runs the comparison without releasing.
+
+## Picks and fingerprints in the DB, pruning old renders (issue #83, 2026-12-08)
+- The Images tab wrote image-fingerprints.json into the checkout on every pick, which left the VM's checkout dirty.
+  The DB is now the source of truth: table `image_fingerprints` (one row per piece, the file's fields, `approved_by`
+  for `by`), next to the picks in `image_feedback` (only the newest decision of a card counts; earlier picks are
+  closed "superseded by approve"). `sdvet.export_translations` writes the file; `--check --db` reports drift.
+  `python -m sdvet.image_fingerprints import` merges a checkout's committed file (`git show HEAD:`) with its working
+  tree (newer `approved` date wins) and loads the result; keys already in the DB keep the DB's record.
+- Superseded options (`review.images.mark_superseded`): an option on an older page than the newest page with a render
+  of that source area (`PAGE_ORDER`; a page not in it is never superseded), or an option of a picked / E2-approved /
+  in-pack card that is not the picked, approved or shipped one. Hidden in the tab unless "Include old rounds".
+- `sdvet.images_prune` keeps: the whole clean page and `<images>/clean/<region>[~alt].png` of every inventory or
+  clean-page region; every non-option image of a card's current round; every option not superseded; the latest
+  pick; the page files of every page that keeps an image. Everything else under the page folders and `<images>`
+  (except crops/, tx/, releases/, archive/) is moved to `<images>/archive/<date>/` with a manifest. After a prune,
+  "Include old rounds" shows the archived options as missing images.

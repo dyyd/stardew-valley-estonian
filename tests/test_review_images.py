@@ -523,7 +523,8 @@ def test_a_rebuild_that_differs_needs_review_and_approving_it_stores_the_fingerp
     st, res = images.save({"area": f"{A}@0,0,10,5", "action": "approve",
                            "choice": {"page": "pack", "file": "Text_go-label.png", "label": "rebuild"}})
     assert st == 200 and res["fingerprints_approved"] == [GO]
-    assert fp.load(d.parent / "fps.json")[GO]["fingerprint"] == "b" * 16
+    assert fp.db_load(store.db)[GO]["fingerprint"] == "b" * 16  # the DB is the source of truth (issue #83)
+    assert fp.load(d.parent / "fps.json")[GO]["fingerprint"] == "a" * 16  # the repo's file is never written
     assert res["card"]["status"] == "in_pack"
 
 
@@ -533,11 +534,13 @@ def test_picking_an_e2_render_stores_its_fingerprints(imgdir, tmp_path):
     rep = json.loads((d / "previews" / "E2" / "report.json").read_text())
     rep["areas"][0]["options"][0].update(file="g00a00.c0.png", fingerprints={"Maps/spring_village@10,10,20,8": "c" * 16})
     (d / "previews" / "E2" / "report.json").write_text(json.dumps(rep))
-    images = im.Images(Store(tmp_path / "s.db").db, imageset(imgdir), sync_decisions=False)
+    store = Store(tmp_path / "s.db")
+    images = im.Images(store.db, imageset(imgdir), sync_decisions=False)
     st, res = images.save({"area": "Maps/spring_village@10,10,20,8", "action": "approve",
                            "choice": {"page": "E2", "file": "g00a00.c0.png", "label": "LAUD"}})
     assert st == 200 and res["fingerprints_approved"] == ["Maps/spring_village@10,10,20,8"]
-    rec = fp.load(d.parent / "fps.json")["Maps/spring_village@10,10,20,8"]
+    assert not (d.parent / "fps.json").exists()
+    rec = fp.db_load(store.db)["Maps/spring_village@10,10,20,8"]
     assert rec["fingerprint"] == "c" * 16 and rec["card"] == "Maps/spring_village@10,10,20,8"
 
 

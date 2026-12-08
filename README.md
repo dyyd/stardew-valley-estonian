@@ -431,6 +431,27 @@ first), so `image_sheet.py`, `image_candidates.py` and `image_e2.py` keep readin
 feedback with `python -m sdvet.review.images export --open` (`--url` of the running tool, or `--db` with the
 database), answer with `reply AREA "text" --by NAME` and close items with `resolve ID --by NAME --note ...`.
 
+Picks, approvals and the **approved image fingerprints** (issue #83) live in the database too: approving or picking
+an image stores its fingerprints in the `image_fingerprints` table, and the server never writes a file in the
+checkout. `sdvet.export_translations` writes `data/translations/image-fingerprints.json` from the database with the
+text (commit it like the text export; `--check --db DB` fails when the committed files drift from the database), and
+packaging keeps reading the committed file, so a machine without the database can still build. A database without
+fingerprints is seeded from the committed file when the server starts; to load a checkout's file by hand (its
+committed version merged with uncommitted approvals in the working tree, the newer approval winning):
+
+```
+uv run python -m sdvet.image_fingerprints import --db ~/sdvet/work/strings.db [--repo CHECKOUT] [--dry-run]
+```
+
+Options of an older round (phase page) than an area's newest one, and the unpicked options of an area that is
+already picked, approved or in the pack, are hidden; "Include old rounds" shows them. `sdvet.images_prune` moves the
+renders and pages nothing refers to any more (the same superseded options, dead pages, old copies of a page, stale
+files) to `<images>/archive/<date>/`; it is a dry run unless `--apply` (`--delete` removes instead):
+
+```
+uv run python -m sdvet.images_prune --db ~/sdvet/work/strings.db [--images DIR] [--pages DIR ...] [--list] [--apply]
+```
+
 **Image texts in the database** (issue #76): the text of every image area is mirrored into the master database as a
 read-only row of group `image` (asset = the sheet, key = the area id), so the consistency check, `tools/phrases.py
 --db` and `tools/term_consistency.py` see it next to the game text. The image pipeline stays the source of truth:
