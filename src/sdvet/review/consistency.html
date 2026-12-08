@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="et">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Eesti keel: consistency</title>
+<style>
+  :root { --bg:#faf9f6; --panel:#fff; --ink:#1d1d1b; --muted:#6b6a65; --line:#e3e1da; --accent:#2f6f4e;
+          --warn:#b45309; --bad:#b42318; --sel:#eef5f1; --mark:#fdf1d8; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161614; --panel:#1f1f1c; --ink:#ecebe6; --muted:#9c9a92;
+          --line:#34332f; --accent:#6fbf94; --warn:#f0a35c; --bad:#f2836f; --sel:#22302a; --mark:#3a3020; } }
+  * { box-sizing:border-box; }
+  body { margin:0; font:14px/1.45 system-ui, sans-serif; background:var(--bg); color:var(--ink); height:100vh;
+         display:grid; grid-template-columns:minmax(300px, 420px) 1fr; }
+  #side, main { overflow:auto; min-height:0; }
+  #side { border-right:1px solid var(--line); background:var(--panel); padding:10px 12px; }
+  main { padding:16px 24px 60px; }
+  h1 { font-size:15px; margin:0 0 4px; }
+  h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:16px 0 6px; }
+  .muted { color:var(--muted); } .small { font-size:12px; }
+  .tabs { display:flex; gap:4px; margin:8px 0; }
+  button { font:inherit; color:var(--ink); background:var(--panel); border:1px solid var(--line); border-radius:6px;
+           padding:3px 10px; cursor:pointer; }
+  button.on, button.primary { background:var(--accent); border-color:var(--accent); color:#fff; }
+  input[type=search], input[type=text], select, textarea { font:inherit; color:var(--ink); background:var(--panel);
+         border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
+  textarea { width:100%; min-height:3.2em; }
+  label.f { display:flex; gap:6px; align-items:center; margin:4px 0; font-size:13px; }
+  table.counts { border-collapse:collapse; font-size:12.5px; font-variant-numeric:tabular-nums; width:100%; }
+  table.counts td, table.counts th { padding:2px 6px; text-align:right; border-bottom:1px solid var(--line); }
+  table.counts td:first-child, table.counts th:first-child { text-align:left; }
+  table.counts th { color:var(--muted); font-weight:600; }
+  .g { padding:7px 8px; border-bottom:1px solid var(--line); cursor:pointer; }
+  .g:hover { background:var(--sel); } .g.sel { background:var(--sel); box-shadow:inset 3px 0 var(--accent); }
+  .g .en { font-weight:600; } .g .vs { color:var(--muted); font-size:12.5px; }
+  .pill { display:inline-block; font-size:11px; border:1px solid var(--line); border-radius:9px; padding:0 7px;
+          margin-right:4px; color:var(--muted); }
+  .pill.bad { color:var(--bad); border-color:var(--bad); } .pill.ok { color:var(--accent); border-color:var(--accent); }
+  .variant { display:flex; gap:8px; align-items:flex-start; padding:6px 8px; border:1px solid var(--line);
+             border-radius:8px; margin:6px 0; background:var(--panel); }
+  .variant.picked { border-color:var(--accent); box-shadow:0 0 0 1px var(--accent); }
+  .variant .n { margin-left:auto; color:var(--muted); font-variant-numeric:tabular-nums; white-space:nowrap; }
+  table.places { border-collapse:collapse; width:100%; font-size:13px; }
+  table.places td { border-bottom:1px solid var(--line); padding:4px 6px; vertical-align:top; }
+  table.places tr.dev td { background:var(--mark); }
+  .place { font-family:ui-monospace, monospace; font-size:12px; word-break:break-all; }
+  .actions { display:flex; gap:8px; flex-wrap:wrap; margin:10px 0; }
+  .preview { border:1px dashed var(--line); border-radius:8px; padding:8px 10px; margin:8px 0; font-size:13px; }
+  .err { color:var(--bad); }
+  #toast { position:fixed; bottom:16px; left:50%; transform:translateX(-50%); background:var(--ink); color:var(--bg);
+           padding:6px 14px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
+  #toast.show { opacity:.92; }
+  mark { background:var(--mark); color:inherit; }
+</style>
+</head>
+<body>
+<div id="side">
+  <h1>Eesti keel: consistency</h1>
+  <div class="tabs">
+    <button onclick="location.href='/'">Proofreading</button>
+    <button onclick="location.href='/images'">Images</button>
+    <button class="on">Consistency</button>
+  </div>
+  <div id="summary" class="small muted">Loading… (the check reads every line: a few seconds)</div>
+  <h2>Per category</h2>
+  <table class="counts" id="counts"></table>
+  <h2>Filters</h2>
+  <input id="q" type="search" placeholder="Search English, Estonian or place" style="width:100%">
+  <label class="f">Category <select id="f-cat"><option value="">all</option></select></label>
+  <label class="f">Kind <select id="f-kind"><option value="">all</option>
+    <option value="identical">identical whole lines</option><option value="segment">recurring segments</option></select></label>
+  <label class="f"><input id="f-dialogue" type="checkbox"> Dialogue and events too (may vary by context)</label>
+  <label class="f"><input id="f-explained" type="checkbox"> Decided or explained too</label>
+  <div class="tabs">
+    <button id="v-groups" class="on" onclick="setView('groups')">Groups</button>
+    <button id="v-near" onclick="setView('near')" title="almost the same English, different Estonian">Near</button>
+    <button id="v-cand" onclick="setView('cand')" title="phrases that recur: make one canonical">Phrases</button>
+  </div>
+  <div id="list"></div>
+</div>
+<main id="detail"><p class="muted">Pick a group on the left. Each group is one English text that reads differently in
+  Estonian in different places. Pick the Estonian it should have everywhere, or mark it OK to differ.</p></main>
+<div id="toast"></div>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+const S = { data: null, view: "groups", sel: null, pick: null, text: "", source: null, preview: null };
+async function api(path, body) {
+  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+                                      body: JSON.stringify(body)} : {});
+  return {status: r.status, data: await r.json().catch(() => ({error: "bad response"}))};
+}
+function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show");
+  clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
+function imgLink(key) { return "/images#card=" + encodeURIComponent(key); }
+function placeHtml(m) {
+  return m.image ? `<a class="place" href="${imgLink(m.key)}" target="_blank" title="open in the Images tab">🖼 ${esc(m.key)}</a>`
+                 : `<a class="place" href="/#id=${m.id}" target="_blank" title="open in the proofreading view">${esc(m.place)}</a>`;
+}
+function highlight(text, seg) {
+  if (!seg || !text) return esc(text);
+  const i = text.indexOf(seg);
+  return i < 0 ? esc(text) : esc(text.slice(0, i)) + "<mark>" + esc(seg) + "</mark>" + esc(text.slice(i + seg.length));
+}
+
+async function load(keep) {
+  const p = new URLSearchParams({kind: $("f-kind").value, category: $("f-cat").value, q: $("q").value.trim(),
+                                 dialogue: $("f-dialogue").checked ? 1 : 0, explained: $("f-explained").checked ? 1 : 0});
+  const {data} = await api("/api/consistency/groups?" + p);
+  S.data = data;
+  $("summary").textContent = data.summary;
+  const cats = Object.keys(data.counts);
+  const sel = $("f-cat"); const cur = sel.value;
+  sel.innerHTML = '<option value="">all</option>' + cats.map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
+  $("counts").innerHTML = "<tr><th>category</th><th>open</th><th>dialogue</th><th>explained</th><th>near</th></tr>" +
+    cats.map(c => { const n = data.counts[c]; return `<tr><td>${esc(c)}</td><td>${n.open || 0}</td><td>${n.dialogue || 0}</td>
+      <td>${n.explained || 0}</td><td>${n.near || 0}</td></tr>`; }).join("");
+  renderList();
+  if (keep && S.sel) { const g = data.groups.find(x => x.gid === S.sel.gid); if (g) open(g.gid); else showDone(); }
+}
+function setView(v) { S.view = v; for (const k of ["groups", "near", "cand"]) $("v-" + k).classList.toggle("on", k === v); renderList(); }
+function renderList() {
+  const d = S.data; if (!d) return;
+  if (S.view === "near") {
+    $("list").innerHTML = `<p class="small muted">Almost the same English (a number, a word) with clearly different
+      Estonian, most likely first. Not counted as problems: open a place to fix it by hand.</p>` +
+      d.near.map(n => `<div class="g"><span class="pill">${esc(n.kind)}</span><span class="pill">${esc(n.category)}</span>
+        <div class="small">${placeHtml(n.a)}: ${esc(n.a.seg_en)}<br>→ ${esc(n.a.seg_et)}</div>
+        <div class="small">${placeHtml(n.b)}: ${esc(n.b.seg_en)}<br>→ ${esc(n.b.seg_et)}</div></div>`).join("");
+    return;
+  }
+  if (S.view === "cand") {
+    $("list").innerHTML = `<p class="small muted">Segments that recur in three places or more, or in both an image and the
+      text. Make one a canonical phrase: the check then flags every place that differs.</p>` +
+      d.candidates.map((c, i) => `<div class="g"><div class="en">${esc(c.en)}</div>
+        <div class="vs">${esc(c.et || "")} · ${c.rows} places${c.images ? `, ${c.images} images` : ""} · ${esc(c.category)}
+        ${c.consistent ? '<span class="pill ok">same everywhere</span>' : '<span class="pill bad">differs</span>'}</div>
+        <button onclick="promote(${i})">Make canonical phrase…</button></div>`).join("");
+    return;
+  }
+  $("list").innerHTML = d.groups.length ? d.groups.map(g => `<div class="g${S.sel?.gid === g.gid ? " sel" : ""}" onclick="open('${esc(g.gid)}')">
+      <div><span class="pill">${esc(g.category)}</span><span class="pill">${g.kind === "identical" ? "whole line" : "segment"}</span>
+      ${g.explained ? '<span class="pill ok">explained</span>' : ""}${g.expected ? '<span class="pill">decided</span>' : ""}</div>
+      <div class="en">${esc(g.en)}</div>
+      <div class="vs">${g.variants.filter(v => v.found).map(v => `${esc(v.text)} ×${v.count}`).join(" · ")}</div></div>`).join("")
+    : '<p class="muted">Nothing to decide with these filters.</p>';
+}
+
+function open(gid) {
+  const g = S.data.groups.find(x => x.gid === gid); if (!g) return;
+  S.sel = g; S.preview = null;
+  const maj = g.majority || g.variants.find(v => v.found) || {};
+  S.pick = maj.vkey ?? null; S.text = maj.text || ""; S.source = maj.source ?? null;
+  renderList(); renderDetail();
+}
+function choose(i) {
+  const v = S.sel.variants[i]; S.pick = v.vkey; S.text = v.text || ""; S.source = v.source ?? null; S.preview = null; renderDetail();
+}
+function renderDetail() {
+  const g = S.sel;
+  const dev = new Set(g.deviants);
+  $("detail").innerHTML = `
+    <div><span class="pill">${esc(g.category)}</span><span class="pill">${g.kind === "identical" ? "the same whole line" : "a recurring segment"}</span></div>
+    <h2>English</h2><div style="font-size:16px">${esc(g.en)}</div>
+    ${g.expected ? `<p class="small">Decided: <b>${esc(g.expected)}</b> (${esc(g.expected_from)})</p>` : ""}
+    ${g.explained ? `<p class="small muted">Explained: ${esc(g.explained)}</p>` : ""}
+    <h2>Estonian variants (pick the one to use everywhere)</h2>
+    ${g.variants.map((v, i) => v.found ? `<label class="variant${S.pick === v.vkey ? " picked" : ""}">
+        <input type="radio" name="v" ${S.pick === v.vkey ? "checked" : ""} onchange="choose(${i})">
+        <span>${esc(v.text)}</span><span class="n">${v.count} ${v.count === 1 ? "place" : "places"}</span></label>`
+      : `<div class="variant"><span class="muted">not found in ${v.count} image or longer line${v.count === 1 ? "" : "s"}
+         (shows something else there)</span></div>`).join("")}
+    <h2>Canonical Estonian (edit if needed)</h2>
+    <textarea id="canon" oninput="S.text = this.value; S.preview = null; $('pv').innerHTML = ''">${esc(S.text)}</textarea>
+    <div class="actions">
+      <button onclick="decide('canonical', true)">Preview the changes</button>
+      <button class="primary" onclick="decide('canonical', false)">Use it everywhere</button>
+      <button onclick="accept()">OK to differ…</button>
+      ${g.kind === "segment" ? '<button onclick="phrase()">Make canonical phrase</button>' : ""}
+      ${g.explained ? '<button onclick="reopen()">Reopen</button>' : ""}
+    </div>
+    <div id="pv">${S.preview || ""}</div>
+    <h2>Places (${new Set(g.members.map(m => m.id)).size})</h2>
+    <table class="places">${g.members.map(m => `<tr class="${dev.has(m.id) && m.vkey !== S.pick ? "dev" : ""}">
+      <td style="width:32%">${placeHtml(m)}<div class="small muted">${esc(m.group || "")}${m.status ? " · " + esc(m.status) : ""}
+        ${m.level !== "row" ? " · " + esc(m.level) : ""}</div></td>
+      <td>${highlight(m.et, m.exact ? m.seg_et : null)}${m.image ? '<div class="small muted">image: read-only, a change request is raised</div>' : ""}</td></tr>`).join("")}</table>`;
+}
+async function decide(action, dry) {
+  const g = S.sel;
+  if (!dry && !confirm(`Use "${S.text}" in every place of this group? Text lines are saved as your edits; images get a change request.`)) return;
+  const {status, data} = await api("/api/consistency/decide", {gid: g.gid, action, text: S.text, source: S.source, dry});
+  if (status >= 400 && !data.edits) { toast(data.error || "failed"); return; }
+  const parts = [];
+  if (data.errors?.length) parts.push(`<div class="err"><b>Not saved:</b><br>${data.errors.map(esc).join("<br>")}</div>`);
+  if (data.edits?.length) parts.push(`<b>${data.edits.length} text line${data.edits.length === 1 ? "" : "s"}</b>` +
+    data.edits.map(e => `<div class="small">${esc(e.place)}<br><span class="muted">${esc(e.old)}</span><br>→ ${esc(e.new)}</div>`).join(""));
+  if (data.image_requests?.length) parts.push(`<b>${data.image_requests.length} image change request(s)</b>: ` + data.image_requests.map(r => esc(r.place)).join(", "));
+  if (data.pending?.length) parts.push(`already requested: ${data.pending.map(esc).join(", ")}`);
+  if (data.by_hand?.length) parts.push(`<b>edit by hand</b> (inside a longer sentence): ` + data.by_hand.map(b => `<a href="/#id=${b.id}" target="_blank">${esc(b.place)}</a>`).join(", "));
+  if (data.unchanged?.length) parts.push(`<span class="muted">${data.unchanged.length} already right</span>`);
+  S.preview = `<div class="preview">${dry ? "<b>Preview</b> (nothing saved)<br>" : "<b>Saved.</b><br>"}${parts.join("<br>") || "nothing to change"}</div>`;
+  renderDetail();
+  if (!dry && status < 400) { toast("Saved"); load(true); }
+}
+async function accept() {
+  const reason = prompt("Why may these differ? (kept with the decision)", "");
+  if (reason === null) return;
+  const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "accept", reason});
+  toast(status < 400 ? "Marked OK to differ" : data.error); if (status < 400) load(true);
+}
+async function phrase() {
+  const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "phrase", text: S.text});
+  toast(status < 400 ? "Saved as a canonical phrase (exported to data/phrases.json)" : data.error);
+}
+async function promote(i) {
+  const c = S.data.candidates[i];
+  const text = prompt(`Canonical Estonian for "${c.en}"`, c.et || "");
+  if (!text) return;
+  const {status, data} = await api("/api/consistency/decide", {gid: "seg:" + c.key, action: "phrase", text});
+  toast(status < 400 ? "Saved as a canonical phrase" : data.error);
+}
+async function reopen() {
+  const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "reopen"});
+  toast(status < 400 ? "Reopened" : data.error); if (status < 400) load(true);
+}
+function showDone() { $("detail").innerHTML = '<p class="muted">Decided: the group is consistent now. Pick the next one.</p>'; S.sel = null; }
+for (const id of ["f-cat", "f-kind", "f-dialogue", "f-explained"]) $(id).addEventListener("change", () => load());
+$("q").addEventListener("input", () => { clearTimeout(load.h); load.h = setTimeout(() => load(), 300); });
+load();
+</script>
+</body>
+</html>

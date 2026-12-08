@@ -4,7 +4,7 @@ words that read as rude ones in the game fonts.
     uv run python -m sdvet.consistency [--db ~/sdvet/work/strings.db] [--groups ui,items,...]
                                        [--decisions data/glossary_decisions.json] [--out ~/sdvet/work] [--strict]
 
-Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every group by default):
+Five checks, over the text the pack ships (``sdvet.build.shipped_rows``, every group by default):
 
 1. **glossary**: for every entry of ``data/glossary_decisions.json``, a shipped row whose English contains the term
    (word boundary, case-insensitive, longest term first, optional plural -s/-es) must contain the decided Estonian
@@ -27,13 +27,23 @@ Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every g
    Nothing is changed automatically; the owner decides, and a word accepted in the list (``!kokk``) counts as
    explained. Skipped when the word list or ``data/confusable_pairs.json`` is missing.
 
+5. **segment**: the same English sentence or part inside different rows and image texts reads differently
+   (``sdvet.segments``, its findings added by ``add_segments``). Groups among characters' lines only are advisory
+   (listed, not problems); a group the owner decided in the review tool's Consistency tab, accepted in
+   ``data/consistency_accepted.json`` (``segment`` + ``rows``), or whose differing images have an open change request
+   is explained. The report directory also gets ``segments.txt``/``.tsv``, ``near.tsv`` and ``phrase_candidates.tsv``.
+
+Any finding whose rows are image rows with an open change request (the Images tab) counts as explained: the image
+waits for its new lettering. Identical groups marked "OK to differ" in the Consistency tab are accepted like the ones
+in ``data/consistency_accepted.json``.
+
 Image rows (issue #76): the image areas' texts (group ``image``, mirrored by ``sdvet.images_sync``) are checked with
 the game text (``--no-images`` leaves them out). Their findings are marked "image row" (and ``[image]`` in the
 report): fix the text side, or ask for the image change in the review tool's Images tab.
 
 A finding of an entry that has a ``residual`` note (a known, explained exception) is counted as explained and not
-as a problem. ``sdvet.build`` prints the summary as a warning, ``sdvet.release build --strict-consistency`` fails on
-unexplained findings, and the review tool filters on them ("inconsistent"). The report quotes game text, so it is
+as a problem. ``sdvet.build`` prints the number of unexplained findings, ``sdvet.release build`` refuses them
+(``--allow-inconsistent`` overrides), and the review tool filters on them ("inconsistent"). The report quotes game text, so it is
 written outside the repo (``--out``, default ~/sdvet/work): ``consistency.tsv`` (one line per finding and row) and
 ``consistency.txt`` (summary and findings grouped by term).
 """
@@ -57,7 +67,8 @@ DECISIONS = ROOT / "data" / "glossary_decisions.json"
 ACCEPTED = ROOT / "data" / "consistency_accepted.json"
 WORK = Path("~/sdvet/work").expanduser()
 ALL_GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
-KINDS = ("glossary", "rejected", "identical", "english", "confusable")
+CATEGORY_ORDER = ("image", "ui", "items", "mail", "maps", "other", "events", "dialogue")
+KINDS = ("glossary", "rejected", "identical", "english", "confusable", "segment")
 PH = re.compile(r'<x id="\d+"/>')
 WORD = re.compile(r"[^\W\d_]+(?:['’][^\W\d_]+)?")
 
@@ -158,6 +169,13 @@ def transfer(text: str, from_en: str, to_en: str) -> str:
     return PH.sub(lambda m: out[int(m.group(0)[7:-3])], masked)
 
 
+def line_gid(key: str) -> str:
+    """The Consistency tab's id of an identical-lines group (``line_key``): "line:" and a short hash."""
+    import hashlib
+
+    return "line:" + hashlib.sha1(key.encode()).hexdigest()[:16]
+
+
 def aligned(text: str, en: str) -> str:
     """The Estonian with its codes as the English line's placeholder ids, for comparing copies."""
     return re.sub(r"\s+", " ", align(text, mask(en)[1])).strip()
@@ -174,6 +192,8 @@ class Finding:
     ids: list[int]
     note: str = ""  # what was found instead (a rejected form, the English name, ...)
     residual: str | None = None  # the glossary entry's known-exception note: an explained finding
+    advisory: bool = False  # listed, never a problem (a recurring segment in dialogue: may vary by context)
+    gid: str | None = None  # segment findings: the group's id in the review tool's Consistency tab
 
     @property
     def explained(self) -> bool:
@@ -185,12 +205,25 @@ class Report:
     findings: list[Finding] = field(default_factory=list)
     rows: dict[int, dict] = field(default_factory=dict)  # id -> {asset, key, en, et} of the rows checked
     terms: int = 0
+    segments: object = None  # the sdvet.segments.SegmentReport, when the segment check ran
 
     def counts(self, explained: bool = False) -> Counter:
-        return Counter(f.kind for f in self.findings if f.explained == explained)
+        return Counter(f.kind for f in self.findings if f.explained == explained and not f.advisory)
 
     def problems(self) -> list[Finding]:
-        return [f for f in self.findings if not f.explained]
+        return [f for f in self.findings if not f.explained and not f.advisory]
+
+    def advisory(self) -> list[Finding]:
+        return [f for f in self.findings if f.advisory and not f.explained]
+
+    def by_category(self) -> Counter:
+        """Unexplained findings per row category (the best one of their rows: ui, items, ..., image)."""
+        order = {c: i for i, c in enumerate(CATEGORY_ORDER)}
+        out = Counter()
+        for f in self.problems():
+            cats = [self.rows[i].get("grp") or "other" for i in f.ids]
+            out[min(cats, key=lambda c: order.get(c, 99))] += 1
+        return out
 
     def by_row(self) -> dict[int, list[str]]:
         """Row id -> short messages of the unexplained findings it is in (for the review tool)."""
@@ -214,7 +247,11 @@ class Report:
         return (f"consistency: {sum(c.values())} findings in {rows} rows ("
                 + ", ".join(f"{k} {c[k]}" for k in KINDS)
                 + f"); {sum(x.values())} explained by residual notes or acceptances; "
-                  f"{len(self.rows) - len(imgs)} shipped rows, {self.terms} glossary terms"
+                + (f"{len(self.advisory())} recurring segments in dialogue listed (not counted); "
+                   if self.segments is not None else "")
+                + (f"by category: {', '.join(f'{k} {v}' for k, v in sorted(self.by_category().items()))}; "
+                   if self.problems() else "")
+                + f"{len(self.rows) - len(imgs)} shipped rows, {self.terms} glossary terms"
                 + (f"; {len(imgs)} image rows checked, {img_rows} in findings" if imgs else ""))
 
     def write(self, out: Path) -> tuple[Path, Path]:
@@ -228,13 +265,16 @@ class Report:
                     r = self.rows[i]
                     f.write("\t".join(one(v) for v in (x.kind, x.term, x.expected, x.note, "yes" if x.explained else "",
                                                        i, f"{r['asset']}|{r['key']}", r["en"], r["et"])) + "\n")
+        if self.segments is not None:  # segments.txt/.tsv, near.tsv, phrase_candidates.tsv next to it
+            self.segments.write(out)
         with open(txt, "w", encoding="utf-8") as f:
             f.write(self.summary() + "\n")
             for kind in KINDS:
                 for x in self.findings:
                     if x.kind != kind:
                         continue
-                    f.write(f"\n[{kind}{', explained' if x.explained else ''}] {message(x)}"
+                    f.write(f"\n[{kind}{', explained' if x.explained else ''}{', dialogue' if x.advisory else ''}] "
+                            f"{message(x)}"
                             + (f" | residual: {x.residual}" if x.residual else "") + "\n")
                     for i in x.ids:
                         r = self.rows[i]
@@ -252,6 +292,8 @@ def message(f: Finding) -> str:
         return f"English {f.note!r} left in (decided {f.expected!r})"
     if f.kind == "confusable":
         return f"{f.term!r} can be misread as {f.expected!r} ({f.note})"
+    if f.kind == "segment":
+        return f"recurring {f.term!r} ({f.note}) reads differently: {f.expected}"
     return f"{len(f.ids)} copies of the same English line, Estonian differs: {f.expected}"
 
 
@@ -291,8 +333,9 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     is explained when one entry lists every one of its rows, so a new copy of the line is reported again."""
     rep = Report()
     for r, text in rows:
+        grp = r["grp"] if "grp" in r.keys() else None
         rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text,
-                             "image": "grp" in r.keys() and r["grp"] == IMAGE_GROUP}
+                             "image": grp == IMAGE_GROUP, "grp": grp}
     dec = {}
     for d in decisions:
         if d.get("en") and d.get("et"):
@@ -336,8 +379,9 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     groups: dict[str, list[int]] = defaultdict(list)
     for i, r in rep.rows.items():
         groups[line_key(r["asset"], r["key"], r["en"])].append(i)
+    gids = {k: line_gid(k) for k in groups}
     ok_sets = [(set(a["rows"]), a.get("reason") or "accepted") for a in accepted or []]
-    for ids in groups.values():
+    for lk, ids in groups.items():
         if len(ids) < 2:
             continue
         img = [i for i in ids if rep.rows[i].get("image")]
@@ -354,7 +398,8 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
             shown = " | ".join(f"{unmasked(v)!r} ×{n}" for v, n in variants.most_common())
             names = {f"{rep.rows[i]['asset']}:{rep.rows[i]['key']}" for i in ids}
             ok = next((f"accepted in data/consistency_accepted.json: {why}" for s, why in ok_sets if names <= s), None)
-            rep.findings.append(Finding("identical", en, shown, sorted(ids), "", (d.get("residual") if d else None) or ok))
+            rep.findings.append(Finding("identical", en, shown, sorted(ids), "", (d.get("residual") if d else None) or ok,
+                                        gid=gids[lk]))
 
     # 4. words that read as rude ones in the line's font
     if confusable is not None:
@@ -394,18 +439,81 @@ def unmasked(v: str) -> str:
 
 
 def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None, confusable=True,
-                accepted: list[dict] | None = None, images: bool = True) -> Report:
+                accepted: list[dict] | None = None, images: bool = True, segments: bool = True,
+                near: bool = False, phrases: list[dict] | None = None) -> Report:
     """``confusable``: True loads the look-alike check from ``data/`` (``sdvet.confusables.Checker.load``), False
     skips it, or a ``Checker``. ``accepted``: None loads ``data/consistency_accepted.json``. ``images``: also check
-    the image areas' texts (group ``image``, ``sdvet.images_sync``), marked as image rows in the findings."""
+    the image areas' texts (group ``image``, ``sdvet.images_sync``), marked as image rows in the findings.
+    ``segments``: also the recurring-segment check (``sdvet.segments``: kind ``segment``; its dialogue-only groups
+    are advisory), ``near`` with its near-duplicate pass (report only), ``phrases`` instead of data/phrases.json."""
     from sdvet.build import shipped_rows  # build imports this module lazily too
     from sdvet.confusables import Checker
 
     if confusable is True:
         confusable = Checker.load()
-    return check(shipped_rows(store, set(groups) | ({IMAGE_GROUP} if images else set())),
-                 load_decisions() if decisions is None else decisions,
-                 confusable or None, load_accepted() if accepted is None else accepted)
+    rows = list(shipped_rows(store, set(groups) | ({IMAGE_GROUP} if images else set())))
+    accepted = load_accepted() if accepted is None else accepted
+    from sdvet.segments import owner_decisions
+
+    # identical groups the owner marked "OK to differ" in the review tool's Consistency tab (consistency_decisions)
+    accepted = accepted + [{"rows": json.loads(d["rows"] or "[]"),
+                            "reason": "OK to differ (review tool)" + (f": {d['reason']}" if d["reason"] else "")}
+                           for gid, d in owner_decisions(store.db).items()
+                           if gid.startswith("line:") and d["action"] == "accept"]
+    decisions = load_decisions() if decisions is None else decisions
+    rep = check(rows, decisions, confusable or None, accepted)
+    from sdvet.segments import open_image_requests
+
+    explain_image_requests(rep, open_image_requests(store.db))
+    if segments:
+        from sdvet import segments as seg
+
+        add_segments(rep, seg.check_store(store, rows=rows, phrases=phrases, glossary=decisions, accepted=accepted,
+                                          near=near))
+    return rep
+
+
+def explain_image_requests(rep: Report, requested: set[str]) -> Report:
+    """A finding whose rows are all image rows with an open change request (the Images tab's feedback, e.g. raised
+    by the Consistency tab or ``sdvet.segments apply-phrases``) is explained: the image waits for its new lettering."""
+    def asked(i: int) -> bool:
+        return bool(rep.rows[i].get("image")) and rep.rows[i]["key"] in requested
+
+    for f in rep.findings:
+        if f.residual or not f.ids:
+            continue
+        if all(asked(i) for i in f.ids):
+            f.residual = "image change requested (Images tab)"
+        elif f.kind == "identical" and any(asked(i) for i in f.ids):
+            rest = [i for i in f.ids if not asked(i)]  # the copies left agree: the others wait for their image
+            forms = {image_loose(rep.rows[i]["et"]) if rep.rows[i].get("image")
+                     else aligned(rep.rows[i]["et"], rep.rows[i]["en"]) for i in rest}
+            if len(forms) == 1:
+                f.residual = "the differing images have a change request (Images tab)"
+    return rep
+
+
+def add_segments(rep: Report, segrep) -> Report:
+    """Add the findings of an ``sdvet.segments.SegmentReport`` to `rep` (kind ``segment``): groups in dialogue and
+    events only are advisory; a group the owner accepted, or that waits for an image change, is explained."""
+    from sdvet.segments import CONTEXTUAL
+
+    rep.segments = segrep
+    lines = [set(f.ids) for f in rep.findings if f.kind == "identical"]
+    # a group of the same rows as an identical-lines finding is reported once, there
+    segrep.groups = [g for g in segrep.groups if not any({m.id for m in g.members} <= x for x in lines)]
+    for g in segrep.groups:
+        shown = " | ".join(f"{v['text']!r} ×{v['count']}" if v["found"] else f"(not found) ×{v['count']}"
+                           for v in g.variants())
+        if g.expected:
+            shown = f"decided {g.expected!r} ({g.expected_from}); has " + shown
+        ids = sorted({m.id for m in g.members})
+        for m in g.members:  # keep the row table complete for by_row/write
+            rep.rows.setdefault(m.id, {"asset": m.asset, "key": m.key, "en": m.en, "et": m.et, "image": m.image,
+                                       "grp": m.grp})
+        rep.findings.append(Finding("segment", g.en, shown, ids, g.category, g.explained,
+                                    advisory=g.category in CONTEXTUAL, gid=g.gid))
+    return rep
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -417,13 +525,15 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, default=WORK, help="report directory (outside the repo: it quotes game text)")
     ap.add_argument("--strict", action="store_true", help="exit 1 when there are unexplained findings")
     ap.add_argument("--no-images", action="store_true", help="leave the image rows (group image) out")
+    ap.add_argument("--no-segments", action="store_true", help="skip the recurring-segment check (sdvet.segments)")
     a = ap.parse_args(argv)
     from sdvet.db import Store
 
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
     rep = check_store(Store(a.db.expanduser()), [g.strip() for g in a.groups.split(",") if g.strip()],
-                      load_decisions(a.decisions), accepted=load_accepted(a.accepted), images=not a.no_images)
+                      load_decisions(a.decisions), accepted=load_accepted(a.accepted), images=not a.no_images,
+                      segments=not a.no_segments, near=not a.no_segments)
     out = a.out.expanduser().resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit(f"{out} is inside the repo; the report quotes game text")

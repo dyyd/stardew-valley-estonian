@@ -415,7 +415,7 @@ is counted on the sh/zh spelling). Saves are stored as reviewer `owner-review`: 
 attention: the line keeps shipping its current Estonian and doesn't count as proofread until a person saves it again.
 Identical lines (same English, codes aligned) are listed once with "×N" and a mark when the copies' Estonian
 differs; a save applies to every ticked copy, each stored and checked as its own row. The "inconsistent" filter
-shows what `python -m sdvet.consistency` reports (glossary terms, identical lines, leftover English names).
+shows what `python -m sdvet.consistency` reports (glossary terms, identical lines, recurring segments, leftover English names).
 
 **Images tab** (`/images`, issue #73): one card per text-bearing image area of the inventory (`--images`, the folder
 with `inventory.json`, `transcriptions.json`, `decisions.json` and `crops/`), with the copies of the same area
@@ -466,6 +466,28 @@ uv run python -m sdvet.images_sync --db ~/sdvet/work/strings.db [--images ~/sdve
 In the review tool they are the "image" group, marked 🔒, with a link to the area in the Images tab; approve, edit,
 revert and flag are refused for them (ask for the change in the Images tab). The build never makes a text patch from
 them. Consistency findings on them say "image row": fix the text, or ask for a new render in the Images tab.
+
+**Consistency tab** (`/consistency`): the same English should read the same everywhere. Besides whole identical
+lines, `python -m sdvet.segments` looks inside rows: it splits each line at the dialogue separators (`#$b#`, `#$e#`,
+`#`, `|`, `^`), line breaks and sentences, pairs each part with its Estonian only when both sides split the same way,
+and groups the same English segment across all shipped rows and image texts (an image joins every group whose
+English it contains; a slogan from an image is also found inside longer lines). A group whose Estonian differs is a
+finding, ranked by category (image, ui, items, mail, maps, other). Characters' lines (dialogue, events, gift
+reactions, TV) may vary by context, so groups among them are listed but not counted. Near duplicates (the same
+English but for a number, or very similar English with clearly different Estonian, and similar images such as the
+mouse and touch copies of a tutorial) are listed and ranked separately, and segments that recur three times or more
+are offered as phrase candidates. The tab shows each group with its variants (the most common preselected), counts
+and places; the owner picks the Estonian to use everywhere (text places are saved as the owner's edits with the
+usual checks, image places get a change request in the Images tab), marks the group "OK to differ", or makes it a
+canonical phrase. Decisions are stored in the database (`consistency_decisions`);
+`python -m sdvet.segments export-decisions` writes accepted groups and new phrases to `data/` for git.
+
+Decided phrases live in `data/phrases.json` (`decided`: who and when; `also_en`: other English of the same phrase).
+`python -m sdvet.segments apply-phrases --db ...` applies them as reviewer `owner-decision` (a person: it wins over
+machine text) and asks for image changes; run it after recording an owner decision there. `python -m
+sdvet.consistency` writes `segments.txt`, `segments.tsv`, `near.tsv` and `phrase_candidates.tsv` next to its report
+(outside the repo), `sdvet.build` prints the number of unexplained findings, and `sdvet.release build` refuses to
+release while any are left (`--allow-inconsistent "<why>"` for an urgent fix).
 
 ### Releasing
 
