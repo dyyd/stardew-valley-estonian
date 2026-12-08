@@ -477,3 +477,9 @@ import image_areas_d  # noqa: E402
 import image_areas_e  # noqa: E402
 
 AREAS += image_areas_b.AREAS + image_areas_c.AREAS + image_areas_d.AREAS + image_areas_e.AREAS
+
+# Issue #81: every shipped area is drawn on its clean base (tools/image_clean_inpack.py removes the English letters,
+# keeping the decorations) instead of clearing the English itself, so the pack is rebuilt from clean base + recipe.
+for _area in AREAS:
+    if not _area.owner:
+        _area.on_clean = True

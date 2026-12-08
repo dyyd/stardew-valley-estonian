@@ -53,7 +53,8 @@ def build_pack(tmp_path, db, content, name):
     assets, images = fake_assets(tmp_path)
     out = tmp_path / name
     build.main(["--groups", "ui,items,events", "--out", str(out), "--db", str(db), "--content", str(content),
-                "--assets", str(assets), "--images", str(images), "--glyphs", str(tmp_path / "no-glyphs")])
+                "--assets", str(assets), "--images", str(images), "--glyphs", str(tmp_path / "no-glyphs"),
+                "--allow-changed-images"])
     return {p.relative_to(out).as_posix(): p.read_bytes() for p in sorted(out.rglob("*")) if p.is_file()}
 
 

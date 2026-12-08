@@ -426,14 +426,17 @@ class DrawnArea:
     owner: tuple = ()
     context: Rect | None = None
     opaque: bool = False  # the pattern covers the box (no "."): painted over the sheet, nothing cleared first
+    on_clean: bool = False  # painted on the clean base of the asset (tools/image_clean.py), as TextArea.on_clean
 
     def boxes(self) -> list[Rect]:
         return [self.box]
 
-    def paint(self, sheet: Image.Image) -> Image.Image:
+    def paint(self, sheet: Image.Image, english: Image.Image | None = None) -> Image.Image:
+        """The pattern painted on ``sheet``; its colours are picked from ``english`` (the English sheet; default
+        ``sheet``), so a clean base under the box does not change them."""
         out = sheet.copy()
         x0, y0, x1, y1 = self.box
-        palette = {ch: sheet.getpixel(xy) for ch, xy in self.colours.items()}
+        palette = {ch: (english or sheet).getpixel(xy) for ch, xy in self.colours.items()}
         for y in range(y0, y1):
             for x in range(x0, x1):
                 if not self.opaque:
@@ -486,12 +489,12 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
            strict: bool = True) -> Image.Image:
     """The English image with ``word`` (default ``area.word``) drawn into the area and its copies. With
     ``strict=False`` (previews of alternatives that don't fit) letters may spill out of the box."""
-    if isinstance(area, DrawnArea):
-        return area.paint(img or cut.content.image(area.asset, "en"))
-    word = area.word if word is None else word
     if area.on_clean and img is None:
         import image_clean
         img = image_clean.clean_sheet(cut.content, area.asset)
+    if isinstance(area, DrawnArea):
+        return area.paint(img or cut.content.image(area.asset, "en"), cut.content.image(area.asset, "en"))
+    word = area.word if word is None else word
     out = (img or cut.content.image(area.asset, "en")).copy()
     bg, ink = target_colours(cut, area)
     if area.lines:
@@ -522,10 +525,21 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
     stray = [p for p in decor if not (x0 <= p[0] < x1 and y0 <= p[1] < y1)]
     if stray:
         raise TextureError(f"{area.id}: moved decoration leaves the box {area.box} at {stray[0]}")
+    # on a clean base the decorations are still in place (only letters were removed): the ones the area moves are
+    # taken away first, to what clearing the English text there gives (the row background)
+    lifted = {}
+    if area.on_clean and any(mx or my for _r, mx, my in area.moves):
+        cleared = cut.content.image(area.asset, "en").copy()
+        clear(cut, area, cleared)
+        cpx = cleared.load()
+        lifted = {(x, y): cpx[x, y] for (rx0, ry0, rx1, ry1), mx, my in area.moves if mx or my
+                  for y in range(ry0, ry1) for x in range(rx0, rx1) if en_px[x, y][3]}
     for dx, dy in [(0, 0), *area.copies]:
         if not area.on_clean:
             clear(cut, area, out, dx, dy)
         pix = out.load()
+        for (px_, py), c in lifted.items():
+            pix[px_ + dx, py + dy] = c
         for (px_, py), c in decor.items():
             pix[px_ + dx, py + dy] = c
         for (px_, py), c in pixels.items():

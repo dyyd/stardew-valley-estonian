@@ -49,6 +49,23 @@ def test_recipes_are_unique_and_well_formed():
                 assert box[0] < box[2] and box[1] < box[3], (r.region, op)
 
 
+def test_every_area_in_the_pack_has_a_clean_base():
+    """Issue #81: every region of every in-pack card (data/translations/images.json) has a clean base, and every
+    shipped text area draws on it."""
+    import json
+
+    import image_areas
+    import image_clean_inpack as ip
+
+    images = json.loads((ROOT / "data" / "translations" / "images.json").read_text(encoding="utf-8"))["areas"]
+    regions = {g for cid, e in images.items() if e["status"] == "in_pack" for g in [cid, *(e.get("regions") or [])]}
+    assert len([e for e in images.values() if e["status"] == "in_pack"]) == 32
+    have = {r.region for r in ip.RECIPES}
+    assert sorted(regions - have) == []
+    assert all(a.on_clean for a in image_areas.AREAS if not a.owner)
+    assert all(r.uncertain for r in ip.RECIPES if r.asset == "LooseSprites/Movies")
+
+
 def test_groups_cover_their_sheets():
     for r in ic.recipes():
         assert r.asset.startswith(("LooseSprites/", "Maps/", "Minigames/")), r.region

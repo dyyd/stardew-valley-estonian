@@ -215,7 +215,9 @@ def layout(glyphs: list[Glyph], spacing: int, kern: bool = True) -> tuple[list[i
 
 
 def compose(img: Image.Image, slot: Slot, rect: Rect, glyphs: list[Glyph], spacing: int = 2,
-            center: float | None = None, kern: bool = True, blank: dict | None = None) -> None:
+            center: float | None = None, kern: bool = True, blank: dict | None = None, clear: bool = True) -> None:
+    """Lay the glyphs out centred in the slot. ``clear``: reset the slot's English text first (False: ``img`` is a
+    clean base whose text is already gone, tools/image_clean_inpack.py)."""
     xs, total = layout(glyphs, spacing, kern)
     if center is None:
         center = slot.w / 2
@@ -224,7 +226,8 @@ def compose(img: Image.Image, slot: Slot, rect: Rect, glyphs: list[Glyph], spaci
         for (gx, gy) in g.px:
             if not slot.free(x0 + gx0 + gx, gy):
                 raise TextureError(f"text does not fit: pixel ({x0 + gx0 + gx},{gy}) of a {total}px word in {slot.w}px")
-    slot.clear(img, rect, blank)
+    if clear:
+        slot.clear(img, rect, blank)
     pix = img.load()
     for g, gx0 in zip(glyphs, xs):
         for (gx, gy), c in g.px.items():
@@ -348,9 +351,20 @@ def letter(src: TitleSource, table: dict, ch: str, hover: bool) -> Glyph:
     return src.cut(*table[ch][:4], hover, *table[ch][4:])
 
 
-def make_title_buttons(content: Path, labels: dict = TITLE_LABELS) -> Image.Image:
+def clean_sheet(content: Path, asset: str) -> Image.Image:
+    """The clean base of ``asset`` (tools/image_clean.py: every clean recipe of it applied to the English sheet)."""
+    import image_clean
+    import image_text
+
+    return image_clean.clean_sheet(image_text.Content(content), asset)
+
+
+def make_title_buttons(content: Path, labels: dict = TITLE_LABELS, on_clean: bool = True) -> Image.Image:
+    """The title sheet with the Estonian labels, drawn on its clean base (``on_clean``; issue #81: the English
+    labels are removed by the clean recipes of tools/image_clean_inpack.py) or on the English sheet, clearing each
+    label first (how the clean base itself is made)."""
     src = TitleSource(load_title_variants(content))
-    out = src.variants["en"].copy()
+    out = clean_sheet(content, "Minigames/TitleButtons") if on_clean else src.variants["en"].copy()
     for button, word in labels.items():
         table, row = (SMALL, CENTRE_ROW["small"]) if button == "back" else (LARGE, CENTRE_ROW["large"])
         for hover in (False, True):
@@ -361,12 +375,12 @@ def make_title_buttons(content: Path, labels: dict = TITLE_LABELS) -> Image.Imag
                 donor, r0, r1 = BLANK_DONOR[button]
                 blank = slot.blank_from(src.variants[donor], rect, (r0, r1))
             # the thin Back font reads better without kerning
-            fit_compose(out, slot, rect, glyphs, kern=button != "back", blank=blank)
+            fit_compose(out, slot, rect, glyphs, kern=button != "back", blank=blank, clear=not on_clean)
     if DEV_LABEL:
         for bold in (False, True):
             slot, rect = src.slots[("dev", bold)]
             glyphs = [dev_letter(src, ch, bold) for ch in DEV_LABEL]
-            compose(out, slot, rect, glyphs, spacing=1, center=DEV_CENTRE_X, kern=False)
+            compose(out, slot, rect, glyphs, spacing=1, center=DEV_CENTRE_X, kern=False, clear=not on_clean)
     return out
 
 
@@ -384,11 +398,11 @@ def dev_letter(src: TitleSource, ch: str, bold: bool) -> Glyph:
 
 
 def fit_compose(img: Image.Image, slot: Slot, rect: Rect, glyphs: list[Glyph], kern: bool = True,
-                blank: dict | None = None) -> int:
+                blank: dict | None = None, clear: bool = True) -> int:
     """Compose with the widest letter spacing (2, 1, 0) that fits; returns the spacing used."""
     for spacing in (2, 1, 0):
         try:
-            compose(img, slot, rect, glyphs, spacing, kern=kern, blank=blank)
+            compose(img, slot, rect, glyphs, spacing, kern=kern, blank=blank, clear=clear)
             return spacing
         except TextureError as e:
             err = e
@@ -466,14 +480,32 @@ VARIANT_PATCHES = [
 ]
 
 
-def variant_patch(content: Path, asset: str, variant: str, window: Rect) -> tuple[Image.Image, Rect]:
+def variant_area(content: Path, asset: str, variant: str, window: Rect) -> Rect:
+    """The part of ``window`` where the variant differs from English."""
     en = Image.open(content / f"{asset}.png").convert("RGBA")
     va = Image.open(content / f"{asset}.{variant}.png").convert("RGBA")
     box = ImageChops.difference(en.crop(window), va.crop(window)).getbbox(alpha_only=False)
     if box is None:
         raise TextureError(f"{asset}.{variant} does not differ from English in {window}")
-    area = (window[0] + box[0], window[1] + box[1], window[0] + box[2], window[1] + box[3])
-    return va.crop(area), area
+    return (window[0] + box[0], window[1] + box[1], window[0] + box[2], window[1] + box[3])
+
+
+def variant_patch(content: Path, asset: str, variant: str, window: Rect,
+                  on_clean: bool = True) -> tuple[Image.Image, Rect]:
+    """(patch, area): the variant's art over the clean base of the area (``on_clean``, issue #81), every pixel of
+    the variant that differs from the base. The variant replaces the whole area, so the patch is its crop either
+    way; the clean base is what a later Estonian text would be drawn on."""
+    area = variant_area(content, asset, variant, window)
+    va = Image.open(content / f"{asset}.{variant}.png").convert("RGBA").crop(area)
+    if not on_clean:
+        return va, area
+    out = clean_sheet(content, asset).crop(area)
+    opx, vpx = out.load(), va.load()
+    for y in range(out.height):
+        for x in range(out.width):
+            if opx[x, y] != vpx[x, y]:
+                opx[x, y] = vpx[x, y]
+    return out, area
 
 
 def dump(content: Path, lang: str, buttons: list[str]) -> None:
@@ -498,6 +530,9 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--out", type=Path, default=DEFAULT_OUT)
     ap.add_argument("--dump", metavar="VARIANT", help="print the text pixels of a TitleButtons variant (en, de-DE, ...)")
     ap.add_argument("buttons", nargs="*", help="with --dump: buttons to print (0-3, back)")
+    ap.add_argument("--allow-changed", action="store_true",
+                    help="write the textures even when an area differs from its approved fingerprint "
+                         "(local testing only: sdvet.build and releases refuse them)")
     ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
@@ -507,7 +542,10 @@ def main(argv: list[str] | None = None) -> None:
     if a.dump:
         dump(a.content, a.dump, a.buttons)
         return
-    write_all(a.content, a.out)
+    try:
+        write_all(a.content, a.out, a.allow_changed)
+    except TextureError as e:
+        raise SystemExit(f"error: {e}")
 
 
 def write_text_areas(content: Path, out: Path, areas: list | None = None) -> list[dict]:
@@ -533,11 +571,17 @@ def write_text_areas(content: Path, out: Path, areas: list | None = None) -> lis
     return entries
 
 
-def write_all(content: Path, out: Path) -> list[dict]:
+def write_all(content: Path, out: Path, allow_changed: bool = False) -> list[dict]:
     """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
     ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
     ``target`` None = the custom language button (its asset name is chosen by the build)."""
     out.mkdir(parents=True, exist_ok=True)
+    old = out / "textures.json"
+    if old.exists():  # every run starts empty: nothing of an earlier run is shipped again
+        for t in json.loads(old.read_text(encoding="utf-8")):
+            (out / t["file"]).unlink(missing_ok=True)
+        old.unlink()
+    (out / "fingerprints.json").unlink(missing_ok=True)
     entries = []
 
     def save(img: Image.Image, name: str, target: str | None, action: str, area: Rect | None = None):
@@ -554,7 +598,26 @@ def write_all(content: Path, out: Path) -> list[dict]:
         save(img, name, asset, "EditImage", area)
     entries += write_text_areas(content, out)
     (out / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    check_fingerprints(content, out, entries, allow_changed)
     return entries
+
+
+def check_fingerprints(content: Path, out: Path, entries: list[dict], allow_changed: bool = False) -> list:
+    """Fingerprint every packaged piece (sdvet.image_fingerprints), write ``fingerprints.json`` and compare with the
+    approved fingerprints in git: a difference raises (listing the pieces and the likely causes) unless
+    ``allow_changed`` (local testing only)."""
+    from sdvet import image_fingerprints as fp
+
+    records = fp.built_records(entries, out, content)
+    mismatches = fp.compare(records, fp.load(), content)
+    fp.write_built(out, records, mismatches)
+    if mismatches:
+        if not allow_changed:
+            raise TextureError(fp.report(mismatches))
+        print("WARNING (--allow-changed, local testing only): " + fp.report(mismatches))
+    else:
+        print(f"{len(records)} packaged image areas match their approved fingerprints")
+    return mismatches
 
 
 if __name__ == "__main__":

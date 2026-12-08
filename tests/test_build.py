@@ -211,7 +211,7 @@ def test_build_pack_picks_reviewed_then_clean_candidate(tmp_path, capsys):
     out = tmp_path / "pack"
     assets, images = fake_assets(tmp_path)
     main(["--groups", "ui,items", "--out", str(out), "--db", str(tmp_path / "s.db"), "--content", str(content),
-          "--assets", str(assets), "--images", str(images)])
+          "--assets", str(assets), "--images", str(images), "--allow-changed-images"])
     assert "validation OK" in capsys.readouterr().out
     cj = json.loads((out / "content.json").read_text(encoding="utf-8"))
     assert cj["Format"] == "2.9.0"

@@ -49,6 +49,12 @@ Textures: ``pack_assets/textures.json`` (written by ``tools/make_textures.py``) 
 are copied to ``assets/``: the "EESTI" language-menu button (loaded as ``Mods/sdvet.EestiKeel/LanguageButton``,
 always, because the menu is shown before the language is switched) and the Estonian title buttons / small
 image patches (only when Language is et).
+
+Every build rebuilds the textures from the clean bases and recipes (``prepare_textures``: tools/make_textures.py
+into ``--assets``) and checks every packaged image against its approved fingerprint
+(``sdvet.image_fingerprints``, issue #81); an image that differs fails the build with its likely cause.
+``--allow-changed-images`` builds anyway (and without the game PNGs, uses the textures already there): local
+testing only, a release never does.
 """
 
 from __future__ import annotations
@@ -450,6 +456,32 @@ def manifest() -> dict:
         # optional: SMAPI loads it first when installed; without it the pack ships the fallback spelling
         "Dependencies": [{"UniqueID": FONT_SMASHER, "IsRequired": False}],
     }
+
+
+def prepare_textures(images: Path | None, assets: Path = PACK_ASSETS, allow_changed: bool = False) -> None:
+    """Rebuild the textures in ``assets`` from the recipes (tools/make_textures.py, needs the unpacked game PNGs in
+    ``images``) and check them against the approved fingerprints (sdvet.image_fingerprints). Raises BuildError on a
+    difference unless ``allow_changed`` (local testing only)."""
+    from sdvet import image_fingerprints as fp
+
+    if images is None or not paths.has_images(images):
+        if not allow_changed:
+            raise BuildError("the packaged images are rebuilt from the game's PNGs on every build, and none were found "
+                             "(--images / --content); --allow-changed-images uses the textures already in "
+                             f"{assets} (local testing only)")
+        print(f"WARNING: no game PNGs: the textures in {assets} are used as they are, unchecked (local testing only)")
+        return
+    else:
+        fp._tools()
+        import make_textures  # noqa: PLC0415 - a tool (needs Pillow)
+
+        try:
+            make_textures.write_all(images, assets, allow_changed)
+        except make_textures.TextureError as e:
+            raise BuildError(f"image rebuild failed: {e}") from e
+    mismatches = fp.verify_assets(assets) if (assets / "textures.json").exists() else []
+    if mismatches and not allow_changed:
+        raise BuildError(fp.report(mismatches))
 
 
 def load_textures(assets: Path = PACK_ASSETS) -> list[dict]:
@@ -970,6 +1002,9 @@ def main(argv: list[str] | None = None) -> None:
                     help="glyph bundle made by tools/make_glyphs.py (glyphs.json + PNGs)")
     ap.add_argument("--require-glyphs", action="store_true",
                     help="fail instead of building a fallback-only pack when the glyph bundle is missing")
+    ap.add_argument("--allow-changed-images", action="store_true",
+                    help="build even when a packaged image differs from its approved fingerprint, or without the "
+                         "game PNGs to rebuild them (local testing only)")
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
@@ -979,12 +1014,16 @@ def main(argv: list[str] | None = None) -> None:
     store = Store(a.db)
     glyphs = glyph_bundle(a.glyphs, a.require_glyphs)
     edits, skipped, sources = collect(store, a.content, groups, full_mode=glyphs is not None)
-    write_pack(a.out, edits, a.assets, glyphs)
     if a.images:
         images = a.images if a.images.expanduser().is_dir() else None
     else:
         a.images = a.content
         images = a.content if paths.has_images(a.content) else None
+    try:
+        prepare_textures(images, a.assets, a.allow_changed_images)
+    except BuildError as e:
+        raise SystemExit(f"error: {e}")
+    write_pack(a.out, edits, a.assets, glyphs)
     if images is None:
         print(f"note: {a.images} not found, image sizes not checked against vanilla")
     errors, counts = validate(a.out, a.content, images)

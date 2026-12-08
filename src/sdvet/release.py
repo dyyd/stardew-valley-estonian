@@ -14,6 +14,13 @@ release manifest, zips ``[CP] Eesti keel/`` as ``dist/EestiKeel-<version>.zip``,
 (``sdvet.consistency``) runs on the DB first: a warning, or with ``--strict-consistency`` an error that stops the
 release.
 
+Images (issue #81): a fresh build rebuilds every packaged image from its clean base and recipe
+(``build.prepare_textures``); with or without ``--reuse`` every image in the pack must match its approved fingerprint
+(``sdvet.image_fingerprints``), and the release prints the images "since the last release"
+(``sdvet.image_release``: new, changed, game art changed upstream, removed, unchanged) and refuses while a new or
+changed area is not approved or picked. It writes ``data/releases/images-<version>.json`` (hashes only: commit it)
+and keeps the release's PNGs in ``<images>/releases/<version>/`` (local) for the Images tab.
+
 ``validate`` needs no game files: it checks a zip as uploaded (also run by .github/workflows/release-check.yml).
 """
 
@@ -259,6 +266,10 @@ def fresh_pack(out: Path, db: Path, content: Path | None, groups=GROUPS, glyphs:
     if not content.is_dir():
         raise ReleaseError(f"{content}: unpacked game text not found (a release can only be built where it is)")
     store = Store(db)
+    try:
+        build.prepare_textures(content if paths.has_images(content) else None, build.PACK_ASSETS)
+    except build.BuildError as e:
+        raise ReleaseError(str(e)) from e
     bundle = build.glyph_bundle(glyphs, require_glyphs)
     edits, skipped, _ = build.collect(store, content, set(groups), full_mode=bundle is not None)
     build.write_pack(out, edits, glyphs=bundle)
@@ -387,10 +398,35 @@ def sync_images(db: Path, images: Path | None = None) -> None:
     store.db.close()
 
 
+def check_images(version: str, stage: Path, approved: Path | None = None,
+                 releases: Path | None = None) -> tuple[dict, list[dict]]:
+    """The pack's images against their approved fingerprints and the previous release (sdvet.image_release):
+    prints the comparison; raises when an image differs from its approved one or a new or changed area is not
+    approved. Returns (this release's image manifest, the texture entries)."""
+    from sdvet import image_fingerprints as fp
+    from sdvet import image_release as ir
+
+    approved_fps = fp.load(approved or fp.APPROVED)
+    textures = ir.pack_textures(stage)
+    cur = ir.build_manifest(textures, stage / "assets", fp.load(build.PACK_ASSETS / fp.BUILT), approved_fps)
+    prev = ir.previous(version, releases or ir.RELEASES)
+    pv, pareas = prev if prev else (None, None)
+    comparison = ir.compare_manifests(pareas, cur)
+    print(ir.report(comparison, pv, cur, pareas))
+    mismatches = fp.compare(cur, approved_fps)
+    if mismatches:
+        raise ReleaseError(fp.report(mismatches))
+    bad = ir.unapproved(comparison, cur, approved_fps)
+    if bad:
+        raise ReleaseError(f"{len(bad)} new or changed image areas are not approved or picked: {', '.join(bad[:20])}")
+    return cur, textures
+
+
 def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse: Path | None = None,
                  update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
                  require_glyphs: bool = False, strict_consistency: bool = False,
-                 images: Path | None = None) -> dict[str, Path]:
+                 images: Path | None = None, approved: Path | None = None,
+                 releases: Path | None = None) -> dict[str, Path]:
     check_version(version)
     manifest = release_manifest(version, update_keys)
     if not licence.is_file():
@@ -404,6 +440,7 @@ def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse
         shutil.copytree(reuse, stage)
     else:
         fresh_pack(stage, db, content, require_glyphs=require_glyphs)
+    image_manifest, textures = check_images(version, stage, approved, releases)
     sync_images(db, images)
     check_consistency(db, strict_consistency)
     (stage / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
@@ -418,8 +455,14 @@ def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse
     sums.write_text(f"{digest}  {z.name}\n", encoding="utf-8")
     notes = dist / f"release-notes-{version}.md"
     notes.write_text(release_notes(version, progress_table(db), digest), encoding="utf-8")
+    from sdvet import image_release as ir
+
+    manifest_file = ir.write_manifest(version, image_manifest, releases or ir.RELEASES)
+    kept = ir.archive(version, textures, stage / "assets", images)
+    if kept:
+        print(f"release images kept in {kept}")
     shutil.rmtree(stage.parent)
-    return {"zip": z, "sha256": sums, "notes": notes}
+    return {"zip": z, "sha256": sums, "notes": notes, "images": manifest_file}
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -453,6 +496,7 @@ def main(argv: list[str] | None = None) -> None:
             for kind, path in out.items():
                 print(f"{kind:<7}{path}  ({path.stat().st_size:,} bytes)")
             print("sha256", out["sha256"].read_text(encoding="utf-8").split()[0])
+            print(f"commit {out['images']} (the release's image manifest: hashes only)")
         else:
             errors = validate_zip(a.zip.read_bytes(), a.version and check_version(a.version))
             if errors:

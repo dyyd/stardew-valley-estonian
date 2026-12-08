@@ -87,7 +87,7 @@ def recipe_textures(content: Path) -> list[dict]:
     out = [p for p in patches if p.get("id")]  # the text areas; variant copies below, with their real areas
     for name, asset, variant, window in make_textures.VARIANT_PATCHES:
         try:
-            _, (x0, y0, x1, y1) = make_textures.variant_patch(content, asset, variant, window)
+            x0, y0, x1, y1 = make_textures.variant_area(content, asset, variant, window)
         except (OSError, make_textures.TextureError):
             continue  # the sheet or its variant is gone: the sheet hashes report it
         out.append({"file": name, "target": asset, "action": "EditImage", "area": [x0, y0, x1 - x0, y1 - y0]})
