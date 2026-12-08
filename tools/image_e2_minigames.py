@@ -91,18 +91,59 @@ def _o_tilde(g) -> Letter:
 
 
 NOTE_ROOM = ((514, 750, 552, 761),)
+
+
+@dataclass
+class Curved(TextArea):
+    """The word set flat, then every letter (cut at the empty columns of the scrawl) moved up or down to the
+    baseline the sticker has under its centre: ``curve`` is (first column, baseline row) steps, left to right."""
+    curve: tuple = ()
+
+    def draw(self, cut, word=None, img=None, strict=True):
+        flat = it.render(cut, self, word, img, strict)
+        if not self.curve:
+            return flat
+        ref = img if img is not None else it.render(cut, self, "", None, strict=False)
+        a, b = flat.load(), ref.load()
+        x0, y0, x1, y1 = self.box
+        text = {(x, y): a[x, y] for y in range(y0 - 4, y1 + 4) for x in range(x0 - 4, x1 + 4) if a[x, y] != b[x, y]}
+        out = ref.copy()
+        px = out.load()
+        cols = sorted({x for x, _ in text})
+        groups: list[list[int]] = []
+        for x in cols:
+            if groups and x == groups[-1][-1] + 1:
+                groups[-1].append(x)
+            else:
+                groups.append([x])
+        for g in groups:
+            centre = (g[0] + g[-1]) / 2
+            base = next((b_ for start, b_ in reversed(self.curve) if centre >= start), self.curve[0][1])
+            dy = base - self.base
+            for (x, y), c in text.items():
+                if g[0] <= x <= g[-1]:
+                    px[x, y + dy] = c
+        return out
+
+
+# The sticker's bottom edge rises in steps along the word (its last pink row is 762 up to x 520, 761 to 525, 760 to
+# 539, 759 beyond): owner (2026-12-08) asked the text to follow it, so each letter sits two rows above that edge.
+NOTE_CURVE = ((0, 760), (521, 759), (526, 758), (540, 757))
 TERMINATED = Recipe(
     "Minigames/jojacorps@509,743,82,25",
-    TextArea("e2-terminated", JOJA, (514, 750, 552, 761), 759, "lõpetatud", NOTE_LETTERS, spacing=1,
-             centre=533, context=(503, 741, 594, 770)),
-    [Option("koondatud", note="made redundant: the corporate euphemism (owner's choice)"),
+    Curved("e2-terminated", JOJA, (514, 750, 552, 761), 759, "lõpetatud", NOTE_LETTERS, spacing=1,
+           centre=533, context=(503, 741, 594, 770)),
+    [Option("koondatud", note="made redundant: the corporate euphemism (owner's choice)",
+            superseded="owner (2026-12-08): the text should curve with the sticker (last option)"),
      Option("lõpetatud", note="ended, as a contract or an account: the cold, final ring of the English"),
      Option("lahkunud", note="left: the company, or this world (the scene's dark joke)"),
      Option("otsas", note="used up, done for: ru-RU's burnt out"),
-     Option("vallandatud", note="the first proposal: fired")],
+     Option("vallandatud", note="the first proposal: fired"),
+     Option("koondatud", {"curve": NOTE_CURVE},
+            note="owner: curved with the sticker: each letter two rows above its bottom edge, rising to the right")],
     room=NOTE_ROOM,
     review=Review(approved="koondatud",
-                  revised="owner approved koondatud (the scene: the empty desk next to the player's at Joja)"),
+                  revised="owner approved koondatud; round 2: the letters follow the sticker's curve (last option)"),
     note="Scrawled lowercase: letters from en Terminated, fr viré (v), es despedido (s, p), pt Terminado (o); "
          "l, u, h, ä, k, õ built from them.")
 
@@ -517,14 +558,12 @@ PANEL = Recipe(
     LitArea("e2-panel", JOJA, (182, 67, 269, 79), 76, "", PANEL_LETTERS, spacing=1, space=3, lit=(4, 23, 54),
             centre=225.5, context=(178, 34, 272, 96)),
     [Option("Liitu meiega. Õitse.",
-            note="the game text's tagline (data/phrases.json joja-tagline), centred, word spaces 3 px: edge to edge"),
-     Option("Liitu. Õitse.", note="the owner's shorter form")],
+            note="the game text's tagline (data/phrases.json joja-tagline), centred, word spaces 3 px: edge to edge",
+            superseded="owner (2026-12-08): the agreed tagline is Liitu. Õitse., as on the other Joja images"),
+     Option("Liitu. Õitse.", note="the owner's agreed tagline (data/phrases.json joja-tagline)")],
     room=((182, 66, 269, 81),),
-    review=Review(revised="the game text's tagline Liitu meiega. Õitse. fits on one line: L, t, m, a, g and Õ built "
-                          "in the panel's hand (the owner's Liitu. Õitse. also shown)",
-                  ask="Tagline: the text has 'Liitu meiega. Õitse.' (Joja catalogue terms) and it fits here; "
-                      "keep it everywhere, or shorten text and images to 'Liitu. Õitse.'?",
-                  recommend="Liitu meiega. Õitse.: it matches the text and fits the panel"),
+    review=Review(revised="owner: the slogan is the agreed tagline Liitu. Õitse. (the lamp labels töö / paus stay)",
+                  approved="Liitu. Õitse."),
     note="The slogan under the Joja wordmark (which stays); the lamp labels are the previous row. Letters are "
          "en's Join us. Thrive. with the art above it trimmed away; L, t, m, a, g and Õ are built in that hand.")
 

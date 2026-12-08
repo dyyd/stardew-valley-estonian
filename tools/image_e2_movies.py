@@ -490,7 +490,8 @@ def exploring() -> Recipe:
                     spacing=1, space=4, lines=lines, clear="inks", inks=EXPLORE_INK, plain=True, bg_at=(40, 814),
                     centre=61.5, context=(26, 798, 98, 828))
     return Recipe("LooseSprites/Movies@34,805,55,18", area, [
-        Option("Avastame / kirjut maailma", note="owner's suggestion; j's descender takes the plate's last two rows"),
+        Option("Avastame / kirjut maailma", note="owner's suggestion; j's descender takes the plate's last two rows",
+               superseded="owner (2026-12-08): kirevat instead of kirjut (last options)"),
         Option("Avastame / maailma"),
         Option("Avastame meie / elurikast maailma"),
         Option("Avastame meie / elurikast maailma", {"spacing": 0, "space": 3},
@@ -498,8 +499,12 @@ def exploring() -> Recipe:
         Option("Avastame / elurikast maailma"),
         Option("Avastame / elurikast maailma", {"spacing": 0, "space": 3}, note="letters close together"),
         Option("Elurikas / maailm"),
-    ], clean=False, decided="Avastame kirjut maailma", room=((33, 804, 90, 824),),
-        review=Review(approved="Avastame / kirjut maailma"),
+        Option("Avastame / kirevat maailma", note="owner (2026-12-08): try kirevat"),
+        Option("Avastame / kirevat maailma", {"spacing": 0, "space": 3},
+               note="owner (2026-12-08): try kirevat; letters close together (1 px gaps do not fit)"),
+    ], clean=False, decided="Avastame kirevat maailma", room=((33, 804, 90, 824),),
+        review=Review(revised="owner: Avastame kirevat maailma (the last two options)",
+                      ask="which kirevat spacing? (only the close one fits the plate)", recommend="the close one"),
         note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
 
 

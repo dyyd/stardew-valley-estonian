@@ -66,7 +66,57 @@ def qi_recipe(dx: int, star_top: int) -> Recipe:
                   note="the star under the text stays: letters keep off it", review=Review(approved="QI MÜNDID"))
 
 
+# owner (2026-12-08): try "osta Qi Münte", osta and Münte in a smaller font. es-ES (Monedas Qi) and pt-BR (Moedas
+# Qi) letter their words in a small hand: lowercase on 5 rows, its M 6 rows, 1 px apart, over the star's row
+# (cut with the baseline two rows lower, so they keep es's height on the sign). M o n e a s from es; Q and i are
+# en's own "Qi" (the brand stays big). Built: t (a 6-row stem crossed one row from its top, its foot turning
+# right, as the hand's round corners do) and ü (es n upside down, with two dots like en's i dot).
+QI_CORNER = (0, 105, 43, 255)
+
+
+def qi_small_alphabet() -> Alphabet:
+    def s(lang, box, word, base):
+        return src(DESERT, lang, box, word, base, QI_INKS)
+
+    def t(g):
+        px = {(1, y): QI_DOT for y in range(-6, 0)}
+        px.update({(0, -5): QI_DOT, (2, -5): QI_DOT, (1, 0): QI_CORNER, (2, 0): QI_DOT})
+        return Letter(Glyph(px), g("n").src)
+
+    def u_umlaut(g):
+        n = g("n").glyph
+        px = {(x, n.bottom + n.top - y): c for (x, y), c in n.px.items()}
+        top = min(y for _, y in px)
+        px[(0, top - 2)] = QI_DOT
+        px[(max(x for x, _ in px), top - 2)] = QI_DOT
+        return Letter(Glyph(px), g("n").src)
+
+    return Alphabet(
+        [s("es-ES", (36, 178, 69, 186), "Monedas", 186),
+         # en's Q and i: the star's top pixel sits between them on row 186, so they are cut by columns above it
+         Cols("Q", s("en", (49, 177, 57, 186), "Qi", 186), 49, 54), Cols("i", s("en", (49, 177, 57, 186), "Qi", 186), 55, 57)],
+        build={"t": ("t: a stem of the hand's M height crossed one row from the top", t),
+               "ü": ("ü: es n upside down with two dots", u_umlaut)}, derive=False)
+
+
+QI_SMALL = qi_small_alphabet()
+
+
+def qi_options(dx: int) -> list[Option]:
+    why = "owner (2026-12-08): try osta Qi Münte, osta and Münte smaller"
+    return [Option("osta Qi Münte", {"letters": QI_SMALL}, note=why + "; es-ES's small hand, 2 px spaces"),
+            Option("osta Qi Münte", {"letters": QI_SMALL, "space": 1, "centre": 57 + dx},
+                   note=why + "; 1 px spaces (as tight as it goes)"),
+            Option("Qi Münte", {"letters": QI_SMALL}, note="without osta: what fits")]
+
+
 RECIPES: list = [qi_recipe(0, 186), qi_recipe(48, 186), qi_recipe(96, 187)]
+for _r, _dx in zip(RECIPES, (0, 48, 96)):
+    _r.options[0].superseded = "owner (2026-12-08): osta Qi Münte, osta and Münte smaller (options after it)"
+    _r.options += qi_options(_dx)
+    _r.review = Review(revised="owner: osta Qi Münte with osta and Münte smaller (options after QI MÜNDID)",
+                       ask="osta Qi Münte is wider than the plate (47-49 px for 40): Qi Münte, or a smaller osta?",
+                       recommend="Qi Münte")
 
 
 # --- OASIS -> OAAS (DesertTiles): slanted blue capitals with pale green corners on the striped plate; the palm
@@ -96,11 +146,32 @@ def d_from_square_o(g):
 
 FAIR_SHOP = Alphabet([src(FESTIVALS, "en", (186, 69, 207, 76), "SHOP", 74, (SHOP_INK,))],
                      build={"D": ("en's O without its right-hand corners", d_from_square_o)})
+def d_round_wide(g):
+    """A 4 px D: en's O's left side and its top and bottom rows, its right side a column further out (the corners
+    left open, rounded), so POOD is 16 px and sits centred on the 18 px plate with 1 px either side."""
+    o = g("O").glyph
+    r = o.w - 1
+    px = {(x, y): c for (x, y), c in o.px.items() if x == 0 or y in (o.top, o.bottom)}
+    px.update({(r + 1, y): c for (x, y), c in o.px.items() if x == r and o.top < y < o.bottom})
+    return Letter(Glyph(px), g("O").src)
+
+
+FAIR_SHOP_WIDE_D = Alphabet([src(FESTIVALS, "en", (186, 69, 207, 76), "SHOP", 74, (SHOP_INK,))],
+                            build={"D": ("en's O with its right side a column further out (a 4 px D)", d_round_wide)})
+POOD_OLD = ("owner (2026-12-08): centre it; the old POOD (15 px) sat as the English SHOP does, 1 px from the "
+            "plate's left edge and 2 px from its right")
 RECIPES.append(Recipe(
     "Maps/Festivals@181,65,39,14",
-    TextArea("e2-fair-shop", FESTIVALS, (188, 70, 204, 75), 74, "POOD", FAIR_SHOP, spacing=1, centre=196,
+    TextArea("e2-fair-shop", FESTIVALS, (188, 70, 206, 75), 74, "POOD", FAIR_SHOP, spacing=1, centre=196,
              context=(178, 62, 222, 82)),
-    [Option("POOD")], review=Review(approved="POOD")))
+    # the plate's inside is x 188..205 (18 px); 3 px letters 1 px apart make 15, which cannot sit centred
+    [Option("POOD", superseded=POOD_OLD),
+     Option("POOD", {"letters": FAIR_SHOP_WIDE_D, "centre": 197},
+            note="centred: a 4 px D makes the word 16 px, 1 px free on both sides"),
+     Option("POOD", {"centre": 197}, note="the 15 px word one column right: 2 px free left, 1 px right")],
+    room=((188, 70, 206, 75),),
+    review=Review(revised="owner: centre POOD (it sat a column left)", ask="the 4 px D (exactly centred) or the "
+                  "word one column right?", recommend="the 4 px D")))
 
 
 # --- Planter board PIERRE'S -> PIERRE (Festivals): orange capitals 4 rows lit (two oranges) over a dark orange
@@ -184,11 +255,41 @@ def strength_alphabet() -> Alphabet:
         derive=False)
 
 
+# RAMM / TUGEVUS (owner, 2026-12-08: try them instead of JÕUD) are set in en's own narrow hand (STRENGTH: 7-row
+# letters 2-4 px wide, 1 px apart), which TUGEVUS needs to fit. T G E S R from en; U, V, A, M drawn in its 1 px
+# stroke (no variant draws them in this hand): U as en's H without its bar, closed by a full bottom row; V the
+# same sides meeting in one pixel; A en's H with a pointed top; M en's N's stems with a V down to the middle row.
+
+
+def _strength_drawn(rows: list[str]):
+    def f(g):
+        px = {(x, y - len(rows) + 1): STRENGTH_INK for y, row in enumerate(rows) for x, ch in enumerate(row)
+              if ch == "#"}
+        return Letter(Glyph(px), g("T").src)
+    return f
+
+
+STRENGTH_EN = Alphabet(
+    [src(FESTIVALS, "en", (433, 230, 466, 239), "STRENGTH", 237, (STRENGTH_INK,))],
+    build={"U": ("drawn: en H's sides closed by a bottom row", _strength_drawn(
+               ["#.#", "#.#", "#.#", "#.#", "#.#", "#.#", "###"])),
+           "V": ("drawn: en H's sides meeting at the bottom", _strength_drawn(
+               ["#.#", "#.#", "#.#", "#.#", "#.#", ".#.", ".#."])),
+           "A": ("drawn: en H with a pointed top", _strength_drawn(
+               [".#.", "#.#", "#.#", "###", "#.#", "#.#", "#.#"])),
+           "M": ("drawn: en N's stems with a V to the middle row", _strength_drawn(
+               ["#...#", "##.##", "#.#.#", "#...#", "#...#", "#...#", "#...#"]))},
+    derive=False)
+
 RECIPES.append(Recipe(
     "Maps/Festivals@428,227,38,17",
     TextArea("e2-strength", FESTIVALS, (434, 230, 465, 239), 237, "JÕUD", strength_alphabet(), spacing=1,
              context=(424, 223, 470, 246)),
-    [Option("JÕUD")], room=((434, 230, 465, 239),), review=Review(approved="JÕUD")))
+    [Option("JÕUD", superseded="owner (2026-12-08): try RAMM and TUGEVUS instead"),
+     Option("RAMM", {"letters": STRENGTH_EN}, note="owner: try RAMM; in en's narrow hand"),
+     Option("TUGEVUS", {"letters": STRENGTH_EN}, note="owner: try TUGEVUS; in en's narrow hand")],
+    room=((434, 230, 465, 239),),
+    review=Review(revised="owner: try RAMM and TUGEVUS instead of JÕUD", ask="RAMM or TUGEVUS?")))
 
 
 # --- Small booth SHOP -> POOD (Festivals): slanted yellow capitals with a dark shadow down-left, on the brown board.
@@ -285,19 +386,28 @@ def derby_alphabet() -> Alphabet:
 
 
 DERBY_LINES = ((152, 95.5), (164, 95.5))
+DERBY_UP = "owner (2026-12-08): FORELLI ran into the yellow side stripes; moved up a line (last options)"
 RECIPES.append(Recipe(
     "Maps/FishingDerbyTiles@69,134,54,33",
     TextArea("e2-derby", DERBY, (71, 133, 120, 166), 164, "FORELLI- / VÕISTLUS", derby_alphabet(), spacing=2,
              space=4, lines=DERBY_LINES, context=(64, 128, 126, 168)),
-    [Option("FORELLI / PÜÜK", {"spacing": 1}, note="owner: OK at 1 column apart, as ru-RU sets its letters"),
-     Option("FORELLI / PÜÜK"),
+    [Option("FORELLI / PÜÜK", {"spacing": 1}, note="owner: OK at 1 column apart, as ru-RU sets its letters",
+            superseded=DERBY_UP),
+     Option("FORELLI / PÜÜK", superseded=DERBY_UP),
      Option("FORELLI- / VÕISTLUS"),
      Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
      Option("FORELLI / VÕISTLUS", {"spacing": 1}),
-     Option("KALA / VÕISTLUS", {"spacing": 1})],
+     Option("KALA / VÕISTLUS", {"spacing": 1}),
+     # FORELLI on the line of "The Annual" (rows 134-142), clear of the yellow stripes (rows 147-151 and 158-162)
+     Option("FORELLI / PÜÜK", {"spacing": 1, "lines": ((142, 95.5), (164, 95.5))},
+            note="owner: FORELLI up a line (where 'The Annual' is), clear of the side stripes; PÜÜK stays"),
+     Option("FORELLI / PÜÜK", {"spacing": 1, "lines": ((142, 95.5), (155, 95.5))},
+            note="FORELLI up a line, PÜÜK under it (the two lines kept together)")],
     room=((71, 133, 120, 166),),
     note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)",
-    review=Review(approved="FORELLI / PÜÜK")))
+    review=Review(revised="owner: move FORELLI up a line, off the side stripes "
+                                                     "(the last two options)",
+                  ask="PÜÜK on the bottom line or right under FORELLI?")))
 
 
 # --- Squid / Fest posters (FishingDerbyTiles): thin lilac script on the paper. Letters cut at their columns (the
@@ -348,6 +458,7 @@ RECIPES.append(Recipe(
 # as i with its dot, crossed by 3 px of T's bar; ! = en's i upside down; Õ = an O of T's stem (both sides) and 3 px
 # of T's bar (top and bottom), with a one-pixel ~ a row above it.
 JOJA_SHEET = "Maps/MovieTheaterJoja_TileSheet"
+JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 SLOGAN_INK = (145, 154, 247, 255)
 
 
@@ -427,18 +538,15 @@ RECIPES.append(Recipe(
     "Maps/MovieTheaterJoja_TileSheet@27,138,90,39",
     TextArea("e2-joja-slogan", JOJA_SHEET, (27, 165, 118, 178), 176, "Liitu! Õitse!", slogan_alphabet(),
              spacing=1, space=4, context=(22, 133, 122, 181)),
-    [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o"),
-     Option("Liitu. Õitse.", note="the owner's shorter tagline"),
-     Option("Liitu! Õitse!", note="the earlier render")],
+    [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o",
+            superseded=JOJA_TAGLINE),
+     Option("Liitu. Õitse.", note="the agreed tagline (data/phrases.json joja-tagline)"),
+     Option("Liitu! Õitse!", note="the earlier render", superseded=JOJA_TAGLINE)],
     room=((27, 168, 118, 180), (27, 165, 60, 168), (72, 165, 118, 168)),
     note="the Joja wordmark and sparkle stay (a brand); only the slogan is new. g's tail takes two rows of the flat "
          "blue under the line (the board goes on below the inventory rect)",
-    review=Review(revised="the game text's tagline Liitu meiega. Õitse. now fits (m, g, a built) and is first; "
-                          "the owner's Liitu. Õitse. second",
-                  ask="the tagline: the game text says Liitu meiega. Õitse. (fits here); the owner asked for "
-                      "Liitu. Õitse. Which one everywhere?",
-                  recommend="Liitu meiega. Õitse. if it fits every Joja board (it is the text's), else Liitu. Õitse. "
-                            "in text and images alike")))
+    review=Review(revised="owner (2026-12-08): the agreed Joja tagline Liitu. Õitse. everywhere, as on the other "
+                          "Joja images")))
 
 
 # --- Crate THIS SIDE UP / FRAGILE -> SEE POOL ÜLES / HABRAS (desert_festival_tilesheet): tiny stamped capitals

@@ -526,14 +526,23 @@ def render(cut: Cutter, area: TextArea | DrawnArea, word: str | None = None, img
     if stray:
         raise TextureError(f"{area.id}: moved decoration leaves the box {area.box} at {stray[0]}")
     # on a clean base the decorations are still in place (only letters were removed): the ones the area moves are
-    # taken away first, to what clearing the English text there gives (the row background)
+    # taken away first, to what clearing the English text there gives (the row background). Only decorations the
+    # clean base still holds unchanged: a base that removed one with the letters (the Mysterium diamond: some of
+    # its pixels differ from the English) needs no lifting, and such an area may not be clearable from the English
+    # at all (clear="box" over a poster raises, which left the Mysterium render blank after #82)
     lifted = {}
     if area.on_clean and any(mx or my for _r, mx, my in area.moves):
-        cleared = cut.content.image(area.asset, "en").copy()
-        clear(cut, area, cleared)
-        cpx = cleared.load()
-        lifted = {(x, y): cpx[x, y] for (rx0, ry0, rx1, ry1), mx, my in area.moves if mx or my
-                  for y in range(ry0, ry1) for x in range(rx0, rx1) if en_px[x, y][3]}
+        opx = out.load()
+        held = []
+        for (rx0, ry0, rx1, ry1), mx, my in area.moves:
+            pts = [(x, y) for y in range(ry0, ry1) for x in range(rx0, rx1) if en_px[x, y][3]]
+            if (mx or my) and all(opx[p] == en_px[p] for p in pts):
+                held += pts
+        if held:
+            cleared = cut.content.image(area.asset, "en").copy()
+            clear(cut, area, cleared)
+            cpx = cleared.load()
+            lifted = {p: cpx[p] for p in held}
     for dx, dy in [(0, 0), *area.copies]:
         if not area.on_clean:
             clear(cut, area, out, dx, dy)

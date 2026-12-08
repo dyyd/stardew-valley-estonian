@@ -228,8 +228,44 @@ def test_every_image_phrase_matches_or_waits_for_the_owner():
     assert bad == []
 
 
-def test_approved_text_is_the_first_option():
+def test_approved_text_is_a_current_option():
+    """The owner's approved text has a render that is not superseded: the first option, or, when that one was
+    superseded by a later owner request (options are only appended: the page names files by option position), a
+    later one."""
     import phrases
     for r in e2.recipes():
         if r.review and r.review.approved and isinstance(r, e2.Recipe):
-            assert phrases.letters(r.options[0].text) == phrases.letters(r.review.approved), r.region
+            want = phrases.letters(r.review.approved)
+            if not r.options[0].superseded:
+                assert phrases.letters(r.options[0].text) == want, r.region
+            assert any(phrases.letters(o.text) == want for o in r.options if not o.superseded), r.region
+
+
+def test_superseded_options_do_not_count_and_blank_renders_never_fit():
+    r = lambda label, fits, same=True, old="": e2.Result(label, None, None, fits, same_text=same, superseded=old)  # noqa: E731
+    assert e2.status([r("OLD", True, old="owner"), r("NEW", False), r("NEW2", True, same=False)]) == "shorter"
+    assert e2.status([r("OLD", True, old="owner")]) == "owner"
+
+
+def test_a_move_whose_decoration_the_clean_base_removed_needs_no_clearing(tmp_path):
+    """Regression (#82, Mysterium): on a clean base a moved decoration is lifted off the base by clearing the
+    English, which raises for a box holding frame pixels. A base that already removed the decoration needs no
+    lifting, so the render works."""
+    d = tmp_path / "Sprites"
+    d.mkdir()
+    en = draw("CAB", 10)
+    en.putpixel((20, 5), RED)  # the decoration (an ornament over a letter): moved 3 px left
+    frame = (0, 0, 200, 255)
+    en.putpixel((30, 4), frame)  # frame: every variant draws it, so clear="box" refuses the box
+    en.save(d / "Sign.png")
+    de = draw("ABC", 10)
+    de.putpixel((30, 4), frame)
+    de.save(d / "Sign.de-DE.png")
+    cut = it.Cutter(it.Content(tmp_path))
+    area = it.TextArea("t", "Sprites/Sign", BOX, BASE, "A", e2.Alphabet([src("ABC")], derive=False), langs=LANGS,
+                       on_clean=True, moves=(((20, 5, 21, 6), -3, 0),))
+    with pytest.raises(TextureError, match="frame pixels"):
+        it.clear(cut, area, en.copy())
+    base = Image.new("RGBA", SIZE, BG)  # the clean base: letters and the ornament gone
+    out = it.render(cut, area, "A", base.copy(), strict=False)
+    assert out.getpixel((17, 5)) == RED and out.getpixel((20, 5)) != RED

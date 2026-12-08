@@ -6,8 +6,9 @@ Usage (from the repo root):
 Checks, without game files:
 - a phrase that is also a glossary term (data/glossary_decisions.json) has the glossary's Estonian;
 - every image area the phrase lists has a text recipe (tools/image_e2), and the recipe's text (the owner's
-  approved one, else its first option) contains the phrase or is part of it, letters only: case, spaces, line
-  breaks, hyphens and punctuation ignored (a sign may split a name over lines or show part of a title).
+  approved one, else the option with the recipe's decided text, else its first option not superseded) contains the
+  phrase or is part of it, letters only: case, spaces, line breaks, hyphens and punctuation ignored (a sign may
+  split a name over lines or show part of a title).
 - with ``--db``: the image rows of the translations DB (``sdvet.images_sync``, issue #76) too: every image area
   whose English has the phrase (letters only) has its Estonian, whether phrases.json lists the area or not (areas
   kept in English and areas without a text are skipped). A listed area's ``open`` note applies here as well; a
@@ -52,8 +53,11 @@ def image_text(recipe) -> str:
     review = getattr(recipe, "review", None)
     if review is not None and review.approved:
         return review.approved
-    if hasattr(recipe, "options"):
-        return recipe.options[0].text if recipe.options else ""
+    if hasattr(recipe, "options"):  # the first option not superseded by a later owner request
+        current = [o for o in recipe.options if not getattr(o, "superseded", "")] or recipe.options
+        decided = getattr(recipe, "decided", "")  # the owner's text, when an option renders it
+        chosen = [o for o in current if decided and letters(o.text) == letters(decided)]
+        return (chosen or current)[0].text if current else ""
     return recipe.texts[0] if recipe.texts else ""
 
 

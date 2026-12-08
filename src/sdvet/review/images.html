@@ -70,6 +70,7 @@
   figcaption .lbl { color:var(--ink); }
   figcaption .fit { color:var(--accent); } figcaption .nofit { color:var(--warn); }
   .mark { font-size:11px; padding:0 6px; border-radius:8px; color:#fff; background:var(--muted); }
+  figure.s-old { opacity:.55; } .mark.s-old { background:#777; color:#fff; }
   .mark.s-pack { background:var(--s-in_pack); } .mark.s-pick { background:var(--s-approved); }
   button.pick { padding:1px 8px; font-size:12px; }
   .arrow { color:var(--muted); align-self:center; }
@@ -261,7 +262,8 @@ function more() {
 }
 
 // --- one card: by default the clean base and what is in the pack (or picked); the rest behind "more"
-const STATE_CLS = {"in pack": "s-pack", "picked": "s-pick", "approved on E2": "s-pick"};
+const STATE_CLS = {"in pack": "s-pack", "picked": "s-pick", "approved on E2": "s-pick", "old round": "s-old",
+                   "blank render": "s-old"};
 function pic(img) {  // an image, or a crop of a whole sheet (a whole-sheet load in the pack)
   if (img.crop) {
     const [x, y, w, h] = img.crop, [W, H] = img.sheet, k = img.scale || 4;
@@ -296,7 +298,8 @@ function mainRow(c) {
   return `<div class="row main">${clean}<span class="arrow">→</span>${act}</div>`;
 }
 function areaHtml(c, a) {
-  const alts = shownAlts(a).map(i => fig(i, {state: i.superseded ? "old round" : i.state, pick: !i.picked, pickLabel: c.status === "in_pack" ? "Pick instead" : "Pick",
+  const alts = shownAlts(a).map(i => fig(i, {state: i.blank ? "blank render" : i.superseded ? "old round" : i.state, pick: !i.picked && !i.blank,
+                                              pickLabel: i.superseded ? "Pick anyway" : c.status === "in_pack" ? "Pick instead" : "Pick",
                                               label: `${i.label} · ${i.page}`})).join("");
   const clean = a.clean.length ? a.clean.map(i => fig(i, {head: "clean base", kind: "clean", label: i.label === "clean base" ? "" : i.label})).join("") : empty("clean base", "no clean base yet");
   const packed = a.active.filter(i => i.state === "in pack" && !a.alternatives.some(x => x.src === i.src))

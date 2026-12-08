@@ -444,6 +444,7 @@ def flu_small(cut, ch: str) -> Letter:
 
 FLU_NOTE = ("New clean base: the paper without letter pixels (owner review 2026-12-08). First the approved NOHU in "
             "the poster's own hand (U en, O es, H ru, N from fr's M), then the smaller 3x4 hand on the paper only.")
+JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 
 RECIPES = RECIPES_BOARDS + [
     Recipe(FLU.region, replace(FLU.area, word="NOHU", letters=NOHU),
@@ -510,10 +511,15 @@ RECIPES = RECIPES_BOARDS + [
     Recipe("Maps/townInterior@368,1042,48,13",
            TextArea("e2-slogan", TOWN_INTERIOR, (367, 1042, 417, 1055), 1051, "Liitu meiega. / Õitse.", SLOGAN,
                     spacing=1, space=3, lines=((1047, None), (1053, None)), context=(362, 1036, 422, 1060)),
-           [Option("Liitu meiega. / Õitse."), Option("Liitu! Õitse!", {"lines": ()}),
-            Option("Liitu meiega. Õitse.", {"lines": ()}, note="one line, as en")],
+           [Option("Liitu meiega. / Õitse.", superseded=JOJA_TAGLINE),
+            Option("Liitu! Õitse!", {"lines": ()}, superseded=JOJA_TAGLINE),
+            Option("Liitu meiega. Õitse.", {"lines": ()}, note="one line, as en", superseded=JOJA_TAGLINE),
+            Option("Liitu. Õitse.", {"lines": ()}, note="the agreed tagline on one line, as en"),
+            Option("Liitu. / Õitse.", note="the agreed tagline on two lines")],
            room=((367, 1042, 417, 1055),),
-           note="en's letters only (no variant draws this hand at en's size); two lines as fr, it, tr and pt set it"),
+           note="en's letters only (no variant draws this hand at en's size); two lines as fr, it, tr and pt set it",
+           review=Review(revised="owner (2026-12-08): the agreed Joja tagline Liitu. Õitse. everywhere (last two "
+                                 "options)", ask="one line or two?")),
     Recipe("Maps/townInterior@17,672,158,32",
            TextArea("e2-arcade", TOWN_INTERIOR, (36, 689, 77, 701), 700, "MÄNGUD", ARCADE, spacing=0,
                     copies=((48, 0), (96, 0)), context=(17, 672, 175, 704)),

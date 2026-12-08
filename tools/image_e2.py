@@ -203,12 +203,17 @@ def recoloured(letter: it.Letter, swap: dict) -> it.Letter:
 @dataclass
 class Option:
     """One text to render: ``over`` overrides fields of the recipe's TextArea (lines, spacing, centre, ...),
-    ``base`` names an alternative clean base (``Clean.variant``), ``room`` replaces the recipe's room."""
+    ``base`` names an alternative clean base (``Clean.variant``), ``room`` replaces the recipe's room.
+    ``superseded``: why a newer option replaces this one (an owner change request); it still renders, so its file
+    and an earlier pick of it stay, but the page and the Images tab mark it and it no longer counts as fitting.
+    Options are only ever appended (and superseded, never removed or reordered): the page names their files by
+    position (``<area>.c<j>.png``) and the Images tab's picks point at those files."""
     text: str
     over: dict = field(default_factory=dict)
     base: str = ""
     note: str = ""
     room: tuple[Rect, ...] = ()
+    superseded: str = ""
 
 
 @dataclass
@@ -305,6 +310,8 @@ class Result:
     note: str = ""
     same_text: bool = False   # the option sets the first option's words (perhaps on more lines or another base)
     bands: list = field(default_factory=list)  # height in px of every text line (rows with changed pixels)
+    superseded: str = ""      # Option.superseded
+    blank: bool = False       # no letter drawn (an error, or the render equals its base): never fits, never picked
 
 
 _BASES: dict = {}
@@ -359,6 +366,15 @@ def placeholder(cut: it.Cutter, area: it.TextArea) -> it.Letter:
 
 
 def render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Result:
+    res = _render_option(cut, recipe, opt, first)
+    res.superseded = opt.superseded
+    if not kept(opt.text):
+        res.blank = bool(res.error) or not res.bands
+        res.fits = res.fits and not res.blank
+    return res
+
+
+def _render_option(cut: it.Cutter, recipe: Recipe, opt: Option, first: str) -> Result:
     if kept(opt.text):  # leave the English art as it is
         en = cut.content.image(recipe.asset, "en")
         base = base_image(cut.content, recipe.asset, opt.base) if recipe.clean else en
@@ -480,7 +496,8 @@ def render_auto(content: it.Content, recipe: Auto, entry: dict) -> list[Result]:
             x, y, w, h = rect
             measure(res, ((x, y, x + w, y + h),))
             res.bands = bands(res.image, base, (x, y, x + w, y + h))
-            res.fits = res.fits and not c.missing and not c.failed
+            res.blank = bool(c.failed) or not res.bands
+            res.fits = res.fits and not c.missing and not c.failed and not res.blank
             out.append(res)
     return out
 
@@ -493,7 +510,7 @@ def kept(text: str) -> bool:
 def status(results: list[Result]) -> str:
     """fits: the first text fits (as it is, on more lines or on another base); shorter: only a shorter text fits;
     owner: nothing fits, the owner has to give a text. Keeping the English is the owner's call, not a fit."""
-    results = [r for r in results if not kept(r.label)]
+    results = [r for r in results if not kept(r.label) and not r.superseded]
     if any(r.fits and r.same_text for r in results):
         return "fits"
     if any(r.fits for r in results):
@@ -546,8 +563,15 @@ def size_text(hs: list[int]) -> str:
 
 
 def caption(r: Result, en_bands: list[int] | None = None) -> str:
+    old = f"<span class=warn>superseded: {html.escape(r.superseded)}</span><br>" if r.superseded else ""
+    return old + _caption(r, en_bands)
+
+
+def _caption(r: Result, en_bands: list[int] | None = None) -> str:
     if r.error:
         st = f"<span class=warn>error: {html.escape(r.error)}</span>"
+    elif r.blank:
+        st = "<span class=warn>does not fit: no letters drawn (blank render)</span>"
     elif r.fits:
         st = "<span class=ok>fits</span>"
     else:
@@ -628,7 +652,8 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             if isinstance(r, Auto):
                 results = render_auto(content, r, entry)
             else:
-                first = r.options[0].text
+                # the text the others are compared with: the first option still current (not superseded)
+                first = next((o.text for o in r.options if not o.superseded), r.options[0].text)
                 results = [render_option(cut, r, o, first) for o in r.options]
             rv = r.review or Review()
             st = "deferred" if rv.deferred else status(results)
@@ -650,6 +675,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
                 rep.append({"text": res.label, "fits": res.fits, "outside": res.outside, "width": res.width,
                             "room": res.room_w, "missing": res.missing, "error": res.error,
                             "sources": res.sources, "bands": res.bands, "file": f"{stem}.c{j}.png",
+                            "superseded": res.superseded, "blank": res.blank,
                             "fingerprints": fingerprints(r, res)})
             owner = r.decided or decided.get(r.region, "")
             dec = f"owner decided: {html.escape(owner)}" if owner else "proposed text (no owner decision yet)"
@@ -668,7 +694,7 @@ def write_page(content: it.Content, images: Path, out: Path, scale: int = 4, onl
             if rv.deferred:
                 asks.setdefault(("deferred: " + rv.deferred, ""), []).append(link)
                 extra += f"<div><span class='badge st-deferred'>deferred</span> {html.escape(rv.deferred)}</div>"
-            fit_alt = next((x.label for x in results if x.fits and not kept(x.label)), "")
+            fit_alt = next((x.label for x in results if x.fits and not kept(x.label) and not x.superseded), "")
             if rv.ask or (st == "owner" and not rv.deferred and not rv.approved):
                 q = rv.ask or "no option fits: the owner has to give a text"
                 recommend = rv.recommend or fit_alt

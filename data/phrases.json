@@ -1,16 +1,16 @@
 {
  "_doc": "Taglines, names and repeated phrases that must read the same everywhere: in the game text (data/glossary_decisions.json holds the term) and in the images (tools/image_e2 recipes). en: the English; et: the Estonian as the text has it; images: the image areas that show it (region id, optional area = the TextArea id when a region has several texts). An image matches when its letters (case, spaces, line breaks and punctuation ignored) contain the phrase or are part of it. open: a known difference waiting for the owner (the check lists it; a new difference fails tools/phrases.py and the tests).",
  "phrases": [
-  {"id": "joja-tagline", "en": "Join us. Thrive.", "et": "Liitu meiega. Õitse.",
-   "note": "The text (Joja catalogue terms) has 'Liitu meiega. Õitse.'; the owner asked for 'Liitu. Õitse.' on the wall panel for consistency: one of the two has to change.",
+  {"id": "joja-tagline", "en": "Join us. Thrive.", "et": "Liitu. Õitse.",
+   "note": "The agreed tagline (owner, 2026-12-08: 'Liitu. Õitse.', as on the wall panel and the small town boards). The game text (Joja catalogue terms) still has 'Liitu meiega. Õitse.': reported to the owner, the DB is not edited here.",
    "images": [
     {"region": "Maps/townInterior@368,1042,48,13"},
     {"region": "Minigames/jojacorps@182,38,87,70", "area": "e2-panel"},
     {"region": "Maps/MovieTheaterJoja_TileSheet@27,138,90,39"},
-    {"region": "Maps/spring_town@113,957,31,35", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
-    {"region": "Maps/summer_town@113,957,31,35", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
-    {"region": "Maps/fall_town@113,956,31,36", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
-    {"region": "Maps/winter_town@113,956,31,36", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"}
+    {"region": "Maps/spring_town@113,957,31,35"},
+    {"region": "Maps/summer_town@113,957,31,35"},
+    {"region": "Maps/fall_town@113,956,31,36"},
+    {"region": "Maps/winter_town@113,956,31,36"}
    ]},
   {"id": "joja-slogan", "en": "Life's better with Joja.", "et": "",
    "note": "Not in the game text. The JojaMart sign, its closed notice (a pun on it) and the office wall: the owner picks between the renders (A/B/C on the E2 page).",
@@ -51,7 +51,7 @@
   {"id": "movie-wonders", "en": "Natural Wonders: Exploring Our Vibrant World", "et": "Looduseimed: avastame meie elurikast maailma",
    "images": [{"region": "LooseSprites/Movies@19,773,85,25"},
               {"region": "LooseSprites/Movies@34,805,55,18",
-               "open": "the poster's subtitle says Avastame / kirjut maailma (owner, it fits): change the text to match?"}]},
+               "open": "the poster's subtitle is Avastame / kirevat maailma (owner, 2026-12-08): change the text to match?"}]},
   {"id": "trout-derby", "en": "Trout Derby", "et": "Forellivõistlus",
    "images": [{"region": "Maps/FishingDerbyTiles@69,134,54,33",
                "open": "the sign says FORELLI / PÜÜK (owner, it fits; VÕISTLUS has no room): keep the difference?"}]},
