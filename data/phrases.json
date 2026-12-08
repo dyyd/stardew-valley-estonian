@@ -1,19 +1,18 @@
 {
- "_doc": "Taglines, names and repeated phrases that must read the same everywhere: in the game text (data/glossary_decisions.json holds the term) and in the images (tools/image_e2 recipes). en: the English; et: the Estonian as the text has it; images: the image areas that show it (region id, optional area = the TextArea id when a region has several texts). An image matches when its letters (case, spaces, line breaks and punctuation ignored) contain the phrase or are part of it. open: a known difference waiting for the owner (the check lists it; a new difference fails tools/phrases.py and the tests).",
+ "_doc": "Taglines, names and repeated phrases that must read the same everywhere: in the game text (data/glossary_decisions.json holds the term) and in the images (tools/image_e2 recipes). en: the English (also_en: other English for the same phrase, e.g. a touch-screen copy); et: the Estonian as the text has it; decided: who decided it and when (python -m sdvet.segments apply-phrases applies decided phrases to the DB; the segment check, sdvet.segments, flags every row and image that differs); images: the image areas that show it (region id, optional area = the TextArea id when a region has several texts). An image matches when its letters (case, spaces, line breaks and punctuation ignored) contain the phrase or are part of it. open: a known difference waiting for the owner (the check lists it; a new difference fails tools/phrases.py and the tests). rules: an English word (en_words, not with unless_en) whose Estonian must not start with et_wrong; the segment check lists every row that breaks one.",
  "phrases": [
-  {"id": "joja-tagline", "en": "Join us. Thrive.", "et": "Liitu. Õitse.",
-   "note": "The agreed tagline (owner, 2026-12-08: 'Liitu. Õitse.', as on the wall panel and the small town boards). The game text (Joja catalogue terms) still has 'Liitu meiega. Õitse.': reported to the owner, the DB is not edited here.",
+  {"id": "joja-tagline", "en": "Join us. Thrive.", "et": "Liitu. Õitse.", "decided": "owner 2026-12-08", "note": "Owner decision 2026-12-08: 'Liitu. Õitse.' everywhere, the game text (Joja catalogue terms) included; replaces 'Liitu meiega. Õitse.'. Applied with python -m sdvet.segments apply-phrases (reviewer owner-decision): the text row is edited; the images carry Liitu. Õitse. (#88).",
    "images": [
     {"region": "Maps/townInterior@368,1042,48,13"},
     {"region": "Minigames/jojacorps@182,38,87,70", "area": "e2-panel"},
     {"region": "Maps/MovieTheaterJoja_TileSheet@27,138,90,39"},
+    {"region": "LooseSprites/JojaCDForm@5,6,302,44"},
     {"region": "Maps/spring_town@113,957,31,35"},
     {"region": "Maps/summer_town@113,957,31,35"},
     {"region": "Maps/fall_town@113,956,31,36"},
     {"region": "Maps/winter_town@113,956,31,36"}
    ]},
-  {"id": "joja-slogan", "en": "Life's better with Joja.", "et": "",
-   "note": "Not in the game text. The JojaMart sign, its closed notice (a pun on it) and the office wall: the owner picks between the renders (A/B/C on the E2 page).",
+  {"id": "joja-slogan", "en": "Life's better with Joja.", "et": "", "note": "Not in the game text. The JojaMart sign, its closed notice (a pun on it) and the office wall: the owner picks between the renders (A/B/C on the E2 page).",
    "images": [
     {"region": "Maps/spring_town@53,900,92,49", "open": "owner picks A/B/C"},
     {"region": "Maps/summer_town@53,906,88,43", "open": "owner picks A/B/C"},
@@ -21,45 +20,74 @@
     {"region": "Maps/winter_town@53,906,88,43", "open": "owner picks A/B/C"},
     {"region": "Minigames/jojacorps@779,617,187,18", "open": "owner picks A/B/C"}
    ]},
+  {"id": "fishing-tutorial", "en": "Press to raise bar", "also_en": ["Click to raise bar"], "et": "Vajuta: riba üles", "decided": "owner 2026-12-08", "note": "Owner decision 2026-12-08: the fishing tutorial says Vajuta (the button is held, not clicked), and every copy of the tutorial image (mouse, touch, controller) uses the same translation. Applied with python -m sdvet.segments apply-phrases: the mouse copy gets a change request.",
+   "images": [
+    {"region": "LooseSprites/MobileAtlas_manually_made@181,2,45,65"},
+    {"region": "LooseSprites/Cursors@645,1331,46,67", "open": "owner decided Vajuta (2026-12-08): change requested, the approved render says Klõpsa."}
+   ]},
   {"id": "saloon", "en": "Stardrop Saloon", "et": "Tähepiisa kõrts",
    "images": [
-    {"region": "Maps/spring_town@279,251,41,66", "area": "e2-saloon-up8-spring"}, {"region": "Maps/summer_town@280,252,40,64", "area": "e2-saloon-up8-summer"},
-    {"region": "Maps/fall_town@279,249,39,68", "area": "e2-saloon-up8-fall"}, {"region": "Maps/winter_town@280,249,40,66", "area": "e2-saloon-up8-winter"}
+    {"region": "Maps/spring_town@279,251,41,66", "area": "e2-saloon-up8-spring"},
+    {"region": "Maps/summer_town@280,252,40,64", "area": "e2-saloon-up8-summer"},
+    {"region": "Maps/fall_town@279,249,39,68", "area": "e2-saloon-up8-fall"},
+    {"region": "Maps/winter_town@280,249,40,66", "area": "e2-saloon-up8-winter"}
    ]},
   {"id": "pierre", "en": "Pierre's General Store", "et": "Pierre'i pood",
    "images": [
-    {"region": "Maps/spring_town@124,274,35,16"}, {"region": "Maps/summer_town@124,274,36,16"},
-    {"region": "Maps/fall_town@124,274,33,16"}, {"region": "Maps/winter_town@124,274,35,16"},
+    {"region": "Maps/spring_town@124,274,35,16"},
+    {"region": "Maps/summer_town@124,274,36,16"},
+    {"region": "Maps/fall_town@124,274,33,16"},
+    {"region": "Maps/winter_town@124,274,35,16"},
     {"region": "Maps/Festivals@369,97,46,14"}
    ]},
   {"id": "pelican-town", "en": "Pelican Town", "et": "Pelikanilinn",
    "images": [
-    {"region": "Maps/spring_town@319,715,57,19"}, {"region": "Maps/spring_town@128,721,54,11"},
-    {"region": "Maps/summer_town@319,715,57,19"}, {"region": "Maps/summer_town@128,721,54,11"},
-    {"region": "Maps/fall_town@319,715,58,19"}, {"region": "Maps/fall_town@127,721,55,12"},
-    {"region": "Maps/winter_town@319,715,57,19"}, {"region": "Maps/winter_town@128,721,54,11"}
+    {"region": "Maps/spring_town@319,715,57,19"},
+    {"region": "Maps/spring_town@128,721,54,11"},
+    {"region": "Maps/summer_town@319,715,57,19"},
+    {"region": "Maps/summer_town@128,721,54,11"},
+    {"region": "Maps/fall_town@319,715,58,19"},
+    {"region": "Maps/fall_town@127,721,55,12"},
+    {"region": "Maps/winter_town@319,715,57,19"},
+    {"region": "Maps/winter_town@128,721,54,11"}
    ]},
   {"id": "prairie-king", "en": "Journey of the Prairie King", "et": "Preeria kuninga teekond",
-   "images": [{"region": "LooseSprites/Cursors@129,1744,95,66"}, {"region": "LooseSprites/Movies@18,257,87,59"}]},
+   "images": [
+    {"region": "LooseSprites/Cursors@129,1744,95,66"},
+    {"region": "LooseSprites/Movies@18,257,87,59"}
+   ]},
   {"id": "movie-sapling", "en": "The Brave Little Sapling", "et": "Väike vapper idu",
-   "images": [{"region": "LooseSprites/Movies@18,4,87,57"}]},
+   "images": [
+    {"region": "LooseSprites/Movies@18,4,87,57"}
+   ]},
   {"id": "movie-mysterium", "en": "Mysterium", "et": "Müsteerium",
-   "images": [{"region": "LooseSprites/Movies@18,166,85,22"}]},
+   "images": [
+    {"region": "LooseSprites/Movies@18,166,85,22"}
+   ]},
   {"id": "movie-howls", "en": "It Howls In The Rain", "et": "See ulub vihma käes",
-   "images": [{"region": "LooseSprites/Movies@16,896,90,50",
-               "open": "the poster says SEE ULUB / VIHMAS (owner, it fits): change the title in the text to match?"}]},
+   "images": [
+    {"region": "LooseSprites/Movies@16,896,90,50", "open": "the poster says SEE ULUB / VIHMAS (owner, it fits): change the title in the text to match?"}
+   ]},
   {"id": "movie-wonders", "en": "Natural Wonders: Exploring Our Vibrant World", "et": "Looduseimed: avastame meie elurikast maailma",
-   "images": [{"region": "LooseSprites/Movies@19,773,85,25"},
-              {"region": "LooseSprites/Movies@34,805,55,18",
-               "open": "the poster's subtitle is Avastame / kirevat maailma (owner, 2026-12-08): change the text to match?"}]},
+   "images": [
+    {"region": "LooseSprites/Movies@19,773,85,25"},
+    {"region": "LooseSprites/Movies@34,805,55,18", "open": "the poster's subtitle is Avastame / kirevat maailma (owner, 2026-12-08): change the text to match?"}
+   ]},
   {"id": "trout-derby", "en": "Trout Derby", "et": "Forellivõistlus",
-   "images": [{"region": "Maps/FishingDerbyTiles@69,134,54,33",
-               "open": "the sign says FORELLI / PÜÜK (owner, it fits; VÕISTLUS has no room): keep the difference?"}]},
+   "images": [
+    {"region": "Maps/FishingDerbyTiles@69,134,54,33", "open": "the sign says FORELLI / PÜÜK (owner, it fits; VÕISTLUS has no room): keep the difference?"}
+   ]},
   {"id": "squidfest", "en": "SquidFest", "et": "Kalmaaripidu",
-   "images": [{"region": "Maps/FishingDerbyTiles@40,131,19,19"},
-              {"region": "Maps/FishingDerbyTiles@5,131,23,25", "open": "deferred: the English stays for now"}]},
+   "images": [
+    {"region": "Maps/FishingDerbyTiles@40,131,19,19"},
+    {"region": "Maps/FishingDerbyTiles@5,131,23,25", "open": "deferred: the English stays for now"}
+   ]},
   {"id": "calico-spin", "en": "Calico Spin", "et": "Calico Spin",
-   "images": [{"region": "LooseSprites/Cursors@441,385,66,52",
-               "open": "the machine says KALIKO (owner); the text keeps the name Calico Spin and uses Kirju- for Calico places"}]}
+   "images": [
+    {"region": "LooseSprites/Cursors@441,385,66,52", "open": "the machine says KALIKO (owner); the text keeps the name Calico Spin and uses Kirju- for Calico places"}
+   ]}
+ ],
+ "rules": [
+  {"id": "press-vajuta", "label": "Press/Hold a button → Vajuta", "en_words": ["press", "pressed", "pressing", "hold", "holding"], "unless_en": ["click"], "et_wrong": ["klõps"], "et": "Vajuta", "decided": "owner 2026-12-08", "decision": "Pressing or holding a button is 'Vajuta'; 'Klõpsa' only for a real mouse click. Checked rows: Strings/UI Tailor_Valid, Forge_valid, TitleMenu_PressAToStart, LocalJoinPrompt, DisplayAdjustmentText (Vajuta); tutorial7 (a tap, Puuduta)."}
  ]
 }

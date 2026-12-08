@@ -41,8 +41,9 @@ def rid(s, key):
 
 
 def test_the_person_reviewers_are_one_shared_definition():
-    assert PEOPLE == ("owner-feedback", "owner-review")
+    assert PEOPLE == ("owner-feedback", "owner-review", "owner-decision")
     assert is_person(None) and is_person("owner-feedback") and is_person("owner-review")
+    assert is_person("owner-decision")
     assert not is_person("grok-review-auto") and not is_person("import-todo")
     assert load("progress").PEOPLE is PEOPLE
 

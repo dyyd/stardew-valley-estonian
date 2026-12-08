@@ -3,7 +3,8 @@
 Usage (repo root):
 
     uv run python -m sdvet.release build 0.1.0-alpha.1 [--db ~/sdvet/work/strings.db] [--content CONTENT_UNPACKED]
-                                                       [--reuse PACK_DIR] [--dist dist] [--strict-consistency]
+                                                       [--reuse PACK_DIR] [--dist dist]
+                                                       [--allow-inconsistent "<why>"]
     uv run python -m sdvet.release validate dist/EestiKeel-0.1.0-alpha.1.zip [--version 0.1.0-alpha.1]
 
 ``build`` builds the pack fresh from the DB (needs the unpacked game text, so it only runs on a machine that has
@@ -11,8 +12,9 @@ it), or with ``--reuse`` takes an existing build after checking it is newer than
 release manifest, zips ``[CP] Eesti keel/`` as ``dist/EestiKeel-<version>.zip``, validates the zip, and writes
 ``EestiKeel-<version>.sha256`` and ``release-notes-<version>.md`` next to it. The image rows
 (``sdvet.images_sync``) are synced from the image pipeline (``--images``) and the consistency check
-(``sdvet.consistency``) runs on the DB first: a warning, or with ``--strict-consistency`` an error that stops the
-release.
+(``sdvet.consistency``, recurring segments included) runs on the DB first: unexplained findings stop the release
+until they are fixed or decided in the review tool's Consistency tab (a canonical Estonian, or "OK to differ").
+``--allow-inconsistent "<why>"`` releases anyway (the reason is printed; for an urgent fix only).
 
 Images (issue #81): a fresh build rebuilds every packaged image from its clean base and recipe
 (``build.prepare_textures``); with or without ``--reuse`` every image in the pack must match its approved fingerprint
@@ -376,8 +378,8 @@ def check_consistency(db: Path, strict: bool = False, groups=GROUPS) -> None:
     if not rep.problems():
         return
     if strict:
-        raise ReleaseError(f"{rep.summary()}: fix them or drop --strict-consistency "
-                           "(report: uv run python -m sdvet.consistency)")
+        raise ReleaseError(f"{rep.summary()}: fix them or decide them in the review tool's Consistency tab "
+                           "(report: uv run python -m sdvet.consistency; --allow-inconsistent \"<why>\" overrides)")
     print(f"warning: {rep.summary()}")
 
 
@@ -424,7 +426,7 @@ def check_images(version: str, stage: Path, approved: Path | None = None,
 
 def make_release(version: str, db: Path, content: Path | None, dist: Path, reuse: Path | None = None,
                  update_keys: list[str] | None = None, licence: Path = LICENSE_SOURCE,
-                 require_glyphs: bool = False, strict_consistency: bool = False,
+                 require_glyphs: bool = False, strict_consistency: bool = True,
                  images: Path | None = None, approved: Path | None = None,
                  releases: Path | None = None) -> dict[str, Path]:
     check_version(version)
@@ -481,7 +483,9 @@ def main(argv: list[str] | None = None) -> None:
     b.add_argument("--images", type=Path, help="image folder (inventory.json) for the image rows' sync "
                                                "(default ~/sdvet/images or ~/sdvet/work/images)")
     b.add_argument("--strict-consistency", action="store_true",
-                   help="fail when the consistency check (python -m sdvet.consistency) finds unexplained problems")
+                   help="(the default now) fail when the consistency check finds unexplained problems")
+    b.add_argument("--allow-inconsistent", metavar="WHY",
+                   help="release despite unexplained consistency findings (say why; printed)")
     v = sub.add_parser("validate", help="check a release zip (no game files needed)")
     v.add_argument("zip", type=Path)
     v.add_argument("--version")
@@ -490,9 +494,13 @@ def main(argv: list[str] | None = None) -> None:
 
     try:
         if a.cmd == "build":
+            if a.allow_inconsistent is not None and not a.allow_inconsistent.strip():
+                raise ReleaseError("--allow-inconsistent needs a reason")
+            if a.allow_inconsistent:
+                print(f"warning: releasing despite unexplained consistency findings: {a.allow_inconsistent}")
             out = make_release(a.version, a.db.expanduser(), paths.find_content(a.content), a.dist.expanduser(),
                                a.reuse and a.reuse.expanduser(), a.update_key, require_glyphs=a.require_glyphs,
-                               strict_consistency=a.strict_consistency, images=find_images(a.images))
+                               strict_consistency=not a.allow_inconsistent, images=find_images(a.images))
             for kind, path in out.items():
                 print(f"{kind:<7}{path}  ({path.stat().st_size:,} bytes)")
             print("sha256", out["sha256"].read_text(encoding="utf-8").split()[0])

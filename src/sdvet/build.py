@@ -671,13 +671,15 @@ def over_limit(store: Store, groups: set[str]) -> list[str]:
 
 
 def consistency_warning(store: Store, groups: set[str]):
-    """Print the consistency check's summary (``sdvet.consistency``, issue #31) as a warning when it finds
-    anything; returns the report."""
+    """Print the number of unexplained consistency findings (``sdvet.consistency``, issue #31, recurring segments
+    included) and the summary, as a warning when there are any; returns the report."""
     from sdvet import consistency  # it imports shipped_rows from here
 
     rep = consistency.check_store(store, groups)
-    if rep.problems():
-        print(f"warning: {rep.summary()} (report: uv run python -m sdvet.consistency --db ...)")
+    n = len(rep.problems())
+    print(f"{'warning: ' if n else ''}consistency: {n} unexplained findings (the release refuses them); {rep.summary()}"
+          + (" (report: uv run python -m sdvet.consistency --db ...; decide them in the review tool's Consistency tab)"
+             if n else ""))
     return rep
 
 

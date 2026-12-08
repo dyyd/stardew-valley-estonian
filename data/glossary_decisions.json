@@ -1821,5 +1821,13 @@
       "talutüdruk",
       "kasvataja"
     ]
+  },
+  {
+    "en": "Join us. Thrive.",
+    "et": "Liitu. Õitse.",
+    "rejected": [
+      "Liitu meiega. Õitse."
+    ],
+    "reason": "Owner decision 2026-12-08: the Joja tagline is 'Liitu. Õitse.' everywhere, the game text included (data/phrases.json joja-tagline)."
   }
 ]

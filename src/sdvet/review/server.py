@@ -33,6 +33,15 @@ API (all JSON; the page in ``review.html`` is the only client):
   the signal lowest first puts needed edits first) and quartiles with edit rates.
 - ``GET /api/group/<id>``: every copy of the row's line (asset/key, speaker, shipped Estonian).
 - ``GET /api/consistency``: runs the consistency check (cached until the DB changes): summary and row count.
+
+Consistency tab (``sdvet.review.consistency_tab``; page ``/consistency``):
+
+- ``GET /api/consistency/groups?kind=identical|segment&category=&explained=1&dialogue=1&q=``: the inconsistent
+  groups (identical lines and recurring segments, ``sdvet.segments``), each with its variants (most common first) and
+  places; ``counts`` per category; ``near`` (near duplicates, ranked) and ``candidates`` (recurring phrases).
+- ``POST /api/consistency/decide`` ``{"gid", "action": "canonical"|"accept"|"phrase"|"reopen", "text"?, "source"?,
+  "reason"?, "dry"?}``: stored in ``consistency_decisions``; ``canonical`` edits every text place as the owner
+  (``owner-review``, the usual checks) and asks for an image change on every image place that differs.
 - ``POST /api/review`` ``{"id", "action": "approve"|"edit"|"grok"|"revert"|"flag", "text"?, "note"?,
   "review_id"?|"candidate_id"?, "dry"?, "ids"?, "apply_to_group"?}``: saved as reviewer "owner-review" after the
   checks pass (422 with the problems otherwise). ``revert`` stores an earlier version from ``history`` (by its
@@ -71,6 +80,7 @@ from sdvet import paths
 from sdvet.build import GLYPHS, GLYPHS_FILE
 from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
+from sdvet.review.consistency_tab import ConsistencyTab
 from sdvet.review.images import ImageSet, Images
 
 STATIC = {".png": "image/png", ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
@@ -83,6 +93,8 @@ FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "l
 def make_handler(review: Review, images: Images | None = None):
     page = resources.files("sdvet.review").joinpath("review.html").read_bytes()
     images_page = resources.files("sdvet.review").joinpath("images.html").read_bytes()
+    consistency_page = resources.files("sdvet.review").joinpath("consistency.html").read_bytes()
+    tab = ConsistencyTab(review)
 
     class Handler(BaseHTTPRequestHandler):
         def _send(self, body: bytes, ctype: str, status: int = 200, cache: str = "no-store"):
@@ -105,6 +117,12 @@ def make_handler(review: Review, images: Images | None = None):
                     self._send(page, "text/html; charset=utf-8")
                 elif path in ("/images", "/images/"):
                     self._send(images_page, "text/html; charset=utf-8")
+                elif path in ("/consistency", "/consistency/"):
+                    self._send(consistency_page, "text/html; charset=utf-8")
+                elif path == "/api/consistency/groups":
+                    self._json(tab.groups(qs.get("kind") or None, qs.get("category") or None,
+                                          qs.get("explained") not in (None, "", "0"),
+                                          qs.get("dialogue") not in (None, "", "0"), qs.get("q") or None))
                 elif path.startswith("/api/images") or path.startswith("/img/"):
                     self._images_get(path, qs)
                 elif path == "/favicon.ico":
@@ -171,6 +189,15 @@ def make_handler(review: Review, images: Images | None = None):
                 fn = {"/api/images/feedback": images.save, "/api/images/resolve": images.resolve,
                       "/api/images/reply": images.reply}[url]
                 status, body = fn(data)
+                return self._json(body, status)
+            if url == "/api/consistency/decide":
+                try:
+                    data = json.loads(self.rfile.read(int(self.headers.get("Content-Length") or 0)) or b"{}")
+                except ValueError:
+                    return self._json({"error": "bad JSON"}, 400)
+                if not isinstance(data, dict):
+                    return self._json({"error": "bad JSON"}, 400)
+                status, body = tab.decide(data)
                 return self._json(body, status)
             if url != "/api/review":
                 return self._json({"error": "not found"}, 404)

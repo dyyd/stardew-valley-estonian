@@ -94,10 +94,11 @@ CREATE TABLE IF NOT EXISTS image_fingerprints (
 """
 
 
-# Reviewers who are people: the owner's in-game notes and the review tool (sdvet.review). A NULL reviewer is the
+# Reviewers who are people: the owner's in-game notes, the review tool (sdvet.review) and the owner's decisions
+# recorded in data/ and applied by a tool (``owner-decision``: python -m sdvet.segments apply-phrases). A NULL reviewer is the
 # first version of the review tool, so it counts as a person too. Every other reviewer ("grok-review-auto",
 # "import-todo", ...) is a machine pass. tools/progress.py and the review tool use this same definition.
-PEOPLE = ("owner-feedback", "owner-review")
+PEOPLE = ("owner-feedback", "owner-review", "owner-decision")
 # The same test as SQL, for a ``reviews`` row (alias r).
 PERSON_SQL = f"(r.reviewer IS NULL OR r.reviewer IN ({', '.join(repr(p) for p in PEOPLE)}))"
 # Which review's text ships (``Store.decision``), as SQL over the ``reviews`` rows of one string (alias r): the first

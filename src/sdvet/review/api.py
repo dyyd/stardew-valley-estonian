@@ -9,7 +9,8 @@ line. With ``grouped`` the list shows each such group once (``copies``, ``differ
 Estonian), a row's details list its copies, and a save with ``ids`` (or ``apply_to_group``) stores the review on
 every listed copy, each as its own review row with its own checks; the Estonian is carried over to each copy with
 the codes at the same placeholder ids (``sdvet.consistency.transfer``). The "inconsistent" filter shows the rows the
-consistency check (``sdvet.consistency``, issue #31) reports.
+consistency check (``sdvet.consistency``, issue #31) reports, recurring segments (``sdvet.segments``) included; the
+Consistency tab (``sdvet.review.consistency_tab``) lists the groups and records the owner's decision on each.
 
 History (issue #32): a row's details list every version of its Estonian (``history``): the engine drafts and every
 review row, oldest first, with who made it, what it did and when; the review whose text ships (``Store.decision``)
@@ -423,13 +424,24 @@ class Review:
     def consistency(self) -> tuple[str, dict[int, list[str]]]:
         """(summary, row id -> messages) of ``sdvet.consistency`` over every group's shipped text, reused while
         nothing changed (it reads every row: seconds on the real DB)."""
+        rep = self.consistency_report()
+        return rep.summary(), self._consistency_cache[2]
+
+    def consistency_report(self):
+        """The full ``sdvet.consistency`` report (with the recurring segments, ``sdvet.segments``), cached until a
+        review, draft, string, consistency decision or image request changes."""
+        from sdvet.segments import ensure_schema
+
+        ensure_schema(self.db)
         stamp = (self.db.execute("SELECT MAX(id), COUNT(*) FROM reviews").fetchone()[:],
                  self.db.execute("SELECT MAX(id), COUNT(*) FROM candidates").fetchone()[:],
-                 self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:])
+                 self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:],
+                 self.db.execute("SELECT MAX(id), COUNT(*) FROM consistency_decisions").fetchone()[:],
+                 self.db.execute("SELECT MAX(id), COUNT(*), COUNT(resolved) FROM image_feedback").fetchone()[:])
         if self._consistency_cache is None or self._consistency_cache[0] != stamp:
-            rep = consistency.check_store(self.store)
-            self._consistency_cache = (stamp, rep.summary(), rep.by_row())
-        return self._consistency_cache[1], self._consistency_cache[2]
+            rep = consistency.check_store(self.store, near=True)
+            self._consistency_cache = (stamp, rep, rep.by_row())
+        return self._consistency_cache[1]
 
     def _queue(self) -> list[dict]:
         """``Store.queue`` in full, reused while nothing changed (it reads every row: ~0.5 s on 16k rows)."""

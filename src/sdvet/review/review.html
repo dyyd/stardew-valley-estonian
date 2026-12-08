@@ -111,6 +111,7 @@
     <button id="m-queue" onclick="setMode('queue')">Worst first</button>
     <button id="m-rate" onclick="setMode('rate')" title="rate the calibration sample (issue #12)">Rate</button>
     <button onclick="location.href='/images'" title="the text drawn into images (issue #73)">Images</button>
+    <button onclick="location.href='/consistency'" title="the same English read differently: pick one Estonian">Consistency</button>
   </div>
   <div id="calib" class="small" hidden></div>
   <input id="q" type="search" placeholder="Search English, Estonian, id, key  (/)">
@@ -194,6 +195,8 @@ async function init() {
   new IntersectionObserver(es => { if (es[0].isIntersecting) loadMore(); }, {root: $("list")}).observe($("more"));
   loadTree();
   reload();
+  const hid = new URLSearchParams(location.hash.slice(1)).get("id");  // /#id=123: open that line (Consistency tab)
+  if (hid && /^\d+$/.test(hid)) openId(+hid);
 }
 
 async function loadTree() {
