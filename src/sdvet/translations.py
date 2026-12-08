@@ -28,7 +28,8 @@ file come from one database: ``{"areas": {"<asset>@x,y,w,h": {"action": "transla
 "in_pack"|"approved"|"wip"|"deferred"|"keep"|"todo", "et": ..., "source": ...}}}``. ``action``: translate (in the
 pack or approved), keep (the English art stays), pending (not decided). ``et`` is the text drawn (or to be drawn);
 an area shipped as a copy of an official variant's wordless art has none. ``source`` says where the Estonian comes
-from (``sdvet.images_sync.SOURCES``). The English is never written. The image rows are never in ``text/``.
+from (``sdvet.images_sync.SOURCES``), ``regions`` the area's other region ids (its copies on the seasonal sheets or
+elsewhere; ``sdvet.update_check`` hashes them all). The English is never written. The image rows are never in ``text/``.
 
 ``import_export`` loads the files into a database made by ``sdvet.extract`` from your own game files, so
 ``sdvet.build`` then ships the same text: a row whose ``source`` is the main engine becomes that engine's candidate,
@@ -57,7 +58,7 @@ STALE_ENGINE = "import-stale"
 STALE_PROBLEM = "stale-source"
 ROW_FIELDS = ("et", "source", "en_hash")
 FILE_FIELDS = ("asset", "rows", "untranslated")
-AREA_FIELDS = ("action", "status", "et", "source", "decided")
+AREA_FIELDS = ("action", "status", "et", "source", "decided", "regions")
 AREA_ACTIONS = {"translate", "keep", "pending"}
 AREA_STATUSES = {"in_pack", "approved", "wip", "deferred", "keep", "todo"}
 _HASH = re.compile(r"^[0-9a-f]{16}$")
@@ -135,6 +136,8 @@ def image_data(store: Store) -> dict | None:
         if r["et"]:
             out["et"] = r["et"]
         out["source"] = r["source"] or "none"
+        if others := [g for g in r["regions"] if g != r["key"]]:
+            out["regions"] = others  # the area's other copies (seasons, the same icon elsewhere): update_check
         areas[r["key"]] = out
     return {"areas": areas}
 
@@ -250,6 +253,9 @@ def validate_images(path: Path) -> list[str]:
             errs.append(f"{where}: a translated area needs et (only wordless art in the pack has none)")
         if not isinstance(a.get("source"), str) or not _SOURCE.match(a["source"]):
             errs.append(f"{where}: bad source")
+        if "regions" in a and not (isinstance(a["regions"], list) and all(
+                isinstance(g, str) and _AREA_ID.match(g) for g in a["regions"])):
+            errs.append(f"{where}: regions must be a list of <asset>@x,y,w,h")
         if "decided" in a and not (isinstance(a["decided"], str) and _DATE.match(a["decided"])):
             errs.append(f"{where}: decided must be YYYY-MM-DD")
     canonical = {"areas": {k: d["areas"][k] for k in sorted(d["areas"], key=natural_key)}}

@@ -58,25 +58,46 @@
       "action": "translate",
       "status": "approved",
       "et": "Päevik / Menüü / Vaheta / tööriista / Vaheta / tööriista / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Liigu / Tühista/ / Menüü / Liiguta / kursorit / menüüs / Kasuta / tööriista / Vaata / Emotsioonid / Liigu / Liiguta kursorit / Keri / menüüd | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Tühista/ / Menüü / Liigu / Kasuta / tööriista / Vaata / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs | Vaheta tööriista / Päevik / Keri / tööriistariba / Liigu / Liiguta / kursorit / menüüs | Menüü / Vaheta tööriista / Keri / tööriistariba / Meisterda / Vaata / Loobu/Menüü / Kasuta / Kursor / Keri menüüd / Emotsioonid | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Vaata / Liigu / Kasuta / tööriista / Tühista/ / Menüü / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "LooseSprites/ControllerMaps@21,298,479,269",
+        "LooseSprites/ControllerMaps@13,583,233,249",
+        "LooseSprites/ControllerMaps@248,583,250,249",
+        "LooseSprites/ControllerMaps@21,874,481,269"
+      ]
     },
     "LooseSprites/ControllerMaps@512,8,75,124": {
       "action": "translate",
       "status": "in_pack",
       "et": "LIIGU: | VAATA:",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "LooseSprites/ControllerMaps@512,296,75,124",
+        "LooseSprites/ControllerMaps@512,584,75,124",
+        "LooseSprites/ControllerMaps@512,872,75,124"
+      ]
     },
     "LooseSprites/ControllerMaps@597,0,124,144": {
       "action": "translate",
       "status": "in_pack",
       "et": "KASUTA: | MENÜÜ:",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "LooseSprites/ControllerMaps@597,288,124,144",
+        "LooseSprites/ControllerMaps@597,576,124,144",
+        "LooseSprites/ControllerMaps@597,864,124,144"
+      ]
     },
     "LooseSprites/ControllerMaps@680,156,161,97": {
       "action": "pending",
       "status": "wip",
       "et": "V / P",
-      "source": "proposal"
+      "source": "proposal",
+      "regions": [
+        "LooseSprites/ControllerMaps@680,444,161,97",
+        "LooseSprites/ControllerMaps@680,732,161,97",
+        "LooseSprites/ControllerMaps@680,1020,161,97"
+      ]
     },
     "LooseSprites/CraneGame@195,127,37,15": {
       "action": "pending",
@@ -282,7 +303,10 @@
     "LooseSprites/JojaCDForm@103,60,42,12": {
       "action": "keep",
       "status": "keep",
-      "source": "none"
+      "source": "none",
+      "regions": [
+        "LooseSprites/JojaCDForm@272,90,45,12"
+      ]
     },
     "LooseSprites/JojaCDForm@152,117,159,25": {
       "action": "pending",
@@ -316,7 +340,10 @@
     "LooseSprites/MobileAtlas_manually_made@34,49,5,8": {
       "action": "keep",
       "status": "keep",
-      "source": "none"
+      "source": "none",
+      "regions": [
+        "LooseSprites/MobileAtlas_manually_made@33,169,5,7"
+      ]
     },
     "LooseSprites/MobileAtlas_manually_made@181,2,45,65": {
       "action": "translate",
@@ -402,7 +429,10 @@
       "action": "pending",
       "status": "wip",
       "et": "LIRTS",
-      "source": "proposal"
+      "source": "proposal",
+      "regions": [
+        "LooseSprites/Movies@340,366,28,12"
+      ]
     },
     "LooseSprites/Movies@404,335,82,28": {
       "action": "translate",
@@ -431,7 +461,11 @@
       "action": "translate",
       "status": "approved",
       "et": "QI MÜNDID",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/DesertTiles@84,176,43,16",
+        "Maps/DesertTiles@132,176,43,16"
+      ]
     },
     "Maps/DesertTiles@194,179,12,18": {
       "action": "pending",
@@ -532,114 +566,206 @@
       "action": "translate",
       "status": "approved",
       "et": "KALA",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_beach@37,426,43,15",
+        "Maps/summer_beach@37,426,43,15",
+        "Maps/winter_beach@37,426,43,15"
+      ]
     },
     "Maps/fall_outdoorsTileSheet@53,978,37,16": {
       "action": "translate",
       "status": "approved",
       "et": "SPAA",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_outdoorsTileSheet@53,978,37,16",
+        "Maps/summer_outdoorsTileSheet@53,978,37,16",
+        "Maps/winter_outdoorsTileSheet@53,978,37,16"
+      ]
     },
     "Maps/fall_outdoorsTileSheet@176,288,16,30": {
       "action": "translate",
       "status": "in_pack",
       "et": "RT",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "Maps/spring_outdoorsTileSheet@176,288,16,30",
+        "Maps/summer_outdoorsTileSheet@176,288,16,30",
+        "Maps/winter_outdoorsTileSheet@176,288,16,31"
+      ]
     },
     "Maps/fall_town@53,906,88,34": {
       "action": "pending",
       "status": "wip",
       "et": "Elu on parem. Joja.",
-      "source": "e2-option"
+      "source": "e2-option",
+      "regions": [
+        "Maps/spring_town@53,900,92,49",
+        "Maps/summer_town@53,906,88,43",
+        "Maps/winter_town@53,906,88,43"
+      ]
     },
     "Maps/fall_town@94,1055,85,17": {
       "action": "translate",
       "status": "in_pack",
       "et": "KINO",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "Maps/spring_town@94,1055,85,17",
+        "Maps/summer_town@94,1055,85,17"
+      ]
     },
     "Maps/fall_town@113,956,31,36": {
       "action": "pending",
       "status": "wip",
       "et": "Liitu. / Õitse.",
-      "source": "e2-option"
+      "source": "e2-option",
+      "regions": [
+        "Maps/spring_town@113,957,31,35",
+        "Maps/summer_town@113,957,31,35",
+        "Maps/winter_town@113,956,31,36"
+      ]
     },
     "Maps/fall_town@124,274,33,16": {
       "action": "translate",
       "status": "approved",
       "et": "Pierre'i",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@124,274,35,16",
+        "Maps/summer_town@124,274,36,16",
+        "Maps/winter_town@124,274,35,16"
+      ]
     },
     "Maps/fall_town@127,721,55,12": {
       "action": "translate",
       "status": "approved",
       "et": "PELIKANILINN",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@128,721,54,11",
+        "Maps/summer_town@128,721,54,11",
+        "Maps/winter_town@128,721,54,11"
+      ]
     },
     "Maps/fall_town@134,1113,5,5": {
       "action": "translate",
       "status": "approved",
       "et": "P",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@134,1113,5,5",
+        "Maps/summer_town@134,1113,5,5",
+        "Maps/winter_town@134,1113,5,5"
+      ]
     },
     "Maps/fall_town@194,997,60,35": {
       "action": "translate",
       "status": "in_pack",
       "et": "PILETID",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "Maps/spring_town@194,997,60,35",
+        "Maps/summer_town@194,997,60,35",
+        "Maps/winter_town@194,996,60,41"
+      ]
     },
     "Maps/fall_town@197,1129,7,5": {
       "action": "pending",
       "status": "wip",
       "et": "P",
-      "source": "proposal"
+      "source": "proposal",
+      "regions": [
+        "Maps/spring_town@197,1129,7,5",
+        "Maps/summer_town@197,1129,7,5",
+        "Maps/winter_town@197,1129,7,5"
+      ]
     },
     "Maps/fall_town@207,905,36,13": {
       "action": "keep",
       "status": "keep",
-      "source": "none"
+      "source": "none",
+      "regions": [
+        "Maps/spring_town@207,905,36,13",
+        "Maps/summer_town@207,905,36,13"
+      ]
     },
     "Maps/fall_town@240,41,16,13": {
       "action": "translate",
       "status": "approved",
       "et": "KOER",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@226,30,30,24",
+        "Maps/summer_town@240,41,16,13",
+        "Maps/winter_town@240,41,16,13"
+      ]
     },
     "Maps/fall_town@258,8,29,15": {
       "action": "translate",
       "status": "in_pack",
       "et": "RENTSEL",
-      "source": "recipe"
+      "source": "recipe",
+      "regions": [
+        "Maps/spring_town@258,8,29,12",
+        "Maps/summer_town@258,8,29,12"
+      ]
     },
     "Maps/fall_town@259,917,58,41": {
       "action": "translate",
       "status": "approved",
       "et": "LAE / ELU / TÄIS",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@259,917,58,41",
+        "Maps/summer_town@259,917,58,41",
+        "Maps/winter_town@259,917,58,41"
+      ]
     },
     "Maps/fall_town@279,249,39,68": {
       "action": "translate",
       "status": "approved",
       "et": "TÄHEPIISA / KÕRTS | SÖÖK / JOOK",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@279,251,41,66",
+        "Maps/summer_town@280,252,40,64",
+        "Maps/winter_town@280,249,40,66"
+      ]
     },
     "Maps/fall_town@319,715,58,19": {
       "action": "translate",
       "status": "approved",
       "et": "PELIKANILINN",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@319,715,57,19",
+        "Maps/summer_town@319,715,57,19",
+        "Maps/winter_town@319,715,57,19"
+      ]
     },
     "Maps/fall_town@373,906,88,34": {
       "action": "pending",
       "status": "wip",
       "et": "Elu on  parem.    Joja. / otsas",
-      "source": "e2-option"
+      "source": "e2-option",
+      "regions": [
+        "Maps/spring_town@373,906,88,34",
+        "Maps/summer_town@373,906,88,34",
+        "Maps/winter_town@373,906,88,34"
+      ]
     },
     "Maps/fall_town@432,968,31,24": {
       "action": "translate",
       "status": "approved",
       "et": "SULETUD",
-      "source": "e2-recipe"
+      "source": "e2-recipe",
+      "regions": [
+        "Maps/spring_town@432,968,31,24",
+        "Maps/summer_town@432,968,31,24",
+        "Maps/winter_town@432,968,31,24"
+      ]
     },
     "Maps/samshowtiles@16,157,78,29": {
       "action": "pending",
@@ -722,7 +848,10 @@
       "action": "pending",
       "status": "wip",
       "et": "ALE",
-      "source": "proposal"
+      "source": "proposal",
+      "regions": [
+        "Maps/townInterior@228,1047,24,8"
+      ]
     },
     "Maps/townInterior@192,946,32,12": {
       "action": "pending",
@@ -786,13 +915,27 @@
       "action": "translate",
       "status": "in_pack",
       "et": "UUS / LAADI / KOOS / VÄLJU / TAGASI",
-      "source": "transcription"
+      "source": "transcription",
+      "regions": [
+        "Minigames/TitleButtons@154,196,60,34",
+        "Minigames/TitleButtons@7,197,58,42",
+        "Minigames/TitleButtons@227,197,59,42",
+        "Minigames/TitleButtons@7,253,57,44",
+        "Minigames/TitleButtons@79,253,64,44",
+        "Minigames/TitleButtons@154,253,63,35",
+        "Minigames/TitleButtons@228,253,58,44",
+        "Minigames/TitleButtons@303,258,43,16",
+        "Minigames/TitleButtons@303,286,43,15"
+      ]
     },
     "Minigames/TitleButtons@294,315,90,46": {
       "action": "translate",
       "status": "in_pack",
       "et": "Arendanud ConcernedApe",
-      "source": "transcription"
+      "source": "transcription",
+      "regions": [
+        "Minigames/TitleButtons@183,316,90,44"
+      ]
     },
     "Minigames/Xb1ProfileButton@0,187,74,116": {
       "action": "pending",
@@ -803,7 +946,16 @@
     "Minigames/jojacorps@11,604,46,12": {
       "action": "keep",
       "status": "keep",
-      "source": "none"
+      "source": "none",
+      "regions": [
+        "Minigames/jojacorps@162,753,36,15",
+        "Minigames/jojacorps@293,753,36,15",
+        "Minigames/jojacorps@424,753,36,15",
+        "Minigames/jojacorps@686,753,36,15",
+        "Minigames/jojacorps@817,753,36,15",
+        "Minigames/jojacorps@948,753,36,15",
+        "Minigames/jojacorps@1079,753,36,15"
+      ]
     },
     "Minigames/jojacorps@121,266,30,5": {
       "action": "translate",

@@ -275,15 +275,31 @@
   },
   "areas": {
     "LooseSprites/Billboard@45,232,17,15": "ad8def766f88939c",
+    "LooseSprites/Billboard@45,233,17,13": "1b0639f636956d66",
     "LooseSprites/Billboard@77,232,17,15": "bc724a09ab338b25",
+    "LooseSprites/Billboard@77,234,17,12": "5fa6b7bba8b38b64",
     "LooseSprites/Billboard@82,31,173,27": "98d5fe555cb0d75d",
     "LooseSprites/Billboard@93,31,154,27": "975e7d34442fb470",
     "LooseSprites/Billboard@107,232,20,15": "27adb4850752b361",
+    "LooseSprites/Billboard@107,233,20,13": "a17bb4134a6a0726",
     "LooseSprites/Billboard@141,232,15,15": "fa7e89dc35861462",
+    "LooseSprites/Billboard@141,234,15,12": "f19b5dcd8b455980",
     "LooseSprites/Billboard@173,232,16,15": "d9e2c2d586830207",
+    "LooseSprites/Billboard@173,234,16,12": "bded480afd62a2d8",
     "LooseSprites/Billboard@203,232,21,15": "007a6a75d45d6460",
+    "LooseSprites/Billboard@203,234,21,11": "91a57c1695100cee",
     "LooseSprites/Billboard@233,232,24,15": "ef5e7e2410ab97e6",
+    "LooseSprites/Billboard@233,234,24,12": "c091a085fb0fb16a",
     "LooseSprites/Billboard@275,114,53,76": "62270113e040203d",
+    "LooseSprites/ControllerMaps@13,583,233,249": "124ead8959c2341f",
+    "LooseSprites/ControllerMaps@17,10,477,269": "afb3c8b3e9f1e3d7",
+    "LooseSprites/ControllerMaps@21,298,479,269": "dd6efd4c25f2302c",
+    "LooseSprites/ControllerMaps@21,874,481,269": "3017b683a6515390",
+    "LooseSprites/ControllerMaps@248,583,250,249": "e21b6f560b96e125",
+    "LooseSprites/ControllerMaps@512,8,75,124": "23333e9e98e1ce74",
+    "LooseSprites/ControllerMaps@512,296,75,124": "3255a80bf75b6f20",
+    "LooseSprites/ControllerMaps@512,584,75,124": "913d3f5cc8cc279c",
+    "LooseSprites/ControllerMaps@512,872,75,124": "d3f056e9c7735c87",
     "LooseSprites/ControllerMaps@513,10,74,15": "d451083217bdc77d",
     "LooseSprites/ControllerMaps@513,76,74,15": "985c660daa40439f",
     "LooseSprites/ControllerMaps@513,298,74,15": "d451083217bdc77d",
@@ -292,6 +308,10 @@
     "LooseSprites/ControllerMaps@513,652,74,15": "985c660daa40439f",
     "LooseSprites/ControllerMaps@513,874,74,15": "d451083217bdc77d",
     "LooseSprites/ControllerMaps@513,940,74,15": "985c660daa40439f",
+    "LooseSprites/ControllerMaps@597,0,124,144": "44007395b50ee206",
+    "LooseSprites/ControllerMaps@597,288,124,144": "e7a318d44b88d5e0",
+    "LooseSprites/ControllerMaps@597,576,124,144": "5e0caa88c9ab6326",
+    "LooseSprites/ControllerMaps@597,864,124,144": "e7a318d44b88d5e0",
     "LooseSprites/ControllerMaps@598,10,74,15": "36dbe8d377aadee9",
     "LooseSprites/ControllerMaps@598,76,74,15": "514a0673e41d64fa",
     "LooseSprites/ControllerMaps@598,298,74,15": "36dbe8d377aadee9",
@@ -300,69 +320,252 @@
     "LooseSprites/ControllerMaps@598,652,74,15": "514a0673e41d64fa",
     "LooseSprites/ControllerMaps@598,874,74,15": "36dbe8d377aadee9",
     "LooseSprites/ControllerMaps@598,940,74,15": "514a0673e41d64fa",
+    "LooseSprites/ControllerMaps@680,156,161,97": "a2a0dbd9cf10515f",
+    "LooseSprites/ControllerMaps@680,444,161,97": "68f895f24ae4fdaa",
+    "LooseSprites/ControllerMaps@680,732,161,97": "ad0c781ffe3db604",
+    "LooseSprites/ControllerMaps@680,1020,161,97": "68f895f24ae4fdaa",
+    "LooseSprites/CraneGame@195,127,37,15": "4d42ed6b2fdea63c",
+    "LooseSprites/CraneGame@253,127,20,12": "34750eea1c661e45",
     "LooseSprites/Cursors@0,438,10,10": "690e0ce1cde73527",
     "LooseSprites/Cursors@17,412,14,14": "e157f2a7666500f5",
     "LooseSprites/Cursors@27,1368,61,21": "1ec5fb11ad4009e2",
     "LooseSprites/Cursors@29,1369,58,18": "4c78f5238cec4dfe",
+    "LooseSprites/Cursors@128,1367,127,14": "520f1b80413d4315",
+    "LooseSprites/Cursors@129,1744,95,66": "35474d3d3832594c",
+    "LooseSprites/Cursors@141,438,20,11": "0075cbc98bd89c18",
     "LooseSprites/Cursors@144,440,15,8": "1351a27818868617",
     "LooseSprites/Cursors@187,437,65,20": "b792b3e069fef7fa",
     "LooseSprites/Cursors@188,438,32,9": "c765c63b4da2986a",
     "LooseSprites/Cursors@188,447,32,11": "e2a01d9804b3bffb",
+    "LooseSprites/Cursors@190,1700,44,3": "fdcded84e25bfb83",
+    "LooseSprites/Cursors@207,408,18,11": "a705a18bb9fb5a28",
     "LooseSprites/Cursors@207,409,18,9": "0f04fce2d9ed2269",
     "LooseSprites/Cursors@220,437,34,10": "be0579942ce3e546",
     "LooseSprites/Cursors@220,447,34,11": "4f5eef4fffe48d16",
+    "LooseSprites/Cursors@238,1759,35,20": "572a44b8db17a47c",
     "LooseSprites/Cursors@271,410,6,7": "32aa5391d2356784",
+    "LooseSprites/Cursors@276,4,35,100": "a08a9c69266bafa5",
     "LooseSprites/Cursors@276,4,37,9": "0981221103be3510",
     "LooseSprites/Cursors@276,37,37,9": "8ea00cc79a14f9e9",
     "LooseSprites/Cursors@276,70,37,9": "427b856d2c56b03f",
+    "LooseSprites/Cursors@292,588,24,6": "e96c1714135534b7",
     "LooseSprites/Cursors@296,430,18,7": "85109474bf83f4ab",
     "LooseSprites/Cursors@296,431,17,6": "935c34bd1c79b699",
+    "LooseSprites/Cursors@316,2,43,64": "f47766fdae70cdea",
     "LooseSprites/Cursors@318,4,37,9": "ee529907f004ec23",
     "LooseSprites/Cursors@318,37,37,9": "333b62373601d2b1",
     "LooseSprites/Cursors@318,411,45,7": "50c45a20001696d5",
     "LooseSprites/Cursors@319,412,19,5": "52793796b4fc5683",
     "LooseSprites/Cursors@342,412,21,5": "996fdde2238f62a6",
     "LooseSprites/Cursors@342,478,5,8": "174566a9780002b4",
+    "LooseSprites/Cursors@353,1650,78,45": "ff2a9e5a5dddc5db",
+    "LooseSprites/Cursors@363,87,58,23": "f048f8883e8ad8a5",
+    "LooseSprites/Cursors@405,1953,7,5": "adb4f7c479b2beb2",
     "LooseSprites/Cursors@409,478,7,7": "fce6854afb51f5dc",
+    "LooseSprites/Cursors@441,385,66,52": "ce25df4dc37e6c96",
     "LooseSprites/Cursors@545,1921,53,19": "ef44d33f44483467",
+    "LooseSprites/Cursors@547,1297,46,12": "36e96b2118dfb8b4",
+    "LooseSprites/Cursors@576,1793,62,30": "f10ed0efa9257e8d",
+    "LooseSprites/Cursors@600,1960,46,22": "c45efa6fb3ac594b",
     "LooseSprites/Cursors@608,1730,32,28": "639c57a91b25700d",
+    "LooseSprites/Cursors@610,1912,76,32": "9d7077034222413f",
+    "LooseSprites/Cursors@645,1331,46,67": "1533a87d316dc958",
+    "LooseSprites/JojaCDForm@5,6,302,44": "69ead3ea7fd13543",
+    "LooseSprites/JojaCDForm@23,56,54,16": "8bc9af1643b8aaa5",
+    "LooseSprites/JojaCDForm@23,116,122,24": "f6e6b2167a3f0667",
+    "LooseSprites/JojaCDForm@24,89,122,13": "6c68ed487f268525",
+    "LooseSprites/JojaCDForm@103,60,42,12": "e77758b1be549506",
+    "LooseSprites/JojaCDForm@152,117,159,25": "2234abc320749c7b",
     "LooseSprites/JojaCDForm@172,54,66,23": "da7f4f8058c6767c",
     "LooseSprites/JojaCDForm@172,57,100,15": "d205d7deb11deac0",
+    "LooseSprites/JojaCDForm@172,87,80,15": "5a81e1871ec46330",
+    "LooseSprites/JojaCDForm@272,90,45,12": "92dc385e886cc583",
+    "LooseSprites/JojaCDForm@309,60,8,12": "3d9a7041995f70aa",
+    "LooseSprites/JunimoNote@519,288,60,15": "587b8a876745256b",
     "LooseSprites/MobileAtlas_manually_made@33,169,5,7": "0e0fe78bee9e2d89",
     "LooseSprites/MobileAtlas_manually_made@34,49,5,8": "174566a9780002b4",
+    "LooseSprites/MobileAtlas_manually_made@181,2,45,65": "92a98a1dee1bfc75",
+    "LooseSprites/Movies@1,386,11,10": "61ff3558416d112f",
     "LooseSprites/Movies@16,896,90,50": "81279e0b5f9c4bb2",
     "LooseSprites/Movies@17,514,88,54": "843e908a6624f353",
     "LooseSprites/Movies@17,514,89,54": "bc25a9f53b7713f5",
     "LooseSprites/Movies@17,640,88,50": "f451cb0ac3987fce",
+    "LooseSprites/Movies@18,4,87,57": "1c9d896905949dee",
+    "LooseSprites/Movies@18,166,85,22": "de2a6e7ba958239e",
+    "LooseSprites/Movies@18,257,87,59": "35cf0a9ba8e37a10",
+    "LooseSprites/Movies@18,389,24,21": "59131ae43a1a7db6",
+    "LooseSprites/Movies@19,773,85,25": "5e4a49c182c4d4e8",
+    "LooseSprites/Movies@21,334,23,9": "c27e5e9faca3bd0f",
     "LooseSprites/Movies@31,90,15,6": "2a6adc559fd08d81",
     "LooseSprites/Movies@34,805,55,18": "e36215216e9eb296",
+    "LooseSprites/Movies@42,388,61,29": "821b58373b1b4211",
+    "LooseSprites/Movies@331,322,28,12": "6979999f12ea571b",
+    "LooseSprites/Movies@340,366,28,12": "58f51b6c6b135bda",
+    "LooseSprites/Movies@404,335,82,28": "ee4cd3b20076c621",
+    "LooseSprites/Movies@428,393,14,6": "707daeacbd90ac3e",
+    "LooseSprites/letterBG@198,212,95,25": "898934506f588aae",
+    "Maps/DesertTiles@35,318,45,12": "3ff6df0690f8ae9f",
+    "Maps/DesertTiles@36,176,43,16": "012d3004495acab4",
+    "Maps/DesertTiles@84,176,43,16": "647ccd9cc50ddab5",
+    "Maps/DesertTiles@132,176,43,16": "da370abceee103c9",
+    "Maps/DesertTiles@194,179,12,18": "ad291c11890b86b8",
+    "Maps/Festivals@181,65,39,14": "41cb0153f3591dc7",
+    "Maps/Festivals@354,178,124,29": "e0db37533bbae057",
+    "Maps/Festivals@369,97,46,14": "6ac81f933ff350cb",
+    "Maps/Festivals@428,227,38,17": "0475adeb8f736bc3",
+    "Maps/Festivals@481,245,29,8": "3dbdfc38e2c6b4eb",
+    "Maps/FishingDerbyTiles@5,131,23,25": "19cbc68da60bedad",
+    "Maps/FishingDerbyTiles@40,131,19,19": "e01b0ca50ffdf3fa",
     "Maps/FishingDerbyTiles@69,134,54,33": "71e9f2f0740be0a8",
+    "Maps/MovieTheaterJoja_TileSheet@27,138,90,39": "55306848ed42dd94",
+    "Maps/bathhouse_tiles@146,211,11,12": "ed5c43aa46fb4f2e",
+    "Maps/bathhouse_tiles@162,211,11,13": "de81180c013712cf",
+    "Maps/coopTiles@0,305,61,15": "a5d9c88a9bf9da61",
+    "Maps/desert_festival_tilesheet@171,308,34,16": "4c1aec03c4398876",
     "Maps/desert_festival_tilesheet_text@4,1,39,11": "e4a9b53340aade06",
     "Maps/desert_festival_tilesheet_text@4,2,39,11": "7effeaa990c5beb5",
+    "Maps/desert_festival_tilesheet_text@48,0,32,30": "c8ac24558d4d0dc6",
+    "Maps/fall_beach@37,426,43,15": "e16ff9e5ba3a3be6",
+    "Maps/fall_outdoorsTileSheet@53,978,37,16": "9122c45465fc5096",
     "Maps/fall_outdoorsTileSheet@176,288,16,30": "28c4ac9611aab1a5",
     "Maps/fall_outdoorsTileSheet@187,294,3,4": "e23a172ab98e2018",
+    "Maps/fall_town@53,906,88,34": "b86972dc0a18df57",
     "Maps/fall_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/fall_town@113,956,31,36": "34d3a3e2ab69817c",
+    "Maps/fall_town@124,274,33,16": "0040f5dff8c2950a",
+    "Maps/fall_town@127,721,55,12": "2d645487d52d8f0b",
+    "Maps/fall_town@134,1113,5,5": "1049af3a5080c200",
     "Maps/fall_town@194,997,60,35": "e61f3a33edfc3240",
     "Maps/fall_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/fall_town@197,1129,7,5": "6c1f9a816eafeb64",
+    "Maps/fall_town@207,905,36,13": "2c606b5a2943b95e",
+    "Maps/fall_town@240,41,16,13": "000e9ba774b7c78e",
     "Maps/fall_town@258,8,29,15": "d1859932dcd4be37",
     "Maps/fall_town@258,10,29,10": "115a625995a91985",
+    "Maps/fall_town@259,917,58,41": "b9b72ff22b60ed27",
+    "Maps/fall_town@279,249,39,68": "d6272c9398097234",
+    "Maps/fall_town@319,715,58,19": "58a2982b51ba733d",
+    "Maps/fall_town@373,906,88,34": "e0902a11185dc2e6",
+    "Maps/fall_town@432,968,31,24": "b306ca042d190e58",
+    "Maps/samshowtiles@16,157,78,29": "d2e46040ed1a6431",
+    "Maps/spring_beach@37,426,43,15": "5f5b5ae5b0d9f737",
+    "Maps/spring_outdoorsTileSheet@53,978,37,16": "9122c45465fc5096",
     "Maps/spring_outdoorsTileSheet@176,288,16,30": "92ff10c3bea1a3b5",
     "Maps/spring_outdoorsTileSheet@187,294,3,4": "d7578cc315c17aa3",
+    "Maps/spring_town@53,900,92,49": "f8ec736cf9a9d22e",
     "Maps/spring_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/spring_town@113,957,31,35": "abe70af7b7001e6e",
+    "Maps/spring_town@124,274,35,16": "2029cb0ae19f6885",
+    "Maps/spring_town@128,721,54,11": "53d9ebf0442c23a2",
+    "Maps/spring_town@134,1113,5,5": "1049af3a5080c200",
+    "Maps/spring_town@194,997,60,35": "e61f3a33edfc3240",
     "Maps/spring_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/spring_town@197,1129,7,5": "6c1f9a816eafeb64",
+    "Maps/spring_town@207,905,36,13": "53358e912a30f4f0",
+    "Maps/spring_town@226,30,30,24": "e9ab36c91c316cb1",
+    "Maps/spring_town@258,8,29,12": "6cf9bf40fe77f208",
     "Maps/spring_town@258,10,29,10": "da3df67b9b1eecbc",
+    "Maps/spring_town@259,917,58,41": "de47a546ff553078",
+    "Maps/spring_town@279,251,41,66": "3d7e6da7813608cf",
+    "Maps/spring_town@319,715,57,19": "449df09732a6d808",
+    "Maps/spring_town@373,906,88,34": "e0902a11185dc2e6",
+    "Maps/spring_town@432,968,31,24": "13f7e5282c601634",
+    "Maps/springobjects@66,593,11,7": "eeb15443af4d8da7",
+    "Maps/springobjects@70,295,5,6": "5ab461588b124702",
+    "Maps/springobjects@103,295,5,6": "b9614ffe1a39714a",
+    "Maps/springobjects@181,536,7,6": "47137c2fd15164c3",
+    "Maps/springobjects@262,121,5,5": "b44e8dce42519fb0",
+    "Maps/springobjects@276,531,8,10": "42f5f0548ec64690",
+    "Maps/springobjects@294,121,5,5": "701c848bd03c2558",
+    "Maps/summer_beach@37,426,43,15": "5f5b5ae5b0d9f737",
+    "Maps/summer_outdoorsTileSheet@53,978,37,16": "0de58a1633dc9fd4",
     "Maps/summer_outdoorsTileSheet@176,288,16,30": "fba77c8b89ef5a9f",
     "Maps/summer_outdoorsTileSheet@187,294,3,4": "edf062656d0ab542",
+    "Maps/summer_town@53,906,88,43": "2803bdc9f461c549",
     "Maps/summer_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/summer_town@113,957,31,35": "184935b2231f82a9",
+    "Maps/summer_town@124,274,36,16": "1df12961dea94636",
+    "Maps/summer_town@128,721,54,11": "53d9ebf0442c23a2",
+    "Maps/summer_town@134,1113,5,5": "1049af3a5080c200",
+    "Maps/summer_town@194,997,60,35": "e61f3a33edfc3240",
     "Maps/summer_town@194,998,60,10": "9646cc7be967afc8",
+    "Maps/summer_town@197,1129,7,5": "6c1f9a816eafeb64",
+    "Maps/summer_town@207,905,36,13": "c790ef645706baab",
+    "Maps/summer_town@240,41,16,13": "8b5af8cbe970ce9f",
+    "Maps/summer_town@258,8,29,12": "6cf9bf40fe77f208",
     "Maps/summer_town@258,10,29,10": "da3df67b9b1eecbc",
+    "Maps/summer_town@259,917,58,41": "de47a546ff553078",
+    "Maps/summer_town@280,252,40,64": "69b9371fe61a673f",
+    "Maps/summer_town@319,715,57,19": "9ea0626208522ecc",
+    "Maps/summer_town@373,906,88,34": "e0902a11185dc2e6",
+    "Maps/summer_town@432,968,31,24": "b306ca042d190e58",
+    "Maps/summer_town@438,629,25,8": "029800c42ea6a6f8",
+    "Maps/townInterior@10,1010,86,23": "daf78fbdac070737",
+    "Maps/townInterior@17,672,158,32": "07ee5049bc8bf3c6",
+    "Maps/townInterior@97,864,50,11": "a7d38ad4692dab42",
     "Maps/townInterior@145,434,12,6": "9e0c089fe27ab611",
+    "Maps/townInterior@164,1047,24,8": "30be6466407dc5ae",
+    "Maps/townInterior@192,946,32,12": "9eb300a9aa45b4be",
+    "Maps/townInterior@193,962,31,12": "8f1727bc69b9c889",
+    "Maps/townInterior@194,978,29,12": "bfedb6c7245a8078",
+    "Maps/townInterior@196,1015,24,8": "e8d6736c5902ed53",
+    "Maps/townInterior@228,1047,24,8": "30be6466407dc5ae",
+    "Maps/townInterior@288,770,32,14": "d0c87a9307d05784",
+    "Maps/townInterior@368,497,31,12": "09ab91bfe2150ff6",
+    "Maps/townInterior@368,1042,48,13": "dbf640defe48f87f",
+    "Maps/townInterior@369,1001,29,6": "d5533a7a59eb2de8",
+    "Maps/winter_beach@37,426,43,15": "5f5b5ae5b0d9f737",
+    "Maps/winter_outdoorsTileSheet@53,978,37,16": "3d1e03b2f4f216f8",
     "Maps/winter_outdoorsTileSheet@176,288,16,31": "bdb834bfeeeb0f1d",
     "Maps/winter_outdoorsTileSheet@187,294,3,4": "a1863865173191ad",
+    "Maps/winter_town@53,906,88,43": "742edde9daaba547",
     "Maps/winter_town@94,1055,85,17": "dca9411766c62ba0",
+    "Maps/winter_town@113,956,31,36": "7f812c68c3bb78b2",
+    "Maps/winter_town@124,274,35,16": "46a3acb615f0a804",
+    "Maps/winter_town@128,721,54,11": "bef7bf29c2faed76",
+    "Maps/winter_town@134,1113,5,5": "1049af3a5080c200",
+    "Maps/winter_town@194,996,60,41": "a295bcb3335fa7d5",
     "Maps/winter_town@194,998,60,10": "16838d598c1b7b39",
+    "Maps/winter_town@197,1129,7,5": "6c1f9a816eafeb64",
+    "Maps/winter_town@240,41,16,13": "ec0ed5c730696f4d",
+    "Maps/winter_town@259,917,58,41": "1d0ee1160988bda2",
+    "Maps/winter_town@280,249,40,66": "b42c7a09fcefb4c5",
+    "Maps/winter_town@319,715,57,19": "2930090061ae89cc",
+    "Maps/winter_town@373,906,88,34": "e0902a11185dc2e6",
+    "Maps/winter_town@432,968,31,24": "b306ca042d190e58",
+    "Minigames/Intro@53,181,54,35": "bbf619bd816ac875",
     "Minigames/Intro@72,205,22,11": "34ec45b668409758",
-    "Minigames/jojacorps@509,743,82,25": "3ec6dea7ab626e64"
+    "Minigames/TitleButtons@7,197,58,42": "8aead37017ff0e56",
+    "Minigames/TitleButtons@7,253,57,44": "d8019acfa0b8e540",
+    "Minigames/TitleButtons@16,0,359,174": "65d8192fe23c68e8",
+    "Minigames/TitleButtons@79,253,64,44": "c60fd2fb1a4e84c9",
+    "Minigames/TitleButtons@81,195,59,44": "da17e3d7c987231d",
+    "Minigames/TitleButtons@154,196,60,34": "3d96905fd77f41ff",
+    "Minigames/TitleButtons@154,253,63,35": "9de2069e5a89fe66",
+    "Minigames/TitleButtons@183,316,90,44": "8a69182bfa2a26f5",
+    "Minigames/TitleButtons@227,197,59,42": "e4c0473436e8fd9b",
+    "Minigames/TitleButtons@228,253,58,44": "03bc5f6dc94375be",
+    "Minigames/TitleButtons@294,315,90,46": "3d640ca88166b61b",
+    "Minigames/TitleButtons@303,258,43,16": "3a6508d8b6c6388b",
+    "Minigames/TitleButtons@303,286,43,15": "d37a3a62d942a2ec",
+    "Minigames/Xb1ProfileButton@0,187,74,116": "764e5ea24fbfb0f3",
+    "Minigames/jojacorps@11,604,46,12": "9bbf9fae0c2fdd4a",
+    "Minigames/jojacorps@121,266,30,5": "d52dcb54320c2634",
+    "Minigames/jojacorps@162,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@182,38,87,70": "8481ce0975c6f4d0",
+    "Minigames/jojacorps@238,256,16,5": "ac67c1bca84c74f7",
+    "Minigames/jojacorps@267,609,191,36": "2cc2b55b0e51a3c0",
+    "Minigames/jojacorps@293,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@424,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@426,582,32,14": "834f813af9441786",
+    "Minigames/jojacorps@509,743,82,25": "3ec6dea7ab626e64",
+    "Minigames/jojacorps@686,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@779,617,187,18": "c26d11b6e0902acb",
+    "Minigames/jojacorps@817,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@948,753,36,15": "968ed0a1c20a4777",
+    "Minigames/jojacorps@1079,753,36,15": "968ed0a1c20a4777",
+    "TileSheets/furniture@51,985,11,10": "6533ea79e5e0c642",
+    "TileSheets/furniture@147,808,42,14": "054ba7df29b950b0"
   },
   "images": {
     "Fonts/SmallFont": {
@@ -694,6 +897,13 @@
       ],
       "hash": "700f058bfd00c66e"
     },
+    "LooseSprites/CraneGame": {
+      "size": [
+        384,
+        288
+      ],
+      "hash": "f4fe6ad7a4e6c8df"
+    },
     "LooseSprites/Cursors": {
       "size": [
         704,
@@ -862,6 +1072,90 @@
       ],
       "hash": "820126b986f020ce"
     },
+    "LooseSprites/JunimoNote": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "9b2f4f069fb4e613"
+    },
+    "LooseSprites/JunimoNote.de-DE": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "5c113cbe6fbdfbaf"
+    },
+    "LooseSprites/JunimoNote.es-ES": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "1c24b5b87ead3124"
+    },
+    "LooseSprites/JunimoNote.fr-FR": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "42da5eb1e13c8d50"
+    },
+    "LooseSprites/JunimoNote.hu-HU": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "e6371b37a8069e8d"
+    },
+    "LooseSprites/JunimoNote.it-IT": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "9f07937196bc8346"
+    },
+    "LooseSprites/JunimoNote.ja-JP": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "ae6b1a233cfc737d"
+    },
+    "LooseSprites/JunimoNote.ko-KR": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "a02c984ed67c568f"
+    },
+    "LooseSprites/JunimoNote.pt-BR": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "1c24b5b87ead3124"
+    },
+    "LooseSprites/JunimoNote.ru-RU": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "76bbcb852954706b"
+    },
+    "LooseSprites/JunimoNote.tr-TR": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "a42771bae7d66d32"
+    },
+    "LooseSprites/JunimoNote.zh-CN": {
+      "size": [
+        640,
+        308
+      ],
+      "hash": "6f26626a46d9cea5"
+    },
     "LooseSprites/LanguageButtons": {
       "size": [
         348,
@@ -960,6 +1254,174 @@
       ],
       "hash": "07e13ab4a022bf7f"
     },
+    "LooseSprites/letterBG": {
+      "size": [
+        1280,
+        512
+      ],
+      "hash": "53aef84834826418"
+    },
+    "LooseSprites/letterBG.ru-RU": {
+      "size": [
+        1280,
+        512
+      ],
+      "hash": "c7957950f3c6a8be"
+    },
+    "Maps/DesertTiles": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "57c1666fbdb52c60"
+    },
+    "Maps/DesertTiles.es-ES": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "aea4d450019b744b"
+    },
+    "Maps/DesertTiles.fr-FR": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "830efc57db25098f"
+    },
+    "Maps/DesertTiles.hu-HU": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "3e19fe99450e73f7"
+    },
+    "Maps/DesertTiles.it-IT": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "20d88c291bcb9a34"
+    },
+    "Maps/DesertTiles.ja-JP": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "135fc9f5d7226684"
+    },
+    "Maps/DesertTiles.ko-KR": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "c0a80a791721feed"
+    },
+    "Maps/DesertTiles.pt-BR": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "b9976dfebda172dc"
+    },
+    "Maps/DesertTiles.ru-RU": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "0ea08882fbed31db"
+    },
+    "Maps/DesertTiles.tr-TR": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "f254f12d3467fe20"
+    },
+    "Maps/DesertTiles.zh-CN": {
+      "size": [
+        256,
+        368
+      ],
+      "hash": "740f8735db75cace"
+    },
+    "Maps/Festivals": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "d870e73c28996077"
+    },
+    "Maps/Festivals.es-ES": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "03922f1e833ed252"
+    },
+    "Maps/Festivals.fr-FR": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "2438b62ba39b2190"
+    },
+    "Maps/Festivals.hu-HU": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "918767ed7a7eb155"
+    },
+    "Maps/Festivals.it-IT": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "8a93b60f58676514"
+    },
+    "Maps/Festivals.ja-JP": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "126962e4bfad9789"
+    },
+    "Maps/Festivals.ko-KR": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "ae471b2ee37f1025"
+    },
+    "Maps/Festivals.pt-BR": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "f7fb8cf7268441aa"
+    },
+    "Maps/Festivals.ru-RU": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "76d7d08b1ee3df47"
+    },
+    "Maps/Festivals.tr-TR": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "ae2fc311ad8938a6"
+    },
+    "Maps/Festivals.zh-CN": {
+      "size": [
+        512,
+        512
+      ],
+      "hash": "416039efadc3da2c"
+    },
     "Maps/FishingDerbyTiles": {
       "size": [
         128,
@@ -981,6 +1443,188 @@
       ],
       "hash": "69981e5f1cdb2162"
     },
+    "Maps/MovieTheaterJoja_TileSheet": {
+      "size": [
+        256,
+        256
+      ],
+      "hash": "5f5583a9bd14004e"
+    },
+    "Maps/MovieTheaterJoja_TileSheet.ru-RU": {
+      "size": [
+        256,
+        256
+      ],
+      "hash": "a252e520f5d06d88"
+    },
+    "Maps/bathhouse_tiles": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "e14ba6a7b47bacb2"
+    },
+    "Maps/bathhouse_tiles.es-ES": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "5db3f5fd03b7d49f"
+    },
+    "Maps/bathhouse_tiles.fr-FR": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "b4f107cc292215ec"
+    },
+    "Maps/bathhouse_tiles.hu-HU": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "ee77f4973a7caf02"
+    },
+    "Maps/bathhouse_tiles.it-IT": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "35a597c681d1e95a"
+    },
+    "Maps/bathhouse_tiles.ko-KR": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "9722e95fb28e3906"
+    },
+    "Maps/bathhouse_tiles.pt-BR": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "ced4dac8556acb0e"
+    },
+    "Maps/bathhouse_tiles.ru-RU": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "52be062a101de378"
+    },
+    "Maps/bathhouse_tiles.tr-TR": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "6255da6a65b69b57"
+    },
+    "Maps/bathhouse_tiles.zh-CN": {
+      "size": [
+        240,
+        256
+      ],
+      "hash": "3a8055c3612af4c0"
+    },
+    "Maps/coopTiles": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "5e4b036e44acfed6"
+    },
+    "Maps/coopTiles.de-DE": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "59332af9ddcc2ae7"
+    },
+    "Maps/coopTiles.es-ES": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "15f412da73f43290"
+    },
+    "Maps/coopTiles.fr-FR": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "a9fb3cde695504f3"
+    },
+    "Maps/coopTiles.hu-HU": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "b1d65f3dc5361b22"
+    },
+    "Maps/coopTiles.it-IT": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "37bd4c42d1916ee2"
+    },
+    "Maps/coopTiles.ja-JP": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "b9dc20e9b8f5cb74"
+    },
+    "Maps/coopTiles.ko-KR": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "65c56f8c615aa48f"
+    },
+    "Maps/coopTiles.pt-BR": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "f092f38f6ffb5485"
+    },
+    "Maps/coopTiles.ru-RU": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "7ee00a9ab2e9fd5f"
+    },
+    "Maps/coopTiles.tr-TR": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "eea362644acb3dd7"
+    },
+    "Maps/coopTiles.zh-CN": {
+      "size": [
+        64,
+        336
+      ],
+      "hash": "45da45c24bcd56f2"
+    },
+    "Maps/desert_festival_tilesheet": {
+      "size": [
+        512,
+        544
+      ],
+      "hash": "7d82188369eea5d6"
+    },
+    "Maps/desert_festival_tilesheet.ru-RU": {
+      "size": [
+        512,
+        544
+      ],
+      "hash": "1f9787f87051869a"
+    },
     "Maps/desert_festival_tilesheet_text": {
       "size": [
         128,
@@ -994,6 +1638,83 @@
         128
       ],
       "hash": "6fb35c852cd2acfc"
+    },
+    "Maps/fall_beach": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "b959804a0a8eb727"
+    },
+    "Maps/fall_beach.es-ES": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "52a89281f7a78cfe"
+    },
+    "Maps/fall_beach.fr-FR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "62ca88ef9e772e55"
+    },
+    "Maps/fall_beach.hu-HU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "e551261d015a9a89"
+    },
+    "Maps/fall_beach.it-IT": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "5d22c92a7b4cdcd2"
+    },
+    "Maps/fall_beach.ja-JP": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "b959804a0a8eb727"
+    },
+    "Maps/fall_beach.ko-KR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "f5c753111b9c7ca5"
+    },
+    "Maps/fall_beach.pt-BR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "a61172ef73f98d37"
+    },
+    "Maps/fall_beach.ru-RU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "675a5e0a888fb14d"
+    },
+    "Maps/fall_beach.tr-TR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "b83de85e77fbee44"
+    },
+    "Maps/fall_beach.zh-CN": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "ee6d94ac8ece756e"
     },
     "Maps/fall_outdoorsTileSheet": {
       "size": [
@@ -1149,6 +1870,139 @@
       ],
       "hash": "019e941b4c1f637f"
     },
+    "Maps/samshowtiles": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "c449a44e06436228"
+    },
+    "Maps/samshowtiles.es-ES": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "66d1c44c10fc106a"
+    },
+    "Maps/samshowtiles.fr-FR": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "3e872e9d3cea7dd1"
+    },
+    "Maps/samshowtiles.hu-HU": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "a906cf442a495a75"
+    },
+    "Maps/samshowtiles.ja-JP": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "c449a44e06436228"
+    },
+    "Maps/samshowtiles.ko-KR": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "c449a44e06436228"
+    },
+    "Maps/samshowtiles.pt-BR": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "26728bb749e95ac5"
+    },
+    "Maps/samshowtiles.ru-RU": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "afc7daebc96713db"
+    },
+    "Maps/samshowtiles.zh-CN": {
+      "size": [
+        160,
+        224
+      ],
+      "hash": "f4ea7350d1ebf713"
+    },
+    "Maps/spring_beach": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "48f8ecd8f093c218"
+    },
+    "Maps/spring_beach.es-ES": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "52a2fdfb99fac25b"
+    },
+    "Maps/spring_beach.fr-FR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "9c9809153891c22e"
+    },
+    "Maps/spring_beach.hu-HU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "67e6b31a656340b2"
+    },
+    "Maps/spring_beach.it-IT": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "4b49e73213aa5b36"
+    },
+    "Maps/spring_beach.ko-KR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "cba7546ecedd60e2"
+    },
+    "Maps/spring_beach.pt-BR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "caf9657e8b40ae2e"
+    },
+    "Maps/spring_beach.ru-RU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "2d0bb2ade979adae"
+    },
+    "Maps/spring_beach.tr-TR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "e64d0c9711142a96"
+    },
+    "Maps/spring_beach.zh-CN": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "87eabaf595188c84"
+    },
     "Maps/spring_outdoorsTileSheet": {
       "size": [
         400,
@@ -1302,6 +2156,125 @@
         1152
       ],
       "hash": "44a644c95988c761"
+    },
+    "Maps/springobjects": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "db7453249c1e8b9b"
+    },
+    "Maps/springobjects.es-ES": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "1297c5607ed0b0d9"
+    },
+    "Maps/springobjects.fr-FR": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "c4088244302308d0"
+    },
+    "Maps/springobjects.ja-JP": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "588c5abdf77f1015"
+    },
+    "Maps/springobjects.pt-BR": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "1297c5607ed0b0d9"
+    },
+    "Maps/springobjects.ru-RU": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "9a5d080ece81160a"
+    },
+    "Maps/springobjects.tr-TR": {
+      "size": [
+        384,
+        624
+      ],
+      "hash": "3af0abfcf225c563"
+    },
+    "Maps/summer_beach": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "93357f08b62b4793"
+    },
+    "Maps/summer_beach.es-ES": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "3b98ea206763c403"
+    },
+    "Maps/summer_beach.fr-FR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "e7fe4b6b1df84cbb"
+    },
+    "Maps/summer_beach.hu-HU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "dc802bebf4be4d4b"
+    },
+    "Maps/summer_beach.it-IT": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "0ba3551aad7449cc"
+    },
+    "Maps/summer_beach.ko-KR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "45832f88ea306db9"
+    },
+    "Maps/summer_beach.pt-BR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "4aaefc197a1e108b"
+    },
+    "Maps/summer_beach.ru-RU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "47fb9be0946a9795"
+    },
+    "Maps/summer_beach.tr-TR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "18c510355589453f"
+    },
+    "Maps/summer_beach.zh-CN": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "7acf568e283a8f12"
     },
     "Maps/summer_outdoorsTileSheet": {
       "size": [
@@ -1540,6 +2513,83 @@
         1088
       ],
       "hash": "e576bb9fc939f251"
+    },
+    "Maps/winter_beach": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "f005a80b594b7c7e"
+    },
+    "Maps/winter_beach.es-ES": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "2fc43e86085df928"
+    },
+    "Maps/winter_beach.fr-FR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "e8de1b3707ebe40e"
+    },
+    "Maps/winter_beach.hu-HU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "75834aaea79d40e7"
+    },
+    "Maps/winter_beach.it-IT": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "20e62a5e96df4efb"
+    },
+    "Maps/winter_beach.ja-JP": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "f005a80b594b7c7e"
+    },
+    "Maps/winter_beach.ko-KR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "3695ea4627f34c5a"
+    },
+    "Maps/winter_beach.pt-BR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "cb88112979a37bb2"
+    },
+    "Maps/winter_beach.ru-RU": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "406e25e1ab41aa77"
+    },
+    "Maps/winter_beach.tr-TR": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "e9e96173d9a4cf46"
+    },
+    "Maps/winter_beach.zh-CN": {
+      "size": [
+        272,
+        496
+      ],
+      "hash": "21cb07cbab51464f"
     },
     "Maps/winter_outdoorsTileSheet": {
       "size": [
@@ -1849,6 +2899,90 @@
       ],
       "hash": "81b5e6a14c5de0b5"
     },
+    "Minigames/Xb1ProfileButton": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "018d74d3819a9fa3"
+    },
+    "Minigames/Xb1ProfileButton.de-DE": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "3e33ab9eea2a9ee6"
+    },
+    "Minigames/Xb1ProfileButton.es-ES": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "3becc6112b1aac89"
+    },
+    "Minigames/Xb1ProfileButton.fr-FR": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "3cec26d70713f347"
+    },
+    "Minigames/Xb1ProfileButton.hu-HU": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "3a4268ec13dc9d46"
+    },
+    "Minigames/Xb1ProfileButton.it-IT": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "d606f8dacc0c88c5"
+    },
+    "Minigames/Xb1ProfileButton.ja-JP": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "56785c8968280c93"
+    },
+    "Minigames/Xb1ProfileButton.ko-KR": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "fa3114e451f7f0a1"
+    },
+    "Minigames/Xb1ProfileButton.pt-BR": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "21fc571e66e7b7d0"
+    },
+    "Minigames/Xb1ProfileButton.ru-RU": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "ed06151239c48f28"
+    },
+    "Minigames/Xb1ProfileButton.tr-TR": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "1ea26e1ea135ffdf"
+    },
+    "Minigames/Xb1ProfileButton.zh-CN": {
+      "size": [
+        100,
+        316
+      ],
+      "hash": "82cdd79732f71073"
+    },
     "Minigames/jojacorps": {
       "size": [
         1200,
@@ -1911,6 +3045,41 @@
         800
       ],
       "hash": "b77d1daa9094bd36"
+    },
+    "TileSheets/furniture": {
+      "size": [
+        512,
+        1488
+      ],
+      "hash": "420e95ce2c0de7df"
+    },
+    "TileSheets/furniture.ja-JP": {
+      "size": [
+        512,
+        1488
+      ],
+      "hash": "45b65591f53128a2"
+    },
+    "TileSheets/furniture.ko-KR": {
+      "size": [
+        512,
+        1488
+      ],
+      "hash": "53eee3969196c827"
+    },
+    "TileSheets/furniture.ru-RU": {
+      "size": [
+        512,
+        1488
+      ],
+      "hash": "165ef97d32c7510a"
+    },
+    "TileSheets/furniture.zh-CN": {
+      "size": [
+        512,
+        1488
+      ],
+      "hash": "da44d836094d19a6"
     }
   },
   "data": {
