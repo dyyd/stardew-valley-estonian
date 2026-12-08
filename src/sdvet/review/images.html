@@ -52,20 +52,36 @@
   .texts { display:grid; grid-template-columns:max-content 1fr; gap:2px 10px; font-size:13.5px; margin:4px 0 8px; }
   .texts b { color:var(--muted); font-weight:600; font-size:11.5px; padding-top:2px; }
   .sec { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:10px 0 4px; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; align-items:flex-start; overflow-x:auto; padding-bottom:4px; }
+  .row { display:flex; gap:10px; flex-wrap:wrap; align-items:flex-start; padding-bottom:4px; }
+  figure.fig { max-width:min(100%, 390px); }
   figure { margin:0; max-width:100%; }
-  figure.cand { border:1px solid var(--line); border-radius:6px; padding:4px; }
-  figure.cand.ok { border-color:var(--accent); }
-  figure.chosen { box-shadow:0 0 0 2px var(--s-approved); }
-  figcaption { font-size:12px; color:var(--muted); max-width:420px; }
-  figcaption .lbl { color:var(--ink); font-weight:600; }
+  figure.fig { border:1px solid transparent; border-radius:6px; padding:4px; }
+  figure.s-pack { border:2px solid var(--s-in_pack); }
+  figure.s-pick { border:2px solid var(--s-approved); }
+  figure.none .ph { display:flex; align-items:center; justify-content:center; min-width:140px; min-height:70px;
+                    padding:8px; border:1px dashed var(--line); border-radius:4px; color:var(--muted); font-size:12px;
+                    text-align:center; max-width:260px; }
+  figcaption { font-size:12px; color:var(--muted); max-width:420px; display:flex; flex-wrap:wrap; gap:2px 6px;
+               align-items:center; margin-top:3px; }
+  figcaption .kind { text-transform:uppercase; letter-spacing:.05em; font-size:10.5px; }
+  figcaption .lbl { color:var(--ink); }
   figcaption .fit { color:var(--accent); } figcaption .nofit { color:var(--warn); }
-  img.px { image-rendering:pixelated; image-rendering:crisp-edges; display:block; max-width:100%; max-height:440px;
-           width:auto; height:auto; object-fit:contain; object-position:left top;
-           cursor:zoom-in; background:repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/16px 16px; }
-  .grp { border-top:1px dashed var(--line); padding-top:6px; margin-top:6px; }
-  .grp .gh { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .mark { font-size:11px; padding:0 6px; border-radius:8px; color:#fff; background:var(--muted); }
+  .mark.s-pack { background:var(--s-in_pack); } .mark.s-pick { background:var(--s-approved); }
+  button.pick { padding:1px 8px; font-size:12px; }
+  .arrow { color:var(--muted); align-self:center; }
+  .px { image-rendering:pixelated; image-rendering:crisp-edges; display:block; max-width:min(100%, 380px); max-height:240px;
+        width:auto; height:auto; object-fit:contain; object-position:left top;
+        cursor:zoom-in; background:repeating-conic-gradient(#ddd 0 25%, #fff 0 50%) 0 0/16px 16px; }
+  .crop { background-repeat:no-repeat; max-width:none; max-height:none; }
+  .src { border-top:1px dashed var(--line); padding-top:6px; margin-top:6px; }
+  .src .gh { font-size:12px; color:var(--muted); margin-bottom:4px; }
+  .src .gh b { color:var(--ink); }
   details > summary { cursor:pointer; color:var(--muted); font-size:12.5px; margin:6px 0; }
+  details.more > summary { color:var(--accent); font-size:13px; }
+  .family { border:1px solid var(--line); border-radius:10px; padding:8px 10px 2px; margin:0 0 16px; background:var(--chip); }
+  .family > .fh { margin:0 0 8px; display:flex; gap:8px; align-items:center; flex-wrap:wrap; }
+  .family .dot { margin-right:2px; }
   .acts { display:flex; gap:6px; flex-wrap:wrap; margin:10px 0 4px; }
   .acts textarea { flex:1 1 100%; min-height:60px; }
   .thread { margin-top:6px; border-top:1px solid var(--line); }
@@ -76,7 +92,7 @@
   #zoom { position:fixed; inset:0; background:rgba(0,0,0,.85); z-index:20; display:none; overflow:auto;
           cursor:zoom-out; }
   #zoom.on { display:block; }
-  #zoom img { image-rendering:pixelated; image-rendering:crisp-edges; display:block; margin:40px auto; }
+  #zoom img, #zoom .crop { image-rendering:pixelated; image-rendering:crisp-edges; display:block; margin:40px auto; }
   #zoom .cap { position:fixed; top:8px; left:12px; right:12px; color:#fff; font-size:13px; }
   #toast { position:fixed; bottom:14px; right:14px; background:var(--ink); color:var(--bg); padding:6px 12px;
            border-radius:6px; opacity:0; transition:opacity .2s; pointer-events:none; z-index:30; }
@@ -102,15 +118,16 @@
     <label class="f">Sheet <select id="f-sheet"><option value="">all</option></select></label>
     <label class="f">Phase <select id="f-phase"><option value="">all</option></select></label>
     <label class="f"><input id="f-open" type="checkbox"> Open feedback</label>
+    <label class="f" title="Show the originals and every Estonian alternative on all cards"><input id="f-alts" type="checkbox"> Show alternatives</label>
   </div>
   <div id="notes" class="small muted"></div>
 </header>
 <main id="cards"><p class="muted">Loading…</p></main>
-<div id="zoom"><div class="cap" id="zcap"></div><img id="zimg" alt=""></div>
+<div id="zoom"><div class="cap" id="zcap"></div><img id="zimg" alt=""><span id="zcrop" class="crop"></span></div>
 <div id="toast"></div>
 <script>
 "use strict";
-const S = { data: null, status: "", shown: [], rendered: 0 };
+const S = { data: null, status: "", shown: [], rendered: 0, expanded: new Set(), all: false };
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"}[c]));
 const ACT = {approve: "approved", changes: "requested changes", keep: "keep English", defer: "deferred",
@@ -134,6 +151,7 @@ function readHash() {
   $("q").value = h.get("q") || "";
   $("f-open").checked = h.get("open") === "1";
   S.sheet = h.get("sheet") || ""; S.phase = h.get("phase") || "";
+  S.all = h.get("alts") === "1"; $("f-alts").checked = S.all;
   return h.get("card");
 }
 function writeHash(card) {
@@ -143,6 +161,7 @@ function writeHash(card) {
   if ($("f-sheet").value) h.set("sheet", $("f-sheet").value);
   if ($("f-phase").value) h.set("phase", $("f-phase").value);
   if ($("f-open").checked) h.set("open", "1");
+  if ($("f-alts").checked) h.set("alts", "1");
   if (card) h.set("card", card);
   history.replaceState(null, "", "#" + h.toString());
 }
@@ -159,6 +178,11 @@ async function init() {
   $("f-sheet").value = S.sheet; $("f-phase").value = S.phase;
   $("notes").textContent = data.notes.join(" · ");
   for (const id of ["f-sheet", "f-phase", "f-open"]) $(id).addEventListener("change", () => { writeHash(); show(); });
+  $("f-alts").addEventListener("change", () => { S.all = $("f-alts").checked; if (!S.all) S.expanded.clear(); writeHash(); show(); });
+  $("cards").addEventListener("toggle", e => {
+    const d = e.target; if (!d.matches || !d.matches("details.more")) return;
+    if (d.open) S.expanded.add(d.dataset.card); else S.expanded.delete(d.dataset.card);
+  }, true);
   let t; $("q").addEventListener("input", () => { clearTimeout(t); t = setTimeout(() => { writeHash(); show(); }, 200); });
   document.addEventListener("keydown", e => {
     if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) { e.preventDefault(); $("q").focus(); }
@@ -197,13 +221,21 @@ function matches(c) {
   return true;
 }
 
+function families(cards) {  // matching cards by family, in the order of the family's first card
+  const out = new Map();
+  for (const c of cards) {
+    if (!out.has(c.family)) out.set(c.family, {id: c.family, label: c.family_label, size: c.family_size, cards: []});
+    out.get(c.family).cards.push(c);
+  }
+  return [...out.values()];
+}
 function show(focus) {
   renderCounts();
-  S.shown = S.data.cards.filter(matches);
+  S.shown = families(S.data.cards.filter(matches));
   S.rendered = 0;
   $("cards").innerHTML = S.shown.length ? "" : `<p class="muted">No image area matches.</p>`;
   if (focus) {
-    const i = S.shown.findIndex(c => c.id === focus);
+    const i = S.shown.findIndex(f => f.cards.some(c => c.id === focus));
     if (i >= 0) { while (S.rendered <= i) more();
       const el = document.getElementById("c-" + focus);
       if (el) { el.classList.add("hl"); el.scrollIntoView(); } return; }
@@ -212,72 +244,86 @@ function show(focus) {
 }
 function more() {
   if (!S.data || S.rendered >= S.shown.length) return;
-  const html = S.shown.slice(S.rendered, S.rendered + BATCH).map(cardHtml).join("");
+  const html = S.shown.slice(S.rendered, S.rendered + BATCH).map(familyHtml).join("");
   $("cards").insertAdjacentHTML("beforeend", html);
   S.rendered += BATCH;
 }
 
-// --- one card
-function fig(img, opts = {}) {
-  const chosen = opts.chosen ? " chosen" : "";
-  const cls = img.role === "candidate" ? `cand${img.fits ? " ok" : ""}${chosen}` : chosen.trim();
-  const fit = img.fits === true ? ` <span class="fit">fits</span>` : img.fits === false ? ` <span class="nofit">does not fit</span>` : "";
+// --- one card: by default the clean base and what is in the pack (or picked); the rest behind "more"
+const STATE_CLS = {"in pack": "s-pack", "picked": "s-pick", "approved on E2": "s-pick"};
+function pic(img) {  // an image, or a crop of a whole sheet (a whole-sheet load in the pack)
+  if (img.crop) {
+    const [x, y, w, h] = img.crop, [W, H] = img.sheet, k = img.scale || 4;
+    return `<span class="px crop" role="img" aria-label="${esc(img.label)}" data-cap="${esc(img.label)}"
+      data-crop="${img.crop.join(",")}" data-sheet="${img.sheet.join(",")}" data-src="${esc(img.src)}"
+      style="width:${w * k}px;height:${h * k}px;background-image:url('${esc(img.src)}');background-size:${W * k}px ${H * k}px;background-position:-${x * k}px -${y * k}px"></span>`;
+  }
   const scale = img.scale && img.scale !== 1 ? ` data-scale="${img.scale}"` : "";
-  const btn = opts.approve ? `<br><button class="small" data-act="approve-choice" data-page="${esc(opts.page)}"
-      data-file="${esc(img.file)}" data-label="${esc(img.label)}">Approve this</button>` : "";
-  return `<figure class="${cls}"><img class="px" loading="lazy" src="${esc(img.src)}"${scale} alt=""
-      data-cap="${esc(img.label)}"><figcaption><span class="lbl">${esc(img.label)}</span>${fit}${btn}</figcaption></figure>`;
+  return `<img class="px" loading="lazy" src="${esc(img.src)}"${scale} alt="" data-cap="${esc(img.label)}">`;
 }
-function pageLink(c, g) {
-  const f = S.data.page_files[g.page];
-  if (!f) return esc(g.page);
-  return `<a href="/img/page/${encodeURIComponent(g.page)}/${encodeURIComponent(f)}${g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
-     target="_blank" rel="noopener">${esc(g.page)} page</a>`;
+function fig(img, opts = {}) {
+  const state = opts.state || "";
+  const cls = ["fig", opts.kind || "", STATE_CLS[state] || ""].join(" ");
+  const fit = img.fits === true ? ` <span class="fit">fits</span>` : img.fits === false ? ` <span class="nofit">does not fit</span>` : "";
+  const mark = state ? `<span class="mark ${STATE_CLS[state] || ""}">${esc(state)}</span>` : "";
+  const btn = opts.pick ? `<button class="small pick" data-act="pick" data-page="${esc(img.page)}"
+      data-file="${esc(img.file)}" data-label="${esc(img.label)}">${opts.pickLabel || "Pick"}</button>` : "";
+  return `<figure class="${cls}">${pic(img)}<figcaption>${opts.head ? `<span class="kind">${esc(opts.head)}</span>` : ""}${mark}
+      <span class="lbl">${esc(opts.label ?? img.label)}</span>${fit}${btn}</figcaption></figure>`;
 }
-function groupHtml(c, g) {
-  const order = {en: 0, clean: 1, shipped: 2, before: 3, candidate: 4, diff: 5, official: 6};
-  const imgs = [...g.images].sort((a, b) => (order[a.role] ?? 9) - (order[b.role] ?? 9));
-  const choice = latestChoice(c);
-  const figs = imgs.filter(i => i.role !== "official").map(i => fig(i, {
-    approve: i.role === "candidate", page: g.page,
-    chosen: choice && choice.page === g.page && choice.file === i.file})).join("");
-  const official = imgs.filter(i => i.role === "official");
-  return `<div class="grp"><div class="gh">${pageLink(c, g)} · ${esc(g.title)}${g.status ? " · " + esc(g.status) : ""}
-      <span class="id">${esc(g.anchor)}</span></div><div class="row">${figs}</div>
-      ${official.length ? `<details><summary>${official.length} official variants</summary><div class="row">${official.map(i => fig(i)).join("")}</div></details>` : ""}</div>`;
+function empty(head, text) {
+  return `<figure class="fig none"><div class="ph">${esc(text)}</div><figcaption><span class="kind">${esc(head)}</span></figcaption></figure>`;
 }
-function latestChoice(c) {
-  const d = [...c.feedback].reverse().find(f => ["approve", "keep", "defer", "pending"].includes(f.action));
-  return d && d.choice;
+function mainRow(c) {
+  const a = c.areas[0];
+  if (!a) return "";
+  const clean = a.clean.length ? fig(a.clean[0], {head: "clean base", label: ""}) : empty("clean base", "no clean base yet");
+  const act = a.active.length ? a.active.map((i, n) => fig(i, {head: n ? "" : (c.status === "in_pack" ? "in pack" : "picked"),
+                                                            label: i.state === "in pack" ? "" : i.label, kind: "active"})).join("")
+    : empty(c.status === "in_pack" ? "in pack" : "picked", c.status === "in_pack" ? "no pack image on this machine" :
+            c.texts.decided ? `nothing picked yet (decided text: ${c.texts.decided})` : "nothing picked yet");
+  return `<div class="row main">${clean}<span class="arrow">→</span>${act}</div>`;
+}
+function areaHtml(c, a) {
+  const alts = a.alternatives.map(i => fig(i, {state: i.state, pick: !i.picked, pickLabel: c.status === "in_pack" ? "Pick instead" : "Pick",
+                                              label: `${i.label} · ${i.page}`})).join("");
+  const clean = a.clean.length ? a.clean.map(i => fig(i, {head: "clean base", kind: "clean", label: i.label === "clean base" ? "" : i.label})).join("") : empty("clean base", "no clean base yet");
+  const packed = a.active.filter(i => i.state === "in pack" && !a.alternatives.some(x => x.src === i.src))
+    .map(i => fig(i, {state: "in pack", label: ""})).join("");
+  const pages = [...new Set(c.images.groups.filter(g => g.regions.includes(a.region)).map(g => g.page))];
+  return `<div class="src"><div class="gh"><b>${esc(a.label)}</b> <span class="id">${esc(a.region)}</span>
+      ${pages.length ? ` · ${pages.map(p => pageLink(p, c.images.groups.find(g => g.page === p && g.regions.includes(a.region)))).join(" · ")}` : ""}</div>
+    <div class="row">${a.original ? fig(a.original, {head: "original", label: ""}) : empty("original", "no crop")}
+      <span class="arrow">→</span>${clean}<span class="arrow">→</span>${packed}${alts || (packed ? "" : `<span class="small muted">no Estonian render yet</span>`)}</div></div>`;
+}
+function pageLink(p, g) {
+  const f = S.data.page_files[p];
+  if (!f) return esc(p);
+  return `<a href="/img/page/${encodeURIComponent(p)}/${encodeURIComponent(f)}${g && g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
+     target="_blank" rel="noopener">${esc(p)} page</a>`;
+}
+function moreHtml(c) {
+  const n = c.areas.reduce((k, a) => k + a.alternatives.length, 0);
+  const official = c.images.official.length ? `<details class="sub"><summary>${c.images.official.length} official translations</summary>
+      <div class="row">${c.images.official.map(i => fig(i)).join("")}</div></details>` : "";
+  return `<details class="more" data-card="${esc(c.id)}" ${S.expanded.has(c.id) || S.all ? "open" : ""}>
+    <summary>Original${c.areas.length > 1 ? "s" : ""} and alternatives (${n})${c.areas.length > 1 ? ` · ${c.areas.length} source areas` : ""}</summary>
+    ${c.areas.map(a => areaHtml(c, a)).join("")}${official}</details>`;
 }
 function cardHtml(c) {
-  const t = c.texts, im = c.images;
+  const t = c.texts;
   const st = `<span class="badge" style="background:${sc(c.status)}">${esc(S.data.status_text[c.status])}</span>`;
   const flags = c.flags.map(f => `<span class="pill warn">${esc(f)}</span>`).join("");
   const open = c.open ? `<span class="pill open">${c.open} open</span>` : "";
+  const noclean = c.clean_missing ? `<span class="pill">no clean base yet</span>` : "";
   const rows = [["English", t.en], ["Decided", t.decision === "keep" ? "keep English" : t.decided],
-                ["Proposal", t.proposal], ["Alternatives", (t.alternatives || []).join(" · ")], ["Note", t.note]]
+                ["Proposal", t.proposal !== t.decided ? t.proposal : ""], ["Alternatives", (t.alternatives || []).join(" · ")], ["Note", t.note]]
     .filter(([, v]) => v).map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join("");
-  const en = im.en.length ? `<div class="sec">English ${im.en.length > 1 ? `(${im.en.length} copies)` : ""}</div>
-      <div class="row">${im.en.map(i => fig(i)).join("")}</div>` : "";
-  const cur = im.current.length ? `<div class="sec">Current Estonian</div><div class="row">${im.current.map(i => fig(i)).join("")}</div>` : "";
-  // newest page with renders first, open; the rest collapsed (rendered on open)
-  const pages = [...new Set(im.groups.map(g => g.page))];
-  const first = pages.find(p => im.groups.some(g => g.page === p && g.images.some(i => i.role === "candidate"))) || pages[0];
-  const firstGroups = im.groups.filter(g => g.page === first);
-  const rest = pages.filter(p => p !== first);
-  const cand = first ? `<div class="sec">Renders: ${esc(first)}${firstGroups.length > 1 ? ` (${firstGroups.length} bases / copies)` : ""}</div>
-      ${firstGroups.map(g => groupHtml(c, g)).join("")}` : "";
-  const older = rest.map(p => `<details data-lazy="${esc(c.id)}" data-page="${esc(p)}"><summary>${esc(p)} page
-      (${im.groups.filter(g => g.page === p).length})</summary></details>`).join("");
-  const official = im.official.length ? `<details><summary>${im.official.length} official variants</summary>
-      <div class="row">${im.official.map(i => fig(i)).join("")}</div></details>` : "";
   return `<article class="card" id="c-${esc(c.id)}" style="border-left-color:${sc(c.status)}">
-    <div class="head">${st}<span class="t">${esc(c.title)}</span>${open}${flags}</div>
-    <div class="id"><a href="#card=${encodeURIComponent(c.id)}" data-act="link">${esc(c.id)}</a>${c.regions.length > 1 ? ` + ${c.regions.length - 1} more` : ""} · phases ${esc(c.phases.join(", "))}</div>
-    <div class="why">${esc(c.why.join(" · "))}</div>
+    <div class="head">${st}<span class="t">${esc(c.title)}</span>${open}${noclean}${flags}</div>
+    <div class="id"><a href="#card=${encodeURIComponent(c.id)}" data-act="link">${esc(c.id)}</a>${c.regions.length > 1 ? ` + ${c.regions.length - 1} copies` : ""} · ${esc(c.why.join(" · "))}</div>
     <div class="texts">${rows}</div>
-    ${en}${cur}${cand}${older}${official}
+    ${mainRow(c)}${moreHtml(c)}
     <div class="acts">
       <button data-act="approve" ${t.decided ? "" : "disabled"} title="approve the decided text">Approve text</button>
       <button data-act="changes">Request changes…</button>
@@ -288,39 +334,39 @@ function cardHtml(c) {
     <div class="thread">${threadHtml(c)}</div>
   </article>`;
 }
+function familyHtml(f) {
+  if (f.size === 1) return cardHtml(f.cards[0]);
+  const shown = f.cards.length < f.size ? `${f.cards.length} of ${f.size} areas shown` : `${f.size} areas`;
+  return `<section class="family"><div class="fh"><b>${esc(f.label)}</b> <span class="small muted">${shown} ·
+      ${f.cards.map(c => `<span class="dot" title="${esc(S.data.status_text[c.status])}" style="background:${sc(c.status)}"></span>`).join("")}</span></div>
+    ${f.cards.map(cardHtml).join("")}</section>`;
+}
 function threadHtml(c) {
-  if (!c.feedback.length) return `<div class="small muted">No feedback yet.</div>`;
-  return c.feedback.map(f => {
+  if (!c.feedback.length) return "";
+  const item = f => {
     const closed = f.resolved ? ` · closed ${esc(f.resolved.slice(0, 16))} by ${esc(f.resolved_by)}${f.resolution ? ": " + esc(f.resolution) : ""}` : "";
     const choice = f.choice ? ` <i>(${esc(f.choice.page)} ${esc(f.choice.file)})</i>` : "";
     return `<div class="fb ${f.resolved ? "closed" : ""} ${f.action === "reply" ? "reply" : ""}">
       <div class="who"><b>${esc(ACT[f.action] || f.action)}</b><span>${esc(f.reviewer || "")}</span>
         <span>${esc(String(f.created).slice(0, 16))}</span><span>#${f.id}${closed}</span></div>
       ${f.text ? `<div>${esc(f.text)}${choice}</div>` : choice}</div>`;
-  }).join("");
+  };
+  const live = c.feedback.filter(f => !f.resolved), closed = c.feedback.filter(f => f.resolved);
+  return live.map(item).join("") + (closed.length ? `<details class="sub"><summary>${closed.length} earlier
+      feedback item${closed.length > 1 ? "s" : ""}</summary>${closed.map(item).join("")}</details>` : "");
 }
 
 // --- events
 async function onClick(e) {
-  const img = e.target.closest("img.px");
+  const img = e.target.closest(".px");
   if (img) return zoom(img);
-  const sum = e.target.closest("details[data-lazy] > summary");
-  if (sum) {
-    const d = sum.parentElement;
-    if (!d.dataset.done) {
-      const c = S.data.cards.find(x => x.id === d.dataset.lazy);
-      d.insertAdjacentHTML("beforeend", c.images.groups.filter(g => g.page === d.dataset.page).map(g => groupHtml(c, g)).join(""));
-      d.dataset.done = 1;
-    }
-    return;
-  }
   const b = e.target.closest("[data-act]");
   if (!b) return;
   const el = b.closest(".card"), id = el.id.slice(2), c = S.data.cards.find(x => x.id === id);
   const act = b.dataset.act;
   if (act === "link") { e.preventDefault(); writeHash(id); el.classList.add("hl"); return; }
   if (act === "changes" || act === "comment") return askText(el, c, act);
-  if (act === "approve-choice") {
+  if (act === "pick") {
     return send(c, {action: "approve", choice: {page: b.dataset.page, file: b.dataset.file, label: b.dataset.label}});
   }
   if (act === "approve" || act === "keep" || act === "defer") return send(c, {action: act});
@@ -351,15 +397,25 @@ async function send(c, body) {
   renderCounts();
   const el = document.getElementById("c-" + c.id);
   el.outerHTML = cardHtml(data.card);
-  toast(`saved: ${ACT[body.action]}` + (data.decisions_written ? " · decisions.json updated" : ""));
+  toast(`saved: ${body.choice ? "picked " + body.choice.label : ACT[body.action]}` + (data.decisions_written ? " · decisions.json updated" : ""));
 }
 function zoom(img) {
-  const z = $("zimg");
-  const scale = Number(img.dataset.scale || 1);
-  const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
-  const fit = Math.max(1, Math.floor(Math.min((innerWidth - 24) / w, (innerHeight - 80) / h)));
-  z.src = img.src; z.style.width = (w * fit) + "px"; z.style.height = (h * fit) + "px";
-  $("zcap").textContent = `${img.dataset.cap || ""} · ${fit * scale}× of the shown size`;
+  const z = $("zimg"), zc = $("zcrop");
+  if (img.dataset.crop) {  // a crop of a whole sheet
+    const [x, y, w, h] = img.dataset.crop.split(",").map(Number), [W, H] = img.dataset.sheet.split(",").map(Number);
+    const k = Math.max(1, Math.floor(Math.min((innerWidth - 24) / w, (innerHeight - 80) / h)));
+    Object.assign(zc.style, {display: "block", width: w * k + "px", height: h * k + "px", backgroundImage: `url('${img.dataset.src}')`,
+                             backgroundSize: `${W * k}px ${H * k}px`, backgroundPosition: `-${x * k}px -${y * k}px`});
+    z.style.display = "none";
+    $("zcap").textContent = `${img.dataset.cap || ""} · ${k}×`;
+  } else {
+    const scale = Number(img.dataset.scale || 1);
+    const w = img.naturalWidth * scale, h = img.naturalHeight * scale;
+    const fit = Math.max(1, Math.floor(Math.min((innerWidth - 24) / w, (innerHeight - 80) / h)));
+    z.src = img.src; z.style.width = (w * fit) + "px"; z.style.height = (h * fit) + "px";
+    z.style.display = "block"; zc.style.display = "none";
+    $("zcap").textContent = `${img.dataset.cap || ""} · ${fit * scale}× of the shown size`;
+  }
   $("zoom").classList.add("on");
 }
 // native-size images (the pack's patches) are shown at their scale (4x), nearest neighbour

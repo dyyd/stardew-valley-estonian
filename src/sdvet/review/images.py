@@ -14,6 +14,16 @@ is the inventory id of its first region (``Asset/Name@x,y,w,h``, the key decisio
 use). Every render on the phase pages (``<previews>/<page>/index.html``) of any of the card's regions joins it, so
 alternative bases and option renders are side by side.
 
+Layout (issue: owner review of #75). Families → cards → source areas. ``assign_families`` puts cards that are
+variants of one thing together (the label without its qualifiers: coin icons, weekday names, hint panels; or the
+same place on the seasonal sheets). A card is one decision. ``source_areas`` gives each of its regions in reading
+order: ``original`` → ``clean`` (the clean page's base, else ``<images>/clean/<region>.png`` from
+tools/image_clean.py; ``clean_missing`` when no region has one) → ``alternatives`` (every Estonian render, each
+pickable) with ``active``: what is in the pack (the patch PNG; for a whole-sheet load such as TitleButtons.png,
+the region cut from the sheet with ``crop``/``sheet``; without a built pack, the newest shipped render), else
+what the owner picked. The page shows only the clean base and the active image until the card is expanded;
+"Pick" is an ``approve`` with a ``choice``, so it is stored in the DB and written to decisions.json.
+
 Pages. The phase pages are looked for in ``--pages``, else ``$SDVET_IMAGE_PAGES`` (folders separated by ``:``),
 else ``<images>/previews`` and ``~/sdvet/work/export/images/previews``; a page found in several folders is read from
 the newest ``index.html``. ``sdvet.images_sync`` and this module's CLI use the same defaults as the server.
@@ -329,6 +339,10 @@ def recipe_patches() -> tuple[list[dict], str]:
                         "area": [b[0], b[1], b[2] - b[0], b[3] - b[1]], "id": area.id})
     for name, asset, _variant, w in make_textures.VARIANT_PATCHES:
         out.append({"file": name, "target": asset, "action": "EditImage", "area": [w[0], w[1], w[2] - w[0], w[3] - w[1]]})
+    from sdvet.update_check import WHOLE_SHEETS  # noqa: PLC0415 - the sheets make_textures.py replaces whole
+
+    for asset in WHOLE_SHEETS:  # make_textures.py saves each as <name>.png (TitleButtons.png)
+        out.append({"file": asset.split("/")[-1] + ".png", "target": asset, "action": "Load", "area": None})
     return out, "shipped patches from the recipes (tools/image_areas*.py, make_textures.VARIANT_PATCHES)"
 
 
@@ -512,6 +526,7 @@ class ImageSet:
         out = {"pack": self.pack}
         if self.images:
             out["crops"] = self.images / "crops"
+            out["clean"] = self.images / "clean"
         return out
 
     def page_paths(self) -> dict[str, Path]:
@@ -555,7 +570,7 @@ class ImageSet:
                                "report": _load_json(path.parent / "report.json") if path.name == "index.html" else None}
             except OSError as e:
                 notes.append(f"cannot read page {name}: {e}")
-        data = {"pack": self.pack, "inventory": inv, "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
+        data = {"pack": self.pack, "clean": self.images / "clean" if self.images else None, "inventory": inv, "transcriptions": tx, "decisions": decisions, "patches": patches, "lists": lists,
                 "pages": pages, "notes": notes}
         self._cache = {"stamp": stamp, "data": data}
         return data
@@ -591,37 +606,49 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
     def cards_at(asset: str, rect: Rect) -> set[str]:
         return {cid for rr, _g, cid in by_asset.get(asset, []) if overlap(rr, rect)}
 
+    def regions_at(asset: str, rect: Rect) -> set[str]:
+        return {g for rr, g, _cid in by_asset.get(asset, []) if overlap(rr, rect)}
+
     # shipped patches per card; patch id -> (asset, rect) for pages naming areas by recipe id
     shipped: dict[str, list[str]] = {}
     patch_at: dict[str, list[tuple[str, Rect]]] = {}
+    region_patch: dict[str, list[str]] = {}  # region id -> the patch files that cover it
+    sheet_load: dict[str, str] = {}  # asset -> the file that replaces the whole sheet
     for p in data["patches"]:
         if p.get("action") not in ("EditImage", "Load"):
             continue
         asset = p["target"]
         if not p.get("area"):  # a whole-sheet load: its areas are "done" in the transcriptions (module doc)
+            if asset:
+                sheet_load[asset] = p["file"]
             continue
         x, y, w, h = p["area"]
         rect = (x, y, x + w, y + h)
         for cid in cards_at(asset, rect):
             shipped.setdefault(cid, []).append(p["file"])
+        for g in regions_at(asset, rect):
+            region_patch.setdefault(g, []).append(p["file"])
         pid = p.get("id") or re.sub(r"^Text_|\.png$", "", p["file"])
         patch_at.setdefault(pid, []).append((asset, rect))
 
     # page areas per card
     on_page: dict[str, dict[str, list[dict]]] = {}  # card -> page -> areas
+    page_regions: dict[tuple[str, int], set[str]] = {}  # (page, id of the area dict) -> the card regions it shows
     e2_status: dict[str, str] = {}
     e2_approved: dict[str, list[str]] = {}
     e2_pick: dict[str, dict[str, list[int]]] = {}  # card -> E2 anchor -> index of the approved option
     worst = ("fits", "shorter", "owner", "deferred")
     for name, pg in data["pages"].items():
         for a in pg["manifest"]["areas"]:
-            cids = {region_card[g] for g in a.get("regions", []) if g in region_card}
-            if not cids:
+            rs = {g for g in a.get("regions", []) if g in region_card}
+            if not rs:
                 for b in a.get("boxes", []):
-                    cids |= cards_at(b[0], tuple(b[1:5]))
-            if not cids and a.get("title") in patch_at:
+                    rs |= regions_at(b[0], tuple(b[1:5]))
+            if not rs and a.get("title") in patch_at:
                 for asset, rect in patch_at[a["title"]]:
-                    cids |= cards_at(asset, rect)
+                    rs |= regions_at(asset, rect)
+            cids = {region_card[g] for g in rs}
+            page_regions[(name, id(a))] = rs
             for cid in cids:
                 on_page.setdefault(cid, {}).setdefault(name, []).append(a)
         rep = pg.get("report") or {}
@@ -686,7 +713,7 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         g0 = r["regions"][0]
         for lang, f in g0.get("crops", {}).items():
             if lang != "en":
-                official.append(_img("crops", f, lang))
+                official.append(_img("crops", f, lang, scale=4))
         groups = []  # every page area of the card: page, anchor, images by role
         for p in [*PAGE_ORDER, *sorted(pages)]:
             if p not in pages or any(gr["page"] == p for gr in groups):
@@ -695,7 +722,9 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                 imgs = [_img(f"page/{p}", i["file"], i.get("label") or i.get("role"), role=i["role"],
                              fits=i.get("fits"), caption=i.get("caption", "")) for i in a.get("images", [])]
                 groups.append({"page": p, "anchor": a.get("anchor") or "", "title": a.get("title") or "",
-                               "status": a.get("status") or "", "images": imgs})
+                               "status": a.get("status") or "", "images": imgs,
+                               "regions": [g for g in rids if g in page_regions.get((p, id(a)), ())],
+                               "alt": "alt" in (a.get("classes") or [])})
         current = []
         if status == "in_pack":
             pack = data.get("pack")
@@ -718,6 +747,10 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                     if k < len(cands):
                         cands[k]["approved"] = True
                         current.append(dict(cands[k], label=f"approved on E2: {cands[k]['label']}"))
+        choice = dec.get("choice") if dec and dec.get("reviewer") != IMPORTED else None
+        areas = source_areas(r["regions"], groups, in_pack=status == "in_pack", pack=data.get("pack"),
+                             clean_dir=data.get("clean"), region_patch=region_patch, sheet_load=sheet_load,
+                             choice=choice)
         texts = {"en": e.get("en"), "proposal": e.get("et"), "alternatives": e.get("alternatives") or [],
                  "decided": dec.get("text") if dec and dec["action"] != "keep" else None,
                  "decision": dec["action"] if dec else None, "note": e.get("note"),
@@ -730,10 +763,138 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
             "status": status, "why": why, "flags": flags, "texts": texts, "decision": dec,
             "patches": list(dict.fromkeys(shipped.get(cid, []))),
             "images": {"en": en, "official": official, "current": current, "groups": groups},
+            "areas": areas, "clean_missing": not any(a["clean"] for a in areas),
             "feedback": fb, "open": sum(1 for x in fb if x["open"] and x["reviewer"] != IMPORTED),
         })
     cards.sort(key=lambda c: (c["sheet"], c["id"]))
+    assign_families(cards)
     return cards
+
+
+def png_size(path: Path) -> tuple[int, int] | None:
+    """Width and height from a PNG's header (no Pillow: the review tool runs without it)."""
+    try:
+        with open(path, "rb") as f:
+            head = f.read(24)
+    except OSError:
+        return None
+    if len(head) < 24 or head[:8] != b"\x89PNG\r\n\x1a\n" or head[12:16] != b"IHDR":
+        return None
+    return int.from_bytes(head[16:20], "big"), int.from_bytes(head[20:24], "big")
+
+
+SEASON_RE = re.compile(r"(?<=/)(spring|summer|fall|winter)_")
+PICK_ROLES = ("candidate", "shipped")  # the Estonian renders an owner can pick from
+
+
+def region_label(g: dict, regs: list[dict]) -> str:
+    """How a source area is told apart from the card's other copies: its season, its sheet, or its place."""
+    if len(regs) == 1:
+        return "source area"
+    m = SEASON_RE.search(g["asset"])
+    if m and len({x["asset"] for x in regs}) > 1:
+        return m[1]
+    if len({x["asset"] for x in regs}) > 1:
+        return g["asset"].split("/")[-1]
+    return f"at {g['rect'][0]},{g['rect'][1]}"
+
+
+def source_areas(regs: list[dict], groups: list[dict], *, in_pack: bool, pack: Path | None, clean_dir: Path | None,
+                 region_patch: dict[str, list[str]], sheet_load: dict[str, str], choice: dict | None) -> list[dict]:
+    """One entry per source area (inventory region) of a card, in the order the owner reads them: ``original``
+    (the English crop), ``clean`` (clean bases: the clean page's main base first, then alternative bases; else
+    ``<images>/clean/<region>.png``), ``alternatives`` (every Estonian render of it on the phase pages, newest
+    page first, with ``state``: in pack | picked | approved on E2) and ``active`` (what is in the pack, else what
+    the owner picked)."""
+    out = []
+    first = regs[0]["id"]
+    for g in regs:
+        gid = g["id"]
+        mine = [gr for gr in groups if gid in gr["regions"] or (not gr["regions"] and gid == first)]
+        original = _img("crops", g["crops"]["en"], "English", scale=4) if g.get("crops", {}).get("en") else None
+        clean = []
+        for gr in sorted(mine, key=lambda gr: (gr["page"] != "clean", gr["alt"])):
+            for i in gr["images"]:
+                if i["role"] == "clean" and not any(c["src"] == i["src"] for c in clean):
+                    label = ("alternative base" if gr["alt"] else "clean base" if gr["page"] == "clean" else
+                             f"base used on {gr['page']}")
+                    clean.append(dict(i, label=label, page=gr["page"]))
+        stem = gid.replace("/", "_")
+        if not clean and clean_dir and (clean_dir / f"{stem}.png").is_file():
+            clean.append(_img("clean", f"{stem}.png", "clean base", scale=4))
+        alts = []
+        for gr in mine:
+            for i in gr["images"]:
+                if i["role"] not in PICK_ROLES or any(a["src"] == i["src"] for a in alts):
+                    continue
+                picked = bool(choice) and choice.get("page") == gr["page"] and choice.get("file") == i["file"]
+                state = ("picked" if picked else "approved on E2" if i.get("approved") else
+                         "shipped render" if i["role"] == "shipped" else "")
+                alts.append(dict(i, page=gr["page"], anchor=gr["anchor"], state=state, picked=picked))
+        active = []
+        if in_pack:
+            for f in dict.fromkeys(region_patch.get(gid, [])):
+                if pack and (pack / f).is_file():
+                    active.append(_img("pack", f, "in pack", scale=4, native=True, state="in pack"))
+            load = sheet_load.get(g["asset"])
+            size = png_size(pack / load) if pack and load else None
+            if size and g.get("rect"):
+                active.append(_img("pack", load, "in pack", scale=4, native=True, state="in pack",
+                                   crop=list(g["rect"]), sheet=list(size)))
+            if not active:  # the pack is not built on this machine: the newest render of what shipped
+                shipped = [a for a in alts if a["role"] == "shipped"]
+                if shipped:
+                    shipped[0]["state"] = "in pack"
+                    active.append(dict(shipped[0], label="in pack (shipped render)"))
+        if not active:
+            active = [dict(a, label=a["state"]) for a in alts if a["picked"]] or \
+                     [dict(a, label=a["state"]) for a in alts if a["state"] == "approved on E2"]
+        if not active and choice and gid == first and not any(a["picked"] for a in alts):
+            active.append(_img(f"page/{choice.get('page')}", choice.get("file"), "picked", state="picked"))
+        out.append({"region": gid, "asset": g["asset"], "label": region_label(g, regs), "original": original,
+                    "clean": clean, "active": active, "alternatives": alts})
+    return out
+
+
+def family_key(label: str) -> str:
+    """The label without its qualifiers: "Gold letter on coin icon (small)" and "... (MobileAtlas)" are one thing,
+    "SquidFest sign, word 1" and "word 2" too."""
+    k = re.sub(r"\s*\(.*$", "", label or "").strip().lower()
+    k = re.sub(r",\s*word \d+$", "", k)
+    return re.sub(r"-[a-z0-9]$", "", k)
+
+
+def assign_families(cards: list[dict]) -> None:
+    """Cards that are variants of one thing get one ``family`` (the first card's id) and ``family_label``: the
+    same label without its qualifiers (duplicates and parts: coin icons, weekday names, hint panels), or the same
+    place on the seasonal sheets (spring/summer/fall/winter)."""
+    parent = {c["id"]: c["id"] for c in cards}
+
+    def find(x):
+        while parent[x] != x:
+            parent[x] = parent[parent[x]]
+            x = parent[x]
+        return x
+
+    seen: dict[str, str] = {}
+    for c in cards:
+        keys = [f"label:{family_key(c['label'])}"] if family_key(c["label"]) else []
+        keys += [f"place:{SEASON_RE.sub('', g)}" for g in c["regions"] if SEASON_RE.search(g)]
+        for k in keys:
+            if k in seen:
+                parent[find(c["id"])] = find(seen[k])
+            else:
+                seen[k] = c["id"]
+    order = {c["id"]: i for i, c in enumerate(cards)}
+    members: dict[str, list[dict]] = {}
+    for c in cards:
+        members.setdefault(find(c["id"]), []).append(c)
+    for ms in members.values():
+        fid = min(ms, key=lambda c: order[c["id"]])["id"]
+        lbl = (ms[0]["label"] or ms[0]["title"]) if len(ms) == 1 else (
+            re.sub(r"\s*\(.*$", "", ms[0]["label"] or "").strip() or ms[0]["title"])
+        for c in ms:
+            c["family"], c["family_label"], c["family_size"] = fid, lbl, len(ms)
 
 
 def counts(cards: list[dict]) -> dict:
