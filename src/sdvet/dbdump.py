@@ -23,6 +23,11 @@ translations) that any copy of the game has and ``sdvet.extract`` reads again:
   restore resolves against the same row's game text. Lines under ``MIN_EMBED`` characters are only replaced when the
   whole value equals them.
 
+- The image rows (group ``image``, ``sdvet.images_sync``): their ``strings.en`` is the transcription of the English
+  drawn in the image, so it is dropped like any other ``en``; their Estonian (``image-sync`` reviews) and
+  ``image_texts`` are kept. ``sdvet.extract`` does not make these rows, so the restore counts them under "not in
+  the game files" with empty English: run ``python -m sdvet.images_sync`` on the restored database to fill it again.
+
 Everything we made is kept: ids, asset, key, ``en_hash``, group, length limit, status, every candidate of every engine
 with its problems and time, every score (quality signals, confidence, agreement), every review with its action,
 reviewer, time and the calibration labels (``needed_edit``, ``naturalness``), the calibration sample and the glossary
@@ -66,6 +71,8 @@ KNOWN = {
     "calibration_sample": {"name", "pos", "string_id", "grp", "bin", "proofread_before", "signals", "created"},
     "image_feedback": {"id", "area", "action", "choice", "text", "parent", "reviewer", "meta", "created", "resolved",
                        "resolved_by", "resolution"},
+    # image rows (issue #76, sdvet.images_sync): the Images tab's status, sources, region ids and reasons; no game text
+    "image_texts": {"string_id", "status", "source", "regions", "why", "synced"},
 }
 LANGS = ("en", "de", "ru", "fr")
 MIN_EMBED = 15

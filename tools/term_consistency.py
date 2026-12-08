@@ -13,6 +13,10 @@ Writes to --out (default ~/sdvet/work; the reports quote game text, so never int
   term_inconsistent.txt  terms whose name rows disagree, or with >= 1 non-matching row
 If a decisions file exists (glossary_decisions.json), its `et` replaces the name-row choice and its
 `rejected` forms are reported as variants.
+
+The image rows of the DB (group ``image``, the image areas' texts mirrored by ``sdvet.images_sync``, issue #76) are
+checked too: they are "other rows" of every term their English has (never name rows); in term_rows.tsv their key
+is the area id (``Asset@x,y,w,h``).
 """
 
 from __future__ import annotations
@@ -49,6 +53,22 @@ def load_rows(batch_dir: Path) -> dict[int, dict]:
     return rows
 
 
+def image_rows(db: sqlite3.Connection) -> list[dict]:
+    """The image rows (group image) with their Estonian (newest image-sync review), as batch rows."""
+    from sdvet.db import IMAGE_GROUP, IMAGE_REVIEWER
+
+    if not db.execute("SELECT 1 FROM sqlite_master WHERE name='image_texts'").fetchone():
+        return []
+    out = []
+    for r in db.execute("SELECT s.id, s.asset, s.key, s.en, t.status, (SELECT text FROM reviews WHERE string_id = s.id "
+                        "AND reviewer = ? AND action != 'flag' ORDER BY id DESC LIMIT 1) AS et FROM strings s "
+                        "JOIN image_texts t ON t.string_id = s.id WHERE s.grp = ?", (IMAGE_REVIEWER, IMAGE_GROUP)):
+        if r["et"]:
+            out.append({"id": r["id"], "asset": r["asset"], "key": r["key"], "en": r["en"], "et": r["et"],
+                        "note": None, "file": f"image:{r['status']}"})
+    return out
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--db", default="~/sdvet/work/strings.db")
@@ -61,6 +81,10 @@ def main() -> None:
     rows = {}
     for d in args.dir.split(","):  # several batch dirs: ui-items,maps,mail,...
         rows.update(load_rows(Path(os.path.expanduser(d))))
+    image_ids = set()
+    for r in image_rows(db):  # the image areas' texts (sdvet.images_sync): checked like any other row
+        rows[r["id"]] = r
+        image_ids.add(r["id"])
     # a reviewed final text (e.g. owner feedback) is what ships: it replaces the batch output
     for r in rows.values():
         f = db.execute("SELECT text FROM reviews WHERE string_id=? AND action != 'flag' ORDER BY id DESC LIMIT 1",
@@ -93,7 +117,7 @@ def main() -> None:
     # rows that are exactly the term are name rows too (display-name fields, *_Name keys, menu labels)
     for r in rows.values():
         en = norm(r["en"]).lower()
-        if en in terms and not PH.search(r["en"]):
+        if en in terms and not PH.search(r["en"]) and r["id"] not in image_ids:
             terms[en]["own"].add(r["id"])
 
     # longest-term-first occurrence scan; plural -s, and -es only after sibilants (so 'Cloth' is not 'clothes')

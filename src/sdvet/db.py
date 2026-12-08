@@ -68,6 +68,17 @@ CREATE TABLE IF NOT EXISTS image_feedback (
     resolution TEXT
 );
 CREATE INDEX IF NOT EXISTS image_feedback_area ON image_feedback(area);
+-- Image texts (issue #76, sdvet.images_sync): the ``strings`` rows of group ``image`` are a read-only mirror of the
+-- image pipeline, one per image area (asset = the sheet, key = the area id); their Estonian is the newest
+-- ``image-sync`` review. This table holds what the Images tab derives for the area. Written only by the sync.
+CREATE TABLE IF NOT EXISTS image_texts (
+    string_id INTEGER PRIMARY KEY REFERENCES strings(id) ON DELETE CASCADE,
+    status TEXT NOT NULL,      -- in_pack | approved | wip | deferred | keep | todo (sdvet.review.images.STATUSES)
+    source TEXT,               -- where the Estonian comes from: recipe | transcription | review-tool | e2-recipe | ...
+    regions TEXT NOT NULL DEFAULT '[]',  -- JSON list of the inventory region ids of the area
+    why TEXT NOT NULL DEFAULT '[]',      -- JSON list: the Images tab's reasons for the status
+    synced TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
 """
 
 
@@ -80,6 +91,9 @@ PERSON_SQL = f"(r.reviewer IS NULL OR r.reviewer IN ({', '.join(repr(p) for p in
 # Which review's text ships (``Store.decision``), as SQL over the ``reviews`` rows of one string (alias r): the first
 # row of ``WHERE <string filter> AND {DECISION_SQL}``. Used by ``decision`` and the review tool's list filters.
 DECISION_SQL = f"r.action != 'flag' ORDER BY {PERSON_SQL} DESC, r.id DESC LIMIT 1"
+# Image texts (issue #76): the group of the read-only image rows and the reviewer of their Estonian.
+IMAGE_GROUP = "image"
+IMAGE_REVIEWER = "image-sync"
 
 
 def is_person(reviewer: str | None) -> bool:
@@ -105,6 +119,11 @@ class Store:
         if "reviewer" not in cols:  # databases created before the column existed
             with self.db:
                 self.db.execute("ALTER TABLE reviews ADD COLUMN reviewer TEXT")
+
+    def is_image(self, string_id) -> bool:
+        """True for a read-only image row (``sdvet.images_sync``): never edited, reviewed or shipped as text."""
+        r = self.db.execute("SELECT grp FROM strings WHERE id=?", (string_id,)).fetchone()
+        return r is not None and r["grp"] == IMAGE_GROUP
 
     def upsert_string(self, asset, key, en, sources, speaker=None, grp=None, max_len=None) -> None:
         h = _hash(en)

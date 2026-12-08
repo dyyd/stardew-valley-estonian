@@ -22,9 +22,13 @@ What the pack ships is Estonian we made, so it is committed here, one file per a
 Keys are in natural order (``#q2`` before ``#q10``), the JSON is indented and ends with a newline, so a review round
 shows up in ``git diff`` as the changed lines only.
 
-``data/translations/images.json``: the owner's image text decisions (``~/sdvet/work/images/decisions.json``) with only
-the Estonian: ``{"areas": {"<asset>@x,y,w,h": {"action": "translate"|"keep"|"pending", "et": ..., "source": ...,
-"decided": ...}}}``. The English label and the notes are left out (they quote the picture's text).
+``data/translations/images.json``: the image areas' texts, exported from the DB's image rows (group ``image``, the
+read-only mirror ``sdvet.images_sync`` keeps in step with the image pipeline; issue #76), so the text files and this
+file come from one database: ``{"areas": {"<asset>@x,y,w,h": {"action": "translate"|"keep"|"pending", "status":
+"in_pack"|"approved"|"wip"|"deferred"|"keep"|"todo", "et": ..., "source": ...}}}``. ``action``: translate (in the
+pack or approved), keep (the English art stays), pending (not decided). ``et`` is the text drawn (or to be drawn);
+an area shipped as a copy of an official variant's wordless art has none. ``source`` says where the Estonian comes
+from (``sdvet.images_sync.SOURCES``). The English is never written. The image rows are never in ``text/``.
 
 ``import_export`` loads the files into a database made by ``sdvet.extract`` from your own game files, so
 ``sdvet.build`` then ships the same text: a row whose ``source`` is the main engine becomes that engine's candidate,
@@ -41,7 +45,7 @@ from collections import Counter
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from sdvet.db import Store
+from sdvet.db import IMAGE_GROUP, Store
 
 ROOT = Path(__file__).resolve().parents[2]
 EXPORT_DIR = ROOT / "data" / "translations"
@@ -53,9 +57,9 @@ STALE_ENGINE = "import-stale"
 STALE_PROBLEM = "stale-source"
 ROW_FIELDS = ("et", "source", "en_hash")
 FILE_FIELDS = ("asset", "rows", "untranslated")
-AREA_FIELDS = ("action", "et", "source", "decided")
+AREA_FIELDS = ("action", "status", "et", "source", "decided")
 AREA_ACTIONS = {"translate", "keep", "pending"}
-IMAGE_SOURCE = "owner-decision"
+AREA_STATUSES = {"in_pack", "approved", "wip", "deferred", "keep", "todo"}
 _HASH = re.compile(r"^[0-9a-f]{16}$")
 _SOURCE = re.compile(r"^[a-z0-9][a-z0-9.-]*$")
 _AREA_ID = re.compile(r"^[A-Za-z0-9_/.-]+@\d+,\d+,\d+,\d+$")
@@ -101,7 +105,8 @@ def collect(store: Store) -> dict[str, dict]:
 
     rows: dict[str, dict[str, dict]] = {}
     untranslated: dict[str, dict[str, str]] = {}
-    for r in store.db.execute("SELECT id, asset, key, en, en_hash FROM strings ORDER BY asset, id"):
+    for r in store.db.execute("SELECT id, asset, key, en, en_hash FROM strings WHERE COALESCE(grp, '') != ? "
+                              "ORDER BY asset, id", (IMAGE_GROUP,)):  # image rows: images.json
         rows.setdefault(r["asset"], {})
         untranslated.setdefault(r["asset"], {})
         shipped, reason = shipped_text(store, r)
@@ -113,21 +118,24 @@ def collect(store: Store) -> dict[str, dict]:
     return {a: file_data(a, rows[a], untranslated[a]) for a in sorted(rows)}
 
 
-def image_data(decisions: dict) -> dict:
-    """images.json from the owner's decisions.json (``{"decisions": {id: {...}}}`` or the bare mapping)."""
-    decisions = decisions.get("decisions", decisions)
+def image_data(store: Store) -> dict | None:
+    """images.json from the DB's image rows (``sdvet.images_sync``), or None when the DB has none (not synced)."""
+    from sdvet.images_sync import image_rows
+
+    rows = image_rows(store)
+    if not rows:
+        return None
     areas = {}
-    for area_id in sorted(decisions, key=natural_key):
-        d = decisions[area_id]
-        if not isinstance(d, dict) or not _AREA_ID.match(area_id):
-            continue  # row labels ("label" keys of image_sheet rows) quote the English: never exported
-        out = {"action": d.get("action", "pending")}
-        if d.get("text"):
-            out["et"] = d["text"]
-        out["source"] = IMAGE_SOURCE
-        if d.get("decided"):
-            out["decided"] = d["decided"]
-        areas[area_id] = out
+    for r in sorted(rows, key=lambda r: natural_key(r["key"])):
+        if not _AREA_ID.match(r["key"]):
+            continue
+        status = r["status"] or "todo"
+        action = "keep" if status == "keep" else "translate" if status in ("in_pack", "approved") else "pending"
+        out = {"action": action, "status": status}
+        if r["et"]:
+            out["et"] = r["et"]
+        out["source"] = r["source"] or "none"
+        areas[r["key"]] = out
     return {"areas": areas}
 
 
@@ -236,8 +244,10 @@ def validate_images(path: Path) -> list[str]:
             errs.append(f"{where}: action must be one of {sorted(AREA_ACTIONS)}")
         if "et" in a and (not isinstance(a["et"], str) or not a["et"].strip()):
             errs.append(f"{where}: et must be a non-empty string")
-        if a.get("action") == "translate" and "et" not in a:
-            errs.append(f"{where}: a translated area needs et")
+        if "status" in a and a["status"] not in AREA_STATUSES:
+            errs.append(f"{where}: status must be one of {sorted(AREA_STATUSES)}")
+        if a.get("action") == "translate" and "et" not in a and a.get("status") != "in_pack":
+            errs.append(f"{where}: a translated area needs et (only wordless art in the pack has none)")
         if not isinstance(a.get("source"), str) or not _SOURCE.match(a["source"]):
             errs.append(f"{where}: bad source")
         if "decided" in a and not (isinstance(a["decided"], str) and _DATE.match(a["decided"])):

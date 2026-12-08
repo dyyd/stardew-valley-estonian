@@ -41,6 +41,10 @@ Consistency (``sdvet.consistency``): glossary terms, identical English lines wit
 English names in the shipped text are printed as a one-line warning; ``python -m sdvet.consistency`` writes the
 report.
 
+Image rows (group ``image``, ``sdvet.images_sync``): the image areas' texts mirrored into the DB for the consistency
+checks. They never become text patches (``collect`` skips them, ``--groups image`` is refused) and their text is
+returned as drawn (``shipped_text`` reason "image", not normalised).
+
 Textures: ``pack_assets/textures.json`` (written by ``tools/make_textures.py``) lists the static images that
 are copied to ``assets/``: the "EESTI" language-menu button (loaded as ``Mods/sdvet.EestiKeel/LanguageButton``,
 always, because the menu is shown before the language is switched) and the Estonian title buttons / small
@@ -58,7 +62,7 @@ from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 
 from sdvet import paths
-from sdvet.db import Store
+from sdvet.db import IMAGE_GROUP, Store
 from sdvet.textmode import (FALLBACK, FALLBACK_FORBIDDEN, FULL, allowed_chars, fallback,  # noqa: F401 (re-exported)
                             normalise)
 from sdvet.extract import (RECORD_SEP, TEXT_COMMANDS, _new_stats, asset_rows, group_of, is_embedded_script,
@@ -568,6 +572,12 @@ def shipped_rows(store: Store, groups: set[str], skipped: Counter | None = None,
         yield r, text
 
 
+def _is_image(store: Store, r) -> bool:
+    if "grp" in r.keys():
+        return r["grp"] == IMAGE_GROUP
+    return store.is_image(r["id"])
+
+
 def shipped_text(store: Store, r) -> tuple[str | None, str]:
     """The full-mode text the pack ships for one row (a mapping with id, asset, key, en) and where it came from:
     (text, 'reviewed'/'candidate'), or (None, why the row is skipped). Shared by ``shipped_rows`` and the review
@@ -575,6 +585,8 @@ def shipped_text(store: Store, r) -> tuple[str | None, str]:
     text, reason = choose(store, r["id"])
     if text is None:
         return None, reason
+    if _is_image(store, r):  # an image area's text (sdvet.images_sync): shown and checked as drawn, never shipped
+        return text, "image"
     text = normalise(text, r["key"])
     if r["asset"] == "Strings/credits":
         why = credits_skip(r["en"], text)
@@ -595,6 +607,9 @@ def collect(store: Store, content: Path, groups: set[str], full_mode: bool = Tru
     per_asset: dict[str, list[tuple[str, str, str]]] = defaultdict(list)
     en_of: dict[tuple[str, str], str] = {}
     for r, text in shipped_rows(store, groups, skipped, sources):
+        if r["grp"] == IMAGE_GROUP:  # read-only mirror of the image texts (sdvet.images_sync): never a text patch
+            skipped["image row (not text)"] += 1
+            continue
         fb = fallback(text)
         per_asset[r["asset"]].append((r["key"], text if full_mode else fb, fb))
         en_of[r["asset"], r["key"]] = r["en"]
@@ -958,6 +973,9 @@ def main(argv: list[str] | None = None) -> None:
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
+    if IMAGE_GROUP in groups:
+        raise SystemExit(f"error: group {IMAGE_GROUP!r} is the image texts' read-only mirror (sdvet.images_sync); "
+                         "images ship as textures, never as text")
     store = Store(a.db)
     glyphs = glyph_bundle(a.glyphs, a.require_glyphs)
     edits, skipped, sources = collect(store, a.content, groups, full_mode=glyphs is not None)

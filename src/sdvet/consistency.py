@@ -27,6 +27,10 @@ Four checks, over the text the pack ships (``sdvet.build.shipped_rows``, every g
    Nothing is changed automatically; the owner decides, and a word accepted in the list (``!kokk``) counts as
    explained. Skipped when the word list or ``data/confusable_pairs.json`` is missing.
 
+Image rows (issue #76): the image areas' texts (group ``image``, mirrored by ``sdvet.images_sync``) are checked with
+the game text (``--no-images`` leaves them out). Their findings are marked "image row" (and ``[image]`` in the
+report): fix the text side, or ask for the image change in the review tool's Images tab.
+
 A finding of an entry that has a ``residual`` note (a known, explained exception) is counted as explained and not
 as a problem. ``sdvet.build`` prints the summary as a warning, ``sdvet.release build --strict-consistency`` fails on
 unexplained findings, and the review tool filters on them ("inconsistent"). The report quotes game text, so it is
@@ -44,6 +48,7 @@ from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
 
+from sdvet.db import IMAGE_GROUP
 from sdvet.mask import mask
 from sdvet.passes.claude_batches import align
 
@@ -191,17 +196,26 @@ class Report:
         """Row id -> short messages of the unexplained findings it is in (for the review tool)."""
         out: dict[int, list[str]] = defaultdict(list)
         for f in self.problems():
+            images = [i for i in f.ids if self.rows[i].get("image")]
             for i in f.ids:
-                out[i].append(message(f))
+                tag = "image row: " if i in images else ""
+                also = [x for x in images if x != i]
+                out[i].append(tag + message(f) + (f" (image rows: {', '.join(f'#{x}' for x in also)})" if also else ""))
         return out
+
+    def image_ids(self) -> set[int]:
+        return {i for i, r in self.rows.items() if r.get("image")}
 
     def summary(self) -> str:
         c, x = self.counts(), self.counts(explained=True)
         rows = len({i for f in self.problems() for i in f.ids})
+        imgs = self.image_ids()
+        img_rows = len({i for f in self.problems() for i in f.ids if i in imgs})
         return (f"consistency: {sum(c.values())} findings in {rows} rows ("
                 + ", ".join(f"{k} {c[k]}" for k in KINDS)
                 + f"); {sum(x.values())} explained by residual notes or acceptances; "
-                  f"{len(self.rows)} shipped rows, {self.terms} glossary terms")
+                  f"{len(self.rows) - len(imgs)} shipped rows, {self.terms} glossary terms"
+                + (f"; {len(imgs)} image rows checked, {img_rows} in findings" if imgs else ""))
 
     def write(self, out: Path) -> tuple[Path, Path]:
         out.mkdir(parents=True, exist_ok=True)
@@ -224,7 +238,8 @@ class Report:
                             + (f" | residual: {x.residual}" if x.residual else "") + "\n")
                     for i in x.ids:
                         r = self.rows[i]
-                        f.write(f"  #{i} {r['asset']}:{r['key']}: {one(r['en'])} => {one(r['et'])}\n")
+                        f.write(f"  #{i}{' [image]' if r.get('image') else ''} {r['asset']}:{r['key']}: "
+                                f"{one(r['en'])} => {one(r['et'])}\n")
         return tsv, txt
 
 
@@ -276,7 +291,8 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     is explained when one entry lists every one of its rows, so a new copy of the line is reported again."""
     rep = Report()
     for r, text in rows:
-        rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text}
+        rep.rows[r["id"]] = {"asset": r["asset"], "key": r["key"], "en": r["en"], "et": text,
+                             "image": "grp" in r.keys() and r["grp"] == IMAGE_GROUP}
     dec = {}
     for d in decisions:
         if d.get("en") and d.get("et"):
@@ -304,7 +320,8 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
         also = [a.lower() for a in d.get("also") or [] if a]
         for i in ids:
             et = plain(rep.rows[i]["et"])
-            if has_form(et, d["et"]) or any(a in et.lower() for a in also):
+            joined = image_joined(et) if rep.rows[i].get("image") else et
+            if any(has_form(t, d["et"]) or any(a in t.lower() for a in also) for t in (et, joined)):
                 continue  # a rejected form next to the decided one is not reported (often a different word)
             if hit := next((f for f in rejected if has_form(et, f, True) and not has_form(d["et"], f)), None):
                 found["rejected", hit].append(i)
@@ -323,7 +340,14 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     for ids in groups.values():
         if len(ids) < 2:
             continue
-        variants = Counter(aligned(rep.rows[i]["et"], rep.rows[i]["en"]) for i in ids)
+        img = [i for i in ids if rep.rows[i].get("image")]
+        en0 = plain(rep.rows[ids[0]]["en"]).strip()
+        if img and len(WORD.findall(en0)) == 1 and len(en0) < 3:
+            continue  # a letter on a sign or icon ("M", "T") abbreviates a different word on each
+        if img:  # the same line on a sign: compared without the sign's line breaks and capitals
+            variants = Counter(image_loose(rep.rows[i]["et"]) for i in ids)
+        else:
+            variants = Counter(aligned(rep.rows[i]["et"], rep.rows[i]["en"]) for i in ids)
         if len(variants) > 1:
             en = rep.rows[ids[0]]["en"]
             d = dec.get(norm(en).lower())
@@ -347,20 +371,36 @@ def check(rows, decisions: list[dict], confusable=None, accepted: list[dict] | N
     return rep
 
 
+# Image texts write line breaks as " / " (sdvet.images_sync); a long word may be split over two lines
+IMAGE_BREAK = re.compile(r"\s*/\s*")
+
+
+def image_joined(et: str) -> str:
+    """An image text with its line breaks removed: "ZUZU / LINNA" -> "ZUZULINNA" (a compound split over lines)."""
+    return IMAGE_BREAK.sub("", et)
+
+
+def image_loose(et: str) -> str:
+    """An image text for comparing with copies of its line: line breaks as spaces, lower case, no end stop."""
+    return norm(re.sub(r"\s+", " ", IMAGE_BREAK.sub(" ", et)).lower())
+
+
 def unmasked(v: str) -> str:
     return PH.sub("·", v)
 
 
 def check_store(store, groups=ALL_GROUPS, decisions: list[dict] | None = None, confusable=True,
-                accepted: list[dict] | None = None) -> Report:
+                accepted: list[dict] | None = None, images: bool = True) -> Report:
     """``confusable``: True loads the look-alike check from ``data/`` (``sdvet.confusables.Checker.load``), False
-    skips it, or a ``Checker``. ``accepted``: None loads ``data/consistency_accepted.json``."""
+    skips it, or a ``Checker``. ``accepted``: None loads ``data/consistency_accepted.json``. ``images``: also check
+    the image areas' texts (group ``image``, ``sdvet.images_sync``), marked as image rows in the findings."""
     from sdvet.build import shipped_rows  # build imports this module lazily too
     from sdvet.confusables import Checker
 
     if confusable is True:
         confusable = Checker.load()
-    return check(shipped_rows(store, set(groups)), load_decisions() if decisions is None else decisions,
+    return check(shipped_rows(store, set(groups) | ({IMAGE_GROUP} if images else set())),
+                 load_decisions() if decisions is None else decisions,
                  confusable or None, load_accepted() if accepted is None else accepted)
 
 
@@ -372,13 +412,14 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--accepted", type=Path, default=ACCEPTED, help="the owner's accepted identical groups")
     ap.add_argument("--out", type=Path, default=WORK, help="report directory (outside the repo: it quotes game text)")
     ap.add_argument("--strict", action="store_true", help="exit 1 when there are unexplained findings")
+    ap.add_argument("--no-images", action="store_true", help="leave the image rows (group image) out")
     a = ap.parse_args(argv)
     from sdvet.db import Store
 
     if not a.db.expanduser().exists():
         raise SystemExit(f"{a.db} not found")
     rep = check_store(Store(a.db.expanduser()), [g.strip() for g in a.groups.split(",") if g.strip()],
-                      load_decisions(a.decisions), accepted=load_accepted(a.accepted))
+                      load_decisions(a.decisions), accepted=load_accepted(a.accepted), images=not a.no_images)
     out = a.out.expanduser().resolve()
     if out == ROOT or ROOT in out.parents:
         raise SystemExit(f"{out} is inside the repo; the report quotes game text")
