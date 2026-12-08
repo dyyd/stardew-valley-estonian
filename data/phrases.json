@@ -7,10 +7,10 @@
     {"region": "Maps/townInterior@368,1042,48,13"},
     {"region": "Minigames/jojacorps@182,38,87,70", "area": "e2-panel"},
     {"region": "Maps/MovieTheaterJoja_TileSheet@27,138,90,39"},
-    {"region": "Maps/spring_town@113,957,31,35"},
-    {"region": "Maps/summer_town@113,957,31,35"},
-    {"region": "Maps/fall_town@113,956,31,36"},
-    {"region": "Maps/winter_town@113,956,31,36"}
+    {"region": "Maps/spring_town@113,957,31,35", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
+    {"region": "Maps/summer_town@113,957,31,35", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
+    {"region": "Maps/fall_town@113,956,31,36", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"},
+    {"region": "Maps/winter_town@113,956,31,36", "open": "the small board fits only Liitu. / Õitse.: shorten the tagline in the text too?"}
    ]},
   {"id": "joja-slogan", "en": "Life's better with Joja.", "et": "",
    "note": "Not in the game text. The JojaMart sign, its closed notice (a pun on it) and the office wall: the owner picks between the renders (A/B/C on the E2 page).",
