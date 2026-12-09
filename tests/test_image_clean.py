@@ -51,16 +51,20 @@ def test_recipes_are_unique_and_well_formed():
 
 def test_every_area_in_the_pack_has_a_clean_base():
     """Issue #81: every region of every in-pack card (data/translations/images.json) has a clean base, and every
-    shipped text area draws on it."""
+    shipped text area draws on it. The 32 cards of the text-area recipes have theirs in image_clean_inpack; the
+    owner's picks (tools/image_picks.py) draw on the clean bases of the E2 pages (image_clean.recipes())."""
     import json
 
     import image_areas
     import image_clean_inpack as ip
+    import image_picks
 
     images = json.loads((ROOT / "data" / "translations" / "images.json").read_text(encoding="utf-8"))["areas"]
-    regions = {g for cid, e in images.items() if e["status"] == "in_pack" for g in [cid, *(e.get("regions") or [])]}
-    assert len([e for e in images.values() if e["status"] == "in_pack"]) == 32
-    have = {r.region for r in ip.RECIPES}
+    in_pack = {cid for cid, e in images.items() if e["status"] == "in_pack"}
+    regions = {g for cid in in_pack for g in [cid, *(images[cid].get("regions") or [])]}
+    assert len(in_pack) == 32 + len(image_picks.PICKS)
+    assert set(image_picks.PICKS) <= in_pack
+    have = {r.region for r in ip.RECIPES} | {r.region for r in ic.recipes() if not r.variant}
     assert sorted(regions - have) == []
     assert all(a.on_clean for a in image_areas.AREAS if not a.owner)
     assert all(r.uncertain for r in ip.RECIPES if r.asset == "LooseSprites/Movies")
