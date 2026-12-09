@@ -527,10 +527,10 @@ def exploring() -> Recipe:
                note="owner (2026-12-08): try kirevat; letters close together (1 px gaps do not fit)"),
         Option("Avastame / kirevat Maad", note="owner (2026-12-09): Avastame kirevat Maad"),
         Option("Avastame / kirevat Maad", {"spacing": 0, "space": 3}, note="letters close together"),
-    ], clean=False, decided="Avastame kirevat Maad", room=((33, 804, 90, 824),),
+    ], decided="Avastame kirevat Maad", room=((33, 804, 90, 824),),
         review=Review(revised="owner (2026-12-09): Avastame kirevat Maad (the last three options)",
                       ask="which line break and spacing?", recommend="the first one that fits"),
-        note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
+        note="the plate holds about 55 pixels a line")
 
 
 # --- It Howls In The Rain -> SEE ULUB VIHMA KÄES ------------------------------------------------------------------

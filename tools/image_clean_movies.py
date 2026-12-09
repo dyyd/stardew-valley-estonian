@@ -131,3 +131,14 @@ RECIPES += [
     for dx, dy in ((0, 0), (9, 44))
 ]
 
+# Exploring Our Vibrant World: the dark letters (with a grey shade) on the flat cream plate of the movie poster's
+# title. The plate's dark frame has the letters' colour, so only the plate's inside (x 33-89, y 804-823; the frame
+# and its rounded corners are outside) loses its dark and grey pixels. Every pixel there is a letter or the plate,
+# so the plate's colour fills them (owner review 2026-12-09: the card had no clean base, so its picks could not ship).
+EXPLORE_INKS = ((26, 22, 16, 255), (150, 150, 120, 255))
+RECIPES += [
+    Clean("LooseSprites/Movies@34,805,55,18", [
+        Hole((33, 804, 90, 824), EXPLORE_INKS),
+        Fill((33, 804, 90, 824), (40, 814), holes_only=True),
+    ], revised="new clean base: the plate without any letter pixel (the same plate every earlier render drew on)"),
+]

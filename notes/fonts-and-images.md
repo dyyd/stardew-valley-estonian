@@ -311,3 +311,10 @@
   column too); the two milk jugs get a hand-drawn four-row P in the jug's own letter colours (no variant draws one);
   N for the bathhouse is hu-HU's N; P on the T button is tr-TR's B without its bowl (glyph_build.derive).
 - The Milk jug's column shading under the M is the variants' majority (flagged `uncertain` on the clean page).
+
+## The movie poster title gets a clean base (2026-12-09)
+- `LooseSprites/Movies@34,805,55,18` (the Exploring Our Vibrant World title) cleared its plate per render
+  (`Recipe.clean=False`), so a pick of one of its options could not ship (`image_picks` needs a clean base). It now has
+  an `image_clean` recipe doing the same thing (the plate's inside loses its dark and grey pixels; the frame has the
+  letters' dark but lies outside the box), so every existing option renders byte-identical and the stored pick
+  (position and text) is unchanged. `sync-picks` then stores the card.
