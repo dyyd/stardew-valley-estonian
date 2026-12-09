@@ -317,9 +317,10 @@ def progress_table(db: Path, fonts: Path | None = None) -> str:
 
 CAVEATS = [
     "Machine-assisted translation, only partly proofread: expect rough spots and please report them.",
-    "Some text drawn into images (community board, calendar, bundle notes, map signs) is still English.",
-    "The Desert Festival event is not translated yet.",
-    "Character, place and store names stay English by design.",
+    "Two pictures still show English: the Squid Fest sign and Pierre's seed poster on the calendar (they need "
+    "tilted, hand-styled lettering). Logos and brands (Joja, Qi) keep their English on purpose.",
+    "Character names and the brands Joja and Qi stay English by design; places, businesses, festivals and titles "
+    "are translated.",
     "š, ž and Estonian quotes need Font Smasher (recommended); without it the pack spells them sh/zh and uses "
     "plain ASCII punctuation.",
     "Names the game pastes into sentences cannot be inflected, so those sentences can read a little stiff.",

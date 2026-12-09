@@ -1,0 +1,1587 @@
+{
+  "version": "0.1.0-alpha.1",
+  "areas": {
+    "LanguageButton": {
+      "card": null,
+      "file": "LanguageButton.png",
+      "fingerprint": "0a9cdcc8abc4d433",
+      "source": "afc13e053dd9618f",
+      "recipe": "51c46561f7f71bbf"
+    },
+    "LooseSprites/Billboard@45,232,17,15": {
+      "card": "LooseSprites/Billboard@45,233,17,13",
+      "file": "Text_calendar-weekdays-0.png",
+      "fingerprint": "4da004b47df9f443",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "6c508ab2a9774664"
+    },
+    "LooseSprites/Billboard@77,232,17,15": {
+      "card": "LooseSprites/Billboard@77,234,17,12",
+      "file": "Text_calendar-weekdays-1.png",
+      "fingerprint": "bc724a09ab338b25",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "46084b8800991682"
+    },
+    "LooseSprites/Billboard@93,31,154,27": {
+      "card": "LooseSprites/Billboard@82,31,173,27",
+      "file": "Text_help-wanted.png",
+      "fingerprint": "472ffd71d7b4a9c6",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "1821a127d3438b13"
+    },
+    "LooseSprites/Billboard@107,232,20,15": {
+      "card": "LooseSprites/Billboard@107,233,20,13",
+      "file": "Text_calendar-weekdays-2.png",
+      "fingerprint": "ac9dbf71ed6bd315",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "4df10b55fe2a3baa"
+    },
+    "LooseSprites/Billboard@141,232,15,15": {
+      "card": "LooseSprites/Billboard@141,234,15,12",
+      "file": "Text_calendar-weekdays-3.png",
+      "fingerprint": "eeb52116a82da58f",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "4673f9acc92dff33"
+    },
+    "LooseSprites/Billboard@173,232,16,15": {
+      "card": "LooseSprites/Billboard@173,234,16,12",
+      "file": "Text_calendar-weekdays-4.png",
+      "fingerprint": "84f9536f2df564db",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "bf9573101cc7921d"
+    },
+    "LooseSprites/Billboard@203,232,21,15": {
+      "card": "LooseSprites/Billboard@203,234,21,11",
+      "file": "Text_calendar-weekdays-5.png",
+      "fingerprint": "e3943457845efc42",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "eaefc00da24c91f2"
+    },
+    "LooseSprites/Billboard@233,232,24,15": {
+      "card": "LooseSprites/Billboard@233,234,24,12",
+      "file": "Text_calendar-weekdays-6.png",
+      "fingerprint": "61e8ca6c4ffd5347",
+      "source": "9c83850c8a91dc5b",
+      "recipe": "ba7db12679c61819"
+    },
+    "LooseSprites/ControllerMaps@20,586,226,246": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "file": "Pick_LooseSprites_ControllerMaps_13_583_233_249.png",
+      "fingerprint": "562df40a8db84d4f",
+      "source": "e3f7c15dda367a46",
+      "recipe": "dd1279c301d37818"
+    },
+    "LooseSprites/ControllerMaps@25,14,463,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "file": "Pick_LooseSprites_ControllerMaps_17_10_477_269.png",
+      "fingerprint": "a7f4a6241f87f9c3",
+      "source": "e3f7c15dda367a46",
+      "recipe": "94d285b1589916d6"
+    },
+    "LooseSprites/ControllerMaps@26,302,464,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "file": "Pick_LooseSprites_ControllerMaps_21_298_479_269.png",
+      "fingerprint": "33f3d9fbb83420fb",
+      "source": "e3f7c15dda367a46",
+      "recipe": "7bf1dc83cabbba8d"
+    },
+    "LooseSprites/ControllerMaps@26,878,475,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "file": "Pick_LooseSprites_ControllerMaps_21_874_481_269.png",
+      "fingerprint": "f27e033cfbd223e1",
+      "source": "e3f7c15dda367a46",
+      "recipe": "dcd398fa4da9e36b"
+    },
+    "LooseSprites/ControllerMaps@248,586,240,246": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "file": "Pick_LooseSprites_ControllerMaps_248_583_250_249.png",
+      "fingerprint": "b26ed25f0f239f30",
+      "source": "e3f7c15dda367a46",
+      "recipe": "5c76ff28790069d7"
+    },
+    "LooseSprites/ControllerMaps@513,10,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-move.png",
+      "fingerprint": "57d86361e1b9d6c3",
+      "source": "e3f7c15dda367a46",
+      "recipe": "cc651e08b12e5f1f"
+    },
+    "LooseSprites/ControllerMaps@513,76,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-check.png",
+      "fingerprint": "0fd3a5375864a9e6",
+      "source": "e3f7c15dda367a46",
+      "recipe": "80204481b5024590"
+    },
+    "LooseSprites/ControllerMaps@513,298,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-move.png",
+      "fingerprint": "57d86361e1b9d6c3",
+      "source": "e3f7c15dda367a46",
+      "recipe": "cc651e08b12e5f1f"
+    },
+    "LooseSprites/ControllerMaps@513,364,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-check.png",
+      "fingerprint": "0fd3a5375864a9e6",
+      "source": "e3f7c15dda367a46",
+      "recipe": "80204481b5024590"
+    },
+    "LooseSprites/ControllerMaps@513,586,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-move.png",
+      "fingerprint": "57d86361e1b9d6c3",
+      "source": "e3f7c15dda367a46",
+      "recipe": "cc651e08b12e5f1f"
+    },
+    "LooseSprites/ControllerMaps@513,652,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-check.png",
+      "fingerprint": "0fd3a5375864a9e6",
+      "source": "e3f7c15dda367a46",
+      "recipe": "80204481b5024590"
+    },
+    "LooseSprites/ControllerMaps@513,874,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-move.png",
+      "fingerprint": "57d86361e1b9d6c3",
+      "source": "e3f7c15dda367a46",
+      "recipe": "cc651e08b12e5f1f"
+    },
+    "LooseSprites/ControllerMaps@513,940,74,15": {
+      "card": "LooseSprites/ControllerMaps@512,8,75,124",
+      "file": "Text_gamepad-hint-a-check.png",
+      "fingerprint": "0fd3a5375864a9e6",
+      "source": "e3f7c15dda367a46",
+      "recipe": "80204481b5024590"
+    },
+    "LooseSprites/ControllerMaps@598,10,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-tool.png",
+      "fingerprint": "5847e278f092f55c",
+      "source": "e3f7c15dda367a46",
+      "recipe": "a515d497c0eec7b6"
+    },
+    "LooseSprites/ControllerMaps@598,76,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-menu.png",
+      "fingerprint": "a0c5649595296e11",
+      "source": "e3f7c15dda367a46",
+      "recipe": "b51d3af80d32ee05"
+    },
+    "LooseSprites/ControllerMaps@598,298,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-tool.png",
+      "fingerprint": "5847e278f092f55c",
+      "source": "e3f7c15dda367a46",
+      "recipe": "a515d497c0eec7b6"
+    },
+    "LooseSprites/ControllerMaps@598,364,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-menu.png",
+      "fingerprint": "a0c5649595296e11",
+      "source": "e3f7c15dda367a46",
+      "recipe": "b51d3af80d32ee05"
+    },
+    "LooseSprites/ControllerMaps@598,586,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-tool.png",
+      "fingerprint": "5847e278f092f55c",
+      "source": "e3f7c15dda367a46",
+      "recipe": "a515d497c0eec7b6"
+    },
+    "LooseSprites/ControllerMaps@598,652,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-menu.png",
+      "fingerprint": "a0c5649595296e11",
+      "source": "e3f7c15dda367a46",
+      "recipe": "b51d3af80d32ee05"
+    },
+    "LooseSprites/ControllerMaps@598,874,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-tool.png",
+      "fingerprint": "5847e278f092f55c",
+      "source": "e3f7c15dda367a46",
+      "recipe": "a515d497c0eec7b6"
+    },
+    "LooseSprites/ControllerMaps@598,940,74,15": {
+      "card": "LooseSprites/ControllerMaps@597,0,124,144",
+      "file": "Text_gamepad-hint-b-menu.png",
+      "fingerprint": "a0c5649595296e11",
+      "source": "e3f7c15dda367a46",
+      "recipe": "b51d3af80d32ee05"
+    },
+    "LooseSprites/ControllerMaps@692,182,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "file": "Pick_LooseSprites_ControllerMaps_680_156_161_97_0.png",
+      "fingerprint": "26fc4513022daa0b",
+      "source": "e3f7c15dda367a46",
+      "recipe": "f00a130ee6ac1355"
+    },
+    "LooseSprites/ControllerMaps@692,470,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "file": "Pick_LooseSprites_ControllerMaps_680_156_161_97_1.png",
+      "fingerprint": "26fc4513022daa0b",
+      "source": "e3f7c15dda367a46",
+      "recipe": "81ca85b422398d27"
+    },
+    "LooseSprites/ControllerMaps@692,758,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "file": "Pick_LooseSprites_ControllerMaps_680_156_161_97_2.png",
+      "fingerprint": "26fc4513022daa0b",
+      "source": "e3f7c15dda367a46",
+      "recipe": "1c65f84e7a01590e"
+    },
+    "LooseSprites/ControllerMaps@692,1046,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "file": "Pick_LooseSprites_ControllerMaps_680_156_161_97_3.png",
+      "fingerprint": "26fc4513022daa0b",
+      "source": "e3f7c15dda367a46",
+      "recipe": "233dd64716cb0434"
+    },
+    "LooseSprites/CraneGame@195,125,39,13": {
+      "card": "LooseSprites/CraneGame@195,127,37,15",
+      "file": "Pick_LooseSprites_CraneGame_195_127_37_15.png",
+      "fingerprint": "4855b163abfdc7ab",
+      "source": "5d5d0e013662e0e6",
+      "recipe": "fd85e8746100f3e9"
+    },
+    "LooseSprites/CraneGame@253,125,20,13": {
+      "card": "LooseSprites/CraneGame@253,127,20,12",
+      "file": "Pick_LooseSprites_CraneGame_253_127_20_12.png",
+      "fingerprint": "4feb0f3cdbc0bbd2",
+      "source": "5d5d0e013662e0e6",
+      "recipe": "a71c3174e3d336ed"
+    },
+    "LooseSprites/Cursors@0,438,10,10": {
+      "card": "LooseSprites/Cursors@0,438,10,10",
+      "file": "Text_health-letter-icon.png",
+      "fingerprint": "90888742a0f5efb2",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "c38b6021568271e9"
+    },
+    "LooseSprites/Cursors@17,412,14,14": {
+      "card": "LooseSprites/Cursors@17,412,14,14",
+      "file": "Text_health-letter-large.png",
+      "fingerprint": "eec7df6bce0800d8",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "59f6cb1e89847f34"
+    },
+    "LooseSprites/Cursors@29,1369,58,18": {
+      "card": "LooseSprites/Cursors@27,1368,61,21",
+      "file": "Text_success-banner.png",
+      "fingerprint": "50a26b9308c71d08",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "c382743dfb72afc5"
+    },
+    "LooseSprites/Cursors@128,1367,127,14": {
+      "card": "LooseSprites/Cursors@128,1367,127,14",
+      "file": "Pick_LooseSprites_Cursors_128_1367_127_14.png",
+      "fingerprint": "7fcbad93e287fa49",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "fef3bb0643296779"
+    },
+    "LooseSprites/Cursors@129,1743,95,68": {
+      "card": "LooseSprites/Cursors@129,1744,95,66",
+      "file": "Pick_LooseSprites_Cursors_129_1744_95_66.png",
+      "fingerprint": "4cc85064c3565beb",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "7c7ffac3ec4020c2"
+    },
+    "LooseSprites/Cursors@144,440,15,8": {
+      "card": "LooseSprites/Cursors@141,438,20,11",
+      "file": "CursorsMailNew.png",
+      "fingerprint": "795e5d4e1ee2f662",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "732dc53a39564539"
+    },
+    "LooseSprites/Cursors@188,438,32,9": {
+      "card": "LooseSprites/Cursors@187,437,65,20",
+      "file": "Text_season-names-spring.png",
+      "fingerprint": "5fc9ab2613acca52",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "deca56ca8c9c084f"
+    },
+    "LooseSprites/Cursors@188,447,32,11": {
+      "card": "LooseSprites/Cursors@187,437,65,20",
+      "file": "Text_season-names-fall.png",
+      "fingerprint": "6663300f535a99c8",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "b699a4a2ea35bec5"
+    },
+    "LooseSprites/Cursors@207,409,18,9": {
+      "card": "LooseSprites/Cursors@207,408,18,11",
+      "file": "CursorsSkip.png",
+      "fingerprint": "71f10f53ff31ea42",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "0cf36a039b981696"
+    },
+    "LooseSprites/Cursors@220,437,34,10": {
+      "card": "LooseSprites/Cursors@187,437,65,20",
+      "file": "Text_season-names-summer.png",
+      "fingerprint": "f76db9d5dd5a75ca",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "99956a1ff788b139"
+    },
+    "LooseSprites/Cursors@220,447,34,11": {
+      "card": "LooseSprites/Cursors@187,437,65,20",
+      "file": "Text_season-names-winter.png",
+      "fingerprint": "04bddb202e4f9f69",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "072394d9f1e53614"
+    },
+    "LooseSprites/Cursors@238,1759,35,20": {
+      "card": "LooseSprites/Cursors@238,1759,35,20",
+      "file": "Pick_LooseSprites_Cursors_238_1759_35_20.png",
+      "fingerprint": "36333cc4baaaa3e9",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "26ce536a387286af"
+    },
+    "LooseSprites/Cursors@271,410,6,7": {
+      "card": "LooseSprites/Cursors@271,410,6,7",
+      "file": "Text_health-letter-small.png",
+      "fingerprint": "375f53e8c8358907",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "d4d618324604a931"
+    },
+    "LooseSprites/Cursors@276,4,37,9": {
+      "card": "LooseSprites/Cursors@276,4,35,100",
+      "file": "Text_day1-hint-a-move.png",
+      "fingerprint": "8b67dccc0742d1cb",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "e370e6a7350a239a"
+    },
+    "LooseSprites/Cursors@276,37,37,9": {
+      "card": "LooseSprites/Cursors@276,4,35,100",
+      "file": "Text_day1-hint-a-run.png",
+      "fingerprint": "42a833d51782ac85",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "38288f81c6d04fe4"
+    },
+    "LooseSprites/Cursors@276,70,37,9": {
+      "card": "LooseSprites/Cursors@276,4,35,100",
+      "file": "Text_day1-hint-a-check.png",
+      "fingerprint": "2f4149fdcdafda28",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "4fb9c134dcd14ee3"
+    },
+    "LooseSprites/Cursors@296,431,17,6": {
+      "card": "LooseSprites/Cursors@296,430,18,7",
+      "file": "Text_options-set.png",
+      "fingerprint": "e7a81de2d4ca3624",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "6c58000a08438e04"
+    },
+    "LooseSprites/Cursors@318,4,37,9": {
+      "card": "LooseSprites/Cursors@316,2,43,64",
+      "file": "Text_day1-hint-b-tool.png",
+      "fingerprint": "8523e03c77140d49",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "d3837667e35bc9d7"
+    },
+    "LooseSprites/Cursors@318,37,37,9": {
+      "card": "LooseSprites/Cursors@316,2,43,64",
+      "file": "Text_day1-hint-b-menu.png",
+      "fingerprint": "aef06672e771f210",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "7970a726df9a9d36"
+    },
+    "LooseSprites/Cursors@319,412,19,5": {
+      "card": "LooseSprites/Cursors@318,411,45,7",
+      "file": "Text_journal-new.png",
+      "fingerprint": "054c583165e29201",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "f562c1b55a385133"
+    },
+    "LooseSprites/Cursors@342,412,21,5": {
+      "card": "LooseSprites/Cursors@318,411,45,7",
+      "file": "Text_journal-done.png",
+      "fingerprint": "a725c37cf419b220",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "0390674e8a1df26d"
+    },
+    "LooseSprites/Cursors@355,1671,76,19": {
+      "card": "LooseSprites/Cursors@353,1650,78,45",
+      "file": "Pick_LooseSprites_Cursors_353_1650_78_45.png",
+      "fingerprint": "2bc86c70a3f1fdf7",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "c322aedcc02707f8"
+    },
+    "LooseSprites/Cursors@363,87,58,17": {
+      "card": "LooseSprites/Cursors@363,87,58,23",
+      "file": "Pick_LooseSprites_Cursors_363_87_58_23.png",
+      "fingerprint": "d975b406d1922d39",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "0d7cafaac4b417ba"
+    },
+    "LooseSprites/Cursors@442,386,65,50": {
+      "card": "LooseSprites/Cursors@441,385,66,52",
+      "file": "Pick_LooseSprites_Cursors_441_385_66_52.png",
+      "fingerprint": "a8f9ebde503b76f0",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "c442103d37055c11"
+    },
+    "LooseSprites/Cursors@578,1793,62,28": {
+      "card": "LooseSprites/Cursors@576,1793,62,30",
+      "file": "Pick_LooseSprites_Cursors_576_1793_62_30.png",
+      "fingerprint": "398e087d43ab7f6f",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "7e4f67715621a36f"
+    },
+    "LooseSprites/Cursors@600,1960,46,22": {
+      "card": "LooseSprites/Cursors@600,1960,46,22",
+      "file": "Pick_LooseSprites_Cursors_600_1960_46_22.png",
+      "fingerprint": "a770c56f93d1a070",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "164802f2202523e1"
+    },
+    "LooseSprites/Cursors@610,1729,29,27": {
+      "card": "LooseSprites/Cursors@608,1730,32,28",
+      "file": "Pick_LooseSprites_Cursors_608_1730_32_28.png",
+      "fingerprint": "9c85c8a0fc312275",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "4cd95e5214f5a336"
+    },
+    "LooseSprites/Cursors@610,1912,76,32": {
+      "card": "LooseSprites/Cursors@610,1912,76,32",
+      "file": "Pick_LooseSprites_Cursors_610_1912_76_32.png",
+      "fingerprint": "422b6a9824c72df0",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "0b2b1bb25c5ca022"
+    },
+    "LooseSprites/Cursors@648,1334,40,61": {
+      "card": "LooseSprites/Cursors@645,1331,46,67",
+      "file": "Pick_LooseSprites_Cursors_645_1331_46_67.png",
+      "fingerprint": "af459f4ffe1cd8b0",
+      "source": "9295cc1f07a6a72a",
+      "recipe": "3a60e7490c3e4bc8"
+    },
+    "LooseSprites/JojaCDForm@5,8,304,38": {
+      "card": "LooseSprites/JojaCDForm@5,6,302,44",
+      "file": "Pick_LooseSprites_JojaCDForm_5_6_302_44.png",
+      "fingerprint": "99817aac85c58b33",
+      "source": "6c7423594ed7565a",
+      "recipe": "c0429c7bc1067176"
+    },
+    "LooseSprites/JojaCDForm@23,57,79,15": {
+      "card": "LooseSprites/JojaCDForm@23,56,54,16",
+      "file": "Pick_LooseSprites_JojaCDForm_23_56_54_16.png",
+      "fingerprint": "af6e40a197c59914",
+      "source": "6c7423594ed7565a",
+      "recipe": "1a0178b795265c0a"
+    },
+    "LooseSprites/JojaCDForm@23,87,123,15": {
+      "card": "LooseSprites/JojaCDForm@24,89,122,13",
+      "file": "Pick_LooseSprites_JojaCDForm_24_89_122_13.png",
+      "fingerprint": "151e05fe2569fa3d",
+      "source": "6c7423594ed7565a",
+      "recipe": "26a392fece9f9836"
+    },
+    "LooseSprites/JojaCDForm@23,117,123,15": {
+      "card": "LooseSprites/JojaCDForm@23,116,122,24",
+      "file": "Pick_LooseSprites_JojaCDForm_23_116_122_24.png",
+      "fingerprint": "b3ef0eeb32520ab4",
+      "source": "6c7423594ed7565a",
+      "recipe": "df0d1c98d9c26657"
+    },
+    "LooseSprites/JojaCDForm@156,126,59,16": {
+      "card": "LooseSprites/JojaCDForm@152,117,159,25",
+      "file": "Pick_LooseSprites_JojaCDForm_152_117_159_25.png",
+      "fingerprint": "6560ec5eb168e97d",
+      "source": "6c7423594ed7565a",
+      "recipe": "42874ca88e390b2e"
+    },
+    "LooseSprites/JojaCDForm@172,57,100,15": {
+      "card": "LooseSprites/JojaCDForm@172,54,66,23",
+      "file": "Text_joja-form-minecarts.png",
+      "fingerprint": "dc6859d9808af23d",
+      "source": "6c7423594ed7565a",
+      "recipe": "2f47366e42642489"
+    },
+    "LooseSprites/JojaCDForm@172,87,100,15": {
+      "card": "LooseSprites/JojaCDForm@172,87,80,15",
+      "file": "Pick_LooseSprites_JojaCDForm_172_87_80_15.png",
+      "fingerprint": "f16542a83d647c37",
+      "source": "6c7423594ed7565a",
+      "recipe": "c03de78169b4de90"
+    },
+    "LooseSprites/JunimoNote@519,289,60,13": {
+      "card": "LooseSprites/JunimoNote@519,288,60,15",
+      "file": "Pick_LooseSprites_JunimoNote_519_288_60_15.png",
+      "fingerprint": "6ae79919e59e9820",
+      "source": "4b058a276510295c",
+      "recipe": "a42cfc91fb8d6593"
+    },
+    "LooseSprites/MobileAtlas_manually_made@183,4,40,61": {
+      "card": "LooseSprites/MobileAtlas_manually_made@181,2,45,65",
+      "file": "Pick_LooseSprites_MobileAtlas_manually_made_181_2_45_65.png",
+      "fingerprint": "f33f7b107fd1b093",
+      "source": "1898f68417295c08",
+      "recipe": "ae79d8a2619ea146"
+    },
+    "LooseSprites/Movies@16,893,90,65": {
+      "card": "LooseSprites/Movies@16,896,90,50",
+      "file": "Pick_LooseSprites_Movies_16_896_90_50.png",
+      "fingerprint": "405eec4d4c31eb71",
+      "source": "0982aba2d3057d2a",
+      "recipe": "9a3e7cee8b34f322"
+    },
+    "LooseSprites/Movies@17,514,89,54": {
+      "card": "LooseSprites/Movies@17,514,88,54",
+      "file": "Text_poster-zuzu.png",
+      "fingerprint": "4bb05c1fcacdc93c",
+      "source": "0982aba2d3057d2a",
+      "recipe": "e3c8bd001c8232cb"
+    },
+    "LooseSprites/Movies@17,640,88,50": {
+      "card": "LooseSprites/Movies@17,640,88,50",
+      "file": "Text_poster-coldstar.png",
+      "fingerprint": "2e6cb6a711dee2cb",
+      "source": "0982aba2d3057d2a",
+      "recipe": "6a0831f86876f492"
+    },
+    "LooseSprites/Movies@18,3,88,59": {
+      "card": "LooseSprites/Movies@18,4,87,57",
+      "file": "Pick_LooseSprites_Movies_18_4_87_57.png",
+      "fingerprint": "d477f368104e9a0c",
+      "source": "0982aba2d3057d2a",
+      "recipe": "960d638cba659e2b"
+    },
+    "LooseSprites/Movies@18,164,86,23": {
+      "card": "LooseSprites/Movies@18,166,85,22",
+      "file": "Pick_LooseSprites_Movies_18_166_85_22.png",
+      "fingerprint": "8b8b7c36e7e4d584",
+      "source": "0982aba2d3057d2a",
+      "recipe": "8564394aacdf51ba"
+    },
+    "LooseSprites/Movies@18,256,88,61": {
+      "card": "LooseSprites/Movies@18,257,87,59",
+      "file": "Pick_LooseSprites_Movies_18_257_87_59.png",
+      "fingerprint": "1e90b5cedbf5b2d4",
+      "source": "0982aba2d3057d2a",
+      "recipe": "e5a6df56839ca5d2"
+    },
+    "LooseSprites/Movies@18,771,88,28": {
+      "card": "LooseSprites/Movies@19,773,85,25",
+      "file": "Pick_LooseSprites_Movies_19_773_85_25.png",
+      "fingerprint": "d5526b4ec848ff1c",
+      "source": "0982aba2d3057d2a",
+      "recipe": "aff448cc0efee0f1"
+    },
+    "LooseSprites/Movies@19,333,25,10": {
+      "card": "LooseSprites/Movies@21,334,23,9",
+      "file": "Pick_LooseSprites_Movies_21_334_23_9.png",
+      "fingerprint": "3cdd01ac21c8cf66",
+      "source": "0982aba2d3057d2a",
+      "recipe": "f53d796b569f607c"
+    },
+    "LooseSprites/Movies@33,804,57,19": {
+      "card": "LooseSprites/Movies@34,805,55,18",
+      "file": "Pick_LooseSprites_Movies_34_805_55_18.png",
+      "fingerprint": "39d134a05b1b8538",
+      "source": "0982aba2d3057d2a",
+      "recipe": "5265dcc131669d53"
+    },
+    "LooseSprites/Movies@331,322,28,7": {
+      "card": "LooseSprites/Movies@331,322,28,12",
+      "file": "Pick_LooseSprites_Movies_331_322_28_12_0.png",
+      "fingerprint": "01f8762ad3d63627",
+      "source": "0982aba2d3057d2a",
+      "recipe": "491edd96b5824c8a"
+    },
+    "LooseSprites/Movies@340,366,28,7": {
+      "card": "LooseSprites/Movies@331,322,28,12",
+      "file": "Pick_LooseSprites_Movies_331_322_28_12_1.png",
+      "fingerprint": "01f8762ad3d63627",
+      "source": "0982aba2d3057d2a",
+      "recipe": "4da555ff2b7f251c"
+    },
+    "LooseSprites/Movies@426,334,40,30": {
+      "card": "LooseSprites/Movies@404,335,82,28",
+      "file": "Pick_LooseSprites_Movies_404_335_82_28.png",
+      "fingerprint": "6acc06957dd0210c",
+      "source": "0982aba2d3057d2a",
+      "recipe": "a26e2cdfbb921195"
+    },
+    "LooseSprites/Movies@426,390,30,11": {
+      "card": "LooseSprites/Movies@428,393,14,6",
+      "file": "Pick_LooseSprites_Movies_428_393_14_6.png",
+      "fingerprint": "fb67e53327e9a35c",
+      "source": "0982aba2d3057d2a",
+      "recipe": "33d71ba42f109ad4"
+    },
+    "Maps/DesertTiles@37,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "file": "Pick_Maps_DesertTiles_36_176_43_16.png",
+      "fingerprint": "46254bbb6c4e6452",
+      "source": "c55852591a49baaa",
+      "recipe": "e8ef529b4275fd45"
+    },
+    "Maps/DesertTiles@38,320,26,8": {
+      "card": "Maps/DesertTiles@35,318,45,12",
+      "file": "Pick_Maps_DesertTiles_35_318_45_12.png",
+      "fingerprint": "df9a35ae3b95f5f5",
+      "source": "c55852591a49baaa",
+      "recipe": "167f41241de56f30"
+    },
+    "Maps/DesertTiles@85,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "file": "Pick_Maps_DesertTiles_84_176_43_16.png",
+      "fingerprint": "46254bbb6c4e6452",
+      "source": "c55852591a49baaa",
+      "recipe": "f6d0921f7d18cb80"
+    },
+    "Maps/DesertTiles@133,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "file": "Pick_Maps_DesertTiles_132_176_43_16.png",
+      "fingerprint": "310074ee5b1c59d9",
+      "source": "c55852591a49baaa",
+      "recipe": "d110c84575b387b9"
+    },
+    "Maps/Festivals@188,70,18,5": {
+      "card": "Maps/Festivals@181,65,39,14",
+      "file": "Pick_Maps_Festivals_181_65_39_14.png",
+      "fingerprint": "fcfaed6b1ed18c91",
+      "source": "c3bc4838bd0b8b12",
+      "recipe": "283499d2cb69bd95"
+    },
+    "Maps/Festivals@355,180,121,26": {
+      "card": "Maps/Festivals@354,178,124,29",
+      "file": "Pick_Maps_Festivals_354_178_124_29.png",
+      "fingerprint": "e8b1a18a1af2acdf",
+      "source": "c3bc4838bd0b8b12",
+      "recipe": "2d25637e489a547f"
+    },
+    "Maps/Festivals@374,101,35,6": {
+      "card": "Maps/Festivals@369,97,46,14",
+      "file": "Pick_Maps_Festivals_369_97_46_14.png",
+      "fingerprint": "9c19ff3292142d47",
+      "source": "c3bc4838bd0b8b12",
+      "recipe": "84709f80336d148d"
+    },
+    "Maps/Festivals@434,230,31,9": {
+      "card": "Maps/Festivals@428,227,38,17",
+      "file": "Pick_Maps_Festivals_428_227_38_17.png",
+      "fingerprint": "d6549e770a30c678",
+      "source": "c3bc4838bd0b8b12",
+      "recipe": "8674d6e810f92a0b"
+    },
+    "Maps/Festivals@482,247,28,6": {
+      "card": "Maps/Festivals@481,245,29,8",
+      "file": "Pick_Maps_Festivals_481_245_29_8.png",
+      "fingerprint": "052584c0673063c5",
+      "source": "c3bc4838bd0b8b12",
+      "recipe": "0b01be9a95e7271a"
+    },
+    "Maps/FishingDerbyTiles@40,131,19,16": {
+      "card": "Maps/FishingDerbyTiles@40,131,19,19",
+      "file": "Pick_Maps_FishingDerbyTiles_40_131_19_19.png",
+      "fingerprint": "3890d9aa810f2c05",
+      "source": "c0df9c6e2659d203",
+      "recipe": "145ef7af39f67473"
+    },
+    "Maps/FishingDerbyTiles@71,133,49,33": {
+      "card": "Maps/FishingDerbyTiles@69,134,54,33",
+      "file": "Pick_Maps_FishingDerbyTiles_69_134_54_33.png",
+      "fingerprint": "9ee12fe7f43167ef",
+      "source": "c0df9c6e2659d203",
+      "recipe": "c5e504267e3ecdbb"
+    },
+    "Maps/MovieTheaterJoja_TileSheet@27,165,91,13": {
+      "card": "Maps/MovieTheaterJoja_TileSheet@27,138,90,39",
+      "file": "Pick_Maps_MovieTheaterJoja_TileSheet_27_138_90_39.png",
+      "fingerprint": "257f7111a8eba7bf",
+      "source": "1ae17764fde26dbd",
+      "recipe": "93a16861531e6eb0"
+    },
+    "Maps/bathhouse_tiles@148,213,7,4": {
+      "card": "Maps/bathhouse_tiles@146,211,11,12",
+      "file": "Pick_Maps_bathhouse_tiles_146_211_11_12.png",
+      "fingerprint": "4c0e4fb9aa937e7d",
+      "source": "6f4aa29a1f675aff",
+      "recipe": "d83ada07fe1ca679"
+    },
+    "Maps/coopTiles@4,307,54,10": {
+      "card": "Maps/coopTiles@0,305,61,15",
+      "file": "Pick_Maps_coopTiles_0_305_61_15.png",
+      "fingerprint": "0b60b1a13104ab84",
+      "source": "a1fd3e9347bd2d6c",
+      "recipe": "990ba36b5c382de8"
+    },
+    "Maps/desert_festival_tilesheet@169,306,38,18": {
+      "card": "Maps/desert_festival_tilesheet@171,308,34,16",
+      "file": "Pick_Maps_desert_festival_tilesheet_171_308_34_16.png",
+      "fingerprint": "c0cb5c4ec78b256c",
+      "source": "883c9b1812c84c99",
+      "recipe": "638a58ac6497533e"
+    },
+    "Maps/desert_festival_tilesheet_text@4,1,39,11": {
+      "card": "Maps/desert_festival_tilesheet_text@4,2,39,11",
+      "file": "Text_sign-desert-festival-challenge.png",
+      "fingerprint": "0d0375c3ad3a7391",
+      "source": "5daedf9ddd88fa2a",
+      "recipe": "a44c52d69db7b839"
+    },
+    "Maps/desert_festival_tilesheet_text@48,0,32,30": {
+      "card": "Maps/desert_festival_tilesheet_text@48,0,32,30",
+      "file": "Pick_Maps_desert_festival_tilesheet_text_48_0_32_30.png",
+      "fingerprint": "4eb09ce76c6a87fb",
+      "source": "5daedf9ddd88fa2a",
+      "recipe": "95782d57f914cfd6"
+    },
+    "Maps/fall_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "file": "Pick_Maps_fall_beach_37_426_43_15.png",
+      "fingerprint": "5b07fa40cda6dc19",
+      "source": "5de2adf063927b67",
+      "recipe": "bf0b97336740d1a2"
+    },
+    "Maps/fall_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "file": "Pick_Maps_fall_outdoorsTileSheet_53_978_37_16.png",
+      "fingerprint": "c07d20d9a976295b",
+      "source": "17d1abd96eb3505a",
+      "recipe": "33b34ec2e3287307"
+    },
+    "Maps/fall_outdoorsTileSheet@187,294,3,4": {
+      "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
+      "file": "Text_sign-railroad-fall.png",
+      "fingerprint": "418b5dbc67c21787",
+      "source": "17d1abd96eb3505a",
+      "recipe": "c0a17b3f1efa7b05"
+    },
+    "Maps/fall_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "file": "Pick_Maps_fall_town_53_906_88_34.png",
+      "fingerprint": "1b8878ed87d20382",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "9c62d7549885cb8d"
+    },
+    "Maps/fall_town@94,1055,85,17": {
+      "card": "Maps/fall_town@94,1055,85,17",
+      "file": "Text_sign-cinema-movies-fall.png",
+      "fingerprint": "cee362e76279c309",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "a9d5e2e9239bd77e"
+    },
+    "Maps/fall_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "file": "Pick_Maps_fall_town_113_956_31_36.png",
+      "fingerprint": "f3a786776dcf29c0",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "eb4f19e6b2f349e1"
+    },
+    "Maps/fall_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "file": "Pick_Maps_fall_town_124_274_33_16.png",
+      "fingerprint": "69d1cb5255ed81db",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "65e604ea9ed445b8"
+    },
+    "Maps/fall_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "file": "Pick_Maps_fall_town_127_721_55_12.png",
+      "fingerprint": "a2c706ac81eff546",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "5990af448ba93ebd"
+    },
+    "Maps/fall_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "file": "Pick_Maps_fall_town_134_1113_5_5.png",
+      "fingerprint": "6e66821d75b95013",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "37968d20dc1f25ca"
+    },
+    "Maps/fall_town@194,998,60,10": {
+      "card": "Maps/fall_town@194,997,60,35",
+      "file": "Text_sign-cinema-tickets-fall.png",
+      "fingerprint": "92a4389a0c6ad764",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "2bc30309fb97135b"
+    },
+    "Maps/fall_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "file": "Pick_Maps_fall_town_197_1129_7_5.png",
+      "fingerprint": "0b36c249bffc715b",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "4c8d76b61b5621b1"
+    },
+    "Maps/fall_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "file": "Pick_Maps_fall_town_240_41_16_13.png",
+      "fingerprint": "2cb5719905250db5",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "e227e7614732a839"
+    },
+    "Maps/fall_town@258,10,29,10": {
+      "card": "Maps/fall_town@258,8,29,15",
+      "file": "Text_sign-sewer-fall.png",
+      "fingerprint": "8d7ccdcfe5aee88f",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "0f25c2e8017619a9"
+    },
+    "Maps/fall_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "file": "Pick_Maps_fall_town_259_917_58_41.png",
+      "fingerprint": "a5bad6c3ad39b7f5",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "a6e6ee6e400f094c"
+    },
+    "Maps/fall_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_fall_town_279_249_39_68.png",
+      "fingerprint": "3d28d11e589d4826",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "c0ee972fd3e77952"
+    },
+    "Maps/fall_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_fall_town_279_249_39_68_r1.png",
+      "fingerprint": "50da2bb0a3e3ec1f",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "7204959c5e0fa8e1"
+    },
+    "Maps/fall_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "file": "Pick_Maps_fall_town_319_715_58_19.png",
+      "fingerprint": "a6c6875d1c24c7b9",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "db1b573cbdfa18ed"
+    },
+    "Maps/fall_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "file": "Pick_Maps_fall_town_373_906_88_34.png",
+      "fingerprint": "3dafa6b91e28db78",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "d1118088bf8e686a"
+    },
+    "Maps/fall_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "file": "Pick_Maps_fall_town_432_968_31_24.png",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "source": "bc6df3f49f6484e3",
+      "recipe": "1784fe2b529f0676"
+    },
+    "Maps/samshowtiles@67,164,27,14": {
+      "card": "Maps/samshowtiles@16,157,78,29",
+      "file": "Pick_Maps_samshowtiles_16_157_78_29.png",
+      "fingerprint": "a0d03a5de8b376f2",
+      "source": "e0e7d81a1f2e8a41",
+      "recipe": "33ac768f3b84c01b"
+    },
+    "Maps/spring_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "file": "Pick_Maps_spring_beach_37_426_43_15.png",
+      "fingerprint": "3d492a21c43b5f8c",
+      "source": "86db89fa436a1622",
+      "recipe": "309783b92ada8a21"
+    },
+    "Maps/spring_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "file": "Pick_Maps_spring_outdoorsTileSheet_53_978_37_16.png",
+      "fingerprint": "c07d20d9a976295b",
+      "source": "abb28105333b3d4b",
+      "recipe": "c02275ae1df8a053"
+    },
+    "Maps/spring_outdoorsTileSheet@187,294,3,4": {
+      "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
+      "file": "Text_sign-railroad-spring.png",
+      "fingerprint": "7c9e52a47d968278",
+      "source": "abb28105333b3d4b",
+      "recipe": "6147667be321d599"
+    },
+    "Maps/spring_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "file": "Pick_Maps_spring_town_53_900_92_49.png",
+      "fingerprint": "51c92eaf7697cf93",
+      "source": "04f572026f16d012",
+      "recipe": "f74601b8b8c39385"
+    },
+    "Maps/spring_town@94,1055,85,17": {
+      "card": "Maps/fall_town@94,1055,85,17",
+      "file": "Text_sign-cinema-movies-spring.png",
+      "fingerprint": "cee362e76279c309",
+      "source": "04f572026f16d012",
+      "recipe": "7a5462a4eefdb6a4"
+    },
+    "Maps/spring_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "file": "Pick_Maps_spring_town_113_957_31_35.png",
+      "fingerprint": "4ccfcfb8e3a6c7f9",
+      "source": "04f572026f16d012",
+      "recipe": "b4d0d9785b5e3e8f"
+    },
+    "Maps/spring_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "file": "Pick_Maps_spring_town_124_274_35_16.png",
+      "fingerprint": "3c2ac8e56090d918",
+      "source": "04f572026f16d012",
+      "recipe": "5ef46a5a81a6c4f3"
+    },
+    "Maps/spring_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "file": "Pick_Maps_spring_town_128_721_54_11.png",
+      "fingerprint": "31b0296b54a1dad2",
+      "source": "04f572026f16d012",
+      "recipe": "b4674c28ee103886"
+    },
+    "Maps/spring_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "file": "Pick_Maps_spring_town_134_1113_5_5.png",
+      "fingerprint": "6e66821d75b95013",
+      "source": "04f572026f16d012",
+      "recipe": "8aaa59c8af1b9750"
+    },
+    "Maps/spring_town@194,998,60,10": {
+      "card": "Maps/fall_town@194,997,60,35",
+      "file": "Text_sign-cinema-tickets-spring.png",
+      "fingerprint": "92a4389a0c6ad764",
+      "source": "04f572026f16d012",
+      "recipe": "c240b6115e5db328"
+    },
+    "Maps/spring_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "file": "Pick_Maps_spring_town_197_1129_7_5.png",
+      "fingerprint": "0b36c249bffc715b",
+      "source": "04f572026f16d012",
+      "recipe": "0d825c4e5f5586cf"
+    },
+    "Maps/spring_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "file": "Pick_Maps_spring_town_226_30_30_24.png",
+      "fingerprint": "3d2453777c0d0352",
+      "source": "04f572026f16d012",
+      "recipe": "760e2cdadbc11302"
+    },
+    "Maps/spring_town@258,10,29,10": {
+      "card": "Maps/fall_town@258,8,29,15",
+      "file": "Text_sign-sewer-spring.png",
+      "fingerprint": "0e04a7e4def125ab",
+      "source": "04f572026f16d012",
+      "recipe": "10587148c67f2a5c"
+    },
+    "Maps/spring_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "file": "Pick_Maps_spring_town_259_917_58_41.png",
+      "fingerprint": "425b001e01955366",
+      "source": "04f572026f16d012",
+      "recipe": "b5d366fcb7a72dc2"
+    },
+    "Maps/spring_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_spring_town_279_251_41_66.png",
+      "fingerprint": "9e65f36d3fb4b711",
+      "source": "04f572026f16d012",
+      "recipe": "d58d2cfefb9d04c5"
+    },
+    "Maps/spring_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_spring_town_279_251_41_66_r1.png",
+      "fingerprint": "5aff85e30d0c030f",
+      "source": "04f572026f16d012",
+      "recipe": "8aeaace47f775b1a"
+    },
+    "Maps/spring_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "file": "Pick_Maps_spring_town_319_715_57_19.png",
+      "fingerprint": "e63b856ad19ad07f",
+      "source": "04f572026f16d012",
+      "recipe": "7c86030bced3a999"
+    },
+    "Maps/spring_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "file": "Pick_Maps_spring_town_373_906_88_34.png",
+      "fingerprint": "3dafa6b91e28db78",
+      "source": "04f572026f16d012",
+      "recipe": "674234a76ee2612b"
+    },
+    "Maps/spring_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "file": "Pick_Maps_spring_town_432_968_31_24.png",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "source": "04f572026f16d012",
+      "recipe": "6ff2f6becd451040"
+    },
+    "Maps/springobjects@71,295,4,5": {
+      "card": "Maps/springobjects@70,295,5,6",
+      "file": "Pick_Maps_springobjects_70_295_5_6.png",
+      "fingerprint": "1e5819435169d0e2",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "95213cd9c44469f7"
+    },
+    "Maps/springobjects@103,296,6,5": {
+      "card": "Maps/springobjects@103,295,5,6",
+      "file": "Pick_Maps_springobjects_103_295_5_6.png",
+      "fingerprint": "0b92b588366570c7",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "7a3a0dab74c5dd53"
+    },
+    "Maps/springobjects@181,537,5,4": {
+      "card": "Maps/springobjects@181,536,7,6",
+      "file": "Pick_Maps_springobjects_181_536_7_6.png",
+      "fingerprint": "aec605037237b370",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "3f76bf7e146f49ba"
+    },
+    "Maps/springobjects@262,121,5,5": {
+      "card": "Maps/springobjects@262,121,5,5",
+      "file": "Pick_Maps_springobjects_262_121_5_5.png",
+      "fingerprint": "8d3229e904de092d",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "8f8fda77695aab75"
+    },
+    "Maps/springobjects@277,532,6,8": {
+      "card": "Maps/springobjects@276,531,8,10",
+      "file": "Pick_Maps_springobjects_276_531_8_10.png",
+      "fingerprint": "6662b39a2d472d37",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "4db123d36674a4d8"
+    },
+    "Maps/springobjects@294,121,5,4": {
+      "card": "Maps/springobjects@294,121,5,5",
+      "file": "Pick_Maps_springobjects_294_121_5_5.png",
+      "fingerprint": "94be807196d885e8",
+      "source": "4eaec67ee9f718f6",
+      "recipe": "447d01db2173c0b1"
+    },
+    "Maps/summer_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "file": "Pick_Maps_summer_beach_37_426_43_15.png",
+      "fingerprint": "3d492a21c43b5f8c",
+      "source": "4db2d3d3e18bc5f7",
+      "recipe": "38a888d3419f49d5"
+    },
+    "Maps/summer_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "file": "Pick_Maps_summer_outdoorsTileSheet_53_978_37_16.png",
+      "fingerprint": "943a47849e735416",
+      "source": "d33accc3ba6c3202",
+      "recipe": "549c74337cabaabf"
+    },
+    "Maps/summer_outdoorsTileSheet@187,294,3,4": {
+      "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
+      "file": "Text_sign-railroad-summer.png",
+      "fingerprint": "92cd7b18dc0771e0",
+      "source": "d33accc3ba6c3202",
+      "recipe": "0c6e2a17ac21ba4e"
+    },
+    "Maps/summer_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "file": "Pick_Maps_summer_town_53_906_88_43.png",
+      "fingerprint": "e1361c3d49f4f9e7",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "a3113805e2ff1955"
+    },
+    "Maps/summer_town@94,1055,85,17": {
+      "card": "Maps/fall_town@94,1055,85,17",
+      "file": "Text_sign-cinema-movies-summer.png",
+      "fingerprint": "cee362e76279c309",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "da5e6791548e8cdf"
+    },
+    "Maps/summer_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "file": "Pick_Maps_summer_town_113_957_31_35.png",
+      "fingerprint": "4ccfcfb8e3a6c7f9",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "94f7016ebd95b2cc"
+    },
+    "Maps/summer_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "file": "Pick_Maps_summer_town_124_274_36_16.png",
+      "fingerprint": "c2d65f9a7329a3d8",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "77394dbd76b0531e"
+    },
+    "Maps/summer_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "file": "Pick_Maps_summer_town_128_721_54_11.png",
+      "fingerprint": "31b0296b54a1dad2",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "d960313b9ab8b71a"
+    },
+    "Maps/summer_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "file": "Pick_Maps_summer_town_134_1113_5_5.png",
+      "fingerprint": "6e66821d75b95013",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "77ab034fc6758d58"
+    },
+    "Maps/summer_town@194,998,60,10": {
+      "card": "Maps/fall_town@194,997,60,35",
+      "file": "Text_sign-cinema-tickets-summer.png",
+      "fingerprint": "92a4389a0c6ad764",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "b94eda29c83bbafa"
+    },
+    "Maps/summer_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "file": "Pick_Maps_summer_town_197_1129_7_5.png",
+      "fingerprint": "0b36c249bffc715b",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "04e6af36652de566"
+    },
+    "Maps/summer_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "file": "Pick_Maps_summer_town_240_41_16_13.png",
+      "fingerprint": "3d2453777c0d0352",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "db5e18d83cbb3aab"
+    },
+    "Maps/summer_town@258,10,29,10": {
+      "card": "Maps/fall_town@258,8,29,15",
+      "file": "Text_sign-sewer-summer.png",
+      "fingerprint": "0e04a7e4def125ab",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "f8e356945f280732"
+    },
+    "Maps/summer_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "file": "Pick_Maps_summer_town_259_917_58_41.png",
+      "fingerprint": "616bbe1315722ce9",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "ef28d2c5a8332e2e"
+    },
+    "Maps/summer_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_summer_town_280_252_40_64.png",
+      "fingerprint": "a1ec5d67654557a4",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "0238891eb5d8302c"
+    },
+    "Maps/summer_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_summer_town_280_252_40_64_r1.png",
+      "fingerprint": "6547748b1798e270",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "a53fd1c80ff45a93"
+    },
+    "Maps/summer_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "file": "Pick_Maps_summer_town_319_715_57_19.png",
+      "fingerprint": "e63b856ad19ad07f",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "74c5fcca241c570b"
+    },
+    "Maps/summer_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "file": "Pick_Maps_summer_town_373_906_88_34.png",
+      "fingerprint": "3dafa6b91e28db78",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "94b2a7cd5ba675cf"
+    },
+    "Maps/summer_town@437,629,25,8": {
+      "card": "Maps/summer_town@438,629,25,8",
+      "file": "Pick_Maps_summer_town_438_629_25_8.png",
+      "fingerprint": "7153a05bd89d9880",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "d66dcf841fd74afb"
+    },
+    "Maps/summer_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "file": "Pick_Maps_summer_town_432_968_31_24.png",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "source": "d36ad7dc08c5c98f",
+      "recipe": "09403ef2077dd50f"
+    },
+    "Maps/townInterior@8,1006,90,28": {
+      "card": "Maps/townInterior@10,1010,86,23",
+      "file": "Pick_Maps_townInterior_10_1010_86_23.png",
+      "fingerprint": "d355dcd12b97bee7",
+      "source": "685a9c72db8b4876",
+      "recipe": "fdd76723f51aaa0e"
+    },
+    "Maps/townInterior@36,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "file": "Pick_Maps_townInterior_17_672_158_32_0.png",
+      "fingerprint": "3774f6995c2b4d1c",
+      "source": "685a9c72db8b4876",
+      "recipe": "eca5c816d12ed0e2"
+    },
+    "Maps/townInterior@84,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "file": "Pick_Maps_townInterior_17_672_158_32_1.png",
+      "fingerprint": "3774f6995c2b4d1c",
+      "source": "685a9c72db8b4876",
+      "recipe": "ab61ae42c1a6fed5"
+    },
+    "Maps/townInterior@105,865,34,5": {
+      "card": "Maps/townInterior@97,864,50,11",
+      "file": "Pick_Maps_townInterior_97_864_50_11.png",
+      "fingerprint": "744b28b61aa6f1e2",
+      "source": "685a9c72db8b4876",
+      "recipe": "945e67722b6103c0"
+    },
+    "Maps/townInterior@132,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "file": "Pick_Maps_townInterior_17_672_158_32_2.png",
+      "fingerprint": "3774f6995c2b4d1c",
+      "source": "685a9c72db8b4876",
+      "recipe": "abb8dcc5440ea6a3"
+    },
+    "Maps/townInterior@145,434,12,6": {
+      "card": "Maps/townInterior@145,434,12,6",
+      "file": "Pick_Maps_townInterior_145_434_12_6.png",
+      "fingerprint": "400411671e86bb46",
+      "source": "685a9c72db8b4876",
+      "recipe": "099852b8f8b0f28c"
+    },
+    "Maps/townInterior@169,1049,14,5": {
+      "card": "Maps/townInterior@164,1047,24,8",
+      "file": "Pick_Maps_townInterior_164_1047_24_8_0.png",
+      "fingerprint": "54444f28f1ff6708",
+      "source": "685a9c72db8b4876",
+      "recipe": "98c10cbf3f6e8933"
+    },
+    "Maps/townInterior@198,950,21,5": {
+      "card": "Maps/townInterior@192,946,32,12",
+      "file": "Pick_Maps_townInterior_192_946_32_12.png",
+      "fingerprint": "ba215d88a8aeb68f",
+      "source": "685a9c72db8b4876",
+      "recipe": "1becfac05854fda4"
+    },
+    "Maps/townInterior@198,966,22,5": {
+      "card": "Maps/townInterior@193,962,31,12",
+      "file": "Pick_Maps_townInterior_193_962_31_12.png",
+      "fingerprint": "d8bb07738906595b",
+      "source": "685a9c72db8b4876",
+      "recipe": "687d63c19a967259"
+    },
+    "Maps/townInterior@198,982,22,5": {
+      "card": "Maps/townInterior@194,978,29,12",
+      "file": "Pick_Maps_townInterior_194_978_29_12.png",
+      "fingerprint": "51629d16519bae60",
+      "source": "685a9c72db8b4876",
+      "recipe": "ebbc3529cb300da7"
+    },
+    "Maps/townInterior@201,1017,14,5": {
+      "card": "Maps/townInterior@196,1015,24,8",
+      "file": "Pick_Maps_townInterior_196_1015_24_8.png",
+      "fingerprint": "92e802453e18662c",
+      "source": "685a9c72db8b4876",
+      "recipe": "14ff606fab67489a"
+    },
+    "Maps/townInterior@233,1049,14,5": {
+      "card": "Maps/townInterior@164,1047,24,8",
+      "file": "Pick_Maps_townInterior_164_1047_24_8_1.png",
+      "fingerprint": "54444f28f1ff6708",
+      "source": "685a9c72db8b4876",
+      "recipe": "d4cfbd47a5219976"
+    },
+    "Maps/townInterior@290,774,20,7": {
+      "card": "Maps/townInterior@288,770,32,14",
+      "file": "Pick_Maps_townInterior_288_770_32_14.png",
+      "fingerprint": "12b4ae85e31d1b0c",
+      "source": "685a9c72db8b4876",
+      "recipe": "6f40a914a6902722"
+    },
+    "Maps/townInterior@367,1042,50,13": {
+      "card": "Maps/townInterior@368,1042,48,13",
+      "file": "Pick_Maps_townInterior_368_1042_48_13.png",
+      "fingerprint": "7fadae234c19e7c9",
+      "source": "685a9c72db8b4876",
+      "recipe": "63337021067094bd"
+    },
+    "Maps/townInterior@369,502,30,7": {
+      "card": "Maps/townInterior@368,497,31,12",
+      "file": "Pick_Maps_townInterior_368_497_31_12.png",
+      "fingerprint": "98ab5e2862007b1a",
+      "source": "685a9c72db8b4876",
+      "recipe": "37607eb33e3287ab"
+    },
+    "Maps/winter_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "file": "Pick_Maps_winter_beach_37_426_43_15.png",
+      "fingerprint": "3d492a21c43b5f8c",
+      "source": "3b7718e3bf9f1d9e",
+      "recipe": "b4a6d42176eabc11"
+    },
+    "Maps/winter_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "file": "Pick_Maps_winter_outdoorsTileSheet_53_978_37_16.png",
+      "fingerprint": "c07d20d9a976295b",
+      "source": "ad724a16b9cee6c0",
+      "recipe": "2fe4335e524e0e41"
+    },
+    "Maps/winter_outdoorsTileSheet@187,294,3,4": {
+      "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
+      "file": "Text_sign-railroad-winter.png",
+      "fingerprint": "4c2c88a60325c5a2",
+      "source": "ad724a16b9cee6c0",
+      "recipe": "b92975949adda3d6"
+    },
+    "Maps/winter_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "file": "Pick_Maps_winter_town_53_906_88_43.png",
+      "fingerprint": "2f7043bd928c64c4",
+      "source": "e5000d4eca53665a",
+      "recipe": "1b8952e2d2d9b3d9"
+    },
+    "Maps/winter_town@94,1055,85,17": {
+      "card": null,
+      "file": "Text_sign-cinema-movies-winter.png",
+      "fingerprint": "cee362e76279c309",
+      "source": "e5000d4eca53665a",
+      "recipe": "7d59c050abf66ed5"
+    },
+    "Maps/winter_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "file": "Pick_Maps_winter_town_113_956_31_36.png",
+      "fingerprint": "bfcfb566c5b0cc45",
+      "source": "e5000d4eca53665a",
+      "recipe": "dfe5b4c0c572415f"
+    },
+    "Maps/winter_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "file": "Pick_Maps_winter_town_124_274_35_16.png",
+      "fingerprint": "9cce84a61efc942b",
+      "source": "e5000d4eca53665a",
+      "recipe": "1f4c60edf4e7ca23"
+    },
+    "Maps/winter_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "file": "Pick_Maps_winter_town_128_721_54_11.png",
+      "fingerprint": "4c03d96fc26321c7",
+      "source": "e5000d4eca53665a",
+      "recipe": "4c5a42943e785247"
+    },
+    "Maps/winter_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "file": "Pick_Maps_winter_town_134_1113_5_5.png",
+      "fingerprint": "6e66821d75b95013",
+      "source": "e5000d4eca53665a",
+      "recipe": "261d6708296c926f"
+    },
+    "Maps/winter_town@194,998,60,10": {
+      "card": "Maps/fall_town@194,997,60,35",
+      "file": "Text_sign-cinema-tickets-winter.png",
+      "fingerprint": "da6b70ceb38024f8",
+      "source": "e5000d4eca53665a",
+      "recipe": "c423f4b19bae61b8"
+    },
+    "Maps/winter_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "file": "Pick_Maps_winter_town_197_1129_7_5.png",
+      "fingerprint": "0b36c249bffc715b",
+      "source": "e5000d4eca53665a",
+      "recipe": "0a1520b26fec6cc1"
+    },
+    "Maps/winter_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "file": "Pick_Maps_winter_town_240_41_16_13.png",
+      "fingerprint": "b6fdaf42d632d242",
+      "source": "e5000d4eca53665a",
+      "recipe": "1d7d16b997970956"
+    },
+    "Maps/winter_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "file": "Pick_Maps_winter_town_259_917_58_41.png",
+      "fingerprint": "ddcaaee2834d5ae1",
+      "source": "e5000d4eca53665a",
+      "recipe": "da64cf15a609836a"
+    },
+    "Maps/winter_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_winter_town_280_249_40_66.png",
+      "fingerprint": "e7cc161414e8120b",
+      "source": "e5000d4eca53665a",
+      "recipe": "138cef26655a315a"
+    },
+    "Maps/winter_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "file": "Pick_Maps_winter_town_280_249_40_66_r1.png",
+      "fingerprint": "cb4b77056bcb5879",
+      "source": "e5000d4eca53665a",
+      "recipe": "ce96d03fff7072a1"
+    },
+    "Maps/winter_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "file": "Pick_Maps_winter_town_319_715_57_19.png",
+      "fingerprint": "cb0e58f4debf7812",
+      "source": "e5000d4eca53665a",
+      "recipe": "65e4e358cbe6daa8"
+    },
+    "Maps/winter_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "file": "Pick_Maps_winter_town_373_906_88_34.png",
+      "fingerprint": "3dafa6b91e28db78",
+      "source": "e5000d4eca53665a",
+      "recipe": "06f0e4333b3b6000"
+    },
+    "Maps/winter_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "file": "Pick_Maps_winter_town_432_968_31_24.png",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "source": "e5000d4eca53665a",
+      "recipe": "60d213bdd43fd168"
+    },
+    "Minigames/Intro@72,205,22,11": {
+      "card": "Minigames/Intro@53,181,54,35",
+      "file": "IntroSign.png",
+      "fingerprint": "34841b9c4bb62413",
+      "source": "17f395c90f8a5db3",
+      "recipe": "9296748628a5af29"
+    },
+    "Minigames/TitleButtons@7,197,58,42": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "9afa8acaa3c8bc3c",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@7,253,57,44": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "1481673397fa799f",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@16,0,359,174": {
+      "card": "Minigames/TitleButtons@16,0,359,174",
+      "file": "TitleButtons.png",
+      "fingerprint": "65d8192fe23c68e8",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@79,253,64,44": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "b03d9721eb430e26",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@81,195,59,44": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "caf338f5cd1c33e4",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@154,196,60,34": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "3e479c82bb05ce71",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@154,253,63,35": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "a9471a22c468dac1",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@183,316,90,44": {
+      "card": "Minigames/TitleButtons@294,315,90,46",
+      "file": "TitleButtons.png",
+      "fingerprint": "c0b2f05ed13b475e",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@227,197,59,42": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "379d0e8846ce349b",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@228,253,58,44": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "a72248990dca0756",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@294,315,90,46": {
+      "card": "Minigames/TitleButtons@294,315,90,46",
+      "file": "TitleButtons.png",
+      "fingerprint": "b3b2aa70c97fab47",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@303,258,43,16": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "4cbd2933819b34c4",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/TitleButtons@303,286,43,15": {
+      "card": "Minigames/TitleButtons@81,195,59,44",
+      "file": "TitleButtons.png",
+      "fingerprint": "bd3170f48ca0d0c8",
+      "source": "92f33c510e78e6e9",
+      "recipe": "c89312807c35dc24"
+    },
+    "Minigames/Xb1ProfileButton@8,196,57,87": {
+      "card": "Minigames/Xb1ProfileButton@0,187,74,116",
+      "file": "Pick_Minigames_Xb1ProfileButton_0_187_74_116.png",
+      "fingerprint": "d56c951cf48976d2",
+      "source": "b4c9558d0843345f",
+      "recipe": "b2ce8927f0983ab8"
+    },
+    "Minigames/jojacorps@119,266,21,4": {
+      "card": "Minigames/jojacorps@121,266,30,5",
+      "file": "Pick_Minigames_jojacorps_121_266_30_5.png",
+      "fingerprint": "0721f1b743354e6f",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "59af73f4ccb90ead"
+    },
+    "Minigames/jojacorps@182,67,87,12": {
+      "card": "Minigames/jojacorps@182,38,87,70",
+      "file": "Pick_Minigames_jojacorps_182_38_87_70.png",
+      "fingerprint": "dba14efd821c3ec1",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "f9378ea9a11b9563"
+    },
+    "Minigames/jojacorps@203,83,66,10": {
+      "card": "Minigames/jojacorps@182,38,87,70",
+      "file": "Pick_Minigames_jojacorps_182_38_87_70_r1.png",
+      "fingerprint": "4c170455cd6198ae",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "ea532c624f9da58d"
+    },
+    "Minigames/jojacorps@236,255,20,6": {
+      "card": "Minigames/jojacorps@238,256,16,5",
+      "file": "Pick_Minigames_jojacorps_238_256_16_5.png",
+      "fingerprint": "045fe01e35a221df",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "b5648a17835cdb04"
+    },
+    "Minigames/jojacorps@267,609,191,36": {
+      "card": "Minigames/jojacorps@267,609,191,36",
+      "file": "Pick_Minigames_jojacorps_267_609_191_36.png",
+      "fingerprint": "0ea28ffb36622f5c",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "3c99f50aaf8d08f0"
+    },
+    "Minigames/jojacorps@437,584,3,9": {
+      "card": "Minigames/jojacorps@426,582,32,14",
+      "file": "Pick_Minigames_jojacorps_426_582_32_14_0.png",
+      "fingerprint": "aeb04d7aa23e8ec4",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "278d6cd3e4a723b6"
+    },
+    "Minigames/jojacorps@455,584,3,9": {
+      "card": "Minigames/jojacorps@426,582,32,14",
+      "file": "Pick_Minigames_jojacorps_426_582_32_14_1.png",
+      "fingerprint": "ffdacc1ae771ec15",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "3381e000d4a26b6d"
+    },
+    "Minigames/jojacorps@514,750,38,11": {
+      "card": "Minigames/jojacorps@509,743,82,25",
+      "file": "Pick_Minigames_jojacorps_509_743_82_25.png",
+      "fingerprint": "56e4f86671797048",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "a41c74047c3a310e"
+    },
+    "Minigames/jojacorps@779,617,187,18": {
+      "card": "Minigames/jojacorps@779,617,187,18",
+      "file": "Pick_Minigames_jojacorps_779_617_187_18.png",
+      "fingerprint": "532db99dacf8508c",
+      "source": "92ef02727a3e9dc2",
+      "recipe": "a69f0d9775771b56"
+    }
+  }
+}
