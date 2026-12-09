@@ -5257,7 +5257,6 @@
 {"id":5258,"string_id":15957,"action":"edit","text":"Kasvuhoone","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
 {"id":5259,"string_id":15958,"action":"edit","text":"Kullapesu","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
 {"id":5260,"string_id":15959,"action":"edit","text":"Buss","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
-{"id":5261,"string_id":15960,"action":"edit","text":"Sild","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
 {"id":5262,"string_id":15962,"action":"edit","text":"Liitu meiega. Õitse. / Kogukonna arendusprojektid / Pelikanilinn","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
 {"id":5263,"string_id":15963,"action":"edit","text":"OSTA","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
 {"id":5264,"string_id":15964,"action":"edit","text":"Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga","needed_edit":null,"naturalness":null,"created":"2026-12-08 12:02:46","reviewer":"image-sync"}
@@ -5385,3 +5384,4 @@
 {"id":5399,"string_id":16027,"action":"edit","text":"K","needed_edit":null,"naturalness":null,"created":"2026-12-09 11:40:44","reviewer":"image-sync"}
 {"id":5400,"string_id":16031,"action":"edit","text":"ALE","needed_edit":null,"naturalness":null,"created":"2026-12-09 11:40:44","reviewer":"image-sync"}
 {"id":5401,"string_id":16036,"action":"edit","text":"ALE","needed_edit":null,"naturalness":null,"created":"2026-12-09 11:40:44","reviewer":"image-sync"}
+{"id":5402,"string_id":15978,"action":"edit","text":"Elurikas / maailm","needed_edit":null,"naturalness":null,"created":"2026-12-09 11:58:07","reviewer":"image-sync"}

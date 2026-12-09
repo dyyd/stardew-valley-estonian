@@ -85,7 +85,7 @@
 {"id":85,"area":"LooseSprites/JojaCDForm@172,87,80,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:26","resolved":null,"resolved_by":null}
 {"id":86,"area":"LooseSprites/JojaCDForm@23,116,122,24","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:36","resolved":null,"resolved_by":null}
 {"id":87,"area":"LooseSprites/JojaCDForm@23,56,54,16","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:16:39","resolved":null,"resolved_by":null}
-{"id":88,"area":"LooseSprites/JojaCDForm@24,89,122,13","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:17:16","resolved":null,"resolved_by":null}
+{"id":88,"area":"LooseSprites/JojaCDForm@24,89,122,13","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:17:16","resolved":"2026-12-09 12:09:18","resolved_by":"owner-review"}
 {"id":89,"area":"LooseSprites/JojaCDForm@5,6,302,44","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:04","resolved":"2026-12-09 09:31:11","resolved_by":"owner-review"}
 {"id":90,"area":"LooseSprites/JunimoNote@519,288,60,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:28","resolved":"2026-12-09 09:31:31","resolved_by":"owner-review"}
 {"id":91,"area":"LooseSprites/Movies@331,322,28,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:37","resolved":"2026-12-09 09:32:51","resolved_by":"owner-review"}
@@ -202,3 +202,4 @@
 {"id":202,"area":"Maps/springobjects@262,121,5,5","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 11:26:32","resolved":null,"resolved_by":null}
 {"id":203,"area":"Maps/townInterior@164,1047,24,8","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 11:37:08","resolved":null,"resolved_by":null}
 {"id":204,"area":"Maps/townInterior@196,1015,24,8","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 11:37:20","resolved":null,"resolved_by":null}
+{"id":205,"area":"LooseSprites/JojaCDForm@24,89,122,13","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 12:09:18","resolved":null,"resolved_by":null}
