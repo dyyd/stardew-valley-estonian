@@ -106,3 +106,13 @@ def test_the_hand_drawn_p_letters_are_four_rows_with_the_jugs_colours():
         px = letter.glyph.px
         assert {y for _, y in px} == {-3, -2, -1, 0}, how
         assert {px[p] for p in px} <= set(colours), how
+
+
+def test_the_movie_poster_title_draws_on_a_clean_base_and_keeps_the_picked_option():
+    """The owner's pick of "Elurikas / maailm" ships by its option position (6) and text: it must stay there, and
+    the card must have a clean base (a pick of a recipe without one does not ship)."""
+    import image_clean
+    r = by_region()["LooseSprites/Movies@34,805,55,18"]
+    assert r.clean
+    assert "LooseSprites/Movies@34,805,55,18" in image_clean.by_region()
+    assert r.options[6].text == "Elurikas / maailm" and not r.options[6].superseded
