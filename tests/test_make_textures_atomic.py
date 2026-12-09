@@ -34,6 +34,8 @@ def fake(monkeypatch):
     monkeypatch.setattr(mt, "write_text_areas", text_areas)
 
     def records(entries, out, content, cards=None):
+        if all(t["file"] != "Text_invented.png" for t in entries):
+            return {}
         return {KEY: {"card": KEY, "file": "Text_invented.png", "fingerprint": fp.pixel_hash(
             Image.open(out / "Text_invented.png"))}}
     monkeypatch.setattr(fp, "built_records", records)
@@ -73,3 +75,26 @@ def test_allow_changed_installs_anyway(fake, tmp_path):
     out = tmp_path / "pack_assets"
     mt.write_all(tmp_path / "content", out, allow_changed=True, approved={})
     assert fp.load(out / fp.BUILT)[KEY]["status"] == "changed" and (out / "Text_invented.png").exists()
+
+
+def test_keep_approved_ships_the_approved_pixels_and_leaves_the_rebuild_staged(fake, tmp_path):
+    out = tmp_path / "pack_assets"
+    old = {KEY: {"card": KEY, "fingerprint": fingerprint((1, 2, 3, 255))}}
+    mt.write_all(tmp_path / "content", out, approved=old)
+    approved_png = (out / "Text_invented.png").read_bytes()
+
+    fake["c"] = (200, 0, 0, 255)  # a rebuild waiting for review
+    mt.write_all(tmp_path / "content", out, approved=old, keep_approved=True)
+    assert (out / "Text_invented.png").read_bytes() == approved_png  # the approved pixels ship
+    assert fp.load(out / fp.BUILT)[KEY]["status"] == "approved"
+    staged = fp.load(mt.staging_dir(out) / fp.BUILT)  # the rebuild still waits in the Images tab
+    assert staged[KEY]["status"] == "changed" and staged[KEY]["fingerprint"] == fingerprint((200, 0, 0, 255))
+    assert not (out.parent / f".{out.name}.keep").exists()
+
+
+def test_keep_approved_leaves_out_a_piece_with_no_approved_version(fake, tmp_path):
+    out = tmp_path / "pack_assets"
+    mt.write_all(tmp_path / "content", out, approved={}, keep_approved=True)
+    assert not (out / "Text_invented.png").exists()
+    assert all(t["file"] != "Text_invented.png" for t in json.loads((out / "textures.json").read_text()))
+    assert (out / "TitleButtons.png").exists()

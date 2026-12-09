@@ -21,6 +21,10 @@ when every piece matches its approved fingerprint (the committed file, plus the 
 ``--db``). On a difference ``--out`` stays as it was and the rebuild stays in the staging folder, where the Images
 tab shows it next to the approved image with "Approve this rebuild"; approving stores the fingerprint in the DB and
 the next run (with ``--db``) passes.
+
+``--keep-approved`` builds a pack of approved images only while rebuilds wait for review: a piece whose rebuild
+differs keeps the approved pixels already in ``--out`` (when they still match their approved fingerprint), a piece
+with no approved version is left out (the game shows its English), and the rebuild stays staged for the Images tab.
 """
 
 from __future__ import annotations
@@ -540,6 +544,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--allow-changed", action="store_true",
                     help="write the textures even when an area differs from its approved fingerprint "
                          "(local testing only: sdvet.build and releases refuse them)")
+    ap.add_argument("--keep-approved", action="store_true",
+                    help="install anyway, but ship only approved pixels: a piece whose rebuild differs keeps the "
+                         "approved version already in --out (or is left out when there is none); the rebuild "
+                         "stays staged for the Images tab")
     ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
     ap.add_argument("--db", type=Path, help="master DB: its approved fingerprints (the Images tab's) count too, the "
                                             "newer approval of a piece winning over the committed file")
@@ -552,7 +560,7 @@ def main(argv: list[str] | None = None) -> None:
         dump(a.content, a.dump, a.buttons)
         return
     try:
-        write_all(a.content, a.out, a.allow_changed, approved_fingerprints(a.db))
+        write_all(a.content, a.out, a.allow_changed, approved_fingerprints(a.db), keep_approved=a.keep_approved)
     except TextureError as e:
         raise SystemExit(f"error: {e}")
 
@@ -587,7 +595,7 @@ def staging_dir(out: Path) -> Path:
 
 
 def write_all(content: Path, out: Path, allow_changed: bool = False, approved: dict | None = None,
-              staging: Path | None = None) -> list[dict]:
+              staging: Path | None = None, keep_approved: bool = False) -> list[dict]:
     """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
     ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
     ``target`` None = the custom language button (its asset name is chosen by the build).
@@ -595,7 +603,10 @@ def write_all(content: Path, out: Path, allow_changed: bool = False, approved: d
     Atomic: everything is rendered into ``staging`` (default ``staging_dir(out)``) and checked against the approved
     fingerprints (``approved``, default the committed file); only when they all match (or ``allow_changed``) does it
     replace the textures in ``out``. On a difference ``out`` is left exactly as it was and the rebuild stays in
-    ``staging`` with its ``fingerprints.json``, so the Images tab can show it for approval."""
+    ``staging`` with its ``fingerprints.json``, so the Images tab can show it for approval.
+
+    ``keep_approved``: on a difference, install a pack of approved pixels only (``keep_approved_pieces``) and leave
+    the rebuild staged for review."""
     staging = staging or staging_dir(out)
     if staging.exists():
         shutil.rmtree(staging)
@@ -619,9 +630,77 @@ def write_all(content: Path, out: Path, allow_changed: bool = False, approved: d
     try:
         check_fingerprints(content, staging, entries, allow_changed, approved)
     except TextureError as e:
+        if keep_approved:
+            return keep_approved_pieces(content, staging, out, entries, approved)
         raise TextureError(f"{e}\n{out} is unchanged; the rebuild is kept in {staging} (the Images tab shows it next "
                            "to the approved image: approve it there, then run this again)") from e
     install(staging, out)
+    return entries
+
+
+def keep_approved_pieces(content: Path, staging: Path, out: Path, entries: list[dict],
+                         approved: dict | None = None) -> list[dict]:
+    """Install a pack of approved pixels only, from a rebuild in ``staging`` that differs from the approvals: every
+    differing piece takes the approved pixels of the pack already in ``out`` (a whole EditImage file with its entries,
+    or the region of a whole-sheet Load pasted into the new sheet) when they still match their approved fingerprint;
+    a differing EditImage piece with no approved version is left out (the game shows its English). ``staging`` is
+    left as it is (the Images tab offers its pieces for approval); raises when a whole-sheet region cannot be kept."""
+    from sdvet import image_fingerprints as fp
+
+    approved = fp.load() if approved is None else approved
+    staged = fp.load(staging / fp.BUILT)
+    differ = [k for k, r in staged.items() if r.get("status") == "changed"]
+    old_entries = json.loads((out / "textures.json").read_text(encoding="utf-8")) \
+        if (out / "textures.json").exists() else []
+    old = fp.pieces(old_entries, out) if old_entries else {}
+    good = {k for k, p in old.items() if approved.get(k, {}).get("fingerprint") == p["fingerprint"]}
+
+    keep = staging.parent / f".{out.name}.keep"
+    if keep.exists():
+        shutil.rmtree(keep)
+    shutil.copytree(staging, keep)
+    entries = [dict(t) for t in entries]
+    by_file = {t["file"]: t for t in entries}
+    kept, dropped, problems = [], [], []
+    for k in differ:
+        file = staged[k]["file"]
+        t = by_file.get(file)
+        if t is None:  # its file was already swapped or dropped for another piece
+            continue
+        whole_sheet = t.get("action") == "Load" and t.get("target") is not None
+        if whole_sheet:
+            if k not in good:
+                problems.append(f"{k}: on the whole sheet {file}, with no approved pixels in {out} to keep")
+                continue
+            x, y, w, h = old[k]["area"]
+            sheet = Image.open(keep / file).convert("RGBA")
+            sheet.paste(Image.open(out / old[k]["file"]).convert("RGBA").crop((x, y, x + w, y + h)), (x, y))
+            sheet.save(keep / file)
+            kept.append(k)
+            continue
+        olds = [o for o in old_entries if o["file"] == file]
+        if olds and all(kk in good for kk, p in old.items() if p["file"] == file):
+            shutil.copy2(out / file, keep / file)
+            entries = [e for e in entries if e["file"] != file] + olds
+            kept.append(k)
+        else:
+            (keep / file).unlink(missing_ok=True)
+            entries = [e for e in entries if e["file"] != file]
+            dropped.append(k)
+        by_file.pop(file)
+    if problems:
+        shutil.rmtree(keep)
+        raise TextureError("cannot keep the approved pixels:\n  " + "\n  ".join(problems)
+                           + f"\n{out} is unchanged; the rebuild is kept in {staging}")
+    (keep / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
+    try:
+        check_fingerprints(content, keep, entries, False, approved)
+    except TextureError as e:
+        shutil.rmtree(keep)
+        raise TextureError(f"the kept pack still differs: {e}\n{out} is unchanged") from e
+    install(keep, out)
+    print(f"--keep-approved: kept the approved pixels of {len(kept)} piece(s), left out {len(dropped)} with no "
+          f"approved version: {', '.join(dropped) or '-'}; the rebuild of them stays in {staging} for review")
     return entries
 
 
