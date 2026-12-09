@@ -552,7 +552,8 @@ def main(argv: list[str] | None = None) -> None:
                          "stays staged for the Images tab")
     ap.add_argument("--dump-lang", action="store_true", help="print the text pixels of LanguageButtons (names as args)")
     ap.add_argument("--db", type=Path, help="master DB: its approved fingerprints (the Images tab's) count too, the "
-                                            "newer approval of a piece winning over the committed file")
+                                            "newer approval of a piece winning over the committed file; its picks "
+                                            "(table image_picks) replace the committed image-picks.json")
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
     if a.dump_lang:
@@ -562,8 +563,18 @@ def main(argv: list[str] | None = None) -> None:
         dump(a.content, a.dump, a.buttons)
         return
     try:
-        write_all(a.content, a.out, a.allow_changed, approved_fingerprints(a.db), keep_approved=a.keep_approved)
-    except TextureError as e:
+        picks = None
+        if a.db is not None:  # the DB's picks (newer than the committed file), with its approved fingerprints
+            import image_picks
+
+            picks = image_picks.load(a.db)
+        write_all(a.content, a.out, a.allow_changed, approved_fingerprints(a.db), keep_approved=a.keep_approved,
+                  picks=picks)
+    except Exception as e:
+        # the recipe modules import ``make_textures`` again (this file runs as __main__): their TextureError is
+        # that module's class, so match it by name
+        if type(e).__name__ != "TextureError":
+            raise
         raise SystemExit(f"error: {e}")
 
 
@@ -590,12 +601,13 @@ def write_text_areas(content: Path, out: Path, areas: list | None = None) -> lis
     return entries
 
 
-def write_picks(content: Path, out: Path) -> list[dict]:
-    """The E2 renders the owner picked in the Images tab (tools/image_picks.py ``PICKS``), each drawn on its clean
-    base from its E2 recipe: one PNG and one EditImage entry per box."""
+def write_picks(content: Path, out: Path, picks: dict | None = None) -> list[dict]:
+    """The E2 renders the owner picked in the Images tab (``picks``, default tools/image_picks.py ``PICKS``: the
+    committed data/translations/image-picks.json), each drawn on its clean base from its E2 recipe: one PNG and one
+    EditImage entry per box."""
     import image_picks
 
-    return image_picks.write_picks(content, out)
+    return image_picks.write_picks(content, out, picks)
 
 
 def staging_dir(out: Path) -> Path:
@@ -605,7 +617,7 @@ def staging_dir(out: Path) -> Path:
 
 
 def write_all(content: Path, out: Path, allow_changed: bool = False, approved: dict | None = None,
-              staging: Path | None = None, keep_approved: bool = False) -> list[dict]:
+              staging: Path | None = None, keep_approved: bool = False, picks: dict | None = None) -> list[dict]:
     """Write every texture plus ``textures.json`` (read by sdvet.build) and return its entries:
     ``{"file", "target", "action": "Load"|"EditImage", "area": [x, y, w, h] | None, "size": [w, h]}``.
     ``target`` None = the custom language button (its asset name is chosen by the build).
@@ -616,7 +628,8 @@ def write_all(content: Path, out: Path, allow_changed: bool = False, approved: d
     ``staging`` with its ``fingerprints.json``, so the Images tab can show it for approval.
 
     ``keep_approved``: on a difference, install a pack of approved pixels only (``keep_approved_pieces``) and leave
-    the rebuild staged for review."""
+    the rebuild staged for review. ``picks``: the owner's picks to ship (default tools/image_picks.py ``PICKS``, the
+    committed file)."""
     staging = staging or staging_dir(out)
     if staging.exists():
         shutil.rmtree(staging)
@@ -636,7 +649,7 @@ def write_all(content: Path, out: Path, allow_changed: bool = False, approved: d
         img, area = variant_patch(content, asset, variant, window)
         save(img, name, asset, "EditImage", area)
     entries += write_text_areas(content, staging)
-    entries += write_picks(content, staging)
+    entries += write_picks(content, staging, picks)
     (staging / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
     try:
         check_fingerprints(content, staging, entries, allow_changed, approved)

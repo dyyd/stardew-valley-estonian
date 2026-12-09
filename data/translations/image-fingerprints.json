@@ -381,6 +381,12 @@
       "approved": "2026-12-08",
       "by": "owner-review"
     },
+    "LooseSprites/Cursors@129,1743,95,68": {
+      "card": "LooseSprites/Cursors@129,1744,95,66",
+      "fingerprint": "4cc85064c3565beb",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "LooseSprites/Cursors@144,440,15,8": {
       "card": "LooseSprites/Cursors@141,438,20,11",
       "file": "CursorsMailNew.png",
@@ -446,6 +452,12 @@
       "source": "9295cc1f07a6a72a",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "LooseSprites/Cursors@238,1759,35,20": {
+      "card": "LooseSprites/Cursors@238,1759,35,20",
+      "fingerprint": "36333cc4baaaa3e9",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "LooseSprites/Cursors@271,410,6,7": {
       "card": "LooseSprites/Cursors@271,410,6,7",
@@ -546,17 +558,41 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "LooseSprites/Cursors@355,1671,76,19": {
+      "card": "LooseSprites/Cursors@353,1650,78,45",
+      "fingerprint": "2bc86c70a3f1fdf7",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "LooseSprites/Cursors@363,87,58,17": {
       "card": "LooseSprites/Cursors@363,87,58,23",
       "fingerprint": "d975b406d1922d39",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "LooseSprites/Cursors@442,386,65,50": {
+      "card": "LooseSprites/Cursors@441,385,66,52",
+      "fingerprint": "a8f9ebde503b76f0",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "LooseSprites/Cursors@578,1793,62,28": {
       "card": "LooseSprites/Cursors@576,1793,62,30",
       "fingerprint": "398e087d43ab7f6f",
       "approved": "2026-12-08",
       "by": "owner-review"
+    },
+    "LooseSprites/Cursors@600,1960,46,22": {
+      "card": "LooseSprites/Cursors@600,1960,46,22",
+      "fingerprint": "a770c56f93d1a070",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Cursors@610,1729,29,27": {
+      "card": "LooseSprites/Cursors@608,1730,32,28",
+      "fingerprint": "9c85c8a0fc312275",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "LooseSprites/Cursors@610,1912,76,32": {
       "card": "LooseSprites/Cursors@610,1912,76,32",
@@ -623,6 +659,18 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "LooseSprites/MobileAtlas_manually_made@183,4,40,61": {
+      "card": "LooseSprites/MobileAtlas_manually_made@181,2,45,65",
+      "fingerprint": "f33f7b107fd1b093",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@16,893,90,65": {
+      "card": "LooseSprites/Movies@16,896,90,50",
+      "fingerprint": "405eec4d4c31eb71",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "LooseSprites/Movies@17,514,89,54": {
       "card": "LooseSprites/Movies@17,514,88,54",
       "file": "Text_poster-zuzu.png",
@@ -645,15 +693,87 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "LooseSprites/Movies@18,3,88,59": {
+      "card": "LooseSprites/Movies@18,4,87,57",
+      "fingerprint": "d477f368104e9a0c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@18,164,86,23": {
+      "card": "LooseSprites/Movies@18,166,85,22",
+      "fingerprint": "8b8b7c36e7e4d584",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Movies@18,256,88,61": {
+      "card": "LooseSprites/Movies@18,257,87,59",
+      "fingerprint": "1e90b5cedbf5b2d4",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@18,771,88,28": {
+      "card": "LooseSprites/Movies@19,773,85,25",
+      "fingerprint": "d5526b4ec848ff1c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@19,333,25,10": {
+      "card": "LooseSprites/Movies@21,334,23,9",
+      "fingerprint": "3cdd01ac21c8cf66",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@33,804,57,19": {
+      "card": "LooseSprites/Movies@34,805,55,18",
+      "fingerprint": "39d134a05b1b8538",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "LooseSprites/Movies@331,322,28,7": {
       "card": "LooseSprites/Movies@331,322,28,12",
-      "fingerprint": "89cf322b7a73411d",
+      "fingerprint": "01f8762ad3d63627",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
     "LooseSprites/Movies@340,366,28,7": {
       "card": "LooseSprites/Movies@331,322,28,12",
-      "fingerprint": "89cf322b7a73411d",
+      "fingerprint": "01f8762ad3d63627",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Movies@426,334,40,30": {
+      "card": "LooseSprites/Movies@404,335,82,28",
+      "fingerprint": "6acc06957dd0210c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "LooseSprites/Movies@426,390,30,11": {
+      "card": "LooseSprites/Movies@428,393,14,6",
+      "fingerprint": "fb67e53327e9a35c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/DesertTiles@37,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "fingerprint": "46254bbb6c4e6452",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/DesertTiles@38,320,26,8": {
+      "card": "Maps/DesertTiles@35,318,45,12",
+      "fingerprint": "df9a35ae3b95f5f5",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/DesertTiles@85,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "fingerprint": "46254bbb6c4e6452",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/DesertTiles@133,177,40,12": {
+      "card": "Maps/DesertTiles@36,176,43,16",
+      "fingerprint": "310074ee5b1c59d9",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -663,15 +783,51 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/Festivals@355,180,121,26": {
+      "card": "Maps/Festivals@354,178,124,29",
+      "fingerprint": "e8b1a18a1af2acdf",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/Festivals@374,101,35,6": {
+      "card": "Maps/Festivals@369,97,46,14",
+      "fingerprint": "9c19ff3292142d47",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/Festivals@434,230,31,9": {
       "card": "Maps/Festivals@428,227,38,17",
       "fingerprint": "d6549e770a30c678",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/Festivals@482,247,28,6": {
+      "card": "Maps/Festivals@481,245,29,8",
+      "fingerprint": "052584c0673063c5",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/FishingDerbyTiles@40,131,19,16": {
+      "card": "Maps/FishingDerbyTiles@40,131,19,19",
+      "fingerprint": "3890d9aa810f2c05",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/FishingDerbyTiles@71,133,49,33": {
+      "card": "Maps/FishingDerbyTiles@69,134,54,33",
+      "fingerprint": "9ee12fe7f43167ef",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/MovieTheaterJoja_TileSheet@27,165,91,13": {
+      "card": "Maps/MovieTheaterJoja_TileSheet@27,138,90,39",
+      "fingerprint": "257f7111a8eba7bf",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/coopTiles@4,307,54,10": {
       "card": "Maps/coopTiles@0,305,61,15",
-      "fingerprint": "818ea367e5358d25",
+      "fingerprint": "0b60b1a13104ab84",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -691,6 +847,24 @@
       "source": "5daedf9ddd88fa2a",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/desert_festival_tilesheet_text@48,0,32,30": {
+      "card": "Maps/desert_festival_tilesheet_text@48,0,32,30",
+      "fingerprint": "4eb09ce76c6a87fb",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "fingerprint": "5b07fa40cda6dc19",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "fingerprint": "c07d20d9a976295b",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/fall_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
@@ -726,6 +900,24 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/fall_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "fingerprint": "69d1cb5255ed81db",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "fingerprint": "a2c706ac81eff546",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "fingerprint": "6e66821d75b95013",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/fall_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-fall.png",
@@ -736,6 +928,12 @@
       "source": "bc6df3f49f6484e3",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/fall_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "fingerprint": "2cb5719905250db5",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/fall_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -754,17 +952,53 @@
       "approved": "2026-12-08",
       "by": "owner-review"
     },
+    "Maps/fall_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "3d28d11e589d4826",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "50da2bb0a3e3ec1f",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/fall_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "fingerprint": "a6c6875d1c24c7b9",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/fall_town@374,909,86,32": {
       "card": "Maps/fall_town@373,906,88,34",
       "fingerprint": "3dafa6b91e28db78",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/fall_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/samshowtiles@67,164,27,14": {
       "card": "Maps/samshowtiles@16,157,78,29",
       "fingerprint": "a0d03a5de8b376f2",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/spring_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "fingerprint": "3d492a21c43b5f8c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/spring_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "fingerprint": "c07d20d9a976295b",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/spring_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
@@ -800,6 +1034,24 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/spring_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "fingerprint": "3c2ac8e56090d918",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/spring_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "fingerprint": "31b0296b54a1dad2",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/spring_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "fingerprint": "6e66821d75b95013",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/spring_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-spring.png",
@@ -810,6 +1062,12 @@
       "source": "04f572026f16d012",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/spring_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "fingerprint": "3d2453777c0d0352",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/spring_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -828,11 +1086,35 @@
       "approved": "2026-12-08",
       "by": "owner-review"
     },
+    "Maps/spring_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "9e65f36d3fb4b711",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/spring_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "5aff85e30d0c030f",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/spring_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "fingerprint": "e63b856ad19ad07f",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/spring_town@374,909,86,32": {
       "card": "Maps/fall_town@373,906,88,34",
       "fingerprint": "3dafa6b91e28db78",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/spring_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/springobjects@277,532,6,8": {
       "card": "Maps/springobjects@276,531,8,10",
@@ -845,6 +1127,18 @@
       "fingerprint": "94be807196d885e8",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/summer_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "fingerprint": "3d492a21c43b5f8c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/summer_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "fingerprint": "943a47849e735416",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/summer_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
@@ -880,6 +1174,24 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/summer_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "fingerprint": "c2d65f9a7329a3d8",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/summer_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "fingerprint": "31b0296b54a1dad2",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/summer_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "fingerprint": "6e66821d75b95013",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/summer_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-summer.png",
@@ -890,6 +1202,12 @@
       "source": "d36ad7dc08c5c98f",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/summer_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "fingerprint": "3d2453777c0d0352",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/summer_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -908,6 +1226,24 @@
       "approved": "2026-12-08",
       "by": "owner-review"
     },
+    "Maps/summer_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "a1ec5d67654557a4",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/summer_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "6547748b1798e270",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/summer_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "fingerprint": "e63b856ad19ad07f",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/summer_town@374,909,86,32": {
       "card": "Maps/fall_town@373,906,88,34",
       "fingerprint": "3dafa6b91e28db78",
@@ -919,6 +1255,12 @@
       "fingerprint": "7153a05bd89d9880",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/summer_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/townInterior@8,1006,90,28": {
       "card": "Maps/townInterior@10,1010,86,23",
@@ -976,13 +1318,19 @@
     },
     "Maps/townInterior@198,966,22,5": {
       "card": "Maps/townInterior@193,962,31,12",
-      "fingerprint": "1a865c7ef697cf22",
+      "fingerprint": "d8bb07738906595b",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
     "Maps/townInterior@198,982,22,5": {
       "card": "Maps/townInterior@194,978,29,12",
-      "fingerprint": "c30e30c92a6aa172",
+      "fingerprint": "51629d16519bae60",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@290,774,20,7": {
+      "card": "Maps/townInterior@288,770,32,14",
+      "fingerprint": "12b4ae85e31d1b0c",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -997,6 +1345,18 @@
       "fingerprint": "98ab5e2862007b1a",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/winter_beach@44,429,25,9": {
+      "card": "Maps/fall_beach@37,426,43,15",
+      "fingerprint": "3d492a21c43b5f8c",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/winter_outdoorsTileSheet@70,978,20,9": {
+      "card": "Maps/fall_outdoorsTileSheet@53,978,37,16",
+      "fingerprint": "c07d20d9a976295b",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Maps/winter_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
@@ -1032,6 +1392,24 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/winter_town@126,277,30,10": {
+      "card": "Maps/fall_town@124,274,33,16",
+      "fingerprint": "9cce84a61efc942b",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/winter_town@129,722,52,10": {
+      "card": "Maps/fall_town@127,721,55,12",
+      "fingerprint": "4c03d96fc26321c7",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/winter_town@133,1113,6,5": {
+      "card": "Maps/fall_town@134,1113,5,5",
+      "fingerprint": "6e66821d75b95013",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/winter_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-winter.png",
@@ -1043,17 +1421,47 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/winter_town@241,45,14,6": {
+      "card": "Maps/fall_town@240,41,16,13",
+      "fingerprint": "b6fdaf42d632d242",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/winter_town@258,914,41,43": {
       "card": "Maps/fall_town@259,917,58,41",
       "fingerprint": "ddcaaee2834d5ae1",
       "approved": "2026-12-08",
       "by": "owner-review"
     },
+    "Maps/winter_town@286,257,32,29": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "e7cc161414e8120b",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/winter_town@289,293,23,17": {
+      "card": "Maps/fall_town@279,249,39,68",
+      "fingerprint": "cb4b77056bcb5879",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Maps/winter_town@324,719,48,11": {
+      "card": "Maps/fall_town@319,715,58,19",
+      "fingerprint": "cb0e58f4debf7812",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
     "Maps/winter_town@374,909,86,32": {
       "card": "Maps/fall_town@373,906,88,34",
       "fingerprint": "3dafa6b91e28db78",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Maps/winter_town@437,974,25,10": {
+      "card": "Maps/fall_town@432,968,31,24",
+      "fingerprint": "ae6c34b27c36bf1e",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Minigames/Intro@72,205,22,11": {
       "card": "Minigames/Intro@53,181,54,35",
@@ -1215,11 +1623,29 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Minigames/jojacorps@119,266,21,4": {
+      "card": "Minigames/jojacorps@121,266,30,5",
+      "fingerprint": "0721f1b743354e6f",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
+    },
+    "Minigames/jojacorps@182,67,87,12": {
+      "card": "Minigames/jojacorps@182,38,87,70",
+      "fingerprint": "dba14efd821c3ec1",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Minigames/jojacorps@203,83,66,10": {
       "card": "Minigames/jojacorps@182,38,87,70",
       "fingerprint": "4c170455cd6198ae",
       "approved": "2026-12-09",
       "by": "owner-review"
+    },
+    "Minigames/jojacorps@236,255,20,6": {
+      "card": "Minigames/jojacorps@238,256,16,5",
+      "fingerprint": "045fe01e35a221df",
+      "approved": "2026-12-09",
+      "by": "e2-report-import"
     },
     "Minigames/jojacorps@267,609,191,36": {
       "card": "Minigames/jojacorps@267,609,191,36",

@@ -21,9 +21,12 @@ for ``sdvet.update_check`` (``data/translations/source-hashes.json``) are refres
 (tools/make_textures.py, ``sdvet.build``) reads the committed file, so a machine without the database can build.
 Without fingerprints in the database the file is left as it is.
 
+``image-picks.json`` comes from the database too: the owner's picks of E2 renders that ship (table ``image_picks``,
+``sdvet.pick_store``), which tools/image_picks.py builds. Without that table the file is left as it is.
+
 ``--check`` validates the committed files (CI): the schema, only the allowed fields, hash format, canonical order. It
 needs no database and no game files. With ``--db`` it also compares the committed files with what an export from that
-database would write (the text files, images.json and image-fingerprints.json) and fails on any drift.
+database would write (the text files, images.json, image-fingerprints.json and image-picks.json) and fails on any drift.
 """
 
 from __future__ import annotations
@@ -32,7 +35,7 @@ import argparse
 import sys
 from pathlib import Path
 
-from sdvet import image_fingerprints, paths, translations
+from sdvet import image_fingerprints, paths, pick_store, translations
 from sdvet.db import Store
 
 DEFAULT_DB = Path("~/sdvet/work/strings.db").expanduser()
@@ -50,6 +53,8 @@ def expected(store: Store) -> dict[str, str]:
     fps = image_fingerprints.db_load(store.db)
     if fps:
         out[translations.FINGERPRINTS_FILE] = image_fingerprints.dumps(fps)
+    if pick_store.db_has_table(store.db):
+        out[translations.PICKS_FILE] = pick_store.dumps(pick_store.db_load(store.db))
     return out
 
 
@@ -107,6 +112,7 @@ def main(argv: list[str] | None = None) -> None:
     changed, removed = translations.write(a.out, data, images)
     fp_changed = image_fingerprints.export_json(store.db, a.out / translations.FINGERPRINTS_FILE)
     changed += bool(fp_changed)
+    changed += bool(pick_store.export_json(store.db, a.out / translations.PICKS_FILE))
     rows = sum(len(d["rows"]) for d in data.values())
     untr = sum(len(d["untranslated"]) for d in data.values())
     print(f"{len(data)} assets, {rows} shipped rows, {untr} untranslated hashes"

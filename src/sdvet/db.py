@@ -91,6 +91,17 @@ CREATE TABLE IF NOT EXISTS image_fingerprints (
     approved TEXT,             -- YYYY-MM-DD
     approved_by TEXT           -- owner-review, an agent, or "seed: ..."
 );
+-- The owner's picks that ship (sdvet.pick_store, tools/image_picks.py): per Images-tab card whose newest decision is a
+-- pick of an E2 render, the E2 recipe option of each source area it covers. Kept by the review tool
+-- (sdvet.review.images ``sync_picks``); ``sdvet.export_translations`` writes data/translations/image-picks.json.
+CREATE TABLE IF NOT EXISTS image_picks (
+    card TEXT PRIMARY KEY,     -- the Images tab card id
+    sources TEXT NOT NULL,     -- JSON [{"region", "recipe", "option", "text"}]: E2 recipe region, its n-th recipe of
+                               -- that region, the option's position, the option's Estonian text
+    feedback INTEGER,          -- the image_feedback row of the pick
+    picked TEXT,               -- YYYY-MM-DD
+    picked_by TEXT
+);
 """
 
 

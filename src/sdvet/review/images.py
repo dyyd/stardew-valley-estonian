@@ -9,6 +9,8 @@ pack, every render made for it, and the owner's feedback, stored in the master D
     uv run python -m sdvet.review.images decisions-json --images ~/sdvet/images --db ...
     uv run python -m sdvet.review.images backfill-fingerprints --db ... [--content DIR] [--dry-run]
     uv run python -m sdvet.review.images resolve-picks --db ... [--old-pages DIR] [--dry-run]
+    uv run python -m sdvet.review.images sync-picks --db ... [--refresh] [--dry-run]
+    uv run python -m sdvet.review.images import-e2-approvals --db ... [--content DIR] [--dry-run]
 
 Cards. Every row of ``tools/image_sheet.build_rows`` (inventory regions with identical transcriptions: the same
 sign on the four seasonal sheets, the same panel for each controller) that is not decorative is one card; its id
@@ -29,7 +31,11 @@ older round, and the unpicked options of a card that is already settled, are ``s
 hidden unless "Include old rounds" is on, and archived by ``sdvet.images_prune``. The older pages keep listing an
 archived file, so every page image is checked on disk (``PageFiles``): a missing one has no ``src`` (the API never
 links it) and is shown as "archived". A pick stores a fingerprint for every piece its card covers
-(``pick_fingerprints``); ``backfill-fingerprints`` does it for the open picks made before.
+(``pick_fingerprints``); ``backfill-fingerprints`` does it for the open picks made before. A pick of an E2 render
+ships: every save keeps the table ``image_picks`` (``sync_picks``, ``sdvet.pick_store``) to the cards whose newest
+decision is such a pick, resolved to the E2 recipe option of each source area (``pick_sources``); the export writes it
+to data/translations/image-picks.json, which tools/image_picks.py builds. ``import-e2-approvals`` turns the old E2
+report's approvals (``Review.approved``, "approved on E2") into such picks (reviewer ``e2-report-import``).
 
 Pages. The phase pages are looked for in ``--pages``, else ``$SDVET_IMAGE_PAGES`` (folders separated by ``:``),
 else ``<images>/previews`` and ``~/sdvet/work/export/images/previews``; a page found in several folders is read from
@@ -755,14 +761,13 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
                     e2_status[cid] = max(old, a["status"], key=worst.index)
                 if cid and a.get("approved"):
                     # the approved text's render; one that drew nothing is never "approved" (no render to show)
-                    opts = list(enumerate(a.get("options", [])))
-                    idx = [k for k, o in opts if o.get("text") == a["approved"]]
-                    idx = idx or [k for k, o in opts if _norm(o.get("text"), True) == _norm(a["approved"], True)]
-                    idx = [k for k in idx if not _blank(opts[k][1]) and not _replaced(opts[k][1])]
+                    opts = a.get("options", [])
+                    k = e2_approved_option(a)
+                    idx = [] if k is None else [k]
                     if idx or not opts:
                         e2_approved.setdefault(cid, []).append(a["approved"])
                     e2_pick.setdefault(cid, {}).setdefault("r-" + a["region"], []).extend(
-                        opts[k][1].get("file") or k for k in idx[:1])
+                        opts[k].get("file") or k for k in idx)
     # the options of every page report by file: superseded options and blank renders (issue: a render that failed
     # drew no letters but was still marked approved / picked)
     report_options = {name: {o["file"]: o for a in (pg.get("report") or {}).get("areas", [])
@@ -1191,7 +1196,8 @@ def pick_fingerprints(card: dict, choice: dict, data: dict, content: Path | None
                                                                                                    list[str]]:
     """({piece key: fingerprint}, keys it could not work out) of a pick of a page render: every piece the card
     covers. From the page's report.json (E2 renders carry the fingerprints of every box their patch covers) for the
-    picked option and its counterparts on the card's other source areas (``pick_siblings``: the other seasons);
+    picked option and its counterparts on the card's other source areas (``pick_siblings``: the other seasons) and,
+    for an E2 pick, every other option it ships (``pick_sources``: a second text on the same region);
     a piece still without one (an older page's option carries none, or a report lacks a copy) is worked out from the
     counterpart's render (``render_fingerprint``). The pieces: ``card_piece_keys``, and each region of the card that
     none of them covers (an area not in the pack yet), keyed by itself."""
@@ -1203,6 +1209,10 @@ def pick_fingerprints(card: dict, choice: dict, data: dict, content: Path | None
     out: dict[str, str] = {}
     for sb in sibs:
         out.update(by_file.get(sb["file"]) or {})
+    if choice.get("page") == "E2":  # the card's other text on the same region ships too (pick_sources)
+        where = {(r, n, j): f for f, (r, n, j, _o) in e2_locations(data).items()}
+        for src in pick_sources(card, choice, data)[0]:
+            out.update(by_file.get(where.get((src["region"], src["recipe"], src["option"]), "")) or {})
     wanted = card_piece_keys(card, data)
     for g in card.get("regions") or []:
         pr = parse_region(g)
@@ -1225,6 +1235,94 @@ def pick_fingerprints(card: dict, choice: dict, data: dict, content: Path | None
         else:
             missing.append(k)
     return out, missing
+
+
+# --- the picks that ship (sdvet.pick_store, tools/image_picks.py) -----------------------------------------------------
+
+E2_IMPORT = "e2-report-import"  # reviewer of the picks made from the old E2 report's approvals (import-e2-approvals)
+
+
+def e2_locations(data: dict) -> dict[str, tuple[str, int, int, dict]]:
+    """{E2 page file: (recipe region, which recipe of that region, option position, the report's option)}. The E2
+    report lists the recipes in ``image_e2.recipes()`` order and every option of each (an ``Auto``: its renders), so
+    the positions are the recipe's own."""
+    rep = (data["pages"].get("E2") or {}).get("report") or {}
+    out, seen = {}, {}
+    for a in rep.get("areas", []):
+        n = seen.get(a.get("region"), 0)
+        seen[a.get("region")] = n + 1
+        for j, o in enumerate(a.get("options", [])):
+            if isinstance(o, dict) and o.get("file"):
+                out[o["file"]] = (a["region"], n, j, o)
+    return out
+
+
+def e2_approved_option(area: dict) -> int | None:
+    """The position of the option the old E2 report approved in a report area (``Review.approved``): the first one
+    with that text (exactly, then ignoring case, spaces and line breaks) that is neither blank nor replaced."""
+    if not area.get("approved"):
+        return None
+    opts = list(enumerate(area.get("options", [])))
+    idx = [k for k, o in opts if o.get("text") == area["approved"]]
+    idx = idx or [k for k, o in opts if _norm(o.get("text"), True) == _norm(area["approved"], True)]
+    idx = [k for k in idx if not _blank(opts[k][1]) and not _replaced(opts[k][1])]
+    return idx[0] if idx else None
+
+
+def _unshippable(o: dict) -> str:
+    return ("blank render" if _blank(o) else "replaced by newer options: pick again" if _replaced(o)
+            else "keeps the English" if str(o.get("text") or "").lower().startswith("keep") else "")
+
+
+def recipe_problems(sources: list[dict]) -> str:
+    """Why picked E2 options cannot ship by their recipes in git (tools/image_picks.py ``problem``: no clean base, the
+    option's text changed, replaced, keeps the English); "" when they can."""
+    _tool_modules()
+    import image_picks  # noqa: PLC0415
+
+    whys = [f"{s['region']}: {w}" for s in sources
+            if (w := image_picks.problem(image_picks.Pick(s["region"], s["option"], s["text"], s["recipe"])))]
+    return "; ".join(whys)
+
+
+def pick_sources(card: dict, choice: dict, data: dict) -> tuple[list[dict], str | None]:
+    """(the E2 recipe options a pick ships: ``{"region", "recipe", "option", "text"}`` per E2 recipe of the card, a
+    note when it cannot ship). The picked option and its counterpart on each other source area (``pick_siblings``:
+    the other seasons and controllers). A region lettered by two recipes (a sign and its label) is one card and one
+    pick: the other recipe ships the option the old E2 report approved (``e2_approved_option``), else the card does
+    not ship. Only E2 renders ship (their recipes rebuild them); a blank, replaced or keep-the-English option does
+    not."""
+    if choice.get("page") != "E2":
+        return [], f"a pick on the {choice.get('page')} page: only E2 renders have a recipe that ships"
+    loc = e2_locations(data)
+    out = []
+    for sb in pick_siblings(card, choice):
+        hit = loc.get(sb["file"])
+        if hit is None:
+            return [], f"{sb['file']} is not in the E2 report"
+        region, n, j, o = hit
+        if why := _unshippable(o):
+            return [], f"{sb['file']}: {why}"
+        src = {"region": region, "recipe": n, "option": j, "text": o.get("text") or ""}
+        if src not in out:
+            out.append(src)
+    # the other recipes of the same regions
+    regions = {s["region"] for s in out}
+    have = {(s["region"], s["recipe"]) for s in out}
+    seen: dict[str, int] = {}
+    for a in ((data["pages"].get("E2") or {}).get("report") or {}).get("areas", []):
+        n = seen.get(a.get("region"), 0)
+        seen[a.get("region")] = n + 1
+        if a.get("region") not in regions or (a["region"], n) in have:
+            continue
+        j = e2_approved_option(a)
+        if j is None:
+            return [], f"{a['region']} has a second text (recipe {n}) with no picked or approved option"
+        o = a["options"][j]
+        if why := _unshippable(o):
+            return [], f"{a['region']} recipe {n}: {why}"
+        out.append({"region": a["region"], "recipe": n, "option": j, "text": o.get("text") or ""})
+    return out, None
 
 
 def png_size(path: Path) -> tuple[int, int] | None:
@@ -1615,6 +1713,12 @@ class Images:
                           meta=meta, reviewer=str(body.get("reviewer") or REVIEWER))
         fingerprinted = self.record_fingerprints(card, choice, str(body.get("reviewer") or REVIEWER)) \
             if action == "approve" else {"changed": [], "missing": []}
+        picks = None
+        if action not in ("comment", "reply"):
+            try:  # the picks that ship follow the newest decision (sdvet.pick_store)
+                picks = self.sync_picks()
+            except Exception as e:  # noqa: BLE001 - the feedback is saved; `sync-picks` catches up
+                picks = {"error": f"picks not synced: {e}"}
         written = 0
         if self.sync and action in ("approve", "keep"):
             written = write_decisions(self.fb, self.set.images / "decisions.json", self.cards())
@@ -1625,7 +1729,7 @@ class Images:
             except Exception as e:  # noqa: BLE001 - the feedback is saved; the mirror catches up at the next sync
                 synced = {"error": f"image rows not synced: {e}"}
         card = next(c for c in self.cards() if c["id"] == area)
-        return 200, {"saved": fid, "decisions_written": written, "card": card, "synced": synced,
+        return 200, {"saved": fid, "decisions_written": written, "card": card, "synced": synced, "picks": picks,
                      "fingerprints_approved": fingerprinted["changed"], "fingerprints_missing": fingerprinted["missing"]}
 
     def record_fingerprints(self, card: dict, choice: dict | None, by: str, day: str | None = None,
@@ -1754,6 +1858,81 @@ class Images:
             rows.append(row)
         return rows
 
+    def sync_picks(self, dry_run: bool = False, refresh: bool = False) -> dict:
+        """Keep the table ``image_picks`` (sdvet.pick_store) to the cards whose newest decision is a pick of an E2
+        render, with no open change request, whose options the recipes in git can ship (``recipe_problems``): each
+        card's row holds the recipe options its pick resolves to (``pick_sources``). A card whose row was made from its
+        newest decision keeps it (a later page rebuild cannot move it) unless ``refresh`` or its recipe changed; every
+        other card's row is (re)made, or dropped when the card no longer has such a pick. Returns {"stored", "kept", "dropped", "skipped": {card: why}}; ``dry_run`` writes nothing."""
+        from sdvet import pick_store  # noqa: PLC0415
+
+        db = self.fb.db
+        have = pick_store.db_load(db)
+        data = self.data()
+        out: dict = {"stored": [], "kept": [], "dropped": [], "skipped": {}}
+        want = set()
+        for c in self.cards():
+            d = latest_decision(c["feedback"])
+            ch = d.get("choice") if d and d["action"] == "approve" else None
+            if not ch or ch.get("page") in ("pack", "staging") or not ch.get("page"):
+                continue
+            if any(x["action"] == "changes" and x["open"] for x in c["feedback"]):
+                out["skipped"][c["id"]] = "an open change request"
+                continue
+            if c["id"] in have and have[c["id"]].get("feedback") == d["id"] and not refresh \
+                    and not recipe_problems(have[c["id"]]["sources"]):
+                want.add(c["id"])
+                out["kept"].append(c["id"])
+                continue
+            ch, lost = resolve_choice(ch, c["images"]["groups"], data)
+            sources, why = ([], lost) if lost else pick_sources(c, ch, data)
+            if sources and (why := recipe_problems(sources)):
+                sources = []
+            if not sources:
+                out["skipped"][c["id"]] = why
+                continue
+            want.add(c["id"])
+            out["stored"].append({"card": c["id"], "sources": sources})
+            if not dry_run:
+                pick_store.db_store(db, c["id"], sources, d["id"], str(d["created"])[:10], d.get("reviewer"))
+        for card in sorted(set(have) - want):
+            out["dropped"].append(card)
+            if not dry_run:
+                pick_store.db_delete(db, card)
+        return out
+
+    def import_e2_approvals(self, dry_run: bool = False) -> dict:
+        """Make a pick of every card approved only through the old E2 report (``Review.approved`` in the E2 recipes:
+        the Images tab shows that render as "approved on E2"): an ``approve`` with the approved render as its
+        ``choice`` (reviewer ``E2_IMPORT``), stored like a pick in the tab (fingerprints included), so it ships. A
+        card whose regions name different approved renders, or none, is ambiguous and left alone. Returns
+        {"picked": [{card, file, label}], "ambiguous": {card: why}}; ``dry_run`` writes nothing."""
+        out: dict = {"picked": [], "ambiguous": {}}
+        for c in self.cards():
+            d = latest_decision(c["feedback"])
+            if c["status"] != "approved" or (d and d.get("choice")) or not c["texts"].get("approved"):
+                continue
+            hits = [(a, i) for a in c.get("areas") or [] for i in a["alternatives"]
+                    if i.get("page") == "E2" and i.get("state") == "approved on E2"]
+            # one approved render per page area (a region lettered by two recipes has two areas: both ship)
+            per_area = Counter((id(a), i.get("anchor")) for a, i in hits)
+            if not hits:
+                out["ambiguous"][c["id"]] = "no approved render on the E2 page"
+                continue
+            if any(n > 1 for n in per_area.values()):
+                out["ambiguous"][c["id"]] = ("several approved renders: "
+                                             + "; ".join(f"{a['region']}: {i['label']} ({i['file']})" for a, i in hits))
+                continue
+            _a, i = hits[0]
+            out["picked"].append({"card": c["id"], "file": i["file"], "label": i["label"]})
+            if not dry_run:
+                code, res = self.save({"area": c["id"], "action": "approve", "reviewer": E2_IMPORT,
+                                       "choice": {"page": "E2", "file": i["file"], "label": i["label"]}})
+                if code != 200:
+                    out["ambiguous"][c["id"]] = f"not saved: {res.get('error')}"
+                    out["picked"].pop()
+        return out
+
     def resolve(self, body: dict) -> tuple[int, dict]:
         try:
             fid = int(body.get("id"))
@@ -1859,6 +2038,13 @@ def main(argv=None) -> None:
     rp2 = common(sub.add_parser("resolve-picks", help="re-resolve the picks after a page rebuild and store them"))
     rp2.add_argument("--old-pages", type=Path, help="the pages the picks were made on (previews folder or page folder)")
     rp2.add_argument("--dry-run", action="store_true", help="only list what each pick resolves to")
+    sp = common(sub.add_parser("sync-picks", help="keep the table of picks that ship (image_picks) to the decisions"))
+    sp.add_argument("--refresh", action="store_true", help="resolve every pick again, also the stored ones")
+    sp.add_argument("--dry-run", action="store_true", help="only list what would be stored or dropped")
+    ie = common(sub.add_parser("import-e2-approvals",
+                               help="make a pick of every card approved only through the old E2 report"))
+    ie.add_argument("--content", type=Path, help="unpacked game content (default $SDVET_CONTENT or a usual place)")
+    ie.add_argument("--dry-run", action="store_true", help="only list the picks it would make and the ambiguous cards")
     bf = common(sub.add_parser("backfill-fingerprints", help="store the fingerprints the open picks lack"))
     bf.add_argument("--content", type=Path, help="unpacked game content (default $SDVET_CONTENT or a usual place)")
     bf.add_argument("--dry-run", action="store_true", help="only list what would be stored")
@@ -1898,6 +2084,12 @@ def main(argv=None) -> None:
         res = imgs.reply({"area": a.area, "text": a.text, "by": a.by})[1]
     elif a.cmd == "resolve-picks":
         res = imgs.resolve_picks(a.old_pages, dry_run=a.dry_run)
+    elif a.cmd == "sync-picks":
+        res = imgs.sync_picks(dry_run=a.dry_run, refresh=a.refresh)
+    elif a.cmd == "import-e2-approvals":
+        res = imgs.import_e2_approvals(dry_run=a.dry_run)
+        if not a.dry_run:
+            res["sync_picks"] = imgs.sync_picks()
     elif a.cmd == "backfill-fingerprints":
         res = imgs.backfill_fingerprints(dry_run=a.dry_run)
         res["content"] = str(imgs.content()) if imgs.content() else None
