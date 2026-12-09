@@ -37,6 +37,11 @@ def master(tmp_path):
                                   "by": "owner-review"}})
     im.Feedback(store.db).add(AREA, "approve", text="LEIUTATUD SILT",
                               choice={"page": "E2", "file": "g00a00.c0.png", "label": "LEIUTATUD SILT"})
+    from sdvet import segments
+    with store.db:  # a Consistency tab decision: its group_key (NOT NULL) is stripped from the dump
+        store.db.executescript(segments.SCHEMA)
+        store.db.execute("INSERT INTO consistency_decisions (group_key, action, text, en, reason) VALUES "
+                         "('seg:invented sign', 'canonical', 'LEIUTATUD SILT', 'INVENTED SIGN', 'same everywhere')")
     store.db.close()
     return content, tmp_path / "live.db"
 
