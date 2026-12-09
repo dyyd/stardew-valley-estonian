@@ -90,6 +90,9 @@ KNOWN = {
 }
 LANGS = ("en", "de", "ru", "fr")
 MIN_EMBED = 15
+# a text this short is kept as it is (a single letter "T" on a sign): it is no game content, and an image row's
+# reference could never be resolved (its English is not in the extracted game files)
+MIN_REF = 3
 WHY = {
     "strings.en": "the game's English line (copyrighted); en_hash is kept",
     "strings.sources": "the official de/ru/fr translations of the line (copyrighted)",
@@ -122,7 +125,7 @@ def to_ref(text, lines: dict[str, str]):
     if not isinstance(text, str) or not text:
         return text
     for lang, line in lines.items():
-        if text == line:
+        if text == line and len(line) >= MIN_REF:
             return [{"ref": lang}]
     parts: list = [text]
     for lang, line in sorted(lines.items(), key=lambda kv: -len(kv[1])):

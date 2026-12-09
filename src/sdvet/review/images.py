@@ -786,7 +786,11 @@ def build_cards(data: dict, feedback: dict[str, list[dict]] | None = None) -> li
         fps = card_fingerprints(cid, data)
         facts = {"fp_changed": [f"{x['key']}: {'; '.join(x['causes']) or 'differs'}" for x in fps
                                 if x["status"] != "approved"],
-                 "shipped": shipped.get(cid, []) or [x["file"] for x in fps if x.get("file")], "kind": e.get("kind"), "fit": e.get("fit"), "decision": dec,
+                 # a region of a sheet loaded whole (TitleButtons.png) ships its vanilla pixels when the owner
+                 # kept the English there (the title logo): that is "keep", not "in the pack"
+                 "shipped": shipped.get(cid, []) or ([] if dec and dec["action"] == "keep" else
+                                                     [x["file"] for x in fps if x.get("file")]),
+                 "kind": e.get("kind"), "fit": e.get("fit"), "decision": dec,
                  "e2": e2_status.get(cid),
                  "e2_approved": e2_approved.get(cid, []), "not_fitting": any(g in not_fitting for g in rids),
                  "candidates": cand_pages, "open_changes": any(x["action"] == "changes" for x in open_rows)}
