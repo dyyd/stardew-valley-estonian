@@ -825,6 +825,12 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/bathhouse_tiles@148,213,7,4": {
+      "card": "Maps/bathhouse_tiles@146,211,11,12",
+      "fingerprint": "4c0e4fb9aa937e7d",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/coopTiles@4,307,54,10": {
       "card": "Maps/coopTiles@0,305,61,15",
       "fingerprint": "0b60b1a13104ab84",
@@ -926,6 +932,12 @@
       "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "bc6df3f49f6484e3",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/fall_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "fingerprint": "0b36c249bffc715b",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -1063,6 +1075,12 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/spring_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "fingerprint": "0b36c249bffc715b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/spring_town@241,45,14,6": {
       "card": "Maps/fall_town@240,41,16,13",
       "fingerprint": "3d2453777c0d0352",
@@ -1115,6 +1133,30 @@
       "fingerprint": "ae6c34b27c36bf1e",
       "approved": "2026-12-09",
       "by": "e2-report-import"
+    },
+    "Maps/springobjects@71,295,4,5": {
+      "card": "Maps/springobjects@70,295,5,6",
+      "fingerprint": "1e5819435169d0e2",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/springobjects@103,296,6,5": {
+      "card": "Maps/springobjects@103,295,5,6",
+      "fingerprint": "0b92b588366570c7",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/springobjects@181,537,5,4": {
+      "card": "Maps/springobjects@181,536,7,6",
+      "fingerprint": "aec605037237b370",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/springobjects@262,121,5,5": {
+      "card": "Maps/springobjects@262,121,5,5",
+      "fingerprint": "8d3229e904de092d",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/springobjects@277,532,6,8": {
       "card": "Maps/springobjects@276,531,8,10",
@@ -1200,6 +1242,12 @@
       "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "d36ad7dc08c5c98f",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/summer_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "fingerprint": "0b36c249bffc715b",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -1304,6 +1352,12 @@
       "approved": "2026-12-09",
       "by": "owner-review"
     },
+    "Maps/townInterior@169,1049,14,5": {
+      "card": "Maps/townInterior@164,1047,24,8",
+      "fingerprint": "54444f28f1ff6708",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/townInterior@196,1015,24,8": {
       "card": "Maps/townInterior@196,1015,24,8",
       "fingerprint": "1c7cfd49686f9a7c",
@@ -1325,6 +1379,18 @@
     "Maps/townInterior@198,982,22,5": {
       "card": "Maps/townInterior@194,978,29,12",
       "fingerprint": "51629d16519bae60",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@201,1017,14,5": {
+      "card": "Maps/townInterior@196,1015,24,8",
+      "fingerprint": "92e802453e18662c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@233,1049,14,5": {
+      "card": "Maps/townInterior@164,1047,24,8",
+      "fingerprint": "54444f28f1ff6708",
       "approved": "2026-12-09",
       "by": "owner-review"
     },
@@ -1420,6 +1486,12 @@
       "source": "e5000d4eca53665a",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/winter_town@198,1129,5,5": {
+      "card": "Maps/fall_town@197,1129,7,5",
+      "fingerprint": "0b36c249bffc715b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/winter_town@241,45,14,6": {
       "card": "Maps/fall_town@240,41,16,13",
