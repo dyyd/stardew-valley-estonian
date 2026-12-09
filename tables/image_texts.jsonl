@@ -66,7 +66,7 @@
 {"string_id":15975,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/Movies@21,334,23,9\"]","why":"[\"shipped patch: Pick_LooseSprites_Movies_21_334_23_9.png\"]","synced":"2026-12-09 11:38:56"}
 {"string_id":15976,"status":"keep","source":null,"regions":"[\"LooseSprites/Movies@31,90,15,6\"]","why":"[\"decision: keep English (decisions.json, 2026-12-06)\"]","synced":"2026-12-08 12:02:46"}
 {"string_id":15977,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/Movies@331,322,28,12\", \"LooseSprites/Movies@340,366,28,12\"]","why":"[\"shipped patch: Pick_LooseSprites_Movies_331_322_28_12_0.png, Pick_LooseSprites_Movies_331_322_28_12_1.png\"]","synced":"2026-12-09 11:40:44"}
-{"string_id":15978,"status":"approved","source":"review-tool","regions":"[\"LooseSprites/Movies@34,805,55,18\"]","why":"[\"approved render (owner-review, 2026-12-09)\"]","synced":"2026-12-09 11:00:19"}
+{"string_id":15978,"status":"in_pack","source":null,"regions":"[\"LooseSprites/Movies@34,805,55,18\"]","why":"[\"shipped patch: Pick_LooseSprites_Movies_34_805_55_18.png\"]","synced":"2026-12-09 11:51:55"}
 {"string_id":15979,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/Movies@404,335,82,28\"]","why":"[\"shipped patch: Pick_LooseSprites_Movies_404_335_82_28.png\"]","synced":"2026-12-09 11:38:56"}
 {"string_id":15980,"status":"keep","source":null,"regions":"[\"LooseSprites/Movies@42,388,61,29\"]","why":"[\"transcriptions: keep\"]","synced":"2026-12-08 12:02:46"}
 {"string_id":15981,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/Movies@428,393,14,6\"]","why":"[\"shipped patch: Pick_LooseSprites_Movies_428_393_14_6.png\"]","synced":"2026-12-09 11:38:56"}
