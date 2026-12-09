@@ -7,7 +7,7 @@ One row per layer of the work (translation, automatic checks, people; the rows a
 with a Text and an Images column. Text numbers come from the string
 database, the Grok review files next to the batches (never committed; see text_counts and step_counts for the
 counting rules) and the game fonts in the unpacked game content (``--content``, for the font audit); image numbers
-come from notes/images.json. Only counts and percentages end up in the README.
+come from data/translations/images.json (the Images tab's cards, exported from the database). Only counts and percentages end up in the README.
 The block between the progress markers is replaced; the rest of the file is untouched.
 """
 from __future__ import annotations
@@ -28,7 +28,7 @@ from sdvet.mask import check, mask
 from sdvet.passes.claude_batches import align
 
 ROOT = Path(__file__).resolve().parent.parent
-IMAGES = ROOT / "notes" / "images.json"
+IMAGES = ROOT / "data" / "translations" / "images.json"
 START, END = "<!-- progress:start -->", "<!-- progress:end -->"
 GROUPS = ("ui", "items", "dialogue", "events", "mail", "maps", "other")
 OWNER = "owner-feedback"
@@ -92,6 +92,8 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
 
     translated: rows the pack ships in Estonian, chosen exactly like the build (``sdvet.build.shipped_rows``: reviewed
                 text, else a clean Claude candidate; identical-to-English rows are not shipped).
+    ai_flagged: rows Grok suggested a change for (a ``grok-review`` candidate): shown next to ai_checked, so the
+                share of lines it changed is not read as the share it reviewed.
     ai_checked: rows Grok reviewed, plus the proofread rows. Grok's review files only list the rows it flagged, so
                 coverage is batch membership: every row of a batch with a review file (``batches``, default
                 ``<db folder>/batches``), plus any row holding a ``grok-review`` candidate.
@@ -111,7 +113,7 @@ def text_counts(db: Path, batches: Path | None = None) -> dict[str, int]:
     ai_checked = (grok_covered(con, batches) | flagged | proofread) & scope
     store.db.close()
     return {"total": len(scope), "translated": len(shipped), "ai_checked": len(ai_checked),
-            "proofread": len(proofread)}
+            "ai_flagged": len(flagged & scope), "proofread": len(proofread)}
 
 
 def hard_check_failures(rows, fonts: dict[str, set[str]], full_mode: bool = False) -> set[int]:
@@ -170,12 +172,14 @@ def step_counts(db: Path, fonts: dict[str, set[str]], full_mode: bool = False) -
 
 
 def image_counts(path: Path) -> dict[str, int]:
-    items = json.loads(path.read_text())["images"]
-    return {
-        "total": len(items),
-        "translated": sum(i["status"] in ("done", "checked") for i in items),
-        "proofread": sum(i["status"] == "checked" for i in items),
-    }
+    """The Images tab's cards (data/translations/images.json): the ones to translate (every card but those the owner
+    keeps in English), how many the pack ships in Estonian (``in_pack``) and how many of those a person chose: every
+    shipped card is a render the owner picked or approved in the Images tab (or decided in the review before it), so
+    proofread = in the pack."""
+    areas = json.loads(path.read_text(encoding="utf-8"))["areas"]
+    todo = [a for a in areas.values() if a.get("status") != "keep"]
+    shipped = sum(a.get("status") == "in_pack" for a in todo)
+    return {"total": len(todo), "translated": shipped, "proofread": shipped, "kept": len(areas) - len(todo)}
 
 
 # The table is a set of independent layers, grouped as translation, automatic checks and people: a row's count
@@ -187,19 +191,20 @@ LAYERS = (
 )
 LABELS = {
     "en": {
-        "head": "| Layer | **Text** ({total} lines) | **Images with text** ({images}) |",
+        "head": "| Layer | **Text** ({total} lines) | **Images with text** ({images} to translate) |",
         "groups": {"translation": "Translation", "checks": "Automatic checks", "people": "People"},
         "rows": {
             "translated": "Translated: Claude Opus 5.5 (ships in the pack)",
             "drafted": "Machine drafts (hints for the translator): TartuNLP + TranslateGemma (en/de/ru)",
             "hard_checked": "Hard checks: placeholders, glued case endings, font glyphs",
-            "ai_checked": "Second-opinion review: Grok 4.7",
+            "ai_checked": "Second-opinion review: Grok 4.7 (lines reviewed)",
             "meaning": "Meaning check: CometKiwi + back-translation (TartuNLP et→en)",
             "naturalness": "Naturalness score: EstLLM-8B",
             "proofread": "Proofread by a person",
         },
         "planned": "Planned",
         "na": "n/a",
+        "flagged": "{pct}% got a suggested change",
         "layers": ("Each row is counted on its own: the layers are independent, and the translation works from the "
                    "game's English, German, Russian and French lines, with the machine drafts as optional hints."),
         "all": "all {proofread} lines proofread so far come",
@@ -208,22 +213,25 @@ LABELS = {
                   "lines first; {who} from the owner's in-game testing, ahead of those checks."),
         "note": ("<sub>Updated {today} by `tools/progress.py`. A line counts as translated once the pack "
                  "ships Estonian for it; proofread means a person read and approved it (in-game or in the "
-                 "review tool).{ahead} Images are listed in [notes/images.json](notes/images.json).</sub>"),
+                 "review tool).{ahead} An image counts once the pack ships the Estonian render the owner picked in the Images tab; "
+                 "{kept} more images keep their English on purpose (brand names, logos). The image list is "
+                 "[data/translations/images.json](data/translations/images.json).</sub>"),
     },
     "et": {
-        "head": "| Kiht | **Tekst** ({total} rida) | **Pildid tekstiga** ({images}) |",
+        "head": "| Kiht | **Tekst** ({total} rida) | **Pildid tekstiga** ({images} tõlkida) |",
         "groups": {"translation": "Tõlge", "checks": "Automaatsed kontrollid", "people": "Inimesed"},
         "rows": {
             "translated": "Tõlgitud: Claude Opus 5.5 (see tekst on pakis)",
             "drafted": "Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma (en/de/ru)",
             "hard_checked": "Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed",
-            "ai_checked": "Teine arvamus: Grok 4.7",
+            "ai_checked": "Teine arvamus: Grok 4.7 (üle vaadatud read)",
             "meaning": "Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en)",
             "naturalness": "Loomulikkuse hinne: EstLLM-8B",
             "proofread": "Inimene on üle lugenud",
         },
         "planned": "Plaanis",
         "na": "–",
+        "flagged": "{pct}% puhul pakkus muudatust",
         "layers": ("Iga rida loetakse eraldi: kihid on üksteisest sõltumatud ja tõlge tehakse mängu inglis-, saksa-, "
                    "vene- ja prantsuskeelse teksti põhjal, masintõlke mustandid on vaid abiks."),
         "all": "kõik {proofread} seni üle loetud rida pärinevad",
@@ -232,8 +240,10 @@ LABELS = {
                   "ette; {who} omaniku mängusisesest testimisest, mis toimus enne neid kontrolle."),
         "note": ("<sub>Uuendatud {today} skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk "
                  "näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks "
-                 "(mängus või ülevaatustööriistas).{ahead} Piltide nimekiri on failis "
-                 "[notes/images.json](notes/images.json).</sub>"),
+                 "(mängus või ülevaatustööriistas).{ahead} Pilt loetakse tõlgituks, kui pakk näitab eestikeelset "
+                 "versiooni, mille omanik piltide vahekaardil valis; {kept} pilti jäävad teadlikult ingliskeelseks "
+                 "(kaubamärgid, logod). Piltide nimekiri on failis "
+                 "[data/translations/images.json](data/translations/images.json).</sub>"),
     },
 }
 READMES = {"en": "README.md", "et": "README.et.md"}
@@ -256,7 +266,8 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = 
         "translated": (text(t["translated"]), bar(i["translated"], i["total"])),
         "drafted": (text(s["drafted"]), na),
         "hard_checked": (text(s["hard_checked"]), na),
-        "ai_checked": (text(t["ai_checked"]), na),
+        "ai_checked": (text(t["ai_checked"]) + (f" ({L['flagged'].format(pct=round(100 * t['ai_flagged'] / total))})"
+                                               if t.get("ai_flagged") and total else ""), na),
         "meaning": (planned(s["meaning"]), na),
         "naturalness": (planned(s["naturalness"]), na),
         "proofread": (text(t["proofread"]), bar(i["proofread"], i["total"])),
@@ -276,7 +287,7 @@ def render(t: dict[str, int], i: dict[str, int], s: dict[str, int], lang: str = 
         "",
         L["layers"],
         "",
-        L["note"].format(today=today, ahead=ahead),
+        L["note"].format(today=today, ahead=ahead, kept=num(i.get("kept", 0))),
         END,
     ])
 

@@ -71,7 +71,7 @@ def test_text_counts(work):
     # translated: 1, 2, 4, 5, 6, 7, 8, 10, 11 (10 is flagged by a person, but a flag does not stop shipping, #19).
     # ai_checked: 4 and 5 (reviewed batch, current English) + 1 and 11 (proofread); proofread: 1 and 11 (a later
     # machine edit does not cancel a person's decision, #19), not 10 (flagged by a person afterwards)
-    assert t == {"total": 11, "translated": 9, "ai_checked": 4, "proofread": 2}
+    assert t == {"total": 11, "translated": 9, "ai_checked": 4, "ai_flagged": 1, "proofread": 2}
 
 
 def test_batches_default_to_the_db_folder(work):
@@ -160,7 +160,7 @@ def table(block):
 
 def test_render_groups_independent_layers_and_marks_checks_that_have_not_run_as_planned():
     rows = table(progress.render(*counts()))
-    assert rows[0] == "| Layer | **Text** (15 800 lines) | **Images with text** (15) |"
+    assert rows[0] == "| Layer | **Text** (15 800 lines) | **Images with text** (15 to translate) |"
     assert len(rows) == 12 and all(r.count("|") == 4 for r in rows)
     assert [r for r in rows if r.startswith("| **")] == [
         "| **Translation** | | |", "| **Automatic checks** | | |", "| **People** | | |"]
@@ -197,7 +197,7 @@ def test_render_shows_a_bar_once_a_planned_check_has_run():
 def test_render_note_takes_the_proofread_counts_from_the_data():
     block = progress.render(*counts())
     assert "all 400 lines proofread so far come from the owner's in-game testing, ahead of those checks" in block
-    assert "[notes/images.json](notes/images.json)" in block and "ships Estonian" in block
+    assert "[data/translations/images.json](data/translations/images.json)" in block and "ships Estonian" in block
     t, i, s = counts(owner_proofread=1234)
     t["proofread"] = 1300
     block = progress.render(t, i, s)
@@ -209,7 +209,8 @@ def test_main_replaces_only_the_progress_block(work, tmp_path, capsys, monkeypat
     readme = tmp_path / "README.md"
     readme.write_text(f"# x\n\n{progress.START}\nold\n{progress.END}\n\nrest\n", encoding="utf-8")
     images = tmp_path / "images.json"
-    images.write_text(json.dumps({"images": [{"status": "done"}, {"status": "todo"}]}), encoding="utf-8")
+    images.write_text(json.dumps({"areas": {"A@0,0,1,1": {"status": "in_pack"}, "B@0,0,1,1": {"status": "approved"},
+                                          "C@0,0,1,1": {"status": "keep"}}}), encoding="utf-8")
     progress.main(["--db", str(work / "strings.db"), "--readme", str(readme), "--images", str(images)])
     text = readme.read_text(encoding="utf-8")
     assert text.startswith("# x\n\n<!-- progress:start -->") and text.endswith("<!-- progress:end -->\n\nrest\n")
@@ -218,7 +219,7 @@ def test_main_replaces_only_the_progress_block(work, tmp_path, capsys, monkeypat
 
 def test_render_in_estonian_has_the_same_table_shape():
     en, et = table(progress.render(*counts())), table(progress.render(*counts(), lang="et"))
-    assert et[0] == "| Kiht | **Tekst** (15 800 rida) | **Pildid tekstiga** (15) |"
+    assert et[0] == "| Kiht | **Tekst** (15 800 rida) | **Pildid tekstiga** (15 tõlkida) |"
     assert len(et) == len(en) and all(r.count("|") == 4 for r in et)
     assert et[2] == "| **Tõlge** | | |" and et[10] == "| **Inimesed** | | |"
     assert et[4].startswith("| Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma")
@@ -234,7 +235,7 @@ def test_render_in_estonian_has_the_same_table_shape():
 def test_main_updates_the_estonian_readme_when_it_exists(work, tmp_path, monkeypatch):
     monkeypatch.setattr(progress, "load_fonts", lambda content: fonts())
     images = tmp_path / "images.json"
-    images.write_text(json.dumps({"images": [{"status": "done"}]}), encoding="utf-8")
+    images.write_text(json.dumps({"areas": {"A@0,0,1,1": {"status": "in_pack"}}}), encoding="utf-8")
     readme, readme_et = tmp_path / "README.md", tmp_path / "README.et.md"
     args = ["--db", str(work / "strings.db"), "--readme", str(readme), "--images", str(images)]
     readme.write_text(f"{progress.START}\nold\n{progress.END}\n", encoding="utf-8")
@@ -260,10 +261,11 @@ def test_release_notes_show_the_same_step_table(work, tmp_path):
     for name in progress.font_audit.SPRITETEXT:
         Image.new("RGBA", (128, 640)).save(content / "LooseSprites" / f"{name}.png")
     table = release.progress_table(work / "strings.db", content)
-    n_images = len(json.loads(progress.IMAGES.read_text(encoding="utf-8"))["images"])  # the repo's notes/images.json
-    assert table.splitlines()[0] == f"| Layer | **Text** (11 lines) | **Images with text** ({n_images}) |"
+    n_images = progress.image_counts(progress.IMAGES)["total"]  # the repo's data/translations/images.json
+    assert table.splitlines()[0] == \
+        f"| Layer | **Text** (11 lines) | **Images with text** ({n_images} to translate) |"
     assert "| Naturalness score: EstLLM-8B | Planned | n/a |" in table
-    assert f"]({release.REPO_URL}/blob/main/notes/images.json)" in table and progress.START not in table
+    assert f"]({release.REPO_URL}/blob/main/data/translations/images.json)" in table and progress.START not in table
 
 
 def test_main_needs_the_game_fonts(work, tmp_path):

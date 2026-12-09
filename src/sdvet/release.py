@@ -310,7 +310,8 @@ def progress_table(db: Path, fonts: Path | None = None) -> str:
     progress = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(progress)
     block = progress.table(db, content=fonts)
-    block = block.replace("](notes/", f"]({REPO_URL}/blob/main/notes/")
+    for folder in ("notes/", "data/"):  # repo links work from the release page too
+        block = block.replace(f"]({folder}", f"]({REPO_URL}/blob/main/{folder}")
     return "\n".join(line for line in block.splitlines() if line not in (progress.START, progress.END))
 
 
