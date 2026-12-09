@@ -241,6 +241,18 @@
         }
       ]
     },
+    "LooseSprites/JojaCDForm@24,89,122,13": {
+      "picked": "2026-12-09",
+      "by": "owner-review",
+      "sources": [
+        {
+          "region": "LooseSprites/JojaCDForm@24,89,122,13",
+          "recipe": 0,
+          "option": 0,
+          "text": "Sild"
+        }
+      ]
+    },
     "LooseSprites/JojaCDForm@152,117,159,25": {
       "picked": "2026-12-09",
       "by": "owner-review",
