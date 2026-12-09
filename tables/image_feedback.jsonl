@@ -31,27 +31,27 @@
 {"id":31,"area":"Maps/fall_outdoorsTileSheet@176,288,16,30","action":"approve","parent":null,"reviewer":"decisions.json","created":"2026-12-07","resolved":"2026-12-08 11:42:41","resolved_by":"decisions.json"}
 {"id":32,"area":"Maps/fall_outdoorsTileSheet@176,288,16,30","action":"approve","parent":null,"reviewer":"decisions.json","created":"2026-12-07","resolved":"2026-12-08 11:42:41","resolved_by":"decisions.json"}
 {"id":33,"area":"LooseSprites/ControllerMaps@597,0,124,144","action":"comment","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:49:06","resolved":null,"resolved_by":null}
-{"id":34,"area":"LooseSprites/ControllerMaps@597,0,124,144","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:49:17","resolved":null,"resolved_by":null}
-{"id":35,"area":"LooseSprites/Cursors@316,2,43,64","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:51:29","resolved":null,"resolved_by":null}
+{"id":34,"area":"LooseSprites/ControllerMaps@597,0,124,144","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:49:17","resolved":"2026-12-09 09:26:17","resolved_by":"owner-review"}
+{"id":35,"area":"LooseSprites/Cursors@316,2,43,64","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:51:29","resolved":"2026-12-09 09:29:13","resolved_by":"owner-review"}
 {"id":36,"area":"LooseSprites/Billboard@82,31,173,27","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:52:06","resolved":null,"resolved_by":null}
 {"id":37,"area":"LooseSprites/Cursors@0,438,10,10","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:52:16","resolved":null,"resolved_by":null}
 {"id":38,"area":"LooseSprites/Cursors@17,412,14,14","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:52:21","resolved":null,"resolved_by":null}
-{"id":39,"area":"LooseSprites/Cursors@187,437,65,20","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:07","resolved":null,"resolved_by":null}
+{"id":39,"area":"LooseSprites/Cursors@187,437,65,20","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:07","resolved":"2026-12-09 09:28:35","resolved_by":"owner-review"}
 {"id":40,"area":"LooseSprites/Cursors@27,1368,61,21","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:14","resolved":null,"resolved_by":null}
 {"id":41,"area":"LooseSprites/Cursors@271,410,6,7","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:18","resolved":null,"resolved_by":null}
 {"id":42,"area":"LooseSprites/Cursors@296,430,18,7","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:23","resolved":null,"resolved_by":null}
-{"id":43,"area":"LooseSprites/Cursors@318,411,45,7","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:30","resolved":null,"resolved_by":null}
-{"id":44,"area":"LooseSprites/Cursors@318,411,45,7","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:54:22","resolved":null,"resolved_by":null}
+{"id":43,"area":"LooseSprites/Cursors@318,411,45,7","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:53:30","resolved":"2026-12-09 09:29:28","resolved_by":"owner-review"}
+{"id":44,"area":"LooseSprites/Cursors@318,411,45,7","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:54:22","resolved":"2026-12-09 09:29:28","resolved_by":"owner-review"}
 {"id":45,"area":"LooseSprites/JojaCDForm@172,54,66,23","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:54:35","resolved":null,"resolved_by":null}
 {"id":46,"area":"LooseSprites/Movies@17,514,88,54","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:54:57","resolved":null,"resolved_by":null}
 {"id":47,"area":"LooseSprites/Movies@17,640,88,50","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:55:31","resolved":null,"resolved_by":null}
 {"id":48,"area":"Maps/desert_festival_tilesheet_text@4,2,39,11","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:55:43","resolved":null,"resolved_by":null}
 {"id":49,"area":"Maps/fall_outdoorsTileSheet@176,288,16,30","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:55:56","resolved":null,"resolved_by":null}
-{"id":50,"area":"Maps/fall_town@194,997,60,35","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:56:19","resolved":null,"resolved_by":null}
+{"id":50,"area":"Maps/fall_town@194,997,60,35","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:56:19","resolved":"2026-12-09 09:39:52","resolved_by":"owner-review"}
 {"id":51,"area":"Maps/fall_town@258,8,29,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:56:53","resolved":null,"resolved_by":null}
 {"id":52,"area":"Maps/fall_town@94,1055,85,17","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 13:57:02","resolved":"2026-12-08 16:50:43","resolved_by":"owner-review"}
 {"id":53,"area":"Maps/desert_festival_tilesheet_text@4,2,39,11","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:49:46","resolved":null,"resolved_by":null}
-{"id":54,"area":"Maps/fall_town@194,997,60,35","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:50:26","resolved":null,"resolved_by":null}
+{"id":54,"area":"Maps/fall_town@194,997,60,35","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:50:26","resolved":"2026-12-09 09:39:52","resolved_by":"owner-review"}
 {"id":55,"area":"Maps/fall_town@94,1055,85,17","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:50:43","resolved":null,"resolved_by":null}
 {"id":56,"area":"Minigames/Intro@53,181,54,35","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:51:32","resolved":null,"resolved_by":null}
 {"id":57,"area":"LooseSprites/ControllerMaps@17,10,477,269","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:53:06","resolved":"2026-12-08 16:53:14","resolved_by":"owner-review"}
@@ -59,36 +59,91 @@
 {"id":59,"area":"LooseSprites/ControllerMaps@17,10,477,269","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:53:37","resolved":"2026-12-08 16:53:54","resolved_by":"owner-review"}
 {"id":60,"area":"LooseSprites/ControllerMaps@17,10,477,269","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:53:54","resolved":"2026-12-08 16:54:14","resolved_by":"owner-review"}
 {"id":61,"area":"LooseSprites/ControllerMaps@17,10,477,269","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:54:14","resolved":null,"resolved_by":null}
-{"id":62,"area":"LooseSprites/Cursors@645,1331,46,67","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:55:35","resolved":null,"resolved_by":null}
+{"id":62,"area":"LooseSprites/Cursors@645,1331,46,67","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:55:35","resolved":"2026-12-09 09:30:29","resolved_by":"owner-review"}
 {"id":63,"area":"LooseSprites/Cursors@645,1331,46,67","action":"comment","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:56:25","resolved":null,"resolved_by":null}
 {"id":64,"area":"LooseSprites/Movies@18,166,85,22","action":"comment","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:57:32","resolved":null,"resolved_by":null}
 {"id":65,"area":"LooseSprites/Movies@34,805,55,18","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:58:24","resolved":null,"resolved_by":null}
 {"id":66,"area":"Maps/DesertTiles@36,176,43,16","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:59:07","resolved":null,"resolved_by":null}
-{"id":67,"area":"Maps/Festivals@181,65,39,14","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:59:24","resolved":null,"resolved_by":null}
-{"id":68,"area":"Maps/Festivals@428,227,38,17","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:00:18","resolved":null,"resolved_by":null}
+{"id":67,"area":"Maps/Festivals@181,65,39,14","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 16:59:24","resolved":"2026-12-09 09:35:22","resolved_by":"owner-review"}
+{"id":68,"area":"Maps/Festivals@428,227,38,17","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:00:18","resolved":"2026-12-09 09:35:50","resolved_by":"owner-review"}
 {"id":69,"area":"Maps/FishingDerbyTiles@69,134,54,33","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:00:51","resolved":null,"resolved_by":null}
 {"id":70,"area":"Maps/fall_town@259,917,58,41","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:02:17","resolved":"2026-12-08 17:02:46","resolved_by":"owner-review"}
 {"id":71,"area":"Maps/fall_town@259,917,58,41","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:02:46","resolved":null,"resolved_by":null}
-{"id":72,"area":"Maps/townInterior@145,434,12,6","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:04:18","resolved":null,"resolved_by":null}
-{"id":73,"area":"Minigames/jojacorps@182,38,87,70","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:04:50","resolved":null,"resolved_by":null}
-{"id":74,"area":"Minigames/jojacorps@509,743,82,25","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:05:15","resolved":null,"resolved_by":null}
-{"id":75,"area":"LooseSprites/ControllerMaps@680,156,161,97","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:06:05","resolved":null,"resolved_by":null}
-{"id":76,"area":"LooseSprites/CraneGame@195,127,37,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:06:54","resolved":null,"resolved_by":null}
-{"id":77,"area":"LooseSprites/CraneGame@253,127,20,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:07:18","resolved":null,"resolved_by":null}
+{"id":72,"area":"Maps/townInterior@145,434,12,6","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:04:18","resolved":"2026-12-09 09:46:28","resolved_by":"owner-review"}
+{"id":73,"area":"Minigames/jojacorps@182,38,87,70","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:04:50","resolved":"2026-12-09 09:50:35","resolved_by":"owner-review"}
+{"id":74,"area":"Minigames/jojacorps@509,743,82,25","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:05:15","resolved":"2026-12-09 09:52:55","resolved_by":"owner-review"}
+{"id":75,"area":"LooseSprites/ControllerMaps@680,156,161,97","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:06:05","resolved":"2026-12-09 09:27:19","resolved_by":"owner-review"}
+{"id":76,"area":"LooseSprites/CraneGame@195,127,37,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:06:54","resolved":"2026-12-09 09:27:48","resolved_by":"owner-review"}
+{"id":77,"area":"LooseSprites/CraneGame@253,127,20,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:07:18","resolved":"2026-12-09 09:27:56","resolved_by":"owner-review"}
 {"id":78,"area":"LooseSprites/Cursors@128,1367,127,14","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:07:27","resolved":null,"resolved_by":null}
-{"id":79,"area":"LooseSprites/Cursors@363,87,58,23","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:07:57","resolved":null,"resolved_by":null}
+{"id":79,"area":"LooseSprites/Cursors@363,87,58,23","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:07:57","resolved":"2026-12-09 09:29:53","resolved_by":"owner-review"}
 {"id":80,"area":"LooseSprites/Cursors@405,1953,7,5","action":"keep","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:08:07","resolved":null,"resolved_by":null}
 {"id":81,"area":"LooseSprites/Cursors@576,1793,62,30","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:10:33","resolved":null,"resolved_by":null}
-{"id":82,"area":"LooseSprites/Cursors@610,1912,76,32","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:11:03","resolved":null,"resolved_by":null}
-{"id":83,"area":"LooseSprites/Cursors@610,1912,76,32","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:14:33","resolved":null,"resolved_by":null}
-{"id":84,"area":"LooseSprites/JojaCDForm@152,117,159,25","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:04","resolved":null,"resolved_by":null}
+{"id":82,"area":"LooseSprites/Cursors@610,1912,76,32","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:11:03","resolved":"2026-12-09 09:30:16","resolved_by":"owner-review"}
+{"id":83,"area":"LooseSprites/Cursors@610,1912,76,32","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:14:33","resolved":"2026-12-09 09:30:16","resolved_by":"owner-review"}
+{"id":84,"area":"LooseSprites/JojaCDForm@152,117,159,25","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:04","resolved":"2026-12-09 09:30:44","resolved_by":"owner-review"}
 {"id":85,"area":"LooseSprites/JojaCDForm@172,87,80,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:26","resolved":null,"resolved_by":null}
 {"id":86,"area":"LooseSprites/JojaCDForm@23,116,122,24","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:15:36","resolved":null,"resolved_by":null}
 {"id":87,"area":"LooseSprites/JojaCDForm@23,56,54,16","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:16:39","resolved":null,"resolved_by":null}
 {"id":88,"area":"LooseSprites/JojaCDForm@24,89,122,13","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:17:16","resolved":null,"resolved_by":null}
-{"id":89,"area":"LooseSprites/JojaCDForm@5,6,302,44","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:04","resolved":null,"resolved_by":null}
-{"id":90,"area":"LooseSprites/JunimoNote@519,288,60,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:28","resolved":null,"resolved_by":null}
-{"id":91,"area":"LooseSprites/Movies@331,322,28,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:37","resolved":null,"resolved_by":null}
+{"id":89,"area":"LooseSprites/JojaCDForm@5,6,302,44","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:04","resolved":"2026-12-09 09:31:11","resolved_by":"owner-review"}
+{"id":90,"area":"LooseSprites/JunimoNote@519,288,60,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:28","resolved":"2026-12-09 09:31:31","resolved_by":"owner-review"}
+{"id":91,"area":"LooseSprites/Movies@331,322,28,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:18:37","resolved":"2026-12-09 09:32:51","resolved_by":"owner-review"}
 {"id":92,"area":"Maps/DesertTiles@194,179,12,18","action":"keep","parent":null,"reviewer":"owner-review","created":"2026-12-08 17:19:07","resolved":null,"resolved_by":null}
 {"id":93,"area":"Maps/MovieTheaterJoja_TileSheet@27,138,90,39","action":"changes","parent":null,"reviewer":"owner-decision","created":"2026-12-08 20:40:05","resolved":null,"resolved_by":null}
-{"id":94,"area":"Maps/townInterior@368,1042,48,13","action":"changes","parent":null,"reviewer":"owner-decision","created":"2026-12-08 20:40:05","resolved":null,"resolved_by":null}
+{"id":94,"area":"Maps/townInterior@368,1042,48,13","action":"changes","parent":null,"reviewer":"owner-decision","created":"2026-12-08 20:40:05","resolved":"2026-12-09 09:49:46","resolved_by":"owner-review"}
+{"id":95,"area":"LooseSprites/ControllerMaps@597,0,124,144","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:26:17","resolved":null,"resolved_by":null}
+{"id":96,"area":"LooseSprites/ControllerMaps@680,156,161,97","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:27:19","resolved":null,"resolved_by":null}
+{"id":97,"area":"LooseSprites/CraneGame@195,127,37,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:27:48","resolved":null,"resolved_by":null}
+{"id":98,"area":"LooseSprites/CraneGame@253,127,20,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:27:56","resolved":null,"resolved_by":null}
+{"id":99,"area":"LooseSprites/Cursors@187,437,65,20","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:28:35","resolved":null,"resolved_by":null}
+{"id":100,"area":"LooseSprites/Cursors@316,2,43,64","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:29:13","resolved":null,"resolved_by":null}
+{"id":101,"area":"LooseSprites/Cursors@318,411,45,7","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:29:28","resolved":null,"resolved_by":null}
+{"id":102,"area":"LooseSprites/Cursors@363,87,58,23","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:29:53","resolved":null,"resolved_by":null}
+{"id":103,"area":"LooseSprites/Cursors@610,1912,76,32","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:30:16","resolved":null,"resolved_by":null}
+{"id":104,"area":"LooseSprites/Cursors@645,1331,46,67","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:30:29","resolved":null,"resolved_by":null}
+{"id":105,"area":"LooseSprites/JojaCDForm@152,117,159,25","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:30:44","resolved":null,"resolved_by":null}
+{"id":106,"area":"LooseSprites/JojaCDForm@5,6,302,44","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:31:11","resolved":null,"resolved_by":null}
+{"id":107,"area":"LooseSprites/JunimoNote@519,288,60,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:31:31","resolved":null,"resolved_by":null}
+{"id":108,"area":"LooseSprites/Movies@331,322,28,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:32:25","resolved":"2026-12-09 09:32:51","resolved_by":"owner-review"}
+{"id":109,"area":"LooseSprites/Movies@331,322,28,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:32:51","resolved":null,"resolved_by":null}
+{"id":110,"area":"LooseSprites/Movies@34,805,55,18","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:33:49","resolved":null,"resolved_by":null}
+{"id":111,"area":"Maps/DesertTiles@36,176,43,16","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:35:10","resolved":null,"resolved_by":null}
+{"id":112,"area":"Maps/Festivals@181,65,39,14","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:35:22","resolved":null,"resolved_by":null}
+{"id":113,"area":"Maps/Festivals@428,227,38,17","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:35:50","resolved":null,"resolved_by":null}
+{"id":114,"area":"Maps/FishingDerbyTiles@69,134,54,33","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:36:59","resolved":null,"resolved_by":null}
+{"id":115,"area":"Maps/MovieTheaterJoja_TileSheet@27,138,90,39","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:37:40","resolved":null,"resolved_by":null}
+{"id":116,"area":"Maps/coopTiles@0,305,61,15","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:38:01","resolved":null,"resolved_by":null}
+{"id":117,"area":"Maps/coopTiles@0,305,61,15","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:38:53","resolved":null,"resolved_by":null}
+{"id":118,"area":"Maps/desert_festival_tilesheet@171,308,34,16","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:39:11","resolved":null,"resolved_by":null}
+{"id":119,"area":"Maps/fall_town@113,956,31,36","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:39:25","resolved":null,"resolved_by":null}
+{"id":120,"area":"Maps/fall_town@194,997,60,35","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:39:52","resolved":"2026-12-09 09:39:57","resolved_by":"owner-review"}
+{"id":121,"area":"Maps/fall_town@194,997,60,35","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:39:57","resolved":"2026-12-09 09:40:01","resolved_by":"owner-review"}
+{"id":122,"area":"Maps/fall_town@194,997,60,35","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:40:01","resolved":null,"resolved_by":null}
+{"id":123,"area":"Maps/fall_town@373,906,88,34","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:42:49","resolved":null,"resolved_by":null}
+{"id":124,"area":"Maps/fall_town@53,906,88,34","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:45:02","resolved":null,"resolved_by":null}
+{"id":125,"area":"Maps/samshowtiles@16,157,78,29","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:45:13","resolved":null,"resolved_by":null}
+{"id":126,"area":"Maps/springobjects@294,121,5,5","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:45:28","resolved":null,"resolved_by":null}
+{"id":127,"area":"Maps/springobjects@276,531,8,10","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:45:36","resolved":null,"resolved_by":null}
+{"id":128,"area":"Maps/summer_town@438,629,25,8","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:45:46","resolved":null,"resolved_by":null}
+{"id":129,"area":"Maps/townInterior@10,1010,86,23","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:46:09","resolved":null,"resolved_by":null}
+{"id":130,"area":"Maps/townInterior@145,434,12,6","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:46:28","resolved":null,"resolved_by":null}
+{"id":131,"area":"Maps/townInterior@164,1047,24,8","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:46:43","resolved":null,"resolved_by":null}
+{"id":132,"area":"Maps/townInterior@196,1015,24,8","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:47:09","resolved":null,"resolved_by":null}
+{"id":133,"area":"Maps/townInterior@17,672,158,32","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:47:42","resolved":null,"resolved_by":null}
+{"id":134,"area":"Maps/townInterior@192,946,32,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:47:49","resolved":null,"resolved_by":null}
+{"id":135,"area":"Maps/townInterior@193,962,31,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:47:58","resolved":null,"resolved_by":null}
+{"id":136,"area":"Maps/townInterior@193,962,31,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:48:28","resolved":null,"resolved_by":null}
+{"id":137,"area":"Maps/townInterior@194,978,29,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:48:34","resolved":null,"resolved_by":null}
+{"id":138,"area":"Maps/townInterior@194,978,29,12","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:49:00","resolved":null,"resolved_by":null}
+{"id":139,"area":"Maps/townInterior@288,770,32,14","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:49:39","resolved":null,"resolved_by":null}
+{"id":140,"area":"Maps/townInterior@368,1042,48,13","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:49:46","resolved":null,"resolved_by":null}
+{"id":141,"area":"Maps/townInterior@368,497,31,12","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:49:54","resolved":null,"resolved_by":null}
+{"id":142,"area":"Maps/townInterior@97,864,50,11","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:50:08","resolved":null,"resolved_by":null}
+{"id":143,"area":"Minigames/Xb1ProfileButton@0,187,74,116","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:50:20","resolved":null,"resolved_by":null}
+{"id":144,"area":"Minigames/jojacorps@182,38,87,70","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:50:35","resolved":null,"resolved_by":null}
+{"id":145,"area":"Minigames/jojacorps@182,38,87,70","action":"changes","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:50:59","resolved":null,"resolved_by":null}
+{"id":146,"area":"Minigames/jojacorps@267,609,191,36","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:51:45","resolved":null,"resolved_by":null}
+{"id":147,"area":"Minigames/jojacorps@426,582,32,14","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:52:37","resolved":null,"resolved_by":null}
+{"id":148,"area":"Minigames/jojacorps@509,743,82,25","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:52:55","resolved":null,"resolved_by":null}
+{"id":149,"area":"Minigames/jojacorps@779,617,187,18","action":"approve","parent":null,"reviewer":"owner-review","created":"2026-12-09 09:53:14","resolved":null,"resolved_by":null}

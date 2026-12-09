@@ -5359,3 +5359,22 @@
 {"id":5361,"string_id":15930,"action":"edit","text":"Kevad Suvi Sügis Talv","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
 {"id":5362,"string_id":15939,"action":"edit","text":"KASUTA: / MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
 {"id":5363,"string_id":15940,"action":"edit","text":"UUS! / VALMIS","needed_edit":null,"naturalness":null,"created":"2026-12-08 20:41:06","reviewer":"image-sync"}
+{"id":5364,"string_id":15921,"action":"edit","text":"KASUTA: | MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:26:19","reviewer":"image-sync"}
+{"id":5365,"string_id":15923,"action":"edit","text":"MÜNDID","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:27:49","reviewer":"image-sync"}
+{"id":5366,"string_id":15930,"action":"edit","text":"Kevad | Suvi | Sügis | Talv","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:28:37","reviewer":"image-sync"}
+{"id":5367,"string_id":15939,"action":"edit","text":"KASUTA: | MENÜÜ:","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:29:14","reviewer":"image-sync"}
+{"id":5368,"string_id":15940,"action":"edit","text":"UUS! | VALMIS","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:29:29","reviewer":"image-sync"}
+{"id":5369,"string_id":15952,"action":"edit","text":"VÕTAB!","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:30:17","reviewer":"image-sync"}
+{"id":5370,"string_id":15953,"action":"edit","text":"Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:30:30","reviewer":"image-sync"}
+{"id":5371,"string_id":15989,"action":"edit","text":"TUGEVUS","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:35:51","reviewer":"image-sync"}
+{"id":5372,"string_id":16008,"action":"edit","text":"rebuild Text_sign-cinema-tickets-fall.png","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:39:53","reviewer":"image-sync"}
+{"id":5373,"string_id":16008,"action":"edit","text":"rebuild Text_sign-cinema-tickets-spring.png","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:39:59","reviewer":"image-sync"}
+{"id":5374,"string_id":16008,"action":"edit","text":"PILETID","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:40:03","reviewer":"image-sync"}
+{"id":5375,"string_id":16016,"action":"edit","text":"Elu on  parem.    Joja. / suletud","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:42:50","reviewer":"image-sync"}
+{"id":5376,"string_id":16029,"action":"edit","text":"VÄRSKE&ODAV","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:46:10","reviewer":"image-sync"}
+{"id":5377,"string_id":16030,"action":"edit","text":"NOHU","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:46:29","reviewer":"image-sync"}
+{"id":5378,"string_id":16038,"action":"edit","text":"Liitu. Õitse.","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:49:47","reviewer":"image-sync"}
+{"id":5379,"string_id":16049,"action":"edit","text":"töö / paus","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:50:36","reviewer":"image-sync"}
+{"id":5380,"string_id":16051,"action":"edit","text":"Naerata. / Sinuga on Joja.","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:51:46","reviewer":"image-sync"}
+{"id":5381,"string_id":16053,"action":"edit","text":"koondatud","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:52:56","reviewer":"image-sync"}
+{"id":5382,"string_id":16054,"action":"edit","text":"Elu on parem. Joja.","needed_edit":null,"naturalness":null,"created":"2026-12-09 09:53:15","reviewer":"image-sync"}
