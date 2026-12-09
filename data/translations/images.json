@@ -57,7 +57,7 @@
     "LooseSprites/ControllerMaps@17,10,477,269": {
       "action": "translate",
       "status": "in_pack",
-      "et": "Päevik / Menüü / Vaheta / tööriista / Vaheta / tööriista / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Liigu / Tühista/ / Menüü / Liiguta / kursorit / menüüs / Kasuta / tööriista / Vaata / Emotsioonid / Liigu / Liiguta kursorit / Keri / menüüd | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Tühista/ / Menüü / Liigu / Kasuta / tööriista / Vaata / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs | Vaheta tööriista / Päevik / Keri / tööriistariba / Liigu / Liiguta / kursorit / menüüs | Menüü / Vaheta tööriista / Keri / tööriistariba / Meisterda / Vaata / Loobu/Menüü / Kasuta / Kursor / Keri menüüd / Emotsioonid | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Vaata / Liigu / Kasuta / tööriista / Tühista/ / Menüü / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs",
+      "et": "Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Vaata / Liigu / Kasuta / tööriista / Tühista/ / Menüü / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs | Päevik / Menüü / Vaheta / tööriista / Vaheta / tööriista / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Liigu / Tühista/ / Menüü / Liiguta / kursorit / menüüs / Kasuta / tööriista / Vaata / Emotsioonid / Liigu / Liiguta kursorit / Keri / menüüd | Vaheta / tööriista / Vaheta / tööriista / Päevik / Menüü / Keri / tööriistariba / Keri / tööriistariba / Meisterda / Tühista/ / Menüü / Liigu / Kasuta / tööriista / Vaata / Emotsioonid / Liiguta kursorit / Liigu / Keri / menüüd / Liiguta kursorit / menüüs | Vaheta tööriista / Päevik / Keri / tööriistariba / Liigu / Liiguta / kursorit / menüüs | Menüü / Vaheta tööriista / Keri / tööriistariba / Meisterda / Vaata / Loobu/Menüü / Kasuta / Kursor / Keri menüüd / Emotsioonid",
       "source": "recipe",
       "regions": [
         "LooseSprites/ControllerMaps@21,298,479,269",
@@ -137,9 +137,9 @@
     },
     "LooseSprites/Cursors@129,1744,95,66": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PREERIA / KUNINGA / TEEKOND / VAJUTA TÜHIKUT",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Cursors@141,438,20,11": {
       "action": "translate",
@@ -165,9 +165,9 @@
     },
     "LooseSprites/Cursors@238,1759,35,20": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "LÕPP",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Cursors@271,410,6,7": {
       "action": "translate",
@@ -211,9 +211,9 @@
     },
     "LooseSprites/Cursors@353,1650,78,45": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "LIIGU / TULISTA / TÜHIK / ESE",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Cursors@363,87,58,23": {
       "action": "translate",
@@ -233,9 +233,9 @@
     },
     "LooseSprites/Cursors@441,385,66,52": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PANE 10 / PANE 100 / VALMIS / KALIKO",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Cursors@545,1921,53,19": {
       "action": "keep",
@@ -255,15 +255,15 @@
     },
     "LooseSprites/Cursors@600,1960,46,22": {
       "action": "translate",
-      "status": "approved",
-      "et": "KÜBARAD",
-      "source": "e2-recipe"
+      "status": "in_pack",
+      "et": "K / Ü / B / A / R / A / D",
+      "source": "recipe"
     },
     "LooseSprites/Cursors@608,1730,32,28": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PUHAS / SÜDA / PÄÄSTAB / MU",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Cursors@610,1912,76,32": {
       "action": "translate",
@@ -348,9 +348,9 @@
     },
     "LooseSprites/MobileAtlas_manually_made@181,2,45,65": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Vajuta: / riba üles / Lase lahti: / riba alla / Hoia riba / kala taga",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@1,386,11,10": {
       "action": "keep",
@@ -359,9 +359,9 @@
     },
     "LooseSprites/Movies@16,896,90,50": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "SEE ULUB / VIHMAS",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@17,514,88,54": {
       "action": "translate",
@@ -377,21 +377,21 @@
     },
     "LooseSprites/Movies@18,4,87,57": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Väike / vapper / idu",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@18,166,85,22": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Müsteerium",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@18,257,87,59": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PREERIA / KUNINGA / TEEKOND / film",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@18,389,24,21": {
       "action": "keep",
@@ -400,15 +400,15 @@
     },
     "LooseSprites/Movies@19,773,85,25": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Looduse / imed",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@21,334,23,9": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "MÜRIN",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@31,90,15,6": {
       "action": "keep",
@@ -416,10 +416,10 @@
       "source": "none"
     },
     "LooseSprites/Movies@34,805,55,18": {
-      "action": "pending",
-      "status": "wip",
-      "et": "Avastame meie elurikast maailma",
-      "source": "decision"
+      "action": "translate",
+      "status": "approved",
+      "et": "Elurikas / maailm",
+      "source": "review-tool"
     },
     "LooseSprites/Movies@42,388,61,29": {
       "action": "keep",
@@ -427,25 +427,25 @@
       "source": "none"
     },
     "LooseSprites/Movies@331,322,28,12": {
-      "action": "translate",
-      "status": "approved",
+      "action": "pending",
+      "status": "wip",
       "et": "LIRTS",
-      "source": "review-tool",
+      "source": "decision",
       "regions": [
         "LooseSprites/Movies@340,366,28,12"
       ]
     },
     "LooseSprites/Movies@404,335,82,28": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "LÕPP",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/Movies@428,393,14,6": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "KRÄÄÄ",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "LooseSprites/letterBG@198,212,95,25": {
       "action": "keep",
@@ -454,15 +454,15 @@
     },
     "Maps/DesertTiles@35,318,45,12": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "OAAS",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/DesertTiles@36,176,43,16": {
-      "action": "pending",
-      "status": "wip",
-      "et": "QI MÜNDID",
-      "source": "e2-option",
+      "action": "translate",
+      "status": "in_pack",
+      "et": "Qi Mündid",
+      "source": "recipe",
       "regions": [
         "Maps/DesertTiles@84,176,43,16",
         "Maps/DesertTiles@132,176,43,16"
@@ -481,15 +481,15 @@
     },
     "Maps/Festivals@354,178,124,29": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "laat",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/Festivals@369,97,46,14": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PIERRE'I",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/Festivals@428,227,38,17": {
       "action": "translate",
@@ -499,9 +499,9 @@
     },
     "Maps/Festivals@481,245,29,8": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "POOD",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/FishingDerbyTiles@5,131,23,25": {
       "action": "pending",
@@ -511,21 +511,21 @@
     },
     "Maps/FishingDerbyTiles@40,131,19,19": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "pidu",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/FishingDerbyTiles@69,134,54,33": {
-      "action": "pending",
-      "status": "wip",
-      "et": "FORELLI- / VÕISTLUS",
-      "source": "decision"
+      "action": "translate",
+      "status": "in_pack",
+      "et": "FORELLI / PÜÜGI / VÕISTLUS",
+      "source": "recipe"
     },
     "Maps/MovieTheaterJoja_TileSheet@27,138,90,39": {
-      "action": "pending",
-      "status": "wip",
-      "et": "Liitu meiega. Õitse.",
-      "source": "e2-option"
+      "action": "translate",
+      "status": "in_pack",
+      "et": "Liitu. Õitse.",
+      "source": "recipe"
     },
     "Maps/bathhouse_tiles@146,211,11,12": {
       "action": "pending",
@@ -539,10 +539,10 @@
       "source": "none"
     },
     "Maps/coopTiles@0,305,61,15": {
-      "action": "pending",
-      "status": "wip",
+      "action": "translate",
+      "status": "in_pack",
       "et": "VÄRSKED MUNAD",
-      "source": "decision"
+      "source": "recipe"
     },
     "Maps/desert_festival_tilesheet@171,308,34,16": {
       "action": "translate",
@@ -558,15 +558,15 @@
     },
     "Maps/desert_festival_tilesheet_text@48,0,32,30": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Tasuta / kaktus",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Maps/fall_beach@37,426,43,15": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "KALA",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_beach@37,426,43,15",
         "Maps/summer_beach@37,426,43,15",
@@ -575,9 +575,9 @@
     },
     "Maps/fall_outdoorsTileSheet@53,978,37,16": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "SPAA",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_outdoorsTileSheet@53,978,37,16",
         "Maps/summer_outdoorsTileSheet@53,978,37,16",
@@ -629,9 +629,9 @@
     },
     "Maps/fall_town@124,274,33,16": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "Pierre'i",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@124,274,35,16",
         "Maps/summer_town@124,274,36,16",
@@ -640,9 +640,9 @@
     },
     "Maps/fall_town@127,721,55,12": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PELIKANILINN",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@128,721,54,11",
         "Maps/summer_town@128,721,54,11",
@@ -651,9 +651,9 @@
     },
     "Maps/fall_town@134,1113,5,5": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "P",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@134,1113,5,5",
         "Maps/summer_town@134,1113,5,5",
@@ -693,9 +693,9 @@
     },
     "Maps/fall_town@240,41,16,13": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "KOER",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@226,30,30,24",
         "Maps/summer_town@240,41,16,13",
@@ -725,9 +725,9 @@
     },
     "Maps/fall_town@279,249,39,68": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "TÄHEPIISA / KÕRTS | SÖÖK / JOOK",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@279,251,41,66",
         "Maps/summer_town@280,252,40,64",
@@ -736,9 +736,9 @@
     },
     "Maps/fall_town@319,715,58,19": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "PELIKANILINN",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@319,715,57,19",
         "Maps/summer_town@319,715,57,19",
@@ -758,9 +758,9 @@
     },
     "Maps/fall_town@432,968,31,24": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "SULETUD",
-      "source": "e2-recipe",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@432,968,31,24",
         "Maps/summer_town@432,968,31,24",
@@ -860,16 +860,16 @@
       "source": "recipe"
     },
     "Maps/townInterior@193,962,31,12": {
-      "action": "pending",
-      "status": "wip",
+      "action": "translate",
+      "status": "in_pack",
       "et": "PIIM",
-      "source": "decision"
+      "source": "recipe"
     },
     "Maps/townInterior@194,978,29,12": {
-      "action": "pending",
-      "status": "wip",
+      "action": "translate",
+      "status": "in_pack",
       "et": "LIHA",
-      "source": "decision"
+      "source": "recipe"
     },
     "Maps/townInterior@196,1015,24,8": {
       "action": "translate",
@@ -878,10 +878,10 @@
       "source": "review-tool"
     },
     "Maps/townInterior@288,770,32,14": {
-      "action": "pending",
-      "status": "wip",
+      "action": "translate",
+      "status": "in_pack",
       "et": "SÜSI",
-      "source": "e2-option"
+      "source": "recipe"
     },
     "Maps/townInterior@368,497,31,12": {
       "action": "translate",
@@ -959,21 +959,21 @@
     },
     "Minigames/jojacorps@121,266,30,5": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "MEMO",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Minigames/jojacorps@182,38,87,70": {
-      "action": "pending",
-      "status": "wip",
-      "et": "töö / paus",
-      "source": "decision"
+      "action": "translate",
+      "status": "in_pack",
+      "et": "töö / paus | Liitu. Õitse.",
+      "source": "recipe"
     },
     "Minigames/jojacorps@238,256,16,5": {
       "action": "translate",
-      "status": "approved",
+      "status": "in_pack",
       "et": "AJUT",
-      "source": "e2-recipe"
+      "source": "recipe"
     },
     "Minigames/jojacorps@267,609,191,36": {
       "action": "translate",
