@@ -19,7 +19,8 @@ review by ``image-sync`` (``sdvet.db.IMAGE_REVIEWER``), so the review tool's his
 The Estonian, by status:
 
 - ``in_pack``: the words the shipped recipes draw (``TextArea.word`` / ``DrawnArea.word`` of every patch of
-  ``tools/image_areas.py`` that covers the card, joined with " | "); an area shipped by the pack in another way
+  ``tools/image_areas.py`` that covers the card, the picked option's text of a ``tools/image_picks.py`` patch,
+  joined with " | "); an area shipped by the pack in another way
   (``kind`` done in the transcriptions: the title buttons) has the transcription's Estonian; a copy of an official
   variant's wordless art has none;
 - ``approved``: the review tool's approved text when its decision is newer, else the text the owner approved in the
@@ -92,8 +93,8 @@ class Recipes:
 
 
 def load_recipes(e2: bool = True) -> Recipes:
-    """Read tools/image_areas.py (what ships) and tools/image_e2*.py (approved and proposed renders). Needs Pillow
-    (the dev group); no game files. A shipped-recipe module that fails to import raises: the mirror must not guess
+    """Read tools/image_areas.py and tools/image_picks.py (what ships) and tools/image_e2*.py (approved and proposed
+    renders). Needs Pillow (the dev group); no game files. A shipped-recipe module that fails to import raises: the mirror must not guess
     what ships. An E2 module that fails is noted, and the E2 report's texts are used instead."""
     from sdvet.review.images import TOOLS, _tool_modules
 
@@ -107,6 +108,10 @@ def load_recipes(e2: bool = True) -> Recipes:
         word = getattr(area, "word", "") or ""
         if word:
             out.words[f"Text_{area.id}.png"] = word
+    import image_picks  # noqa: PLC0415 - the picked E2 renders that ship (they import every E2 recipe)
+
+    for p in image_picks.pieces():
+        out.words[p["file"]] = p["text"]
     if e2 and any(TOOLS.glob("image_e2_*.py")):
         try:
             import image_e2  # noqa: PLC0415

@@ -260,3 +260,19 @@
   is the consistency work's (the DB is not edited here).
 - "Approved on E2" marks the approved option by its page file: two areas of one region (anchors `r-<region>` and
   `r-<region>-2`) used to overwrite each other's index, so the wrong render was marked.
+
+## Owner picks that ship (2026-12-09)
+- A pick in the Images tab stores fingerprints, but only a recipe in git ships it. `tools/image_picks.py` `PICKS` is
+  that recipe for the E2 renders: per card, each source area it covers (the seasonal sheets, the four controllers)
+  with its E2 recipe and the picked option (position in `Recipe.options`, which are only appended, plus its text,
+  checked at build time). `make_textures.write_picks` renders each one from the clean base plus the E2 recipe on
+  every run, exactly as the E2 page does (`image_e2.render_option`; a game-font area `render_auto`, its English from
+  `image_areas_e`), one `Pick_<region>.png` EditImage patch per box (`TextArea.boxes()`, the keys the pick stored).
+  No render is copied from a page; a pick whose option errors, is blank, keeps the English, was replaced or has no
+  clean base stops the build.
+- `review.images.recipe_patches` (card status), `images_sync` (the shipped words) and `image_fingerprints`
+  (`recipe_module` `image_picks`, its recipe hash also covers the E2 group and clean-base modules) know the picks.
+- First round: 38 cards of the 2026-12-08/09 picks, every piece matching its stored fingerprint. Left out: cards with
+  an open change request; picks of an older page (B, E: `image_candidates` renders with no E2 recipe that gives
+  their pixels, or no clean base) and E2-report approvals with no stored fingerprint, which need a pick of an E2
+  render first.
