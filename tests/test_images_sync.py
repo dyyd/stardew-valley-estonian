@@ -256,13 +256,18 @@ def test_committed_images_json_matches_the_shipped_recipes():
     recipes overlapping it draw: a recipe changed without re-syncing and re-exporting fails here."""
     sys.path.insert(0, str(ROOT / "tools"))
     import image_areas  # noqa: PLC0415
+    import image_picks  # noqa: PLC0415
 
-    shipped = [a for a in image_areas.AREAS if not getattr(a, "owner", ()) and getattr(a, "word", "")]
+    # (asset, box, words) of every shipped patch: the text areas and the owner's picked E2 renders
+    shipped = [(a.asset, b, a.word) for a in image_areas.AREAS if not getattr(a, "owner", ()) and getattr(a, "word", "")
+               for b in a.boxes()]
+    shipped += [(p["target"], (x, y, x + w, y + h), images_sync.readable(p["text"]))
+                for p in image_picks.pieces() for x, y, w, h in [p["area"]]]
     areas = json.loads((ROOT / "data" / "translations" / "images.json").read_text(encoding="utf-8"))["areas"]
     checked = 0
     for key, a in areas.items():
-        asset, rect = im.parse_region(key)
-        words = {r.word for r in shipped if r.asset == asset and any(im.overlap(rect, b) for b in r.boxes())}
+        regs = [im.parse_region(g) for g in [key, *(a.get("regions") or [])]]
+        words = {w for asset, b, w in shipped if any(asset == ga and im.overlap(gr, b) for ga, gr in regs)}
         if a["status"] == "in_pack" and a.get("source") == "recipe":
             assert set(a["et"].split(" | ")) == words, key
             checked += 1
