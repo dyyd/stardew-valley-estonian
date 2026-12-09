@@ -298,3 +298,16 @@
   hints (the Ü gets one more row, approved as a rebuild) and the blank Müsteerium render (the #82 regression).
 - Fishing help: both the PC card and the mobile card already carry the owner's "Vajuta" wording; `sdvet.consistency`
   has no image-text finding for them.
+
+## Clean bases for the last eight cards (2026-12-09)
+- The Images tab's `clean_missing` listed eight non-keep cards without a clean base: the two SALE tags (one with a
+  copy 64 px right), the bathhouse door sign, the lit T button (four seasons) and four single-letter jugs. They now
+  have `image_clean` recipes (`image_clean_interior`, `image_clean_town`) and E2 recipes (`image_e2_interior`,
+  `image_e2_town`), and nothing shipped changed (`make_textures --db`: every piece still matches).
+- The old page-E renders of the two SALE tags cannot be reproduced: the automatic cut put the three letters at the
+  plate's left edge over its frame and left a stray bar. The E2 options draw ALE in en's own A, L and E on the clean
+  plate, centred either way round (9 px of letters on 14).
+- Letters: K for both goat-milk jugs is tr-TR's K (the large jug's stem shares en's G column, so its base clears that
+  column too); the two milk jugs get a hand-drawn four-row P in the jug's own letter colours (no variant draws one);
+  N for the bathhouse is hu-HU's N; P on the T button is tr-TR's B without its bowl (glyph_build.derive).
+- The Milk jug's column shading under the M is the variants' majority (flagged `uncertain` on the clean page).

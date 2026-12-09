@@ -77,3 +77,32 @@ def test_egg_n_has_the_diagonal_from_the_top_left():
     assert top == [0, 3]  # stems only in the first row
     second = sorted(x for x, y in px if y == min(yy for _, yy in px) + 1)
     assert second == [0, 1, 3]  # the diagonal starts at the top left
+
+
+# --- the eight cards that had no clean base (owner review 2026-12-09) --------------------------------------------
+
+NEW_BASES = [
+    "Maps/townInterior@164,1047,24,8", "Maps/townInterior@228,1047,24,8", "Maps/townInterior@196,1015,24,8",
+    "Maps/bathhouse_tiles@146,211,11,12",
+    *(f"Maps/{s}_town@197,1129,7,5" for s in ("fall", "spring", "summer", "winter")),
+    "Maps/springobjects@103,295,5,6", "Maps/springobjects@181,536,7,6", "Maps/springobjects@262,121,5,5",
+    "Maps/springobjects@70,295,5,6",
+]
+
+
+def test_the_cards_without_a_clean_base_have_one_and_an_e2_recipe():
+    import image_clean
+    bases = image_clean.by_region()
+    covered = e2.covered(e2.recipes())
+    for region in NEW_BASES:
+        assert region in bases, region
+        assert region in covered, region  # the second ALE sign through the first one's copy
+
+
+def test_the_hand_drawn_p_letters_are_four_rows_with_the_jugs_colours():
+    import image_clean_interior as ci
+    for alphabet, colours in ((interior.MILK_P, ci.MILK_INKS), (interior.IRIDIUM_P, ci.IRIDIUM_INKS)):
+        letter, how = alphabet.get(None, "P")
+        px = letter.glyph.px
+        assert {y for _, y in px} == {-3, -2, -1, 0}, how
+        assert {px[p] for p in px} <= set(colours), how

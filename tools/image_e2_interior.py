@@ -10,6 +10,7 @@ from make_textures import Glyph
 from image_text import Letter
 from image_text import Src, TextArea, mirror, part, union
 import image_areas_e
+from image_clean_interior import GOAT_INKS, IRIDIUM_INKS, MILK_INKS, SALE_INK
 
 TOWN_INTERIOR = "Maps/townInterior"
 
@@ -568,4 +569,64 @@ RECIPES = RECIPES_BOARDS + [
                 "they fill the 12 rows inside the frame, so Ä's dots have no room",
            review=Review(revised="smaller Ä dots and a taller Ä, the other letters one row shorter so the word is "
                                  "even (owner, round 3); N and D drawn as ja's neon tubes (round 2)")),
+]
+
+
+# --- the shop's SALE tags: SALE -> ALE (owner review 2026-12-09: new clean bases) ---------------------------------
+# 3x5 dark-blue capitals 1 px apart on the plate (x 169-182 of the first sign), ALE from en's own A, L and E. The
+# first sign has a copy 64 px to the right. The old page E put ALE at the plate's left edge with a stray bar after
+# it (the automatic cut), so it can't be matched pixel for pixel: these are drawn straight on the clean plate.
+ALE_NOTE = ("ALE in en's SALE letters on the clean plate (9 px of letters on a 14 px plate, so it is centred "
+            "either 3 px from the left and 2 from the right, or the other way round)")
+
+
+def ale_recipe(region: str, x: int, y: int, copies=()) -> Recipe:
+    box = (x, y, x + 14, y + 5)
+    letters = Alphabet([Src(TOWN_INTERIOR, "en", box, "SALE", y + 4, plain=True, inks=(SALE_INK,))], derive=False)
+    area = TextArea("e2-ale", TOWN_INTERIOR, box, y + 4, "ALE", letters, spacing=1, copies=copies,
+                    context=(x - 11, y - 8, x + 25, y + 12))
+    return Recipe(region, area, [Option("ALE", note="3 px free on the left, 2 on the right"),
+                                 Option("ALE", {"centre": x + 6.5}, note="2 px free on the left, 3 on the right")],
+                  room=(box,), note=ALE_NOTE)
+
+
+RECIPES += [
+    ale_recipe("Maps/townInterior@164,1047,24,8", 169, 1049, copies=((64, 0),)),
+    ale_recipe("Maps/townInterior@196,1015,24,8", 201, 1017),
+]
+
+
+# --- the milk and goat-milk jugs: one letter each (owner review 2026-12-09: new clean bases) -----------------------
+# Goat milk G -> K: tr-TR's K on both jugs (the large jug's K shares the stem column of en's G); Milk M -> P and
+# Iridium Milk M -> P: a P drawn in each jug's own letter colours (no variant draws a P there).
+GOAT_K = Alphabet([Src(SPRING, "tr-TR", (71, 295, 75, 300), "K", 299, plain=True, inks=GOAT_INKS)], derive=False)
+GOAT_K_LARGE = Alphabet([Src(SPRING, "tr-TR", (103, 296, 109, 301), "K", 300, plain=True,
+                             inks=(GOAT_INKS[0], GOAT_INKS[1], (130, 109, 96, 255)))], derive=False)
+
+
+def hand_p(rows: list[str], colours: dict) -> "Alphabet":
+    px = {(x, y - len(rows) + 1): colours[c] for y, r in enumerate(rows) for x, c in enumerate(r) if c != "."}
+    return Alphabet([], build={"P": ("a P drawn in the jug's letter colours", lambda g: Letter(Glyph(px), None))},
+                    derive=False)
+
+
+MILK_P = hand_p(["aab.", "a..c", "abb.", "a..."], {"a": MILK_INKS[0], "b": MILK_INKS[1], "c": MILK_INKS[2]})
+IRIDIUM_P = hand_p(["aaa.", "a..a", "aaa.", "c..."], {"a": IRIDIUM_INKS[0], "c": IRIDIUM_INKS[2]})
+JUG_NOTE = "single-letter item: {} -> {}; alternative: keep {}"
+RECIPES += [
+    Recipe("Maps/springobjects@70,295,5,6",
+           TextArea("e2-goat", SPRING, (71, 295, 75, 300), 299, "K", GOAT_K, centre=72.5, context=(64, 288, 80, 306)),
+           [Option("K")], room=((71, 295, 75, 300),), note=JUG_NOTE.format("Goat Milk G(oat)", "K(itse)", "G")),
+    Recipe("Maps/springobjects@103,295,5,6",
+           TextArea("e2-goat-large", SPRING, (103, 296, 109, 301), 300, "K", GOAT_K_LARGE, centre=105,
+                    context=(96, 288, 112, 306)),
+           [Option("K")], room=((103, 296, 109, 301),), note=JUG_NOTE.format("Large Goat Milk G", "K", "G")),
+    Recipe("Maps/springobjects@262,121,5,5",
+           TextArea("e2-milk", SPRING, (262, 121, 267, 126), 124, "P", MILK_P, centre=264.5,
+                    context=(256, 114, 272, 130)),
+           [Option("P")], room=((262, 121, 267, 126),), note=JUG_NOTE.format("Milk M(ilk)", "P(iim)", "M")),
+    Recipe("Maps/springobjects@181,536,7,6",
+           TextArea("e2-iridium-milk", SPRING, (181, 537, 186, 541), 540, "P", IRIDIUM_P, centre=183.5,
+                    context=(174, 530, 192, 546)),
+           [Option("P")], room=((181, 537, 186, 541),), note=JUG_NOTE.format("Iridium Milk M", "P(iim)", "M")),
 ]

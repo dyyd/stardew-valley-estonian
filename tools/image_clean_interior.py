@@ -80,3 +80,46 @@ RECIPES += [
     ], revised="new clean base (owner review 2026-12-08): no letter pixels left on the paper"),
 ]
 
+
+
+# --- the shop's SALE tags (owner review 2026-12-09: the old page E clears per render and has no clean base) -------
+# A small plate on the shelf edge: SALE in dark blue (3x5 letters) on the pale plate colour; the plate's frame,
+# top highlight and bottom row stay. The same three signs (the first has a copy 64 px to the right).
+SALE_INK = (59, 63, 112, 255)
+
+
+def sale_tag(region: str, x: int, y: int) -> Clean:
+    """``x``, ``y``: the plate's top-left letter pixel (the region's x + 5, y + 2)."""
+    box = (x, y, x + 14, y + 5)
+    return Clean(region, [Hole(box, colours=(SALE_INK,)), Fill(box, PLATE, holes_only=True)])
+
+
+RECIPES += [
+    sale_tag("Maps/townInterior@164,1047,24,8", 169, 1049),
+    sale_tag("Maps/townInterior@228,1047,24,8", 233, 1049),
+    sale_tag("Maps/townInterior@196,1015,24,8", 201, 1017),
+]
+
+# --- the milk and goat-milk jugs' size letters (owner review 2026-12-09: no clean bases) ------------------------
+# One letter on each jug's body. The body is flat bone white (the goat jugs) or shaded by column (the gold milk jug
+# and the purple iridium jug); the official variants draw other letters over the same body, so the art under a
+# letter is what most of them show there.
+BONE = (255, 255, 248, 255)
+GOAT_INKS = ((86, 67, 82, 255), (150, 129, 102, 255), (226, 199, 165, 255))  # the G's dark strokes and its shades
+MILK_INKS = ((152, 70, 0, 255), (169, 56, 56, 255), (211, 59, 59, 255), (158, 118, 50, 255))
+IRIDIUM_INKS = ((255, 216, 237, 255), (236, 127, 255, 255), (206, 175, 192, 255), (231, 196, 215, 255))
+RECIPES += [
+    # small goat milk jug: the G's pixels in the bone-white body (no variant keeps a pixel there)
+    Clean("Maps/springobjects@70,295,5,6", [Hole((71, 295, 75, 300), colours=GOAT_INKS),
+                                            Fill((71, 295, 75, 300), BONE, holes_only=True)]),
+    # large goat milk jug: the beige shoulder row above the white body, then the bone-white body, also under the
+    # letter's stem on the body's left (every variant's stem is there; the K of tr-TR and ru-RU draws no pixel on
+    # the shoulder row, so that row's colour is the beige)
+    Clean("Maps/springobjects@103,295,5,6", [Fill((104, 295, 109, 296), (103, 295)),
+                                             Fill((103, 296, 104, 300), BONE), Fill((104, 296, 109, 301), BONE)]),
+    Clean("Maps/springobjects@262,121,5,5", [Vote((262, 121, 267, 126), inks=MILK_INKS)],
+          uncertain="the column shading under the M comes from the variants' majority (every variant draws its own "
+                    "letter over it); 1 px, the stem's top, is interpolated"),
+    # Iridium Milk: the M's rows 537-540; the rest of the jug (lid shadow, highlight dot) stays
+    Clean("Maps/springobjects@181,536,7,6", [Vote((181, 537, 186, 541), inks=IRIDIUM_INKS)]),
+]
