@@ -237,6 +237,8 @@ def test_to_ref_round_trip():
     for text in ("Kurz", "x A long enough English sentence. y", "nothing here", "Kurz und gut"):
         assert dbdump.from_ref(dbdump.to_ref(text, lines), lines) == text
     assert dbdump.to_ref("Kurz und gut", lines) == "Kurz und gut"  # short lines only as a whole value
+    # a one- or two-letter text is kept as it is: no game content, and an image row's reference never resolves
+    assert dbdump.to_ref("T", {"en": "T"}) == "T" and dbdump.to_ref("Tee", {"en": "Tee"}) == [{"ref": "en"}]
 
 
 # --- update check ----------------------------------------------------------------------------------------------
