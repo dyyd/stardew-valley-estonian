@@ -18,22 +18,22 @@ Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tege
 ## Edenemine
 
 <!-- progress:start -->
-| Kiht | **Tekst** (15 870 rida) | **Pildid tekstiga** (64) |
+| Kiht | **Tekst** (15 860 rida) | **Pildid tekstiga** (123 tõlkida) |
 |---|---|---|
 | **Tõlge** | | |
-| Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `██░░░░░░░░` 25% |
+| Tõlgitud: Claude Opus 5.5 (see tekst on pakis) | `██████████` 98% | `██████████` 98% |
 | Masintõlke mustandid (abiks tõlkijale): TartuNLP + TranslateGemma (en/de/ru) | `██████████` 97% | – |
 | **Automaatsed kontrollid** | | |
 | Kohustuslikud kontrollid: koodid, külge kleepunud käändelõpud, fondi tähed | `██████████` 98% | – |
-| Teine arvamus: Grok 4.7 | `█░░░░░░░░░` 7% | – |
+| Teine arvamus: Grok 4.7 (üle vaadatud read) | `██████████` 100% (2% puhul pakkus muudatust) | – |
 | Tähenduse kontroll: CometKiwi + tagasitõlge (TartuNLP et→en) | `██████████` 98% | – |
 | Loomulikkuse hinne: EstLLM-8B | `██████████` 98% | – |
 | **Inimesed** | | |
-| Inimene on üle lugenud | `█░░░░░░░░░` 5% | `░░░░░░░░░░` 0% |
+| Inimene on üle lugenud | `█░░░░░░░░░` 6% | `██████████` 98% |
 
 Iga rida loetakse eraldi: kihid on üksteisest sõltumatud ja tõlge tehakse mängu inglis-, saksa-, vene- ja prantsuskeelse teksti põhjal, masintõlke mustandid on vaid abiks.
 
-<sub>Uuendatud 2026-12-07 skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks (mängus või ülevaatustööriistas). Piltide nimekiri on failis [notes/images.json](notes/images.json).</sub>
+<sub>Uuendatud 2026-12-09 skriptiga `tools/progress.py`. Rida loetakse tõlgituks, kui pakk näitab seda eesti keeles; üle loetud tähendab, et inimene luges rea läbi ja kiitis heaks (mängus või ülevaatustööriistas). Pilt loetakse tõlgituks, kui pakk näitab eestikeelset versiooni, mille omanik piltide vahekaardil valis; 24 pilti jäävad teadlikult ingliskeelseks (kaubamärgid, logod). Piltide nimekiri on failis [data/translations/images.json](data/translations/images.json).</sub>
 <!-- progress:end -->
 
 ## Paigaldamine
