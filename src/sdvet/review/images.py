@@ -55,8 +55,9 @@ it directly in this format.
 Status (``derive_status``), from the real sources, in this order:
 
 1. ``in_pack``: a patch the build ships covers one of the card's regions, or the transcription says ``done``.
-   The patches are always worked out from the recipes in git (``tools/image_areas.py`` and
-   ``make_textures.VARIANT_PATCHES``: what ``tools/make_textures.py`` writes), never from the generated
+   The patches are always worked out from the recipes in git (``tools/image_areas.py``,
+   ``make_textures.VARIANT_PATCHES`` and the picked E2 renders of ``tools/image_picks.py``: what
+   ``tools/make_textures.py`` writes), never from the generated
    ``pack_assets/textures.json``, which exists on some machines only and can be older than the recipes, so every
    machine derives the same status (issue #76). A textures.json that differs from the recipes is reported in the
    notes ("stale: run tools/make_textures.py"). Whole-sheet loads (the title buttons) cover no particular area:
@@ -349,11 +350,20 @@ def recipe_patches() -> tuple[list[dict], str]:
                         "area": [b[0], b[1], b[2] - b[0], b[3] - b[1]], "id": area.id})
     for name, asset, _variant, w in make_textures.VARIANT_PATCHES:
         out.append({"file": name, "target": asset, "action": "EditImage", "area": [w[0], w[1], w[2] - w[0], w[3] - w[1]]})
+    try:
+        import image_picks  # noqa: PLC0415 - the picked E2 renders (they import every E2 recipe)
+
+        picks = image_picks.pieces()
+    except Exception as e:  # noqa: BLE001
+        return [], f"cannot read the picked E2 recipes (tools/image_picks.py): {e}"
+    for p in picks:
+        out.append({k: p[k] for k in ("file", "target", "action", "area", "id")})
     from sdvet.update_check import WHOLE_SHEETS  # noqa: PLC0415 - the sheets make_textures.py replaces whole
 
     for asset in WHOLE_SHEETS:  # make_textures.py saves each as <name>.png (TitleButtons.png)
         out.append({"file": asset.split("/")[-1] + ".png", "target": asset, "action": "Load", "area": None})
-    return out, "shipped patches from the recipes (tools/image_areas*.py, make_textures.VARIANT_PATCHES)"
+    return out, ("shipped patches from the recipes (tools/image_areas*.py, make_textures.VARIANT_PATCHES, "
+                 "tools/image_picks.py)")
 
 
 def textures_drift(patches: list[dict], textures: list[dict], path: Path) -> list[str]:

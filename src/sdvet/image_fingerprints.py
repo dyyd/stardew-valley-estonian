@@ -149,8 +149,10 @@ def fonts_version(content: Path | None) -> str:
 
 
 def recipe_module(file: str) -> str:
-    """The tool module holding the recipe of a packaged file (``Text_<id>.png``: the area's module; the title
-    buttons, language button and variant copies: make_textures)."""
+    """The tool module holding the recipe of a packaged file (``Text_<id>.png``: the area's module; ``Pick_*.png``:
+    tools/image_picks.py; the title buttons, language button and variant copies: make_textures)."""
+    if file.startswith("Pick_"):
+        return "image_picks"
     if not file.startswith("Text_"):
         return "make_textures"
     area_id = file[len("Text_"):-len(".png")]
@@ -165,7 +167,19 @@ def recipe_module(file: str) -> str:
 
 def recipe_version(file: str) -> str:
     mod = recipe_module(file)
+    if mod == "image_picks":  # the picked E2 recipe, drawn on the clean bases of tools/image_clean*.py
+        return _files_hash(("image_picks.py", *pick_recipe_files(file)), f"{file}\0".encode())
     return _files_hash((f"{mod}.py", "image_clean_inpack.py"), f"{file}\0".encode())
+
+
+def pick_recipe_files(file: str) -> tuple[str, ...]:
+    """The tool files a picked E2 render (``Pick_*.png``) is built from besides tools/image_picks.py: its E2 group
+    module and the clean-base modules."""
+    _tools()
+    import image_picks
+
+    group = next((image_picks.group_of(p["pick"]) for p in image_picks.pieces() if p["file"] == file), None)
+    return (*((f"{group}.py",) if group else ()), *sorted(p.name for p in TOOLS.glob("image_clean_*.py")))
 
 
 def source_version(content: Path | None, target: str | None, cache: dict | None = None) -> str:

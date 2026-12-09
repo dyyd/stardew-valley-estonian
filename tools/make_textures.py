@@ -8,7 +8,9 @@ Needs the fully unpacked game content (StardewXnbHack output, PNG files). Writes
 
 - ``LanguageButton.png`` (174x78): the "EESTI" button for the language menu, normal state on top, hover below;
 - ``TitleButtons.png`` (same size as vanilla ``Minigames/TitleButtons.png``): the vanilla sheet with only the
-  New/Load/Co-op/Exit/Back text replaced, every other pixel identical.
+  New/Load/Co-op/Exit/Back text replaced, every other pixel identical;
+- the official-variant copies (``VARIANT_PATCHES``), the text areas of ``tools/image_areas*.py`` (``Text_<id>.png``)
+  and the E2 renders the owner picked (``tools/image_picks.py``, ``Pick_<region>.png``), each drawn on its clean base.
 
 How it works: every vanilla variant draws the same button frame and only the text differs. For each button
 rectangle the pixels that are identical in ALL variants are frame/background ("unanimous"); every other pixel
@@ -588,6 +590,14 @@ def write_text_areas(content: Path, out: Path, areas: list | None = None) -> lis
     return entries
 
 
+def write_picks(content: Path, out: Path) -> list[dict]:
+    """The E2 renders the owner picked in the Images tab (tools/image_picks.py ``PICKS``), each drawn on its clean
+    base from its E2 recipe: one PNG and one EditImage entry per box."""
+    import image_picks
+
+    return image_picks.write_picks(content, out)
+
+
 def staging_dir(out: Path) -> Path:
     """Where a rebuild is made before it replaces ``out``: ``.<out name>.staging`` next to it (the Images tab shows a
     rebuild left there, sdvet.review.images)."""
@@ -626,6 +636,7 @@ def write_all(content: Path, out: Path, allow_changed: bool = False, approved: d
         img, area = variant_patch(content, asset, variant, window)
         save(img, name, asset, "EditImage", area)
     entries += write_text_areas(content, staging)
+    entries += write_picks(content, staging)
     (staging / "textures.json").write_text(json.dumps(entries, indent=2) + "\n", encoding="utf-8")
     try:
         check_fingerprints(content, staging, entries, allow_changed, approved)
