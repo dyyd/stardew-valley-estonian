@@ -458,10 +458,12 @@ def manifest() -> dict:
     }
 
 
-def prepare_textures(images: Path | None, assets: Path = PACK_ASSETS, allow_changed: bool = False) -> None:
+def prepare_textures(images: Path | None, assets: Path = PACK_ASSETS, allow_changed: bool = False,
+                     keep_approved: bool = False) -> None:
     """Rebuild the textures in ``assets`` from the recipes (tools/make_textures.py, needs the unpacked game PNGs in
     ``images``) and check them against the approved fingerprints (sdvet.image_fingerprints). Raises BuildError on a
-    difference unless ``allow_changed`` (local testing only)."""
+    difference unless ``allow_changed`` (local testing only). ``keep_approved``: a differing piece keeps the approved
+    pixels already in ``assets`` (or is left out), and its rebuild waits in the staging folder for review."""
     from sdvet import image_fingerprints as fp
 
     if images is None or not paths.has_images(images):
@@ -476,7 +478,7 @@ def prepare_textures(images: Path | None, assets: Path = PACK_ASSETS, allow_chan
         import make_textures  # noqa: PLC0415 - a tool (needs Pillow)
 
         try:
-            make_textures.write_all(images, assets, allow_changed)
+            make_textures.write_all(images, assets, allow_changed, keep_approved=keep_approved)
         except make_textures.TextureError as e:
             raise BuildError(f"image rebuild failed: {e}") from e
     mismatches = fp.verify_assets(assets) if (assets / "textures.json").exists() else []
@@ -1007,6 +1009,10 @@ def main(argv: list[str] | None = None) -> None:
     ap.add_argument("--allow-changed-images", action="store_true",
                     help="build even when a packaged image differs from its approved fingerprint, or without the "
                          "game PNGs to rebuild them (local testing only)")
+    ap.add_argument("--keep-approved-images", action="store_true",
+                    help="ship approved images only: a packaged image whose rebuild differs from its approved "
+                         "fingerprint keeps the approved version already in --assets (or is left out); the rebuild "
+                         "waits in the Images tab")
     a = ap.parse_args(argv)
     a.content = paths.game_content(a.content)
     groups = {g.strip() for g in a.groups.split(",") if g.strip()}
@@ -1022,7 +1028,7 @@ def main(argv: list[str] | None = None) -> None:
         a.images = a.content
         images = a.content if paths.has_images(a.content) else None
     try:
-        prepare_textures(images, a.assets, a.allow_changed_images)
+        prepare_textures(images, a.assets, a.allow_changed_images, a.keep_approved_images)
     except BuildError as e:
         raise SystemExit(f"error: {e}")
     write_pack(a.out, edits, a.assets, glyphs)
