@@ -32,16 +32,22 @@ def board_alphabet(ink) -> Alphabet:
     return Alphabet(BOARDS, swap={c: ink for c in (FISH_INK, FISH_LIT, MILK_INK, MEAT_INK) if c != ink})
 
 
-def board_recipe(region: str, box, base: int, ink, texts: list[str]) -> Recipe:
+def board_recipe(region: str, box, base: int, ink, texts: list[str], centred: float | None = None) -> Recipe:
+    """``centred``: the aisle word centred on the plate (owner, Images tab 2026-12-09: the first render sat right of
+    the middle); it is a new option after the first and replaces it."""
     area = TextArea("e2-" + texts[0].lower(), TOWN_INTERIOR, box, base, texts[0], board_alphabet(ink), spacing=1,
                     context=(box[0] - 6, box[1] - 5, box[2] + 6, box[3] + 5))
-    return Recipe(region, area, [Option(t) for t in texts])
+    opts = [Option(t) for t in texts]
+    if centred is not None:
+        opts[0].superseded = "owner (2026-12-09): not centred, too far right"
+        opts.append(Option(texts[0], {"centre": centred}, note="centred on the plate"))
+    return Recipe(region, area, opts)
 
 
 RECIPES_BOARDS = [
     board_recipe("Maps/townInterior@192,946,32,12", (198, 950, 219, 955), 954, FISH_INK, ["KALA"]),
-    board_recipe("Maps/townInterior@193,962,31,12", (198, 966, 220, 971), 970, MILK_INK, ["PIIM"]),
-    board_recipe("Maps/townInterior@194,978,29,12", (198, 982, 220, 987), 986, MEAT_INK, ["LIHA"]),
+    board_recipe("Maps/townInterior@193,962,31,12", (198, 966, 220, 971), 970, MILK_INK, ["PIIM"], centred=209),
+    board_recipe("Maps/townInterior@194,978,29,12", (198, 982, 220, 987), 986, MEAT_INK, ["LIHA"], centred=208.5),
 ]
 
 
@@ -354,6 +360,24 @@ ARCADE_SHORT_Ä = Alphabet(ARCADE.words, build={**ARCADE.build, "Ä": (
     "ja A one LED cell shorter, two of its stem cells as dots", _arcade_a_dots)})
 
 
+
+
+def _egg_n(g):
+    """A 4 px N with a two-row diagonal from the top left to the bottom right (owner, 2026-12-09: ru-RU's И
+    mirrored starts its diagonal in the last two rows, so the N read as two bars): stems, then ``##.#`` twice
+    and ``#.##`` twice, in the lettering's ink."""
+    ink = next(iter(g("U").glyph.px.values()))
+    rows = ["#..#", "##.#", "##.#", "#.##", "#.##", "#..#", "#..#"]
+    return Letter(Glyph({(x, y - 6): ink for y, r in enumerate(rows) for x, c in enumerate(r) if c == "#"}), None)
+
+
+def _with_n(alphabet: Alphabet) -> Alphabet:
+    """The alphabet with the new N (the older options keep rendering with the old one)."""
+    return Alphabet(alphabet.words, {**alphabet.build, "N": ("a 4 px N, diagonal from the top left (see _egg_n)", _egg_n)},
+                    derive=alphabet.derive, font=alphabet.font, swap=alphabet.swap)
+
+
+EGGS_NARROW_N, EGGS_WIDE_N = _with_n(EGGS_NARROW), _with_n(EGGS_WIDE)
 EGGS = TextArea("e2-eggs", COOP, (4, 307, 58, 317), 315, "VÄRSKED MUNAD", EGGS_NARROW, spacing=1, space=3,
                 context=(0, 302, 62, 321))
 
@@ -446,6 +470,9 @@ FLU_NOTE = ("New clean base: the paper without letter pixels (owner review 2026-
             "the poster's own hand (U en, O es, H ru, N from fr's M), then the smaller 3x4 hand on the paper only.")
 JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 
+EGGS_SUP = "owner (2026-12-09): the letters one pixel lower, and the N's diagonal starts too low on the left"
+COAL_SUP = "owner (2026-12-09): shift the text down a pixel, the umlaut of Ü reaches too high"
+
 RECIPES = RECIPES_BOARDS + [
     Recipe(FLU.region, replace(FLU.area, word="NOHU", letters=NOHU),
            [Option("NOHU"), Option("NOHU", {"spacing": 1}),
@@ -465,9 +492,14 @@ RECIPES = RECIPES_BOARDS + [
            note="Movie Ticket: T(icket) -> P(ilet), on the ticket's plain yellow middle, with en's orange drop "
                 "shade drawn under its bottom edges"),
     Recipe("Maps/coopTiles@0,305,61,15", EGGS,
-           [Option("VÄRSKED MUNAD", note="es/de/tr's 3 px letters: in en's 4 px letters it is 63 px for 53"),
-            Option("MUNAD", {"letters": EGGS_WIDE}, note="en's 4 px letters"),
-            Option("MUNAD", note="3 px letters")],
+           [Option("VÄRSKED MUNAD", note="es/de/tr's 3 px letters: in en's 4 px letters it is 63 px for 53",
+                   superseded=EGGS_SUP),
+            Option("MUNAD", {"letters": EGGS_WIDE}, note="en's 4 px letters", superseded=EGGS_SUP),
+            Option("MUNAD", note="3 px letters", superseded=EGGS_SUP),
+            Option("VÄRSKED MUNAD", {"base": 316, "letters": EGGS_NARROW_N},
+                   note="one pixel lower; the N's diagonal starts at the top left"),
+            Option("MUNAD", {"base": 316, "letters": EGGS_WIDE_N}, note="en's 4 px letters, one pixel lower, new N"),
+            Option("MUNAD", {"base": 316, "letters": EGGS_NARROW_N}, note="3 px letters, one pixel lower, new N")],
            room=((4, 307, 58, 317),)),
     Recipe("Maps/samshowtiles@16,157,78,29",
            TextArea("e2-pit", SAM, (67, 164, 94, 178), 173, "AUK", PIT, spacing=0, centre=80.5,
@@ -484,7 +516,9 @@ RECIPES = RECIPES_BOARDS + [
     Recipe("Maps/townInterior@288,770,32,14",
            TextArea("e2-coal", TOWN_INTERIOR, (290, 774, 310, 781), 779, "SÜSI", COAL, spacing=1,
                     centre=301.5, context=(284, 766, 324, 788)),
-           [Option("SÜSI")], note="the coal lump right of the word stays"),
+           [Option("SÜSI", superseded=COAL_SUP),
+            Option("SÜSI", {"base": 780}, note="one pixel lower: the dots of Ü stay on the plank")],
+           note="the coal lump right of the word stays"),
     Recipe("Maps/townInterior@97,864,50,11",
            TextArea("e2-bulletin", TOWN_INTERIOR, (105, 865, 139, 870), 869, "TEATED", BULLETIN, spacing=1,
                     context=(92, 859, 152, 878)),

@@ -461,6 +461,24 @@ def _ex_j(g):
     return union((tail, 0, 0), (i, 1, 0))
 
 
+def _ex_d(g):
+    # d: en o with its right side carried up as the stem (the o's top right corner pixel becomes plain ink)
+    o = g("o")
+    ink = o.glyph.px[(0, -2)]
+    px = dict(o.glyph.px)
+    for y in (-5, -4, -3):
+        px[(2, y)] = ink
+    return Letter(Glyph(px), o.src)
+
+
+def _ex_M(g):
+    # M: two stems with a V between them, drawn in the lettering's ink (7 columns, the capitals' 7 rows)
+    ink = g("E").glyph.px[(0, -6)]
+    rows = ["#.....#", "##...##", "#.#.#.#", "#..#..#", "#.....#", "#.....#", "#.....#"]
+    return Letter(Glyph({(x, y - 6): ink for y, r in enumerate(rows) for x, c in enumerate(r) if c == "#"}),
+                  g("E").src)
+
+
 EXPLORE = MovieAlphabet([], derive=False, swap={RU_BLACK: EXPLORE_DARK}, given={
     "E": ("en Exploring", _ex(EXPLORE_L1, 36, 41)),
     "l": ("en Exploring", _ex(EXPLORE_L1, 50, 51)),
@@ -481,7 +499,12 @@ EXPLORE = MovieAlphabet([], derive=False, swap={RU_BLACK: EXPLORE_DARK}, given={
     "m": ("m: en n with its right stem repeated", _ex_m),
     "k": ("k: en l's stem on ru ж's right half", _ex_k),
     "j": ("j: en i with en g's descender hook", _ex_j),
+    "d": ("d: en o with its right side carried up as the stem", _ex_d),
+    "M": ("M: two stems and a V between them, in the lettering's ink", _ex_M),
 })
+
+
+MAAD_SUP = "owner (2026-12-09): Avastame kirevat Maad (capital M, Maad for the world)"
 
 
 def exploring() -> Recipe:
@@ -499,12 +522,14 @@ def exploring() -> Recipe:
         Option("Avastame / elurikast maailma"),
         Option("Avastame / elurikast maailma", {"spacing": 0, "space": 3}, note="letters close together"),
         Option("Elurikas / maailm"),
-        Option("Avastame / kirevat maailma", note="owner (2026-12-08): try kirevat"),
-        Option("Avastame / kirevat maailma", {"spacing": 0, "space": 3},
+        Option("Avastame / kirevat maailma", note="owner (2026-12-08): try kirevat", superseded=MAAD_SUP),
+        Option("Avastame / kirevat maailma", {"spacing": 0, "space": 3}, superseded=MAAD_SUP,
                note="owner (2026-12-08): try kirevat; letters close together (1 px gaps do not fit)"),
-    ], clean=False, decided="Avastame kirevat maailma", room=((33, 804, 90, 824),),
-        review=Review(revised="owner: Avastame kirevat maailma (the last two options)",
-                      ask="which kirevat spacing? (only the close one fits the plate)", recommend="the close one"),
+        Option("Avastame / kirevat Maad", note="owner (2026-12-09): Avastame kirevat Maad"),
+        Option("Avastame / kirevat Maad", {"spacing": 0, "space": 3}, note="letters close together"),
+    ], clean=False, decided="Avastame kirevat Maad", room=((33, 804, 90, 824),),
+        review=Review(revised="owner (2026-12-09): Avastame kirevat Maad (the last three options)",
+                      ask="which line break and spacing?", recommend="the first one that fits"),
         note="no clean base: the plate is cleared of every letter pixel here; the plate holds about 55 pixels a line")
 
 
