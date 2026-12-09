@@ -100,6 +100,36 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "LooseSprites/ControllerMaps@20,586,226,246": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "fingerprint": "562df40a8db84d4f",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@25,14,463,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "fingerprint": "a7f4a6241f87f9c3",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@26,302,464,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "fingerprint": "33f3d9fbb83420fb",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@26,878,475,265": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "fingerprint": "f27e033cfbd223e1",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@248,586,240,246": {
+      "card": "LooseSprites/ControllerMaps@17,10,477,269",
+      "fingerprint": "b26ed25f0f239f30",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
     "LooseSprites/ControllerMaps@513,10,74,15": {
       "card": "LooseSprites/ControllerMaps@512,8,75,124",
       "file": "Text_gamepad-hint-a-move.png",
@@ -202,13 +232,13 @@
     "LooseSprites/ControllerMaps@598,76,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
       "file": "Text_gamepad-hint-b-menu.png",
-      "fingerprint": "4704f80dd1897b9b",
-      "recipe": "13b07b81e21a64f8",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "a0c5649595296e11",
+      "recipe": "b51d3af80d32ee05",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "e3f7c15dda367a46",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/ControllerMaps@598,298,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
@@ -224,13 +254,13 @@
     "LooseSprites/ControllerMaps@598,364,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
       "file": "Text_gamepad-hint-b-menu.png",
-      "fingerprint": "4704f80dd1897b9b",
-      "recipe": "13b07b81e21a64f8",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "a0c5649595296e11",
+      "recipe": "b51d3af80d32ee05",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "e3f7c15dda367a46",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/ControllerMaps@598,586,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
@@ -246,13 +276,13 @@
     "LooseSprites/ControllerMaps@598,652,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
       "file": "Text_gamepad-hint-b-menu.png",
-      "fingerprint": "4704f80dd1897b9b",
-      "recipe": "13b07b81e21a64f8",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "a0c5649595296e11",
+      "recipe": "b51d3af80d32ee05",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "e3f7c15dda367a46",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/ControllerMaps@598,874,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
@@ -268,13 +298,49 @@
     "LooseSprites/ControllerMaps@598,940,74,15": {
       "card": "LooseSprites/ControllerMaps@597,0,124,144",
       "file": "Text_gamepad-hint-b-menu.png",
-      "fingerprint": "4704f80dd1897b9b",
-      "recipe": "13b07b81e21a64f8",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "a0c5649595296e11",
+      "recipe": "b51d3af80d32ee05",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "e3f7c15dda367a46",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@692,182,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "fingerprint": "26fc4513022daa0b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@692,470,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "fingerprint": "26fc4513022daa0b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@692,758,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "fingerprint": "26fc4513022daa0b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/ControllerMaps@692,1046,100,12": {
+      "card": "LooseSprites/ControllerMaps@680,156,161,97",
+      "fingerprint": "26fc4513022daa0b",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/CraneGame@195,125,39,13": {
+      "card": "LooseSprites/CraneGame@195,127,37,15",
+      "fingerprint": "4855b163abfdc7ab",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/CraneGame@253,125,20,13": {
+      "card": "LooseSprites/CraneGame@253,127,20,12",
+      "fingerprint": "4feb0f3cdbc0bbd2",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/Cursors@0,438,10,10": {
       "card": "LooseSprites/Cursors@0,438,10,10",
@@ -309,6 +375,12 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "LooseSprites/Cursors@128,1367,127,14": {
+      "card": "LooseSprites/Cursors@128,1367,127,14",
+      "fingerprint": "7fcbad93e287fa49",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
     "LooseSprites/Cursors@144,440,15,8": {
       "card": "LooseSprites/Cursors@141,438,20,11",
       "file": "CursorsMailNew.png",
@@ -334,13 +406,13 @@
     "LooseSprites/Cursors@188,447,32,11": {
       "card": "LooseSprites/Cursors@187,437,65,20",
       "file": "Text_season-names-fall.png",
-      "fingerprint": "cc416a91e52c3428",
-      "recipe": "aad49819f1e3c871",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "6663300f535a99c8",
+      "recipe": "b699a4a2ea35bec5",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "9295cc1f07a6a72a",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/Cursors@207,409,18,9": {
       "card": "LooseSprites/Cursors@207,408,18,11",
@@ -444,13 +516,13 @@
     "LooseSprites/Cursors@318,37,37,9": {
       "card": "LooseSprites/Cursors@316,2,43,64",
       "file": "Text_day1-hint-b-menu.png",
-      "fingerprint": "640b2ec20c20cc86",
-      "recipe": "2450dee014e569dc",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "aef06672e771f210",
+      "recipe": "7970a726df9a9d36",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "9295cc1f07a6a72a",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/Cursors@319,412,19,5": {
       "card": "LooseSprites/Cursors@318,411,45,7",
@@ -466,13 +538,67 @@
     "LooseSprites/Cursors@342,412,21,5": {
       "card": "LooseSprites/Cursors@318,411,45,7",
       "file": "Text_journal-done.png",
-      "fingerprint": "9cbdcdde75c032e1",
-      "recipe": "88b2bcf6a37eb597",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "a725c37cf419b220",
+      "recipe": "0390674e8a1df26d",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "9295cc1f07a6a72a",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Cursors@363,87,58,17": {
+      "card": "LooseSprites/Cursors@363,87,58,23",
+      "fingerprint": "d975b406d1922d39",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Cursors@578,1793,62,28": {
+      "card": "LooseSprites/Cursors@576,1793,62,30",
+      "fingerprint": "398e087d43ab7f6f",
       "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "by": "owner-review"
+    },
+    "LooseSprites/Cursors@610,1912,76,32": {
+      "card": "LooseSprites/Cursors@610,1912,76,32",
+      "fingerprint": "422b6a9824c72df0",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Cursors@648,1334,40,61": {
+      "card": "LooseSprites/Cursors@645,1331,46,67",
+      "fingerprint": "af459f4ffe1cd8b0",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/JojaCDForm@5,8,304,38": {
+      "card": "LooseSprites/JojaCDForm@5,6,302,44",
+      "fingerprint": "99817aac85c58b33",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/JojaCDForm@23,57,79,15": {
+      "card": "LooseSprites/JojaCDForm@23,56,54,16",
+      "fingerprint": "af6e40a197c59914",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/JojaCDForm@23,117,123,15": {
+      "card": "LooseSprites/JojaCDForm@23,116,122,24",
+      "fingerprint": "b3ef0eeb32520ab4",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/JojaCDForm@24,89,122,13": {
+      "card": "LooseSprites/JojaCDForm@24,89,122,13",
+      "fingerprint": "297c5bc635e822d8",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/JojaCDForm@156,126,59,16": {
+      "card": "LooseSprites/JojaCDForm@152,117,159,25",
+      "fingerprint": "6560ec5eb168e97d",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/JojaCDForm@172,57,100,15": {
       "card": "LooseSprites/JojaCDForm@172,54,66,23",
@@ -484,6 +610,18 @@
       "source": "6c7423594ed7565a",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "LooseSprites/JojaCDForm@172,87,100,15": {
+      "card": "LooseSprites/JojaCDForm@172,87,80,15",
+      "fingerprint": "f16542a83d647c37",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "LooseSprites/JunimoNote@519,289,60,13": {
+      "card": "LooseSprites/JunimoNote@519,288,60,15",
+      "fingerprint": "6ae79919e59e9820",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "LooseSprites/Movies@17,514,89,54": {
       "card": "LooseSprites/Movies@17,514,88,54",
@@ -507,6 +645,42 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "LooseSprites/Movies@331,322,28,7": {
+      "card": "LooseSprites/Movies@331,322,28,12",
+      "fingerprint": "89cf322b7a73411d",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "LooseSprites/Movies@340,366,28,7": {
+      "card": "LooseSprites/Movies@331,322,28,12",
+      "fingerprint": "89cf322b7a73411d",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/Festivals@188,70,18,5": {
+      "card": "Maps/Festivals@181,65,39,14",
+      "fingerprint": "fcfaed6b1ed18c91",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/Festivals@434,230,31,9": {
+      "card": "Maps/Festivals@428,227,38,17",
+      "fingerprint": "d6549e770a30c678",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/coopTiles@4,307,54,10": {
+      "card": "Maps/coopTiles@0,305,61,15",
+      "fingerprint": "818ea367e5358d25",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/desert_festival_tilesheet@169,306,38,18": {
+      "card": "Maps/desert_festival_tilesheet@171,308,34,16",
+      "fingerprint": "c0cb5c4ec78b256c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/desert_festival_tilesheet_text@4,1,39,11": {
       "card": "Maps/desert_festival_tilesheet_text@4,2,39,11",
       "file": "Text_sign-desert-festival-challenge.png",
@@ -529,6 +703,12 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/fall_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "fingerprint": "1b8878ed87d20382",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/fall_town@94,1055,85,17": {
       "card": "Maps/fall_town@94,1055,85,17",
       "file": "Text_sign-cinema-movies-fall.png",
@@ -540,16 +720,22 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/fall_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "fingerprint": "f3a786776dcf29c0",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/fall_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-fall.png",
-      "fingerprint": "902f0e8c30c1dcc9",
-      "recipe": "43df1f1e7e390b03",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "92a4389a0c6ad764",
+      "recipe": "2bc30309fb97135b",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "bc6df3f49f6484e3",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/fall_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -562,6 +748,24 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/fall_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "fingerprint": "a5bad6c3ad39b7f5",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "Maps/fall_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "fingerprint": "3dafa6b91e28db78",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/samshowtiles@67,164,27,14": {
+      "card": "Maps/samshowtiles@16,157,78,29",
+      "fingerprint": "a0d03a5de8b376f2",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/spring_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
       "file": "Text_sign-railroad-spring.png",
@@ -572,6 +776,12 @@
       "source": "abb28105333b3d4b",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/spring_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "fingerprint": "51c92eaf7697cf93",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/spring_town@94,1055,85,17": {
       "card": "Maps/fall_town@94,1055,85,17",
@@ -584,16 +794,22 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/spring_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "fingerprint": "4ccfcfb8e3a6c7f9",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/spring_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-spring.png",
-      "fingerprint": "902f0e8c30c1dcc9",
-      "recipe": "33d02bb5659bd1b5",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "92a4389a0c6ad764",
+      "recipe": "c240b6115e5db328",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "04f572026f16d012",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/spring_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -606,6 +822,30 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/spring_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "fingerprint": "425b001e01955366",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "Maps/spring_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "fingerprint": "3dafa6b91e28db78",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/springobjects@277,532,6,8": {
+      "card": "Maps/springobjects@276,531,8,10",
+      "fingerprint": "6662b39a2d472d37",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/springobjects@294,121,5,4": {
+      "card": "Maps/springobjects@294,121,5,5",
+      "fingerprint": "94be807196d885e8",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/summer_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
       "file": "Text_sign-railroad-summer.png",
@@ -616,6 +856,12 @@
       "source": "d33accc3ba6c3202",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/summer_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "fingerprint": "e1361c3d49f4f9e7",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/summer_town@94,1055,85,17": {
       "card": "Maps/fall_town@94,1055,85,17",
@@ -628,16 +874,22 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/summer_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "fingerprint": "4ccfcfb8e3a6c7f9",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/summer_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-summer.png",
-      "fingerprint": "902f0e8c30c1dcc9",
-      "recipe": "ab001839a973e098",
-      "engine": "2c0f74e35435f311",
+      "fingerprint": "92a4389a0c6ad764",
+      "recipe": "b94eda29c83bbafa",
+      "engine": "060732375296c995",
       "fonts": "666cd8ba47fdbd32",
       "source": "d36ad7dc08c5c98f",
-      "approved": "2026-12-08",
-      "by": "seed: shipped before #81"
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/summer_town@258,10,29,10": {
       "card": "Maps/fall_town@258,8,29,15",
@@ -650,6 +902,102 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/summer_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "fingerprint": "616bbe1315722ce9",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "Maps/summer_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "fingerprint": "3dafa6b91e28db78",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/summer_town@437,629,25,8": {
+      "card": "Maps/summer_town@438,629,25,8",
+      "fingerprint": "7153a05bd89d9880",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@8,1006,90,28": {
+      "card": "Maps/townInterior@10,1010,86,23",
+      "fingerprint": "d355dcd12b97bee7",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@36,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "fingerprint": "3774f6995c2b4d1c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@84,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "fingerprint": "3774f6995c2b4d1c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@105,865,34,5": {
+      "card": "Maps/townInterior@97,864,50,11",
+      "fingerprint": "744b28b61aa6f1e2",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@132,689,41,12": {
+      "card": "Maps/townInterior@17,672,158,32",
+      "fingerprint": "3774f6995c2b4d1c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@145,434,12,6": {
+      "card": "Maps/townInterior@145,434,12,6",
+      "fingerprint": "400411671e86bb46",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@164,1047,24,8": {
+      "card": "Maps/townInterior@164,1047,24,8",
+      "fingerprint": "4e41ef52e6f6f69a",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@196,1015,24,8": {
+      "card": "Maps/townInterior@196,1015,24,8",
+      "fingerprint": "1c7cfd49686f9a7c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@198,950,21,5": {
+      "card": "Maps/townInterior@192,946,32,12",
+      "fingerprint": "ba215d88a8aeb68f",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@198,966,22,5": {
+      "card": "Maps/townInterior@193,962,31,12",
+      "fingerprint": "1a865c7ef697cf22",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@198,982,22,5": {
+      "card": "Maps/townInterior@194,978,29,12",
+      "fingerprint": "c30e30c92a6aa172",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@367,1042,50,13": {
+      "card": "Maps/townInterior@368,1042,48,13",
+      "fingerprint": "7fadae234c19e7c9",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Maps/townInterior@369,502,30,7": {
+      "card": "Maps/townInterior@368,497,31,12",
+      "fingerprint": "98ab5e2862007b1a",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/winter_outdoorsTileSheet@187,294,3,4": {
       "card": "Maps/fall_outdoorsTileSheet@176,288,16,30",
       "file": "Text_sign-railroad-winter.png",
@@ -660,6 +1008,12 @@
       "source": "ad724a16b9cee6c0",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/winter_town@54,909,86,32": {
+      "card": "Maps/fall_town@53,906,88,34",
+      "fingerprint": "2f7043bd928c64c4",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Maps/winter_town@94,1055,85,17": {
       "card": null,
@@ -672,6 +1026,12 @@
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
     },
+    "Maps/winter_town@117,974,25,10": {
+      "card": "Maps/fall_town@113,956,31,36",
+      "fingerprint": "bfcfb566c5b0cc45",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
     "Maps/winter_town@194,998,60,10": {
       "card": "Maps/fall_town@194,997,60,35",
       "file": "Text_sign-cinema-tickets-winter.png",
@@ -682,6 +1042,18 @@
       "source": "e5000d4eca53665a",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Maps/winter_town@258,914,41,43": {
+      "card": "Maps/fall_town@259,917,58,41",
+      "fingerprint": "ddcaaee2834d5ae1",
+      "approved": "2026-12-08",
+      "by": "owner-review"
+    },
+    "Maps/winter_town@374,909,86,32": {
+      "card": "Maps/fall_town@373,906,88,34",
+      "fingerprint": "3dafa6b91e28db78",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     },
     "Minigames/Intro@72,205,22,11": {
       "card": "Minigames/Intro@53,181,54,35",
@@ -836,6 +1208,48 @@
       "source": "92f33c510e78e6e9",
       "approved": "2026-12-08",
       "by": "seed: shipped before #81"
+    },
+    "Minigames/Xb1ProfileButton@8,196,57,87": {
+      "card": "Minigames/Xb1ProfileButton@0,187,74,116",
+      "fingerprint": "d56c951cf48976d2",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@203,83,66,10": {
+      "card": "Minigames/jojacorps@182,38,87,70",
+      "fingerprint": "4c170455cd6198ae",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@267,609,191,36": {
+      "card": "Minigames/jojacorps@267,609,191,36",
+      "fingerprint": "0ea28ffb36622f5c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@437,584,3,9": {
+      "card": "Minigames/jojacorps@426,582,32,14",
+      "fingerprint": "aeb04d7aa23e8ec4",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@455,584,3,9": {
+      "card": "Minigames/jojacorps@426,582,32,14",
+      "fingerprint": "ffdacc1ae771ec15",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@514,750,38,11": {
+      "card": "Minigames/jojacorps@509,743,82,25",
+      "fingerprint": "56e4f86671797048",
+      "approved": "2026-12-09",
+      "by": "owner-review"
+    },
+    "Minigames/jojacorps@779,617,187,18": {
+      "card": "Minigames/jojacorps@779,617,187,18",
+      "fingerprint": "532db99dacf8508c",
+      "approved": "2026-12-09",
+      "by": "owner-review"
     }
   }
 }
