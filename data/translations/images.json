@@ -417,9 +417,8 @@
     },
     "LooseSprites/Movies@34,805,55,18": {
       "action": "translate",
-      "status": "approved",
-      "et": "Elurikas / maailm",
-      "source": "review-tool"
+      "status": "in_pack",
+      "source": "none"
     },
     "LooseSprites/Movies@42,388,61,29": {
       "action": "keep",
@@ -429,7 +428,8 @@
     "LooseSprites/Movies@331,322,28,12": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none",
+      "et": "LIRTS",
+      "source": "recipe",
       "regions": [
         "LooseSprites/Movies@340,366,28,12"
       ]
@@ -529,7 +529,8 @@
     "Maps/bathhouse_tiles@146,211,11,12": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "N",
+      "source": "recipe"
     },
     "Maps/bathhouse_tiles@162,211,11,13": {
       "action": "keep",
@@ -672,7 +673,8 @@
     "Maps/fall_town@197,1129,7,5": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none",
+      "et": "P",
+      "source": "recipe",
       "regions": [
         "Maps/spring_town@197,1129,7,5",
         "Maps/summer_town@197,1129,7,5",
@@ -778,22 +780,26 @@
     "Maps/springobjects@70,295,5,6": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "K",
+      "source": "recipe"
     },
     "Maps/springobjects@103,295,5,6": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "K",
+      "source": "recipe"
     },
     "Maps/springobjects@181,536,7,6": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "P",
+      "source": "recipe"
     },
     "Maps/springobjects@262,121,5,5": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "P",
+      "source": "recipe"
     },
     "Maps/springobjects@276,531,8,10": {
       "action": "translate",
@@ -840,7 +846,8 @@
     "Maps/townInterior@164,1047,24,8": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none",
+      "et": "ALE",
+      "source": "recipe",
       "regions": [
         "Maps/townInterior@228,1047,24,8"
       ]
@@ -866,7 +873,8 @@
     "Maps/townInterior@196,1015,24,8": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "ALE",
+      "source": "recipe"
     },
     "Maps/townInterior@288,770,32,14": {
       "action": "translate",
