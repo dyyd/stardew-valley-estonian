@@ -297,9 +297,8 @@
     },
     "LooseSprites/JojaCDForm@24,89,122,13": {
       "action": "translate",
-      "status": "approved",
-      "et": "Sild",
-      "source": "review-tool"
+      "status": "in_pack",
+      "source": "none"
     },
     "LooseSprites/JojaCDForm@103,60,42,12": {
       "action": "keep",
@@ -418,7 +417,8 @@
     "LooseSprites/Movies@34,805,55,18": {
       "action": "translate",
       "status": "in_pack",
-      "source": "none"
+      "et": "Elurikas / maailm",
+      "source": "recipe"
     },
     "LooseSprites/Movies@42,388,61,29": {
       "action": "keep",
