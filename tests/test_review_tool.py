@@ -2,6 +2,9 @@
 
 import importlib.util
 import json
+import re
+import shutil
+import subprocess
 import threading
 import urllib.error
 import urllib.request
@@ -11,7 +14,7 @@ from pathlib import Path
 import pytest
 
 from sdvet.build import shipped_rows, shipped_text
-from sdvet.db import Store
+from sdvet.db import IMAGE_GROUP, Store
 from sdvet.review.api import FALLBACK_FORBIDDEN, REVIEWER, Review, chips, label
 from sdvet.review.server import make_server
 
@@ -89,6 +92,7 @@ def srv(db):
         except urllib.error.HTTPError as e:
             return e.code, json.loads(e.read())
 
+    get.base = base  # for the pages and nav.js (not JSON)
     yield get, post, ids, path
     server.shutdown()
     server.server_close()
@@ -575,3 +579,70 @@ def test_grouped_api(copies_db, tmp_path):
     finally:
         box["server"].shutdown()
         box["server"].server_close()
+
+
+# --- the tab bar (issue #112) -----------------------------------------------------------------------------------
+
+PAGES = {"/": "text", "/images": "images", "/consistency": "consistency"}
+
+
+def test_every_page_shows_the_tab_bar_with_every_tab(srv):
+    get, *_ = srv
+    for page, tab in PAGES.items():
+        with urllib.request.urlopen(get.base + page) as r:
+            html = r.read().decode()
+        assert f'<nav id="nav" data-tab="{tab}">' in html and '<script src="/nav.js"></script>' in html
+        assert "location.href=" not in html  # tabs are real links (middle-click, no dead buttons)
+    with urllib.request.urlopen(get.base + "/nav.js") as r:
+        js = r.read().decode()
+        assert r.headers["Content-Type"].startswith("text/javascript")
+    for page in PAGES:  # every tab is in the bar, so every page links every other page
+        assert f'href: "{page}"' in js
+
+
+def test_nav_counts_open_work_per_tab(srv):
+    get, post, ids, _ = srv
+    s, nav = get("/api/nav")
+    assert s == 200 and nav["text"] == {"todo": len(ROWS) - 1, "total": len(ROWS)}  # Yara's line is proofread
+    assert nav["images"] is None  # no image folder
+    assert nav["consistency"] == {"open": None}  # the check has not run: the bar never waits for it
+    get("/api/consistency/groups")
+    assert get("/api/nav")[1]["consistency"]["open"] == 0  # no inconsistent group in these rows
+    assert post({"id": ids[("Strings/UI", "Btn_Go")], "action": "approve"})[0] == 200
+    s, nav = get("/api/nav")
+    assert nav["text"]["todo"] == len(ROWS) - 2
+    assert nav["consistency"]["open"] is None  # a save made the cached check stale
+
+
+def test_tree_counts_text_lines_apart_from_the_read_only_image_rows(db):
+    path, _ = db
+    store = Store(path)
+    store.upsert_string("Maps/Village", "Maps/Village@1,1,4,4", "SIGN", {}, grp=IMAGE_GROUP)
+    t = Review(store).tree()
+    assert t["total"] == len(ROWS) + 1 and t["text_total"] == len(ROWS)
+    assert t["done"] == t["text_done"] == 1
+
+
+def test_consistency_cached_never_runs_the_check(db):
+    path, ids = db
+    store = Store(path)
+    review = Review(store)
+    assert review.consistency_cached() is None
+    rep = review.consistency_report()
+    assert review.consistency_cached() is rep
+    store.add_review(ids[("Strings/UI", "Coins")], "approve", "{0} münti", reviewer=REVIEWER)
+    assert review.consistency_cached() is None
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node not installed")
+@pytest.mark.parametrize("page", ["review.html", "images.html", "consistency.html", "nav.js"])
+def test_page_scripts_parse(tmp_path, page):
+    """The pages' scripts are valid JavaScript (a syntax slip leaves a blank page)."""
+    text = (ROOT / "src/sdvet/review" / page).read_text()
+    scripts = [text] if page.endswith(".js") else re.findall(r"<script>(.*?)</script>", text, re.S)
+    assert scripts
+    for n, js in enumerate(scripts):
+        f = tmp_path / f"{n}.js"
+        f.write_text(js)
+        res = subprocess.run(["node", "--check", str(f)], capture_output=True, text=True)
+        assert res.returncode == 0, res.stderr

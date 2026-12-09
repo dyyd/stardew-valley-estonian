@@ -703,3 +703,15 @@ def test_options_of_a_round_newer_than_the_pick_stay_pickable():
     im.mark_superseded([area], settled=True)
     sup = {i["file"]: i["superseded"] for i in area["alternatives"]}
     assert sup == {"new.png": False, "before.png": True, "picked.png": False, "other.png": True, "old.png": True}
+
+
+def test_nav_counts_the_areas_that_wait_for_the_owner(srv):
+    """The tab bar on every page (issue #112): WIP areas wait for the owner; a pick takes the area out."""
+    call, _, _ = srv
+    st, nav = call("/api/nav")
+    assert st == 200 and nav["images"] == {"wip": 1, "deferred": 1, "total": 6}
+    choice = {"page": "D", "file": "cand00.c0.png", "label": "SEIS"}
+    assert call("/api/images/feedback", {"area": f"{A}@40,0,10,5", "action": "approve", "choice": choice})[0] == 200
+    assert call("/api/nav")[1]["images"]["wip"] == 0
+    st, page = call("/images")
+    assert b'<nav id="nav" data-tab="images">' in page

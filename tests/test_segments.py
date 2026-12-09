@@ -349,3 +349,17 @@ def test_press_rendered_as_click_breaks_the_word_rule():
     assert g.expected == "Vajuta" and g.category == "ui" and not g.explained
     assert {m.vkey for m in g.members} == {"klõpsa", "klõpsake"}
     assert s.rule_hits(RULE, "Hold to fish", "Hoia kala püüdmiseks") is None
+
+
+def test_tab_open_count_for_the_tab_bar(tab):
+    """``open_count`` (the tab bar's Consistency count, issue #112) never runs the check: None until it has run for
+    the current DB, then the groups to decide; a decision takes the group out."""
+    t, _ = tab
+    assert t.open_count() is None
+    groups = t.groups()["groups"]
+    assert t.open_count() == len(groups) == 2
+    g = next(g for g in groups if g["en"] == "Cancel")
+    assert t.decide({"gid": g["gid"], "action": "accept", "reason": "both read fine"})[0] == 200
+    assert t.open_count() is None  # the decision changed the DB: stale until the tab runs the check again
+    t.groups()
+    assert t.open_count() == 1

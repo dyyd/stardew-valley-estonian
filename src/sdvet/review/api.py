@@ -244,6 +244,23 @@ class Review:
                 "Pass --content <unpacked dir> for the real fonts.",
                 "reviewer": REVIEWER}
 
+    def _consistency_stamp(self) -> tuple:
+        return (self.db.execute("SELECT MAX(id), COUNT(*) FROM reviews").fetchone()[:],
+                self.db.execute("SELECT MAX(id), COUNT(*) FROM candidates").fetchone()[:],
+                self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:],
+                self.db.execute("SELECT MAX(id), COUNT(*) FROM consistency_decisions").fetchone()[:],
+                self.db.execute("SELECT MAX(id), COUNT(*), COUNT(resolved) FROM image_feedback").fetchone()[:])
+
+    def consistency_cached(self):
+        """The consistency report if the cached one is current, else None: never runs the check (seconds), so the
+        tab bar's count (``/api/nav``) stays cheap."""
+        from sdvet.segments import ensure_schema
+
+        ensure_schema(self.db)
+        if self._consistency_cache is None or self._consistency_cache[0] != self._consistency_stamp():
+            return None
+        return self._consistency_cache[1]
+
     def tree(self) -> dict:
         """Reviewed/total per group, asset and character, groups in GROUPS order, assets alphabetical."""
         rows = self.db.execute(f"""SELECT COALESCE(s.grp, sdvet_group(s.asset)) g, s.asset, s.speaker,
@@ -264,7 +281,9 @@ class Review:
         out = sorted(groups.values(), key=lambda g: (order.get(g["group"], 99), g["group"]))
         for g in out:
             g["assets"] = sorted(g["assets"].values(), key=lambda a: a["asset"])
+        text = [r for r in rows if r["g"] != IMAGE_GROUP]  # image rows are proofread in the Images tab
         return {"groups": out, "total": len(rows), "done": sum(r["done"] for r in rows),
+                "text_total": len(text), "text_done": sum(r["done"] for r in text),
                 "speakers": [{"speaker": s, "total": t, "done": d} for s, (t, d) in sorted(speakers.items())]}
 
     # --- listing --------------------------------------------------------------------------------------------
@@ -433,11 +452,7 @@ class Review:
         from sdvet.segments import ensure_schema
 
         ensure_schema(self.db)
-        stamp = (self.db.execute("SELECT MAX(id), COUNT(*) FROM reviews").fetchone()[:],
-                 self.db.execute("SELECT MAX(id), COUNT(*) FROM candidates").fetchone()[:],
-                 self.db.execute("SELECT COUNT(*), MAX(id), TOTAL(LENGTH(en)) FROM strings").fetchone()[:],
-                 self.db.execute("SELECT MAX(id), COUNT(*) FROM consistency_decisions").fetchone()[:],
-                 self.db.execute("SELECT MAX(id), COUNT(*), COUNT(resolved) FROM image_feedback").fetchone()[:])
+        stamp = self._consistency_stamp()
         if self._consistency_cache is None or self._consistency_cache[0] != stamp:
             rep = consistency.check_store(self.store, near=True)
             self._consistency_cache = (stamp, rep, rep.by_row())

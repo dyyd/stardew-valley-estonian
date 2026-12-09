@@ -113,7 +113,7 @@
 <header>
   <div class="top">
     <h1>Eesti keel: images</h1>
-    <a href="/" class="small">← text proofreading</a>
+    <nav id="nav" data-tab="images"></nav>
     <span id="total" class="small muted"></span>
   </div>
   <div id="counts" class="counts"></div>
@@ -121,7 +121,7 @@
     <input id="q" type="search" placeholder="Search area id, English, Estonian, comments  (/)">
     <label class="f">Sheet <select id="f-sheet"><option value="">all</option></select></label>
     <label class="f">Phase <select id="f-phase"><option value="">all</option></select></label>
-    <label class="f"><input id="f-open" type="checkbox"> Open feedback</label>
+    <label class="f" title="Areas with feedback the image agents have not closed yet (your picks and requests wait there until an agent applies and closes them)"><input id="f-open" type="checkbox"> Open feedback</label>
     <label class="f" title="Only areas that are new, changed, changed upstream or removed since the last release"><input id="f-since" type="checkbox"> Since last release</label>
     <label class="f" title="Show the originals and every Estonian alternative on all cards"><input id="f-alts" type="checkbox"> Show alternatives</label>
     <label class="f" title="Also show the options of older rounds and the unpicked options of areas that are already picked (hidden by default; sdvet.images_prune archives their files)"><input id="f-old" type="checkbox"> Include old rounds</label>
@@ -131,6 +131,7 @@
 <main id="cards"><p class="muted">Loading…</p></main>
 <div id="zoom"><div class="cap" id="zcap"></div><img id="zimg" alt=""><span id="zcrop" class="crop"></span></div>
 <div id="toast"></div>
+<script src="/nav.js"></script>
 <script>
 "use strict";
 const S = { data: null, status: "", shown: [], rendered: 0, expanded: new Set(), all: false, old: false };
@@ -201,7 +202,10 @@ async function init() {
   });
   $("zoom").addEventListener("click", () => $("zoom").classList.remove("on"));
   $("cards").addEventListener("click", onClick);
+  // links to another view of this page (#status=wip from the empty state, #card=... from the other tabs)
+  addEventListener("hashchange", () => { const c = readHash(); $("f-sheet").value = S.sheet; $("f-phase").value = S.phase; show(c); });
   new IntersectionObserver(es => { if (es[0].isIntersecting) more(); }, {rootMargin: "800px"}).observe(sentinel());
+  if (window.Nav) await Nav.ready;  // the empty state names the other tabs' open work
   show(card);
 }
 function sentinel() { let s = $("sentinel"); if (!s) { s = document.createElement("div"); s.id = "sentinel";
@@ -245,7 +249,7 @@ function show(focus) {
   renderCounts();
   S.shown = families(S.data.cards.filter(matches));
   S.rendered = 0;
-  $("cards").innerHTML = S.shown.length ? "" : `<p class="muted">No image area matches.</p>`;
+  $("cards").innerHTML = S.shown.length ? "" : emptyHtml();
   if (focus) {
     const i = S.shown.findIndex(f => f.cards.some(c => c.id === focus));
     if (i >= 0) { while (S.rendered <= i) more();
@@ -253,6 +257,23 @@ function show(focus) {
       if (el) { el.classList.add("hl"); el.scrollIntoView(); } return; }
   }
   more();
+}
+// Nothing matches (issue #112): say why, and where the open work is instead of an empty page.
+function emptyHtml() {
+  const d = S.data, n = d.counts[S.status] ?? null, label = d.status_text[S.status];
+  const filtered = $("q").value.trim() || $("f-sheet").value || $("f-phase").value || $("f-open").checked || $("f-since").checked;
+  const lines = [];
+  if (S.status && n === 0) lines.push(`<b>No image area is “${esc(label)}” now.</b>` +
+    (S.status === "wip" ? " Nothing here waits for your pick: an area comes back here when the image agents post new options or a text does not fit." : ""));
+  else lines.push(`<b>No image area matches${filtered ? " these filters" : ""}.</b>` + (filtered ? ` <a href="#" data-clear="1">Clear the filters</a>` : ""));
+  const other = [];
+  if (S.status !== "wip" && d.counts.wip) other.push(`<a href="#status=wip">${d.counts.wip} WIP / needs owner</a>`);
+  if (S.status !== "deferred" && d.counts.deferred) other.push(`<a href="#status=deferred">${d.counts.deferred} deferred</a> (set aside earlier)`);
+  const nav = window.Nav ? Nav.counts : {};
+  if (nav.consistency) other.push(`<a href="/consistency">${nav.consistency} consistency groups</a> to decide`);
+  if (nav.text) other.push(`<a href="/">${nav.text} text lines</a> to proofread`);
+  if (other.length) lines.push("Open work elsewhere: " + other.join(" · "));
+  return `<div class="card">${lines.map(l => `<p>${l}</p>`).join("")}</div>`;
 }
 function more() {
   if (!S.data || S.rendered >= S.shown.length) return;
@@ -293,7 +314,8 @@ function mainRow(c) {
   if (!a) return "";
   const clean = a.clean.length ? fig(a.clean[0], {head: "clean base", label: ""}) : empty("clean base", "no clean base yet");
   const act = a.active.length ? a.active.map((i, n) => fig(i, {head: n ? "" : (c.status === "in_pack" ? "in pack" : "picked"),
-                                                            label: i.state === "in pack" ? "" : i.label, kind: "active"})).join("")
+                                                            label: i.state === "in pack" ? "" : i.label === i.state ? (i.caption || "") : i.label,
+                                                            kind: "active"})).join("")
     : empty(c.status === "in_pack" ? "in pack" : "picked", c.status === "in_pack" ? "no pack image on this machine" :
             c.texts.decided ? `nothing picked yet (decided text: ${c.texts.decided})` : "nothing picked yet");
   return `<div class="row main">${clean}<span class="arrow">→</span>${act}</div>`;
@@ -332,12 +354,13 @@ function cardHtml(c) {
   const t = c.texts;
   const st = `<span class="badge" style="background:${sc(c.status)}">${esc(S.data.status_text[c.status])}</span>`;
   const flags = c.flags.map(f => `<span class="pill warn">${esc(f)}</span>`).join("");
-  const open = c.open ? `<span class="pill open">${c.open} open</span>` : "";
+  const open = c.open ? `<span class="pill open" title="feedback the image agents have not closed yet">${c.open} open</span>` : "";
   const noclean = c.clean_missing ? `<span class="pill">no clean base yet</span>` : "";
   const fpBad = (c.fingerprints || []).filter(x => x.status !== "approved");
   const fpPill = fpBad.length ? `<span class="pill bad" title="${esc(fpBad.map(x => x.key + ": " + x.causes.join("; ")).join("\n"))}">rebuild differs from the approved image</span>` : "";
-  const rel = c.release && c.release.category !== "unchanged"
-    ? `<span class="pill warn">${esc(RELEASE_TEXT[c.release.category])} since ${esc(c.release.previous || "no release yet")}</span>` : "";
+  // with no release yet every area is "new": no pill then (the filter still works)
+  const rel = c.release && c.release.category !== "unchanged" && c.release.previous
+    ? `<span class="pill warn">${esc(RELEASE_TEXT[c.release.category])} since ${esc(c.release.previous)}</span>` : "";
   const rows = [["English", t.en], ["Decided", t.decision === "keep" ? "keep English" : t.decided],
                 ["Proposal", t.proposal !== t.decided ? t.proposal : ""], ["Alternatives", (t.alternatives || []).join(" · ")], ["Note", t.note]]
     .filter(([, v]) => v).map(([k, v]) => `<b>${k}</b><span>${esc(v)}</span>`).join("");
@@ -401,6 +424,8 @@ function threadHtml(c) {
 
 // --- events
 async function onClick(e) {
+  if (e.target.closest("[data-clear]")) { e.preventDefault(); history.replaceState(null, "", "#"); readHash();
+    $("f-sheet").value = ""; $("f-phase").value = ""; return show(); }
   const img = e.target.closest(".px");
   if (img) return zoom(img);
   const b = e.target.closest("[data-act]");
@@ -438,6 +463,7 @@ async function send(c, body) {
   const counts = (await api("/api/images?limit=0")).data;
   S.data.counts = counts.counts;
   renderCounts();
+  if (window.Nav) Nav.set("images", counts.counts.wip);
   const el = document.getElementById("c-" + c.id);
   el.outerHTML = cardHtml(data.card);
   toast(`saved: ${body.choice ? "picked " + body.choice.label : ACT[body.action]}` + (data.decisions_written ? " · decisions.json updated" : ""));

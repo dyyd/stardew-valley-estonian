@@ -12,6 +12,9 @@ Smasher players, so the check accepts them (``sdvet.textmode.allowed_chars``).
 
 API (all JSON; the page in ``review.html`` is the only client):
 
+- ``GET /api/nav``: open work per tab for the tab bar every page shows (``nav.js``, issue #112): ``text`` (lines
+  not proofread), ``images`` (WIP and deferred areas, null without an image folder), ``consistency`` (groups to
+  decide, null until the check has run for the current DB).
 - ``GET /api/meta``: groups, characters, score signals, font-check source.
 - ``GET /api/tree``: reviewed/total per group, asset and character.
 - ``GET /api/list?mode=browse|queue&offset=&limit=&group=&asset=&speaker=&q=&unreviewed=1&flagged=1&grok=1&low=signal:value
@@ -82,6 +85,7 @@ from sdvet.db import Store
 from sdvet.review.api import PAGE, Review, dumps
 from sdvet.review.consistency_tab import ConsistencyTab
 from sdvet.review.images import ImageSet, Images
+from sdvet.review.images import counts as image_counts
 
 STATIC = {".png": "image/png", ".html": "text/html; charset=utf-8", ".json": "application/json; charset=utf-8"}
 IMAGE_FILTERS = ("status", "sheet", "phase", "open", "q", "since")
@@ -90,10 +94,24 @@ FILTERS = ("group", "asset", "speaker", "q", "unreviewed", "flagged", "grok", "l
            "stale")
 
 
+def nav_counts(review: Review, images: Images | None, tab: ConsistencyTab) -> dict:
+    """Open work per tab for the tab bar on every page (``nav.js``): text lines not proofread (image rows are
+    proofread in the Images tab), image areas that wait for the owner (WIP) and the deferred ones, consistency groups
+    to decide (null while the check's cached result is stale: the bar never waits for a fresh check)."""
+    t = review.tree()
+    out = {"text": {"todo": t["text_total"] - t["text_done"], "total": t["text_total"]}, "images": None,
+           "consistency": {"open": tab.open_count()}}
+    if images is not None:
+        c = image_counts(images.cards())
+        out["images"] = {"wip": c["wip"], "deferred": c["deferred"], "total": sum(c.values())}
+    return out
+
+
 def make_handler(review: Review, images: Images | None = None):
     page = resources.files("sdvet.review").joinpath("review.html").read_bytes()
     images_page = resources.files("sdvet.review").joinpath("images.html").read_bytes()
     consistency_page = resources.files("sdvet.review").joinpath("consistency.html").read_bytes()
+    nav_js = resources.files("sdvet.review").joinpath("nav.js").read_bytes()
     tab = ConsistencyTab(review)
 
     class Handler(BaseHTTPRequestHandler):
@@ -127,6 +145,10 @@ def make_handler(review: Review, images: Images | None = None):
                     self._images_get(path, qs)
                 elif path == "/favicon.ico":
                     self._send(b"", "image/x-icon", 204)
+                elif path == "/api/nav":
+                    self._json(nav_counts(review, images, tab))
+                elif path == "/nav.js":
+                    self._send(nav_js, "text/javascript; charset=utf-8")
                 elif path == "/api/meta":
                     self._json(review.meta())
                 elif path == "/api/tree":
