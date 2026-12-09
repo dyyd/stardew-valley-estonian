@@ -26,8 +26,8 @@
     "strings.speaker": "a character name read from the game files; sdvet.extract sets it again"
   },
   "referenced": {
-    "candidates": 2605,
-    "glossary": 389,
-    "reviews": 2
+    "candidates": 2538,
+    "glossary": 388,
+    "reviews": 1
   }
 }
