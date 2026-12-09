@@ -83,6 +83,9 @@ KNOWN = {
     # dates and who approved; no game text (the same values are committed in data/translations/image-fingerprints.json)
     "image_fingerprints": {"key", "card", "file", "fingerprint", "recipe", "engine", "fonts", "source", "approved",
                            "approved_by"},
+    # the owner's picks that ship (sdvet.pick_store): card and region ids, recipe and option positions, the option's
+    # Estonian text, the feedback row, date and who; no game text (committed in data/translations/image-picks.json)
+    "image_picks": {"card", "sources", "feedback", "picked", "picked_by"},
     # Consistency tab decisions (issue #90): the chosen Estonian, member rows as asset:key, the owner's reason and what
     # was applied; group_key and en (English) are stripped
     "consistency_decisions": {"id", "group_key", "action", "text", "en", "rows", "reason", "applied", "reviewer",

@@ -95,3 +95,11 @@ CREATE TABLE consistency_decisions (
     created TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 CREATE INDEX consistency_decisions_key ON consistency_decisions(group_key);
+CREATE TABLE image_picks (
+    card TEXT PRIMARY KEY,     -- the Images tab card id
+    sources TEXT NOT NULL,     -- JSON [{"region", "recipe", "option", "text"}]: E2 recipe region, its n-th recipe of
+                               -- that region, the option's position, the option's Estonian text
+    feedback INTEGER,          -- the image_feedback row of the pick
+    picked TEXT,               -- YYYY-MM-DD
+    picked_by TEXT
+);
