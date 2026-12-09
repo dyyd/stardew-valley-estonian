@@ -254,7 +254,17 @@ def restore(backup: str | Path, extracted: str | Path, out: str | Path) -> dict:
     stats = {"rows": {}, "not in the game files": 0, "English changed": 0, "unresolved references": 0}
     lines_of, by_key = {}, {}
 
+    notnulls: dict[str, set] = {}
+
+    def notnull(table):
+        if table not in notnulls:
+            notnulls[table] = {r[1] for r in db.execute(f'PRAGMA table_info("{table}")') if r[3]}
+        return notnulls[table]
+
     def insert(table, row):
+        for c in STRIPPED.get(table, ()):  # a stripped NOT NULL column (consistency_decisions.group_key) gets ""
+            if row.get(c) is None and c in notnull(table):
+                row[c] = ""
         cols = list(row)
         db.execute(f'INSERT INTO "{table}" ({", ".join(chr(34) + c + chr(34) for c in cols)}) '
                    f'VALUES ({", ".join("?" * len(cols))})', [row[c] for c in cols])
