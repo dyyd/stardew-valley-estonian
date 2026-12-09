@@ -7,8 +7,8 @@ An Estonian (`et`) language pack for **Stardew Valley 1.6** on PC (Steam), built
 [SMAPI](https://smapi.io/). Most of the text is machine-assisted translation that is being
 proofread by a person, worst lines first. Expect rough spots and please report them.
 
-> Status: work in progress, not released yet. UI, items, quests, dialogue, cutscenes, mail and
-> signs are translated; some text drawn into images is still English (see [Caveats](#caveats)).
+> Status: first alpha (0.1.0-alpha.1). UI, items, quests, dialogue, cutscenes, mail, signs and the
+> text drawn into pictures are translated; two pictures are still English (see [Caveats](#caveats)).
 
 ## Progress
 
@@ -124,11 +124,9 @@ Follow these steps exactly; stop and report instead of guessing if any check fai
 
 ### Not translated (yet)
 
-- **Text drawn into pictures**: the community board heading ("Help Wanted"), calendar weekday
-  headings, the day-1 tutorial hints that slide in from the left, the journal's "NEW!" label,
-  season names and a few other `LooseSprites/Cursors` pieces, Junimo bundle notes, the Joja form,
-  Pierre's "High quality seeds" poster (a Billboard calendar picture), and signs painted into map tiles
-  (the sewer plate, the "dog" fence).
+- **Two pictures**: the Squid Fest sign and Pierre's seed poster on the calendar still show English;
+  they need tilted, hand-styled lettering. Every other picture with text (menus, signs on the maps,
+  posters, bundle notes, the Joja form) is in Estonian. Logos and brands keep their English on purpose.
 - **Personal names stay English**: characters (Linus, Pierre) and the brands Joja and Qi. They take
   ordinary Estonian endings (Pierre'i). Places, businesses, festivals and titles are translated
   (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" stays English. See

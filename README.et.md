@@ -8,8 +8,8 @@ Eestikeelne tõlge mängule **Stardew Valley 1.6**, arvutis (Steam). Tõlge on
 inimese poolt üle, kõige halvemad read kõigepealt. Konarlikke kohti tuleb ette, nii et palun anna
 neist teada.
 
-> Seis: pooleli, veel välja antud ei ole. Menüüd, esemed, ülesanded, dialoogid, vahestseenid, kirjad
-> ja sildid on tõlgitud. Osa piltidesse joonistatud tekstist on veel inglise keeles (vaata
+> Seis: esimene alfaversioon (0.1.0-alpha.1). Menüüd, esemed, ülesanded, dialoogid, vahestseenid,
+> kirjad, sildid ja piltidesse joonistatud tekst on tõlgitud; kaks pilti on veel inglise keeles (vaata
 > [Puudused](#puudused)).
 
 Arendusinfo (kuidas tõlge valmib, millised mudelid tõlkisid, väljalasete tegemine) on
@@ -87,11 +87,10 @@ Juhised tehisintellekti agendile, kes modi sinu eest paigaldab, on
 
 ### Veel tõlkimata
 
-- **Piltidesse joonistatud tekst**: kogukonna teadetetahvli pealkiri ("Help Wanted"), kalendri
-  nädalapäevade pealkirjad, esimese päeva õpetusvihjed, mis libisevad sisse vasakult, päeviku silt
-  "NEW!", aastaaegade nimed ja mõned teised `LooseSprites/Cursors` pildi tükid, junimode pakkide
-  märkmed, Joja ankeet ja kaardile maalitud sildid (Pierre'i "High quality seeds", kanalisatsiooni
-  luugi silt, aia "dog"-silt).
+- **Kaks pilti**: Kalmaaripeo silt ja Pierre'i seemneplakat kalendris on veel inglise keeles, sest
+  need vajavad kaldus, käsitsi joonistatud kirja. Kõik teised tekstiga pildid (menüüd, kaardisildid,
+  plakatid, junimode pakkide märkmed, Joja ankeet) on eesti keeles. Logod ja kaubamärgid jäävad
+  meelega inglise keelde.
 - **Isikunimed jäävad inglise keelde**: tegelased (Linus, Pierre) ning kaubamärgid Joja ja Qi.
   Need käänduvad tavaliselt (Pierre'i). Kohad, ärid, peod ja ametinimed on tõlgitud
   (Pelikanilinn, Tähepiisa kõrts, Munapüha, Võlur). "Stardew Valley" jääb inglise keelde. Vaata
