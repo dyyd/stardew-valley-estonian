@@ -560,7 +560,11 @@ PANEL = Recipe(
     [Option("Liitu meiega. Õitse.",
             note="the game text's tagline (data/phrases.json joja-tagline), centred, word spaces 3 px: edge to edge",
             superseded="owner (2026-12-08): the agreed tagline is Liitu. Õitse., as on the other Joja images"),
-     Option("Liitu. Õitse.", note="the owner's agreed tagline (data/phrases.json joja-tagline)")],
+     Option("Liitu. Õitse.", note="the owner's agreed tagline (data/phrases.json joja-tagline)",
+            superseded="owner (2026-12-09): Liitu. and Õitse. on either side of the j (the option after this)"),
+     Option("Liitu. Õitse.", {"space": 12, "centre": 219.5},
+            note="owner (2026-12-09): Liitu. ends left of the j's tail and Õitse. starts right of it (the j is "
+                 "x 212-221)")],
     room=((182, 66, 269, 81),),
     review=Review(revised="owner: the slogan is the agreed tagline Liitu. Õitse. (the lamp labels töö / paus stay)",
                   approved="Liitu. Õitse."),

@@ -276,3 +276,25 @@
   an open change request; picks of an older page (B, E: `image_candidates` renders with no E2 recipe that gives
   their pixels, or no clean base) and E2-report approvals with no stored fingerprint, which need a pick of an E2
   render first.
+
+## Owner requests of 2026-12-09 (Images tab)
+- Every request keeps the earlier options (marked `superseded`, rendered as before) and appends new ones, so the
+  file names `r-<region>.o<hash>[_N].png` of existing picks do not change. The only old files whose pixels change
+  are the two LIRTS renders on the Movies sheet: their clean base lost the drips (below).
+- Drips (Movies, the "SHLORP" board): en's letters drip pale pixels 1-4 rows under the baseline; the clean base
+  now clears them (`Hole` + `Fill ... holes_only`), and the new LIRTS options (`lirts_dripping`) hang a drip under
+  each Estonian letter. The row of the owner's earlier LIRTS pick had been resolved by the pick itself: the drips
+  were never done.
+- Hand-drawn pieces added: a 4 px N for the coop sign whose diagonal starts at the top left, a tiny lowercase hand
+  for the Qi coin sign (`TinyHand`; the Q and the i after it stay en's), and a condensed 8-row caps hand for the
+  three-line derby board (no variant draws G, S or V in that lettering). The full "osta Qi Münte" does not fit
+  even in the tiny hand; the options that fit are the shorter ones.
+- Centring: `TextArea.centre` is the middle of the text and `left = round(centre - width / 2)` (banker's rounding),
+  so a plate centred on x = 208.5 lands the text on 201, not 200.
+- Joja tagline "Liitu. Õitse." around the j: a wide `space` plus a per-option `room` that leaves out the j's tail
+  (jojacorps, the movie-theatre sheet and the minigame panel).
+- Cards that were fixed by earlier rounds (#86, #88) and only needed checking: the desert festival sign box (its
+  clean base is the fully transparent box), the intro sign (only the art every variant draws is left), the MENÜÜ
+  hints (the Ü gets one more row, approved as a rebuild) and the blank Müsteerium render (the #82 regression).
+- Fishing help: both the PC card and the mobile card already carry the owner's "Vajuta" wording; `sdvet.consistency`
+  has no image-text finding for them.

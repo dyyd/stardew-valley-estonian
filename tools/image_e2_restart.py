@@ -245,6 +245,31 @@ LIRTS = Alphabet([SHLORP], build={
 LIRTS_AREA = TextArea("e2-shlorp", MOVIES, (331, 322, 359, 329), 328, "LIRTS", LIRTS, spacing=1, centre=344.5,
                       copies=((9, 44),), context=(326, 316, 372, 382))
 
+# The drips (owner, 2026-12-09: en's letters drip, and the Estonian needs the same drips under its own letters).
+# en hangs 1-4 pale pixels under each letter's bottom (rows 329-332, y 1-4 from the baseline): S two wide and four
+# deep, H one, L two with a gap, O four, R a loose one, P one. Each Estonian letter takes the drip of the English
+# letter it is cut from (S, L, R); I and T have no English twin and take O's and S's long drips.
+DRIPS = {
+    "S": {(1, 1), (2, 1), (2, 2), (2, 4)},   # en S's drip (S is 4 wide)
+    "L": {(1, 1), (1, 3)},                   # en L's: under the foot's middle
+    "R": {(1, 2)},                           # en R's: a loose drop under its leg
+    "I": {(0, 1), (0, 2), (0, 4)},           # en O's long drip, hung from the stem
+    "T": {(1, 1), (1, 2), (1, 4)},           # a long drip from the stem (en S's)
+}
+
+
+def lirts_dripping(cut: it.Cutter, ch: str) -> Letter:
+    """The letter of LIRTS with its drip hanging under it (y 1-4 below the baseline)."""
+    lt = LIRTS(cut, ch)
+    ink = next(iter(lt.glyph.px.values()))
+    px = dict(lt.glyph.px)
+    px.update({p: ink for p in DRIPS[ch]})
+    return Letter(Glyph(px), lt.src)
+
+
+LIRTS_ROOM = ((331, 322, 359, 334), (340, 366, 368, 378))
+LIRTS_DRIPS = "owner (2026-12-09): the drips under the letters of the English word move to the letters of LIRTS (options after these)"
+
 # --- Intro road sign: STARDEW VALLEY / 0,8 km ---------------------------------------------------------------------------
 # The shipped sign is es-ES's art copied whole (STARDEW VALLEY, 0,8km). Here the same words are set on the new
 # clean base with es-ES's letters, so later texts can change: as es-ES sets them, and with a space before km.
@@ -284,10 +309,15 @@ RECIPES = [
            note="O it-IT, S and A en, T tr-TR (owner tip), on the plain button face.",
            review=Review(revised="restarted (owner, 2026-12-08): new clean base, new alternatives")),
     Recipe("LooseSprites/Movies@331,322,28,12", LIRTS_AREA,
-           [Option("LIRTS"), Option("LIRTS", {"spacing": 2})],
-           room=((331, 322, 359, 329), (340, 366, 368, 373)), decided="LIRTS",
-           note="L R S cut from en; I and T from L. The drips stay where English has them (owner rule).",
-           review=Review(revised="restarted (owner, 2026-12-08): new clean base, new alternatives")),
+           [Option("LIRTS", superseded=LIRTS_DRIPS), Option("LIRTS", {"spacing": 2}, superseded=LIRTS_DRIPS),
+            Option("LIRTS", {"letters": lirts_dripping},
+                   note="with drips: each letter hangs the drip of the English letter it is cut from"),
+            Option("LIRTS", {"letters": lirts_dripping, "spacing": 2}, note="with drips, letters 2 px apart")],
+           room=LIRTS_ROOM, decided="LIRTS",
+           note="L R S cut from en; I and T from L. The English drips are gone from the clean base; the new word "
+                "draws a drip under each letter.",
+           review=Review(revised="owner (2026-12-09): clean base without the drips, and LIRTS with its own drips "
+                                 "(the last two options)")),
     Recipe("Minigames/Intro@53,181,54,35",
            TextArea("e2-intro", INTRO, (51, 183, 109, 214), 213, "STARDEW / VALLEY / 0,8km", INTRO_ES, spacing=1,
                     space=3, kern={("8", "k"): 1}, lines=((190, 73), (199, 73), (213, 80)),

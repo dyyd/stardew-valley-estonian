@@ -118,16 +118,16 @@ RECIPES: list[Clean] = [
 ]
 
 # SHLORP, the sound of a scene (twice, the second 9 px right and 44 px down): pale letters on the flat rust
-# ground. Owner rule: the drips under the letters stay (they are decoration), so only the letter rows (322-328)
-# go; the drips below them are left where they hang. Restarted on the owner's request (2026-12-08).
+# ground, rows 322-328, and the drips that hang from them (rows 329-332: one to four pale pixels under each letter).
+# The first restart (2026-12-08) kept the drips as decoration; the owner (2026-12-09) wants them gone from the clean
+# base, because the new word draws its own drips under its own letters (tools/image_e2_restart.py), so every pale
+# pixel in the box is removed, letters and drips.
 SHLORP_INK, SHLORP_GROUND = (229, 183, 167, 255), (155, 74, 45, 255)
 RECIPES += [
     Clean(f"LooseSprites/Movies@{331 + dx},{322 + dy},28,12", [
-        Hole((331 + dx, 322 + dy, 359 + dx, 329 + dy), (SHLORP_INK,)),
-        Fill((331 + dx, 322 + dy, 359 + dx, 329 + dy), SHLORP_GROUND, holes_only=True),
-    ], revised="restarted on the owner's request (2026-12-08): the earlier renders are superseded",
-        uncertain="the drips below the letters stay (owner rule); where a letter ends and its drip starts "
-                  "(row 329) is a judgement call")
+        Hole((331 + dx, 322 + dy, 359 + dx, 334 + dy), (SHLORP_INK,)),
+        Fill((331 + dx, 322 + dy, 359 + dx, 334 + dy), SHLORP_GROUND, holes_only=True),
+    ], revised="the drips under the letters are removed as well (owner, 2026-12-09): the new word draws its own")
     for dx, dy in ((0, 0), (9, 44))
 ]
 

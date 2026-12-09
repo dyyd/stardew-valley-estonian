@@ -5,7 +5,7 @@ from __future__ import annotations
 
 from image_e2 import Alphabet, Cols, Option, Recipe, Review, accent, without  # noqa: F401
 from image_text import Letter, Src, TextArea, mirror, part, union  # noqa: F401
-from make_textures import Glyph
+from make_textures import Glyph, TextureError
 
 DESERT = "Maps/DesertTiles"
 
@@ -102,21 +102,62 @@ def qi_small_alphabet() -> Alphabet:
 QI_SMALL = qi_small_alphabet()
 
 
+# owner (2026-12-09): "osta" and "münte" still look as big as the rest; make them smaller so they fit. A tiny hand
+# drawn here: lowercase on 4 rows (t and d 5), the capital M 5 rows, 1 px letters in the sign's dark ink; the Qi stays
+# in en's big letters (the brand). The plate holds 40 px: osta + Qi + Münte is 44-46 px even in 3 px letters, so that
+# option is still too wide; Qi Münte and Qi Mündid fit with room to spare.
+TINY = {
+    "o": [".#.", "#.#", "#.#", ".#."], "s": [".##", "##.", "..#", "##."], "t": [".#.", "###", ".#.", ".#.", "..#"],
+    "a": [".##", "#.#", "#.#", ".##"], "e": [".#.", "#.#", "###", ".##"], "n": ["##.", "#.#", "#.#", "#.#"],
+    "m": ["##.##", "#.#.#", "#.#.#", "#.#.#"], "ü": ["#.#", "...", "#.#", "#.#", "#.#", ".##"],
+    "d": ["..#", ".##", "#.#", "#.#", ".##"], "i": ["#", ".", "#", "#", "#"],
+    "M": ["#...#", "##.##", "#.#.#", "#...#", "#...#"],
+}
+
+
+class TinyHand:
+    """The tiny lowercase hand for everything but the brand: ``Q`` and the ``i`` right after it come from
+    ``fallback`` (en's big letters), every other letter is drawn from ``TINY``."""
+
+    def __init__(self, fallback):
+        self.fallback = fallback
+        self.after_q = False
+
+    def __call__(self, cut, ch: str) -> Letter:
+        after_q, self.after_q = self.after_q, ch == "Q"
+        if ch == "Q" or (ch == "i" and after_q):
+            return self.fallback(cut, ch)
+        rows = TINY[ch]
+        h = len(rows)
+        return Letter(Glyph({(x, y - h): QI_DOT for y, row in enumerate(rows) for x, c in enumerate(row)
+                             if c == "#"}), None)
+
+
 def qi_options(dx: int) -> list[Option]:
     why = "owner (2026-12-08): try osta Qi Münte, osta and Münte smaller"
-    return [Option("osta Qi Münte", {"letters": QI_SMALL}, note=why + "; es-ES's small hand, 2 px spaces"),
+    sup = "owner (2026-12-09): osta and Münte still look as big as the rest: a smaller hand (options after)"
+    tiny = TinyHand(QI_SMALL)
+    return [Option("osta Qi Münte", {"letters": QI_SMALL}, note=why + "; es-ES's small hand, 2 px spaces",
+                   superseded=sup),
             Option("osta Qi Münte", {"letters": QI_SMALL, "space": 1, "centre": 57 + dx},
-                   note=why + "; 1 px spaces (as tight as it goes)"),
-            Option("Qi Münte", {"letters": QI_SMALL}, note="without osta: what fits")]
+                   note=why + "; 1 px spaces (as tight as it goes)", superseded=sup),
+            Option("Qi Münte", {"letters": QI_SMALL}, note="without osta: what fits", superseded=sup),
+            Option("osta Qi Münte", {"letters": tiny, "space": 1, "centre": 56 + dx},
+                   note="owner (2026-12-09): osta and Münte in a tiny hand (4 rows), 1 px spaces; still wider than "
+                        "the plate"),
+            Option("Qi Münte", {"letters": tiny, "space": 2, "centre": 56 + dx},
+                   note="the tiny hand without osta: fits"),
+            Option("Qi Mündid", {"letters": tiny, "space": 2, "centre": 56 + dx},
+                   note="owner (2026-12-09): the alternative, Mündid in the tiny hand under the big Qi")]
 
 
 RECIPES: list = [qi_recipe(0, 186), qi_recipe(48, 186), qi_recipe(96, 187)]
 for _r, _dx in zip(RECIPES, (0, 48, 96)):
     _r.options[0].superseded = "owner (2026-12-08): osta Qi Münte, osta and Münte smaller (options after it)"
     _r.options += qi_options(_dx)
-    _r.review = Review(revised="owner: osta Qi Münte with osta and Münte smaller (options after QI MÜNDID)",
-                       ask="osta Qi Münte is wider than the plate (47-49 px for 40): Qi Münte, or a smaller osta?",
-                       recommend="Qi Münte")
+    _r.review = Review(revised="owner (2026-12-09): osta and Münte smaller; and the alternative Qi Mündid",
+                       ask="osta Qi Münte is wider than the 40 px plate even in the tiny hand: Qi Münte, or Qi Mündid?",
+                       recommend="Qi Mündid")
 
 
 # --- OASIS -> OAAS (DesertTiles): slanted blue capitals with pale green corners on the striped plate; the palm
@@ -349,6 +390,14 @@ DERBY = "Maps/FishingDerbyTiles"
 DERBY_INKS = ((105, 91, 41, 255), (142, 110, 49, 255))
 
 
+def _drawn(rows: list[str], src=None) -> Letter:
+    """A letter from a 9-row pattern (top row first, the last row on the baseline): ``0`` the dark olive, ``1`` the
+    lighter edge pixel."""
+    ink = {"0": DERBY_INKS[0], "1": DERBY_INKS[1]}
+    h = len(rows)
+    return Letter(Glyph({(x, y - h + 1): ink[c] for y, r in enumerate(rows) for x, c in enumerate(r) if c in ink}), src)
+
+
 def derby_alphabet() -> Alphabet:
     def s(lang, word, row0, base):
         return src(DERBY, lang, (69, row0, 123, base + 1), word, base, DERBY_INKS)
@@ -379,13 +428,49 @@ def derby_alphabet() -> Alphabet:
                     px[(x0 + dx, y)] = ink
         return Letter(Glyph(px), u.src)
 
+    build = {"K": ("en's R: its stem and leg, the leg mirrored for the upper arm", k_from_r),
+             "Ü": ("en's U with two 2x2 dots in the free row between the lines", u_dots)}
     return Alphabet(
-        [s("en", "TROUT", 143, 152), s("en", "DERBY", 155, 164), s("fr-FR", "TRUITE", 155, 164)],
-        build={"K": ("en's R: its stem and leg, the leg mirrored for the upper arm", k_from_r),
-               "Ü": ("en's U with two 2x2 dots in the free row between the lines", u_dots)})
+        [s("en", "TROUT", 143, 152), s("en", "DERBY", 155, 164), s("fr-FR", "TRUITE", 155, 164)], build=build)
 
 
 DERBY_LINES = ((152, 95.5), (164, 95.5))
+
+# owner (2026-12-09): "Forelli / püügi / võistlus" on three lines. VÕISTLUS in the board's 7 px letters is about 58 px for
+# the 47 px between the yellow side stripes (x 73-118), and no variant draws G, S or V in this lettering. So a
+# condensed hand of the same bold strokes is drawn here: 8 rows, 5 px letters (T 6, I 2) with 2 px stems around a
+# 1 px hole, in the board's dark olive. Three lines of 8 rows leave 3 free rows under the first line (the umlaut of Ü:
+# one row, with a free row either side) and 4 under the second (the tilde of Õ: two rows, with a free row either side).
+DERBY_COND = {
+    "F": ["00000", "00000", "00...", "0000.", "00...", "00...", "00...", "00..."],
+    "O": [".000.", "00.00", "00.00", "00.00", "00.00", "00.00", "00.00", ".000."],
+    "R": ["0000.", "00.00", "00.00", "0000.", "000..", "00.0.", "00.00", "00.00"],
+    "E": ["00000", "00000", "00...", "0000.", "00...", "00...", "00000", "00000"],
+    "L": ["00...", "00...", "00...", "00...", "00...", "00...", "00000", "00000"],
+    "I": ["00"] * 8,
+    "P": ["0000.", "00.00", "00.00", "0000.", "00...", "00...", "00...", "00..."],
+    "U": ["00.00"] * 7 + [".000."],
+    "G": [".000.", "00.00", "00...", "00...", "00000", "00.00", "00.00", ".000."],
+    "S": [".0000", "00.00", "00...", ".000.", "...00", "...00", "00.00", "0000."],
+    "V": ["00.00"] * 5 + [".000.", ".000.", "..0.."],
+    "T": ["000000", "000000"] + ["..00.."] * 6,
+}
+DERBY_COND["Ü"] = ["00.00", ""] + DERBY_COND["U"]
+DERBY_COND["Õ"] = [".00.0", "0.00.", ""] + DERBY_COND["O"]
+
+
+def derby_condensed(cut, ch: str) -> Letter:
+    rows = DERBY_COND.get(ch)
+    if rows is None:
+        raise TextureError(f"no letter {ch!r}")
+    ink = DERBY_INKS[0]
+    h = len(rows)
+    return Letter(Glyph({(x, y - h + 1): ink for y, r in enumerate(rows) for x, c in enumerate(r) if c == "0"}), None)
+
+
+DERBY3_LINES = ((141, 95.5), (152, 95.5), (164, 95.5))
+DERBY3_ROOM = ((73, 133, 119, 168),)  # between the side stripes, down to the rounded bottom
+DERBY_3 = "owner (2026-12-09): Forelli / püügi / võistlus on three lines (the option after these)"
 DERBY_UP = "owner (2026-12-08): FORELLI ran into the yellow side stripes; moved up a line (last options)"
 RECIPES.append(Recipe(
     "Maps/FishingDerbyTiles@69,134,54,33",
@@ -394,20 +479,25 @@ RECIPES.append(Recipe(
     [Option("FORELLI / PÜÜK", {"spacing": 1}, note="owner: OK at 1 column apart, as ru-RU sets its letters",
             superseded=DERBY_UP),
      Option("FORELLI / PÜÜK", superseded=DERBY_UP),
-     Option("FORELLI- / VÕISTLUS"),
-     Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters"),
-     Option("FORELLI / VÕISTLUS", {"spacing": 1}),
-     Option("KALA / VÕISTLUS", {"spacing": 1}),
+     Option("FORELLI- / VÕISTLUS", superseded=DERBY_3),
+     Option("FORELLI- / VÕISTLUS", {"spacing": 1}, note="1 column apart, as ru-RU sets its letters",
+            superseded=DERBY_3),
+     Option("FORELLI / VÕISTLUS", {"spacing": 1}, superseded=DERBY_3),
+     Option("KALA / VÕISTLUS", {"spacing": 1}, superseded=DERBY_3),
      # FORELLI on the line of "The Annual" (rows 134-142), clear of the yellow stripes (rows 147-151 and 158-162)
      Option("FORELLI / PÜÜK", {"spacing": 1, "lines": ((142, 95.5), (164, 95.5))},
-            note="owner: FORELLI up a line (where 'The Annual' is), clear of the side stripes; PÜÜK stays"),
+            note="owner: FORELLI up a line (where 'The Annual' is), clear of the side stripes; PÜÜK stays",
+            superseded=DERBY_3),
      Option("FORELLI / PÜÜK", {"spacing": 1, "lines": ((142, 95.5), (155, 95.5))},
-            note="FORELLI up a line, PÜÜK under it (the two lines kept together)")],
+            note="FORELLI up a line, PÜÜK under it (the two lines kept together)", superseded=DERBY_3),
+     # owner (2026-12-09): "Forelli / püügi / võistlus" on three lines; the sign is lettered in capitals, so the
+     # capitals are drawn (all caps only where the original is)
+     Option("FORELLI / PÜÜGI / VÕISTLUS", {"spacing": 1, "letters": derby_condensed, "lines": DERBY3_LINES},
+            note="owner (2026-12-09): three lines in a condensed hand of the same strokes (5 px letters), clear "
+                 "of the side stripes", room=DERBY3_ROOM)],
     room=((71, 133, 120, 166),),
     note="the yellow side stripes stay; 9-row capitals: about 6 letters a line (7 with ru-RU's 1-column spacing)",
-    review=Review(revised="owner: move FORELLI up a line, off the side stripes "
-                                                     "(the last two options)",
-                  ask="PÜÜK on the bottom line or right under FORELLI?")))
+    review=Review(revised="owner (2026-12-09): Forelli / püügi / võistlus on three lines (the last option)")))
 
 
 # --- Squid / Fest posters (FishingDerbyTiles): thin lilac script on the paper. Letters cut at their columns (the
@@ -458,6 +548,7 @@ RECIPES.append(Recipe(
 # as i with its dot, crossed by 3 px of T's bar; ! = en's i upside down; Õ = an O of T's stem (both sides) and 3 px
 # of T's bar (top and bottom), with a one-pixel ~ a row above it.
 JOJA_SHEET = "Maps/MovieTheaterJoja_TileSheet"
+JOJA_J = "owner (2026-12-09): add space so Liitu. and Õitse. sit on either side of the j (the option after these)"
 JOJA_TAGLINE = "owner (2026-12-08): the Joja tagline is Liitu. Õitse. everywhere (data/phrases.json joja-tagline)"
 SLOGAN_INK = (145, 154, 247, 255)
 
@@ -540,8 +631,11 @@ RECIPES.append(Recipe(
              spacing=1, space=4, context=(22, 133, 122, 181)),
     [Option("Liitu meiega. Õitse.", note="the game text's tagline; m, g and a built from the board's u and o",
             superseded=JOJA_TAGLINE),
-     Option("Liitu. Õitse.", note="the agreed tagline (data/phrases.json joja-tagline)"),
-     Option("Liitu! Õitse!", note="the earlier render", superseded=JOJA_TAGLINE)],
+     Option("Liitu. Õitse.", note="the agreed tagline (data/phrases.json joja-tagline)", superseded=JOJA_J),
+     Option("Liitu! Õitse!", note="the earlier render", superseded=JOJA_TAGLINE),
+     Option("Liitu. Õitse.", {"space": 11, "centre": 67.5},
+            note="owner (2026-12-09): Liitu. ends left of the j's tail and Õitse. starts right of it (the j is "
+                 "x 61-69 of the sheet)", room=((27, 168, 118, 180), (27, 165, 60, 168), (70, 165, 118, 168)))],
     room=((27, 168, 118, 180), (27, 165, 60, 168), (72, 165, 118, 168)),
     note="the Joja wordmark and sparkle stay (a brand); only the slogan is new. g's tail takes two rows of the flat "
          "blue under the line (the board goes on below the inventory rect)",
