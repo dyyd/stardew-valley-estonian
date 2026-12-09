@@ -32,7 +32,7 @@ def fake(monkeypatch):
         return [{"file": "Text_invented.png", "target": "Sheets/Invented", "action": "EditImage",
                  "area": [0, 0, 4, 2], "size": [4, 2]}]
     monkeypatch.setattr(mt, "write_text_areas", text_areas)
-    monkeypatch.setattr(mt, "write_picks", lambda content, out: [])
+    monkeypatch.setattr(mt, "write_picks", lambda content, out, picks=None: [])
 
     def records(entries, out, content, cards=None):
         if all(t["file"] != "Text_invented.png" for t in entries):
