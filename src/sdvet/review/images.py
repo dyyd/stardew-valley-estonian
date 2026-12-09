@@ -1337,7 +1337,8 @@ def mark_superseded(areas: list[dict], settled: bool, restarted: tuple = ()) -> 
     """Set ``superseded`` on every alternative of a card's source areas (the Images tab hides them unless "Include
     old rounds" is on; ``sdvet.images_prune`` archives their files). An option is superseded when it belongs to an
     older round (page) than the newest round with a render of that source area, or when the card is already
-    settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one, or when its
+    settled (picked, approved on E2 or in the pack) and it is not the picked, approved or shipped one (options of a
+    round newer than the settling one stay pickable: they were made after the pick), or when its
     recipe replaced it (``replaced``: the owner asked for a change; a pick of a replaced option does not settle the
     card). Pages not in ``PAGE_ORDER`` are never superseded by round. For a card the owner restarted, every option on
     the ``restarted`` pages is superseded too, and those pages do not count as the newest round. Blank renders are
@@ -1347,9 +1348,15 @@ def mark_superseded(areas: list[dict], settled: bool, restarted: tuple = ()) -> 
         ranks = [page_rank(i["page"]) for i in a["alternatives"]]
         newest = min((r for i, r in zip(a["alternatives"], ranks)
                       if r is not None and i["page"] not in restarted and not i.get("archived")), default=None)
+        # the round that settled the card (its picked, approved or shipped option): options of a NEWER round were
+        # made after it (the owner asked for more, or a clean base was redone) and stay pickable
+        settled_at = min((r for i, r in zip(a["alternatives"], ranks) if r is not None and i.get("state")),
+                         default=None)
         for i, r in zip(a["alternatives"], ranks):
             older = i["page"] in restarted or (r is not None and newest is not None and r > newest)
-            i["superseded"] = ((older or settled or bool(i.get("replaced"))) and not i.get("state")) or \
+            newer_than_pick = r is not None and settled_at is not None and r < settled_at
+            i["superseded"] = ((older or (settled and not newer_than_pick) or bool(i.get("replaced")))
+                               and not i.get("state")) or \
                 (bool(i.get("archived")) and not i.get("picked"))
 
 

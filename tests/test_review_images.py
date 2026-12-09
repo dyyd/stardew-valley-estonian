@@ -689,3 +689,16 @@ def test_a_pick_does_not_jump_to_a_replaced_twin_with_the_same_pixels():
     assert note is None and out["file"] == "new.png" and "was" not in out
     out, _ = im.resolve_choice(dict(pick, file="renamed.png"), groups, data)
     assert out["file"] == "new.png" and out["was"] == "renamed.png"
+
+
+def test_options_of_a_round_newer_than_the_pick_stay_pickable():
+    """A card picked on an older page (E) that later got options on a newer one (E2: a new clean base) shows those
+    options to pick; the older round's unpicked options stay hidden."""
+    area = {"alternatives": [
+        {"page": "E2", "file": "new.png"},
+        {"page": "E", "file": "picked.png", "state": "picked", "picked": True},
+        {"page": "E", "file": "other.png"},
+        {"page": "C", "file": "old.png"}]}
+    im.mark_superseded([area], settled=True)
+    sup = {i["file"]: i["superseded"] for i in area["alternatives"]}
+    assert sup == {"new.png": False, "picked.png": False, "other.png": True, "old.png": True}
