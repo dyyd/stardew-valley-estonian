@@ -357,7 +357,38 @@ def ticket_recipe(season: str) -> Recipe:
     ], room=((133, 1113, 139, 1118),), note="alternative: keep T (no patch)", review=Review(approved="P"))
 
 
+# --- the lit button with a T -> P (Maps/<season>_town, 4 seasons; owner review 2026-12-09: new clean bases) ---------
+# 5x5 purple letters (their last row darker) on the white glow. P: tr-TR's B (that is what glyph_build.derive takes
+# a P from) without its lower bowl; the sheets differ only in the winter palette, so the colours are read per season.
+TILE_BOX = (198, 1129, 203, 1134)
+
+
+def tile_recipe(season: str) -> Recipe:
+    asset = f"Maps/{season}_town"
+
+    def words(content):
+        inks = (colour(content, asset, (200, 1130)), colour(content, asset, (200, 1133)))
+        return [Src(asset, "tr-TR", TILE_BOX, "B", 1133, plain=True, inks=inks),
+                Src(asset, "ru-RU", TILE_BOX, "K", 1133, plain=True, inks=inks)]
+
+    area = TextArea(f"e2-tile-{season}", asset, TILE_BOX, 1133, "P", Seasonal(words), spacing=1,
+                    context=(190, 1125, 210, 1138))
+    return Recipe(f"Maps/{season}_town@197,1129,7,5", area, [Option("P")], room=(TILE_BOX,),
+                  note="single-letter tile: T(...) -> P (meaning inferred); alternative: keep T")
+
+
+# --- the bathhouse door sign: W (women) -> N (naised) --------------------------------------------------------------
+BATH_TILE = "Maps/bathhouse_tiles"
+BATH_BOX = (148, 213, 155, 217)
+BATH_INK = (57, 43, 80, 255)
+BATH_N = Alphabet([Src(BATH_TILE, "hu-HU", BATH_BOX, "N", 216, plain=True, inks=(BATH_INK,))], derive=False)
+
+
 RECIPES: list = []
 for _s in SEASONS:
     RECIPES += [beach_recipe(_s), bath_recipe(_s), dog_recipe(_s), *saloon_recipes(_s), pierre_recipe(_s),
-                pelican_recipe(_s, False), pelican_recipe(_s, True), ticket_recipe(_s)]
+                pelican_recipe(_s, False), pelican_recipe(_s, True), ticket_recipe(_s), tile_recipe(_s)]
+RECIPES.append(Recipe(
+    "Maps/bathhouse_tiles@146,211,11,12",
+    TextArea("e2-bath-n", BATH_TILE, BATH_BOX, 216, "N", BATH_N, spacing=1, context=(142, 207, 160, 225)),
+    [Option("N")], room=(BATH_BOX,), note="women's door: W -> N (naised); hu-HU's N is the same 5x4 hand"))

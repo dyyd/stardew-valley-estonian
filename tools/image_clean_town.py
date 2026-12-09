@@ -147,3 +147,16 @@ RECIPES: list[Clean] = [
       for r in seasonal(TICKET_TILES, ticket_gaps(lang), variant=f"frame gap of {lang} ({gaps})",
                         revised="new: frame gap as in an official variant")),
 ]
+
+# --- the small letter tiles (owner review 2026-12-09: no clean bases) -------------------------------------------
+RECIPES += [
+    # the bathhouse's women's door sign: the W (rows 213-216) in the pale window; the window is flat
+    Clean("Maps/bathhouse_tiles@146,211,11,12", [Hole((148, 213, 155, 217), ((149, 213),)),
+                                                 Fill((148, 213, 155, 217), (148, 213), holes_only=True)]),
+    # the lit button with the T: the purple letter (and its darker foot) on the white glow; the top bar sits on the
+    # rim, whose colour ru-RU's K shows there; the two corner pixels of the bar and one of the stem are interpolated
+    *seasonal([f"Maps/{s}_town@197,1129,7,5" for s in ("fall", "spring", "summer", "winter")],
+              [Vote((198, 1129, 203, 1134), inks=((200, 1130), (200, 1133)))],
+              uncertain="two pixels (the bar's left end and the stem's middle) are interpolated from the rim and the "
+                        "glow around them"),
+]
