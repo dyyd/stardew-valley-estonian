@@ -1015,12 +1015,19 @@ def resolve_choice(choice: dict, groups: list[dict], data: dict) -> tuple[dict, 
         return choice, None
     cands = [(gr, i) for gr in groups if gr["page"] == page for i in gr["images"] if i.get("role") in PICK_ROLES]
     fps = report_fps(data, page)
+    rep = (data["pages"].get(page or "") or {}).get("report") or {}
+    replaced = {o["file"] for a in rep.get("areas", []) for o in a.get("options", [])
+                if isinstance(o, dict) and o.get("file") and _replaced(o)}
     want_fp, region, label = choice.get("fingerprints") or None, choice.get("region"), choice.get("label") or ""
 
     def here(gr) -> bool:
         return not region or region in gr["regions"] or not gr["regions"]
 
+    # Two options can draw the very same pixels (a replaced option and its newer copy): the picked file itself wins
+    # when it still draws them, then an option that is not replaced, so a pick never jumps to a replaced twin.
     tests = [
+        lambda gr, i: bool(want_fp) and i["file"] == choice.get("file") and fps.get(i["file"]) == want_fp,
+        lambda gr, i: bool(want_fp) and fps.get(i["file"]) == want_fp and i["file"] not in replaced,
         lambda gr, i: bool(want_fp) and fps.get(i["file"]) == want_fp,
         lambda gr, i: i["file"] == choice.get("file") and here(gr) and (not label or i.get("label") == label),
         lambda gr, i: bool(label) and here(gr) and i.get("label") == label,

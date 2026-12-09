@@ -674,3 +674,18 @@ def test_a_staged_rebuild_is_shown_and_approving_it_stores_its_fingerprint(imgdi
     assert rec["fingerprint"] == "c" * 16 and rec["recipe"] == "r2"
     x = res["card"]["fingerprints"][0]
     assert x["status"] == "approved" and x["pending_install"]  # until make_textures installs it
+
+
+def test_a_pick_does_not_jump_to_a_replaced_twin_with_the_same_pixels():
+    """Two E2 options can draw identical pixels (a replaced option and its newer copy): the picked file stays the
+    pick, and a pick whose file is gone resolves to the option that is not replaced."""
+    data = {"pages": {"E2": {"report": {"areas": [{"options": [
+        {"file": "old.png", "fingerprints": {"k": "x"}, "superseded": "the owner asked for drips"},
+        {"file": "new.png", "fingerprints": {"k": "x"}}]}]}}}}
+    groups = [{"page": "E2", "anchor": "r-A", "regions": ["A"], "images": [
+        {"file": "old.png", "role": "candidate", "label": "L"}, {"file": "new.png", "role": "candidate", "label": "L"}]}]
+    pick = {"page": "E2", "file": "new.png", "label": "L", "region": "A", "fingerprints": {"k": "x"}}
+    out, note = im.resolve_choice(pick, groups, data)
+    assert note is None and out["file"] == "new.png" and "was" not in out
+    out, _ = im.resolve_choice(dict(pick, file="renamed.png"), groups, data)
+    assert out["file"] == "new.png" and out["was"] == "renamed.png"
