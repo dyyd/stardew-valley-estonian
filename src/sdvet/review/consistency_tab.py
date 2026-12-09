@@ -106,6 +106,13 @@ class ConsistencyTab:
                 "near": [n.to_json() for n in (rep.segments.near if rep.segments is not None else [])][:200],
                 "candidates": (rep.segments.candidates if rep.segments is not None else [])[:300]}
 
+    def open_count(self) -> int | None:
+        """How many groups wait for a decision (the tab's default list), or None while the check's cached result is
+        stale (the tab bar never waits seconds for a fresh check; the Consistency tab runs it)."""
+        if self.review.consistency_cached() is None:
+            return None
+        return len(self.groups()["groups"])
+
     def find(self, gid: str):
         """(kind, the finding or segment group) of the current report, or (None, None)."""
         rep = self.report()

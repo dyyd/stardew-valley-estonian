@@ -21,13 +21,14 @@
   h2 { font-size:11px; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:14px 0 6px; }
   .note { font-size:12px; color:var(--warn); border:1px solid var(--warn); border-radius:6px; padding:6px 8px; margin:8px 0; }
   .muted { color:var(--muted); }
+  a { color:var(--accent); }
   .small { font-size:12px; }
   input[type=search], input[type=text], input[type=number], select, textarea { font:inherit; color:var(--ink);
          background:var(--panel); border:1px solid var(--line); border-radius:6px; padding:4px 6px; }
   input[type=search] { width:100%; }
   select { max-width:100%; }
   label.f { display:flex; gap:6px; align-items:center; margin:4px 0; font-size:13px; }
-  .tabs { display:flex; gap:4px; margin:8px 0; }
+  .tabs { display:flex; gap:4px; margin:8px 0; flex-wrap:wrap; }
   button { font:inherit; padding:4px 10px; border-radius:6px; border:1px solid var(--line); background:var(--panel);
            color:var(--ink); cursor:pointer; }
   button:disabled { opacity:.45; cursor:default; }
@@ -99,19 +100,26 @@
   table.rep th, table.rep td { padding:2px 8px; text-align:right; border-bottom:1px solid var(--line); }
   table.rep th:first-child, table.rep td:first-child { text-align:left; }
   table.rep th { color:var(--muted); font-weight:600; }
+  /* Small windows and phones (issue #112): one column; the list scrolls in its own box under the filters. */
+  @media (max-width:900px) {
+    body { display:block; height:auto; }
+    aside { border-right:0; border-bottom:1px solid var(--line); }
+    #list { border-right:0; border-bottom:1px solid var(--line); max-height:45vh; }
+    main { padding:12px 12px 60px; }
+    .ctx .c { grid-template-columns:1fr; gap:0; }
+  }
 </style>
 </head>
 <body>
 <aside>
   <h1>Eesti keel: proofreading</h1>
+  <nav id="nav" data-tab="text"></nav>
   <div id="overall" class="small muted"></div>
   <div id="fontnote"></div>
-  <div class="tabs">
+  <div class="tabs" role="group" aria-label="Order">
     <button id="m-browse" class="on" onclick="setMode('browse')">Browse</button>
     <button id="m-queue" onclick="setMode('queue')">Worst first</button>
     <button id="m-rate" onclick="setMode('rate')" title="rate the calibration sample (issue #12)">Rate</button>
-    <button onclick="location.href='/images'" title="the text drawn into images (issue #73)">Images</button>
-    <button onclick="location.href='/consistency'" title="the same English read differently: pick one Estonian">Consistency</button>
   </div>
   <div id="calib" class="small" hidden></div>
   <input id="q" type="search" placeholder="Search English, Estonian, id, key  (/)">
@@ -140,6 +148,7 @@
 <section id="list"><div id="listhead"></div><div id="rows"></div><div id="more"></div></section>
 <main id="detail"><p class="muted">Pick a line on the left.</p></main>
 <div id="toast"></div>
+<script src="/nav.js"></script>
 <script>
 "use strict";
 const S = { mode: "browse", asset: "", rows: [], total: 0, sel: -1, cur: null, editing: null, loading: false, gen: 0, meta: null,
@@ -201,9 +210,13 @@ async function init() {
 
 async function loadTree() {
   const t = (await api("/api/tree")).data;
-  $("overall").textContent = `${t.done} of ${t.total} lines proofread`;
+  // image rows are proofread in the Images tab (read-only here): not counted as text work
+  $("overall").innerHTML = `${t.text_done} of ${t.text_total} text lines proofread` +
+    (t.total > t.text_total ? ` · <a href="/images" title="image texts are read-only here">${t.total - t.text_total} image texts</a> are reviewed in the Images tab` : "");
+  if (window.Nav) Nav.set("text", t.text_total - t.text_done);
   $("tree").innerHTML = t.groups.map(g => `<details${g.assets.some(a => a.asset === S.asset) ? " open" : ""}>
-      <summary>${esc(g.group)} <span class="muted small">${g.done}/${g.total}</span>${prog(g.done, g.total)}</summary>
+      <summary>${esc(g.group)} ${g.group === "image" ? '<span class="muted small">read-only: <a href="/images">Images tab</a></span>'
+        : `<span class="muted small">${g.done}/${g.total}</span>${prog(g.done, g.total)}`}</summary>
       ${g.assets.map(a => `<div class="t${a.asset === S.asset ? " on" : ""}" data-asset="${esc(a.asset)}">
         ${esc(a.asset.replace(/^(Characters\/Dialogue|Data\/Events|Data\/Festivals|Strings)\//, ""))}
         <span class="n">${a.done}/${a.total}</span>${prog(a.done, a.total)}</div>`).join("")}
@@ -283,12 +296,19 @@ async function loadMore() {
   const start = S.rows.length;
   S.rows.push(...data.rows);
   $("rows").insertAdjacentHTML("beforeend", data.rows.map((r, j) => rowHtml(r, start + j)).join(""));
-  for (const el of $("rows").querySelectorAll(".r:not([data-b])")) { el.dataset.b = 1; el.onclick = () => select(+el.dataset.i); }
-  $("listhead").textContent = S.mode === "rate" ? `${S.total} calibration lines · rating order`
-    : `${S.total} ${$("f-grouped").checked ? "distinct lines" : "lines"} · ${S.mode === "queue" ? "worst first" : "game order"}`;
+  for (const el of $("rows").querySelectorAll(".r:not([data-b])")) { el.dataset.b = 1; el.onclick = () => tapRow(+el.dataset.i); }
+  listHead();
   $("more").textContent = S.rows.length >= S.total ? (S.total ? "End of list" : "") : "Scroll for more";
 }
 
+// The list keeps the lines saved since it loaded (so j/k still reach them); with "Not proofread yet" the head says how
+// many of them are done, so the total does not read as stale (issue #112).
+function listHead() {
+  const done = $("f-unreviewed").checked ? S.rows.filter(r => r.done).length : 0;
+  $("listhead").textContent = (S.mode === "rate" ? `${S.total} calibration lines · rating order`
+    : `${S.total} ${$("f-grouped").checked ? "distinct lines" : "lines"} · ${S.mode === "queue" ? "worst first" : "game order"}`) +
+    (done ? ` · ${done} proofread since the list loaded (${S.total - done} left)` : "");
+}
 function rowHtml(r, i) {
   const st = r.flagged ? "flag" : r.done ? "done" : "";
   return `<div class="r${i === S.sel ? " on" : ""}" data-i="${i}" id="r${i}">
@@ -301,6 +321,11 @@ function rowHtml(r, i) {
     <div class="et${r.et == null ? " none" : ""}">${r.et == null ? esc("not shipped: " + r.ship) : esc(r.et)}</div></div>`;
 }
 
+// a tap in the list: on a phone the detail is below the list, so go there (j/k keep the list in view)
+async function tapRow(i) {
+  await select(i);
+  if (matchMedia("(max-width:900px)").matches) $("detail").scrollIntoView({block: "start"});
+}
 async function select(i) {
   if (i < 0 || i >= S.rows.length) return;
   const old = $("r" + S.sel); if (old) old.classList.remove("on");
@@ -505,7 +530,8 @@ async function send(action, text) {
                               differ: new Set(fresh.copies.map(c => c.norm)).size > 1, rating: fresh.rating});
     if (S.mode === "rate") loadCalib();
     $("r" + i).outerHTML = rowHtml(S.rows[i], i);
-    $("r" + i).onclick = () => select(i); $("r" + i).dataset.b = 1;
+    $("r" + i).onclick = () => tapRow(i); $("r" + i).dataset.b = 1;
+    listHead();
     loadTree();
     if (i + 1 < S.rows.length || S.rows.length < S.total) { await loadMore(); return select(i + 1); }
   }

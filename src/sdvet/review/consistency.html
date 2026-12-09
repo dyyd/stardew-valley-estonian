@@ -51,19 +51,27 @@
            padding:6px 14px; border-radius:8px; opacity:0; transition:opacity .2s; pointer-events:none; }
   #toast.show { opacity:.92; }
   mark { background:var(--mark); color:inherit; }
+  a { color:var(--accent); }
+  details.sum > summary { cursor:pointer; font-size:12.5px; }
+  /* Small windows and phones (issue #112): one column; the group list scrolls in its own box. */
+  @media (max-width:800px) {
+    body { display:block; height:auto; }
+    #side { border-right:0; border-bottom:1px solid var(--line); }
+    #list { max-height:50vh; overflow:auto; }
+    main { padding:12px 12px 60px; }
+    table.places td:first-child { width:auto !important; }
+    table.places tr { display:grid; }
+  }
 </style>
 </head>
 <body>
 <div id="side">
   <h1>Eesti keel: consistency</h1>
-  <div class="tabs">
-    <button onclick="location.href='/'">Proofreading</button>
-    <button onclick="location.href='/images'">Images</button>
-    <button class="on">Consistency</button>
-  </div>
-  <div id="summary" class="small muted">Loading… (the check reads every line: a few seconds)</div>
-  <h2>Per category</h2>
-  <table class="counts" id="counts"></table>
+  <nav id="nav" data-tab="consistency"></nav>
+  <div id="open" class="small">Loading… (the check reads every line: a few seconds)</div>
+  <details class="sum"><summary class="muted">Check summary and counts per category</summary>
+    <div id="summary" class="small muted"></div>
+    <table class="counts" id="counts"></table></details>
   <h2>Filters</h2>
   <input id="q" type="search" placeholder="Search English, Estonian or place" style="width:100%">
   <label class="f">Category <select id="f-cat"><option value="">all</option></select></label>
@@ -81,6 +89,7 @@
 <main id="detail"><p class="muted">Pick a group on the left. Each group is one English text that reads differently in
   Estonian in different places. Pick the Estonian it should have everywhere, or mark it OK to differ.</p></main>
 <div id="toast"></div>
+<script src="/nav.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
@@ -110,6 +119,9 @@ async function load(keep) {
   const {data} = await api("/api/consistency/groups?" + p);
   S.data = data;
   $("summary").textContent = data.summary;
+  const nOpen = Object.values(data.counts).reduce((k, n) => k + (n.open || 0), 0);
+  $("open").innerHTML = nOpen ? `<b>${nOpen}</b> group${nOpen === 1 ? "" : "s"} to decide` : "<b>Nothing to decide</b>: every group is consistent, decided or explained.";
+  if (window.Nav) Nav.set("consistency", nOpen);
   const cats = Object.keys(data.counts);
   const sel = $("f-cat"); const cur = sel.value;
   sel.innerHTML = '<option value="">all</option>' + cats.map(c => `<option${c === cur ? " selected" : ""}>${esc(c)}</option>`).join("");
@@ -117,7 +129,10 @@ async function load(keep) {
     cats.map(c => { const n = data.counts[c]; return `<tr><td>${esc(c)}</td><td>${n.open || 0}</td><td>${n.dialogue || 0}</td>
       <td>${n.explained || 0}</td><td>${n.near || 0}</td></tr>`; }).join("");
   renderList();
-  if (keep && S.sel) { const g = data.groups.find(x => x.gid === S.sel.gid); if (g) open(g.gid); else showDone(); }
+  if (keep && S.sel) {  // the group just decided: show it again, or what was stored when it left the list
+    const g = data.groups.find(x => x.gid === S.sel.gid);
+    if (g) { const pv = S.preview; open(g.gid); S.preview = pv; renderDetail(); } else showDone(keep);
+  }
 }
 function setView(v) { S.view = v; for (const k of ["groups", "near", "cand"]) $("v-" + k).classList.toggle("on", k === v); renderList(); }
 function renderList() {
@@ -139,20 +154,26 @@ function renderList() {
         <button onclick="promote(${i})">Make canonical phrase…</button></div>`).join("");
     return;
   }
-  $("list").innerHTML = d.groups.length ? d.groups.map(g => `<div class="g${S.sel?.gid === g.gid ? " sel" : ""}" onclick="open('${esc(g.gid)}')">
+  $("list").innerHTML = d.groups.length ? d.groups.map(g => `<div class="g${S.sel?.gid === g.gid ? " sel" : ""}" onclick="openShown('${esc(g.gid)}')">
       <div><span class="pill">${esc(g.category)}</span><span class="pill">${g.kind === "identical" ? "whole line" : "segment"}</span>
       ${g.explained ? '<span class="pill ok">explained</span>' : ""}${g.expected ? '<span class="pill">decided</span>' : ""}</div>
       <div class="en">${esc(g.en)}</div>
       <div class="vs">${g.variants.filter(v => v.found).map(v => `${esc(v.text)} ×${v.count}`).join(" · ")}</div></div>`).join("")
-    : '<p class="muted">Nothing to decide with these filters.</p>';
+    : `<p class="muted">Nothing to decide with these filters.${$("f-explained").checked ? "" : " Tick “Decided or explained too” to see the decided groups."}</p>`;
 }
 
 function open(gid) {
   const g = S.data.groups.find(x => x.gid === gid); if (!g) return;
   S.sel = g; S.preview = null;
-  const maj = g.majority || g.variants.find(v => v.found) || {};
-  S.pick = maj.vkey ?? null; S.text = maj.text || ""; S.source = maj.source ?? null;
+  // a decided group (a canonical phrase) starts from the decided text, else from the most common variant
+  const dec = g.expected ? g.variants.find(v => v.found && v.text === g.expected) : null;
+  const maj = dec || g.majority || g.variants.find(v => v.found) || {};
+  S.pick = maj.vkey ?? null; S.text = dec ? dec.text : g.expected || maj.text || ""; S.source = maj.source ?? null;
   renderList(); renderDetail();
+}
+function openShown(gid) {  // a tap in the list: on a phone the detail is below the list, so go there
+  open(gid);
+  if (matchMedia("(max-width:800px)").matches) $("detail").scrollIntoView({block: "start"});
 }
 function choose(i) {
   const v = S.sel.variants[i]; S.pick = v.vkey; S.text = v.text || ""; S.source = v.source ?? null; S.preview = null; renderDetail();
@@ -202,17 +223,24 @@ async function decide(action, dry) {
   if (data.unchanged?.length) parts.push(`<span class="muted">${data.unchanged.length} already right</span>`);
   S.preview = `<div class="preview">${dry ? "<b>Preview</b> (nothing saved)<br>" : "<b>Saved.</b><br>"}${parts.join("<br>") || "nothing to change"}</div>`;
   renderDetail();
-  if (!dry && status < 400) { toast("Saved"); load(true); }
+  if (!dry && status < 400) { toast("Saved"); load(S.preview.replace("<b>Saved.</b>", "<b>Saved: the group is consistent now.</b>")); }
 }
 async function accept() {
   const reason = prompt("Why may these differ? (kept with the decision)", "");
   if (reason === null) return;
   const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "accept", reason});
-  toast(status < 400 ? "Marked OK to differ" : data.error); if (status < 400) load(true);
+  toast(status < 400 ? "Marked OK to differ" : data.error);
+  if (status < 400) {
+    S.preview = `<div class="preview"><b>Marked OK to differ</b>${reason ? ": " + esc(reason) : ""}. It is listed under “Decided or
+      explained too”, where Reopen undoes it.</div>`;
+    load(S.preview);
+  }
 }
 async function phrase() {
   const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "phrase", text: S.text});
-  toast(status < 400 ? "Saved as a canonical phrase (exported to data/phrases.json)" : data.error);
+  toast(status < 400 ? "Saved as a canonical phrase" : data.error);
+  if (status < 400) { S.preview = `<div class="preview"><b>Saved as a canonical phrase:</b> ${esc(S.text)}. The places that differ
+    still need “Use it everywhere” (or an edit by hand).</div>`; load(S.preview); }
 }
 async function promote(i) {
   const c = S.data.candidates[i];
@@ -223,9 +251,13 @@ async function promote(i) {
 }
 async function reopen() {
   const {status, data} = await api("/api/consistency/decide", {gid: S.sel.gid, action: "reopen"});
-  toast(status < 400 ? "Reopened" : data.error); if (status < 400) load(true);
+  toast(status < 400 ? "Reopened" : data.error);
+  if (status < 400) { S.preview = '<div class="preview"><b>Reopened:</b> the decision is forgotten; the group waits for a decision again.</div>'; load(S.preview); }
 }
-function showDone() { $("detail").innerHTML = '<p class="muted">Decided: the group is consistent now. Pick the next one.</p>'; S.sel = null; }
+function showDone(msg) {
+  $("detail").innerHTML = `${typeof msg === "string" ? msg : '<div class="preview"><b>Decided.</b></div>'}<p class="muted">Pick the next group on the left.</p>`;
+  S.sel = null; S.preview = null; renderList();
+}
 for (const id of ["f-cat", "f-kind", "f-dialogue", "f-explained"]) $(id).addEventListener("change", () => load());
 $("q").addEventListener("input", () => { clearTimeout(load.h); load.h = setTimeout(() => load(), 300); });
 load();
