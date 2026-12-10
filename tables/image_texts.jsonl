@@ -48,7 +48,7 @@
 {"string_id":15957,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JojaCDForm@172,87,80,15\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_172_87_80_15.png\"]","synced":"2026-12-09 10:37:11"}
 {"string_id":15958,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JojaCDForm@23,116,122,24\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_23_116_122_24.png\"]","synced":"2026-12-09 10:37:11"}
 {"string_id":15959,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JojaCDForm@23,56,54,16\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_23_56_54_16.png\"]","synced":"2026-12-09 10:37:11"}
-{"string_id":15960,"status":"in_pack","source":null,"regions":"[\"LooseSprites/JojaCDForm@24,89,122,13\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_24_89_122_13.png\"]","synced":"2026-12-09 12:12:43"}
+{"string_id":15960,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JojaCDForm@24,89,122,13\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_24_89_122_13.png\"]","synced":"2026-12-09 12:22:34"}
 {"string_id":15961,"status":"keep","source":null,"regions":"[\"LooseSprites/JojaCDForm@309,60,8,12\"]","why":"[\"transcriptions: keep\"]","synced":"2026-12-08 12:02:46"}
 {"string_id":15962,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JojaCDForm@5,6,302,44\"]","why":"[\"shipped patch: Pick_LooseSprites_JojaCDForm_5_6_302_44.png\"]","synced":"2026-12-09 10:37:11"}
 {"string_id":15963,"status":"in_pack","source":"recipe","regions":"[\"LooseSprites/JunimoNote@519,288,60,15\"]","why":"[\"shipped patch: Pick_LooseSprites_JunimoNote_519_288_60_15.png\"]","synced":"2026-12-09 10:37:11"}
