@@ -13898,7 +13898,7 @@
 {"id":13947,"asset":"Strings/StringsFromCSFiles","key":"sam_acoustic2","en_hash":"ec8efa1dd1eba3fe","grp":"ui","max_len":null,"status":"pending"}
 {"id":13948,"asset":"Strings/StringsFromCSFiles","key":"harveys_theme_jazz","en_hash":"6cfa0a7caee17ce7","grp":"ui","max_len":null,"status":"pending"}
 {"id":13949,"asset":"Strings/StringsFromCSFiles","key":"movie_classic","en_hash":"f166a33296ac7477","grp":"ui","max_len":null,"status":"reviewed"}
-{"id":13950,"asset":"Strings/StringsFromCSFiles","key":"movie_nature","en_hash":"f8e4c4143efa053e","grp":"ui","max_len":null,"status":"pending"}
+{"id":13950,"asset":"Strings/StringsFromCSFiles","key":"movie_nature","en_hash":"f8e4c4143efa053e","grp":"ui","max_len":null,"status":"reviewed"}
 {"id":13951,"asset":"Strings/StringsFromCSFiles","key":"movie_wumbus","en_hash":"267dd4539791fb7b","grp":"ui","max_len":null,"status":"pending"}
 {"id":13952,"asset":"Strings/StringsFromCSFiles","key":"movietheater","en_hash":"f8b75803b9babe6f","grp":"ui","max_len":null,"status":"pending"}
 {"id":13953,"asset":"Strings/StringsFromCSFiles","key":"movietheaterafter","en_hash":"145fa24926fdb2d3","grp":"ui","max_len":null,"status":"pending"}

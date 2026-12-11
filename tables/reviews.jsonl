@@ -5387,3 +5387,4 @@
 {"id":5402,"string_id":15978,"action":"edit","text":"Elurikas / maailm","needed_edit":null,"naturalness":null,"created":"2026-12-09 11:58:07","reviewer":"image-sync"}
 {"id":5403,"string_id":15960,"action":"edit","text":"Sild","needed_edit":null,"naturalness":null,"created":"2026-12-09 12:22:34","reviewer":"image-sync"}
 {"id":5404,"string_id":7392,"action":"edit","text":"Tere,^jõudsin just kalaretkelt tagasi. Sa võiksid millalgi randa tulla.^Mul on sulle midagi.^-Willy %item quest 13 true %%[#]Willy kutse","needed_edit":1,"naturalness":null,"created":"2026-12-09 18:02:11","reviewer":"owner-review"}
+{"id":5405,"string_id":13950,"action":"edit","text":"Elurikas / maailm","needed_edit":1,"naturalness":null,"created":"2026-12-10 19:53:54","reviewer":"owner-review"}

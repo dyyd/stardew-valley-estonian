@@ -2,13 +2,13 @@
   "format": 1,
   "tables": {
     "candidates": 108664,
-    "consistency_decisions": 2,
+    "consistency_decisions": 3,
     "glossary": 2010,
     "image_feedback": 205,
     "image_fingerprints": 229,
     "image_picks": 89,
     "image_texts": 147,
-    "reviews": 5389,
+    "reviews": 5390,
     "scores": 173906,
     "strings": 16007
   },
