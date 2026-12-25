@@ -131,7 +131,7 @@
 <main id="cards"><p class="muted">Loading…</p></main>
 <div id="zoom"><div class="cap" id="zcap"></div><img id="zimg" alt=""><span id="zcrop" class="crop"></span></div>
 <div id="toast"></div>
-<script src="/nav.js"></script>
+<script src="nav.js"></script>
 <script>
 "use strict";
 const S = { data: null, status: "", shown: [], rendered: 0, expanded: new Set(), all: false, old: false };
@@ -141,8 +141,9 @@ const ACT = {approve: "approved", changes: "requested changes", keep: "keep Engl
              comment: "comment", reply: "reply", pending: "pending"};
 const BATCH = 20;
 
+const rel = u => String(u).replace(/^\//, "");  // the server names files as /img/...; relative works under a path prefix
 async function api(path, body) {
-  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+  const r = await fetch(path.replace(/^\//, ""), body ? {method: "POST", headers: {"Content-Type": "application/json"},
                                       body: JSON.stringify(body)} : {});
   const data = await r.json().catch(() => ({error: "bad response"}));
   return {status: r.status, data};
@@ -270,8 +271,8 @@ function emptyHtml() {
   if (S.status !== "wip" && d.counts.wip) other.push(`<a href="#status=wip">${d.counts.wip} WIP / needs owner</a>`);
   if (S.status !== "deferred" && d.counts.deferred) other.push(`<a href="#status=deferred">${d.counts.deferred} deferred</a> (set aside earlier)`);
   const nav = window.Nav ? Nav.counts : {};
-  if (nav.consistency) other.push(`<a href="/consistency">${nav.consistency} consistency groups</a> to decide`);
-  if (nav.text) other.push(`<a href="/">${nav.text} text lines</a> to proofread`);
+  if (nav.consistency) other.push(`<a href="consistency">${nav.consistency} consistency groups</a> to decide`);
+  if (nav.text) other.push(`<a href="./">${nav.text} text lines</a> to proofread`);
   if (other.length) lines.push("Open work elsewhere: " + other.join(" · "));
   return `<div class="card">${lines.map(l => `<p>${l}</p>`).join("")}</div>`;
 }
@@ -290,11 +291,11 @@ function pic(img) {  // an image, or a crop of a whole sheet (a whole-sheet load
   if (img.crop) {
     const [x, y, w, h] = img.crop, [W, H] = img.sheet, k = img.scale || 4;
     return `<span class="px crop" role="img" aria-label="${esc(img.label)}" data-cap="${esc(img.label)}"
-      data-crop="${img.crop.join(",")}" data-sheet="${img.sheet.join(",")}" data-src="${esc(img.src)}"
-      style="width:${w * k}px;height:${h * k}px;background-image:url('${esc(img.src)}');background-size:${W * k}px ${H * k}px;background-position:-${x * k}px -${y * k}px"></span>`;
+      data-crop="${img.crop.join(",")}" data-sheet="${img.sheet.join(",")}" data-src="${esc(rel(img.src))}"
+      style="width:${w * k}px;height:${h * k}px;background-image:url('${esc(rel(img.src))}');background-size:${W * k}px ${H * k}px;background-position:-${x * k}px -${y * k}px"></span>`;
   }
   const scale = img.scale && img.scale !== 1 ? ` data-scale="${img.scale}"` : "";
-  return `<img class="px" loading="lazy" src="${esc(img.src)}"${scale} alt="" data-cap="${esc(img.label)}">`;
+  return `<img class="px" loading="lazy" src="${esc(rel(img.src))}"${scale} alt="" data-cap="${esc(img.label)}">`;
 }
 function fig(img, opts = {}) {
   const state = opts.state || "";
@@ -337,7 +338,7 @@ function areaHtml(c, a) {
 function pageLink(p, g) {
   const f = S.data.page_files[p];
   if (!f) return esc(p);
-  return `<a href="/img/page/${encodeURIComponent(p)}/${encodeURIComponent(f)}${g && g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
+  return `<a href="img/page/${encodeURIComponent(p)}/${encodeURIComponent(f)}${g && g.anchor ? "#" + encodeURIComponent(g.anchor) : ""}"
      target="_blank" rel="noopener">${esc(p)} page</a>`;
 }
 function shownAlts(a) { return a.alternatives.filter(i => S.old || !i.superseded); }

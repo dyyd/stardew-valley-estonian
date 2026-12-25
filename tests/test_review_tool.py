@@ -591,13 +591,19 @@ def test_every_page_shows_the_tab_bar_with_every_tab(srv):
     for page, tab in PAGES.items():
         with urllib.request.urlopen(get.base + page) as r:
             html = r.read().decode()
-        assert f'<nav id="nav" data-tab="{tab}">' in html and '<script src="/nav.js"></script>' in html
+        assert f'<nav id="nav" data-tab="{tab}">' in html and '<script src="nav.js"></script>' in html
         assert "location.href=" not in html  # tabs are real links (middle-click, no dead buttons)
+        # the tool also runs under a path prefix (/p/stardew/ of the shared review site): relative URLs only
+        assert not re.search(r'(?:href|src)="/|fetch\("/', html), page
     with urllib.request.urlopen(get.base + "/nav.js") as r:
         js = r.read().decode()
         assert r.headers["Content-Type"].startswith("text/javascript")
     for page in PAGES:  # every tab is in the bar, so every page links every other page
-        assert f'href: "{page}"' in js
+        assert f'href: "{page[1:] or "./"}"' in js
+    assert 'fetch("/' not in js
+    for page in ("/images", "/consistency"):  # a trailing slash would break the relative URLs
+        with urllib.request.urlopen(get.base + page + "/") as r:
+            assert r.url == get.base + page
 
 
 def test_nav_counts_open_work_per_tab(srv):

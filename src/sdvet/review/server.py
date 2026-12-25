@@ -133,9 +133,14 @@ def make_handler(review: Review, images: Images | None = None):
             try:
                 if path in ("/", "/index.html"):
                     self._send(page, "text/html; charset=utf-8")
-                elif path in ("/images", "/images/"):
+                elif path in ("/images/", "/consistency/"):  # the pages use relative URLs: one level only
+                    self.send_response(302)
+                    self.send_header("Location", ".." + path.rstrip("/"))
+                    self.send_header("Content-Length", "0")
+                    self.end_headers()
+                elif path == "/images":
                     self._send(images_page, "text/html; charset=utf-8")
-                elif path in ("/consistency", "/consistency/"):
+                elif path == "/consistency":
                     self._send(consistency_page, "text/html; charset=utf-8")
                 elif path == "/api/consistency/groups":
                     self._json(tab.groups(qs.get("kind") or None, qs.get("category") or None,

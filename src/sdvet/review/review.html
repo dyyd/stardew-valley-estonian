@@ -148,7 +148,7 @@
 <section id="list"><div id="listhead"></div><div id="rows"></div><div id="more"></div></section>
 <main id="detail"><p class="muted">Pick a line on the left.</p></main>
 <div id="toast"></div>
-<script src="/nav.js"></script>
+<script src="nav.js"></script>
 <script>
 "use strict";
 const S = { mode: "browse", asset: "", rows: [], total: 0, sel: -1, cur: null, editing: null, loading: false, gen: 0, meta: null,
@@ -160,7 +160,7 @@ const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&
 const LANGS = {de: "DE", ru: "RU", fr: "FR"};
 
 async function api(path, body) {
-  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+  const r = await fetch(path.replace(/^\//, ""), body ? {method: "POST", headers: {"Content-Type": "application/json"},
                                       body: JSON.stringify(body)} : {});
   const data = await r.json().catch(() => ({error: "bad response"}));
   return {status: r.status, data};
@@ -212,10 +212,10 @@ async function loadTree() {
   const t = (await api("/api/tree")).data;
   // image rows are proofread in the Images tab (read-only here): not counted as text work
   $("overall").innerHTML = `${t.text_done} of ${t.text_total} text lines proofread` +
-    (t.total > t.text_total ? ` · <a href="/images" title="image texts are read-only here">${t.total - t.text_total} image texts</a> are reviewed in the Images tab` : "");
+    (t.total > t.text_total ? ` · <a href="images" title="image texts are read-only here">${t.total - t.text_total} image texts</a> are reviewed in the Images tab` : "");
   if (window.Nav) Nav.set("text", t.text_total - t.text_done);
   $("tree").innerHTML = t.groups.map(g => `<details${g.assets.some(a => a.asset === S.asset) ? " open" : ""}>
-      <summary>${esc(g.group)} ${g.group === "image" ? '<span class="muted small">read-only: <a href="/images">Images tab</a></span>'
+      <summary>${esc(g.group)} ${g.group === "image" ? '<span class="muted small">read-only: <a href="images">Images tab</a></span>'
         : `<span class="muted small">${g.done}/${g.total}</span>${prog(g.done, g.total)}`}</summary>
       ${g.assets.map(a => `<div class="t${a.asset === S.asset ? " on" : ""}" data-asset="${esc(a.asset)}">
         ${esc(a.asset.replace(/^(Characters\/Dialogue|Data\/Events|Data\/Festivals|Strings)\//, ""))}
@@ -458,7 +458,7 @@ function imageHtml(d) {
   return `<div class="box"><h3>🔒 Image text · read-only</h3>
     <div><span class="pill ok">${esc(IMAGE_STATUS[im.status] || im.status || "?")}</span>
       ${im.source ? `<span class="pill">from ${esc(im.source)}</span>` : ""}
-      <a href="${esc(im.link)}" target="_blank">open in the Images tab</a> to ask for a change</div>
+      <a href="${esc(im.link.replace(/^\//, ""))}" target="_blank">open in the Images tab</a> to ask for a change</div>
     <div class="muted small">${esc((im.why || []).join(" · "))}${im.regions?.length > 1 ? ` · ${im.regions.length} regions` : ""}
       ${im.synced ? ` · synced ${esc(im.synced)}` : ""}</div></div>`;
 }
