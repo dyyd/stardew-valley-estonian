@@ -1,12 +1,13 @@
 // The review tool's tab bar (issue #112), the same on every page: <nav id="nav" data-tab="text|images|consistency">
 // then this script. Each tab shows its open work from GET /api/nav; a page that knows a fresher count sets it with
 // Nav.set(tab, n). Uses the page's colour variables (--accent, --line, --panel, --ink, --muted).
+// URLs are relative, so the pages also work under a path prefix.
 "use strict";
 (function () {
   const TABS = [
-    {id: "text", href: "/", label: "Text", title: n => `${n} lines not proofread yet`},
-    {id: "images", href: "/images", label: "Images", title: n => `${n} image areas wait for you (WIP / needs owner)`},
-    {id: "consistency", href: "/consistency", label: "Consistency",
+    {id: "text", href: "./", label: "Text", title: n => `${n} lines not proofread yet`},
+    {id: "images", href: "images", label: "Images", title: n => `${n} image areas wait for you (WIP / needs owner)`},
+    {id: "consistency", href: "consistency", label: "Consistency",
      title: n => `${n} groups of the same English read differently: pick one Estonian`},
   ];
   const css = document.createElement("style");
@@ -28,6 +29,15 @@
   nav.innerHTML = TABS.map(t => `<a href="${t.href}" data-tab="${t.id}"${t.id === here ? ' class="on" aria-current="page"' : ""}>` +
     `${t.label}<span class="n"></span></a>`).join("");
 
+  // Behind the shared review site (/p/stardew/) its /hub.js fills this with a project switcher; on the tool's own port
+  // the script is missing and the element stays empty.
+  if (/^\/p\/[^/]+\//.test(location.pathname)) {
+    nav.insertAdjacentHTML("beforebegin", "<div data-hub></div>");
+    const hub = document.createElement("script");
+    hub.src = "/hub.js";
+    document.head.appendChild(hub);
+  }
+
   const Nav = {
     counts: {},
     set(tab, n, title) {  // n: a number, or null for "not known"
@@ -41,7 +51,7 @@
     },
     async refresh() {
       try {
-        const d = await (await fetch("/api/nav")).json();
+        const d = await (await fetch("api/nav")).json();
         Nav.data = d;
         Nav.set("text", d.text.todo);
         if (d.images) Nav.set("images", d.images.wip, `${d.images.wip} image areas wait for you (WIP / needs owner)` +

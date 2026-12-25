@@ -89,23 +89,23 @@
 <main id="detail"><p class="muted">Pick a group on the left. Each group is one English text that reads differently in
   Estonian in different places. Pick the Estonian it should have everywhere, or mark it OK to differ.</p></main>
 <div id="toast"></div>
-<script src="/nav.js"></script>
+<script src="nav.js"></script>
 <script>
 "use strict";
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
 const S = { data: null, view: "groups", sel: null, pick: null, text: "", source: null, preview: null };
 async function api(path, body) {
-  const r = await fetch(path, body ? {method: "POST", headers: {"Content-Type": "application/json"},
+  const r = await fetch(path.replace(/^\//, ""), body ? {method: "POST", headers: {"Content-Type": "application/json"},
                                       body: JSON.stringify(body)} : {});
   return {status: r.status, data: await r.json().catch(() => ({error: "bad response"}))};
 }
 function toast(msg) { const t = $("toast"); t.textContent = msg; t.classList.add("show");
   clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove("show"), 2200); }
-function imgLink(key) { return "/images#card=" + encodeURIComponent(key); }
+function imgLink(key) { return "images#card=" + encodeURIComponent(key); }
 function placeHtml(m) {
   return m.image ? `<a class="place" href="${imgLink(m.key)}" target="_blank" title="open in the Images tab">🖼 ${esc(m.key)}</a>`
-                 : `<a class="place" href="/#id=${m.id}" target="_blank" title="open in the proofreading view">${esc(m.place)}</a>`;
+                 : `<a class="place" href="./#id=${m.id}" target="_blank" title="open in the proofreading view">${esc(m.place)}</a>`;
 }
 function highlight(text, seg) {
   if (!seg || !text) return esc(text);
@@ -219,7 +219,7 @@ async function decide(action, dry) {
     data.edits.map(e => `<div class="small">${esc(e.place)}<br><span class="muted">${esc(e.old)}</span><br>→ ${esc(e.new)}</div>`).join(""));
   if (data.image_requests?.length) parts.push(`<b>${data.image_requests.length} image change request(s)</b>: ` + data.image_requests.map(r => esc(r.place)).join(", "));
   if (data.pending?.length) parts.push(`already requested: ${data.pending.map(esc).join(", ")}`);
-  if (data.by_hand?.length) parts.push(`<b>edit by hand</b> (inside a longer sentence): ` + data.by_hand.map(b => `<a href="/#id=${b.id}" target="_blank">${esc(b.place)}</a>`).join(", "));
+  if (data.by_hand?.length) parts.push(`<b>edit by hand</b> (inside a longer sentence): ` + data.by_hand.map(b => `<a href="./#id=${b.id}" target="_blank">${esc(b.place)}</a>`).join(", "));
   if (data.unchanged?.length) parts.push(`<span class="muted">${data.unchanged.length} already right</span>`);
   S.preview = `<div class="preview">${dry ? "<b>Preview</b> (nothing saved)<br>" : "<b>Saved.</b><br>"}${parts.join("<br>") || "nothing to change"}</div>`;
   renderDetail();
